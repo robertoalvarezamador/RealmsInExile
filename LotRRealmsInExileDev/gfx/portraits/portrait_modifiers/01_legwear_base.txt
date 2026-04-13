@@ -119,95 +119,158 @@
 	}
 
 	silvan_legwear_common = {
-
+	
 		dna_modifiers = {
 			accessory = {
 				mode = add
 				gene = legwear
 				template = silvan_legwear
-				range = { 0.11 0.39 } # For the randomness to work correctly
+				range = { 0.01 0.29 } # For the randomness to work correctly
 			}
 		}	
 		weight = {
 			base = 0
 			modifier = {
-				add = 110
-				portrait_commoner_clothing_trigger = {
-					CULTURE_INPUT = lasgalendrim
-				}
-			}
-		}
-	}
-
-	silvan_legwear_low = {
-
-		dna_modifiers = {
-			accessory = {
-				mode = add
-				gene = legwear
-				template = silvan_legwear
-				range = { 0.41 0.69 } # For the randomness to work correctly
-			}
-		}	
-		weight = {
-			base = 0
-			modifier = {
-				add = 120
-				portrait_low_nobles_clothing_trigger = {
-					CULTURE_INPUT = lasgalendrim
-				}
-			}
-		}
-	}
-
-	silvan_legwear_high = {
-
-		dna_modifiers = {
-			accessory = {
-				mode = add
-				gene = legwear
-				template = silvan_legwear
-				range = { 0.81 1 } # For the randomness to work correctly
-			}
-		}	
-		weight = {
-			base = 0
-			modifier = {
-				add = 130
+				add = 101
+				portrait_lasgalendrim_clothing_trigger = yes
 				OR = {
-					portrait_high_nobles_clothing_trigger = {
-						CULTURE_INPUT = lasgalendrim
-					}
-				}
-			}
+					scope:culture = culture:lasgalendrim
+				}				
+			}			
 		}
 	}
-
-	silvan_legwear_royalty = {
-
+	
+	silvan_nobility_legwear = {
+	
 		dna_modifiers = {
 			accessory = {
 				mode = add
 				gene = legwear
 				template = silvan_legwear
-				range = { 0.41 0.79 } # For the randomness to work correctly
+				range = { 0.31 0.59 } # For the randomness to work correctly
 			}
 		}	
 		weight = {
 			base = 0
 			modifier = {
-				add = 150
-				OR = {
-					portrait_royalty_clothing_trigger = {
-						CULTURE_INPUT = lasgalendrim
+				add = 200
+				trigger_if = {
+					limit = { exists = this }
+					OR = {
+						AND = {
+							OR = {
+								highest_held_title_tier = tier_county
+								AND = {
+									government_has_flag = government_is_republic
+									primary_title.tier > 1
+								}
+								AND = { is_ruler = yes government_has_flag = government_is_theocracy }
+							}
+							NOT = { AND = { is_ruler = yes government_has_flag = government_is_mercenary  } } # Blocked for mercenaries
+							portrait_lasgalendrim_clothing_trigger = yes
+							OR = {
+								scope:culture = culture:lasgalendrim
+							}										
+						}
+						AND = {
+							exists = primary_spouse
+							OR = {
+								is_ruler = no
+								highest_held_title_tier = tier_barony
+							}
+							primary_spouse = {
+								OR = {
+									highest_held_title_tier = tier_county
+									AND = {
+										government_has_flag = government_is_republic
+										primary_title.tier > 1
+									}
+									AND = { is_ruler = yes government_has_flag = government_is_theocracy }
+								}
+								portrait_shayn_clothing_trigger = yes
+								OR = {
+									scope:culture = culture:lasgalendrim
+								}
+							}	
+						}
 					}
-					portrait_imperial_clothing_trigger = {
-						CULTURE_INPUT = lasgalendrim
-					}
+				}
+				trigger_else = {
+					scope:highest_held_title_tier = tier_county
+					portrait_lasgalendrim_clothing_trigger = yes
+					OR = {
+						scope:culture = culture:lasgalendrim
+					}		
 				}
 			}
 		}
 	}
+	
+	silvan_high_nobility_legwear = {
+	
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = legwear
+				template = silvan_legwear
+				range = { 0.61 0.99 } # For the randomness to work correctly
+			}
+		}	
+		weight = {
+			base = 0
+			modifier = {
+				add = 2055
+				trigger_if = {
+					limit = { exists = this }
+					OR = {
+						AND = {
+							OR = {
+								highest_held_title_tier > tier_county
+								AND = {
+									government_has_flag = government_is_republic
+									primary_title.tier > 1
+								}
+								AND = { is_ruler = yes government_has_flag = government_is_theocracy }
+							}
+							NOT = { AND = { is_ruler = yes government_has_flag = government_is_mercenary  } } # Blocked for mercenaries
+							portrait_lasgalendrim_clothing_trigger = yes
+							OR = {
+								scope:culture = culture:lasgalendrim
+							}										
+						}
+						AND = {
+							exists = primary_spouse
+							OR = {
+								is_ruler = no
+								highest_held_title_tier = tier_barony
+							}
+							primary_spouse = {
+								OR = {
+									highest_held_title_tier > tier_county
+									AND = {
+										government_has_flag = government_is_republic
+										primary_title.tier > 1
+									}
+									AND = { is_ruler = yes government_has_flag = government_is_theocracy }
+								}
+								portrait_shayn_clothing_trigger = yes
+								OR = {
+									scope:culture = culture:lasgalendrim
+								}
+							}	
+						}
+					}
+				}
+				trigger_else = {
+					scope:highest_held_title_tier > tier_county
+					portrait_lasgalendrim_clothing_trigger = yes
+					OR = {
+						scope:culture = culture:lasgalendrim
+					}		
+				}
+			}
+		}
+	}	
 
 	elven_war_legwear = {
 

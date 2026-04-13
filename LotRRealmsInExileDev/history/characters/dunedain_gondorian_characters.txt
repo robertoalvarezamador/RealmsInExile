@@ -6724,7 +6724,16 @@ lineofroquendil16 = {
         }
     }
 
+    5480.8.22 = { # Lost his eye during the duel between Himself and Ostomir Ciryatan
+        trait = one_eyed
+        effect = {
+            add_character_flag = one_eyed_healed
+            add_character_flag = no_eyepatch
+        }
+    }
+
     5508.12.5 = {
+        make_trait_inactive = no_eyepatch
         death = { death_reason = death_natural_causes }
     }
 }
@@ -13677,7 +13686,7 @@ lineoforontur28brother2 = { # Learned man son of Hallaran, Supports Castamir die
     }
 }
 
-lineoforontur28sister2 = { # Umbarwen is a Diplomat. Supports Castamir dies before Kinstrife of a illness
+lineoforontur28sister2 = { # Umbarwen is a Diplomat. Supports Eldacar unlike her elder brother dies before Kinstrife
     name = Nessani_e_e
     female = yes
 
@@ -20410,6 +20419,10 @@ dolamroth28 = {
 		birth = yes			
 	}
 
+    7041.1.1 = {
+        add_spouse = lebennin24
+    }
+
 	7121.1.1 = {
         make_trait_inactive = equipped_swan_circlet
 		death = { death_reason = death_natural_causes }
@@ -20650,14 +20663,21 @@ dolamroth37 = {
 	culture = belfalathrim
 
 	father = dolamroth28
+    mother = lebennin24
 
     sexuality = heterosexual
 
 	trait = blood_of_numenor_1
 
+    trait = beauty_good_2
+
 	7050.1.1 = {
 		birth = yes			
 	}
+
+    7071.1.1 = {
+        add_spouse = lineofesteldir49sister
+    }
 
 	7149.1.1 = {
         make_trait_inactive = equipped_swan_circlet
@@ -20666,26 +20686,73 @@ dolamroth37 = {
 }
 
 dolamroth38 = {
-	name = Imrahil # PLACEHOLDER NAME
+	name = Adanhir # PLACEHOLDER NAME
 
 	dynasty_house = house_imrazor
 	religion = faith_edain
 	culture = belfalathrim
 
 	father = dolamroth37
+    mother = lineofesteldir49sister
 
     sexuality = heterosexual
 
-	trait = blood_of_numenor_1
+	trait = blood_of_numenor_2
 
-	7089.1.1 = {
+    trait = beauty_good_2
+
+	7080.6.1 = {
 		birth = yes			
 	}
+
+    7116.6.1 = {
+        add_spouse = lineofvakuankka125
+        set_relation_soulmate = character:lineofvakuankka125
+    }
 
 	7185.1.1 = {
         make_trait_inactive = equipped_swan_circlet
 		death = { death_reason = death_natural_causes }
 	}
+}
+
+dolamroth39 = { # Queen of Reunited Kingdom and Wife of Eldarion
+    name = Noriel # PLACEHOLDER
+    female = yes
+
+    dynasty_house = house_imrazor
+	religion = faith_edain
+	culture = belfalathrim
+
+	father = dolamroth37
+    mother = lineofesteldir49sister
+
+    sexuality = heterosexual
+
+	trait = blood_of_numenor_2
+
+    trait = compassionate
+    trait = forgiving
+    trait = just
+
+    diplomacy = 10
+    martial = 5
+    stewardship = 8
+    intrigue = 5
+    learning = 8
+    prowess = 8
+
+    trait = education_diplomacy_4
+
+    trait = beauty_good_3
+
+    7074.7.1 = {
+        birth = yes
+    }
+
+    7195.1.1 = {
+        death = { death_reason = death_natural_causes }
+    }
 }
 
 ######################
@@ -21436,7 +21503,7 @@ lineofgundor21 = {
 }
 
 lineofgundor22 = {
-    name = Vardamir
+    name = Gundor
 
     dynasty_house = house_gundor
     religion = faith_edain
@@ -21450,8 +21517,8 @@ lineofgundor22 = {
     trait = blood_of_numenor_7
 
     trait = humble
-    trait = fickle
-    trait = gluttonous
+    trait = brave
+    trait = temperate
 
     diplomacy = 10
     martial = 14
@@ -21625,25 +21692,25 @@ lineofgundor26 = {
 
     trait = blood_of_numenor_7
 
-    trait = lustful
+    trait = forgiving
     trait = just
     trait = generous
 
-    diplomacy = 5
+    diplomacy = 10
     martial = 4
     stewardship = 5
     intrigue = 3
     learning = 3
     prowess = 5
 
-    trait = education_diplomacy_1
+    trait = education_diplomacy_4
 
     5283.4.5 = {
         birth = yes
     }
 
     5341.1.4 = {
-        add_spouse = lineofgundor27
+        add_spouse = lineoforontur28sister2
     }
 
     5496.4.27 = {
@@ -21670,16 +21737,16 @@ lineofgundor26sister = {
     trait = compassionate
     trait = forgiving
 
-    trait = beauty_good_2
+    trait = beauty_good_1
 
-    diplomacy = 5
+    diplomacy = 8
     martial = 4
     stewardship = 5
     intrigue = 3
     learning = 3
     prowess = 5
 
-    trait = education_diplomacy_1
+    trait = education_diplomacy_2
 
     5295.12.5 = {
         birth = yes
@@ -21695,30 +21762,33 @@ lineofgundor26sister = {
 }
 
 lineofgundor27 = {
-    name = Isilwen
-    female = yes
+    name = Orodil
 
+    dynasty_house = house_gundor
     religion = faith_edain
     culture = orodbedhrim
+
+    father = lineofgundor24
+    mother = lineofgundor25
 
     sexuality = heterosexual
 
     trait = blood_of_numenor_7
 
-    trait = gluttonous
-    trait = vengeful
-    trait = fickle
+    trait = shy
+    trait = chaste
+    trait = patient
 
     diplomacy = 7
     martial = 6
     stewardship = 5
     intrigue = 5
-    learning = 2
+    learning = 10
     prowess = 5
 
-    trait = education_diplomacy_3
+    trait = education_learning_3
 
-    5281.7.23 = {
+    5304.7.23 = {
         birth = yes
     }
 
@@ -21727,32 +21797,34 @@ lineofgundor27 = {
     }
 }
 
-lineofgundor28 = {
-    name = Herumor
+lineofgundor28 = { # Strong and Warlike man, Supports Eldacar
+    name = Elvegil
 
     dynasty_house = house_gundor
     religion = faith_edain
     culture = orodbedhrim
 
     father = lineofgundor26
-    mother = lineofgundor27
+    mother = lineoforontur28sister2
 
     sexuality = heterosexual
 
     trait = blood_of_numenor_7
 
-    trait = deceitful
-    trait = compassionate
-    trait = greedy
+    trait = brave
+    trait = zealous
+    trait = wrathful
 
     diplomacy = 4
-    martial = 5
+    martial = 10
     stewardship = 4
     intrigue = 4
-    learning = 4
-    prowess = 4
+    learning = 8
+    prowess = 10
 
-    trait = education_martial_1
+    trait = education_martial_3
+
+    trait = strong
 
     5341.8.22 = {
         birth = yes
@@ -21776,7 +21848,7 @@ lineofgundor28sister = {
     culture = orodbedhrim
 
     father = lineofgundor26
-    mother = lineofgundor27
+    mother = lineoforontur28sister2
 
     sexuality = heterosexual
 
@@ -25086,7 +25158,7 @@ lossarnach41 = {
 }
 
 lossarnach42 = {
-    name = Targon
+    name = Forlong
 
     dynasty = dynasty_lossarnach
     religion = faith_edain
@@ -76902,6 +76974,7 @@ lineofchief11 = {
 	7031.3.5 = {
 		effect = {
 			add_trait = one_eyed
+            add_character_flag = no_eyepatch
             add_character_flag = one_eyed_healed
 			add_trait = lifestyle_blademaster
 			add_trait_xp = {
@@ -85436,6 +85509,7 @@ linenengelion4 = {
 	}
 	
     4875.8.4 = {
+        make_trait_inactive = no_eyepatch
         death = { death_reason = death_natural_causes }
     }
 }
@@ -147776,9 +147850,6 @@ lineofcunamir115 = {
 	    trait = impatient
 	    trait = gregarious
 	}
-	7143.09.21 = {  # Married at age 32
-	    add_spouse = linecelebharn12
-	}
 	7206.01.18 = {  # Died at age 94
 	    death = { death_reason = death_natural_causes }
 	}
@@ -148399,7 +148470,6 @@ lineofcunamir133 = {
 
 	dynasty = dynasty_imristion
 	father = lineofcunamir115
-	mother = linecelebharn12
 
 	sexuality = heterosexual
 
@@ -148534,7 +148604,6 @@ lineofcunamir137 = {
 
 	dynasty = dynasty_imristion
 	father = lineofcunamir115
-	mother = linecelebharn12
 
 	sexuality = heterosexual
 
@@ -148657,7 +148726,6 @@ lineofcunamir141 = {
 
 	dynasty = dynasty_imristion
 	father = lineofcunamir115
-	mother = linecelebharn12
 
 	sexuality = heterosexual
 
@@ -156828,6 +156896,7 @@ lineofangranc10wife = {
     name = Yavien
     female = yes
 
+    dynasty = dynasty_lossarnach
     religion = faith_edain
     culture = gondorian
 	
@@ -195715,7 +195784,7 @@ lineofvakuankka111 = {
 }
 
 lineofvakuankka112 = {
-    name = Haldad
+    name = Narion
 
     dynasty = dynasty_sommorionath
     religion = faith_edain
@@ -195788,7 +195857,7 @@ lineofvakuankka113 = {
 }
 
 lineofvakuankka114 = {
-    name = Ithilbor
+    name = Ithilion
 
     dynasty = dynasty_sommorionath
     religion = faith_edain
@@ -195861,7 +195930,7 @@ lineofvakuankka115 = {
 }
 
 lineofvakuankka116 = {
-    name = Halbarad
+    name = C_irdil
 
     dynasty = dynasty_sommorionath
     religion = faith_edain
@@ -195934,7 +196003,7 @@ lineofvakuankka117 = {
 }
 
 lineofvakuankka118 = {
-    name = Berelach
+    name = Elion
 
     dynasty = dynasty_sommorionath
     religion = faith_edain
@@ -196089,7 +196158,7 @@ lineofvakuankka122 = {
 }
 
 lineofvakuankka125 = {
-    name = Corwen
+    name = Helloth
     female = yes
 
     dynasty = dynasty_sommorionath
@@ -196105,7 +196174,7 @@ lineofvakuankka125 = {
 
     trait = compassionate
     trait = chaste
-    trait = shy
+    trait = patient
 
     diplomacy = 3
     martial = 3
@@ -196114,7 +196183,7 @@ lineofvakuankka125 = {
     learning = 10
     prowess = 3
 
-    trait = education_learning_2
+    trait = education_learning_3
 
     7093.2.13 = {
         birth = yes
@@ -196140,7 +196209,6 @@ lineofvakuankka126 = {
     trait = blood_of_numenor_3
     
     trait = beauty_good_3
-    trait = intellect_good_1
     trait = physique_good_1
 
     trait = rowdy
@@ -196169,7 +196237,6 @@ lineofvakuankka127 = {
     
     trait = beauty_good_3
     trait = intellect_good_1
-    trait = physique_good_1
 
     trait = charming
 
