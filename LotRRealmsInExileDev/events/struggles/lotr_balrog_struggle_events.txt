@@ -310,6 +310,23 @@ balrog_struggle.0100 = {
 				generate_coa = yes
 			}
 		}
+		every_character_struggle = {
+			involvement = involved
+			activate_struggle_catalyst = {
+				catalyst = catalyst_new_colony_in_moria
+				character = scope:gob_leader
+			}
+		}		
+		struggle:balrog_struggle = {
+			every_involved_ruler = {
+				send_interface_toast = {
+					title = balrog_struggle.0100.toast
+					left_icon = scope:gob_leader
+
+				}			
+			}			
+		}
+
 		trigger_event = {	#loop until we have a solid population again
 			id = balrog_struggle.0100
 			days = { 180 540 }
@@ -1872,7 +1889,7 @@ balrog_struggle.1035 = {	# Unique Chamber: Lost Citadel of the Ring-Smiths
 			title:c_west_hall = {
 				title_province = {
 					add_province_modifier = {
-						modifier = lotr_balrog_explore_moria_unique_location_armouries	#placeholder
+						modifier = lotr_balrog_explore_moria_unique_location_ringsmith	#placeholder
 					}	
 				}
 			}
