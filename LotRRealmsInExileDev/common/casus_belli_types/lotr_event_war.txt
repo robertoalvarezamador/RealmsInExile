@@ -6904,6 +6904,15 @@ invade_bellakar_cb = {
 		# EP3: note gold gained from military assistance/join war contracts and their war contribution threshold
 		laamp_as_mercenary_payout_tooltip_effect = yes
 	}
+	check_attacker_inheritance_validity = no
+
+	on_primary_attacker_death = inherit
+	on_primary_defender_death = inherit
+
+	transfer_behavior = transfer
+
+	attacker_allies_inherit = yes
+	defender_allies_inherit = yes	
 }
 
 restore_gondor_cb = { # Liberation of Gondor cb

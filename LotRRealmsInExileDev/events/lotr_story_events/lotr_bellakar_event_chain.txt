@@ -2390,26 +2390,19 @@ bellakar_story.0214 = { # Gondor - Bellakar Reaches Out
 	immediate = {
 		title:e_bellakar.holder = {save_scope_as = bellakar_emperor}
 		character:lineofsauron = {save_scope_as = sauron}
-		root = {save_scope_as = gondor_ruler}
-		create_confederation = {
-			name = CONFEDERATION_NAME_BELLAKAR_GONDOR_ALLIANCE
-			#save_scope_as = new_confederation
-		}		
+		root = {save_scope_as = gondor_ruler}		
 	}
 
 	option = { # Sure, lets ally
 		name = bellakar_story.0214.a
-		scope:new_confederation = {
-			add_confederation_member = scope:bellakar_emperor				
+         lotr_create_defensive_alliance = {
+			DEFENSIVE_ALLY = scope:bellakar_emperor
+            LOC_KEY = faithful_league
+		}					
+		scope:new_confederation ?= {
+			set_variable = lotr_permanent_defensive_alliance		
 		}
-		confederation ?= { 
-			random_confederation_member = { 
-				limit = { this != root }
-				save_temporary_scope_as = fellow_member
-			}
-		}
-		#custom_tooltip = decision_elevate_defensive_alliance_into_being_permanent.tt_2
-		confederation ?= { set_variable = lotr_permanent_defensive_alliance }			
+		#custom_tooltip = decision_elevate_defensive_alliance_into_being_permanent.tt_2		
 		stress_impact = {
 			paranoid = medium_stress_impact_gain
 			arrogant = major_stress_impact_gain
