@@ -6323,7 +6323,7 @@ lineoftirdahan11 = { # The less useful and more troublesome of the nephews
     }
 }
 
-lineoftirdahan12 = { 
+lineoftirdahan12 = {
 	name = Faravindad
 	
 	dynasty_house = house_tirdahan	
@@ -6349,7 +6349,49 @@ lineoftirdahan12 = {
     }
 
 	7088.2.22 = {
-		death = { death_reason = death_battle }
+		death = { death_reason = death_natural_causes }
+	}
+}
+
+lineoftirdahan13 = { # Brother of Emperor Vahyazdata
+	name = Anoshiruvan
+	
+	dynasty_house = house_tirdahan	
+	religion = faith_arienism
+    culture = khyan
+
+    father = lineoftirdahan10
+    mother = lineofdelawarhan175
+
+	7026.5.13 = {			
+		birth = yes		
+	}
+
+    7044.6.11 = {
+        add_spouse = lineofhoshedarmah183a
+    }
+
+	7064.6.7 = {
+		death = { death_reason = death_accident }
+	}
+}
+
+lineoftirdahan14 = { # Intermarries Queen of Arysis in political treaty
+	name = Bakhtafrid
+	
+	dynasty_house = house_tirdahan	
+	religion = faith_arienism
+    culture = khyan
+
+    father = lineoftirdahan13
+    mother = lineofhoshedarmah183a
+
+	7050.1.23 = {			
+		birth = yes		
+	}
+
+	7121.6.6 = {
+		death = { death_reason = death_gout_ridden }
 	}
 }
 
@@ -202768,6 +202810,43 @@ lineofhoshedarmah182 = {
 	}
 }
 
+lineofhoshedarmah183a = {
+	name = Arta
+    female = yes
+
+	dynasty = dynasty_hoshedarmah
+	culture = khyan
+	religion = faith_arienism
+
+	father = lineofhoshedarmah173
+	mother = lineofporgavan19
+
+	sexuality = heterosexual
+
+	diplomacy = 5
+	martial = 3
+	stewardship = 2
+	intrigue = 4
+	learning = 5
+	prowess = 4
+
+	trait = education_diplomacy_4
+
+	trait = bossy
+
+	7028.11.06 = {
+	    birth = yes
+	}
+	7047.11.06 = {  
+	    trait = content
+	    trait = generous
+	    trait = paranoid
+	}
+	7094.06.07 = {
+	    death = { death_reason = death_natural_causes }
+	}
+}
+
 lineofhoshedarmah183 = {
 	name = Huzvak
 	culture = khyan
@@ -265328,6 +265407,39 @@ lineofporgavan26 = {
 	    add_spouse = lineofhoshedarmah181
 	}
 	7109.12.02 = {  # Died at age 81
+	    death = { death_reason = death_natural_causes }
+	}
+}
+
+lineofporgavan26a = { #Intermarries lineofharratesh63
+	name = Dadbandad
+	culture = khyan
+	religion = faith_arienism
+
+	dynasty = dynasty_porgavan
+	father = lineofporgavan16
+	mother = lineofvispanfria107
+
+	sexuality = heterosexual
+
+	diplomacy = 5
+	martial = 1
+	stewardship = 1
+	intrigue = 4
+	learning = 3
+	prowess = 2
+
+	trait = education_learning_2
+
+	7030.04.14 = {
+	    birth = yes
+	}
+	7044.01.23 = {  
+	    trait = content
+	    trait = patient
+	    trait = temperate
+	}
+	7089.05.06 = {
 	    death = { death_reason = death_natural_causes }
 	}
 }
@@ -388168,6 +388280,8 @@ lineoflastpirate0 = {
     7015.1.1 = {
         give_nickname = nick_last_apyrabande
         effect = {
+            add_character_flag = triangle_eyepatch
+            add_character_flag = one_eyed_healed
             add_character_flag = {
                 flag = had_nickname_event
             }
@@ -388183,6 +388297,7 @@ lineoflastpirate0 = {
     }
 
     7051.4.26 = {
+        make_trait_inactive = triangle_eyepatch
         death = { death_reason = death_drowned }
     }
 }

@@ -262,6 +262,7 @@ travel_events.4000 = {
 			}
 		}
 		scope:mystic_scope = {
+			add_trait = burned #LotR
 			death = {
 				killer = root
 				death_reason = death_burned_witch
@@ -1112,13 +1113,13 @@ travel_events.4003 = {
 			}
 		}
 	}
-	# Attempt to outmanuever the vikings
+	# Attempt to outmaneuver the vikings
 	option = {
 		name = travel_events.4003.c
 		duel = {
 			skills = { martial learning }
 			target = scope:viking_scope
-			50 = { # You outmanuever the viking captain
+			50 = { # You outmaneuver the viking captain
 				compare_modifier = {
 					value = scope:duel_value
 					multiplier = 0.5
@@ -3644,6 +3645,7 @@ travel_events.4018 = {
 		trait = callous
 		trait = zealous
 		scope:mystic_scope = {
+			add_trait = burned #LotR
 			death = {
 				killer = root
 				death_reason = death_burned_witch
@@ -4098,6 +4100,7 @@ travel_events.4020 = {
 			}
 		}
 		scope:strong_believer_scope = {
+			add_trait = burned #LotR
 			death = {
 				killer = root
 				death_reason = death_burned_witch
@@ -6459,6 +6462,7 @@ travel_events.4033 = {
 					left_icon = root
 					add_piety = medium_piety_gain
 					scope:witch_scope = {
+						add_trait = burned #LotR
 						death = {
 							killer = root
 							death_reason = death_burned
