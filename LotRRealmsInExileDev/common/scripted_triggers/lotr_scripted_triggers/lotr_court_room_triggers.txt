@@ -1,74 +1,33 @@
-﻿has_dunedain_court_illustration_trigger = {
-	trigger_if = {
-		limit = { exists = capital_province }
-		AND = {
-			capital_province.culture = { has_cultural_pillar = heritage_dunedain }
-			OR = {
-				capital_province = { geographical_region = middleearth_west_gondor }
-				#capital_province = { geographical_region = middleearth_west_arnor }
-				#capital_province = province:20 #Orthanc
-			}
+﻿has_dunedain_court_illustration_trigger = { # Gondorian
+	capital_province = { geographical_region = middleearth_west_gondor }
+	NOT = {
+		any_character_artifact = {
+			has_variable = stewards_rod
 		}
-	}
-	trigger_else_if = {
-		limit = { NOT = { exists = capital_province } }
-		trigger_if = { 
-			limit = { exists = host.capital_province }
-			AND = {
-				host.capital_province.culture = { has_cultural_pillar = heritage_dunedain }
-				OR = {
-					host.capital_province = { geographical_region = middleearth_west_gondor }
-					#host.capital_province = { geographical_region = middleearth_west_arnor }
-				}
-			}
-		}
-		trigger_else_if = {
-			limit = { exists = liege.capital_province }
-			AND = {
-				liege.capital_province.culture = { has_cultural_pillar = heritage_dunedain }
-				OR = {
-					liege.capital_province = { geographical_region = middleearth_west_gondor }
-					#liege.capital_province = { geographical_region = middleearth_west_arnor }
-				}
-			}
-		}
-		# trigger_else_if = { #Beardless note #Commented out because it's not based just on location
-		#	limit = { exists = location.province_owner.capital_province }
-		#	OR = {
-		#		location.province_owner.capital_province = { geographical_region = middleearth_west_gondor }
-		#		location.province_owner.capital_province = { geographical_region = middleearth_west_arnor }
-		#	}
-		# }
-		trigger_else = { always = yes }
-	}
-	trigger_else = { always = yes }
-}
-
-has_dunedain_steward_court_illustration_trigger = {
-	culture = {
-		has_cultural_pillar = heritage_dunedain
-	}
-	OR = {
-		capital_province = { geographical_region = middleearth_west_gondor }
 	}
 }
 
-has_dunedain_2_court_illustration_trigger = {
-	culture = {
-		has_cultural_pillar = heritage_dunedain
-	}
-	OR = {
-		capital_province = { geographical_region = middleearth_west_arnor }
+has_dunedain_steward_court_illustration_trigger = { # House of Steward
+	capital_province = { geographical_region = middleearth_west_gondor }
+	any_character_artifact = {
+		has_variable = stewards_rod
 	}
 }
 
-has_dunedain_3_court_illustration_trigger = {
-	culture = {
-		has_cultural_pillar = heritage_dunedain
-	}
+has_dunedain_2_court_illustration_trigger = { # Arnorian
 	OR = {
-		capital_province = { geographical_region = middleearth_harad_near_umbar }
+		capital_province = province:4708 #Annuminas
+		capital_province = province:4532 #Thalion
+		capital_province = province:4745 #Fornost
+		capital_province = province:4415 #Cameth Brin
+		capital_province = province:4537 #Tharbad
+		capital_province = province:4770 #Amon Sul
 	}
+	#capital_province = { geographical_region = middleearth_west_arnor }
+}
+
+has_dunedain_3_court_illustration_trigger = { # Dunedain Umbar
+	capital_province = { geographical_region = middleearth_harad_near_umbar }
 }
 
 has_dwarven_court_illustration_trigger = {
@@ -286,5 +245,31 @@ has_adunai_court_illustration_trigger = {
 			has_cultural_pillar = heritage_eastern_adunaic
 			has_cultural_pillar = heritage_bellakari
 		}
+	}
+}
+
+lotr_has_throne_room_trigger = {
+	OR = {
+		has_dunedain_court_illustration_trigger = yes
+		has_dunedain_steward_court_illustration_trigger = yes
+		has_dunedain_2_court_illustration_trigger = yes
+		has_dunedain_3_court_illustration_trigger = yes
+		has_adunai_court_illustration_trigger = yes
+		has_noldor_court_illustration_trigger = yes
+		has_moriquendi_court_illustration_trigger = yes
+		has_sauron_court_illustration_trigger = yes
+		has_saruman_court_illustration_trigger = yes
+		has_saruman_many_colours_court_illustration_trigger = yes
+		has_nazgul_court_illustration_trigger =  yes
+		has_mordorrim_court_illustration_trigger =  yes
+		has_orc_court_illustration_trigger = yes
+		has_dwarven_court_illustration_trigger = yes
+		has_eastern_dwarf_1_court_illustration_trigger = yes
+		has_eastern_dwarf_2_court_illustration_trigger = yes
+		has_eastern_dwarf_3_court_illustration_trigger = yes
+		has_eastern_dwarf_4_court_illustration_trigger = yes
+		has_eastern_dwarf_5_court_illustration_trigger = yes
+		has_eastern_dwarf_6_court_illustration_trigger = yes
+		has_eastern_dwarf_7_court_illustration_trigger = yes
 	}
 }
