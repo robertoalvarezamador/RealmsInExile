@@ -749,7 +749,7 @@ lineofdurin13wife = {
 }
 
 lineofdurin14 = {
-    name = Tholin
+    name = Thr_imur
     dynasty = dynasty_durin
     religion = faith_khazad
     culture = longbeards
@@ -758,12 +758,23 @@ lineofdurin14 = {
     mother = lineofdurin13wife
 
     sexuality = heterosexual
+	
+	trait = education_learning_3
 
+	trait = temperate
+    trait = calm
+    trait = generous
+	trait = lifestyle_gardener
+	
     1743.6.16 = {
         birth = yes
     }
     1823.8.22 = {
         add_spouse = lineofdurin14wife
+		give_nickname = nick_thistlebeard
+		effect = {
+			add_character_flag = had_nickname_event
+		}
     }
     2023.4.15 = {
         death = { death_reason = death_natural_causes }
