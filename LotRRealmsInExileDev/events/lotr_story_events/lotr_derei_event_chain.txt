@@ -33,6 +33,7 @@ derei.1000 = { # Derei sets off to ask for advice
 
     option = {
         name = derei.1000.a
+        set_variable = cannot_cancel_travel
         start_travel_plan = {
             destination = title:c_ainglad.title_province
             players_use_planner = no
@@ -58,7 +59,8 @@ derei.1001 = { # Terilaen gives Derei a riddle
         animation = happy_teacher
     }
     immediate = { 
-        title:k_drel.holder = { save_scope_as = terilaen } 
+        title:k_drel.holder = { save_scope_as = terilaen }
+        remove_variable = cannot_cancel_travel
     }
 
     option = {
@@ -97,6 +99,7 @@ derei.1002 = { # Derei meets Phorakon
         add_character_flag = met_phorakon
         character:lineofelros22 = { save_scope_as = zimrathon }
         character:lineofprinceimrazor1 = { save_scope_as = imrazorI }
+        remove_variable = cannot_cancel_travel
     }
 
     option = { # Friendly
@@ -295,6 +298,7 @@ derei.1004 = { # Derei meets Imrazor
     immediate = {
         title:d_alsarias.holder = { save_scope_as = imrazor }
         add_character_flag = met_imrazor
+        remove_variable = cannot_cancel_travel
     }
 
     option = { # Friendly
@@ -575,6 +579,7 @@ derei.1007 = { # Derei meets Daroc
     immediate = {
         title:d_holzoreth.holder = { save_scope_as = daroc }
         add_character_flag = met_daroc
+        remove_variable = cannot_cancel_travel
     }
 
     option = { # Try to get on his softer side
@@ -720,6 +725,7 @@ derei.1009 = { # Derei goes to Mispir
 	    remove_character_flag = met_imrazor
 	    remove_character_flag = met_daroc
         remove_character_flag = derei_riddle
+        remove_variable = cannot_cancel_travel
 	}
     
     option = { # I learned much
@@ -1055,6 +1061,7 @@ derei.1015 = { # Visiting the vassals
             is_available_adult = yes
             is_at_war = no
         }
+        set_variable = cannot_cancel_travel
         start_travel_plan = {
             destination = title:b_kharadukal.title_province
             destination = title:c_gulurath.title_province
@@ -1129,6 +1136,7 @@ derei.1017 = { # Moreno
     }
     immediate = {
         title:c_gulurath.holder = { save_scope_as = moreno }
+        remove_variable = cannot_cancel_travel
     }
     option = { # Don't escalate
         name = derei.1017.a
@@ -1253,6 +1261,7 @@ derei.1018 = { # Derei has plans!
             }
         }
         custom_tooltip = derei.1018.tt
+        set_variable = cannot_cancel_travel
         start_travel_plan = {
             destination = title:c_ainglad.title_province
             players_use_planner = no
@@ -1301,6 +1310,7 @@ derei.1019 = { # Will he travel now?
             is_available_adult = yes
         }
         name = derei.1019.a
+        set_variable = cannot_cancel_travel
         start_travel_plan = {
             destination = title:c_ainglad.title_province
             players_use_planner = no
@@ -1331,7 +1341,10 @@ derei.1020 = { # Second visit to Terilaen
         character = character:lineofmeglasul3
         animation = interested_left
     }
-    immediate = { title:k_drel.holder = { save_scope_as = terilaen } }
+    immediate = { 
+        title:k_drel.holder = { save_scope_as = terilaen }
+        remove_variable = cannot_cancel_travel 
+    }
     option = {
         name = derei.1020.a
         custom_tooltip = derei.1020.tt
@@ -1363,11 +1376,7 @@ derei.1021 = { # Choose a Prince
     desc = {
         first_valid = {
             triggered_desc = {
-                trigger = {
-                    NOT = {
-                        scope:balan_lai_leader = { has_faith = faith:faith_gimileth }
-                    }
-                }
+                trigger = { exists = scope:balan_lai_leader }
                 desc = derei.1021.leader.desc
             }
             desc = derei.1021.desc
@@ -1411,7 +1420,10 @@ derei.1021 = { # Choose a Prince
             root.dynasty = { random_dynasty_member = { save_scope_as = derei_wife } }
         }
         if = {
-            limit = { title:d_balan_lai_leader.holder != root }
+            limit = { 
+                title:d_balan_lai_leader.holder != root
+                title:d_balan_lai_leader.holder.faith != root.faith
+            }
             title:d_balan_lai_leader.holder = { save_scope_as = balan_lai_leader }
         }
         confederation = {

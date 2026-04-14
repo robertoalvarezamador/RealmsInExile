@@ -1184,6 +1184,7 @@ decision_seek_the_princes = {
 		custom_tooltip = decision_seek_the_princes_tt
 		if = {
 			limit = { has_character_flag = met_daroc }
+			set_variable = cannot_cancel_travel
 			start_travel_plan = { # Last Journey
 				destination = title:c_arpel.title_province
 				destination = title:c_mispir.title_province
@@ -1193,6 +1194,7 @@ decision_seek_the_princes = {
 		}
 		else_if = {
 			limit = { has_character_flag = met_imrazor }
+			set_variable = cannot_cancel_travel
 			start_travel_plan = { # Journey to the North
 				destination = title:c_azarideth.title_province
 				destination = title:c_inzilloni.title_province
@@ -1203,6 +1205,7 @@ decision_seek_the_princes = {
 		}
 		else_if = {
 			limit = { has_character_flag = met_phorakon }
+			set_variable = cannot_cancel_travel
 			start_travel_plan = { # Zimrathani journey
 				destination = title:c_karasalas.title_province
 				destination = title:c_alsarias.title_province
@@ -1211,6 +1214,7 @@ decision_seek_the_princes = {
 			}
 		}
 		else = {
+			set_variable = cannot_cancel_travel
 			start_travel_plan = { # Meet Phorakon
 				destination = title:c_uruloni.title_province
 				players_use_planner = no

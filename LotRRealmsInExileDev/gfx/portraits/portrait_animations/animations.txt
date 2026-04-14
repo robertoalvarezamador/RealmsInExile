@@ -171,6 +171,10 @@ idle = {
 					lotr_should_be_knight_idle_trigger = yes
 					any_equipped_character_artifact = { has_variable = glamdring }
 				}
+				modifier = {
+					add = 10000
+					has_court_position = first_axe_court_position
+				}
 			}
 			portrait_modifier_pack = one_handed_axe
 		}
@@ -206,7 +210,7 @@ idle = {
 
 		##LOTR Added, based on AGOT
 		hold_longaxe_idle = {
-			animation = { head = "council_marshal" torso = "council_marshal" }
+			animation = { head = "waki_gamae" torso = "idle_longaxe" }
 
 			weight = {
 				base = 0
@@ -227,10 +231,6 @@ idle = {
 					any_equipped_character_artifact = {
 						artifact_type = longaxe
 					}
-				}
-				modifier = {
-					add = 10000
-					has_court_position = first_axe_court_position
 				}
 			}
 			portrait_modifier_pack = two_handed_longaxe
@@ -8549,9 +8549,11 @@ throne_room_two_handed_passive_1 = {
 
 throne_room_two_handed_passive_2 = {
 	default = {
-		default = { head = "throneRoom_twoHandedPassive1_entry" torso = "idle_longaxe" }
+		#default = { head = "throneRoom_twoHandedPassive1_entry" torso = "throneRoom_twoHandedPassive1_entry" } #LotR
+		default = { head = "waki_gamae" torso = "idle_longaxe" } #LotR
 		throneRoom_two_handed_passive_2_basic = {
-			animation = { head = "throneRoom_twoHandedPassive1_entry" torso = "idle_longaxe" }
+			#animation = { head = "throneRoom_twoHandedPassive1_entry" torso = "throneRoom_twoHandedPassive1_entry" } #LotR
+			animation = { head = "waki_gamae" torso = "idle_longaxe" } #LotR
 			portrait_modifier_pack = throneRoom_two_handed_passive_2
 		}
 	}
