@@ -14,13 +14,13 @@
 #	seregul.0201 - seregul.0250
 #
 #   Heartlands revolt!
-#	seregul.0251 - seregul.0300
+#	seregul.0251 - seregul.0299
 #
 #	Stormhost Chain 
-#	seregul.0301 - seregul.0401
+#	seregul.0300 - seregul.0399
 #
 #	Work with the Stormhost
-#	seregul.0401 - seregul.0501
+#	seregul.0400 - seregul.0501
 ###########
 
 #### Scripted Effects ####
@@ -571,9 +571,7 @@ seregul.0004 = { #How to deal with the city?
    
 	option = { #War
 		trigger = {
-			NOT = {
-				is_at_war = title:d_barasi.holder
-			}
+			NOT = { is_at_war_with = title:d_barasi.holder }
 		}
 		name = seregul.0004.a 
 		start_war = {
@@ -671,6 +669,9 @@ seregul.0005 = { #What to do with the defeated?
 		else = {
 			title:c_shalala.previous_holder = { save_scope_as = mayor }
 		}
+		title:c_shalala = {
+			remove_county_modifier = seregul_strangled_trade_modifier
+		}
 	}
    
 	option = { #I shall rule it!
@@ -687,8 +688,8 @@ seregul.0005 = { #What to do with the defeated?
 		every_vassal_or_below = {
 			limit = {
 				OR = {
-					culture = title:d_barasi.holder.culture
-					faith = title:d_barasi.holder.faith
+					culture = title:d_barasi.previous_holder.culture
+					faith = title:d_barasi.previous_holder.faith
 				}
 				highest_held_title_tier > tier_barony
 			}
@@ -1820,7 +1821,10 @@ seregul.0254 = { # Seregul has lost Pél!
 	}
 	immediate = {
 		if = { 
-			limit = { highest_held_title_tier > tier_county }
+			limit = { 
+				highest_held_title_tier > tier_county 
+				is_landed = yes
+			}
 			title:d_balan_lai_leader.holder.confederation = { add_confederation_member = root }
 		}
 	}
@@ -1868,12 +1872,12 @@ seregul.0255 = { # Seregul has won!
 
 ## Stormhost Chain 
 
-seregul.0301 = { # Think to the future 
+seregul.0300 = { # Think to the future 
 	content_source = realms_dlc
 	type = character_event
 	theme = corruption
-	title = seregul.0301.t
-	desc = seregul.0301.desc
+	title = seregul.0300.t
+	desc = seregul.0300.desc
 	left_portrait = {
 		character = root
 		animation = scheme
@@ -1892,19 +1896,41 @@ seregul.0301 = { # Think to the future
 	}
 	
 	option = { # Why should I stop with Pel?
-		name = seregul.0301.a 
-		trigger_event = {
-			id = seregul.0302
-		   days = {300 400}
+		name = seregul.0300.a 
+		if = {
+			limit = { title:k_an_balkumagan.holder = { is_ai = no }}
+			title:k_an_balkumagan.holder = {
+				trigger_event = {
+					id = seregul.0301
+					days = { 300 400 }
+				}
+			}
+		}
+		else = {
+			trigger_event = {
+				id = seregul.0302
+				days = { 300 400 }
+			}
 		}
 		add_dread = 10
 		add_unpressed_claim = title:d_balan_lai_leader
 	}
 	option = { # Perhaps I should be content with my gains 
-		name = seregul.0301.b 
-		trigger_event = {
-			id = seregul.0302
-		   days = {300 400}
+		name = seregul.0300.b 
+		if = {
+			limit = { title:k_an_balkumagan.holder = { is_ai = no }}
+			title:k_an_balkumagan.holder = {
+				trigger_event = {
+					id = seregul.0301
+					days =  { 300 400 }
+				}
+			}
+		}
+		else = {
+			trigger_event = {
+				id = seregul.0302
+				days = { 300 400 }
+			}
 		}
 		add_prestige = medium_prestige_gain
 		confederation = {
@@ -1916,6 +1942,38 @@ seregul.0301 = { # Think to the future
 				}
 			}
 		}
+	}
+}
+
+seregul.0301 = { # AB player chooses whether to send the letter
+	content_source = realms_dlc
+	type = character_event
+	theme = intrigue
+	title = seregul.0301.t
+	desc = seregul.0301.desc
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	right_portrait = {
+		character = scope:seregul
+		animation = worry
+	}
+	immediate = { character:lineofagathohin173 = { save_scope_as = seregul } }
+
+	option = { # Send the letter
+		name = seregul.0301.a
+		custom_tooltip = seregul.0301.a.tt
+		scope:seregul = {
+			trigger_event = {
+				id = seregul.0302
+				days = { 20 30 }
+			}
+		}
+	}
+	option = { # Too risky
+		name = seregul.0301.b
+		custom_tooltip = seregul.0301.b.tt
 	}
 }
 
@@ -1973,7 +2031,7 @@ seregul.0303 = { # The Offer...
 		custom_tooltip = seregul.0303.a.tt
 		add_character_flag = seregul_ready_to_invade
 		trigger_event = {
-			id = seregul.0401
+			id = seregul.0400
 			days = { 25 35 }
 		}
 	}
@@ -2616,12 +2674,12 @@ seregul.0315 = { # AB event when the Bellakar war starts
 
 ## Work with the Stormhost
 
-seregul.0401 = { # The Offer Accepted 
+seregul.0400 = { # The Offer Accepted 
 	content_source = realms_dlc
 	type = character_event
 	theme = intrigue
-	title = seregul.0401.t
-	desc = seregul.0401.desc
+	title = seregul.0400.t
+	desc = seregul.0400.desc
 	
 	left_portrait = {
 		character = root
@@ -2633,10 +2691,35 @@ seregul.0401 = { # The Offer Accepted
 	}
    
 	option = { # I write back 
-		name = seregul.0401.a 
-		trigger_event = {
-			id = seregul.0402
-			days = {60 80}
+		name = seregul.0400.a 
+		title:k_an_balkumagan.holder = {
+			trigger_event = {
+				id = seregul.0401
+				days = {30 40}
+			}
+		}
+	}
+}
+
+seregul.0401 = { # AB event
+	content_source = realms_dlc
+	type = letter_event
+	opening = seregul.0401.t
+	desc = seregul.0401.desc
+	sender = scope:seregul
+	immediate = { 
+		title:e_thon_an_kharlokh.holder = { save_scope_as = storm_marshal }
+		title:k_pel.holder = { save_scope_as = seregul }
+	}
+
+	option = { # Send him the first gift
+		name = seregul.0401.a
+		custom_tooltip = seregul.0401.a.tt
+		scope:seregul = {
+			trigger_event = {
+				id = seregul.0402
+				days = {30 40}
+			}
 		}
 	}
 }
@@ -2659,7 +2742,7 @@ seregul.0402 = { # The First Gift
    
 	option = { # Excellent 
 		name = seregul.0402.a 
-		add_gold = 200
+		add_short_term_gold = 200
 		trigger_event = {
 			id = seregul.0403
 			days = {300 400}
@@ -2689,7 +2772,6 @@ seregul.0403 = { # The Second Gift
 			uses_supply = yes
 			inheritable = no
 			name = stormhost_mercenaries 
-			levies = 400
 			men_at_arms = {
 				type = indentured_conscripts
 				stacks = 4
@@ -2697,6 +2779,14 @@ seregul.0403 = { # The Second Gift
 			men_at_arms = {
 				type = zagar_an_adunai
 				stacks = 2
+			}
+			men_at_arms = {
+				type = ephalzagar_an_adunai
+				stacks = 2
+			}
+			men_at_arms = {
+				type = knights_of_kharadune
+				stacks = 1
 			}
 			location = capital_province
 		}
@@ -2727,7 +2817,7 @@ seregul.0404 = { # The Final Gift
 		name = seregul.0404.a 
 		add_character_modifier = {
 			modifier = seregul_anbalukkhori_advisers_modifier
-			years = 4
+			years = 5
 		}
 		trigger_event = {
 			id = seregul.0405
@@ -2747,6 +2837,7 @@ seregul.0405 = {
 						has_character_flag  = seregul_has_declared_war
 					}
 				}
+				character:lineofagathohin173 = { highest_held_title_tier >= tier_duchy }
 			}
 			character:lineofagathohin173 = {
 				trigger_event = {
@@ -2775,7 +2866,8 @@ seregul.0406 = { # The First Warning
 	}
    
 	option = { # Excellent 
-		name = seregul.0406.a 
+		name = seregul.0406.a
+		add_stress = minor_stress_impact_gain
 		trigger_event = {
 			id = seregul.0407
 			days = {700 800}
@@ -2794,6 +2886,7 @@ seregul.0407 = {
 						has_character_flag  = seregul_has_declared_war
 					}
 				}
+				character:lineofagathohin173 = { highest_held_title_tier >= tier_duchy }
 			}
 			character:lineofagathohin173 = {
 				trigger_event = {
@@ -2822,7 +2915,8 @@ seregul.0408 = { # The Last Warning
 	}
    
 	option = { # A year and a day 
-		name = seregul.0408.a 
+		name = seregul.0408.a
+		add_stress = medium_stress_impact_gain
 		trigger_event = {
 			id = seregul.0409
 			days = 365
@@ -2841,6 +2935,7 @@ seregul.0409 = {
 						has_character_flag  = seregul_has_declared_war
 					}
 				}
+				character:lineofagathohin173 = { highest_held_title_tier >= tier_duchy }
 			}
 			character:lineofagathohin173 = {
 				trigger_event = {
@@ -2867,15 +2962,83 @@ seregul.0410 = { # The Time has come
 		character = title:e_thon_an_kharlokh.holder
 		animation = rage
 	}
-   
+	immediate = {
+		title:d_balan_lai_leader.holder = { save_scope_as = leader }
+		if = {
+			limit = { character:lineofagathohin173 = title:k_pel.holder }
+			title:d_balan_lai_leader.holder.confederation = {
+				every_confederation_member = {
+					limit = {
+						this != title:k_pel.holder
+						this != title:d_balan_lai_leader.holder
+					}
+					add_to_list = betrayed_by_seregul
+				}
+				remove_confederation_member = root
+			}
+			title:d_balan_lai_leader.holder = {
+				add_unpressed_claim = title:k_pel
+				start_war = {
+					casus_belli = claim_cb
+					target = title:k_pel.holder
+					claimant = title:d_balan_lai_leader.holder
+					target_title = title:k_pel
+				}
+			}
+			title:d_balan_lai_leader.holder = {
+				random_character_war = {
+					limit = {
+						using_cb = claim_cb
+						primary_defender = title:k_pel.holder
+					}
+					save_scope_as = join_war
+				}
+			}
+		}
+		else_if = {
+			limit = { character:lineofagathohin173 = title:d_pel.holder }
+			title:d_balan_lai_leader.holder.confederation = {
+				every_confederation_member = {
+					limit = {
+						this != title:k_pel.holder
+						this != title:d_balan_lai_leader.holder
+					}
+				add_to_list = betrayed_by_seregul
+				}
+				remove_confederation_member = root
+			}
+			title:d_balan_lai_leader.holder = {
+				add_unpressed_claim = title:k_pel
+				start_war = {
+					casus_belli = duchy_conquest_cb
+					target = title:d_pel.holder
+					target_title = title:d_pel
+				}
+			}
+			title:d_balan_lai_leader.holder = {
+				random_character_war = {
+					limit = {
+						using_cb = duchy_conquest_cb
+						primary_defender = title:d_pel.holder
+					}
+					save_scope_as = join_war
+				}
+			}
+		}
+	}
+
 	option = { # @&#$?&! 
 		name = seregul.0410.a
-		confederation = {
+		add_stress = major_stress_impact_gain
+		title:d_balan_lai_leader.holder.confederation = {
 			every_confederation_member = {
-				trigger_event = {
-					id = seregul.0411
-					days = 15
-				}
+				trigger_event = seregul.0411
+			}
+		}
+		every_in_list = {
+			list = betrayed_by_seregul
+			scope:join_war = {
+				add_attacker ?= prev
 			}
 		}
 	}
@@ -2886,7 +3049,7 @@ seregul.0411 = { # Seregul has betrayed us!
 	type = character_event
 	theme = intrigue
 	title = seregul.0411.t
-	desc = seregul.0410.desc
+	desc = seregul.0411.desc
 	
 	left_portrait = {
 		character = root
@@ -2896,10 +3059,21 @@ seregul.0411 = { # Seregul has betrayed us!
 		character = title:k_pel.holder
 		animation = worry
 	}
+	immediate = { 
+		character:lineofagathohin173 = { save_scope_as = seregul }
+		show_as_tooltip = {
+			every_in_list = {
+				list = betrayed_by_seregul
+				scope:join_war = {
+					add_attacker ?= prev
+				}
+			}
+		}
+	}
    
 	option = { # @&#$?&! 
 		name = seregul.0411.a
-		add_unpressed_claim = title:k_pel
+		custom_tooltip = seregul.0411.a.tt
 		## Set up event to DOW via council vote: see Jamie
 	}
 }
