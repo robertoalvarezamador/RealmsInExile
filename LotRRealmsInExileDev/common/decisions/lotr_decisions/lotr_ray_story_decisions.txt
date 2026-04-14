@@ -2140,10 +2140,13 @@ decision_reform_vatra = {
 		highest_held_title_tier >= tier_kingdom
 		faith:faith_vatra = {
 			fervor >= 90
-			NOT = {  #You're the largest ruler of Vatran faith
-				any_faith_ruler = {
-					is_independent_ruler = yes
-					realm_size > root.realm_size
+			custom_tooltip = {
+				text = you_are_largest_faith_ruler
+				NOT = {  #You're the largest ruler of Vatran faith
+					any_faith_ruler = {
+						is_independent_ruler = yes
+						realm_size > root.realm_size
+					}
 				}
 			}
 		}
@@ -2157,12 +2160,12 @@ decision_reform_vatra = {
 	}
 
 	cost = {
-		piety = 2000
+		piety = 3000
 		prestige = 1000
 	}
 
 	effect = {
-		# trigger_event = ray_story.0420
+		trigger_event = lotr_bozisha_miraz.0002
 		
 		# Change all the doctrines
 		faith:faith_vatra = {
@@ -2174,6 +2177,9 @@ decision_reform_vatra = {
 
 			remove_doctrine = doctrine_clerical_function_alms_and_pacification
 			add_doctrine = doctrine_clerical_function_recruitment
+
+			remove_doctrine = doctrine_theocracy_temporal
+			add_doctrine = doctrine_theocracy_lay_clergy
 
 			remove_doctrine = doctrine_no_head
 			add_doctrine = doctrine_temporal_head

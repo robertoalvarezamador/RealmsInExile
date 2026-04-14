@@ -41,10 +41,7 @@ lotr_create_holy_order = {
     }
     # Create a suitable leader for the Holy Order.
     create_character = {
-        template = new_warrior_character
-        gender_female_chance = 100
-        culture = root.capital_county.culture
-        faith = root.capital_county.faith
+        template = holy_order_leader_character
         location = scope:leased_barony.title_province
         save_scope_as = leader
     }
@@ -54,18 +51,7 @@ lotr_create_holy_order = {
         capital = scope:leased_barony
         save_scope_as = new_holy_order
     }
-    hidden_effect = {
-        scope:leader = {
-            add_trait = order_member
-            add_piety_level = 3
-            add_gold = holy_order_starting_gold
-            every_courtier = {
-                add_trait = order_member
-                set_culture = root.culture
-                set_character_faith = root.faith
-            }
-        }
-    }
+    
     # Give it some buildings.
     hidden_effect = {
         scope:leased_barony.title_province = {
@@ -93,39 +79,5 @@ lotr_create_holy_order = {
         }
     }
 
-    send_interface_toast = {
-        type = holy_order_founded_message
-        desc = i_created_holy_order_message
-        left_icon = scope:leader
-        right_icon = scope:new_holy_order.title
-    }
-    save_scope_as = holy_order_creator
-    every_ruler = {
-        limit = {
-            faith = scope:holy_order_creator.faith
-            NOT = { this = scope:holy_order_creator }
-        }
-        send_interface_message = {
-            type = holy_order_founded_message
-            desc = someone_created_holy_order_message
-            left_icon = scope:holy_order_creator
-            right_icon = scope:new_holy_order.title
-        }
-    }
-    every_neighboring_top_liege_realm_owner = {
-        limit = { NOT = { faith = scope:holy_order_creator.faith } }
-        send_interface_message = {
-            type = enemy_holy_order_founded_message
-            desc = other_faith_neighbor_created_holy_order_message
-            left_icon = scope:holy_order_creator
-            right_icon = scope:new_holy_order.title
-        }
-    }
-
-    scope:holy_order_creator.faith = {
-        change_fervor = {
-            value = 10
-            desc = fervor_gain_holy_order_founded
-        }
-    }
+    create_holy_order_effect = yes
 }
