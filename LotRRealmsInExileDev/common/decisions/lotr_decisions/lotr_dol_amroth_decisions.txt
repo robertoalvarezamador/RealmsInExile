@@ -583,7 +583,7 @@ decision_dol_amroth_harondor = {
 		trigger_if = {
 			limit = {
 				title:d_harfalas.holder ?= { 
-					faith_is_good = yes 
+					faith_is_evil = no
 					OR = {
 						is_independent_ruler = yes 
 						liege = root
@@ -605,7 +605,10 @@ decision_dol_amroth_harondor = {
 			OR = {
 				completely_controls = title:d_harfalas
 				has_title = title:d_harfalas
-				top_liege = { completely_controls = title:d_harfalas }
+				custom_tooltip = { 
+					text = gondor_holds_harfalas
+					top_liege = { completely_controls = title:d_harfalas }
+				}
 			}
 		}
 	}
