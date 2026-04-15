@@ -1,44 +1,46 @@
-﻿# has_dunedain_steward_court_illustration_trigger = { # House of Steward
-# 	capital_province = { geographical_region = middleearth_west_gondor }
-# 	capital_county.culture = {
-# 		AND = {
-# 			has_cultural_pillar = heritage_dunedain
-# 		}
-		
-# 	}
-# 	any_character_artifact = {
-# 		has_variable = stewards_rod
-# 	}
-# }
-
-# has_dunedain_2_court_illustration_trigger = { # Arnorian
-# 	capital_province = { geographical_region = middleearth_west_arnor }
-# 	capital_county.culture = {
-# 		has_cultural_pillar = heritage_dunedain
-# 	}
-# }
-
-has_dunedain_court_illustration_trigger = { # Gondorian
-	culture = {
-		has_cultural_pillar = heritage_dunedain
+﻿has_dunedain_court_illustration_trigger = { # Gondorian
+	primary_title != title:e_gondor_steward
+	capital_county.culture = {
+		AND = {
+			has_cultural_pillar = heritage_dunedain
+			has_cultural_tradition = tradition_gondorian_legacy 
+		}
 	}
-	# capital_province = { geographical_region = middleearth_west_gondor }
-	# capital_county.culture = {
-	# 	has_cultural_pillar = heritage_dunedain
-	# }
-	# NOT = {
-	# 	any_character_artifact = {
-	# 		has_variable = stewards_rod
-	# 	}
-	# }
 }
 
-# has_dunedain_3_court_illustration_trigger = { # Dunedain Umbar
-# 	capital_county.culture = {
-# 		has_cultural_pillar = heritage_dunedain
-# 	}
-# 	capital_province = { geographical_region = middleearth_harad_near_umbar }
-# }
+has_dunedain_steward_court_illustration_trigger = { # House of Steward
+	primary_title = title:e_gondor_steward
+	capital_county.culture = {
+		AND = {
+			has_cultural_pillar = heritage_dunedain
+			has_cultural_tradition = tradition_gondorian_legacy 
+		}
+	}
+}
+
+has_dunedain_2_court_illustration_trigger = { # Arnorian
+	capital_county.culture = {
+		AND = {
+			has_cultural_pillar = heritage_dunedain
+			has_cultural_tradition = tradition_arnorian_legacy
+		}
+	}
+}
+
+has_dunedain_3_court_illustration_trigger = { # Dunedain Umbar
+	capital_county.culture = {
+		AND = {
+			has_cultural_pillar = heritage_dunedain
+			OR = {
+				has_cultural_tradition = tradition_gondorian_legacy
+				has_cultural_tradition = tradition_arnorian_legacy
+				has_cultural_tradition = tradition_mende_anduya
+				has_cultural_tradition = tradition_tales_of_great_deeds
+			}
+		}
+	}
+	capital_province = { geographical_region = middleearth_harad_near_umbar }
+}
 
 has_dwarven_court_illustration_trigger = {
 	culture = {
@@ -255,9 +257,9 @@ has_adunai_court_illustration_trigger = {
 lotr_has_throne_room_trigger = {
 	OR = {
 		has_dunedain_court_illustration_trigger = yes
-		# has_dunedain_steward_court_illustration_trigger = yes
-		# has_dunedain_2_court_illustration_trigger = yes
-		# has_dunedain_3_court_illustration_trigger = yes
+		has_dunedain_steward_court_illustration_trigger = yes
+		has_dunedain_2_court_illustration_trigger = yes
+		has_dunedain_3_court_illustration_trigger = yes
 		has_adunai_court_illustration_trigger = yes
 		has_noldor_court_illustration_trigger = yes
 		has_moriquendi_court_illustration_trigger = yes
