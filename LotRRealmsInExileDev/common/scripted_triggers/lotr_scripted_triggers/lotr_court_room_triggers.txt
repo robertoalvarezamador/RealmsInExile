@@ -1,34 +1,44 @@
-﻿has_dunedain_court_illustration_trigger = { # Gondorian
-	capital_province = { geographical_region = middleearth_west_gondor }
-	NOT = {
-		any_character_artifact = {
-			has_variable = stewards_rod
-		}
+﻿# has_dunedain_steward_court_illustration_trigger = { # House of Steward
+# 	capital_province = { geographical_region = middleearth_west_gondor }
+# 	capital_county.culture = {
+# 		AND = {
+# 			has_cultural_pillar = heritage_dunedain
+# 		}
+		
+# 	}
+# 	any_character_artifact = {
+# 		has_variable = stewards_rod
+# 	}
+# }
+
+# has_dunedain_2_court_illustration_trigger = { # Arnorian
+# 	capital_province = { geographical_region = middleearth_west_arnor }
+# 	capital_county.culture = {
+# 		has_cultural_pillar = heritage_dunedain
+# 	}
+# }
+
+has_dunedain_court_illustration_trigger = { # Gondorian
+	culture = {
+		has_cultural_pillar = heritage_dunedain
 	}
+	# capital_province = { geographical_region = middleearth_west_gondor }
+	# capital_county.culture = {
+	# 	has_cultural_pillar = heritage_dunedain
+	# }
+	# NOT = {
+	# 	any_character_artifact = {
+	# 		has_variable = stewards_rod
+	# 	}
+	# }
 }
 
-has_dunedain_steward_court_illustration_trigger = { # House of Steward
-	capital_province = { geographical_region = middleearth_west_gondor }
-	any_character_artifact = {
-		has_variable = stewards_rod
-	}
-}
-
-has_dunedain_2_court_illustration_trigger = { # Arnorian
-	OR = {
-		capital_province = province:4708 #Annuminas
-		capital_province = province:4532 #Thalion
-		capital_province = province:4745 #Fornost
-		capital_province = province:4415 #Cameth Brin
-		capital_province = province:4537 #Tharbad
-		capital_province = province:4770 #Amon Sul
-	}
-	#capital_province = { geographical_region = middleearth_west_arnor }
-}
-
-has_dunedain_3_court_illustration_trigger = { # Dunedain Umbar
-	capital_province = { geographical_region = middleearth_harad_near_umbar }
-}
+# has_dunedain_3_court_illustration_trigger = { # Dunedain Umbar
+# 	capital_county.culture = {
+# 		has_cultural_pillar = heritage_dunedain
+# 	}
+# 	capital_province = { geographical_region = middleearth_harad_near_umbar }
+# }
 
 has_dwarven_court_illustration_trigger = {
 	culture = {
@@ -218,12 +228,6 @@ has_eastern_dwarf_7_court_illustration_trigger = { # Dark Grey Bricks, Fallback
 			has_cultural_pillar = heritage_stonefoot
 		}
 	}
-	has_eastern_dwarf_1_court_illustration_trigger = no
-	has_eastern_dwarf_2_court_illustration_trigger = no
-	has_eastern_dwarf_3_court_illustration_trigger = no
-	has_eastern_dwarf_4_court_illustration_trigger = no
-	has_eastern_dwarf_5_court_illustration_trigger = no
-	has_eastern_dwarf_6_court_illustration_trigger = no
 	trigger_if = {
 		limit = { capital_county.culture = { is_orc_culture = yes } }
 		capital_county.title_province = { terrain = halls }
@@ -251,9 +255,9 @@ has_adunai_court_illustration_trigger = {
 lotr_has_throne_room_trigger = {
 	OR = {
 		has_dunedain_court_illustration_trigger = yes
-		has_dunedain_steward_court_illustration_trigger = yes
-		has_dunedain_2_court_illustration_trigger = yes
-		has_dunedain_3_court_illustration_trigger = yes
+		# has_dunedain_steward_court_illustration_trigger = yes
+		# has_dunedain_2_court_illustration_trigger = yes
+		# has_dunedain_3_court_illustration_trigger = yes
 		has_adunai_court_illustration_trigger = yes
 		has_noldor_court_illustration_trigger = yes
 		has_moriquendi_court_illustration_trigger = yes
