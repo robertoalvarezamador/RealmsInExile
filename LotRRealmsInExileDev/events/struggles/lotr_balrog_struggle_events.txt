@@ -611,7 +611,7 @@ balrog_struggle.1020 = {
 	immediate = {
 		#root.location = { save_scope_as = selected_province }	
 		random_list = { #Choose reward event
-			4 = {
+			3 = {
 				trigger_event = {
 					id = balrog_struggle.1021
 				}				
@@ -1619,6 +1619,13 @@ balrog_struggle.1030 = {	# Unique Chamber: Caves of Thrimur Thistlebeard
 					character = root
 				}
 			}
+			every_character_struggle = {
+				involvement = interloper
+				activate_struggle_catalyst = {
+					catalyst = catalyst_balrog_event_anger
+					character = root
+				}
+			}
 		}
 		if = {
 			limit = {
@@ -1667,6 +1674,13 @@ balrog_struggle.1031 = {	# Unique Chamber: First Hall
 					character = root
 				}
 			}
+			every_character_struggle = {
+				involvement = interloper
+				activate_struggle_catalyst = {
+					catalyst = catalyst_balrog_event_anger
+					character = root
+				}
+			}
 		}
 		if = {
 			limit = {
@@ -1694,6 +1708,13 @@ balrog_struggle.1031 = {	# Unique Chamber: First Hall
 			chance = 50
 			every_character_struggle = {
 				involvement = involved
+				activate_struggle_catalyst = {
+					catalyst = catalyst_balrog_event_anger
+					character = root
+				}
+			}
+			every_character_struggle = {
+				involvement = interloper
 				activate_struggle_catalyst = {
 					catalyst = catalyst_balrog_event_anger
 					character = root
@@ -1745,6 +1766,13 @@ balrog_struggle.1032 = {	# Unique Chamber: The King's Hall
 					character = root
 				}
 			}
+			every_character_struggle = {
+				involvement = interloper
+				activate_struggle_catalyst = {
+					catalyst = catalyst_balrog_event_anger
+					character = root
+				}
+			}
 		}
 		if = {
 			limit = {
@@ -1753,7 +1781,7 @@ balrog_struggle.1032 = {	# Unique Chamber: The King's Hall
 			title:c_durins_hall = {
 				title_province = {
 					add_province_modifier = {
-						modifier = lotr_balrog_explore_moria_unique_location_armouries	#placeholder
+						modifier = lotr_balrog_explore_moria_unique_location_kings_hall	#placeholder
 					}	
 				}
 			}
@@ -1795,6 +1823,13 @@ balrog_struggle.1033 = {	# Unique Chamber: Great West Cave
 			chance = 50
 			every_character_struggle = {
 				involvement = involved
+				activate_struggle_catalyst = {
+					catalyst = catalyst_balrog_event_anger
+					character = root
+				}
+			}
+			every_character_struggle = {
+				involvement = interloper
 				activate_struggle_catalyst = {
 					catalyst = catalyst_balrog_event_anger
 					character = root
@@ -1842,6 +1877,14 @@ balrog_struggle.1034 = {	# Unique Chamber: Vaults of Uruktharbun
 
 	option = {
 		name = balrog_struggle.1034.a		
+		if = {
+			limit = { has_trait = greedy }
+			add_stress = 30
+		}
+		if = {
+			limit = { has_trait = generous }
+			add_stress = -30
+		}			
 		random = {
 			chance = 50
 			every_character_struggle = {
@@ -1851,6 +1894,169 @@ balrog_struggle.1034 = {	# Unique Chamber: Vaults of Uruktharbun
 					character = root
 				}
 			}
+			every_character_struggle = {
+				involvement = interloper
+				activate_struggle_catalyst = {
+					catalyst = catalyst_balrog_event_anger
+					character = root
+				}
+			}
+		}
+		random_list = {
+			1 = {			
+				send_interface_toast = {
+					title = balrog_struggle.1021.gold
+					left_icon = root
+					add_short_term_gold = {
+							value = {
+							value = massive_gold_value
+							multiply = 2
+							add = 100
+						}
+					}
+				}
+			}			
+			2 = {
+				send_interface_toast = {
+					title = balrog_struggle.1021.gold
+					left_icon = root
+					add_short_term_gold = {
+							value = {
+							value = major_gold_value
+							multiply = 2
+							add = 100
+						}
+					}
+				}
+			}
+			3 = {
+				send_interface_toast = {
+					title = balrog_struggle.1021.gold
+					left_icon = root
+					add_short_term_gold = {
+							value = {
+							value = medium_gold_value
+							multiply = 2
+							add = 100
+						}
+					}
+				}
+			}
+			2 = {
+				send_interface_toast = {
+					title = balrog_struggle.1021.gold
+					left_icon = root
+					add_short_term_gold = {
+							value = {
+							value = minor_gold_value
+							multiply = 2
+							add = 100
+						}
+					}
+				}
+			}
+			1 = {
+				send_interface_toast = {
+					title = balrog_struggle.1021.gold
+					left_icon = root
+					add_short_term_gold = {
+							value = {
+							value = tiny_gold_value
+							multiply = 2
+							add = 100
+						}
+					}
+				}
+			}					
+		}
+		if = {
+			limit = {
+				is_ai = no	#AI can't discover this- it's a special reward for players.
+			}
+			title:c_zandrukul_akhar = {
+				title_province = {
+					add_province_modifier = {
+						modifier = lotr_balrog_explore_moria_unique_location_vaults
+					}	
+				}
+			}
+		}
+		else = {
+			add_short_term_gold = massive_gold_value
+		}
+	}
+	option = {
+		name = balrog_struggle.1034.b		
+		if = {
+			limit = { has_trait = greedy }
+			add_stress = -30
+		}
+		if = {
+			limit = { has_trait = generous }
+			add_stress = 30
+		}			
+		random = {
+			chance = 75
+			every_character_struggle = {
+				involvement = involved
+				activate_struggle_catalyst = {
+					catalyst = catalyst_balrog_event_anger
+					character = root
+				}
+			}
+			every_character_struggle = {
+				involvement = interloper
+				activate_struggle_catalyst = {
+					catalyst = catalyst_balrog_event_anger
+					character = root
+				}
+			}
+		}
+		duel = {
+			skill = prowess
+			value = 20
+			
+			20 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 2
+				}
+				send_interface_toast = {
+					title = balrog_struggle.1021.gold
+					left_icon = root
+					add_short_term_gold = {
+						value = {
+							value = monumental_gold_value
+							multiply = 2
+							add = 100
+						}
+					}
+				}				
+			}
+
+			40 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -1
+				}
+				increase_wounds_effect = { REASON = fight }
+				add_stress = 100
+			}	
+		}
+		if = {
+			limit = {
+				is_ai = no	#AI can't discover this- it's a special reward for players.
+			}
+			title:c_zandrukul_akhar = {
+				title_province = {
+					add_province_modifier = {
+						modifier = lotr_balrog_explore_moria_unique_location_vaults
+					}	
+				}
+			}
+		}
+		else = {
+			add_short_term_gold = massive_gold_value
 		}
 	}
 }
@@ -1871,11 +2077,18 @@ balrog_struggle.1035 = {	# Unique Chamber: Lost Citadel of the Ring-Smiths
 	}
 
 	option = {
-		name = balrog_struggle.1035.a		
+		name = balrog_struggle.1035.a			
 		random = {
 			chance = 50
 			every_character_struggle = {
 				involvement = involved
+				activate_struggle_catalyst = {
+					catalyst = catalyst_balrog_event_anger
+					character = root
+				}
+			}
+			every_character_struggle = {
+				involvement = interloper
 				activate_struggle_catalyst = {
 					catalyst = catalyst_balrog_event_anger
 					character = root
@@ -1922,6 +2135,13 @@ balrog_struggle.1036 = {	# Unique Chamber: Armouries of the Third Deep
 			chance = 50
 			every_character_struggle = {
 				involvement = involved
+				activate_struggle_catalyst = {
+					catalyst = catalyst_balrog_event_anger
+					character = root
+				}
+			}
+			every_character_struggle = {
+				involvement = interloper
 				activate_struggle_catalyst = {
 					catalyst = catalyst_balrog_event_anger
 					character = root
