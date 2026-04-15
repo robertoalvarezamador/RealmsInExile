@@ -35,6 +35,9 @@
 		}
 		has_adunai_court_illustration_trigger = yes
 		has_dunedain_court_illustration_trigger = no
+		has_dunedain_steward_court_illustration_trigger = no
+		has_dunedain_2_court_illustration_trigger = no
+		has_dunedain_3_court_illustration_trigger = no
 		has_noldor_court_illustration_trigger = no
 		has_moriquendi_court_illustration_trigger = no
 		has_sauron_court_illustration_trigger = no
@@ -62,6 +65,9 @@ mediterranean = {
 			has_graphical_mediterranean_culture_group_trigger = yes
 		}
 		has_dunedain_court_illustration_trigger = no
+		has_dunedain_steward_court_illustration_trigger = no
+		has_dunedain_2_court_illustration_trigger = no
+		has_dunedain_3_court_illustration_trigger = no
 		has_adunai_court_illustration_trigger = no
 		has_noldor_court_illustration_trigger = no
 		has_moriquendi_court_illustration_trigger = no
@@ -101,6 +107,9 @@ steppe = {
 			}
 		}
 		has_dunedain_court_illustration_trigger = no
+		has_dunedain_steward_court_illustration_trigger = no
+		has_dunedain_2_court_illustration_trigger = no
+		has_dunedain_3_court_illustration_trigger = no
 		has_adunai_court_illustration_trigger = no
 		has_noldor_court_illustration_trigger = no
 		has_moriquendi_court_illustration_trigger = no
@@ -136,6 +145,9 @@ mena = {
 			}
 		}
 		has_dunedain_court_illustration_trigger = no
+		has_dunedain_steward_court_illustration_trigger = no
+		has_dunedain_2_court_illustration_trigger = no
+		has_dunedain_3_court_illustration_trigger = no
 		has_adunai_court_illustration_trigger = no
 		has_noldor_court_illustration_trigger = no
 		has_moriquendi_court_illustration_trigger = no
@@ -172,6 +184,9 @@ indian = {
 			has_graphical_india_culture_group_trigger = yes
 		}
 		has_dunedain_court_illustration_trigger = no
+		has_dunedain_steward_court_illustration_trigger = no
+		has_dunedain_2_court_illustration_trigger = no
+		has_dunedain_3_court_illustration_trigger = no
 		has_adunai_court_illustration_trigger = no
 		has_noldor_court_illustration_trigger = no
 		has_moriquendi_court_illustration_trigger = no
@@ -210,6 +225,9 @@ western = {
 			}
 		}
 		has_dunedain_court_illustration_trigger = no
+		has_dunedain_steward_court_illustration_trigger = no
+		has_dunedain_2_court_illustration_trigger = no
+		has_dunedain_3_court_illustration_trigger = no
 		has_adunai_court_illustration_trigger = no
 		has_hadorim_court_illustration_trigger = no
 		has_middlemen_court_illustration_trigger = no
@@ -255,6 +273,62 @@ dunedain = {
 		NOT = { government_has_flag = government_is_nomadic }
 		exists = capital_county
 		has_dunedain_court_illustration_trigger = yes
+		has_dunedain_steward_court_illustration_trigger = no
+		has_dunedain_2_court_illustration_trigger = no
+		has_dunedain_3_court_illustration_trigger = no
+		has_adunai_court_illustration_trigger = no
+		has_hadorim_court_illustration_trigger = no
+		has_middlemen_court_illustration_trigger = no
+	}
+}
+
+dunedain_steward = {
+	trigger = {
+		NOT = { government_has_flag = government_is_nomadic }
+		exists = capital_county
+		primary_title ?= title:e_gondor_steward
+		has_dunedain_steward_court_illustration_trigger = yes
+		has_dunedain_court_illustration_trigger = no
+		has_dunedain_2_court_illustration_trigger = no
+		has_dunedain_3_court_illustration_trigger = no
+		has_adunai_court_illustration_trigger = no
+		has_hadorim_court_illustration_trigger = no
+		has_middlemen_court_illustration_trigger = no
+	}
+}
+
+dunedain_2 = {
+	trigger = {
+		NOT = { government_has_flag = government_is_nomadic }
+		exists = capital_county
+		OR = {
+            culture = culture:arnorian
+            culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+            culture = culture:new_arnorian
+            culture = { any_parent_culture_or_above = { this = culture:new_arnorian } }
+            culture = culture = culture:uialedain
+            culture = { any_parent_culture_or_above = { this = culture = culture:uialedain } }
+            culture = culture:dunedain_ranger
+            culture = { any_parent_culture_or_above = { this = culture:dunedain_ranger } }
+        }
+		has_dunedain_2_court_illustration_trigger = yes
+		has_dunedain_court_illustration_trigger = no
+		has_dunedain_steward_court_illustration_trigger = no
+		has_dunedain_3_court_illustration_trigger = no
+		has_adunai_court_illustration_trigger = no
+		has_hadorim_court_illustration_trigger = no
+		has_middlemen_court_illustration_trigger = no
+	}
+}
+
+dunedain_3 = {
+	trigger = {
+		NOT = { government_has_flag = government_is_nomadic }
+		exists = capital_county
+		has_dunedain_3_court_illustration_trigger = yes
+		has_dunedain_court_illustration_trigger = no
+		has_dunedain_steward_court_illustration_trigger = no
+		has_dunedain_2_court_illustration_trigger = no
 		has_adunai_court_illustration_trigger = no
 		has_hadorim_court_illustration_trigger = no
 		has_middlemen_court_illustration_trigger = no
@@ -267,6 +341,9 @@ hadorim = {
 		exists = capital_county
 		has_hadorim_court_illustration_trigger = yes
 		has_dunedain_court_illustration_trigger = no
+		has_dunedain_steward_court_illustration_trigger = no
+		has_dunedain_2_court_illustration_trigger = no
+		has_dunedain_3_court_illustration_trigger = no
 		has_adunai_court_illustration_trigger = no
 		has_middlemen_court_illustration_trigger = no
 	}
@@ -278,6 +355,9 @@ middlemen = {
 		exists = capital_county
 		has_middlemen_court_illustration_trigger = yes
 		has_dunedain_court_illustration_trigger = no
+		has_dunedain_steward_court_illustration_trigger = no
+		has_dunedain_2_court_illustration_trigger = no
+		has_dunedain_3_court_illustration_trigger = no
 		has_adunai_court_illustration_trigger = no
 		has_hadorim_court_illustration_trigger = no
 	}

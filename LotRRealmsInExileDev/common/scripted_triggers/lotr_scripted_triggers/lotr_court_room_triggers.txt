@@ -5,8 +5,8 @@
 			capital_province.culture = { has_cultural_pillar = heritage_dunedain }
 			OR = {
 				capital_province = { geographical_region = middleearth_west_gondor }
-				capital_province = { geographical_region = middleearth_west_arnor }
-				capital_province = province:20 #Orthanc
+				#capital_province = { geographical_region = middleearth_west_arnor }
+				#capital_province = province:20 #Orthanc
 			}
 		}
 	}
@@ -18,7 +18,7 @@
 				host.capital_province.culture = { has_cultural_pillar = heritage_dunedain }
 				OR = {
 					host.capital_province = { geographical_region = middleearth_west_gondor }
-					host.capital_province = { geographical_region = middleearth_west_arnor }
+					#host.capital_province = { geographical_region = middleearth_west_arnor }
 				}
 			}
 		}
@@ -28,7 +28,7 @@
 				liege.capital_province.culture = { has_cultural_pillar = heritage_dunedain }
 				OR = {
 					liege.capital_province = { geographical_region = middleearth_west_gondor }
-					liege.capital_province = { geographical_region = middleearth_west_arnor }
+					#liege.capital_province = { geographical_region = middleearth_west_arnor }
 				}
 			}
 		}
@@ -42,6 +42,33 @@
 		trigger_else = { always = yes }
 	}
 	trigger_else = { always = yes }
+}
+
+has_dunedain_steward_court_illustration_trigger = {
+	culture = {
+		has_cultural_pillar = heritage_dunedain
+	}
+	OR = {
+		capital_province = { geographical_region = middleearth_west_gondor }
+	}
+}
+
+has_dunedain_2_court_illustration_trigger = {
+	culture = {
+		has_cultural_pillar = heritage_dunedain
+	}
+	OR = {
+		capital_province = { geographical_region = middleearth_west_arnor }
+	}
+}
+
+has_dunedain_3_court_illustration_trigger = {
+	culture = {
+		has_cultural_pillar = heritage_dunedain
+	}
+	OR = {
+		capital_province = { geographical_region = middleearth_harad_near_umbar }
+	}
 }
 
 has_dwarven_court_illustration_trigger = {
@@ -103,8 +130,16 @@ has_nazgul_court_illustration_trigger = {
 }
 
 has_saruman_court_illustration_trigger = {
-	culture = {
-		this = culture:istari_evil
+	OR = {
+		AND = {
+			capital_province = province:20 #Orthanc
+			culture = {
+				this = culture:istari
+			}
+		}
+		culture = {
+			this = culture:istari_evil
+		}
 	}
 }
 

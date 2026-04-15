@@ -2432,10 +2432,13 @@ decision_secure_high_pass = {
 		has_title = title:c_western_high_pass
 		title:c_western_high_pass.title_province = {
 			has_holding_type = elven_holding
-			has_building = elven_settlement_03
+			has_building_or_higher = elven_settlement_03
 		}
 		#NOT = { exists = title:d_goblin_town }
-		title:c_goblin_town.title_province = { has_holding_type = wastelands_holding }
+		OR = {
+			title:c_goblin_town.title_province = { has_holding_type = wastelands_holding }
+			title:c_goblin_town.holder.top_liege ?= { is_dwarf = yes }
+		}
 	}
 
 	is_valid_showing_failures_only = {
