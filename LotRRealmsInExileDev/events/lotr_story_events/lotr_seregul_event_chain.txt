@@ -2029,7 +2029,6 @@ seregul.0303 = { # The Offer...
 	option = { #Accept
 		name = seregul.0303.a 
 		custom_tooltip = seregul.0303.a.tt
-		add_character_flag = seregul_ready_to_invade
 		trigger_event = {
 			id = seregul.0400
 			days = { 25 35 }
@@ -2692,6 +2691,7 @@ seregul.0400 = { # The Offer Accepted
    
 	option = { # I write back 
 		name = seregul.0400.a 
+		add_character_flag = accepted_stormhost
 		title:k_an_balkumagan.holder = {
 			trigger_event = {
 				id = seregul.0401
@@ -2819,6 +2819,7 @@ seregul.0404 = { # The Final Gift
 			modifier = seregul_anbalukkhori_advisers_modifier
 			years = 5
 		}
+		add_character_flag = end_of_gifts
 		trigger_event = {
 			id = seregul.0405
 			years = 4
@@ -2933,6 +2934,7 @@ seregul.0409 = {
 				NOT = {
 					character:lineofagathohin173 = {
 						has_character_flag  = seregul_has_declared_war
+						has_title = title:d_balan_lai_leader
 					}
 				}
 				character:lineofagathohin173 = { highest_held_title_tier >= tier_duchy }
@@ -2972,7 +2974,7 @@ seregul.0410 = { # The Time has come
 						this != title:k_pel.holder
 						this != title:d_balan_lai_leader.holder
 					}
-					add_to_list = betrayed_by_seregul
+					add_to_list ?= betrayed_by_seregul
 				}
 				remove_confederation_member = root
 			}
@@ -3003,7 +3005,7 @@ seregul.0410 = { # The Time has come
 						this != title:k_pel.holder
 						this != title:d_balan_lai_leader.holder
 					}
-				add_to_list = betrayed_by_seregul
+				add_to_list ?= betrayed_by_seregul
 				}
 				remove_confederation_member = root
 			}
@@ -3075,5 +3077,57 @@ seregul.0411 = { # Seregul has betrayed us!
 		name = seregul.0411.a
 		custom_tooltip = seregul.0411.a.tt
 		## Set up event to DOW via council vote: see Jamie
+	}
+}
+
+seregul.0412 = { # DOW on the Balan Lai
+	content_source = realms_dlc
+	type = character_event
+	theme = war
+	title = seregul.0412.t
+	desc = seregul.0412.desc
+	
+	left_portrait = {
+		character = root
+		animation = war_over_win 
+	}
+	right_portrait = {
+		character = title:d_balan_lai_leader.holder
+		animation = worry
+	}
+	immediate = {
+		start_war = {
+			casus_belli = seregul_invasion_cb
+			target = title:d_balan_lai_leader.holder
+			target_title = title:k_zimrathani
+			target_title = title:k_gimilthani
+			target_title = title:k_kharadune
+			target_title = title:d_balan_lai_leader
+		}
+		random_character_war = {
+			limit = { using_cb = seregul_invasion_cb }
+			save_scope_as = join_war
+		}
+		title:d_balan_lai_leader.holder.confederation = {
+			every_confederation_member = { 
+				limit = { this != title:d_balan_lai_leader.holder }
+				add_to_list = join_defenders 
+			}
+		}
+	}
+
+	option = { # I hope I win
+		name = seregul.0412.a
+		every_in_list = {
+			list = join_defenders
+			scope:join_war = {
+				add_defender ?= prev
+			}
+		}
+		scope:join_war = { add_defender = title:c_mispir.holder	}
+	}
+	option = { # Ask for the Stormhost's help
+		name = seregul.0412.b
+
 	}
 }

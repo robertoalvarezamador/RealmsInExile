@@ -957,6 +957,69 @@ decision_stabilize_pel = {	# Make your vassals like you
 	}
 }
 
+decision_invade_balan_lai = {	# Seregul's folly
+	title = decision_invade_balan_lai
+	picture = {
+		reference ="gfx/interface/illustrations/decisions/struggle_thani_hazad_dissolution.dds"
+	}
+	selection_tooltip = decision_invade_balan_lai_tooltip
+	desc = decision_invade_balan_lai_desc
+	confirm_text = decision_invade_balan_lai_confirm
+	decision_group_type = realms_in_exile_major
+
+	ai_goal = yes
+	ai_potential = {
+		always = yes
+	}
+	ai_will_do = {
+		base = 100
+	}
+
+	is_shown = {
+		current_year >= 7000 # Pel has shattered 
+		is_independent_ruler = yes
+		has_title = title:k_pel
+		has_character_flag = accepted_stormhost
+		NOT = {
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:decision_invade_balan_lai
+			}
+			has_title = title:d_balan_lai_leader
+		}
+	}
+	is_valid = {
+		custom_tooltip = {
+			text = invade_balan_lai.tt.a
+			has_character_flag = end_of_gifts
+		}
+		custom_tooltip = {
+			text = invade_balan_lai.tt.b
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:decision_stabilize_pel
+			}
+		}
+		prestige_level >= high_prestige_level
+	}
+	cost = {
+		prestige = 2500
+	}
+	effect = {
+		title:d_balan_lai_leader.holder.confederation = {
+			remove_confederation_member = character:lineofagathohin173
+		}
+		custom_tooltip = {
+			text = start_seregul_invasion
+			trigger_event = seregul.0412
+		}
+		add_to_global_variable_list = {
+			name = unavailable_unique_decisions
+			target = flag:decision_invade_balan_lai
+		}
+	}
+}
+
 ###############################################
 ## Storm Host invasion of Bellakar Decisions ##
 ########### By Arnuzir ########################
