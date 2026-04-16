@@ -3,9 +3,6 @@
 		NOT = { government_has_flag = government_is_nomadic }
 		exists = capital_county
 		has_dunedain_court_illustration_trigger = yes
-		has_dunedain_steward_court_illustration_trigger = no
-		has_dunedain_2_court_illustration_trigger = no
-		has_dunedain_3_court_illustration_trigger = no
 	}
 }
 
@@ -14,9 +11,6 @@ dunedain_steward = { # House of Steward
 		NOT = { government_has_flag = government_is_nomadic }
 		exists = capital_county
 		has_dunedain_steward_court_illustration_trigger = yes
-		has_dunedain_court_illustration_trigger = no
-		has_dunedain_2_court_illustration_trigger = no
-		has_dunedain_3_court_illustration_trigger = no
 	}
 }
 
@@ -25,9 +19,6 @@ dunedain_2 = { # Arnorian
 		NOT = { government_has_flag = government_is_nomadic }
 		exists = capital_county
 		has_dunedain_2_court_illustration_trigger = yes
-		has_dunedain_court_illustration_trigger = no
-		has_dunedain_steward_court_illustration_trigger = no
-		has_dunedain_3_court_illustration_trigger = no
 	}
 }
 
@@ -35,10 +26,8 @@ dunedain_3 = { # Dunedain Umbar
 	trigger = {
 		NOT = { government_has_flag = government_is_nomadic }
 		exists = capital_county
+		has_ep3_dlc_trigger = yes
 		has_dunedain_3_court_illustration_trigger = yes
-		has_dunedain_court_illustration_trigger = no
-		has_dunedain_steward_court_illustration_trigger = no
-		has_dunedain_2_court_illustration_trigger = no
 	}
 }
 
@@ -204,6 +193,7 @@ eastern_dwarf_7 = {
 pentos_court = { # Thani-Hazad courtroom, courtesy of White Wolf of the Whills from AGOT
 	trigger = {
 		NOT = { government_has_flag = government_is_nomadic }
+		exists = capital_county
 		has_ep3_dlc_trigger = yes
 		OR = {
 			culture = culture:kharadunaim
@@ -216,6 +206,7 @@ pentos_court = { # Thani-Hazad courtroom, courtesy of White Wolf of the Whills f
 lys_court = { # Bellakar courtroom, courtesy of White Wolf of the Whills from AGOT
 	trigger = {
 		NOT = { government_has_flag = government_is_nomadic }
+		exists = capital_county
 		has_ep3_dlc_trigger = yes
 		OR = {
 			culture = culture:bellanarud
@@ -236,6 +227,7 @@ lys_court = { # Bellakar courtroom, courtesy of White Wolf of the Whills from AG
 myr_court = { # Tanturaki courtroom, courtesy of White Wolf of the Whills from AGOT
 	trigger = {
 		NOT = { government_has_flag = government_is_nomadic }
+		exists = capital_county
 		has_ep3_dlc_trigger = yes
 		OR = {
 			culture = culture:tanturaki
@@ -248,6 +240,7 @@ myr_court = { # Tanturaki courtroom, courtesy of White Wolf of the Whills from A
 tyrosh_court = { # Umbar courtroom, courtesy of White Wolf of the Whills from AGOT
 	trigger = {
 		NOT = { government_has_flag = government_is_nomadic }
+		exists = capital_county
 		has_ep3_dlc_trigger = yes
 		OR = {
 			culture = culture:umbarean
@@ -264,6 +257,7 @@ tyrosh_court = { # Umbar courtroom, courtesy of White Wolf of the Whills from AG
 braavos_court = { # Anbalukkhori courtroom, courtesy of White Wolf of the Whills from AGOT
 	trigger = {
 		NOT = { government_has_flag = government_is_nomadic }
+		exists = capital_county
 		has_ep3_dlc_trigger = yes
 		OR = {
 			culture = culture:anbalukkhori
