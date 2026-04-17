@@ -4533,8 +4533,7 @@ linemerghach9 = {
 }
 
 linemerghach11 = {
-    name = Macha
-    female = yes
+    name = R_oin
 
     dynasty = dynasty_merghach
     religion = faith_hillmen
@@ -4543,15 +4542,90 @@ linemerghach11 = {
     father = linemerghach3
     mother = linemerghach4
 
-    trait = callous
-    trait = generous
-    trait = lazy
+    trait = ambitious
+    trait = vengeful
+    trait = wrathful
+
+    trait = education_martial_2
 
     5285.10.8 = {
         birth = yes
     }
 
+    5318.4.11 = {
+        add_spouse = linemerghach11wife
+    }
+
+    5328.8.23 = { # Left Rhudaur out of shame of failing to save his father in battle go Angmar and swearing vengeance against the Dunedain
+       religion = faith_angmar_azira 
+    }
+
     5352.4.28 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linemerghach11wife = {
+    name = Eorann 
+    female = yes
+
+    religion = faith_angmar_azira
+    culture = hillmen
+
+    trait = just
+    trait = callous
+    trait = impatient
+
+    trait = education_stewardship_2
+
+    5292.8.14 = {
+        birth = yes
+    }
+
+    5328.8.23 = {
+       religion = faith_angmar_azira 
+    }
+
+    5359.6.16 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linemerghach11daughter = {
+    name = Durbhola 
+    female = yes
+
+    dynasty = dynasty_merghach
+    religion = faith_angmar_azira
+    culture = hillmen
+
+    father = linemerghach11
+    mother = linemerghach11wife
+
+    sexuality = bisexual
+
+    trait = just
+    trait = callous
+    trait = impatient
+
+    diplomacy = 5
+    martial = 3
+    stewardship = 7
+    intrigue = 6
+    learning = 4
+    prowess = 4
+
+    trait = education_stewardship_2
+
+    5319.1.17 = {
+        birth = yes
+    }
+
+    5374.6.14 = {
+        trait = widowed
+    }
+
+    5390.7.9 = {
         death = { death_reason = death_natural_causes }
     }
 }
