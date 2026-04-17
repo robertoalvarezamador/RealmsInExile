@@ -689,6 +689,27 @@
 		}
 	}
 
+	dwarf_war_zorzirs_expedition_no_dlc = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = dwarf_war_headgear
+				range = { 0.06 0.09 } # For the randomness to work correctly
+			}
+		}
+		outfit_tags = { military_outfit dwarf_war_zorzirs_expedition_no_dlc }		
+		weight = {
+			base = 0
+            modifier = {
+                add = 500
+                is_dwarf = yes
+				portrait_wear_helmet_trigger = yes
+				has_title = title:d_zorzirs_expedition
+			}
+		}
+	}
+
 	dwarf_war_zorzirs_expedition = {
 		dna_modifiers = {
 			accessory = {
@@ -702,7 +723,8 @@
 		weight = {
 			base = 0
             modifier = {
-                add = 500
+                add = 750
+				has_dlc = "Fashion of the Abbasid Court"
                 is_dwarf = yes
 				portrait_wear_helmet_trigger = yes
 				has_title = title:d_zorzirs_expedition
