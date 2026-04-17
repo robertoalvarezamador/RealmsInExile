@@ -403,7 +403,7 @@ lotr_on_war_won_attacker = {
 				}				
 			}		
 		}
-		if = {
+		if = { # Seregul loses Pél explosion
 			limit = {
 				scope:loser = {
 					this = character:lineofagathohin173
@@ -420,6 +420,20 @@ lotr_on_war_won_attacker = {
 				trigger_event = {
 					id = seregul.0254 
 					days = 1
+				}
+			}
+		}
+		if = { # Seregul exposed and defeated
+			limit = {
+				scope:loser = character:lineofagathohin173
+				scope:winner = title:d_balan_lai_leader.holder
+				global_var:seregul_exposed = yes
+			}
+			scope:winner = {
+				trigger_event = seregul.0415
+				imprison = {
+					target = scope:loser
+					type = dungeon
 				}
 			}
 		}
@@ -465,7 +479,7 @@ lotr_on_war_won_defender = {
 				}				
 			}
 		}
-		if = {
+		if = { # Seregul wins Pél explosion
 			limit = {
 				scope:winner = {
 					this = character:lineofagathohin173

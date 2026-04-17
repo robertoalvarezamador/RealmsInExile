@@ -280,24 +280,22 @@ seregul.0002 = { #The Fate of your wife
 	theme = bastardy
 	title = seregul.0002.t
 	desc = {
-		first_valid = {
-			triggered_desc = {
-				trigger = {
-					OR = {
-						any_scheme = {
-							type = murder
-							scheme_target_character = character:lineofzuberi7
-						}
-						any_scheme = {
-							type = abduct
-							scheme_target_character = character:lineofzuberi7
-						}
+		triggered_desc = {
+			trigger = {
+				OR = {
+					any_scheme = {
+						type = murder
+						scheme_target_character = character:lineofzuberi7
+					}
+					any_scheme = {
+						type = abduct
+						scheme_target_character = character:lineofzuberi7
 					}
 				}
-			desc = seregul.0002.desc
 			}
-		desc = seregul.0002.desc.b
+			desc = seregul.0002.desc
 		}
+		desc = seregul.0002.desc.b
 	}
 
 	left_portrait = {
@@ -2246,7 +2244,10 @@ seregul.0306 = { # Bellakar chooses to ally with TH or not
 				}
 			}
 		}
-		title:e_bellakar = { set_variable = defensive_allies }
+		set_global_variable = {
+			name = bellakar_defensive_allies
+			value = yes
+		}
 	}
 	option = { # Full Alliance 
 		name = seregul.0305.b
@@ -2355,8 +2356,8 @@ seregul.0308 = { # Bellakar said yes - full alliance
 		add_prestige = major_prestige_gain
 		create_alliance = {
 			target = title:d_balan_lai_leader.holder
-			allied_through_owner = title:d_balan_lai_leader.holder
-			allied_through_target = title:e_bellakar.holder
+			allied_through_owner = title:e_bellakar.holder
+			allied_through_target = title:d_balan_lai_leader.holder
 		}
 	}
 }
@@ -2459,7 +2460,10 @@ seregul.0311 = { # An-Balkumagan's choice
 			modifier = grateful_opinion
 			opinion = -25
 		}
-		title:k_an_balkumagan = { set_variable = rallied_to_war }
+		set_global_variable = {
+			name = ab_rallied_to_war
+			value = yes
+		}
 		if = {
 			limit = { 
 				NOT = { 
@@ -2939,6 +2943,9 @@ seregul.0409 = {
 				}
 				character:lineofagathohin173 = { highest_held_title_tier >= tier_duchy }
 			}
+			title:d_balan_lai_leader.holder.confederation = {
+				remove_confederation_member = character:lineofagathohin173
+			}
 			character:lineofagathohin173 = {
 				trigger_event = {
 					id = seregul.0410
@@ -2949,7 +2956,7 @@ seregul.0409 = {
 	}
 }
 
-seregul.0410 = { # The Time has come 
+seregul.0410 = { # Time's up
 	content_source = realms_dlc
 	type = character_event
 	theme = intrigue
@@ -2966,6 +2973,10 @@ seregul.0410 = { # The Time has come
 	}
 	immediate = {
 		title:d_balan_lai_leader.holder = { save_scope_as = leader }
+		set_global_variable = {
+			name = seregul_exposed
+			value = yes
+		}
 		if = {
 			limit = { character:lineofagathohin173 = title:k_pel.holder }
 			title:d_balan_lai_leader.holder.confederation = {
@@ -2976,7 +2987,6 @@ seregul.0410 = { # The Time has come
 					}
 					add_to_list ?= betrayed_by_seregul
 				}
-				remove_confederation_member = root
 			}
 			title:d_balan_lai_leader.holder = {
 				add_unpressed_claim = title:k_pel
@@ -3002,15 +3012,14 @@ seregul.0410 = { # The Time has come
 			title:d_balan_lai_leader.holder.confederation = {
 				every_confederation_member = {
 					limit = {
-						this != title:k_pel.holder
+						this != title:d_pel.holder
 						this != title:d_balan_lai_leader.holder
 					}
 				add_to_list ?= betrayed_by_seregul
 				}
-				remove_confederation_member = root
 			}
 			title:d_balan_lai_leader.holder = {
-				add_unpressed_claim = title:k_pel
+				add_unpressed_claim = title:d_pel
 				start_war = {
 					casus_belli = duchy_conquest_cb
 					target = title:d_pel.holder
@@ -3085,7 +3094,22 @@ seregul.0412 = { # DOW on the Balan Lai
 	type = character_event
 	theme = war
 	title = seregul.0412.t
-	desc = seregul.0412.desc
+	desc = {
+		triggered_desc = {
+			trigger = {
+				exists = title:e_thon_an_kharlokh
+				title:e_thon_an_kharlokh.holder ?= {
+					is_target_in_global_variable_list = {
+						name = unavailable_unique_decisions
+						target = flag:decision_murder_bellakar
+					}
+					is_at_war = no
+				}
+			}
+			desc = seregul.0412.desc.a
+		}
+		desc = seregul.0412.desc.b
+	}
 	
 	left_portrait = {
 		character = root
@@ -3114,6 +3138,10 @@ seregul.0412 = { # DOW on the Balan Lai
 				add_to_list = join_defenders 
 			}
 		}
+		if = {
+			limit = { title:d_holzoreth.holder = { is_confederation_member = yes } }
+			title:d_holzoreth.holder = { set_relation_rival = root }
+		}
 	}
 
 	option = { # I hope I win
@@ -3127,7 +3155,236 @@ seregul.0412 = { # DOW on the Balan Lai
 		scope:join_war = { add_defender = title:c_mispir.holder	}
 	}
 	option = { # Ask for the Stormhost's help
+		trigger = {
+			exists = title:e_thon_an_kharlokh
+			title:e_thon_an_kharlokh.holder ?= {
+				is_target_in_global_variable_list = {
+					name = unavailable_unique_decisions
+					target = flag:decision_murder_bellakar
+				}
+				is_at_war = no
+			}
+		}
 		name = seregul.0412.b
+		custom_tooltip = {
+			text = call_stormhost
+			title:e_thon_an_kharlokh.holder = { 
+				trigger_event = {
+					id = seregul.0413 
+					days = { 30 45 }
+				}
+			}
+		}
+		every_in_list = {
+			list = join_defenders
+			scope:join_war = {
+				add_defender ?= prev
+			}
+		}
+		scope:join_war = { add_defender = title:c_mispir.holder	}
+	}
+}
 
+seregul.0413 = { # SH event, Seregul calls for aid
+	content_source = realms_dlc
+	type = character_event
+	theme = war
+	title = seregul.0413.t
+	desc = seregul.0413.desc
+	
+	left_portrait = {
+		character = root
+		animation = schadenfreude
+	}
+	right_portrait = {
+		character = title:k_pel.holder
+		animation = beg
+	}
+	immediate = { title:k_pel.holder = { save_scope_as = seregul } }
+
+	option = { # For a price...
+		name = seregul.0413.a
+		custom_tooltip = seregul.0413.a.tt
+		set_global_variable = {
+			name = stormhost_helped
+			value = yes
+		}
+		scope:join_war = { add_attacker = root }
+	}
+
+	option = { # Hah!
+		name = seregul.0413.b
+		add_stress = minor_stress_impact_loss
+	}
+}
+
+seregul.0414 = { # War over - Victory for Seregul!
+	content_source = realms_dlc
+	type = character_event
+	theme = war
+	title = seregul.0414.t
+	desc = seregul.0414.desc
+	
+	left_portrait = {
+		character = root
+		animation = ecstasy
+	}
+	right_portrait = {
+		character = title:d_balan_lai_leader.holder
+		animation = prisondungeon
+	}
+
+	option = { # Heads will roll
+		name = seregul.0414.a
+		every_prisoner = {
+			limit = {
+				this = title:d_balan_lai_leader.holder
+				this = { has_relation_rival = root }
+				this = { has_relation_nemesis = root }
+				this = { has_relation_grudge = root }
+			}
+			execute_prisoner_effect ?= {
+				VICTIM ?= prev
+				EXECUTIONER = root
+			}
+		}
+		add_dread = 30
+		add_stress = major_stress_impact_loss
+		root.dynasty = { add_dynasty_prestige = 500 }
+	}
+	after = {
+		if = { 
+			limit = { exists = title:e_thon_an_kharlokh.holder }
+			trigger_event = {
+				id = seregul.0416
+				days = { 15 30 }
+			}
+		}
+	}
+}
+
+seregul.0415 = { # War over - Seregul defeated!
+	content_source = realms_dlc
+	type = character_event
+	theme = war
+	title = seregul.0415.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					root != title:k_pel.holder
+					global_var:seregul_exposed = yes
+				}
+				desc = seregul.0415.desc.a
+			}
+			triggered_desc = {
+				trigger = { root = title:k_pel.holder }
+				desc = seregul.0415.desc.b
+			}
+			desc = seregul.0415.desc.c
+		}
+	}
+	
+	left_portrait = {
+		character = title:d_balan_lai_leader.holder
+		animation = celebrate_sword
+	}
+	right_portrait = {
+		character = title:k_pel.holder
+		animation = prisondungeon
+	}
+
+	option = {
+		trigger = { root != title:k_pel.holder }
+		name = seregul.0415.a
+		root = {
+			execute_prisoner_effect = {
+				VICTIM = title:d_pel.holder
+				EXECUTIONER = root
+			}
+		}
+		add_prestige = massive_prestige_gain
+	}
+	option = {
+		trigger = { root = title:k_pel.holder }
+		name = seregul.0415.b
+		root.dynasty = { add_dynasty_prestige = major_prestige_loss }
+		show_as_tooltip = {
+			title:d_balan_lai_leader.holder = {
+				execute_prisoner_effect = {
+					VICTIM = root
+					EXECUTIONER = title:d_balan_lai_leader.holder
+				}
+			}
+		}
+	}
+}
+
+seregul.0416 = { # Stormhost's demands
+	content_source = realms_dlc
+	type = character_event
+	theme = war
+	title = seregul.0416.t
+	desc = {
+		triggered_desc = {
+			trigger = { global_var:stormhost_helped = yes }
+			desc = seregul.0416.desc.a
+		}
+		desc = seregul.0416.desc.b
+	}
+	
+	left_portrait = {
+		character = title:k_pel.holder
+		animation = shock
+	}
+	right_portrait = {
+		character = title:e_thon_an_kharlokh.holder
+		animation = schadenfreude
+	}
+
+	option = { # Accept (tributary)
+		trigger = { NOT = { global_var:stormhost_helped = yes } }
+		name = seregul.0416.a
+		start_tributary = {
+			contract_group = tributary_subjugated
+			suzerain = title:e_thon_an_kharlokh.holder
+		}
+	}
+	option = { # Accept (vassalization)
+		trigger = { global_var:stormhost_helped = yes }
+		name = seregul.0416.b
+
+		create_title_and_vassal_change = {
+			type = swear_fealty
+			save_scope_as = change
+			add_claim_on_loss = no
+		}
+		change_liege = {
+			liege = title:e_thon_an_kharlokh.holder
+			change = scope:change
+		}
+		resolve_title_and_vassal_change = scope:change
+
+		create_title_and_vassal_change = {
+			type = granted
+			save_scope_as = change2
+			add_claim_on_loss = no
+		}
+		title:k_kharadune = {
+			change_title_holder_include_vassals = {
+				holder = title:e_thon_an_kharlokh.holder
+				change = scope:change2
+			}
+		}
+		resolve_title_and_vassal_change = scope:change2
+	}
+	option = { # This is absurd, let them come!
+		name = seregul.0416.c
+		title:e_thon_an_kharlokh.holder = {
+			start_war = {
+				casus_belli = vassalization_cb
+				target = root
+			}
+		}
 	}
 }

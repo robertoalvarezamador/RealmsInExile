@@ -6522,11 +6522,11 @@ invade_bellakar_cb = {
 			scope:mardat = {trigger_event = ray_story.0212}
 		}
 		if = {
-			limit = { title:e_bellakar = { has_variable = defensive_allies } }
+			limit = { global_var:bellakar_defensive_allies = yes }
 			title:d_balan_lai_leader.holder.confederation = { every_confederation_member = { trigger_event = seregul.0314 } }
 		}
 		if = {
-			limit = { title:k_an_balkumagan = { has_variable = rallied_to_war } }
+			limit = { global_var:ab_rallied_to_war = yes }
 			title:k_an_balkumagan.holder = { trigger_event = seregul.0315 }
 		}
 		if = {
@@ -16133,7 +16133,6 @@ seregul_invasion_cb = {
 	}
 
 	target_titles = all
-	target_title_tier = kingdom
 	target_de_jure_regions_above = yes
 	white_peace_possible = no
 
@@ -16212,7 +16211,7 @@ seregul_invasion_cb = {
 
 		every_in_list = {
 			list = target_titles
-			any_this_title_or_de_jure_above = {
+			every_in_de_jure_hierarchy = {
 				limit = { is_in_list = target_titles }
 				change_title_holder_include_vassals = {
 					holder = scope:attacker
@@ -16233,6 +16232,17 @@ seregul_invasion_cb = {
 					}
 				}
 			}
+		}
+
+		resolve_title_and_vassal_change = scope:change
+
+		create_title_and_vassal_change = {
+			type = swear_fealty
+			save_scope_as = change2
+			add_claim_on_loss = no
+		}
+
+		scope:war = {
 			every_war_defender = {
 				limit = { 
 					is_independent_ruler = yes 
@@ -16242,31 +16252,54 @@ seregul_invasion_cb = {
 						}
 					}
 				}
-				custom = invasion_vassal_transfer_tt
 				change_liege = {
 					liege = scope:attacker
-					change = scope:change
+					change = scope:change2
 				}
 			}
 		}
 
-		hidden_effect = {
-			setup_invasion_cb = {
-				titles = target_titles
-				attacker = scope:attacker
-				defender = scope:defender
-				change = scope:change
-				take_occupied = yes
+		resolve_title_and_vassal_change = scope:change2
+
+		custom_tooltip = {
+			text = become_leader_balan_lai
+			struggle:thani_hazad_struggle = {
+				random_involved_ruler = {
+					limit = { is_confederation_member = yes }
+					this.confederation = {
+						add_confederation_member = title:k_pel.holder
+					}
+				}
 			}
 		}
 
-		resolve_title_and_vassal_change = scope:change
+		scope:attacker = {
+			trigger_event = seregul.0414
+		}
+		scope:war = {
+			every_war_defender = {
+				limit = {
+					OR = {
+						this = title:d_balan_lai_leader.holder
+						this = { has_relation_rival = scope:attacker }
+						this = { has_relation_nemesis = scope:attacker }
+						this = { has_relation_grudge = scope:attacker }
+					}
+				}
+				scope:attacker = {
+					imprison = {
+						target ?= prev
+						type = dungeon
+					}
+				}
+			}
+		}
 
 		# Attacker gets Prestige Experience, Defender loses Prestige, all other participants gain Prestige based on their war contribution.
 		modify_all_participants_fame_values = {
 			WINNER = scope:attacker
 			LOSER = scope:defender
-			FAME_BASE = scope:cb_prestige_factor # Set by 'setup_invasion_cb'
+			FAME_BASE = massive_prestige_value
 			IS_RELIGIOUS_WAR = no
 			WINNER_FAME_SCALE = 10
 			LOSER_FAME_SCALE = -10
@@ -16322,20 +16355,12 @@ seregul_invasion_cb = {
 				multiply = -1.0
 			}
 		}
-		
-		setup_invasion_cb = {
-			titles = target_titles
-			attacker = scope:attacker
-			defender = scope:defender
-			claimant = scope:claimant
-			victory = no
-		}
 
 		# Attacker loses Prestige, all other war participants gain Prestige (Defender gains full prestige, all allies on both sides gain based on war contribution).
 		modify_all_participants_fame_values = {
 			WINNER = scope:defender
 			LOSER = scope:attacker
-			FAME_BASE = scope:cb_prestige_factor # Set by 'setup_claim_cb'
+			FAME_BASE = massive_prestige_value
 			IS_RELIGIOUS_WAR = no
 			WINNER_FAME_SCALE = scale_10_war_defender_win
 			LOSER_FAME_SCALE = -10
@@ -16349,5 +16374,16 @@ seregul_invasion_cb = {
 			save_temporary_scope_as = loser
 		}
 		on_lost_aggression_war_discontent_loss = yes
+
+		scope:attacker = {
+			trigger_event = seregul.0415
+		}
+		scope:defender = {
+			trigger_event = seregul.0415
+			imprison = {
+				target = scope:attacker
+				type = dungeon
+			}
+		}
 	}
 }
