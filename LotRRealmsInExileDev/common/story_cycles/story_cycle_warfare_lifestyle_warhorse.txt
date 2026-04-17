@@ -21,6 +21,42 @@
 				name = warhorse_modifier_level
 				value = 0
 			}
+			if = { #Snowmane - Théoden's horse
+				limit = { has_character_flag = theoden_king }
+				scope:story = {
+					set_variable = {#Snowmane
+						name = story_cycle_horse_name
+						value = flag:snowmane
+					}
+				}
+			}
+			if = { #Ashere - Héra's horse
+				limit = { this = character:lineofeorl15 }
+				scope:story = {
+					set_variable = {#Ashere
+						name = story_cycle_horse_name
+						value = flag:ashere
+					}
+				}
+			}
+			if = { #Thunar - Helm's horse
+				limit = { this = character:lineofeorl11 }
+				scope:story = {
+					set_variable = {#Thunar
+						name = story_cycle_horse_name
+						value = flag:thunar
+					}
+				}
+			}
+			if = { #Asfaloth - Glorfindel's horse
+				limit = { this = character:lineofeorl11 }
+				scope:story = {
+					set_variable = {#Asfaloth
+							name = story_cycle_horse_name
+							value = flag:bucephalus #Reflavoured to Asfaloth
+						}
+				}
+			}
 		}
 		if = {
 			limit = {
@@ -51,99 +87,6 @@
 		end_story = yes
 	}
 
-	effect_group = { # Give the horse a name!
-		days = { 3 7 }
-		chance = 100
-		
-		triggered_effect = { #Snowmane - Théoden's horse
-			trigger = {
-				story_owner = {
-					has_character_flag = theoden_king
-				}
-			}
-			effect = {
-				story_owner = {
-					scope:story= {
-						set_variable = {#Snowmane
-							name = story_cycle_horse_name
-							value = flag:snowmane
-						}
-					}
-				}
-			}
-		}
-		triggered_effect = { #Ashere - Héra's horse
-			trigger = {
-				story_owner = {
-					this = character:lineofeorl15 #Héra
-				}
-			}
-			effect = {
-				story_owner = {
-					scope:story= {
-						set_variable = {#Ashere
-							name = story_cycle_horse_name
-							value = flag:ashere
-						}
-					}
-				}
-			}
-		}
-		triggered_effect = { #Thunar - Helm's horse
-			trigger = {
-				story_owner = {
-					this = character:lineofeorl11 #Helm Hammerhand
-				}
-			}
-			effect = {
-				story_owner = {
-					scope:story= {
-						set_variable = {#Thunar
-							name = story_cycle_horse_name
-							value = flag:thunar
-						}
-					}
-				}
-			}
-		}
-		triggered_effect = { #Asfaloth - Glorfindel's horse
-			trigger = {
-				story_owner = {
-					this = character:lineofglorfindel #Glorfy
-				}
-			}
-			effect = {
-				story_owner = {
-					scope:story= {
-						set_variable = {#Asfaloth
-							name = story_cycle_horse_name
-							value = flag:bucephalus #Reflavoured to Asfaloth
-						}
-					}
-				}
-			}
-		}
-
-		triggered_effect = {
-			trigger = {
-				NOR = {
-					exists = var:story_cycle_horse_name
-					story_owner = {
-						has_character_flag = is_in_naming_event
-					}
-					story_owner = {
-						has_character_flag = theoden_king
-					}			
-				}
-			}
-			effect = {
-				story_owner = {
-					add_character_flag = is_in_naming_event
-					trigger_event = warhorse.0001
-				}
-			}
-		}
-	}
 
 	effect_group = { # Something happens - random events
 		days = { 275 400 }
