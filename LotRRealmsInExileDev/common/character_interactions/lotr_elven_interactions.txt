@@ -1154,3 +1154,84 @@ destroy_holding_interaction = {
 		}
 	}
 }
+
+reclaim_homeland_interaction = {
+	category = interaction_category_diplomacy
+	icon = grant_titles_interaction
+	desc = reclaim_homeland_interaction_desc
+	
+	auto_accept = yes
+
+	is_shown = {
+		scope:actor = {
+			NOT = { this = scope:recipient }
+			faith_is_evil = no
+		}
+		scope:recipient = {
+			is_elf = yes
+			OR = {
+				is_allied_to = scope:actor
+				is_tributary_of = scope:actor
+			}
+			any_claim = {
+				exists = holder 
+				this.holder = { 
+					faith_is_good = no 
+					this != scope:actor
+				}
+			}
+		}	
+	}
+
+	on_accept = {
+		scope:recipient = {
+			save_scope_as = claimant
+			ordered_claim = {
+				order_by = tier
+				limit = {
+					exists = holder
+					any_in_de_jure_hierarchy = {
+						tier = tier_county
+						has_county_modifier = elven_homeland_county_modifier
+					}
+					holder = { faith_is_good = no }
+				}
+				save_scope_as = target
+			}
+		}
+		scope:actor = {
+			start_war = {
+				casus_belli = elven_homelands_claim_cb
+				target = scope:target.holder.top_liege
+				claimant = scope:recipient
+				target_title = scope:target
+			}
+			random_character_war = {
+				limit = { using_cb = elven_homelands_claim_cb }
+				save_scope_as = return_elf_homelands_war
+			}
+			custom_tooltip = {
+				text = elf_joins_the_new_war
+				#Add the claimant if they can join
+				if = {
+					limit = {
+						scope:recipient = { is_ruler = yes }
+					}
+					scope:return_elf_homelands_war = {
+						add_attacker = scope:recipient
+					}
+				}
+			}
+		}
+	}
+
+	ai_will_do = {
+		base = -100
+		modifier = {
+			add = 1000
+			scope:actor = {
+				is_elf = yes
+			}
+		}
+	}
+}
