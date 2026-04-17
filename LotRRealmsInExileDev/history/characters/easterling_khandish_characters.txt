@@ -69,6 +69,8 @@ lineofovatha1 = { # Son of Ovatha
 
     trait = education_martial_3
 
+    trait = physique_good_2
+
     2593.4.15 = {
         birth = yes
     }
@@ -78,6 +80,45 @@ lineofovatha1 = { # Son of Ovatha
     }
 
     2674.6.8 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+lineofovatha1sister = {
+    name = Ovazha
+    female = yes
+
+    dynasty = dynasty_uvatha
+    religion = faith_khandish_sauronic
+    culture = variag
+
+    father = nazgul9
+
+    sexuality = heterosexual
+
+    trait = brave
+    trait = gregarious
+    trait = just
+
+    diplomacy = 4
+    martial = 10
+    stewardship = 1
+    intrigue = 6
+    learning = 10
+    prowess = 10
+
+    trait = education_martial_3
+    trait = shieldmaiden
+    trait = lifestyle_blademaster
+    trait = holy_warrior
+
+    trait = beauty_good_3
+    trait = strong
+
+    2595.1.26 = {
+        birth = yes
+    }
+
+    2674.9.7 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -4802,6 +4843,134 @@ lineofskakali100 = {
 
 
 ### High Vracarath ###
+havrilofkhand = { # Usriven, high priestess of Tumrakhi at T.A. 1349. She is in an active Power Struggle with Yurzal Khalid, a Warlord that recently took control of the Southern part of Lower Khand
+	name = Havril
+	
+	religion = faith_khandish_sauronic			
+	culture = variag
+	female = yes
+	
+	diplomacy = 18
+	martial = 5
+	stewardship = 7
+	intrigue = 6
+	learning = 10
+	
+	trait = trusting
+	trait = zealous
+	trait = just
+
+    trait = education_learning_4
+    
+    trait = reincarnation 
+	trait = lifestyle_mystic
+	
+	5294.3.3 = {						
+		birth = yes	
+	}
+
+	5311.1.1 = {	
+        effect = {					
+		    add_trait_xp = {
+			 	 	trait = lifestyle_mystic
+		  		value = 50
+		  	}
+        }
+	}
+
+	5355.8.12 = {						
+		death = { death_reason = death_murder_known killer = line_khalid1 }  					
+	}						
+}
+usrivenofkhand = { # Usriven, high priestess of Tumrakhi at T.A. 1349. She is in an active Power Struggle with Yurzal Khalid, a Warlord that recently took control of the Southern part of Lower Khand
+	name = Usriven
+	
+	religion = faith_khandish_sauronic			
+	culture = variag
+	female = yes
+	
+	diplomacy = 10
+	martial = 6
+	stewardship = 5
+	intrigue = 8
+	learning = 12
+    prowess = 7
+	
+	trait = vengeful
+	trait = zealous
+	trait = gregarious
+
+    trait = education_learning_4
+    trait = unyielding_defender
+
+	trait = beauty_good_2
+	trait = shrewd
+	trait = lifestyle_mystic
+	
+	5334.3.3 = {						
+		birth = yes					
+	}
+
+	5341.1.1 = {						
+		    add_trait_xp = {
+			 	 	trait = lifestyle_mystic
+		  		value = 50
+		  	}
+            effect = {
+            add_trait_xp = {
+                trait = unyielding_defender
+                value = 34
+            }
+        }
+	}
+
+    5355.8.12 = { # Khudriag Yurzal murdered the previous High Vracarath after having used her to legitimize her conquests. He considered her a threat to his rule and an obstacle to his ambitions.			
+        effect = { 
+			set_relation_rival = { reason = rival_murderer target = character:line_khalid1 }
+		}					
+	}	
+
+	5400.6.3 = {						
+		death = { death_reason = death_natural_causes }  					
+	}						
+}
+hargraiofkhand = { # Hargrai, high priestess of Sauron at T.A. 2754. She opposed the campaign of Ovatha VIII.
+	name = Hargrai
+	
+	religion = faith_khandish_sauronic			
+	culture = variag
+	female = yes
+	
+	diplomacy = 8
+	martial = 4
+	stewardship = 8
+	intrigue = 6
+	learning = 12
+	
+	trait = education_learning_4
+	trait = just
+	trait = zealous
+	trait = content
+	trait = shrewd
+	trait = intellect_good_2
+	trait = lifestyle_mystic
+	
+	6729.1.16 = {						
+		birth = yes					
+	}
+
+	6749.1.16 = {						
+		    add_trait_xp = {
+			 	 	trait = lifestyle_mystic
+		  		value = 50
+		  	}
+	}
+
+	6814.12.24 = {						
+		death = { death_reason = death_natural_causes }  					
+	}						
+}
+
 vronkhaliofkhand = { # Vronkhali, high priestess of Sauron at T.A. 3000. A rumored sorceress, she is known as a fiery and convicted speaker, one admired and loved by the faithful
 	name = Vronkhali
 	
@@ -4814,18 +4983,29 @@ vronkhaliofkhand = { # Vronkhali, high priestess of Sauron at T.A. 3000. A rumor
 	stewardship = 8
 	intrigue = 9
 	learning = 16
+    prowess = 4
 	
 	trait = education_learning_4
 	trait = lustful
 	trait = zealous
 	trait = gregarious
+
 	trait = strong
 	trait = beauty_good_3
+    trait = witch
+    trait = lifestyle_mystic
 	#trait = sorcerer_1
 	
 	6997.3.12 = {						
 		birth = yes					
 	}
+
+    7032.1.1 = {
+        add_trait_xp = {
+			 	 	trait = lifestyle_mystic
+		  		value = 50
+		  	}
+    }
 
 	7084.1.1 = {						
 		death = { death_reason = death_natural_causes }  					
@@ -11613,291 +11793,6 @@ line_khazdakid14 = {
     }
 }
 
-### Khalid Dynasty
-# Ruled Lower Khand for a time, put them around the time of the rise of angmar so we have something in khand at all -juke
-
-line_khalid1 = {
-    #name = Tarkha_a_n
-	name = Yurzal
-
-    dynasty = dynasty_khalid
-    religion = faith_khandish_sauronic
-    culture = variag
-
-    trait = honest
-    trait = humble
-    trait = fickle
-	trait = education_martial_4
-	trait = physique_good_3
-	trait = reincarnation
-
-    5318.1.15 = {
-        birth = yes
-		effect = {
-			set_variable = {
-				name = reincarnation_of
-				value = character:khandwarlord2
-			}
-		}
-    }
-
-    5334.10.4 = {
-        add_spouse = line_khalid2
-    }
-
-    5389.4.14 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
-
-line_khalid2 = {
-    name = Baltarid
-    female = yes
-
-    religion = faith_khandish_sauronic
-    culture = variag
-
-    trait = brave
-    trait = temperate
-    trait = trusting
-	trait = education_martial_3
-	trait = physique_good_1
-
-    5317.4.20 = {
-        birth = yes
-    }
-
-    5385.8.3 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
-
-line_khalid3 = {
-    name = Ari_i_g
-
-    dynasty = dynasty_khalid
-    religion = faith_khandish_sauronic
-    culture = variag
-
-    father = line_khalid1
-    mother = line_khalid2
-
-    trait = zealous
-    trait = gluttonous
-    trait = vengeful
-	trait = education_martial_2
-	trait = physique_good_1
-
-    5343.11.27 = {
-        birth = yes
-    }
-
-    5373.4.26 = {
-        add_spouse = line_khalid4
-    }
-
-    5406.7.4 = {
-        death = { death_reason = death_battle }
-    }
-}
-
-line_khalid4 = {
-    name = Nounith
-    female = yes
-
-    religion = faith_khandish_sauronic
-    culture = variag
-
-    trait = craven
-    trait = callous
-    trait = forgiving
-
-    5345.7.20 = {
-        birth = yes
-    }
-
-    5409.1.4 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
-
-line_khalid5 = {
-    name = Karm
-
-    dynasty = dynasty_khalid
-    religion = faith_khandish_sauronic
-    culture = variag
-
-    father = line_khalid3
-    mother = line_khalid4
-
-    trait = rowdy
-	trait = education_martial_2
-	trait = lifestyle_blademaster
-	
-
-    5377.5.1 = {
-        birth = yes
-    }
-
-    5393.5.1 = {
-        trait = craven
-        trait = humble
-        trait = gregarious
-    }
-
-    5404.11.10 = {
-        add_spouse = line_khalid6
-    }
-
-    5420.6.24 = {
-        trait = black_breath
-        death = { death_reason = death_duel killer = nazgul9 }
-    }
-}
-
-line_khalid6 = {
-    name = Uvangi
-    female = yes
-
-    religion = faith_khandish_sauronic
-    culture = variag
-
-    trait = education_stewardship_2
-
-    5379.7.12 = {
-        birth = yes
-    }
-
-    5395.7.12 = {
-        trait = just
-        trait = lazy
-        trait = paranoid
-    }
-
-    5445.8.11 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
-
-line_khalid7 = {
-    name = Vastaph
-
-    dynasty = dynasty_khalid
-    religion = faith_khandish_sauronic
-    culture = variag
-
-    father = line_khalid5
-    mother = line_khalid6
-
-    trait = sadistic
-    trait = cynical
-    trait = ambitious
-
-    5418.7.23 = {
-        birth = yes
-    }
-
-    5444.9.6 = {
-        add_spouse = line_khalid8
-    }
-
-    5498.4.5 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
-
-line_khalid8 = {
-    name = Sakugi
-    female = yes
-
-    religion = faith_khandish_sauronic
-    culture = variag
-
-    trait = diligent
-    trait = honest
-    trait = wrathful
-
-    5418.8.18 = {
-        birth = yes
-    }
-
-    5489.10.13 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
-
-line_khalid9 = {
-    name = U_U_rig
-
-    dynasty = dynasty_khalid
-    religion = faith_khandish_sauronic
-    culture = variag
-
-    father = line_khalid7
-    mother = line_khalid8
-
-    trait = brave
-    trait = humble
-    trait = wrathful
-
-    5451.11.4 = {
-        birth = yes
-    }
-
-    5467.10.11 = {
-        add_spouse = line_khalid10
-    }
-
-    5509.1.1 = {
-        death = { death_reason = death_attacked }
-    }
-}
-
-line_khalid10 = {
-    name = Kongrai
-    female = yes
-
-    religion = faith_khandish_sauronic
-    culture = variag
-
-    trait = lazy
-    trait = craven
-    trait = fickle
-
-    5449.5.15 = {
-        birth = yes
-    }
-
-    5534.11.9 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
-
-line_khalid11 = {
-    name = Duranir
-    female = yes
-
-    dynasty = dynasty_khalid
-    religion = faith_khandish_sauronic
-    culture = variag
-
-    father = line_khalid7
-    mother = line_khalid8
-
-    trait = callous
-    trait = generous
-    trait = lazy
-
-    5453.9.21 = {
-        birth = yes
-    }
-
-    5514.2.27 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
-
 # Nikathid Dynasty
 
 line_nikathid1 = {
@@ -12445,327 +12340,866 @@ khandwarlord2 = { # Yurzal, variag warlord famous for the Battle of the Weeping 
         death = { death_reason = death_battle }
     }
 }
+### Rise of Angmar Start Date ###
 
-linenaran1 = {
-    name = Nazrog
+### Khalid Dynasty
+# Ruled Lower Khand for a time, put them around the time of the rise of angmar so we have something in khand at all -juke
+# Ruler of the Lower half of Lower Khand. He proclaimed to be the reincarnation of Orodriag Yurzal of the Middle Army who conquered Central Khand like 200 years prior, in active power dispute with the High Vracarath
+line_khalid1 = {
+    #name = Tarkha_a_n
+	name = Yurzal
 
-    dynasty = dynasty_naran
+    dynasty = dynasty_khalid
     religion = faith_khandish_sauronic
     culture = variag
 
-    sexuality = heterosexual
-
-    trait = humble
-    trait = fickle
-    trait = gluttonous
-
     diplomacy = 5
-    martial = 7
-    stewardship = 5
-    intrigue = 2
-    learning = 4
-    prowess = 7
+    martial = 8
+    stewardship = 4
+    intrigue = 6
+    learning = 1
+    prowess = 10
+    
+    trait = ambitious
+    trait = cynical
+    trait = wrathful
 
-    trait = education_martial_3
+	trait = education_martial_4
+    trait = flexible_leader
+    trait = military_engineer
 
-    5300.7.4 = {
+	trait = physique_good_3
+	trait = reincarnation
+    trait = murderer
+
+    5318.1.15 = {
         birth = yes
+		effect = {
+			set_variable = {
+				name = reincarnation_of
+				value = character:khandwarlord2
+			}
+		}
     }
 
-    5324.1.21 = {
-        add_spouse = linenaran2
+    5334.10.4 = {
+        add_spouse = line_khalid2
+        effect = {
+            add_trait_xp = {
+                trait = military_engineer
+                value = 34
+            }
+        }
+        effect = {
+            add_trait_xp = {
+                trait = flexible_leader
+                value = 67
+            }
+        }
     }
 
-    5372.5.15 = {
-        death = { death_reason = death_natural_causes }
+    5389.4.14 = {
+        death = { death_reason = death_battle killer = usrivenofkhand }
     }
 }
 
-linenaran2 = {
-    name = Valatrai
+line_khalid2 = {
+    name = Baltarid
     female = yes
 
     religion = faith_khandish_sauronic
     culture = variag
 
-    sexuality = heterosexual
+    trait = brave
+    trait = temperate
+    trait = trusting
+	trait = education_martial_3
+	trait = physique_good_1
+
+    5317.4.20 = {
+        birth = yes
+    }
+
+    5385.8.3 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+line_khalid3 = {
+    name = Ari_i_g
+
+    dynasty = dynasty_khalid
+    religion = faith_khandish_sauronic
+    culture = variag
+
+    father = line_khalid1
+    mother = line_khalid2
+
+    trait = zealous
+    trait = gluttonous
+    trait = vengeful
+	trait = education_martial_2
+	trait = physique_good_1
+
+    5343.11.27 = {
+        birth = yes
+    }
+
+    5373.4.26 = {
+        add_spouse = line_khalid4
+    }
+
+    5406.7.4 = {
+        death = { death_reason = death_battle }
+    }
+}
+
+line_khalid4 = {
+    name = Nounith
+    female = yes
+
+    religion = faith_khandish_sauronic
+    culture = variag
 
     trait = craven
     trait = callous
     trait = forgiving
 
-    diplomacy = 4
-    martial = 6
-    stewardship = 1
-    intrigue = 6
-    learning = 4
-    prowess = 4
-
-    trait = education_martial_3
-
-    5307.2.28 = {
+    5345.7.20 = {
         birth = yes
     }
 
-    5386.7.23 = {
+    5409.1.4 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-linenaran3 = {
-    name = Anzhar
+line_khalid5 = {
+    name = Karm
 
-    dynasty = dynasty_naran
+    dynasty = dynasty_khalid
     religion = faith_khandish_sauronic
     culture = variag
 
-    father = linenaran1
-    mother = linenaran2
+    father = line_khalid3
+    mother = line_khalid4
 
-    sexuality = heterosexual
+    trait = rowdy
+	trait = education_martial_2
+	trait = lifestyle_blademaster
+	
 
-    trait = paranoid
-    trait = humble
-    trait = sadistic
-
-    diplomacy = 3
-    martial = 6
-    stewardship = 9
-    intrigue = 4
-    learning = 4
-    prowess = 3
-
-    trait = education_stewardship_4
-
-    5339.10.10 = {
+    5377.5.1 = {
         birth = yes
     }
 
-    5356.4.23 = {
-        add_spouse = linenaran4
+    5393.5.1 = {
+        trait = craven
+        trait = humble
+        trait = gregarious
     }
 
-    5400.4.24 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
-
-linenaran3brother = {
-    name = Khioni_i_d
-
-    dynasty = dynasty_naran
-    religion = faith_khandish_sauronic
-    culture = variag
-
-    father = linenaran1
-    mother = linenaran2
-
-    sexuality = heterosexual
-
-    trait = diligent
-    trait = deceitful
-    trait = cynical
-
-    diplomacy = 3
-    martial = 6
-    stewardship = 9
-    intrigue = 4
-    learning = 4
-    prowess = 3
-
-    trait = education_intrigue_4
-
-    5345.10.10 = {
-        birth = yes
+    5404.11.10 = {
+        add_spouse = line_khalid6
     }
 
-    5387.4.24 = {
-        death = { death_reason = death_execution }
+    5420.6.24 = {
+        trait = black_breath
+        death = { death_reason = death_duel killer = nazgul9 }
     }
 }
 
-linenaran4 = {
-    name = Azzan
+line_khalid6 = {
+    name = Uvangi
     female = yes
 
     religion = faith_khandish_sauronic
     culture = variag
 
-    sexuality = heterosexual
-
-    trait = wrathful
-    trait = gluttonous
-    trait = lazy
-
-    diplomacy = 1
-    martial = 4
-    stewardship = 4
-    intrigue = 4
-    learning = 8
-    prowess = 9
-
-    trait = education_learning_2
-
-    5339.6.17 = {
-        birth = yes
-    }
-
-    5385.7.15 = {
-        death = { death_reason = death_cancer }
-    }
-}
-
-linenaran5 = {
-    name = Daio
-
-    dynasty = dynasty_naran
-    religion = faith_khandish_sauronic
-    culture = variag
-
-    father = linenaran3
-    mother = linenaran4
-
-    sexuality = heterosexual
-
-    trait = generous
-    trait = patient
-    trait = stubborn
-
-    diplomacy = 3
-    martial = 3
-    stewardship = 5
-    intrigue = 2
-    learning = 4
-    prowess = 8
-
     trait = education_stewardship_2
 
-    5359.12.5 = {
+    5379.7.12 = {
         birth = yes
     }
 
-    5392.7.1 = {
-        add_spouse = linenaran6
+    5395.7.12 = {
+        trait = just
+        trait = lazy
+        trait = paranoid
     }
 
-    5418.2.19 = {
-        death = { death_reason = death_smallpox }
+    5445.8.11 = {
+        death = { death_reason = death_natural_causes }
     }
 }
 
-linenaran5brother = {
-    name = Kashak
+line_khalid7 = {
+    name = Vastaph
 
-    dynasty = dynasty_naran
+    dynasty = dynasty_khalid
     religion = faith_khandish_sauronic
     culture = variag
 
-    father = linenaran3
-    mother = linenaran4
+    father = line_khalid5
+    mother = line_khalid6
+
+    trait = sadistic
+    trait = cynical
+    trait = ambitious
+
+    5418.7.23 = {
+        birth = yes
+    }
+
+    5444.9.6 = {
+        add_spouse = line_khalid8
+    }
+
+    5498.4.5 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+line_khalid8 = {
+    name = Sakugi
+    female = yes
+
+    religion = faith_khandish_sauronic
+    culture = variag
+
+    trait = diligent
+    trait = honest
+    trait = wrathful
+
+    5418.8.18 = {
+        birth = yes
+    }
+
+    5489.10.13 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+line_khalid9 = {
+    name = U_U_rig
+
+    dynasty = dynasty_khalid
+    religion = faith_khandish_sauronic
+    culture = variag
+
+    father = line_khalid7
+    mother = line_khalid8
+
+    trait = brave
+    trait = humble
+    trait = wrathful
+
+    5451.11.4 = {
+        birth = yes
+    }
+
+    5467.10.11 = {
+        add_spouse = line_khalid10
+    }
+
+    5509.1.1 = {
+        death = { death_reason = death_attacked }
+    }
+}
+
+line_khalid10 = {
+    name = Kongrai
+    female = yes
+
+    religion = faith_khandish_sauronic
+    culture = variag
+
+    trait = lazy
+    trait = craven
+    trait = fickle
+
+    5449.5.15 = {
+        birth = yes
+    }
+
+    5534.11.9 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+line_khalid11 = {
+    name = Duranir
+    female = yes
+
+    dynasty = dynasty_khalid
+    religion = faith_khandish_sauronic
+    culture = variag
+
+    father = line_khalid7
+    mother = line_khalid8
+
+    trait = callous
+    trait = generous
+    trait = lazy
+
+    5453.9.21 = {
+        birth = yes
+    }
+
+    5514.2.27 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+### Aukhelid Dynasty ### 
+
+lineaukhelid1 = {
+    name = U_U_rpov
+
+    #dynasty = dynasty_aukhelid
+    religion = faith_khandish_sauronic
+    culture = variag
 
     sexuality = heterosexual
 
-    trait = wrathful
-    trait = patient
-    trait = stubborn
+    trait = diligent
+    trait = deceitful
+    trait = just
 
-    diplomacy = 3
-    martial = 8
-    stewardship = 5
-    intrigue = 2
-    learning = 4
+    diplomacy = 8
+    martial = 5
+    stewardship = 7
+    intrigue = 8
+    learning = 6
     prowess = 8
 
     trait = education_martial_4
+    trait = cavalry_leader
+    trait = tourney_participant
 
-    trait = unyielding_defender
 
-    5364.12.5 = {
+    5351.11.27 = {
         birth = yes
+    }
+
+     5373.2.23 = {
+        #add_spouse = ?
         effect = {
+            add_character_flag = no_auto_family
             add_trait_xp = {
-                trait = unyielding_defender
-                value = 33
+                trait = tourney_participant
+                track = bow
+                value = 100
+            }
+            add_trait_xp = {
+                trait = tourney_participant
+                track = horse
+                value = 34
+            }
+            add_trait_xp = {
+                trait = cavalry_leader
+                value = 34
             }
         }
     }
 
-    5383.6.19 = {
+    5399.2.12 = {
         death = { death_reason = death_battle }
     }
 }
 
-linenaran6 = {
-    name = Brodgi
+### Buksorid Dynasty ###
+
+linebuksorid1 = {
+    name = Tulrok
+
+    dynasty = dynasty_buksorid
+    religion = faith_khandish_sauronic
+    culture = variag
+
+    sexuality = heterosexual
+
+    trait = lazy
+    trait = arbitrary
+    trait = generous
+
+    diplomacy = 3
+    martial = 7
+    stewardship = 2
+    intrigue = 5
+    learning = 5
+    prowess = 5
+
+    trait = education_martial_3
+
+    5300.2.15 = {
+        birth = yes
+    }
+
+    5328.8.11 = {
+        add_spouse = linebuksorid2
+    }
+
+    5368.2.11 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebuksorid2 = {
+    name = Baluril
     female = yes
 
     religion = faith_khandish_sauronic
     culture = variag
+
+    sexuality = heterosexual
+
+    trait = gluttonous
+    trait = compassionate
+    trait = fickle
+
+    diplomacy = 3
+    martial = 9
+    stewardship = 3
+    intrigue = 5
+    learning = 3
+    prowess = 4
+
+    trait = education_martial_4
+
+    5311.12.11 = {
+        birth = yes
+    }
+
+    5380.9.8 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebuksorid3 = {
+    name = O_O_rig
+
+    dynasty = dynasty_buksorid
+    religion = faith_khandish_sauronic
+    culture = variag
+
+    father = linebuksorid1
+    mother = linebuksorid2
+
+    sexuality = heterosexual
+
+    trait = wrathful
+    trait = brave
+    trait = zealous
+
+    trait = organizer
+
+    trait = physique_good_2
+
+    diplomacy = 3
+    martial = 9
+    stewardship = 4
+    intrigue = 6
+    learning = 4
+    prowess = 8
+
+    trait = education_martial_4
+
+    5345.4.15 = {
+        birth = yes
+        effect = {
+			add_trait_xp = {
+				trait = organizer
+				value = 67
+			}
+		}	
+    }
+
+    5367.2.28 = {
+        add_spouse = linebuksorid4
+    }
+
+    5382.1.1 = {
+        effect = {
+			set_relation_rival = { reason = rival_historical target = character:linenaran3 }
+		}
+    }
+
+    5409.9.11 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebuksorid3brother1 = {
+    name = Ari_i_g
+
+    dynasty = dynasty_buksorid
+    religion = faith_khandish_sauronic
+    culture = variag
+
+    father = linebuksorid1
+    mother = linebuksorid2
+
+    sexuality = heterosexual
+
+    trait = trusting
+    trait = brave
+    trait = zealous
+
+    trait = aggressive_attacker
+
+    trait = strong
+
+    diplomacy = 3
+    martial = 9
+    stewardship = 4
+    intrigue = 6
+    learning = 4
+    prowess = 7
+
+    trait = education_martial_3
+
+    5350.4.15 = {
+        birth = yes
+        effect = {
+			add_trait_xp = {
+				trait = aggressive_attacker
+				value = 33
+			}
+		}	
+    }
+
+    5370.1.1 = {
+        add_spouse = lineaskulid3twin
+    }
+
+    5415.9.11 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebuksorid3brotherb1 = {
+    name = O_O_zad
+
+    dynasty = dynasty_buksorid
+    religion = faith_khandish_sauronic
+    culture = variag
+
+    father = linebuksorid1
+    mother = linebuksorid2
+
+    sexuality = heterosexual
+
+    trait = diligent
+    trait = brave
+    trait = just
+
+    trait = flexible_leader
+
+    trait = strong
+
+    diplomacy = 5
+    martial = 2
+    stewardship = 8
+    intrigue = 6
+    learning = 4
+    prowess = 7
+
+    trait = education_stewardship_2
+
+    5348.2.5 = {
+        birth = yes
+        effect = {
+			add_trait_xp = {
+				trait = flexible_leader
+				value = 33
+			}
+		}	
+    }
+
+    5413.9.11 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebuksorid4 = {
+    name = Solini
+    female = yes
+
+    religion = faith_khandish_sauronic
+    culture = variag
+
+    sexuality = heterosexual
+
+    trait = temperate
+    trait = calm
+    trait = lustful
+
+    diplomacy = 2
+    martial = 2
+    stewardship = 4
+    intrigue = 9
+    learning = 3
+    prowess = 4
+
+    trait = education_intrigue_4
+
+    5338.12.8 = {
+        birth = yes
+    }
+
+    5398.6.14 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebuksorid5 = {
+    name = Olriag
+
+    dynasty = dynasty_buksorid
+    religion = faith_khandish_sauronic
+    culture = variag
+
+    father = linebuksorid3
+    mother = linebuksorid4
+
+    sexuality = heterosexual
+
+    trait = chaste
+    trait = callous
+    trait = paranoid
+
+    diplomacy = 10
+    martial = 4
+    stewardship = 5
+    intrigue = 6
+    learning = 8
+    prowess = 5
+
+    trait = education_diplomacy_1
+
+    5373.2.21 = {
+        birth = yes
+    }
+
+    5407.7.3 = {
+        add_spouse = linebuksorid6
+    }
+
+    5417.9.23 = {
+        death = { death_reason = death_vanished  }
+    }
+}
+
+linebuksorid6 = {
+    name = Mionan
+    female = yes
+
+    religion = faith_khandish_sauronic
+    culture = variag
+
+    sexuality = heterosexual
+
+    diplomacy = 7
+    martial = 5
+    stewardship = 8
+    intrigue = 6
+    learning = 4
+    prowess = 6
+
+    trait = education_stewardship_3
+
+    5375.7.20 = {
+        birth = yes
+    }
+    5400.1.1= {
+        add_trait = arrogant
+        add_trait = forgiving
+        add_trait = honest
+    }
+    5460.2.18 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebuksorid7 = {
+    name = Verakh
+
+    dynasty = dynasty_buksorid
+    religion = faith_khandish_sauronic
+    culture = variag
+
+    father = linebuksorid5
+    mother = linebuksorid6
+
+    sexuality = heterosexual
+
+    trait = generous
+    trait = forgiving
+    trait = just
+
+    diplomacy = 4
+    martial = 3
+    stewardship = 8
+    intrigue = 4
+    learning = 1
+    prowess = 7
+
+    trait = education_stewardship_3
+
+    5414.4.9 = {
+        birth = yes
+    }
+
+    5444.10.20 = {
+        add_spouse = linebuksorid8
+    }
+
+    5488.1.13 = {
+        death = { death_reason = death_battle }
+    }
+}
+
+linebuksorid8 = {
+    name = Luthruth
+    female = yes
+
+    religion = faith_khandish_sauronic
+    culture = variag
+
+    sexuality = heterosexual
+
+    trait = sadistic
+    trait = lazy
+    trait = gregarious
+
+    diplomacy = 7
+    martial = 8
+    stewardship = 4
+    intrigue = 7
+    learning = 4
+    prowess = 5
+
+    trait = education_martial_4
+
+    5413.10.20 = {
+        birth = yes
+    }
+
+    5497.10.22 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebuksorid9 = {
+    name = Irbo
+
+    dynasty = dynasty_buksorid
+    religion = faith_khandish_sauronic
+    culture = variag
+
+    father = linebuksorid7
+    mother = linebuksorid8
+
+    sexuality = heterosexual
+
+    trait = gluttonous
+    trait = arbitrary
+    trait = cynical
+
+    diplomacy = 6
+    martial = 7
+    stewardship = 4
+    intrigue = 6
+    learning = 4
+    prowess = 3
+
+    trait = education_martial_2
+
+    5444.8.1 = {
+        birth = yes
+    }
+
+    5467.6.4 = {
+        add_spouse = linebuksorid10
+    }
+
+    5522.7.10 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebuksorid10 = {
+    name = Vi_i_kh
+    female = yes
+
+    religion = faith_khandish_sauronic
+    culture = variag
+
+    sexuality = heterosexual
+
+    trait = vengeful
+    trait = callous
+    trait = shy
+
+    diplomacy = 9
+    martial = 5
+    stewardship = 6
+    intrigue = 4
+    learning = 2
+    prowess = 7
+
+    trait = education_diplomacy_3
+
+    5444.3.5 = {
+        birth = yes
+    }
+
+    5508.2.26 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebuksorid11 = {
+    name = Strogush
+
+    dynasty = dynasty_buksorid
+    religion = faith_khandish_sauronic
+    culture = variag
+
+    father = linebuksorid9
+    mother = linebuksorid10
 
     sexuality = heterosexual
 
     trait = compassionate
-    trait = just
-    trait = arrogant
-
-    diplomacy = 4
-    martial = 3
-    stewardship = 4
-    intrigue = 6
-    learning = 7
-    prowess = 7
-
-    trait = education_learning_1
-
-    5362.7.8 = {
-        birth = yes
-    }
-
-    5440.4.16 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
-
-linenaran7 = {
-    name = Akul
-
-    dynasty = dynasty_naran
-    religion = faith_khandish_sauronic
-    culture = variag
-
-    father = linenaran5
-    mother = linenaran6
-
-    sexuality = heterosexual
-
-    trait = arbitrary
-    trait = shy
-    trait = forgiving
+    trait = craven
+    trait = trusting
 
     diplomacy = 3
     martial = 2
-    stewardship = 3
-    intrigue = 9
-    learning = 1
+    stewardship = 7
+    intrigue = 10
+    learning = 3
     prowess = 5
 
     trait = education_intrigue_2
 
-    5401.3.16 = {
+    5472.10.6 = {
         birth = yes
     }
 
-    5429.2.3 = {
-        add_spouse = linenaran8
+    5489.5.7 = {
+        add_spouse = linebuksorid12
     }
 
-    5469.12.6 = {
+    5553.12.25 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-linenaran8 = {
-    name = Yurzavet
+linebuksorid12 = {
+    name = Valshad
     female = yes
 
     religion = faith_khandish_sauronic
@@ -12773,452 +13207,99 @@ linenaran8 = {
 
     sexuality = heterosexual
 
-    trait = lazy
-    trait = just
-    trait = honest
-
-    diplomacy = 2
-    martial = 8
-    stewardship = 5
-    intrigue = 5
-    learning = 4
-    prowess = 3
-
-    trait = education_martial_3
-
-    5404.12.25 = {
-        birth = yes
-    }
-
-    5485.12.25 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
-
-linenaran9 = {
-    name = Khodal
-    female = yes
-
-    dynasty = dynasty_naran
-    religion = faith_khandish_sauronic
-    culture = variag
-
-    father = linenaran7
-    mother = linenaran8
-
-    sexuality = heterosexual
-
+    trait = arrogant
     trait = paranoid
-    trait = brave
-    trait = ambitious
-
-    diplomacy = 2
-    martial = 3
-    stewardship = 3
-    intrigue = 3
-    learning = 1
-    prowess = 5
-
-    trait = education_martial_3
-
-    5434.5.18 = {
-        birth = yes
-    }
-
-    5498.8.21 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
-
-lineurdaid1 = {
-    name = U_U_vatha
-
-    dynasty = dynasty_urdaid
-    religion = faith_khandish_sauronic
-    culture = variag
-
-    sexuality = heterosexual
-
-    trait = humble
-    trait = ambitious
-    trait = calm
-
-    diplomacy = 2
-    martial = 6
-    stewardship = 7
-    intrigue = 4
-    learning = 8
-    prowess = 7
-
-    trait = education_learning_2
-
-    5300.3.21 = {
-        birth = yes
-    }
-
-    5332.9.20 = {
-        add_spouse = lineurdaid2
-    }
-
-    5369.1.8 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
-
-lineurdaid2 = {
-    name = Uonruth
-    female = yes
-
-    religion = faith_khandish_sauronic
-    culture = variag
-
-    sexuality = heterosexual
-
-    trait = vengeful
-    trait = content
-    trait = stubborn
-
-    diplomacy = 4
-    martial = 3
-    stewardship = 5
-    intrigue = 3
-    learning = 3
-    prowess = 6
-
-    trait = education_stewardship_2
-
-    5315.3.8 = {
-        birth = yes
-    }
-
-    5379.7.14 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
-
-lineurdaid3 = {
-    name = Irbo
-
-    dynasty = dynasty_urdaid
-    religion = faith_khandish_sauronic
-    culture = variag
-
-    father = lineurdaid1
-    mother = lineurdaid2
-
-    sexuality = heterosexual
-
-    trait = brave
-    trait = generous
-    trait = fickle
-
-    diplomacy = 7
-    martial = 7
-    stewardship = 2
-    intrigue = 3
-    learning = 1
-    prowess = 3
-
-    trait = education_diplomacy_2
-
-    5343.8.21 = {
-        birth = yes
-    }
-
-    5365.4.19 = {
-        add_spouse = lineurdaid4
-    }
-
-    5405.8.19 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
-
-lineurdaid3brother = {
-    name = Va_a_l
-
-    dynasty = dynasty_urdaid
-    religion = faith_khandish_sauronic
-    culture = variag
-
-    father = lineurdaid1
-    mother = lineurdaid2
-
-    sexuality = heterosexual
-
-    trait = deceitful
-    trait = vengeful
-    trait = diligent
-
-    diplomacy = 7
-    martial = 4
-    stewardship = 2
-    intrigue = 9
-    learning = 6
-    prowess = 3
-
-    trait = education_intrigue_4
-
-    5350.8.21 = {
-        birth = yes
-    }
-
-    5372.1.1 = {
-        add_character_flag = had_nickname_event
-        give_nickname = nick_the_traitor #Betrayed his brother to receive more powerful position
-    }
-
-    5385.8.19 = {
-        death = { death_reason = death_murder_known }
-    }
-}
-
-lineurdaid4 = {
-    name = Uthlizha
-    female = yes
-
-    religion = faith_khandish_sauronic
-    culture = variag
-
-    sexuality = heterosexual
-
-    trait = humble
-    trait = impatient
-    trait = lustful
+    trait = wrathful
 
     diplomacy = 3
-    martial = 1
-    stewardship = 6
-    intrigue = 7
+    martial = 6
+    stewardship = 4
+    intrigue = 4
     learning = 6
     prowess = 4
-
-    trait = education_intrigue_2
-
-    5340.1.3 = {
-        birth = yes
-    }
-
-    5405.6.4 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
-
-lineurdaid5 = {
-    name = Kadon
-
-    dynasty = dynasty_urdaid
-    religion = faith_khandish_sauronic
-    culture = variag
-
-    father = lineurdaid3
-    mother = lineurdaid4
-
-    sexuality = heterosexual
-
-    trait = bossy
-
-    diplomacy = 4
-    martial = 5
-    stewardship = 4
-    intrigue = 2
-    learning = 4
-    prowess = 3
 
     trait = education_martial_4
 
-    5379.4.26 = {
+    5472.3.24 = {
         birth = yes
     }
 
-    5395.4.26 = {
-        trait = ambitious
-        trait = forgiving
-        trait = humble
-    }
-
-    5401.10.21 = {
-        add_spouse = lineurdaid6
-    }
-
-    5455.10.2 = {
+    5547.11.16 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-lineurdaid6 = {
-    name = Kashal
+linebuksorid13 = {
+    name = Gomun
     female = yes
 
+    dynasty = dynasty_buksorid
     religion = faith_khandish_sauronic
     culture = variag
 
-    sexuality = heterosexual
-
-    trait = bossy
-
-    diplomacy = 3
-    martial = 3
-    stewardship = 5
-    intrigue = 1
-    learning = 3
-    prowess = 6
-
-    trait = education_stewardship_1
-
-    5378.9.12 = {
-        birth = yes
-    }
-
-    5394.9.12 = {
-        trait = generous
-        trait = trusting
-        trait = sadistic
-    }
-
-    5462.10.26 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
-
-lineurdaid7 = {
-    name = O_O_thour
-
-    dynasty = dynasty_urdaid
-    religion = faith_khandish_sauronic
-    culture = variag
-
-    father = lineurdaid5
-    mother = lineurdaid6
+    father = linebuksorid9
+    mother = linebuksorid10
 
     sexuality = heterosexual
 
-    trait = deceitful
-    trait = fickle
-    trait = trusting
+    trait = arrogant
+    trait = forgiving
+    trait = arbitrary
 
-    diplomacy = 4
-    martial = 5
+    diplomacy = 5
+    martial = 2
     stewardship = 6
-    intrigue = 5
-    learning = 5
-    prowess = 6
+    intrigue = 2
+    learning = 2
+    prowess = 4
 
     trait = education_stewardship_2
 
-    5405.6.4 = {
+    5473.5.26 = {
         birth = yes
     }
 
-    5431.8.17 = {
-        add_spouse = lineurdaid8
-    }
-
-    5484.2.23 = {
+    5551.12.19 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-lineurdaid8 = {
-    name = Gurthrith
+linebuksorid14 = {
+    name = Kurit
     female = yes
 
+    dynasty = dynasty_buksorid
     religion = faith_khandish_sauronic
     culture = variag
+
+    father = linebuksorid9
+    mother = linebuksorid10
 
     sexuality = heterosexual
 
-    trait = ambitious
-    trait = humble
-    trait = temperate
+    trait = cynical
+    trait = diligent
+    trait = craven
 
-    diplomacy = 4
-    martial = 8
-    stewardship = 3
-    intrigue = 6
-    learning = 7
-    prowess = 4
-
-    trait = education_martial_2
-
-    5405.2.19 = {
-        birth = yes
-    }
-
-    5472.10.14 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
-
-lineurdaid9 = {
-    name = Mashad
-    female = yes
-
-    dynasty = dynasty_urdaid
-    religion = faith_khandish_sauronic
-    culture = variag
-
-    father = lineurdaid7
-    mother = lineurdaid8
-
-    sexuality = asexual
-
-    trait = temperate
-    trait = humble
-    trait = lazy
-
-    diplomacy = 4
-    martial = 7
-    stewardship = 6
-    intrigue = 3
-    learning = 4
-    prowess = 5
-
-    trait = education_martial_1
-
-    5431.11.9 = {
-        birth = yes
-    }
-
-    5511.5.12 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
-
-lineurdaid10 = {
-    name = Markhezha
-    female = yes
-
-    dynasty = dynasty_urdaid
-    religion = faith_khandish_sauronic
-    culture = variag
-
-    father = lineurdaid7
-    mother = lineurdaid8
-
-    sexuality = heterosexual
-
-    trait = generous
-    trait = callous
-    trait = humble
-
-    diplomacy = 4
-    martial = 6
+    diplomacy = 6
+    martial = 2
     stewardship = 2
-    intrigue = 3
+    intrigue = 6
     learning = 3
-    prowess = 1
+    prowess = 7
 
-    trait = education_martial_1
+    trait = education_diplomacy_2
 
-    5437.5.21 = {
+    5477.5.11 = {
         birth = yes
     }
 
-    5511.2.10 = {
+    5562.12.8 = {
         death = { death_reason = death_natural_causes }
     }
 }
+
+### Askulid Dynasty ###
 
 lineaskulid1 = {
     name = Varid
@@ -13949,43 +14030,44 @@ lineaskulid21 = {
     }
 }
 
-linebuksorid1 = {
-    name = Tulrok
+### Naran Dynasty ###
+linenaran1 = {
+    name = Nazrog
 
-    dynasty = dynasty_buksorid
+    dynasty = dynasty_naran
     religion = faith_khandish_sauronic
     culture = variag
 
     sexuality = heterosexual
 
-    trait = lazy
-    trait = arbitrary
-    trait = generous
+    trait = humble
+    trait = fickle
+    trait = gluttonous
 
-    diplomacy = 3
+    diplomacy = 5
     martial = 7
-    stewardship = 2
-    intrigue = 5
-    learning = 5
-    prowess = 5
+    stewardship = 5
+    intrigue = 2
+    learning = 4
+    prowess = 7
 
     trait = education_martial_3
 
-    5300.2.15 = {
+    5300.7.4 = {
         birth = yes
     }
 
-    5328.8.11 = {
-        add_spouse = linebuksorid2
+    5324.1.21 = {
+        add_spouse = linenaran2
     }
 
-    5368.2.11 = {
+    5372.5.15 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-linebuksorid2 = {
-    name = Baluril
+linenaran2 = {
+    name = Valatrai
     female = yes
 
     religion = faith_khandish_sauronic
@@ -13993,452 +14075,282 @@ linebuksorid2 = {
 
     sexuality = heterosexual
 
-    trait = gluttonous
-    trait = compassionate
-    trait = fickle
+    trait = craven
+    trait = callous
+    trait = forgiving
 
-    diplomacy = 3
-    martial = 9
-    stewardship = 3
-    intrigue = 5
-    learning = 3
+    diplomacy = 4
+    martial = 6
+    stewardship = 1
+    intrigue = 6
+    learning = 4
     prowess = 4
 
-    trait = education_martial_4
+    trait = education_martial_3
 
-    5311.12.11 = {
+    5307.2.28 = {
         birth = yes
     }
 
-    5380.9.8 = {
+    5386.7.23 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-linebuksorid3 = {
-    name = O_O_rig
+linenaran3 = {
+    name = Anzhar
 
-    dynasty = dynasty_buksorid
+    dynasty = dynasty_naran
     religion = faith_khandish_sauronic
     culture = variag
 
-    father = linebuksorid1
-    mother = linebuksorid2
+    father = linenaran1
+    mother = linenaran2
+
+    sexuality = heterosexual
+
+    trait = paranoid
+    trait = humble
+    trait = sadistic
+
+    diplomacy = 3
+    martial = 6
+    stewardship = 9
+    intrigue = 4
+    learning = 4
+    prowess = 3
+
+    trait = education_stewardship_4
+
+    5339.10.10 = {
+        birth = yes
+    }
+
+    5356.4.23 = {
+        add_spouse = linenaran4
+    }
+
+    5400.4.24 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linenaran3brother = {
+    name = Khioni_i_d
+
+    dynasty = dynasty_naran
+    religion = faith_khandish_sauronic
+    culture = variag
+
+    father = linenaran1
+    mother = linenaran2
+
+    sexuality = heterosexual
+
+    trait = diligent
+    trait = deceitful
+    trait = cynical
+
+    diplomacy = 3
+    martial = 6
+    stewardship = 9
+    intrigue = 4
+    learning = 4
+    prowess = 3
+
+    trait = education_intrigue_4
+
+    5345.10.10 = {
+        birth = yes
+    }
+
+    5387.4.24 = {
+        death = { death_reason = death_execution }
+    }
+}
+
+linenaran4 = {
+    name = Azzan
+    female = yes
+
+    religion = faith_khandish_sauronic
+    culture = variag
 
     sexuality = heterosexual
 
     trait = wrathful
-    trait = brave
-    trait = zealous
+    trait = gluttonous
+    trait = lazy
 
-    trait = organizer
+    diplomacy = 1
+    martial = 4
+    stewardship = 4
+    intrigue = 4
+    learning = 8
+    prowess = 9
 
-    trait = physique_good_2
+    trait = education_learning_2
+
+    5339.6.17 = {
+        birth = yes
+    }
+
+    5385.7.15 = {
+        death = { death_reason = death_cancer }
+    }
+}
+
+linenaran5 = {
+    name = Daio
+
+    dynasty = dynasty_naran
+    religion = faith_khandish_sauronic
+    culture = variag
+
+    father = linenaran3
+    mother = linenaran4
+
+    sexuality = heterosexual
+
+    trait = generous
+    trait = patient
+    trait = stubborn
 
     diplomacy = 3
-    martial = 9
-    stewardship = 4
-    intrigue = 6
+    martial = 3
+    stewardship = 5
+    intrigue = 2
+    learning = 4
+    prowess = 8
+
+    trait = education_stewardship_2
+
+    5359.12.5 = {
+        birth = yes
+    }
+
+    5392.7.1 = {
+        add_spouse = linenaran6
+    }
+
+    5418.2.19 = {
+        death = { death_reason = death_smallpox }
+    }
+}
+
+linenaran5brother = {
+    name = Kashak
+
+    dynasty = dynasty_naran
+    religion = faith_khandish_sauronic
+    culture = variag
+
+    father = linenaran3
+    mother = linenaran4
+
+    sexuality = heterosexual
+
+    trait = wrathful
+    trait = patient
+    trait = stubborn
+
+    diplomacy = 3
+    martial = 8
+    stewardship = 5
+    intrigue = 2
     learning = 4
     prowess = 8
 
     trait = education_martial_4
 
-    5345.4.15 = {
+    trait = unyielding_defender
+
+    5364.12.5 = {
         birth = yes
         effect = {
-			add_trait_xp = {
-				trait = organizer
-				value = 67
-			}
-		}	
+            add_trait_xp = {
+                trait = unyielding_defender
+                value = 33
+            }
+        }
     }
 
-    5367.2.28 = {
-        add_spouse = linebuksorid4
-    }
-
-    5382.1.1 = {
-        effect = {
-			set_relation_rival = { reason = rival_historical target = character:linenaran3 }
-		}
-    }
-
-    5409.9.11 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
-
-linebuksorid3brother1 = {
-    name = Ari_i_g
-
-    dynasty = dynasty_buksorid
-    religion = faith_khandish_sauronic
-    culture = variag
-
-    father = linebuksorid1
-    mother = linebuksorid2
-
-    sexuality = heterosexual
-
-    trait = trusting
-    trait = brave
-    trait = zealous
-
-    trait = aggressive_attacker
-
-    trait = strong
-
-    diplomacy = 3
-    martial = 9
-    stewardship = 4
-    intrigue = 6
-    learning = 4
-    prowess = 7
-
-    trait = education_martial_3
-
-    5350.4.15 = {
-        birth = yes
-        effect = {
-			add_trait_xp = {
-				trait = aggressive_attacker
-				value = 33
-			}
-		}	
-    }
-
-    5370.1.1 = {
-        add_spouse = lineaskulid3twin
-    }
-
-    5415.9.11 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
-
-linebuksorid3brotherb1 = {
-    name = O_O_zad
-
-    dynasty = dynasty_buksorid
-    religion = faith_khandish_sauronic
-    culture = variag
-
-    father = linebuksorid1
-    mother = linebuksorid2
-
-    sexuality = heterosexual
-
-    trait = diligent
-    trait = brave
-    trait = just
-
-    trait = flexible_leader
-
-    trait = strong
-
-    diplomacy = 5
-    martial = 2
-    stewardship = 8
-    intrigue = 6
-    learning = 4
-    prowess = 7
-
-    trait = education_stewardship_2
-
-    5348.2.5 = {
-        birth = yes
-        effect = {
-			add_trait_xp = {
-				trait = flexible_leader
-				value = 33
-			}
-		}	
-    }
-
-    5413.9.11 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
-
-linebuksorid4 = {
-    name = Solini
-    female = yes
-
-    religion = faith_khandish_sauronic
-    culture = variag
-
-    sexuality = heterosexual
-
-    trait = temperate
-    trait = calm
-    trait = lustful
-
-    diplomacy = 2
-    martial = 2
-    stewardship = 4
-    intrigue = 9
-    learning = 3
-    prowess = 4
-
-    trait = education_intrigue_4
-
-    5338.12.8 = {
-        birth = yes
-    }
-
-    5398.6.14 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
-
-linebuksorid5 = {
-    name = Olriag
-
-    dynasty = dynasty_buksorid
-    religion = faith_khandish_sauronic
-    culture = variag
-
-    father = linebuksorid3
-    mother = linebuksorid4
-
-    sexuality = heterosexual
-
-    trait = chaste
-    trait = callous
-    trait = paranoid
-
-    diplomacy = 10
-    martial = 4
-    stewardship = 5
-    intrigue = 6
-    learning = 8
-    prowess = 5
-
-    trait = education_diplomacy_1
-
-    5373.2.21 = {
-        birth = yes
-    }
-
-    5407.7.3 = {
-        add_spouse = linebuksorid6
-    }
-
-    5417.9.23 = {
-        death = { death_reason = death_vanished  }
-    }
-}
-
-linebuksorid6 = {
-    name = Mionan
-    female = yes
-
-    religion = faith_khandish_sauronic
-    culture = variag
-
-    sexuality = heterosexual
-
-    diplomacy = 7
-    martial = 5
-    stewardship = 8
-    intrigue = 6
-    learning = 4
-    prowess = 6
-
-    trait = education_stewardship_3
-
-    5375.7.20 = {
-        birth = yes
-    }
-    5400.1.1= {
-        add_trait = arrogant
-        add_trait = forgiving
-        add_trait = honest
-    }
-    5460.2.18 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
-
-linebuksorid7 = {
-    name = Verakh
-
-    dynasty = dynasty_buksorid
-    religion = faith_khandish_sauronic
-    culture = variag
-
-    father = linebuksorid5
-    mother = linebuksorid6
-
-    sexuality = heterosexual
-
-    trait = generous
-    trait = forgiving
-    trait = just
-
-    diplomacy = 4
-    martial = 3
-    stewardship = 8
-    intrigue = 4
-    learning = 1
-    prowess = 7
-
-    trait = education_stewardship_3
-
-    5414.4.9 = {
-        birth = yes
-    }
-
-    5444.10.20 = {
-        add_spouse = linebuksorid8
-    }
-
-    5488.1.13 = {
+    5383.6.19 = {
         death = { death_reason = death_battle }
     }
 }
 
-linebuksorid8 = {
-    name = Luthruth
+linenaran6 = {
+    name = Brodgi
     female = yes
 
     religion = faith_khandish_sauronic
     culture = variag
-
-    sexuality = heterosexual
-
-    trait = sadistic
-    trait = lazy
-    trait = gregarious
-
-    diplomacy = 7
-    martial = 8
-    stewardship = 4
-    intrigue = 7
-    learning = 4
-    prowess = 5
-
-    trait = education_martial_4
-
-    5413.10.20 = {
-        birth = yes
-    }
-
-    5497.10.22 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
-
-linebuksorid9 = {
-    name = Irbo
-
-    dynasty = dynasty_buksorid
-    religion = faith_khandish_sauronic
-    culture = variag
-
-    father = linebuksorid7
-    mother = linebuksorid8
-
-    sexuality = heterosexual
-
-    trait = gluttonous
-    trait = arbitrary
-    trait = cynical
-
-    diplomacy = 6
-    martial = 7
-    stewardship = 4
-    intrigue = 6
-    learning = 4
-    prowess = 3
-
-    trait = education_martial_2
-
-    5444.8.1 = {
-        birth = yes
-    }
-
-    5467.6.4 = {
-        add_spouse = linebuksorid10
-    }
-
-    5522.7.10 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
-
-linebuksorid10 = {
-    name = Vi_i_kh
-    female = yes
-
-    religion = faith_khandish_sauronic
-    culture = variag
-
-    sexuality = heterosexual
-
-    trait = vengeful
-    trait = callous
-    trait = shy
-
-    diplomacy = 9
-    martial = 5
-    stewardship = 6
-    intrigue = 4
-    learning = 2
-    prowess = 7
-
-    trait = education_diplomacy_3
-
-    5444.3.5 = {
-        birth = yes
-    }
-
-    5508.2.26 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
-
-linebuksorid11 = {
-    name = Strogush
-
-    dynasty = dynasty_buksorid
-    religion = faith_khandish_sauronic
-    culture = variag
-
-    father = linebuksorid9
-    mother = linebuksorid10
 
     sexuality = heterosexual
 
     trait = compassionate
-    trait = craven
-    trait = trusting
+    trait = just
+    trait = arrogant
+
+    diplomacy = 4
+    martial = 3
+    stewardship = 4
+    intrigue = 6
+    learning = 7
+    prowess = 7
+
+    trait = education_learning_1
+
+    5362.7.8 = {
+        birth = yes
+    }
+
+    5440.4.16 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linenaran7 = {
+    name = Akul
+
+    dynasty = dynasty_naran
+    religion = faith_khandish_sauronic
+    culture = variag
+
+    father = linenaran5
+    mother = linenaran6
+
+    sexuality = heterosexual
+
+    trait = arbitrary
+    trait = shy
+    trait = forgiving
 
     diplomacy = 3
     martial = 2
-    stewardship = 7
-    intrigue = 10
-    learning = 3
+    stewardship = 3
+    intrigue = 9
+    learning = 1
     prowess = 5
 
     trait = education_intrigue_2
 
-    5472.10.6 = {
+    5401.3.16 = {
         birth = yes
     }
 
-    5489.5.7 = {
-        add_spouse = linebuksorid12
+    5429.2.3 = {
+        add_spouse = linenaran8
     }
 
-    5553.12.25 = {
+    5469.12.6 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-linebuksorid12 = {
-    name = Valshad
+linenaran8 = {
+    name = Yurzavet
     female = yes
 
     religion = faith_khandish_sauronic
@@ -14446,97 +14358,64 @@ linebuksorid12 = {
 
     sexuality = heterosexual
 
-    trait = arrogant
+    trait = lazy
+    trait = just
+    trait = honest
+
+    diplomacy = 2
+    martial = 8
+    stewardship = 5
+    intrigue = 5
+    learning = 4
+    prowess = 3
+
+    trait = education_martial_3
+
+    5404.12.25 = {
+        birth = yes
+    }
+
+    5485.12.25 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linenaran9 = {
+    name = Khodal
+    female = yes
+
+    dynasty = dynasty_naran
+    religion = faith_khandish_sauronic
+    culture = variag
+
+    father = linenaran7
+    mother = linenaran8
+
+    sexuality = heterosexual
+
     trait = paranoid
-    trait = wrathful
+    trait = brave
+    trait = ambitious
 
-    diplomacy = 3
-    martial = 6
-    stewardship = 4
-    intrigue = 4
-    learning = 6
-    prowess = 4
+    diplomacy = 2
+    martial = 3
+    stewardship = 3
+    intrigue = 3
+    learning = 1
+    prowess = 5
 
-    trait = education_martial_4
+    trait = education_martial_3
 
-    5472.3.24 = {
+    5434.5.18 = {
         birth = yes
     }
 
-    5547.11.16 = {
+    5498.8.21 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-linebuksorid13 = {
-    name = Gomun
-    female = yes
-
-    dynasty = dynasty_buksorid
-    religion = faith_khandish_sauronic
-    culture = variag
-
-    father = linebuksorid9
-    mother = linebuksorid10
-
-    sexuality = heterosexual
-
-    trait = arrogant
-    trait = forgiving
-    trait = arbitrary
-
-    diplomacy = 5
-    martial = 2
-    stewardship = 6
-    intrigue = 2
-    learning = 2
-    prowess = 4
-
-    trait = education_stewardship_2
-
-    5473.5.26 = {
-        birth = yes
-    }
-
-    5551.12.19 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
-
-linebuksorid14 = {
-    name = Kurit
-    female = yes
-
-    dynasty = dynasty_buksorid
-    religion = faith_khandish_sauronic
-    culture = variag
-
-    father = linebuksorid9
-    mother = linebuksorid10
-
-    sexuality = heterosexual
-
-    trait = cynical
-    trait = diligent
-    trait = craven
-
-    diplomacy = 6
-    martial = 2
-    stewardship = 2
-    intrigue = 6
-    learning = 3
-    prowess = 7
-
-    trait = education_diplomacy_2
-
-    5477.5.11 = {
-        birth = yes
-    }
-
-    5562.12.8 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
+### Shakalid Dynasty ###
 
 lineshakalid1 = {
     name = Ita_a_na
@@ -15086,6 +14965,402 @@ lineshakalid16 = {
         death = { death_reason = death_natural_causes }
     }
 }
+
+### Urdaid Dynasty ###
+
+lineurdaid1 = {
+    name = U_U_vatha
+
+    dynasty = dynasty_urdaid
+    religion = faith_khandish_sauronic
+    culture = variag
+
+    sexuality = heterosexual
+
+    trait = humble
+    trait = ambitious
+    trait = calm
+
+    diplomacy = 2
+    martial = 6
+    stewardship = 7
+    intrigue = 4
+    learning = 8
+    prowess = 7
+
+    trait = education_learning_2
+
+    5300.3.21 = {
+        birth = yes
+    }
+
+    5332.9.20 = {
+        add_spouse = lineurdaid2
+    }
+
+    5369.1.8 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineurdaid2 = {
+    name = Uonruth
+    female = yes
+
+    religion = faith_khandish_sauronic
+    culture = variag
+
+    sexuality = heterosexual
+
+    trait = vengeful
+    trait = content
+    trait = stubborn
+
+    diplomacy = 4
+    martial = 3
+    stewardship = 5
+    intrigue = 3
+    learning = 3
+    prowess = 6
+
+    trait = education_stewardship_2
+
+    5315.3.8 = {
+        birth = yes
+    }
+
+    5379.7.14 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineurdaid3 = {
+    name = Irbo
+
+    dynasty = dynasty_urdaid
+    religion = faith_khandish_sauronic
+    culture = variag
+
+    father = lineurdaid1
+    mother = lineurdaid2
+
+    sexuality = heterosexual
+
+    trait = brave
+    trait = generous
+    trait = fickle
+
+    diplomacy = 7
+    martial = 7
+    stewardship = 2
+    intrigue = 3
+    learning = 1
+    prowess = 3
+
+    trait = education_diplomacy_2
+
+    5343.8.21 = {
+        birth = yes
+    }
+
+    5365.4.19 = {
+        add_spouse = lineurdaid4
+    }
+
+    5405.8.19 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineurdaid3brother = {
+    name = Va_a_l
+
+    dynasty = dynasty_urdaid
+    religion = faith_khandish_sauronic
+    culture = variag
+
+    father = lineurdaid1
+    mother = lineurdaid2
+
+    sexuality = heterosexual
+
+    trait = deceitful
+    trait = vengeful
+    trait = diligent
+
+    diplomacy = 7
+    martial = 4
+    stewardship = 2
+    intrigue = 9
+    learning = 6
+    prowess = 3
+
+    trait = education_intrigue_4
+
+    5350.8.21 = {
+        birth = yes
+    }
+
+    5372.1.1 = {
+        add_character_flag = had_nickname_event
+        give_nickname = nick_the_traitor #Betrayed his brother to receive more powerful position
+    }
+
+    5385.8.19 = {
+        death = { death_reason = death_murder_known }
+    }
+}
+
+lineurdaid4 = {
+    name = Uthlizha
+    female = yes
+
+    religion = faith_khandish_sauronic
+    culture = variag
+
+    sexuality = heterosexual
+
+    trait = humble
+    trait = impatient
+    trait = lustful
+
+    diplomacy = 3
+    martial = 1
+    stewardship = 6
+    intrigue = 7
+    learning = 6
+    prowess = 4
+
+    trait = education_intrigue_2
+
+    5340.1.3 = {
+        birth = yes
+    }
+
+    5405.6.4 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineurdaid5 = {
+    name = Kadon
+
+    dynasty = dynasty_urdaid
+    religion = faith_khandish_sauronic
+    culture = variag
+
+    father = lineurdaid3
+    mother = lineurdaid4
+
+    sexuality = heterosexual
+
+    trait = bossy
+
+    diplomacy = 4
+    martial = 5
+    stewardship = 4
+    intrigue = 2
+    learning = 4
+    prowess = 3
+
+    trait = education_martial_4
+
+    5379.4.26 = {
+        birth = yes
+    }
+
+    5395.4.26 = {
+        trait = ambitious
+        trait = forgiving
+        trait = humble
+    }
+
+    5401.10.21 = {
+        add_spouse = lineurdaid6
+    }
+
+    5455.10.2 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineurdaid6 = {
+    name = Kashal
+    female = yes
+
+    religion = faith_khandish_sauronic
+    culture = variag
+
+    sexuality = heterosexual
+
+    trait = bossy
+
+    diplomacy = 3
+    martial = 3
+    stewardship = 5
+    intrigue = 1
+    learning = 3
+    prowess = 6
+
+    trait = education_stewardship_1
+
+    5378.9.12 = {
+        birth = yes
+    }
+
+    5394.9.12 = {
+        trait = generous
+        trait = trusting
+        trait = sadistic
+    }
+
+    5462.10.26 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineurdaid7 = {
+    name = O_O_thour
+
+    dynasty = dynasty_urdaid
+    religion = faith_khandish_sauronic
+    culture = variag
+
+    father = lineurdaid5
+    mother = lineurdaid6
+
+    sexuality = heterosexual
+
+    trait = deceitful
+    trait = fickle
+    trait = trusting
+
+    diplomacy = 4
+    martial = 5
+    stewardship = 6
+    intrigue = 5
+    learning = 5
+    prowess = 6
+
+    trait = education_stewardship_2
+
+    5405.6.4 = {
+        birth = yes
+    }
+
+    5431.8.17 = {
+        add_spouse = lineurdaid8
+    }
+
+    5484.2.23 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineurdaid8 = {
+    name = Gurthrith
+    female = yes
+
+    religion = faith_khandish_sauronic
+    culture = variag
+
+    sexuality = heterosexual
+
+    trait = ambitious
+    trait = humble
+    trait = temperate
+
+    diplomacy = 4
+    martial = 8
+    stewardship = 3
+    intrigue = 6
+    learning = 7
+    prowess = 4
+
+    trait = education_martial_2
+
+    5405.2.19 = {
+        birth = yes
+    }
+
+    5472.10.14 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineurdaid9 = {
+    name = Mashad
+    female = yes
+
+    dynasty = dynasty_urdaid
+    religion = faith_khandish_sauronic
+    culture = variag
+
+    father = lineurdaid7
+    mother = lineurdaid8
+
+    sexuality = asexual
+
+    trait = temperate
+    trait = humble
+    trait = lazy
+
+    diplomacy = 4
+    martial = 7
+    stewardship = 6
+    intrigue = 3
+    learning = 4
+    prowess = 5
+
+    trait = education_martial_1
+
+    5431.11.9 = {
+        birth = yes
+    }
+
+    5511.5.12 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineurdaid10 = {
+    name = Markhezha
+    female = yes
+
+    dynasty = dynasty_urdaid
+    religion = faith_khandish_sauronic
+    culture = variag
+
+    father = lineurdaid7
+    mother = lineurdaid8
+
+    sexuality = heterosexual
+
+    trait = generous
+    trait = callous
+    trait = humble
+
+    diplomacy = 4
+    martial = 6
+    stewardship = 2
+    intrigue = 3
+    learning = 3
+    prowess = 1
+
+    trait = education_martial_1
+
+    5437.5.21 = {
+        birth = yes
+    }
+
+    5511.2.10 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+
+
+### Long Winter Start Date ###
 
 lineanzarid1 = {
     name = Anzhar
@@ -16371,45 +16646,6 @@ gothar2 = {
     6823.9.18 = {
         death = { death_reason = death_battle killer = lineoftarok1 }
     }
-}
-
-### High Vracarath ### (add in)
-
-hargraiofkhand = { # Hargrai, high priestess of Sauron at T.A. 2754. She opposed the campaign of Ovatha VIII.
-	name = Hargrai
-	
-	religion = faith_khandish_sauronic			
-	culture = variag
-	female = yes
-	
-	diplomacy = 8
-	martial = 4
-	stewardship = 8
-	intrigue = 6
-	learning = 12
-	
-	trait = education_learning_4
-	trait = just
-	trait = zealous
-	trait = content
-	trait = shrewd
-	trait = intellect_good_2
-	trait = lifestyle_mystic
-	
-	6729.1.16 = {						
-		birth = yes					
-	}
-
-	6749.1.16 = {						
-		    add_trait_xp = {
-			 	 	trait = lifestyle_mystic
-		  		value = 50
-		  	}
-	}
-
-	6814.12.24 = {						
-		death = { death_reason = death_natural_causes }  					
-	}						
 }
 
 # Three Tribe of Starlurtsa Khand #

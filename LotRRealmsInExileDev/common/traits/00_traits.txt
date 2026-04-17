@@ -10960,12 +10960,20 @@ reincarnation = {
 		first_valid = {
 			triggered_desc = {
 				trigger = {
+					exists = this
+					this = character:havrilofkhand
+				}
+				desc = havril_desc_ancestor
+			}
+			triggered_desc = {
+				trigger = {
 					NOT = { exists = this }
 				}
 				desc = trait_reincarnation_desc
 			}
 			desc = trait_reincarnation_desc_ancestor
 		}
+		
 	}
 }
 

@@ -301,7 +301,7 @@ lotr_on_game_start = {
 				}
 			}
 		}
-		
+
 		### Set up Tirith Aear Building ###
 		title:c_dol_amroth.title_province = { set_great_building = wonder_tirith_aear_decayed }
 
@@ -1319,6 +1319,13 @@ lotr_on_game_start_after_lobby = {
 					}
 				}
 			}
+		}
+	character:havrilofkhand = {
+            set_dead_character_variable = {
+				years = 1 
+				name = reincarnation_of
+				value = character:lineofovatha1sister
+       		}
 		}
 	}
 }
