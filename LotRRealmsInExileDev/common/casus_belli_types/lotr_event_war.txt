@@ -16178,9 +16178,7 @@ seregul_invasion_cb = {
 	on_declaration = { 
 		on_declared_war = yes
 		scope:attacker = {
-			add_character_flag = { 
-				flag = seregul_has_declared_war
-			}
+			add_character_flag = seregul_has_declared_war
 		}
 	}
 
@@ -16208,7 +16206,7 @@ seregul_invasion_cb = {
 			save_scope_as = change
 			add_claim_on_loss = yes
 		}
-
+		# Seregul wins his kingdom titles
 		every_in_list = {
 			list = target_titles
 			every_in_de_jure_hierarchy = {
@@ -16219,7 +16217,7 @@ seregul_invasion_cb = {
 				}
 			}
 		}
-
+		# And whatever counties he occupied
 		scope:war = {
 			every_war_defender = {
 				every_sub_realm_county = {
@@ -16241,7 +16239,7 @@ seregul_invasion_cb = {
 			save_scope_as = change2
 			add_claim_on_loss = no
 		}
-
+		# Then he vassalizes everyone who was defending in those kingdoms
 		scope:war = {
 			every_war_defender = {
 				limit = { 
@@ -16261,21 +16259,26 @@ seregul_invasion_cb = {
 
 		resolve_title_and_vassal_change = scope:change2
 
+		# Seregul is now back in the Balan-Lai!
 		custom_tooltip = {
 			text = become_leader_balan_lai
 			struggle:thani_hazad_struggle = {
 				random_involved_ruler = {
 					limit = { is_confederation_member = yes }
 					this.confederation = {
-						add_confederation_member = title:k_pel.holder
+						add_confederation_member = scope:attacker
 					}
 				}
 			}
 		}
 
 		scope:attacker = {
-			trigger_event = seregul.0414
+			trigger_event = {
+				id = seregul.0414
+				days = 1
+			}
 		}
+		# And he imprisons everyone he dislikes
 		scope:war = {
 			every_war_defender = {
 				limit = {
@@ -16374,12 +16377,16 @@ seregul_invasion_cb = {
 			save_temporary_scope_as = loser
 		}
 		on_lost_aggression_war_discontent_loss = yes
-
+		
+		# Both Seregul and the Balan-Lai leader get his defeat event, Seregul gets imprisoned
 		scope:attacker = {
 			trigger_event = seregul.0415
 		}
 		scope:defender = {
-			trigger_event = seregul.0415
+			trigger_event = {
+				id = seregul.0415
+				days = 1
+			}
 			imprison = {
 				target = scope:attacker
 				type = dungeon

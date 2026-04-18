@@ -153,6 +153,21 @@ seregul.9999 = {
 			id = seregul.0004
 			days = 30 
 		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 100
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 75
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 25
+			}
+		}
 	}
 
 	option = { # East
@@ -166,6 +181,21 @@ seregul.9999 = {
 			id = seregul.0101
 		    days = 30 
 		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 10
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 25
+			}
+		}
 	}
 
 	option = { #West
@@ -178,6 +208,21 @@ seregul.9999 = {
 		trigger_event = {
 			id = seregul.0201
 		    days = 30 
+		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 10
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 25
+			}
 		}
 	}
 
@@ -199,6 +244,21 @@ seregul.9999 = {
 		trigger_event = {
 			id = seregul.0201
 			days = 45 
+		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 5
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 25
+			}
 		}
 	}
 }
@@ -236,14 +296,44 @@ seregul.0001 = { #The Fate of the Mayor
 			type = murder
 			save_scope_as = murder
 		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 100
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 75
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 34
+			}
+		}
 	}
 
-	option = { #Depose
+	option = { # Abduct
 		name = seregul.0001.b 
 		start_scheme = { #Placeholder until I can get my hands on RtP's schemes. For now, just vassalize him
 			target_character = character:lineofzuberi7
 			type = abduct
 			save_scope_as = abduct
+		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 20
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 33
+			}
 		}
 	}
 
@@ -264,6 +354,21 @@ seregul.0001 = { #The Fate of the Mayor
 			casus_belli = duchy_conquest_cb
 			target = character:lineofzuberi7
 			target_title = title:d_barasi
+		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 5
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 33
+			}
 		}
 	}
 	after = {
@@ -353,12 +458,42 @@ seregul.0002 = { #The Fate of your wife
 			type = house_arrest
 		}
 		every_vassal_or_below = { add_opinion = { modifier = angry_opinion target = root opinion = -15 } }
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 10
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 25
+			}
+		}
 	}
 	option = { #Murder
 		name = seregul.0002.b 
 		start_scheme = {
 			target_character = character:lineofagathohin196
 			type = murder
+		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 5
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 25
+			}
 		}
 	}
 	option = { #She will have to prove her loyalty, murder
@@ -384,6 +519,21 @@ seregul.0002 = { #The Fate of your wife
 			}
 			add_opinion = { modifier = outraged_opinion target = root opinion = -50 }
 		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 100
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 75
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 25
+			}
+		}
 	}
 	option = { #She will have to prove her loyalty, abduct
 		trigger = {
@@ -408,6 +558,21 @@ seregul.0002 = { #The Fate of your wife
 			}
 			add_opinion = { modifier = outraged_opinion target = root opinion = -30 }
 		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 75
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 25
+			}
+		}
 	}
 	option = { #Ignore 
 		name = seregul.0002.d
@@ -424,6 +589,21 @@ seregul.0002 = { #The Fate of your wife
 			opinion = 15
 		}
 		add_stress = medium_stress_impact_gain
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 10
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 25
+			}
+		}
 	}
 	after = {
 		trigger_event = {
@@ -483,12 +663,42 @@ seregul.0003 = { #The Fate of the child
 			}
 			add_opinion = { modifier = insult_opinion target = root opinion = -30 }
 		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 15
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 33
+			}
+		}
 	}
 	option = { #Murder
 		name = seregul.0003.b 
 		start_scheme = {
 			target_character = character:lineofagathohin209
 			type = murder
+		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 100
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 75
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 34
+			}
 		}
 	}
 	option = { #Legitimize
@@ -542,6 +752,21 @@ seregul.0003 = { #The Fate of the child
 				character:lineofagathohin209 ?= { visit_court_of = root.court_owner }
 			}
 		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 10
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 33
+			}
+		}
 	}
 }
 
@@ -588,15 +813,46 @@ seregul.0004 = { #How to deal with the city?
 			}
 			add_opinion = { modifier = insult_opinion target = root opinion = -50 }
 		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 25
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 50
+			}
+		}
 	}
 
 	option = { #Economic Strangle
+		trigger = { NOT = { is_at_war_with = title:d_barasi.holder } }
 		name = seregul.0004.b
 		remove_short_term_gold = 75
 		title:c_shalala = {
 			add_county_modifier = {
 				modifier = seregul_strangled_trade_modifier
 				years = 5
+			}
+		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 100
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 75
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 50
 			}
 		}
 	}
@@ -607,6 +863,10 @@ seregul.0004 = { #How to deal with the city?
 		}
 		name = seregul.0004.c
 		add_prestige = minor_prestige_gain
+
+		ai_chance = {
+			base = 100
+		}
 	}
 }
 
@@ -693,6 +953,21 @@ seregul.0005 = { #What to do with the defeated?
 			}
 			add_opinion = { modifier = outraged_opinion target = root opinion = -45 }
 		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 15
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 33
+			}
+		}
 	}
 
 	option = { #I shall integrate it
@@ -714,6 +989,21 @@ seregul.0005 = { #What to do with the defeated?
 				highest_held_title_tier > tier_barony
 			}
 			add_opinion = { modifier = outraged_opinion target = root opinion = -30 }
+		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 100
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 75
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 34
+			}
 		}
 	}
 	option = { #I shall endure it
@@ -741,6 +1031,21 @@ seregul.0005 = { #What to do with the defeated?
 				highest_held_title_tier > tier_barony
 			}
 			add_opinion = { modifier = pleased_opinion target = root opinion = 50 }
+		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 10
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 33
+			}
 		}
 	}
 
@@ -821,6 +1126,21 @@ seregul.0006 = { #What about the Druedain?
 			limit = { highest_held_title_tier > tier_barony }
 			add_opinion = { modifier = insult_opinion target = root opinion = -20 }
 		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 10
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 33
+			}
+		}
 	}
    
 	option = { #Protectorate or tributary via diplo/intrigue challenge
@@ -894,6 +1214,21 @@ seregul.0006 = { #What about the Druedain?
 			brave = miniscule_stress_impact_loss
 			craven = minor_stress_impact_gain
 		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 15
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 33
+			}
+		}
 	}
    
 	option = { #Vassal via harder diplo/intrigue challenge
@@ -966,6 +1301,21 @@ seregul.0006 = { #What about the Druedain?
 					days = 1095
 					name = TRUCE_ENFORCE_TRUCE
 				}
+			}
+		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 100
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 75
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 34
 			}
 		}
 	}
@@ -1059,6 +1409,17 @@ seregul.0101 = { # Bandits and Magri
 				}
 			}
 		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 15
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 25
+			}
+		}
 	}
    
 	option = {#Gives a truce with bandits, and the bandits start a war with you as an ally to take out the Magr
@@ -1087,6 +1448,17 @@ seregul.0101 = { # Bandits and Magri
 			days = 1825
 			name = TRUCE_ENFORCE_TRUCE
 		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 10
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 25
+			}
+		}
 	}
    
 	option = {#Gives a truce with Magr, and the Magr start a war with you as an ally to take out the bandits
@@ -1112,12 +1484,34 @@ seregul.0101 = { # Bandits and Magri
 			days = 1825
 			name = TRUCE_ENFORCE_TRUCE
 		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 5
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 25
+			}
+		}
 	}
 
 	option = { # Pick them off individually
 		name = seregul.0101.d
 		add_unpressed_claim = scope:bandit_ruler.primary_title
 		add_unpressed_claim = scope:mag_ruler.primary_title
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 70
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 25
+			}
+		}
 	}
 	
 	after = {
@@ -1265,6 +1659,21 @@ seregul.0102 = { # How to Pacify the Bandits?
 				}
 			}
 		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 100
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 75
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 34
+			}
+		}
 	}
    
 	option = { #Get the Mag to help
@@ -1292,6 +1701,21 @@ seregul.0102 = { # How to Pacify the Bandits?
 			days = 1825
 			name = TRUCE_ENFORCE_TRUCE
 		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 15
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 33
+			}
+		}
 	}
    
 	option = { #Conquest
@@ -1311,6 +1735,21 @@ seregul.0102 = { # How to Pacify the Bandits?
 				highest_held_title_tier > tier_barony
 			}
 			add_opinion = { modifier = insult_opinion target = root opinion = -50 }
+		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 10
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 33
+			}
 		}
 	}
 
@@ -1374,7 +1813,21 @@ seregul.0103 = { # How to tackle the Mag?
 			}
 			add_opinion = { modifier = insult_opinion target = root opinion = -50 }
 		}
-
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 25
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 50
+			}
+		}
 	}
 	option = { #Vassalization
 		name = seregul.0103.b
@@ -1435,6 +1888,21 @@ seregul.0103 = { # How to tackle the Mag?
 					add_dread = 5
 					add_opinion = { modifier = insult_opinion target = root opinion = -25 }
 				}
+			}
+		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 100
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 75
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 50
 			}
 		}
 	}
@@ -1527,6 +1995,17 @@ seregul.0201 = { #Focus West
 				}
 			}
 		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 75
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 50
+			}
+		}
 	}
 	option = { #Hope that you are faster than the elves!
 		name = seregul.0201.b
@@ -1548,6 +2027,17 @@ seregul.0201 = { #Focus West
 			}
 			add_dread = 20
 			add_opinion = { modifier = insult_opinion target = root opinion = -50 }
+		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 25
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 50
+			}
 		}
 	}
 }
@@ -1896,8 +2386,8 @@ seregul.0300 = { # Think to the future
 	option = { # Why should I stop with Pel?
 		name = seregul.0300.a 
 		if = {
-			limit = { title:k_an_balkumagan.holder = { is_ai = no }}
-			title:k_an_balkumagan.holder = {
+			limit = { title:e_thon_an_kharlokh.holder = { is_ai = no }}
+			title:e_thon_an_kharlokh.holder = {
 				trigger_event = {
 					id = seregul.0301
 					days = { 300 400 }
@@ -1912,12 +2402,27 @@ seregul.0300 = { # Think to the future
 		}
 		add_dread = 10
 		add_unpressed_claim = title:d_balan_lai_leader
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 100
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 75
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 50
+			}
+		}
 	}
 	option = { # Perhaps I should be content with my gains 
 		name = seregul.0300.b 
 		if = {
-			limit = { title:k_an_balkumagan.holder = { is_ai = no }}
-			title:k_an_balkumagan.holder = {
+			limit = { title:e_thon_an_kharlokh.holder = { is_ai = no }}
+			title:e_thon_an_kharlokh.holder = {
 				trigger_event = {
 					id = seregul.0301
 					days =  { 300 400 }
@@ -1940,10 +2445,25 @@ seregul.0300 = { # Think to the future
 				}
 			}
 		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 25
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 50
+			}
+		}
 	}
 }
 
-seregul.0301 = { # AB player chooses whether to send the letter
+seregul.0301 = { # SH player chooses whether to send the letter
 	content_source = realms_dlc
 	type = character_event
 	theme = intrigue
@@ -2001,6 +2521,21 @@ seregul.0302 = { # A letter on the desk
 			id = seregul.0303
 		   days = 1
 		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 100
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 75
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 50
+			}
+		}
 	}
 	option = { # Toss it in the fire
 		name = seregul.0302.b
@@ -2011,6 +2546,21 @@ seregul.0302 = { # A letter on the desk
 			craven = -15
 			brave = 10
 			ambitious = 20
+		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 25
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 50
+			}
 		}
 	}
 }
@@ -2031,6 +2581,21 @@ seregul.0303 = { # The Offer...
 			id = seregul.0400
 			days = { 25 35 }
 		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 100
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 75
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 50
+			}
+		}
 	}
 	option = { # Bring this to the Balan Lai
 		name = seregul.0303.b
@@ -2039,6 +2604,21 @@ seregul.0303 = { # The Offer...
 			destination = scope:seregul_destination
 			can_cancel_planning = no
 			on_arrival_event = seregul.0304
+		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 25
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 50
+			}
 		}
 	}
 }
@@ -2192,7 +2772,21 @@ seregul.0305 = { # How to fight the SH?
 			days = {40 60}
 			}
 		}
-		
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 100
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 75
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 33
+			}
+		}
 	}
 	option = { # Support Disent 
 		trigger = { NOT = { has_character_flag = ab_refused } }
@@ -2202,10 +2796,40 @@ seregul.0305 = { # How to fight the SH?
 			id = seregul.0310
 			days = 15
 		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 15
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 34
+			}
+		}
 	}
 	option = { # Immediate Attack 
 		name = seregul.0305.c 
 		add_unpressed_claim = title:k_an_balkumagan
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 10
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 33
+			}
+		}
 	}
 }
 
@@ -2227,7 +2851,7 @@ seregul.0306 = { # Bellakar chooses to ally with TH or not
    
 	option = { # Defensive Alliance 
 		name = seregul.0305.a 
-		title:k_pel.holder = {
+		character:lineofagathohin173 = {
 			if = {
 				limit = { NOT = { has_character_flag = seregul_not_leading } }
 				trigger_event = {
@@ -2248,11 +2872,26 @@ seregul.0306 = { # Bellakar chooses to ally with TH or not
 			name = bellakar_defensive_allies
 			value = yes
 		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 100
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 75
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 34
+			}
+		}
 	}
 	option = { # Full Alliance 
 		name = seregul.0305.b
 
-		title:k_pel.holder = {
+		character:lineofagathohin173 = {
 			if = {
 				limit = { NOT = { has_character_flag = seregul_not_leading } }
 				trigger_event = {
@@ -2276,6 +2915,21 @@ seregul.0306 = { # Bellakar chooses to ally with TH or not
 				allied_through_target = title:e_bellakar.holder
 			}
 		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 15
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 33
+			}
+		}
 	}
 	option = { # Nope! 
 		name = seregul.0305.c
@@ -2288,12 +2942,12 @@ seregul.0306 = { # Bellakar chooses to ally with TH or not
 		if = {
 			limit = { 
 				NOT = { 
-					title:k_pel.holder = { 
+					character:lineofagathohin173 = { 
 						has_character_flag = seregul_not_leading 
 					} 
 				}
 			}
-			title:k_pel.holder = {
+			character:lineofagathohin173 = {
 				trigger_event = {
 					id = seregul.0309
 					days = { 40 60 }
@@ -2306,6 +2960,21 @@ seregul.0306 = { # Bellakar chooses to ally with TH or not
 					id = seregul.0309
 					days = { 40 60 }
 				}
+			}
+		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 10
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 33
 			}
 		}
 	}
@@ -2413,13 +3082,42 @@ seregul.0310 = { # How to stir up rebellion?
 			days = 90
 			}
 		}
-		
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 75
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 50
+			}
+		}
 	}
 	option = { # Among the commoners
 		name = seregul.0310.b 
 		trigger_event = { # Trigger Rebels Early - check this doesn't break things
 			id = lotr_thani_hazad.1999
 			days = { 1800 2000 }
+		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 100
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 75
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 50
+			}
 		}
 	}
 }
@@ -2467,12 +3165,12 @@ seregul.0311 = { # An-Balkumagan's choice
 		if = {
 			limit = { 
 				NOT = { 
-					title:k_pel.holder = { 
+					character:lineofagathohin173 = { 
 						has_character_flag = seregul_not_leading 
 					} 
 				}
 			}
-			title:k_pel.holder = {
+			character:lineofagathohin173 = {
 				trigger_event = {
 					id = seregul.0312
 					days = { 40 60 }
@@ -2485,6 +3183,21 @@ seregul.0311 = { # An-Balkumagan's choice
 					id = seregul.0312
 					days = { 40 60 }
 				}
+			}
+		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 25
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 50
 			}
 		}
 	}
@@ -2505,12 +3218,12 @@ seregul.0311 = { # An-Balkumagan's choice
 		if = {
 			limit = { 
 				NOT = { 
-					title:k_pel.holder = { 
+					character:lineofagathohin173 = { 
 						has_character_flag = seregul_not_leading 
 					} 
 				}
 			}
-			title:k_pel.holder = {
+			character:lineofagathohin173 = {
 				trigger_event = {
 					id = seregul.0313
 					days = { 40 60 }
@@ -2523,6 +3236,21 @@ seregul.0311 = { # An-Balkumagan's choice
 					id = seregul.0313
 					days = { 40 60 }
 				}
+			}
+		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 100
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 75
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 50
 			}
 		}
 	}
@@ -2606,6 +3334,25 @@ seregul.0314 = { # Bellakar is being attacked!
 	option = { # Muster the troops!
 		name = seregul.0314.a
 		scope:join_war = { add_defender = root }
+		ai_chance = {
+			base = 50
+			modifier = {
+				faith_is_good = yes
+				add = 100
+			}
+			modifier = {
+				add = 50
+				has_trait = brave
+			}
+			modifier = {
+				add = -50
+				has_trait = craven
+			}
+			ai_value_modifier = {
+				ai_honor = 2
+				ai_boldness = 1.5
+			}
+		}
 	}
 	option = { # Actually...
 		name = seregul.0314.b
@@ -2627,10 +3374,29 @@ seregul.0314 = { # Bellakar is being attacked!
 				modifier = angry_opinion
 			}
 		}
+		ai_chance = {
+			base = 50
+			modifier = {
+				faith_is_good = yes
+				add = -100
+			}
+			modifier = {
+				add = -50
+				has_trait = brave
+			}
+			modifier = {
+				add = 50
+				has_trait = craven
+			}
+			ai_value_modifier = {
+				ai_honor = -2
+				ai_boldness = -1.5
+			}
+		}
 	}
 }
 
-seregul.0315 = { # AB event when the Bellakar war starts
+seregul.0315 = { # SH event when the Bellakar war starts
 	content_source = realms_dlc
 	type = character_event
 	theme = war
@@ -2653,6 +3419,21 @@ seregul.0315 = { # AB event when the Bellakar war starts
 			casus_belli = independence_war
 			target = title:e_thon_an_kharlokh.holder
 		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 100
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 75
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 50
+			}
+		}
 	}
 	option = { # No helping the Balan-Lai
 		name = seregul.0315.b
@@ -2670,6 +3451,21 @@ seregul.0315 = { # AB event when the Bellakar war starts
 					opinion = -50
 					modifier = angry_opinion
 				}
+			}
+		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 25
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 50
 			}
 		}
 	}
@@ -2696,7 +3492,7 @@ seregul.0400 = { # The Offer Accepted
 	option = { # I write back 
 		name = seregul.0400.a 
 		add_character_flag = accepted_stormhost
-		title:k_an_balkumagan.holder = {
+		title:e_thon_an_kharlokh.holder = {
 			trigger_event = {
 				id = seregul.0401
 				days = {30 40}
@@ -2713,7 +3509,7 @@ seregul.0401 = { # AB event
 	sender = scope:seregul
 	immediate = { 
 		title:e_thon_an_kharlokh.holder = { save_scope_as = storm_marshal }
-		title:k_pel.holder = { save_scope_as = seregul }
+		character:lineofagathohin173 = { save_scope_as = seregul }
 	}
 
 	option = { # Send him the first gift
@@ -2838,9 +3634,7 @@ seregul.0405 = {
 		if = {
 			limit = {
 				NOT = {
-					character:lineofagathohin173 = {
-						has_character_flag  = seregul_has_declared_war
-					}
+					character:lineofagathohin173 = { has_character_flag  = seregul_has_declared_war }
 				}
 				character:lineofagathohin173 = { highest_held_title_tier >= tier_duchy }
 			}
@@ -2887,9 +3681,7 @@ seregul.0407 = {
 		if = {
 			limit = {
 				NOT = {
-					character:lineofagathohin173 = {
-						has_character_flag  = seregul_has_declared_war
-					}
+					character:lineofagathohin173 = { has_character_flag  = seregul_has_declared_war }
 				}
 				character:lineofagathohin173 = { highest_held_title_tier >= tier_duchy }
 			}
@@ -2977,63 +3769,32 @@ seregul.0410 = { # Time's up
 			name = seregul_exposed
 			value = yes
 		}
-		if = {
-			limit = { character:lineofagathohin173 = title:k_pel.holder }
-			title:d_balan_lai_leader.holder.confederation = {
-				every_confederation_member = {
-					limit = {
-						this != title:k_pel.holder
-						this != title:d_balan_lai_leader.holder
-					}
-					add_to_list ?= betrayed_by_seregul
+		title:d_balan_lai_leader.holder = { add_unpressed_claim = root.primary_title }
+		
+		title:d_balan_lai_leader.holder.confederation = {
+			every_confederation_member = {
+				limit = {
+					this != character:lineofagathohin173
+					this != title:d_balan_lai_leader.holder
 				}
-			}
-			title:d_balan_lai_leader.holder = {
-				add_unpressed_claim = title:k_pel
-				start_war = {
-					casus_belli = claim_cb
-					target = title:k_pel.holder
-					claimant = title:d_balan_lai_leader.holder
-					target_title = title:k_pel
-				}
-			}
-			title:d_balan_lai_leader.holder = {
-				random_character_war = {
-					limit = {
-						using_cb = claim_cb
-						primary_defender = title:k_pel.holder
-					}
-					save_scope_as = join_war
-				}
+				add_to_list ?= betrayed_by_seregul
 			}
 		}
-		else_if = {
-			limit = { character:lineofagathohin173 = title:d_pel.holder }
-			title:d_balan_lai_leader.holder.confederation = {
-				every_confederation_member = {
-					limit = {
-						this != title:d_pel.holder
-						this != title:d_balan_lai_leader.holder
-					}
-				add_to_list ?= betrayed_by_seregul
-				}
+		title:d_balan_lai_leader.holder = {
+			start_war = {
+				casus_belli = claim_cb
+				target = character:lineofagathohin173
+				claimant = title:d_balan_lai_leader.holder
+				target_title = root.primary_title
 			}
-			title:d_balan_lai_leader.holder = {
-				add_unpressed_claim = title:d_pel
-				start_war = {
-					casus_belli = duchy_conquest_cb
-					target = title:d_pel.holder
-					target_title = title:d_pel
+		}
+		title:d_balan_lai_leader.holder = {
+			random_character_war = {
+				limit = {
+					using_cb = claim_cb
+					primary_defender = root
 				}
-			}
-			title:d_balan_lai_leader.holder = {
-				random_character_war = {
-					limit = {
-						using_cb = duchy_conquest_cb
-						primary_defender = title:d_pel.holder
-					}
-					save_scope_as = join_war
-				}
+				save_scope_as = join_war
 			}
 		}
 	}
@@ -3067,7 +3828,7 @@ seregul.0411 = { # Seregul has betrayed us!
 		animation = rage
 	}
 	right_portrait = {
-		character = title:k_pel.holder
+		character = scope:seregul
 		animation = worry
 	}
 	immediate = { 
@@ -3153,6 +3914,21 @@ seregul.0412 = { # DOW on the Balan Lai
 			}
 		}
 		scope:join_war = { add_defender = title:c_mispir.holder	}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 100
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 75
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 50
+			}
+		}
 	}
 	option = { # Ask for the Stormhost's help
 		trigger = {
@@ -3182,6 +3958,21 @@ seregul.0412 = { # DOW on the Balan Lai
 			}
 		}
 		scope:join_war = { add_defender = title:c_mispir.holder	}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 25
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 50
+			}
+		}
 	}
 }
 
@@ -3191,16 +3982,16 @@ seregul.0413 = { # SH event, Seregul calls for aid
 	theme = war
 	title = seregul.0413.t
 	desc = seregul.0413.desc
-	
 	left_portrait = {
 		character = root
 		animation = schadenfreude
 	}
 	right_portrait = {
-		character = title:k_pel.holder
+		character = scope:seregul
 		animation = beg
 	}
-	immediate = { title:k_pel.holder = { save_scope_as = seregul } }
+	trigger = { character:lineofagathohin173 = { is_alive = yes } }
+	immediate = { character:lineofagathohin173 = { save_scope_as = seregul } }
 
 	option = { # For a price...
 		name = seregul.0413.a
@@ -3210,11 +4001,40 @@ seregul.0413 = { # SH event, Seregul calls for aid
 			value = yes
 		}
 		scope:join_war = { add_attacker = root }
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 60
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 50
+			}
+		}
 	}
 
 	option = { # Hah!
 		name = seregul.0413.b
 		add_stress = minor_stress_impact_loss
+		scope:seregul = {
+			send_interface_toast = {
+				title = seregul.0413.b.tt
+				left_icon = title:e_thon_an_kharlokh.holder
+				add_stress = minor_stress_impact_gain
+			}
+		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 40
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 50
+			}
+		}
 	}
 }
 
@@ -3230,7 +4050,7 @@ seregul.0414 = { # War over - Victory for Seregul!
 		animation = ecstasy
 	}
 	right_portrait = {
-		character = title:d_balan_lai_leader.holder
+		character = scope:defender
 		animation = prisondungeon
 	}
 
@@ -3238,14 +4058,18 @@ seregul.0414 = { # War over - Victory for Seregul!
 		name = seregul.0414.a
 		every_prisoner = {
 			limit = {
-				this = title:d_balan_lai_leader.holder
-				this = { has_relation_rival = root }
-				this = { has_relation_nemesis = root }
-				this = { has_relation_grudge = root }
+				OR = {
+					this = scope:defender
+					this = { has_relation_rival = root }
+					this = { has_relation_nemesis = root }
+					this = { has_relation_grudge = root }
+				}
 			}
-			execute_prisoner_effect ?= {
-				VICTIM ?= prev
-				EXECUTIONER = root
+			root = {
+				execute_prisoner_effect ?= {
+					VICTIM ?= prev
+					EXECUTIONER = this
+				}
 			}
 		}
 		add_dread = 30
@@ -3272,48 +4096,85 @@ seregul.0415 = { # War over - Seregul defeated!
 		first_valid = {
 			triggered_desc = {
 				trigger = {
-					root != title:k_pel.holder
-					global_var:seregul_exposed = yes
+					OR = {
+						root != scope:attacker
+						AND = {
+							root = scope:attacker
+							exists = global_var:seregul_exposed
+						}
+					}
 				}
 				desc = seregul.0415.desc.a
 			}
 			triggered_desc = {
-				trigger = { root = title:k_pel.holder }
+				trigger = { 
+					root = scope:attacker
+					NOT = { exists = global_var:seregul_exposed } 
+				}
 				desc = seregul.0415.desc.b
 			}
-			desc = seregul.0415.desc.c
 		}
 	}
 	
 	left_portrait = {
-		character = title:d_balan_lai_leader.holder
+		character = scope:defender
 		animation = celebrate_sword
 	}
 	right_portrait = {
-		character = title:k_pel.holder
+		character = scope:attacker
 		animation = prisondungeon
+	}
+	immediate = {
+		character:lineofagathohin173 = {
+			remove_trait = balan_lai_member
+		}
 	}
 
 	option = {
-		trigger = { root != title:k_pel.holder }
+		trigger = { 
+			OR = {
+				root != scope:attacker
+				AND = {
+					root = scope:attacker
+					exists = global_var:seregul_exposed
+				}
+			}
+		}
 		name = seregul.0415.a
 		root = {
 			execute_prisoner_effect = {
-				VICTIM = title:d_pel.holder
-				EXECUTIONER = root
+				VICTIM = scope:attacker
+				EXECUTIONER = this
 			}
 		}
 		add_prestige = massive_prestige_gain
 	}
 	option = {
-		trigger = { root = title:k_pel.holder }
+		trigger = { 
+			root = scope:attacker 
+			NOT = { exists = global_var:seregul_exposed }
+		}
 		name = seregul.0415.b
-		root.dynasty = { add_dynasty_prestige = major_prestige_loss }
+		root.dynasty = {
+			add_dynasty_prestige = -500
+			add_dynasty_prestige_level = -1
+		}
 		show_as_tooltip = {
 			title:d_balan_lai_leader.holder = {
 				execute_prisoner_effect = {
-					VICTIM = root
+					VICTIM =scope:attacker
 					EXECUTIONER = title:d_balan_lai_leader.holder
+				}
+			}
+		}
+	}
+	after = {
+		title:d_balan_lai_leader.holder.confederation = {
+			every_confederation_member = {
+				add_opinion = {
+					target = title:k_pel.holder
+					opinion = -200
+					modifier = outraged_opinion
 				}
 			}
 		}
@@ -3327,7 +4188,7 @@ seregul.0416 = { # Stormhost's demands
 	title = seregul.0416.t
 	desc = {
 		triggered_desc = {
-			trigger = { global_var:stormhost_helped = yes }
+			trigger = { exists = global_var:stormhost_helped }
 			desc = seregul.0416.desc.a
 		}
 		desc = seregul.0416.desc.b
@@ -3341,17 +4202,33 @@ seregul.0416 = { # Stormhost's demands
 		character = title:e_thon_an_kharlokh.holder
 		animation = schadenfreude
 	}
+	immediate = { title:e_thon_an_kharlokh.holder = { save_scope_as = storm_marshal } }
 
 	option = { # Accept (tributary)
-		trigger = { NOT = { global_var:stormhost_helped = yes } }
+		trigger = { NOT = { exists = global_var:stormhost_helped } }
 		name = seregul.0416.a
 		start_tributary = {
 			contract_group = tributary_subjugated
 			suzerain = title:e_thon_an_kharlokh.holder
 		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 100
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 75
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 50
+			}
+		}
 	}
 	option = { # Accept (vassalization)
-		trigger = { global_var:stormhost_helped = yes }
+		trigger = { exists = global_var:stormhost_helped }
 		name = seregul.0416.b
 
 		create_title_and_vassal_change = {
@@ -3377,13 +4254,40 @@ seregul.0416 = { # Stormhost's demands
 			}
 		}
 		resolve_title_and_vassal_change = scope:change2
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 75
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 50
+			}
+		}
 	}
 	option = { # This is absurd, let them come!
 		name = seregul.0416.c
 		title:e_thon_an_kharlokh.holder = {
 			start_war = {
-				casus_belli = vassalization_cb
+				casus_belli = invasion_war
 				target = root
+				target_title = title:k_kharadune
+			}
+		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 25
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 50
 			}
 		}
 	}
