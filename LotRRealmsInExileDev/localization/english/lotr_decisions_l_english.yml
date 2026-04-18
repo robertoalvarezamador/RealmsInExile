@@ -307,7 +307,7 @@
  decision_reclamation_of_moria_desc: "[khazaddum|E] was the mightiest kingdom of the [dwarves|E] in [middleearth|E]. With the fall of the [balrog|E], the greatest impediment to a Dwarven return to it has been resolved.\n\nHowever, there still remain many [goblins|E] and [orcs|E] hiding in its depths. We must cleanse the depths, allowing the [longbeards|E] a safe return to their ancient mansion. Their strength shall be needed in the wars to come."
  decision_reclamation_of_moria_confirm: "Let the greatest mansion rise anew!"
  decision_reclamation_of_moria_title_tt: "\n$BULLET_WITH_TAB$[GetTitleByKey('k_khazad_dum').GetName]\n$BULLET_WITH_TAB$[GetTitleByKey('d_zirakzigil').GetName]\n$BULLET_WITH_TAB$[GetTitleByKey('d_barazinbar').GetName]\n$BULLET_WITH_TAB$[GetTitleByKey('d_bundushathur').GetName]"
- decision_reclamation_of_moria_troops_tt: "You forge an [alliance|E] with the [dwarves|E] for the [battle|E] against [sauroncharacter|E] while periodically recieving troops associated with the [dwarf_in_moria.GetCulture.GetName] [culture|E]\n"
+ decision_reclamation_of_moria_troops_tt: "You forge an [alliance|E] with the [dwarves|E] for the [battle|E] against [sauroncharacter|E] while periodically receiving troops associated with the [dwarf_in_moria.GetCulture.GetName] [culture|E]\n"
  decision_reclamation_of_moria_tt.1: "If they accept, [dwarf_in_moria.GetName] receives the duchies of $decision_reclamation_of_moria_title_tt$"
  decision_reclamation_of_moria_tt.2: "If they accept, a family member of the [dwarf_in_moria.GetDynastyName] dynasty, [dwarf_in_moria.GetName], receives $decision_reclamation_of_moria_title_tt$"
  decision_reclamation_of_moria_tt.3: "If they accept, [dwarf_in_moria.GetName], a Dwarf from the reputed dynasty of [dwarf_in_moria.GetDynastyName] in the Iron Mountains receives$decision_reclamation_of_moria_title_tt$"
@@ -2422,7 +2422,7 @@
  summon_mumakil_trader_tt: "You will summon a trader to purchase ten [GetMaA('war_mumak').GetName] [men_at_arms|E]"
  summon_mumakil_trader_inflated_price_tt: "#warning You will pay an inflated price compared to recruiting them directly!#!"
  summon_mumakil_trader_recruitment_info_tt: "#help Direct recruitment is unlocked via:\n$BULLET_WITH_TAB$The [GetBuilding('mumakil_pen_01').GetName] [duchy_building|E] in the [GetGeographicalRegion('special_region_build_mumakil_pens').GetName]\n$BULLET_WITH_TAB$The [GetBuilding('wonder_palace_of_haruzan_03').GetName] [special_building|E] in [GetTitleByKey('b_amrun').GetNameNoTier]#!"
- decision_purchase_mumakil_desc: "While not neccessarily native to our lands, my people have the knowledge needed to tame and utilize the mighty Mûmakil in war. While it would cost me significantly more compared to raising them myself, I could pay to import them from the far south, in order to give me an edge in the wars to come..."
+ decision_purchase_mumakil_desc: "While not necessarily native to our lands, my people have the knowledge needed to tame and utilize the mighty Mûmakil in war. While it would cost me significantly more compared to raising them myself, I could pay to import them from the far south, in order to give me an edge in the wars to come..."
  decision_purchase_mumakil_confirm: "Find me a trader."
 
  decision_jelut_empire: "Unite the Jelut"
@@ -2837,6 +2837,8 @@
  decision_dol_amroth_harondor_tooltip: "Convince the Harondorim to join you"
  decision_dol_amroth_harondor_confirm: "It shall begin in Harfalas."
  decision_dol_amroth_harondor_tt: "Unlocks the [GetDecision('decision_dol_amroth_umbar').GetName] and [GetDecision('decision_harnen_kingdom').GetName] [decision|E]s"
+ gondor_holds_harfalas: "Your [liege|E] completely controls [GetTitleByKey('d_harfalas').GetNameNoTier]"
+ 
  
  decision_dol_amroth_umbar: "Burn Umbar"
  decision_dol_amroth_umbar_desc: "For many long years, [umbar|E] has been a thorn in [gondor|E]'s side. A haven full of bloodthirsty Corsairs, its black fleets have harried the coasts along the Bay of Belfalas ever since the sea-might of Gondor waned and Umbar became lost to the Winged Crown.\n\nWith our foothold in Harondor established, and our army and navy built up, the time has come to strike a decisive blow against the Corsairs - a blow so severe that they will not recover from it."
@@ -3713,6 +3715,27 @@
  struggle_balrog_ending_serve_balrog_decision_effect_approach_balrog_3: "If you fail, you will #N DIE!#!."
  struggle_balrog_ending_serve_balrog_decision_effect_approach_balrog_4: "Regardless of the outcome, the [struggle|E] will continue."
 
+ struggle_balrog_explore_moria: "Explore Moria"
+ struggle_balrog_explore_moria_desc: "Moria, Dwarrowdelf, [khazaddum|E]. Many names it has, and many secrets. Treasure there is to be found here, and lost heirlooms of [durinsfolk|E]."
+ struggle_balrog_explore_moria_tooltip: "Seek treasure in the Mines of Moria."
+ struggle_balrog_explore_moria_confirm: "Set Forth"
+ decision_explore_moria.tt: "You are [struggle_involved|E] in the [balrog_struggle|E]."
+ decision_explore_moria.tt_interloper: "You are an [struggle_interloper|E] in the [balrog_struggle|E]."
+ decision_explore_moria.tt2: "Risk the [balrog|E]'s ire in search of [dwarven|E] [artifacts|E] and treasure."
+ decision_explore_moria.tt3: "Your [camp|E] is in [GetGeographicalRegion('middleearth_mountains_misty_khazad_dum').GetName] region"
+
+ struggle_balrog_hide_realm: "Hide Realm"
+ struggle_balrog_hide_realm_desc: "The [balrog|E] destroyed [khazaddum|E], and it will destroy us! Our only hope is to seclude ourselves entirely, to hide in dark holes until the danger has passed."
+ struggle_balrog_hide_realm_tooltip: "Calm the Balrog"
+ struggle_balrog_hide_realm_confirm: "Shut the Gate"
+ struggle_balrog_hide_realm.tt: "The [balrog_struggle|E] will receive an annual Calming [struggle_catalyst_catalyst|E] while you have the [GetModifier('lotr_balrog_hiding_realm').GetNameWithTooltip] [modifier|E]."
+ 
+ struggle_balrog_hide_realm_end: "Emerge from Hiding"
+ struggle_balrog_hide_realm_end_desc: "The danger of the [balrog|E] has passed. We may emerge once more."
+ struggle_balrog_hide_realm_end_tooltip: "Emerge from Hiding"
+ struggle_balrog_hide_realm_end_confirm: "Open the Gate"
+ 
+ 
  ### Thâni-Hazâd Struggle ###
  struggle_thani_hazad_dissolution: "Dissolve the Balân-Lâi"
  struggle_thani_hazad_dissolution_description: "For too long has this land been trapped in the frozen order of the princes! They have grown fat on the plenty of the land, while denying all others opportunity for rank or honor. Well, no longer. We shall shatter their cherished council, and truly free this land to find a new destiny."
@@ -4723,7 +4746,7 @@
  zantaka_ruler_must_be_hooked: "Your [spouse|e] rules [GetTitleByKey('c_emelcyn').GetNameNoTier] and is the target of a [strong_hook|e]"
 
  decision_subdue_murnak: "Subdue Muraakan"
- decision_subdue_murnak_tooltip: "Subdue the city state of [GetTitleByKey('c_murnak').GetNameNoTier] that seperates your realm in two."
+ decision_subdue_murnak_tooltip: "Subdue the city state of [GetTitleByKey('c_murnak').GetNameNoTier] that separates your realm in two."
  decision_subdue_murnak_desc: "[GetTitleByKey('c_emelcyn').GetNameNoTier], and indeed [GetTitleByKey('d_sylara').GetNameNoTier], are mine. Yet, the petty city of [GetTitleByKey('c_murnak').GetNameNoTier] dares reject my authority as the rightful master of all of eastern [GetTitleByKey('k_lyneria').GetNameNoTier], staunchly declaring its independence from my newly founded realm. Such resistance from the city that dares split my lands in two is, of course, innaceptable. \n\nYet, I must be careful. The Lynerian League is meant to protect its members from would-be hegemons and, though it has in practice become a tool for the great cities to opress the lesser ones, would be sure to act against my rise if given the chance. Even now, I cannot hope to defeat the whole of [GetTitleByKey('k_lyneria').GetNameNoTier] by myself. As such, I will have to keep my actions hidden until it is far too late for intervention to matter."
  decision_subdue_murnak_confirm: "I have spun far less believable lies..."
  decision_subdue_murnak_effect_tt: "You will decide how to go about subduing [GetTitleByKey('c_murnak').GetNameNoTier]. \n#N Be warned, the League will not accept any further expansion without a fight. If you fail to subdue [GetTitleByKey('c_murnak').GetNameNoTier], there will be consequences.#!"

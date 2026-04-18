@@ -22,7 +22,7 @@ environment_standard = {
 			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
 			affected_by_shadow = yes
 
-			color = hsv{ 0.1 0.45 1.5 }	# Hue, saturation, value. Increase value for more intense lights
+			color = hsv{ 0.1 0.4 1.25 }	# Hue, saturation, value. Increase value for more intense lights
 			position = cylindrical{ @main_light_radius 	@main_light_height 	30 }	# Radius, height, angle
 
 			# For spot lights and directional lights
@@ -76,7 +76,7 @@ environment_standard = {
 	}
 
 	shadow_camera = {
-		position = cylindrical { @main_light_radius 	300	30 }	# Radius, height, angle
+		position = cylindrical { 175 300 30 }	# Radius, height, angle
 		look_at = { 0 0	0 }
 		look_at_node = {
 			default = camera_torso_look_at
@@ -160,2223 +160,12 @@ environment_hud = {
 #########################################################################
 #########################################################################
 
-throneroom_hadorim_high = {
-
-	cubemap = "gfx/portraits/environments/frontend_west_01.dds" # <-- swap if needed
-	cubemap_intensity = 0.33          # keeps reflections subtle
-
-	lights = {
-
-		#################################################################
-		#                       KEY / MAIN LIGHT                        #
-		#################################################################
-		0 = {
-			type = "spot_light"
-			affected_by_shadow = yes
-
-			# Very slightly warm white
-			color = hsv{ 0.08 0.50 1.10 }
-			position = cylindrical{ 220 280  30 }   # radius, height, angle
-
-			look_at_node = { default = camera_torso_look_at }
-
-			radius   = 1000
-			falloff  = 12
-			outer_cone_angle = 35
-			inner_cone_angle = 5
-		}
-
-		#################################################################
-		#                         FILL LIGHT                            #
-		#################################################################
-		1 = {
-			type = "spot_light"
-			affected_by_shadow = no        # fill light usually doesn’t cast
-
-			# Neutral / slightly cool to balance the key
-			color = hsv{ 0.08 0.5 0.40 }
-			position = cylindrical{ 220 180 -30 }
-
-			look_at_node = { default = camera_torso_look_at }
-
-			radius   = 1000
-			falloff  = 18
-			outer_cone_angle = 45
-			inner_cone_angle = 0
-		}
-
-		#################################################################
-		#                         RIM / KICK                            #
-		#################################################################
-		2 = {
-			type = "directional_light"
-			affected_by_shadow = yes
-
-			# Cool blue rim to carve the silhouette
-			color = hsv{ 0.08 0.4 0.7 }
-			position = cylindrical{ 300 200 -150 }
-
-			look_at_node = { default = camera_torso_look_at }
-		}
-	}
-
-	# Keeps shadow map tight around the bust so it doesn’t waste resolution
-	shadow_camera = {
-		position = cylindrical{ 220 280 30 }
-		look_at_node = { default = camera_torso_look_at }
-		fov = 50
-		camera_near_far = { 50 600 }
-	}
-}
-
-### Dale Thronerooms
-
-environment_dale_low = {
-	cubemap = "gfx/portraits/environments/events_fp1_throneroom_tribal.dds"
-	cubemap_intensity = 1.2
-
-	lights = {
-		#########################################################################
-		#								KEY LIGHT								#
-		#########################################################################
-		0 = {
-			type = "spot_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.07 0.6 1.25 }
-			position = cylindrical	{ 175 250 0 } # Radius, height, angle
-
-			# For spot lights and directional lights
-			look_at = { 0 5 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For point lights
-			outer_cone_angle = 30
-			inner_cone_angle = 0
-
-
-		}
-
-		#########################################################################
-		#							RIGHT RIM LIGHT								#
-		#########################################################################
-		1 = {
-
-			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.07 0.55 0.75 } # Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ 200 200	120 } # Radius, height, angle
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For point lights
-			outer_cone_angle = 55
-			inner_cone_angle = 0
-		}
-
-		#########################################################################
-		#							LEFT RIM LIGHT								#
-		#########################################################################
-		2 = {
-			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.07 1.0 0.75 } # Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ 200 200	-110 } # Radius, height, angle
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For point lights
-			outer_cone_angle = 55
-			inner_cone_angle = 0
-		}
-	}
-
-	shadow_camera = {
-		position = cylindrical { 175 250 0 } # Radius, height, angle
-		look_at = { 0 0	0 }
-		look_at_node = {
-			default = camera_torso_look_at
-		}
-		fov = 70
-		camera_near_far = { 10 650 }
-	}
-}
-
-environment_dale_mid = {
-	cubemap = "gfx/portraits/environments/castle_interior_01.dds"
-	cubemap_intensity = 0.4
-
-	lights = {
-		#########################################################################
-		#								KEY LIGHT								#
-		#########################################################################
-		0 = {
-			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.6 0.1 1.25 }
-			position = cylindrical	{ 250 300 30 } # Radius, height, angle
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For point lights
-			outer_cone_angle = 30
-			inner_cone_angle = 5
-		}
-
-		#########################################################################
-		#							RIGHT RIM LIGHT								#
-		#########################################################################
-		1 = {
-
-			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.05 0.8 0.5 }
-			position = cylindrical{ 300 150 -110 } # Radius, height, angle
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For point lights
-			outer_cone_angle = 30
-			inner_cone_angle = 0
-		}
-
-		#########################################################################
-		#							LEFT RIM LIGHT								#
-		#########################################################################
-		2 = {
-			type = "spot_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.6 0.15 0.75 }
-			position = cylindrical{ 220 200 110 }
-
-			look_at = { 0 18 0 }
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For spot lights
-			outer_cone_angle = 65
-			inner_cone_angle = 0
-		}
-	}
-
-	shadow_camera = {
-		position = cylindrical { 160 200 50 } # Radius, height, angle
-		look_at = { 0 0	0 }
-		look_at_node = {
-				default = camera_torso_look_at
-			}
-		fov = 70
-		camera_near_far = { 10 650 }
-	}
-}
-
-environment_dale_high = {
-		cubemap = "gfx/portraits/environments/castle_interior_01.dds"
-	cubemap_intensity = 0.4
-
-	lights = {
-		#########################################################################
-		#								KEY LIGHT								#
-		#########################################################################
-		0 = {
-			type = "spot_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.07 0.15 1.0 }
-			position = cylindrical	{ 200 220 25 }
-
-			# For spot lights and directional lights
-			look_at = { 0 5 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For point lights
-			outer_cone_angle = 30
-			inner_cone_angle = 0
-
-
-		}
-
-		#########################################################################
-		#							RIGHT RIM LIGHT								#
-		#########################################################################
-		1 = {
-
-			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.05 0.2 0.25 } # Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ 140 175 -105 } # Radius, height, angle
-
-			# For spot lights and directional lights
-			look_at = { 0 5 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For point lights
-			outer_cone_angle = 55
-			inner_cone_angle = 0
-		}
-
-		#########################################################################
-		#							LEFT RIM LIGHT								#
-		#########################################################################
-		2 = {
-			type = "directional_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.07 0.1 2.0 } # Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ 200 250	120 } # Radius, height, angle
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For point lights
-			outer_cone_angle = 85
-			inner_cone_angle = 0
-		}
-	}
-
-	shadow_camera = {
-		position = cylindrical{ 200 220 25  }
-		look_at = { 0 0	0 }
-		look_at_node = {
-				default = camera_torso_look_at
-			}
-		fov = 70
-		camera_near_far = { 10 650 }
-	}
-}
-
-### Rivendell
-
-environment_rivendell = {
-	cubemap = "gfx/portraits/environments/castle_interior_01_fire.dds"
-	cubemap_intensity = 0.5
-
-	lights = {
-		#########################################################################
-		#								KEY LIGHT								#
-		#########################################################################
-		0 = {
-			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.04 0.4 1.2 }	# Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ @main_light_radius 	@main_light_height 	30 }	# Radius, height, angle
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For point lights
-			outer_cone_angle = 25
-			inner_cone_angle = 5
-		}
-
-		#########################################################################
-		#							RIGHT RIM LIGHT								#
-		#########################################################################
-		1 = {
-			type = "spot_light"
-			affected_by_shadow = no
-			color = hsv{ 0.05 0.6 1.3 }
-			position = cylindrical{ @main_light_radius 200 -120 }
-
-			look_at = { 0 -35 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			radius = 1000
-			falloff = 50
-
-			outer_cone_angle = 18
-			inner_cone_angle = 0
-		}
-
-		#########################################################################
-		#							LEFT RIM LIGHT								#
-		#########################################################################
-		2 = {
-			type = "directional_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.6 0.3 1 }
-			position = cylindrical{ 200 100 -160 }
-
-			look_at = { 0 18 0 }
-		}
-	}
-
-	shadow_camera = {
-		position = cylindrical { @main_light_radius 	300	30 }	# Radius, height, angle
-		look_at = { 0 0	0 }
-		look_at_node = {
-			default = camera_torso_look_at
-		}
-		fov = 50
-		camera_near_far = { 100 500 }
-	}
-}
-
-### Grey Havens 
-
-environment_grey_havens = {
-	cubemap = "gfx/portraits/environments/castle_interior_01.dds"
-	cubemap_intensity = 1.2
-
-	lights = {
-		#########################################################################
-		#								KEY LIGHT								#
-		#########################################################################
-		0 = {
-			type = "spot_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.04 0.7 2.0 }
-			position = cylindrical	{ 188 320 -120 }
-
-			look_at = {	0 0 0 }
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For point lights
-			outer_cone_angle = 25
-			inner_cone_angle = 0
-		}
-
-		#########################################################################
-		#							RIGHT RIM LIGHT								#
-		#########################################################################
-		1 = {
-			type = "directional_light"	# Valid types are "spot_light", "point_light", and "directional_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.05 0.5 1.4 } # Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ 100 	200	-150 } # Radius, height, angle
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# # For spot lights and point lights
-			# radius = 1000
-			# falloff = 10
-
-			# # For point lights
-			# outer_cone_angle = 85
-			# inner_cone_angle = 0
-		}
-
-		#########################################################################
-		#							LEFT RIM LIGHT								#
-		#########################################################################
-		2 = {
-			type = "directional_light"	# Valid types are "spot_light", "point_light", and "directional_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.1 0.9 1.4 } # Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ 100 	200	  80 } # Radius, height, angle
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# # For spot lights and point lights
-			# radius = 1000
-			# falloff = 10
-
-			# # For point lights
-			# outer_cone_angle = 85
-			# inner_cone_angle = 0
-		}
-	}
-
-	shadow_camera = {
-		position = cylindrical{ 188 320 -120 }
-		look_at = { 0 0	0 }
-		look_at_node = {
-			default = camera_torso_look_at
-		}
-		fov = 30
-		camera_near_far = { 10 650 }
-	}
-
-}
-
-
-### Noldor Thronerooms
-
-# Noldor Emperors
-
-environment_noldor_emperor = {
-
-	cubemap = "gfx/portraits/environments/frontend_west_01.dds" # <-- swap if needed
-	cubemap_intensity = 0.33          # keeps reflections subtle
-
-	lights = {
-
-		#################################################################
-		#                       KEY / MAIN LIGHT                        #
-		#################################################################
-		0 = {
-			type = "spot_light"
-			affected_by_shadow = yes
-
-			# Very slightly warm white
-			color = hsv{ 0.6 0.5 1.2 }
-			position = cylindrical{ 220 280  30 }   # radius, height, angle
-
-			look_at_node = { default = camera_torso_look_at }
-
-			radius   = 1000
-			falloff  = 12
-			outer_cone_angle = 35
-			inner_cone_angle = 5
-		}
-
-		#################################################################
-		#                         FILL LIGHT                            #
-		#################################################################
-		1 = {
-			type = "spot_light"
-			affected_by_shadow = no        # fill light usually doesn’t cast
-
-			# Neutral / slightly cool to balance the key
-			color = hsv{ 0.60 0.05 0.8 }
-			position = cylindrical{ 220 180 -30 }
-
-			look_at_node = { default = camera_torso_look_at }
-
-			radius   = 1000
-			falloff  = 18
-			outer_cone_angle = 45
-			inner_cone_angle = 0
-		}
-
-		#################################################################
-		#                         RIM / KICK                            #
-		#################################################################
-		2 = {
-			type = "directional_light"
-			affected_by_shadow = yes
-
-			# Cool blue rim to carve the silhouette
-			color = hsv{ 0.55 0.20 2.30 }
-			position = cylindrical{ 300 200 -150 }
-
-			look_at_node = { default = camera_torso_look_at }
-		}
-	}
-
-	# Keeps shadow map tight around the bust so it doesn’t waste resolution
-	shadow_camera = {
-		position = cylindrical{ 220 280 30 }
-		look_at_node = { default = camera_torso_look_at }
-		fov = 50
-		camera_near_far = { 50 600 }
-	}
-}
-
-# Noldor Kings
-
-environment_noldor_king = {
-
-	cubemap = "gfx/portraits/environments/frontend_west_01.dds" # <-- swap if needed
-	cubemap_intensity = 0.33          # keeps reflections subtle
-
-	lights = {
-
-		#################################################################
-		#                       KEY / MAIN LIGHT                        #
-		#################################################################
-		0 = {
-			type = "spot_light"
-			affected_by_shadow = yes
-
-			# Very slightly warm white
-			color = hsv{ 0.15 0.2 1 }
-			position = cylindrical{ 220 280  30 }   # radius, height, angle
-
-			look_at_node = { default = camera_torso_look_at }
-
-			radius   = 1000
-			falloff  = 12
-			outer_cone_angle = 35
-			inner_cone_angle = 5
-		}
-
-		#################################################################
-		#                         FILL LIGHT                            #
-		#################################################################
-		1 = {
-			type = "spot_light"
-			affected_by_shadow = no        # fill light usually doesn’t cast
-
-			# Neutral / slightly cool to balance the key
-			color = hsv{ 0.60 0.05 0.60 }
-			position = cylindrical{ 220 180 -30 }
-
-			look_at_node = { default = camera_torso_look_at }
-
-			radius   = 1000
-			falloff  = 18
-			outer_cone_angle = 45
-			inner_cone_angle = 0
-		}
-
-		#################################################################
-		#                         RIM / KICK                            #
-		#################################################################
-		2 = {
-			type = "directional_light"
-			affected_by_shadow = yes
-
-			# Cool blue rim to carve the silhouette
-			color = hsv{ 0.15 0.4 2.30 }
-			position = cylindrical{ 300 200 -150 }
-
-			look_at_node = { default = camera_torso_look_at }
-		}
-	}
-
-	# Keeps shadow map tight around the bust so it doesn’t waste resolution
-	shadow_camera = {
-		position = cylindrical{ 220 280 30 }
-		look_at_node = { default = camera_torso_look_at }
-		fov = 50
-		camera_near_far = { 50 600 }
-	}
-}
-
-# Noldor Dukes
-
-environment_noldor_duke = {
-
-	cubemap = "gfx/portraits/environments/frontend_west_01.dds" # <-- swap if needed
-	cubemap_intensity = 0.33          # keeps reflections subtle
-
-	lights = {
-
-		#################################################################
-		#                       KEY / MAIN LIGHT                        #
-		#################################################################
-		0 = {
-			type = "spot_light"
-			affected_by_shadow = yes
-
-			# Very slightly warm white
-			color = hsv{ 0.08 0.10 0.8 }
-			position = cylindrical{ 220 280  30 }   # radius, height, angle
-
-			look_at_node = { default = camera_torso_look_at }
-
-			radius   = 1000
-			falloff  = 12
-			outer_cone_angle = 35
-			inner_cone_angle = 5
-		}
-
-		#################################################################
-		#                         FILL LIGHT                            #
-		#################################################################
-		1 = {
-			type = "spot_light"
-			affected_by_shadow = no        # fill light usually doesn’t cast
-
-			# Neutral / slightly cool to balance the key
-			color = hsv{ 0.60 0.05 0.45 }
-			position = cylindrical{ 220 180 -30 }
-
-			look_at_node = { default = camera_torso_look_at }
-
-			radius   = 1000
-			falloff  = 18
-			outer_cone_angle = 45
-			inner_cone_angle = 0
-		}
-
-		#################################################################
-		#                         RIM / KICK                            #
-		#################################################################
-		2 = {
-			type = "directional_light"
-			affected_by_shadow = yes
-
-			# Cool blue rim to carve the silhouette
-			color = hsv{ 0.15 0.50 1.6 }
-			position = cylindrical{ 300 200 -150 }
-
-			look_at_node = { default = camera_torso_look_at }
-		}
-	}
-
-	# Keeps shadow map tight around the bust so it doesn’t waste resolution
-	shadow_camera = {
-		position = cylindrical{ 220 280 30 }
-		look_at_node = { default = camera_torso_look_at }
-		fov = 50
-		camera_near_far = { 50 600 }
-	}
-}
-
-# Noldor Counts
-
-environment_noldor_count = {
-
-	cubemap = "gfx/portraits/environments/frontend_west_01.dds" # <-- swap if needed
-	cubemap_intensity = 0.33          # keeps reflections subtle
-
-	lights = {
-
-		#################################################################
-		#                       KEY / MAIN LIGHT                        #
-		#################################################################
-		0 = {
-			type = "spot_light"
-			affected_by_shadow = yes
-
-			# Very slightly warm white
-			color = hsv{ 0.08 0.10 1 }
-			position = cylindrical{ 220 280  30 }   # radius, height, angle
-
-			look_at_node = { default = camera_torso_look_at }
-
-			radius   = 1000
-			falloff  = 12
-			outer_cone_angle = 35
-			inner_cone_angle = 5
-		}
-
-		#################################################################
-		#                         FILL LIGHT                            #
-		#################################################################
-		1 = {
-			type = "spot_light"
-			affected_by_shadow = no        # fill light usually doesn’t cast
-
-			# Neutral / slightly cool to balance the key
-			color = hsv{ 0.60 0.05 0.60 }
-			position = cylindrical{ 220 180 -30 }
-
-			look_at_node = { default = camera_torso_look_at }
-
-			radius   = 1000
-			falloff  = 18
-			outer_cone_angle = 45
-			inner_cone_angle = 0
-		}
-
-		#################################################################
-		#                         RIM / KICK                            #
-		#################################################################
-		2 = {
-			type = "directional_light"
-			affected_by_shadow = yes
-
-			# Cool blue rim to carve the silhouette
-			color = hsv{ 0.55 0.20 1.30 }
-			position = cylindrical{ 300 200 -150 }
-
-			look_at_node = { default = camera_torso_look_at }
-		}
-	}
-
-	# Keeps shadow map tight around the bust so it doesn’t waste resolution
-	shadow_camera = {
-		position = cylindrical{ 220 280 30 }
-		look_at_node = { default = camera_torso_look_at }
-		fov = 50
-		camera_near_far = { 50 600 }
-	}
-}
-
-### Dwarves
-
-environment_throneroom_dwarf_highest = {
-
-	cubemap = "gfx/portraits/environments/frontend_west_01.dds" # <-- swap if needed
-	cubemap_intensity = 0.33          # keeps reflections subtle
-
-	lights = {
-
-		#################################################################
-		#                       KEY / MAIN LIGHT                        #
-		#################################################################
-		0 = {
-			type = "spot_light"
-			affected_by_shadow = yes
-
-			# Very slightly warm white
-			color = hsv{ 0.08 0.40 1.30 }
-			position = cylindrical{ 220 280  30 }   # radius, height, angle
-
-			look_at_node = { default = camera_torso_look_at }
-
-			radius   = 1000
-			falloff  = 12
-			outer_cone_angle = 35
-			inner_cone_angle = 5
-		}
-
-		#################################################################
-		#                         FILL LIGHT                            #
-		#################################################################
-		1 = {
-			type = "spot_light"
-			affected_by_shadow = no        # fill light usually doesn’t cast
-
-			# Neutral / slightly cool to balance the key
-			color = hsv{ 0.60 1 0.60 }
-			position = cylindrical{ 220 180 -30 }
-
-			look_at_node = { default = camera_torso_look_at }
-
-			radius   = 1000
-			falloff  = 18
-			outer_cone_angle = 45
-			inner_cone_angle = 0
-		}
-
-		#################################################################
-		#                         RIM / KICK                            #
-		#################################################################
-		2 = {
-			type = "directional_light"
-			affected_by_shadow = yes
-
-			# Cool blue rim to carve the silhouette
-			color = hsv{ 0.55 0.20 1.30 }
-			position = cylindrical{ 300 200 -150 }
-
-			look_at_node = { default = camera_torso_look_at }
-		}
-	}
-
-	# Keeps shadow map tight around the bust so it doesn’t waste resolution
-	shadow_camera = {
-		position = cylindrical{ 220 280 30 }
-		look_at_node = { default = camera_torso_look_at }
-		fov = 50
-		camera_near_far = { 50 600 }
-	}
-}
-
-environment_throneroom_dwarf_high = {
-
-	cubemap = "gfx/portraits/environments/frontend_west_01.dds" # <-- swap if needed
-	cubemap_intensity = 0.33          # keeps reflections subtle
-
-	lights = {
-
-		#################################################################
-		#                       KEY / MAIN LIGHT                        #
-		#################################################################
-		0 = {
-			type = "spot_light"
-			affected_by_shadow = yes
-
-			# Very slightly warm white
-			color = hsv{ 0.12 0.3 1.1 }
-			position = cylindrical{ 220 280  30 }   # radius, height, angle
-
-			look_at_node = { default = camera_torso_look_at }
-
-			radius   = 1000
-			falloff  = 12
-			outer_cone_angle = 35
-			inner_cone_angle = 5
-		}
-
-		#################################################################
-		#                         FILL LIGHT                            #
-		#################################################################
-		1 = {
-			type = "spot_light"
-			affected_by_shadow = no        # fill light usually doesn’t cast
-
-			# Neutral / slightly cool to balance the key
-			color = hsv{ 0.12 0.5 0.60 }
-			position = cylindrical{ 220 180 -30 }
-
-			look_at_node = { default = camera_torso_look_at }
-
-			radius   = 1000
-			falloff  = 18
-			outer_cone_angle = 45
-			inner_cone_angle = 0
-		}
-
-		#################################################################
-		#                         RIM / KICK                            #
-		#################################################################
-		2 = {
-			type = "directional_light"
-			affected_by_shadow = yes
-
-			# Cool blue rim to carve the silhouette
-			color = hsv{ 0.12 0.40 1.30 }
-			position = cylindrical{ 300 200 -150 }
-
-			look_at_node = { default = camera_torso_look_at }
-		}
-	}
-
-	# Keeps shadow map tight around the bust so it doesn’t waste resolution
-	shadow_camera = {
-		position = cylindrical{ 220 280 30 }
-		look_at_node = { default = camera_torso_look_at }
-		fov = 50
-		camera_near_far = { 50 600 }
-	}
-}
-
-environment_throneroom_dwarf_mid = {
-
-	cubemap = "gfx/portraits/environments/frontend_west_01.dds" # <-- swap if needed
-	cubemap_intensity = 0.33          # keeps reflections subtle
-
-	lights = {
-
-		#################################################################
-		#                       KEY / MAIN LIGHT                        #
-		#################################################################
-		0 = {
-			type = "spot_light"
-			affected_by_shadow = yes
-
-			# Very slightly warm white
-			color = hsv{ 0.12 0.2 1 }
-			position = cylindrical{ 220 280  30 }   # radius, height, angle
-
-			look_at_node = { default = camera_torso_look_at }
-
-			radius   = 1000
-			falloff  = 12
-			outer_cone_angle = 35
-			inner_cone_angle = 5
-		}
-
-		#################################################################
-		#                         FILL LIGHT                            #
-		#################################################################
-		1 = {
-			type = "spot_light"
-			affected_by_shadow = no        # fill light usually doesn’t cast
-
-			# Neutral / slightly cool to balance the key
-			color = hsv{ 0.12 0.3 0.50 }
-			position = cylindrical{ 220 180 -30 }
-
-			look_at_node = { default = camera_torso_look_at }
-
-			radius   = 1000
-			falloff  = 18
-			outer_cone_angle = 45
-			inner_cone_angle = 0
-		}
-
-		#################################################################
-		#                         RIM / KICK                            #
-		#################################################################
-		2 = {
-			type = "directional_light"
-			affected_by_shadow = yes
-
-			# Cool blue rim to carve the silhouette
-			color = hsv{ 0.12 0.3 1.30 }
-			position = cylindrical{ 300 200 -150 }
-
-			look_at_node = { default = camera_torso_look_at }
-		}
-	}
-
-	# Keeps shadow map tight around the bust so it doesn’t waste resolution
-	shadow_camera = {
-		position = cylindrical{ 220 280 30 }
-		look_at_node = { default = camera_torso_look_at }
-		fov = 50
-		camera_near_far = { 50 600 }
-	}
-}
-
-environment_throneroom_dwarf_low = {
-
-	cubemap = "gfx/portraits/environments/frontend_west_01.dds" # <-- swap if needed
-	cubemap_intensity = 0.33          # keeps reflections subtle
-
-	lights = {
-
-		#################################################################
-		#                       KEY / MAIN LIGHT                        #
-		#################################################################
-		0 = {
-			type = "spot_light"
-			affected_by_shadow = yes
-
-			# Very slightly warm white
-			color = hsv{ 0.08 0.2 1 }
-			position = cylindrical{ 220 280  30 }   # radius, height, angle
-
-			look_at_node = { default = camera_torso_look_at }
-
-			radius   = 1000
-			falloff  = 12
-			outer_cone_angle = 35
-			inner_cone_angle = 5
-		}
-
-		#################################################################
-		#                         FILL LIGHT                            #
-		#################################################################
-		1 = {
-			type = "spot_light"
-			affected_by_shadow = no        # fill light usually doesn’t cast
-
-			# Neutral / slightly cool to balance the key
-			color = hsv{ 0.12 0.3 0.50 }
-			position = cylindrical{ 220 180 -30 }
-
-			look_at_node = { default = camera_torso_look_at }
-
-			radius   = 1000
-			falloff  = 18
-			outer_cone_angle = 45
-			inner_cone_angle = 0
-		}
-
-		#################################################################
-		#                         RIM / KICK                            #
-		#################################################################
-		2 = {
-			type = "directional_light"
-			affected_by_shadow = yes
-
-			# Cool blue rim to carve the silhouette
-			color = hsv{ 0.12 0.3 1.30 }
-			position = cylindrical{ 300 200 -150 }
-
-			look_at_node = { default = camera_torso_look_at }
-		}
-	}
-
-	# Keeps shadow map tight around the bust so it doesn’t waste resolution
-	shadow_camera = {
-		position = cylindrical{ 220 280 30 }
-		look_at_node = { default = camera_torso_look_at }
-		fov = 50
-		camera_near_far = { 50 600 }
-	}
-}
-
-
-### Evil Goblins 
-
-environment_goblins = {
-	cubemap = "gfx/portraits/environments/castle_interior_01_fire.dds"
-	cubemap_intensity = 0.2
-
-	lights = {
-		#########################################################################
-		#								KEY LIGHT								#
-		#########################################################################
-		0 = {
-			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
-			affected_by_shadow = yes
-			
-			color = rgb{ 255 255 180  }	# Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ @main_light_radius 	@main_light_height 	30 }	# Radius, height, angle
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For point lights
-			outer_cone_angle = 25
-			inner_cone_angle = 5
-		}
-
-		#########################################################################
-		#							RIGHT RIM LIGHT								#
-		#########################################################################
-		1 = {
-			type = "spot_light"
-			affected_by_shadow = no
-			color = hsv{ 0.05 0.8 0.3 }
-			position = cylindrical{ @main_light_radius 200 -120 }
-
-			look_at = { 0 -35 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			radius = 1000
-			falloff = 50
-
-			outer_cone_angle = 18
-			inner_cone_angle = 0
-		}
-
-		#########################################################################
-		#							LEFT RIM LIGHT								#
-		#########################################################################
-		2 = {
-			type = "directional_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.6 0.3 1.6 }
-			position = cylindrical{ 200 100 -160 }
-
-			look_at = { 0 18 0 }
-		}
-	}
-
-	shadow_camera = {
-		position = cylindrical { @main_light_radius 	300	30 }	# Radius, height, angle
-		look_at = { 0 0	0 }
-		look_at_node = {
-			default = camera_torso_look_at
-		}
-		fov = 50
-		camera_near_far = { 100 500 }
-	}
-}
-
-### Evil - Fallen Maiar and Nazgul
-
-environment_evil_istari_throneroom = {
-
-	cubemap = "gfx/portraits/environments/frontend_west_01.dds" # <-- swap if needed
-	cubemap_intensity = 0.33          # keeps reflections subtle
-
-	lights = {
-
-		#################################################################
-		#                       KEY / MAIN LIGHT                        #
-		#################################################################
-		0 = {
-			type = "spot_light"
-			affected_by_shadow = yes
-
-			# Very slightly warm white
-			color = hsv{ 0.07 0.4 1.10 }
-			position = cylindrical{ 220 280  30 }   # radius, height, angle
-
-			look_at_node = { default = camera_torso_look_at }
-
-			radius   = 1000
-			falloff  = 12
-			outer_cone_angle = 35
-			inner_cone_angle = 5
-		}
-
-		#################################################################
-		#                         FILL LIGHT                            #
-		#################################################################
-		1 = {
-			type = "spot_light"
-			affected_by_shadow = no        # fill light usually doesn’t cast
-
-			# Neutral / slightly cool to balance the key
-			color = hsv{ 0.60 0.05 0.60 }
-			position = cylindrical{ 220 180 -30 }
-
-			look_at_node = { default = camera_torso_look_at }
-
-			radius   = 1000
-			falloff  = 18
-			outer_cone_angle = 45
-			inner_cone_angle = 0
-		}
-
-		#################################################################
-		#                         RIM / KICK                            #
-		#################################################################
-		2 = {
-			type = "directional_light"
-			affected_by_shadow = yes
-
-			# Cool blue rim to carve the silhouette
-			color = hsv{ 0.55 0.20 1.30 }
-			position = cylindrical{ 300 200 -150 }
-
-			look_at_node = { default = camera_torso_look_at }
-		}
-	}
-
-	# Keeps shadow map tight around the bust so it doesn’t waste resolution
-	shadow_camera = {
-		position = cylindrical{ 220 280 30 }
-		look_at_node = { default = camera_torso_look_at }
-		fov = 50
-		camera_near_far = { 50 600 }
-	}
-}
-
-environment_evil_high_throneroom = {
-
-	cubemap = "gfx/portraits/environments/castle_interior_01.dds"
-	cubemap_intensity = 0.75
-
-	lights = {
-		#########################################################################
-		#								KEY LIGHT								#
-		#########################################################################
-		0 = {
-			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.03 0.0 0.4 }
-			position = cylindrical	{ 250 300  0 } # Radius, height, angle
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For point lights
-			outer_cone_angle = 30
-			inner_cone_angle = 5
-		}
-
-		#########################################################################
-		#							RIGHT RIM LIGHT								#
-		#########################################################################
-		1 = {
-
-			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.03 0.2 0.8 }
-			position = cylindrical{ 300 	150	  -130 } # Radius, height, angle
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For point lights
-			outer_cone_angle = 55
-			inner_cone_angle = 0
-		}
-	}
-
-	shadow_camera = {
-		position = cylindrical { 260 	200  -70 } # Radius, height, angle
-		look_at = { 0 0	0 }
-		look_at_node = {
-			default = camera_torso_look_at
-		}
-		fov = 50
-		camera_near_far = { 10 650 }
-	}
-}
-
-environment_evil_mid_throneroom = {
-
-	cubemap = "gfx/portraits/environments/castle_interior_01.dds"
-	cubemap_intensity = 0.75
-
-	lights = {
-		#########################################################################
-		#								KEY LIGHT								#
-		#########################################################################
-		0 = {
-			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
-			affected_by_shadow = yes
-
-			color = rgb{ 255 150 50 }	# Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ 260 	200 	-70 }	# Radius, height, angle
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For point lights
-			outer_cone_angle = 30
-			inner_cone_angle = 5
-		}
-
-		#########################################################################
-		#							RIGHT RIM LIGHT								#
-		#########################################################################
-		1 = {
-
-			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
-			affected_by_shadow = yes
-
-			color = rgb{ 300 200 50 }	# Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ 300 	150	  -130 } # Radius, height, angle
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For point lights
-			outer_cone_angle = 55
-			inner_cone_angle = 0
-		}
-	}
-
-	shadow_camera = {
-		position = cylindrical { 260 	200  -70 } # Radius, height, angle
-		look_at = { 0 0	0 }
-		look_at_node = {
-			default = camera_torso_look_at
-		}
-		fov = 50
-		camera_near_far = { 10 650 }
-	}
-}
-
-environment_evil_low_throneroom = {
-	cubemap = "gfx/portraits/environments/events_feast_01.dds"
-	cubemap_intensity = 0.8
-
-	lights = {
-		#########################################################################
-		#								KEY LIGHT								#
-		#########################################################################
-		0 = {
-			type = "spot_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.1 0.2 1.4 }
-			position = cylindrical	{ 188 220 -90 }
-
-			look_at = {	0 0 0 }
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For point lights
-			outer_cone_angle = 50
-			inner_cone_angle = 0
-		}
-
-		#########################################################################
-		#							RIGHT RIM LIGHT								#
-		#########################################################################
-		1 = {
-			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.08 0.2 0.1 } # Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ 100 	200	-140 } # Radius, height, angle
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For point lights
-			outer_cone_angle = 55
-			inner_cone_angle = 0
-		}
-
-		#########################################################################
-		#							LEFT RIM LIGHT								#
-		#########################################################################
-		2 = {
-			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.08 0.8 7 } # Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ 100 	180	100 } # Radius, height, angle
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For point lights
-			outer_cone_angle = 55
-			inner_cone_angle = 0
-		}
-	}
-
-	shadow_camera = {
-		position = cylindrical{ 188 220 -30 }
-		look_at = { 0 0	0 }
-		look_at_node = {
-			default = camera_torso_look_at
-		}
-		fov = 50
-		camera_near_far = { 10 550 }
-	}
-}
-
-environment_evil_maiar_throneroom = {
-	cubemap = "gfx/portraits/environments/events_feast_01.dds"
-	cubemap_intensity = 0.33
-
-	lights = {
-		#########################################################################
-		#								KEY LIGHT								#
-		#########################################################################
-		0 = {
-			type = "spot_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.02 0.8 2 }
-			position = cylindrical	{ 188 220 -30 }
-
-			look_at = {	0 0 0 }
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For point lights
-			outer_cone_angle = 50
-			inner_cone_angle = 0
-		}
-
-		#########################################################################
-		#							RIGHT RIM LIGHT								#
-		#########################################################################
-		1 = {
-			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.02 1 2 } # Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ 100 	200	-140 } # Radius, height, angle
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For point lights
-			outer_cone_angle = 55
-			inner_cone_angle = 0
-		}
-
-		#########################################################################
-		#							LEFT RIM LIGHT								#
-		#########################################################################
-		2 = {
-			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.01 1 1 } # Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ 100 	180	100 } # Radius, height, angle
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For point lights
-			outer_cone_angle = 55
-			inner_cone_angle = 0
-		}
-	}
-
-	shadow_camera = {
-		position = cylindrical{ 188 220 -30 }
-		look_at = { 0 0	0 }
-		look_at_node = {
-			default = camera_torso_look_at
-		}
-		fov = 50
-		camera_near_far = { 10 550 }
-	}
-}
-
-
-
-environment_evil_throneroom = {
-
-	cubemap = "gfx/portraits/environments/events_bp1_corridor_indian_night.dds"
-	cubemap_intensity = 1.25
-
-	lights = {
-		#########################################################################
-		#								KEY LIGHT								#
-		#########################################################################
-		0 = {
-			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
-			affected_by_shadow = yes
-
-			color = rgb{ 0 200 75 }	# Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ 260 	200 	-70 }	# Radius, height, angle
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For point lights
-			outer_cone_angle = 30
-			inner_cone_angle = 5
-		}
-
-		#########################################################################
-		#							RIGHT RIM LIGHT								#
-		#########################################################################
-		1 = {
-
-			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
-			affected_by_shadow = yes
-
-			color = rgb{ 0 125 225 }	# Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ 200 	150	  120 } # Radius, height, angle
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For point lights
-			outer_cone_angle = 55
-			inner_cone_angle = 0
-		}
-	}
-
-	shadow_camera = {
-		position = cylindrical { 260 	200  -70 } # Radius, height, angle
-		look_at = { 0 0	0 }
-		look_at_node = {
-			default = camera_torso_look_at
-		}
-		fov = 50
-		camera_near_far = { 10 650 }
-	}
-}
-
-### Bree
-
-environment_bree_throneroom = {
-	cubemap = "gfx/portraits/environments/events_tavern_01.dds"
-	cubemap_intensity = 0.33
-
-	lights = {
-		#########################################################################
-		#								KEY LIGHT								#
-		#########################################################################
-		0 = {
-			type = "spot_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.5 0.2 1.5 }
-			position = cylindrical	{ 128 200  -30 }
-
-			look_at = {	0 0 0 }
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For point lights
-			outer_cone_angle = 45
-			inner_cone_angle = 0
-
-
-		}
-
-		#########################################################################
-		#							RIGHT RIM LIGHT								#
-		#########################################################################
-		1 = {
-
-			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.2 0.01 1.3 } # Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ 100 	140	-130 } # Radius, height, angle
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For point lights
-			outer_cone_angle = 75
-			inner_cone_angle = 0
-		}
-
-		#########################################################################
-		#							LEFT RIM LIGHT								#
-		#########################################################################
-		2 = {
-			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.08 0.85 0.2 } # Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ 100 	160	  80 } # Radius, height, angle
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For point lights
-			outer_cone_angle = 85
-			inner_cone_angle = 0
-		}
-	}
-
-	shadow_camera = {
-		position = cylindrical{ 100 	200	-30  }
-		look_at = { 0 0	0 }
-		look_at_node = {
-			default = camera_torso_look_at
-		}
-		fov = 80
-		camera_near_far = { 10 650 }
-	}
-
-}
-
-
-### Dunedain Rangers
-
-environment_dunedain_rangers = {
-	cubemap = "gfx/portraits/environments/frontend_west_01.dds" # <-- swap if needed
-	cubemap_intensity = 0.33          # keeps reflections subtle
-
-	lights = {
-
-		#################################################################
-		#                       KEY / MAIN LIGHT                        #
-		#################################################################
-		0 = {
-			type = "spot_light"
-			affected_by_shadow = yes
-
-			# Very slightly warm white
-			color = hsv{ 0.08 0.5 1.10 }
-			position = cylindrical{ 220 280  30 }   # radius, height, angle
-
-			look_at_node = { default = camera_torso_look_at }
-
-			radius   = 1000
-			falloff  = 12
-			outer_cone_angle = 35
-			inner_cone_angle = 5
-		}
-
-		#################################################################
-		#                         FILL LIGHT                            #
-		#################################################################
-		1 = {
-			type = "spot_light"
-			affected_by_shadow = no        # fill light usually doesn’t cast
-
-			# Neutral / slightly cool to balance the key
-			color = hsv{ 0.60 0.05 0.60 }
-			position = cylindrical{ 220 180 -30 }
-
-			look_at_node = { default = camera_torso_look_at }
-
-			radius   = 1000
-			falloff  = 18
-			outer_cone_angle = 45
-			inner_cone_angle = 0
-		}
-
-		#################################################################
-		#                         RIM / KICK                            #
-		#################################################################
-		2 = {
-			type = "directional_light"
-			affected_by_shadow = yes
-
-			# Cool blue rim to carve the silhouette
-			color = hsv{ 0.55 0.20 1.30 }
-			position = cylindrical{ 300 200 -150 }
-
-			look_at_node = { default = camera_torso_look_at }
-		}
-	}
-
-	# Keeps shadow map tight around the bust so it doesn’t waste resolution
-	shadow_camera = {
-		position = cylindrical{ 220 280 30 }
-		look_at_node = { default = camera_torso_look_at }
-		fov = 50
-		camera_near_far = { 50 600 }
-	}
-}
-
-### Elves
-
-environment_caras_galadhon = {
-
-	cubemap = "gfx/portraits/environments/events_bp1_corridor_indian_night.dds"
-	cubemap_intensity = 1.0
-
-	lights = {
-		#########################################################################
-		#								KEY LIGHT								#
-		#########################################################################
-		0 = {
-			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.62 0.75 1.7 }	# Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ 260 	200 	-70 }	# Radius, height, angle
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For point lights
-			outer_cone_angle = 30
-			inner_cone_angle = 5
-		}
-
-		#########################################################################
-		#							RIGHT RIM LIGHT								#
-		#########################################################################
-		1 = {
-
-			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.62 0.75 1.7 }	# Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ 200 	150	  120 } # Radius, height, angle
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For point lights
-			outer_cone_angle = 55
-			inner_cone_angle = 0
-		}
-	}
-
-	shadow_camera = {
-		position = cylindrical { 260 	200  -70 } # Radius, height, angle
-		look_at = { 0 0	0 }
-		look_at_node = {
-			default = camera_torso_look_at
-		}
-		fov = 50
-		camera_near_far = { 10 650 }
-	}
-}
-
-environment_lothlorien = {
-	cubemap = "gfx/portraits/environments/frontend_west_01.dds" # <-- swap if needed
-	cubemap_intensity = 0.33          # keeps reflections subtle
-
-	lights = {
-
-		#################################################################
-		#                       KEY / MAIN LIGHT                        #
-		#################################################################
-		0 = {
-			type = "spot_light"
-			affected_by_shadow = yes
-
-			# Very slightly warm white
-			color = hsv{ 0.08 0.5 1.3 }
-			position = cylindrical{ 220 280  30 }   # radius, height, angle
-
-			look_at_node = { default = camera_torso_look_at }
-
-			radius   = 1000
-			falloff  = 12
-			outer_cone_angle = 35
-			inner_cone_angle = 5
-		}
-
-		#################################################################
-		#                         FILL LIGHT                            #
-		#################################################################
-		1 = {
-			type = "spot_light"
-			affected_by_shadow = no        # fill light usually doesn’t cast
-
-			# Neutral / slightly cool to balance the key
-			color = hsv{ 0.60 0.05 0.5 }
-			position = cylindrical{ 220 180 -30 }
-
-			look_at_node = { default = camera_torso_look_at }
-
-			radius   = 1000
-			falloff  = 18
-			outer_cone_angle = 45
-			inner_cone_angle = 0
-		}
-
-		#################################################################
-		#                         RIM / KICK                            #
-		#################################################################
-		2 = {
-			type = "directional_light"
-			affected_by_shadow = yes
-
-			# Cool blue rim to carve the silhouette
-			color = hsv{ 0.55 0.20 1.30 }
-			position = cylindrical{ 300 200 -150 }
-
-			look_at_node = { default = camera_torso_look_at }
-		}
-	}
-
-	# Keeps shadow map tight around the bust so it doesn’t waste resolution
-	shadow_camera = {
-		position = cylindrical{ 220 280 30 }
-		look_at_node = { default = camera_torso_look_at }
-		fov = 50
-		camera_near_far = { 50 600 }
-	}
-}
-
-environment_greenwood = {
-	cubemap = "gfx/portraits/environments/events_armory_01.dds"
-	cubemap_intensity = @main_cubemap_intensity
-
-	lights = {
-		#########################################################################
-		#								KEY LIGHT								#
-		#########################################################################
-		0 = {
-			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
-			affected_by_shadow = yes
-
-			color = rgb{ 255 255 180  }	# Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ @main_light_radius 	@main_light_height 	30 }	# Radius, height, angle
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For point lights
-			outer_cone_angle = 25
-			inner_cone_angle = 5
-		}
-
-		#########################################################################
-		#							RIGHT RIM LIGHT								#
-		#########################################################################
-		1 = {
-			type = "spot_light"
-			affected_by_shadow = no
-			color = hsv{ 0.05 0.8 0.3 }
-			position = cylindrical{ @main_light_radius 200 -120 }
-
-			look_at = { 0 -35 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			radius = 1000
-			falloff = 50
-
-			outer_cone_angle = 18
-			inner_cone_angle = 0
-		}
-
-		#########################################################################
-		#							LEFT RIM LIGHT								#
-		#########################################################################
-		2 = {
-			type = "directional_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.6 0.3 1.6 }
-			position = cylindrical{ 200 100 -160 }
-
-			look_at = { 0 18 0 }
-		}
-	}
-
-	shadow_camera = {
-		position = cylindrical { @main_light_radius 	300	30 }	# Radius, height, angle
-		look_at = { 0 0	0 }
-		look_at_node = {
-			default = camera_torso_look_at
-		}
-		fov = 50
-		camera_near_far = { 100 500 }
-	}
-}
-
-
-### Dúnedain
-
-environment_dunedain_throneroom = {
-
-	cubemap = "gfx/portraits/environments/castle_interior_01.dds"
-	cubemap_intensity = 0.7
-
-	lights = {
-		#########################################################################
-		#								KEY LIGHT								#
-		#########################################################################
-		0 = {
-			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
-			affected_by_shadow = no
-
-			color = hsv{ 0.1 0.1 1.0 }	# Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ @main_light_radius @main_light_height 0 }	# Radius, height, angle
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For point lights
-			outer_cone_angle = 30
-			inner_cone_angle = 0
-		}
-
-		#########################################################################
-		#							RIGHT RIM LIGHT								#
-		#########################################################################
-		1 = {
-			type = "spot_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.6 0.3 0.4 }
-			position = cylindrical{ 200 200 140 }
-
-			look_at = { 0 -35 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			radius = 1000
-			falloff = 50
-
-			outer_cone_angle = 48
-			inner_cone_angle = 0
-		}
-
-		#########################################################################
-		#							LEFT RIM LIGHT								#
-		#########################################################################
-		2 = {
-			type = "directional_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.6 0.3 0.4 }
-			position = cylindrical{ 200 100 -140 }
-
-			look_at = { 0 18 0 }
-		}
-	}
-
-	shadow_camera = {
-		position = cylindrical{ 200 100 160 }
-		look_at = { 0 0 0 }
-		look_at_node = {
-			default = camera_torso_look_at
-		}
-		fov = 50
-		camera_near_far = { 10 350 }
-	}
-}
-
-environment_dol_amroth = {
-	cubemap = "gfx/portraits/environments/castle_interior_01.dds"
-	cubemap_intensity = 0.6
-
-	lights = {
-		#########################################################################
-		#								KEY LIGHT								#
-		#########################################################################
-		0 = {
-			type = "spot_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.07 0.15 1.25 }
-			position = cylindrical	{ 200 150 25 }
-
-			# For spot lights and directional lights
-			look_at = { 0 5 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For point lights
-			outer_cone_angle = 35
-			inner_cone_angle = 0
-
-
-		}
-
-		#########################################################################
-		#							RIGHT RIM LIGHT								#
-		#########################################################################
-		1 = {
-
-			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.05 0.1 1.75 } # Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ 140 175 -105 } # Radius, height, angle
-
-			# For spot lights and directional lights
-			look_at = { 0 5 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For point lights
-			outer_cone_angle = 55
-			inner_cone_angle = 0
-		}
-
-		#########################################################################
-		#							LEFT RIM LIGHT								#
-		#########################################################################
-		2 = {
-			type = "directional_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.07 0.7 2.5 } # Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ 320 250	120 } # Radius, height, angle
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For point lights
-			outer_cone_angle = 85
-			inner_cone_angle = 0
-		}
-	}
-
-	shadow_camera = {
-		position = cylindrical{ 200 220 25  }
-		look_at = { 0 0	0 }
-		look_at_node = {
-				default = camera_torso_look_at
-			}
-		fov = 70
-		camera_near_far = { 10 650 }
-	}
-}
-
 ### Western
 environment_cw_west = {
 
 	cubemap = "gfx/portraits/environments/castle_interior_01_fire.dds"
 	cubemap_intensity = 0.4
 
-	lights = environment_standard
-
-	shadow_camera = environment_standard
-}
-
-environment_cw_west_spouse = {
-
-	cubemap = "gfx/portraits/environments/castle_interior_01.dds"
-	cubemap_intensity = 0.5
-
 	lights = {
 		#########################################################################
 		#								KEY LIGHT								#
@@ -2385,8 +174,8 @@ environment_cw_west_spouse = {
 			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
 			affected_by_shadow = yes
 
-			color = hsv{ 0.1 0.3 1.0 }	# Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ @main_light_radius @main_light_height 0 }	# Radius, height, angle
+			color = hsv{ 0.1 0.4 1.25 }	# Hue, saturation, value. Increase value for more intense lights
+			position = cylindrical{ @main_light_radius 	@main_light_height 	30 }	# Radius, height, angle
 
 			# For spot lights and directional lights
 			look_at = { 0 0 0 }
@@ -2399,8 +188,8 @@ environment_cw_west_spouse = {
 			falloff = 10
 
 			# For point lights
-			outer_cone_angle = 30
-			inner_cone_angle = 0
+			outer_cone_angle = 25
+			inner_cone_angle = 5
 		}
 
 		#########################################################################
@@ -2408,10 +197,9 @@ environment_cw_west_spouse = {
 		#########################################################################
 		1 = {
 			type = "spot_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.6 0.3 0.4 }
-			position = cylindrical{ 200 200 140 }
+			affected_by_shadow = no
+			color = hsv{ 0.05 0.8 0.3 }
+			position = cylindrical{ @main_light_radius 200 -120 }
 
 			look_at = { 0 -35 0 }
 			look_at_node = {
@@ -2421,7 +209,7 @@ environment_cw_west_spouse = {
 			radius = 1000
 			falloff = 50
 
-			outer_cone_angle = 48
+			outer_cone_angle = 18
 			inner_cone_angle = 0
 		}
 
@@ -2432,29 +220,27 @@ environment_cw_west_spouse = {
 			type = "directional_light"
 			affected_by_shadow = yes
 
-			color = hsv{ 0.6 0.3 0.4 }
-			position = cylindrical{ 200 100 -140 }
+			color = hsv{ 0.6 0.3 1.0 }
+			position = cylindrical{ 200 100 -160 }
 
 			look_at = { 0 18 0 }
 		}
 	}
 
 	shadow_camera = {
-		position = cylindrical{ 200 100 160 }
-		look_at = { 0 0 0 }
+		position = cylindrical { 175 300 30 }	# Radius, height, angle
+		look_at = { 0 0	0 }
 		look_at_node = {
 			default = camera_torso_look_at
 		}
 		fov = 50
-		camera_near_far = { 10 350 }
+		camera_near_far = { 100 500 }
 	}
 }
 
-### Adunaim
+environment_cw_west_spouse = {
 
-environment_adunaim_high = {
-
-	cubemap = "gfx/portraits/environments/castle_interior_01.dds"
+	cubemap = "gfx/portraits/environments/castle_interior_01_fire.dds"
 	cubemap_intensity = 0.4
 
 	lights = {
@@ -2465,8 +251,8 @@ environment_adunaim_high = {
 			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
 			affected_by_shadow = yes
 
-			color = hsv{ 0.08 0.5 0.3 }	# Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ @main_light_radius 150 60 } # Radius, height, angle
+			color = hsv{ 0.1 0.4 1.0 }	# Hue, saturation, value. Increase value for more intense lights
+			position = cylindrical{ @main_light_radius 	@main_light_height 	30 }	# Radius, height, angle
 
 			# For spot lights and directional lights
 			look_at = { 0 0 0 }
@@ -2480,7 +266,7 @@ environment_adunaim_high = {
 
 			# For point lights
 			outer_cone_angle = 25
-			inner_cone_angle = 0
+			inner_cone_angle = 5
 		}
 
 		#########################################################################
@@ -2488,26 +274,19 @@ environment_adunaim_high = {
 		#########################################################################
 		1 = {
 			type = "spot_light"
-			affected_by_shadow = yes
+			affected_by_shadow = no
+			color = hsv{ 0.05 0.8 0.3 }
+			position = cylindrical{ @main_light_radius 200 -120 }
 
-			color = hsv{ 0.1 0.1 0.3 }
-			position = cylindrical	{ 160.0 200 140 }
-
-			look_at = {	0.0 18.0 0.0 }
-
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
+			look_at = { 0 -35 0 }
 			look_at_node = {
 				default = camera_torso_look_at
 			}
 
-			# For spot lights and point lights
 			radius = 1000
-			falloff = 10
+			falloff = 50
 
-			# For spot lights
-			outer_cone_angle = 55
+			outer_cone_angle = 18
 			inner_cone_angle = 0
 		}
 
@@ -2515,144 +294,34 @@ environment_adunaim_high = {
 		#							LEFT RIM LIGHT								#
 		#########################################################################
 		2 = {
-			type = "spot_light"
-			affected_by_shadow = no
+			type = "directional_light"
+			affected_by_shadow = yes
 
-			color = hsv{ 0.1 0.3 1.3 }
-			position = cylindrical{ 220 100 -50 }
+			color = hsv{ 0.6 0.3 1.0 }
+			position = cylindrical{ 200 100 -160 }
 
 			look_at = { 0 18 0 }
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For spot lights
-			outer_cone_angle = 65
-			inner_cone_angle = 0
 		}
 	}
 
 	shadow_camera = {
-		position = cylindrical { @main_light_radius 150 60 }
-		look_at = { 0 0 0 }
+		position = cylindrical { 160 300 30 }	# Radius, height, angle
+		look_at = { 0 0	0 }
 		look_at_node = {
 			default = camera_torso_look_at
 		}
 		fov = 50
-		camera_near_far = { 100 1350 }
+		camera_near_far = { 100 500 }
 	}
 }
 
-environment_adunaim_low = {
 
-	cubemap = "gfx/portraits/environments/castle_interior_01.dds"
-	cubemap_intensity = 0.6
-
-	lights = {
-		#########################################################################
-		#								KEY LIGHT								#
-		#########################################################################
-		0 = {
-			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.08 0.5 0.1 }	# Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ @main_light_radius 150 60 } # Radius, height, angle
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For point lights
-			outer_cone_angle = 25
-			inner_cone_angle = 0
-		}
-
-		#########################################################################
-		#							RIGHT RIM LIGHT								#
-		#########################################################################
-		1 = {
-			type = "spot_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.1 0.1 0.7 }
-			position = cylindrical	{ 160.0 200 140 }
-
-			look_at = {	0.0 18.0 0.0 }
-
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For spot lights
-			outer_cone_angle = 55
-			inner_cone_angle = 0
-		}
-
-		#########################################################################
-		#							LEFT RIM LIGHT								#
-		#########################################################################
-		2 = {
-			type = "spot_light"
-			affected_by_shadow = no
-
-			color = hsv{ 0.07 0.5 1.5 }
-			position = cylindrical{ 220 100 -50 }
-
-			look_at = { 0 18 0 }
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For spot lights
-			outer_cone_angle = 65
-			inner_cone_angle = 0
-		}
-	}
-
-	shadow_camera = {
-		position = cylindrical { @main_light_radius 150 60 }
-		look_at = { 0 0 0 }
-		look_at_node = {
-			default = camera_torso_look_at
-		}
-		fov = 50
-		camera_near_far = { 100 1350 }
-	}
-}
 
 ### Mediterranean
 environment_cw_mediterranean_throneroom_main = {
 
 	cubemap = "gfx/portraits/environments/frontend_mediterranean_01.dds"
-	cubemap_intensity = 0.6
+	cubemap_intensity = 0.3
 
 	lights = {
 		#########################################################################
@@ -2662,8 +331,8 @@ environment_cw_mediterranean_throneroom_main = {
 			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
 			affected_by_shadow = yes
 
-			color = hsv{ 0.08 0.6 1.5 }	# Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ @main_light_radius 150 60 } # Radius, height, angle
+			color = hsv{ 0.08 0.55 2.1 }	# Hue, saturation, value. Increase value for more intense lights
+			position = cylindrical{ 350 450 50 } # Radius, height, angle
 
 			# For spot lights and directional lights
 			look_at = { 0 0 0 }
@@ -2676,7 +345,7 @@ environment_cw_mediterranean_throneroom_main = {
 			falloff = 10
 
 			# For point lights
-			outer_cone_angle = 25
+			outer_cone_angle = 23
 			inner_cone_angle = 0
 		}
 
@@ -2687,8 +356,8 @@ environment_cw_mediterranean_throneroom_main = {
 			type = "spot_light"
 			affected_by_shadow = yes
 
-			color = hsv{ 0.1 0.5 1.0 }
-			position = cylindrical	{ 160.0 200 140 }
+			color = hsv{ 0.08 1.0 0.15 }
+			position = cylindrical{ 220 100 -50 }
 
 			look_at = {	0.0 18.0 0.0 }
 
@@ -2713,10 +382,10 @@ environment_cw_mediterranean_throneroom_main = {
 		#########################################################################
 		2 = {
 			type = "spot_light"
-			affected_by_shadow = no
+			affected_by_shadow = yes
 
-			color = hsv{ 0.08 1.0 0.15 }
-			position = cylindrical{ 220 100 -50 }
+			color = hsv{ 0.08 0.4 0.25 }
+			position = cylindrical{ 220 100 50 }
 
 			look_at = { 0 18 0 }
 
@@ -2736,21 +405,13 @@ environment_cw_mediterranean_throneroom_main = {
 		}
 	}
 
-	shadow_camera = {
-		position = cylindrical { @main_light_radius 150 60 }
-		look_at = { 0 0 0 }
-		look_at_node = {
-			default = camera_torso_look_at
-		}
-		fov = 50
-		camera_near_far = { 100 1350 }
-	}
+	shadow_camera = environment_standard
 }
 
 environment_cw_mediterranean_throneroom_spouse = {
 
 	cubemap = "gfx/portraits/environments/frontend_mediterranean_01.dds"
-	cubemap_intensity = 0.4
+	cubemap_intensity = 0.3
 
 	lights = {
 		#########################################################################
@@ -2760,8 +421,8 @@ environment_cw_mediterranean_throneroom_spouse = {
 			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
 			affected_by_shadow = yes
 
-			color = hsv{ 0.1 0.6 0.75 }	# Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ @main_light_radius 150 60 } # Radius, height, angle
+			color = hsv{ 0.08 0.55 1.2 }# Hue, saturation, value. Increase value for more intense lights
+			position = cylindrical{ 350 450 45 } # Radius, height, angle
 
 			# For spot lights and directional lights
 			look_at = { 0 0 0 }
@@ -2785,8 +446,8 @@ environment_cw_mediterranean_throneroom_spouse = {
 			type = "spot_light"
 			affected_by_shadow = yes
 
-			color = hsv{ 0.1 0.5 1.0 }
-			position = cylindrical	{ 160.0 200 120 }
+			color = hsv{ 0.1 0.6 1.0 }
+			position = cylindrical	{ 160.0 200 110 }
 
 			look_at = {	0.0 18.0 0.0 }
 
@@ -2811,7 +472,7 @@ environment_cw_mediterranean_throneroom_spouse = {
 		#########################################################################
 		2 = {
 			type = "spot_light"
-			affected_by_shadow = no
+			affected_by_shadow = yes
 
 			color = hsv{ 0.08 1.0 0.15 }
 			position = cylindrical{ 220 100 -50 }
@@ -2849,7 +510,7 @@ environment_cw_mediterranean_main = {
 			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
 			affected_by_shadow = yes
 
-			color = hsv{ 0.08 0.4 2.0 }	# Hue, saturation, value. Increase value for more intense lights
+			color = hsv{ 0.08 0.4 1.5 }	# Hue, saturation, value. Increase value for more intense lights
 			position = cylindrical{ 150 250 -55 } # Radius, height, angle
 
 			# For spot lights and directional lights
@@ -2896,7 +557,7 @@ environment_cw_mediterranean_main = {
 			type = "spot_light"
 			affected_by_shadow = yes
 
-			color = hsv{ 0.1 0.5 1.0 }
+			color = hsv{ 0.1 0.5 0.85 }
 			position = cylindrical	{ 160.0 200 -150 }
 
 			look_at = {	0.0 18.0 0.0 }
@@ -2946,7 +607,7 @@ environment_cw_mediterranean_main = {
 	}
 
 	shadow_camera = {
-		position = cylindrical { 150 250 -55 }
+		position = cylindrical { 175 250 -55 }
 		look_at = { 0 0 0 }
 		look_at_node = {
 			default = camera_torso_look_at
@@ -2970,7 +631,7 @@ environment_cw_mediterranean_spouse = {
 			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
 			affected_by_shadow = yes
 
-			color = hsv{ 0.08 0.5 0.6 }	# Hue, saturation, value. Increase value for more intense lights
+			color = hsv{ 0.08 0.5 1.25 }	# Hue, saturation, value. Increase value for more intense lights
 			position = cylindrical{ 150 250 -55 } # Radius, height, angle
 
 			# For spot lights and directional lights
@@ -2995,7 +656,7 @@ environment_cw_mediterranean_spouse = {
 			type = "spot_light"
 			affected_by_shadow = yes
 
-			color = hsv{ 0.1 0.5 0.6 }
+			color = hsv{ 0.1 0.5 0.85 }
 			position = cylindrical	{ 160.0 200 -150 }
 
 			look_at = {	0.0 18.0 0.0 }
@@ -3055,13 +716,11 @@ environment_cw_mediterranean_spouse = {
 	}
 }
 
-
-
 ### MENA
 environment_cw_east_throneroom_main = {
 
-	cubemap = "gfx/portraits/environments/frontend_east_01.dds"
-	cubemap_intensity = 0.4
+	cubemap = "gfx/portraits/environments/events_tavern_01.dds"
+	cubemap_intensity = 0.6
 
 	lights = {
 		#########################################################################
@@ -3071,214 +730,8 @@ environment_cw_east_throneroom_main = {
 			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
 			affected_by_shadow = yes
 
-			color = hsv{ 0.11 0.6 2.0 }	# Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ 150 350 30 } # Radius, height, angle
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For point lights
-			outer_cone_angle = 15
-			inner_cone_angle = 0
-		}
-
-		#########################################################################
-		#							RIGHT RIM LIGHT								#
-		#########################################################################
-		1 = {
-			type = "directional_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.12 0.8 0.1 }
-			position = cylindrical	{ 88.0 20 -150 }
-
-			look_at = {	0.0 18.0 0.0 }
-		}
-
-		#########################################################################
-		#							LEFT RIM LIGHT								#
-		#########################################################################
-		2 = {
-			type = "directional_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.08 0.4 0.0 }
-			position = cylindrical{ 88 50 -120 }
-
-			look_at = { 0 18 0 }
-		}
-	}
-
-	shadow_camera = {
-		position = cylindrical { @main_light_radius 450 30 }
-		look_at = { 0 0 0 }
-		look_at_node = {
-			default = camera_torso_look_at
-		}
-		fov = 50
-		camera_near_far = { 100 1350 }
-	}
-}
-
-environment_cw_east_throneroom_spouse = {
-
-	cubemap = "gfx/portraits/environments/frontend_east_01.dds"
-	cubemap_intensity = 0.3
-
-	lights = {
-		#########################################################################
-		#								KEY LIGHT								#
-		#########################################################################
-		0 = {
-			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.11 0.6 1.4 }	# Hue, saturation, value. Increase value for more intense lights
+			color = hsv{ 0.11 0.63 1.5 }	# Hue, saturation, value. Increase value for more intense lights
 			position = cylindrical{ 200 350 30 } # Radius, height, angle
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For point lights
-			outer_cone_angle = 15
-			inner_cone_angle = 0
-		}
-
-		#########################################################################
-		#							RIGHT RIM LIGHT								#
-		#########################################################################
-		1 = {
-			type = "directional_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.12 0.8 0.1 }
-			position = cylindrical	{ 88.0 20 -150 }
-
-			look_at = {	0.0 18.0 0.0 }
-		}
-
-		#########################################################################
-		#							LEFT RIM LIGHT								#
-		#########################################################################
-		2 = {
-			type = "directional_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.08 0.4 0.0 }
-			position = cylindrical{ 88 50 -120 }
-
-			look_at = { 0 18 0 }
-		}
-	}
-	shadow_camera = environment_cw_east_throneroom_main
-}
-
-environment_cw_east_main = {
-
-	cubemap = "gfx/portraits/environments/events_bedchamber_01.dds"
-	cubemap_intensity = 0.8
-
-	lights = {
-		#########################################################################
-		#								KEY LIGHT								#
-		#########################################################################
-		0 = {
-			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.06 0.8 2.0 }	# Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ 150 380 30 } # Radius, height, angle
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For point lights
-			outer_cone_angle = 20
-			inner_cone_angle = 0
-		}
-
-		#########################################################################
-		#							RIGHT RIM LIGHT								#
-		#########################################################################
-		1 = {
-			type = "spot_light"
-			affected_by_shadow = no
-			color = hsv{ 0.1 0.6 1.5 }
-			position = cylindrical{ @main_light_radius 200 -130 }
-
-			look_at = { 0 -37 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			radius = 1000
-			falloff = 50
-
-			outer_cone_angle = 38
-			inner_cone_angle = 0
-		}
-
-		#########################################################################
-		#							LEFT RIM LIGHT								#
-		#########################################################################
-		2 = {
-			type = "directional_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.08 0.4 0.8 }
-			position = cylindrical{ 88 50 -140 }
-
-			look_at = { 0 18 0 }
-		}
-	}
-
-	shadow_camera = {
-		position = cylindrical { 150 380 30 }
-		look_at = { 0 0 0 }
-		look_at_node = {
-			default = camera_torso_look_at
-		}
-		fov = 50
-		camera_near_far = { 100 1350 }
-	}
-}
-
-environment_cw_east_spouse = {
-
-	cubemap = "gfx/portraits/environments/events_bedchamber_01.dds"
-	cubemap_intensity = 0.8
-
-	lights = {
-		#########################################################################
-		#								KEY LIGHT								#
-		#########################################################################
-		0 = {
-			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.06 0.8 0.8 }	# Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ 250 380 30 } # Radius, height, angle
 
 			# For spot lights and directional lights
 			look_at = { 0 0 0 }
@@ -3295,24 +748,53 @@ environment_cw_east_spouse = {
 			inner_cone_angle = 0
 		}
 
+		# 0 = {
+		# 	type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
+		# 	affected_by_shadow = yes
+
+		# 	color = hsv{ 0.1 0.45 1.2 }	# Hue, saturation, value. Increase value for more intense lights
+		# 	position = cylindrical{ @main_light_radius 	@main_light_height 	30 }	# Radius, height, angle
+
+		# 	# For spot lights and directional lights
+		# 	look_at = { 0 0 0 }
+		# 	look_at_node = {
+		#		default = camera_torso_look_at
+		#	}
+
+		# 	# For spot lights and point lights
+		# 	radius = 1000
+		# 	falloff = 10
+
+		# 	# For point lights
+		# 	outer_cone_angle = 25
+		# 	inner_cone_angle = 5
+		# }
+
 		#########################################################################
 		#							RIGHT RIM LIGHT								#
 		#########################################################################
 		1 = {
 			type = "spot_light"
-			affected_by_shadow = no
-			color = hsv{ 0.1 0.6 1.5 }
-			position = cylindrical{ @main_light_radius 200 -130 }
+			affected_by_shadow = yes
 
-			look_at = { 0 -37 0 }
+			color = hsv{ 0.12 0.8 0.5 }
+			position = cylindrical	{ 160.0 200 -150 }
+
+			look_at = {	0.0 18.0 0.0 }
+
+
+			# For spot lights and directional lights
+			look_at = { 0 0 0 }
 			look_at_node = {
 				default = camera_torso_look_at
 			}
 
+			# For spot lights and point lights
 			radius = 1000
-			falloff = 50
+			falloff = 10
 
-			outer_cone_angle = 38
+			# For spot lights
+			outer_cone_angle = 55
 			inner_cone_angle = 0
 		}
 
@@ -3320,18 +802,389 @@ environment_cw_east_spouse = {
 		#							LEFT RIM LIGHT								#
 		#########################################################################
 		2 = {
-			type = "directional_light"
+			type = "spot_light"
 			affected_by_shadow = yes
 
-			color = hsv{ 0.08 0.4 0.8 }
-			position = cylindrical{ 88 50 -140 }
+			color = hsv{ 0.08 0.4 0.25 }
+			position = cylindrical{ 220 100 50 }
 
 			look_at = { 0 18 0 }
+
+			# For spot lights and directional lights
+			look_at = { 0 0 0 }
+			look_at_node = {
+				default = camera_torso_look_at
+			}
+
+			# For spot lights and point lights
+			radius = 1000
+			falloff = 10
+
+			# For spot lights
+			outer_cone_angle = 65
+			inner_cone_angle = 0
 		}
 	}
 
 	shadow_camera = {
-		position = cylindrical { 150 380 30 }
+		position = cylindrical { 200 450 25 }
+		look_at = { 0 0 0 }
+		look_at_node = {
+			default = camera_torso_look_at
+		}
+		fov = 50
+		camera_near_far = { 100 1350 }
+	}
+}
+
+environment_cw_east_throneroom_spouse = {
+
+	cubemap = "gfx/portraits/environments/events_tavern_01.dds"
+	cubemap_intensity = 0.6
+
+	lights = {
+		#########################################################################
+		#								KEY LIGHT								#
+		#########################################################################
+		0 = {
+			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
+			affected_by_shadow = yes
+
+			color = hsv{ 0.11 0.63 1.25 }	# Hue, saturation, value. Increase value for more intense lights
+			position = cylindrical{ 200 350 30 } # Radius, height, angle
+
+			# For spot lights and directional lights
+			look_at = { 0 0 0 }
+			look_at_node = {
+				default = camera_torso_look_at
+			}
+
+			# For spot lights and point lights
+			radius = 1000
+			falloff = 10
+
+			# For point lights
+			outer_cone_angle = 25
+			inner_cone_angle = 0
+		}
+
+		# 0 = {
+		# 	type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
+		# 	affected_by_shadow = yes
+
+		# 	color = hsv{ 0.1 0.45 1.2 }	# Hue, saturation, value. Increase value for more intense lights
+		# 	position = cylindrical{ @main_light_radius 	@main_light_height 	30 }	# Radius, height, angle
+
+		# 	# For spot lights and directional lights
+		# 	look_at = { 0 0 0 }
+		# 	look_at_node = {
+		#		default = camera_torso_look_at
+		#	}
+
+		# 	# For spot lights and point lights
+		# 	radius = 1000
+		# 	falloff = 10
+
+		# 	# For point lights
+		# 	outer_cone_angle = 25
+		# 	inner_cone_angle = 5
+		# }
+
+		#########################################################################
+		#							RIGHT RIM LIGHT								#
+		#########################################################################
+		1 = {
+			type = "spot_light"
+			affected_by_shadow = yes
+
+			color = hsv{ 0.12 0.8 0.35 }
+			position = cylindrical	{ 160.0 200 -150 }
+
+			look_at = {	0.0 18.0 0.0 }
+
+
+			# For spot lights and directional lights
+			look_at = { 0 0 0 }
+			look_at_node = {
+				default = camera_torso_look_at
+			}
+
+			# For spot lights and point lights
+			radius = 1000
+			falloff = 10
+
+			# For spot lights
+			outer_cone_angle = 55
+			inner_cone_angle = 0
+		}
+
+		#########################################################################
+		#							LEFT RIM LIGHT								#
+		#########################################################################
+		2 = {
+			type = "spot_light"
+			affected_by_shadow = yes
+
+			color = hsv{ 0.08 0.4 0.25 }
+			position = cylindrical{ 220 100 50 }
+
+			look_at = { 0 18 0 }
+
+			# For spot lights and directional lights
+			look_at = { 0 0 0 }
+			look_at_node = {
+				default = camera_torso_look_at
+			}
+
+			# For spot lights and point lights
+			radius = 1000
+			falloff = 10
+
+			# For spot lights
+			outer_cone_angle = 65
+			inner_cone_angle = 0
+		}
+	}
+	
+	shadow_camera = {
+		position = cylindrical { 200 450 25 }
+		look_at = { 0 0 0 }
+		look_at_node = {
+			default = camera_torso_look_at
+		}
+		fov = 50
+		camera_near_far = { 100 1350 }
+	}
+}
+
+environment_cw_east_main = {
+
+	cubemap = "gfx/portraits/environments/events_tavern_01.dds"
+	cubemap_intensity = 0.7
+
+	lights = {
+		#########################################################################
+		#								KEY LIGHT								#
+		#########################################################################
+		0 = {
+			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
+			affected_by_shadow = yes
+
+			color = hsv{ 0.08 0.5 1.5 }	# Hue, saturation, value. Increase value for more intense lights
+			position = cylindrical{ 150 250 -55 } # Radius, height, angle
+
+			# For spot lights and directional lights
+			look_at = { 0 0 0 }
+			look_at_node = {
+				default = camera_torso_look_at
+			}
+
+			# For spot lights and point lights
+			radius = 1000
+			falloff = 10
+
+			# For point lights
+			outer_cone_angle = 23
+			inner_cone_angle = 0
+		}
+
+		# 0 = {
+		# 	type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
+		# 	affected_by_shadow = yes
+
+		# 	color = hsv{ 0.1 0.45 1.2 }	# Hue, saturation, value. Increase value for more intense lights
+		# 	position = cylindrical{ @main_light_radius 	@main_light_height 	30 }	# Radius, height, angle
+
+		# 	# For spot lights and directional lights
+		# 	look_at = { 0 0 0 }
+		# 	look_at_node = {
+		#		default = camera_torso_look_at
+		#	}
+
+		# 	# For spot lights and point lights
+		# 	radius = 1000
+		# 	falloff = 10
+
+		# 	# For point lights
+		# 	outer_cone_angle = 25
+		# 	inner_cone_angle = 5
+		# }
+
+		#########################################################################
+		#							RIGHT RIM LIGHT								#
+		#########################################################################
+		1 = {
+			type = "spot_light"
+			affected_by_shadow = yes
+
+			color = hsv{ 0.1 0.5 0.5 }
+			position = cylindrical	{ 160.0 200 -150 }
+
+			look_at = {	0.0 18.0 0.0 }
+
+
+			# For spot lights and directional lights
+			look_at = { 0 0 0 }
+			look_at_node = {
+				default = camera_torso_look_at
+			}
+
+			# For spot lights and point lights
+			radius = 1000
+			falloff = 10
+
+			# For spot lights
+			outer_cone_angle = 55
+			inner_cone_angle = 0
+		}
+
+		#########################################################################
+		#							LEFT RIM LIGHT								#
+		#########################################################################
+		2 = {
+			type = "spot_light"
+			affected_by_shadow = yes
+
+			color = hsv{ 0.08 0.4 0.25 }
+			position = cylindrical{ 220 100 50 }
+
+			look_at = { 0 18 0 }
+
+			# For spot lights and directional lights
+			look_at = { 0 0 0 }
+			look_at_node = {
+				default = camera_torso_look_at
+			}
+
+			# For spot lights and point lights
+			radius = 1000
+			falloff = 10
+
+			# For spot lights
+			outer_cone_angle = 65
+			inner_cone_angle = 0
+		}
+	}
+
+	shadow_camera = {
+		position = cylindrical { 200 250 -35 }
+		look_at = { 0 0 0 }
+		look_at_node = {
+			default = camera_torso_look_at
+		}
+		fov = 50
+		camera_near_far = { 100 1350 }
+	}
+}
+
+environment_cw_east_spouse = {
+
+	cubemap = "gfx/portraits/environments/events_tavern_01.dds"
+	cubemap_intensity = 0.7
+
+	lights = {
+		#########################################################################
+		#								KEY LIGHT								#
+		#########################################################################
+		0 = {
+			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
+			affected_by_shadow = yes
+
+			color = hsv{ 0.08 0.5 1.1 }	# Hue, saturation, value. Increase value for more intense lights
+			position = cylindrical{ 150 250 -35 } # Radius, height, angle
+
+			# For spot lights and directional lights
+			look_at = { 0 0 0 }
+			look_at_node = {
+				default = camera_torso_look_at
+			}
+
+			# For spot lights and point lights
+			radius = 1000
+			falloff = 10
+
+			# For point lights
+			outer_cone_angle = 23
+			inner_cone_angle = 0
+		}
+
+		# 0 = {
+		# 	type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
+		# 	affected_by_shadow = yes
+
+		# 	color = hsv{ 0.1 0.45 1.2 }	# Hue, saturation, value. Increase value for more intense lights
+		# 	position = cylindrical{ @main_light_radius 	@main_light_height 	30 }	# Radius, height, angle
+
+		# 	# For spot lights and directional lights
+		# 	look_at = { 0 0 0 }
+		# 	look_at_node = {
+		#		default = camera_torso_look_at
+		#	}
+
+		# 	# For spot lights and point lights
+		# 	radius = 1000
+		# 	falloff = 10
+
+		# 	# For point lights
+		# 	outer_cone_angle = 25
+		# 	inner_cone_angle = 5
+		# }
+
+		#########################################################################
+		#							RIGHT RIM LIGHT								#
+		#########################################################################
+		1 = {
+			type = "spot_light"
+			affected_by_shadow = yes
+
+			color = hsv{ 0.1 0.6 0.6 }
+			position = cylindrical	{ 175 200 -150 }
+
+			# For spot lights and directional lights
+			look_at = { 0 0 0 }
+			look_at_node = {
+				default = camera_torso_look_at
+			}
+
+			# For spot lights and point lights
+			radius = 1000
+			falloff = 10
+
+			# For spot lights
+			outer_cone_angle = 55
+			inner_cone_angle = 0
+		}
+
+		#########################################################################
+		#							LEFT RIM LIGHT								#
+		#########################################################################
+		2 = {
+			type = "spot_light"
+			affected_by_shadow = yes
+
+			color = hsv{ 0.08 0.4 0.25 }
+			position = cylindrical{ 220 100 50 }
+
+			look_at = { 0 18 0 }
+
+			# For spot lights and directional lights
+			look_at = { 0 0 0 }
+			look_at_node = {
+				default = camera_torso_look_at
+			}
+
+			# For spot lights and point lights
+			radius = 1000
+			falloff = 10
+
+			# For spot lights
+			outer_cone_angle = 65
+			inner_cone_angle = 0
+		}
+	}
+
+	shadow_camera = {
+		position = cylindrical { 220 250 -25 }
 		look_at = { 0 0 0 }
 		look_at_node = {
 			default = camera_torso_look_at
@@ -3370,7 +1223,7 @@ environment_cw_tribal_main = {
 			falloff = 10
 
 			# For point lights
-			outer_cone_angle = 80
+			outer_cone_angle = 50
 			inner_cone_angle = 0
 		}
 
@@ -3430,7 +1283,7 @@ environment_cw_tribal_main = {
 		}
 	}
 	shadow_camera = {
-		position = cylindrical { 100 250 15 }
+		position = cylindrical { 200 250 15 }
 		look_at = { 0 0 0 }
 		look_at_node = {
 			default = camera_torso_look_at
@@ -3453,8 +1306,8 @@ environment_cw_tribal_spouse = {
 			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
 			affected_by_shadow = yes
 
-			color = hsv{ 0.1 0.5 0.4 }	# Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ 100 180 5 } # Radius, height, angle
+			color = hsv{ 0.1 0.5 1.0 }	# Hue, saturation, value. Increase value for more intense lights
+			position = cylindrical{ 100 200 15 } # Radius, height, angle
 
 			# For spot lights and directional lights
 			look_at = { 0 0 0 }
@@ -3467,7 +1320,7 @@ environment_cw_tribal_spouse = {
 			falloff = 10
 
 			# For point lights
-			outer_cone_angle = 40
+			outer_cone_angle = 50
 			inner_cone_angle = 0
 		}
 
@@ -3506,8 +1359,8 @@ environment_cw_tribal_spouse = {
 			type = "spot_light"
 			affected_by_shadow = yes
 
-			color = hsv{ 0.1 0.8 3.2 }
-			position = cylindrical{ 188 300 -180 }
+			color = hsv{ 0.1 0.8 1.5 }
+			position = cylindrical{ 188 300 -150 }
 
 			look_at = { 0 18 0 }
 
@@ -3527,7 +1380,7 @@ environment_cw_tribal_spouse = {
 		}
 	}
 	shadow_camera = {
-		position = cylindrical { 100 250 15 }
+		position = cylindrical { 200 250 15 }
 		look_at = { 0 0 0 }
 		look_at_node = {
 			default = camera_torso_look_at
@@ -3734,7 +1587,7 @@ environment_cw_india_main = {
 		0 = {
 			type = "spot_light" # Valid types are "spot_light", "point_light", and "directional_light"
 			affected_by_shadow = yes
-			color = hsv{ 0.06 0.7 2.0 } # Hue, saturation, value. Increase value for more intense lights
+			color = hsv{ 0.06 0.7 1.95 } # Hue, saturation, value. Increase value for more intense lights
 			position = cylindrical{ 120 250 45 } # Radius, height, angle
 			# For spot lights and directional lights
 			look_at = { 0 0 0 }
@@ -3754,7 +1607,7 @@ environment_cw_india_main = {
 		1 = {
 			type = "directional_light"
 			affected_by_shadow = yes
-			color = hsv{ 0.55 0.1 2.0 }
+			color = hsv{ 0.55 0.1 1.0 }
 			position = cylindrical  { 88.0 30 -120 }
 			look_at = { 0 18 0 }
 		}
@@ -3781,7 +1634,7 @@ environment_cw_india_main = {
 		}
 	}
 	shadow_camera = {
-		position = cylindrical{ 120 250 45 }
+		position = cylindrical{ 150 250 45 }
 		look_at = { 0 0 0 }
 		look_at_node = {
 			default = camera_torso_look_at
@@ -3790,6 +1643,7 @@ environment_cw_india_main = {
 		camera_near_far = { 100 1350 }
 	}
 }
+
 environment_cw_india_spouse = {
 	cubemap = "gfx/portraits/environments/frontend_india_01.dds"
 	cubemap_intensity = 0.3
@@ -3820,7 +1674,7 @@ environment_cw_india_spouse = {
 		1 = {
 			type = "directional_light"
 			affected_by_shadow = yes
-			color = hsv{ 0.55 0.1 1.5 }
+			color = hsv{ 0.55 0.1 0.75 }
 			position = cylindrical  { 88.0 30 -120 }
 			look_at = { 0 18 0 }
 		}
@@ -3847,7 +1701,7 @@ environment_cw_india_spouse = {
 		}
 	}
 	shadow_camera = {
-		position = cylindrical{ 100 250 15 }
+		position = cylindrical{ 150 250 15 }
 		look_at = { 0 0 0 }
 		look_at_node = {
 			default = camera_torso_look_at
@@ -3877,8 +1731,7 @@ environment_cw_tavern_spouse = {
 
 ### Iberian 
 environment_cw_fp2_iberian_throneroom_main = {
-
-	cubemap = "gfx/portraits/environments/events_fp2_throneroom.dds" #TODO: Replace with Iberian asset
+	cubemap = "gfx/portraits/environments/events_tavern_01.dds"
 	cubemap_intensity = 0.6
 
 	lights = {
@@ -3889,8 +1742,611 @@ environment_cw_fp2_iberian_throneroom_main = {
 			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
 			affected_by_shadow = yes
 
-			color = hsv{ 0.08 0.6 1.5 }	# Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ @main_light_radius 150 60 } # Radius, height, angle
+			color = hsv{ 0.09 0.55 2.0 }	# Hue, saturation, value. Increase value for more intense lights
+			position = cylindrical{ 150 250 -55 } # Radius, height, angle
+
+			# For spot lights and directional lights
+			look_at = { 0 0 0 }
+			look_at_node = {
+				default = camera_torso_look_at
+			}
+
+			# For spot lights and point lights
+			radius = 1000
+			falloff = 10
+
+			# For point lights
+			outer_cone_angle = 23
+			inner_cone_angle = 0
+		}
+
+		# 0 = {
+		# 	type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
+		# 	affected_by_shadow = yes
+
+		# 	color = hsv{ 0.1 0.45 1.2 }	# Hue, saturation, value. Increase value for more intense lights
+		# 	position = cylindrical{ @main_light_radius 	@main_light_height 	30 }	# Radius, height, angle
+
+		# 	# For spot lights and directional lights
+		# 	look_at = { 0 0 0 }
+		# 	look_at_node = {
+		#		default = camera_torso_look_at
+		#	}
+
+		# 	# For spot lights and point lights
+		# 	radius = 1000
+		# 	falloff = 10
+
+		# 	# For point lights
+		# 	outer_cone_angle = 25
+		# 	inner_cone_angle = 5
+		# }
+
+		#########################################################################
+		#							RIGHT RIM LIGHT								#
+		#########################################################################
+		1 = {
+			type = "spot_light"
+			affected_by_shadow = yes
+
+			color = hsv{ 0.09 0.5 1.25 }
+			position = cylindrical	{ 160.0 200 -135 }
+
+			look_at = {	0.0 18.0 0.0 }
+
+
+			# For spot lights and directional lights
+			look_at = { 0 0 0 }
+			look_at_node = {
+				default = camera_torso_look_at
+			}
+
+			# For spot lights and point lights
+			radius = 1000
+			falloff = 10
+
+			# For spot lights
+			outer_cone_angle = 55
+			inner_cone_angle = 0
+		}
+
+		#########################################################################
+		#							LEFT RIM LIGHT								#
+		#########################################################################
+		2 = {
+			type = "spot_light"
+			affected_by_shadow = no
+
+			color = hsv{ 0.09 0.6 0.25 }
+			position = cylindrical{ 220 100 50 }
+
+			look_at = { 0 18 0 }
+
+			# For spot lights and directional lights
+			look_at = { 0 0 0 }
+			look_at_node = {
+				default = camera_torso_look_at
+			}
+
+			# For spot lights and point lights
+			radius = 1000
+			falloff = 10
+
+			# For spot lights
+			outer_cone_angle = 65
+			inner_cone_angle = 0
+		}
+	}
+
+	shadow_camera = {
+		position = cylindrical { 150 250 -55 }
+		look_at = { 0 0 0 }
+		look_at_node = {
+			default = camera_torso_look_at
+		}
+		fov = 50
+		camera_near_far = { 100 1350 }
+	}
+}
+
+environment_cw_fp2_iberian_throneroom_spouse = {
+
+	cubemap = "gfx/portraits/environments/events_tavern_01.dds"
+	cubemap_intensity = 0.3
+
+	lights = {
+		#########################################################################
+		#								KEY LIGHT								#
+		#########################################################################
+		0 = {
+			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
+			affected_by_shadow = yes
+
+			color = hsv{ 0.09 0.55 1.5 }	# Hue, saturation, value. Increase value for more intense lights
+			position = cylindrical{ 150 250 -65 } # Radius, height, angle
+
+			# For spot lights and directional lights
+			look_at = { 0 0 0 }
+			look_at_node = {
+				default = camera_torso_look_at
+			}
+
+			# For spot lights and point lights
+			radius = 1000
+			falloff = 10
+
+			# For point lights
+			outer_cone_angle = 23
+			inner_cone_angle = 0
+		}
+
+		# 0 = {
+		# 	type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
+		# 	affected_by_shadow = yes
+
+		# 	color = hsv{ 0.1 0.45 1.2 }	# Hue, saturation, value. Increase value for more intense lights
+		# 	position = cylindrical{ @main_light_radius 	@main_light_height 	30 }	# Radius, height, angle
+
+		# 	# For spot lights and directional lights
+		# 	look_at = { 0 0 0 }
+		# 	look_at_node = {
+		#		default = camera_torso_look_at
+		#	}
+
+		# 	# For spot lights and point lights
+		# 	radius = 1000
+		# 	falloff = 10
+
+		# 	# For point lights
+		# 	outer_cone_angle = 25
+		# 	inner_cone_angle = 5
+		# }
+
+		#########################################################################
+		#							RIGHT RIM LIGHT								#
+		#########################################################################
+		1 = {
+			type = "spot_light"
+			affected_by_shadow = yes
+
+			color = hsv{ 0.09 0.5 1.25 }
+			position = cylindrical	{ 160.0 200 -125 }
+
+			look_at = {	0.0 18.0 0.0 }
+
+
+			# For spot lights and directional lights
+			look_at = { 0 0 0 }
+			look_at_node = {
+				default = camera_torso_look_at
+			}
+
+			# For spot lights and point lights
+			radius = 1000
+			falloff = 10
+
+			# For spot lights
+			outer_cone_angle = 55
+			inner_cone_angle = 0
+		}
+
+		#########################################################################
+		#							LEFT RIM LIGHT								#
+		#########################################################################
+		2 = {
+			type = "spot_light"
+			affected_by_shadow = no
+
+			color = hsv{ 0.09 0.6 0.35 }
+			position = cylindrical{ 220 100 55 }
+
+			look_at = { 0 18 0 }
+
+			# For spot lights and directional lights
+			look_at = { 0 0 0 }
+			look_at_node = {
+				default = camera_torso_look_at
+			}
+
+			# For spot lights and point lights
+			radius = 1000
+			falloff = 10
+
+			# For spot lights
+			outer_cone_angle = 65
+			inner_cone_angle = 0
+		}
+	}
+
+	shadow_camera = {
+		position = cylindrical { 150 250 -55 }
+		look_at = { 0 0 0 }
+		look_at_node = {
+			default = camera_torso_look_at
+		}
+		fov = 50
+		camera_near_far = { 100 1350 }
+	}
+}
+
+environment_cw_fp2_iberian = {
+
+	cubemap = "gfx/portraits/environments/cw_fp2_iberian.dds"
+	cubemap_intensity = 0.6
+
+	lights = {
+		#########################################################################
+		#								KEY LIGHT								#
+		#########################################################################
+		0 = {
+			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
+			affected_by_shadow = yes
+
+			color = hsv{ 0.1 0.6 1.25 }	# Hue, saturation, value. Increase value for more intense lights
+			position = cylindrical{ 150 225 25 } # Radius, height, angle
+
+			# For spot lights and directional lights
+			look_at = { 0 -5 0 }
+			look_at_node = {
+				default = camera_torso_look_at
+			}
+
+			# For spot lights and point lights
+			radius = 1000
+			falloff = 10
+
+			# For point lights
+			outer_cone_angle = 23
+			inner_cone_angle = 0
+		}
+
+		# 0 = {
+		# 	type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
+		# 	affected_by_shadow = yes
+
+		# 	color = hsv{ 0.1 0.45 1.2 }	# Hue, saturation, value. Increase value for more intense lights
+		# 	position = cylindrical{ @main_light_radius 	@main_light_height 	30 }	# Radius, height, angle
+
+		# 	# For spot lights and directional lights
+		# 	look_at = { 0 0 0 }
+		# 	look_at_node = {
+		#		default = camera_torso_look_at
+		#	}
+
+		# 	# For spot lights and point lights
+		# 	radius = 1000
+		# 	falloff = 10
+
+		# 	# For point lights
+		# 	outer_cone_angle = 25
+		# 	inner_cone_angle = 5
+		# }
+
+		#########################################################################
+		#							RIGHT RIM LIGHT								#
+		#########################################################################
+		1 = {
+			type = "spot_light"
+			affected_by_shadow = yes
+
+			color = hsv{ 0.13 0.5 0.25 }
+			position = cylindrical	{ 160 180 -120 }
+
+			look_at = {	0.0 18.0 0.0 }
+
+
+			# For spot lights and directional lights
+			look_at = { 0 0 0 }
+			look_at_node = {
+				default = camera_torso_look_at
+			}
+
+			# For spot lights and point lights
+			radius = 1000
+			falloff = 10
+
+			# For spot lights
+			outer_cone_angle = 55
+			inner_cone_angle = 0
+		}
+
+		#########################################################################
+		#							LEFT RIM LIGHT								#
+		#########################################################################
+		2 = {
+			type = "spot_light"
+			affected_by_shadow = yes
+
+			color = hsv{ 0.09 0.4 1.0 }
+			position = cylindrical{ 220 100 75 }
+
+			look_at = { 0 18 0 }
+
+			# For spot lights and directional lights
+			look_at = { 0 0 0 }
+			look_at_node = {
+				default = camera_torso_look_at
+			}
+
+			# For spot lights and point lights
+			radius = 1000
+			falloff = 10
+
+			# For spot lights
+			outer_cone_angle = 65
+			inner_cone_angle = 0
+		}
+	}
+
+	shadow_camera = {
+		position = cylindrical { 240 225 35 }
+		look_at = { 0 0 0 }
+		look_at_node = {
+			default = camera_torso_look_at
+		}
+		fov = 50
+		camera_near_far = { 100 1350 }
+	}
+
+}
+
+environment_cw_fp2_iberian_spouse = {
+
+	cubemap = "gfx/portraits/environments/cw_fp2_iberian.dds"
+	cubemap_intensity = 0.6
+
+	lights = {
+		#########################################################################
+		#								KEY LIGHT								#
+		#########################################################################
+		0 = {
+			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
+			affected_by_shadow = yes
+
+			color = hsv{ 0.1 0.6 1.0 }	# Hue, saturation, value. Increase value for more intense lights
+			position = cylindrical{ 150 225 5 } # Radius, height, angle
+
+			# For spot lights and directional lights
+			look_at = { 0 -5 0 }
+			look_at_node = {
+				default = camera_torso_look_at
+			}
+
+			# For spot lights and point lights
+			radius = 1000
+			falloff = 10
+
+			# For point lights
+			outer_cone_angle = 23
+			inner_cone_angle = 0
+		}
+
+		# 0 = {
+		# 	type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
+		# 	affected_by_shadow = yes
+
+		# 	color = hsv{ 0.1 0.45 1.2 }	# Hue, saturation, value. Increase value for more intense lights
+		# 	position = cylindrical{ @main_light_radius 	@main_light_height 	30 }	# Radius, height, angle
+
+		# 	# For spot lights and directional lights
+		# 	look_at = { 0 0 0 }
+		# 	look_at_node = {
+		#		default = camera_torso_look_at
+		#	}
+
+		# 	# For spot lights and point lights
+		# 	radius = 1000
+		# 	falloff = 10
+
+		# 	# For point lights
+		# 	outer_cone_angle = 25
+		# 	inner_cone_angle = 5
+		# }
+
+		#########################################################################
+		#							RIGHT RIM LIGHT								#
+		#########################################################################
+		1 = {
+			type = "spot_light"
+			affected_by_shadow = yes
+
+			color = hsv{ 0.13 0.5 0.25 }
+			position = cylindrical	{ 160 180 -100 }
+
+			look_at = {	0.0 18.0 0.0 }
+
+
+			# For spot lights and directional lights
+			look_at = { 0 0 0 }
+			look_at_node = {
+				default = camera_torso_look_at
+			}
+
+			# For spot lights and point lights
+			radius = 1000
+			falloff = 10
+
+			# For spot lights
+			outer_cone_angle = 55
+			inner_cone_angle = 0
+		}
+
+		#########################################################################
+		#							LEFT RIM LIGHT								#
+		#########################################################################
+		2 = {
+			type = "spot_light"
+			affected_by_shadow = yes
+
+			color = hsv{ 0.09 0.4 0.75 }
+			position = cylindrical{ 220 100 75 }
+
+			look_at = { 0 18 0 }
+
+			# For spot lights and directional lights
+			look_at = { 0 0 0 }
+			look_at_node = {
+				default = camera_torso_look_at
+			}
+
+			# For spot lights and point lights
+			radius = 1000
+			falloff = 10
+
+			# For spot lights
+			outer_cone_angle = 65
+			inner_cone_angle = 0
+		}
+	}
+
+	shadow_camera = {
+		position = cylindrical { 200 250 15 }
+		look_at = { 0 0 0 }
+		look_at_node = {
+			default = camera_torso_look_at
+		}
+		fov = 50
+		camera_near_far = { 100 1350 }
+	}
+}
+
+
+### EPE FP3 LIGHTING
+
+environment_cw_fp3_iranian_throneroom_main = {
+	cubemap = "gfx/portraits/environments/frontend_mediterranean_01.dds"
+	cubemap_intensity = 0.25
+
+	lights = {
+		#########################################################################
+		#								KEY LIGHT								#
+		#########################################################################
+		0 = {
+			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
+			affected_by_shadow = yes
+
+			color = hsv{ 0.09 0.55 1.7 }	# Hue, saturation, value. Increase value for more intense lights
+			position = cylindrical{ 150 250 -35 } # Radius, height, angle
+
+			# For spot lights and directional lights
+			look_at = { 0 0 0 }
+			look_at_node = {
+				default = camera_torso_look_at
+			}
+
+			# For spot lights and point lights
+			radius = 1000
+			falloff = 10
+
+			# For point lights
+			outer_cone_angle = 27
+			inner_cone_angle = 0
+		}
+
+		# 0 = {
+		# 	type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
+		# 	affected_by_shadow = yes
+
+		# 	color = hsv{ 0.1 0.45 1.2 }	# Hue, saturation, value. Increase value for more intense lights
+		# 	position = cylindrical{ @main_light_radius 	@main_light_height 	30 }	# Radius, height, angle
+
+		# 	# For spot lights and directional lights
+		# 	look_at = { 0 0 0 }
+		# 	look_at_node = {
+		#		default = camera_torso_look_at
+		#	}
+
+		# 	# For spot lights and point lights
+		# 	radius = 1000
+		# 	falloff = 10
+
+		# 	# For point lights
+		# 	outer_cone_angle = 25
+		# 	inner_cone_angle = 5
+		# }
+
+		#########################################################################
+		#							RIGHT RIM LIGHT								#
+		#########################################################################
+		1 = {
+			type = "spot_light"
+			affected_by_shadow = yes
+
+			color = hsv{ 0.09 0.5 0.7 }
+			position = cylindrical	{ 160.0 200 -135 }
+
+			look_at = {	0.0 18.0 0.0 }
+
+
+			# For spot lights and directional lights
+			look_at = { 0 0 0 }
+			look_at_node = {
+				default = camera_torso_look_at
+			}
+
+			# For spot lights and point lights
+			radius = 1000
+			falloff = 10
+
+			# For spot lights
+			outer_cone_angle = 55
+			inner_cone_angle = 0
+		}
+
+		#########################################################################
+		#							LEFT RIM LIGHT								#
+		#########################################################################
+		2 = {
+			type = "spot_light"
+			affected_by_shadow = yes
+
+			color = hsv{ 0.09 0.6 0.22 }
+			position = cylindrical{ 220 100 50 }
+
+			look_at = { 0 18 0 }
+
+			# For spot lights and directional lights
+			look_at = { 0 0 0 }
+			look_at_node = {
+				default = camera_torso_look_at
+			}
+
+			# For spot lights and point lights
+			radius = 1000
+			falloff = 10
+
+			# For spot lights
+			outer_cone_angle = 65
+			inner_cone_angle = 0
+		}
+	}
+
+	shadow_camera = {
+		position = cylindrical { 175 250 -35 }
+		look_at = { 0 0 0 }
+		look_at_node = {
+			default = camera_torso_look_at
+		}
+		fov = 50
+		camera_near_far = { 100 1350 }
+	}
+}
+
+environment_cw_fp3_iranian_throneroom_spouse = {
+
+	cubemap = "gfx/portraits/environments/frontend_mediterranean_01.dds"
+	cubemap_intensity = 0.25
+
+	lights = {
+		#########################################################################
+		#								KEY LIGHT								#
+		#########################################################################
+		0 = {
+			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
+			affected_by_shadow = yes
+
+			color = hsv{ 0.09 0.55 1.25 }	# Hue, saturation, value. Increase value for more intense lights
+			position = cylindrical{ 150 230 -45 } # Radius, height, angle
 
 			# For spot lights and directional lights
 			look_at = { 0 0 0 }
@@ -3907,331 +2363,12 @@ environment_cw_fp2_iberian_throneroom_main = {
 			inner_cone_angle = 0
 		}
 
-		#########################################################################
-		#							RIGHT RIM LIGHT								#
-		#########################################################################
-		1 = {
-			type = "spot_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.1 0.5 1.0 }
-			position = cylindrical	{ 160.0 200 140 }
-
-			look_at = {	0.0 18.0 0.0 }
-
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For spot lights
-			outer_cone_angle = 55
-			inner_cone_angle = 0
-		}
-
-		#########################################################################
-		#							LEFT RIM LIGHT								#
-		#########################################################################
-		2 = {
-			type = "spot_light"
-			affected_by_shadow = no
-
-			color = hsv{ 0.08 1.0 0.15 }
-			position = cylindrical{ 220 100 -50 }
-
-			look_at = { 0 18 0 }
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For spot lights
-			outer_cone_angle = 65
-			inner_cone_angle = 0
-		}
-	}
-
-	shadow_camera = {
-		position = cylindrical { @main_light_radius 150 60 }
-		look_at = { 0 0 0 }
-		look_at_node = {
-			default = camera_torso_look_at
-		}
-		fov = 50
-		camera_near_far = { 100 1350 }
-	}
-}
-
-environment_cw_fp2_iberian_throneroom_spouse = {
-
-	cubemap = "gfx/portraits/environments/events_fp2_throneroom.dds" #TODO: Replace with Iberian asset
-	cubemap_intensity = 0.4
-
-	lights = {
-		#########################################################################
-		#								KEY LIGHT								#
-		#########################################################################
-		0 = {
-			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.1 0.6 0.75 }	# Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ @main_light_radius 150 60 } # Radius, height, angle
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For point lights
-			outer_cone_angle = 45
-			inner_cone_angle = 0
-		}
-
-		#########################################################################
-		#							RIGHT RIM LIGHT								#
-		#########################################################################
-		1 = {
-			type = "spot_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.1 0.5 1.0 }
-			position = cylindrical	{ 160.0 200 120 }
-
-			look_at = {	0.0 18.0 0.0 }
-
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For spot lights
-			outer_cone_angle = 55
-			inner_cone_angle = 0
-		}
-
-		#########################################################################
-		#							LEFT RIM LIGHT								#
-		#########################################################################
-		2 = {
-			type = "spot_light"
-			affected_by_shadow = no
-
-			color = hsv{ 0.08 1.0 0.15 }
-			position = cylindrical{ 220 100 -50 }
-
-			look_at = { 0 18 0 }
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For spot lights
-			outer_cone_angle = 65
-			inner_cone_angle = 0
-		}
-	}
-	shadow_camera = environment_frontend_mediterranean_main
-}
-
-environment_cw_fp2_iberian = {
-
-	cubemap = "gfx/portraits/environments/cw_fp2_iberian.dds"
-	cubemap_intensity = 0.7
-
-	lights = {
-		#########################################################################
-		#								KEY LIGHT								#
-		#########################################################################
-		0 = {
-			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.1 0.6 2.5 }	# Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ 150 250 45 } # Radius, height, angle
-
-			# For spot lights and directional lights
-			look_at = { 0 -15 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For point lights
-			outer_cone_angle = 20
-			inner_cone_angle = 0
-		}
-
-		#########################################################################
-		#							RIGHT RIM LIGHT								#
-		#########################################################################
-		1 = {
-			type = "spot_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.13 0.5 1.5 }
-			position = cylindrical	{ 160 180 -120 }
-
-			look_at = {	0.0 18.0 0.0 }
-
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For spot lights
-			outer_cone_angle = 35
-			inner_cone_angle = 0
-		}
-
-		#########################################################################
-		#							LEFT RIM LIGHT								#
-		#########################################################################
-		# 2 = {
-		# 	type = "spot_light"
-		# 	affected_by_shadow = no
-
-		# 	color = hsv{ 0.08 0.4 0.25 }
-		# 	position = cylindrical{ 220 100 50 }
-
-		# 	look_at = { 0 18 0 }
-
-		# 	# For spot lights and directional lights
-		# 	look_at = { 0 0 0 }
-		# 	look_at_node = {
-		#		default = camera_torso_look_at
-		#	}
-
-		# 	# For spot lights and point lights
-		# 	radius = 1000w
-		# 	falloff = 10
-
-		# 	# For spot lights
-		# 	outer_cone_angle = 65
-		# 	inner_cone_angle = 0
-		# }
-	}
-
-	shadow_camera = {
-		position = cylindrical { 150 250 45 }
-		look_at = { 0 0 0 }
-		look_at_node = {
-			default = camera_torso_look_at
-		}
-		fov = 50
-		camera_near_far = { 100 1350 }
-	}
-
-}
-
-environment_cw_fp2_iberian_spouse = {
-
-	cubemap = "gfx/portraits/environments/cw_fp2_iberian.dds" #TODO: Replace with Iberian asset
-	cubemap_intensity = 0.7
-
-	lights = {
-		#########################################################################
-		#								KEY LIGHT								#
-		#########################################################################
-		0 = {
-			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.1 0.6 0.7 }	# Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ 150 250 35 } # Radius, height, angle
-
-			# For spot lights and directional lights
-			look_at = { 0 -20 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For point lights
-			outer_cone_angle = 28
-			inner_cone_angle = 0
-		}
-
-		#########################################################################
-		#							RIGHT RIM LIGHT								#
-		#########################################################################
-		1 = {
-			type = "spot_light"
-			affected_by_shadow = yes
-
-			color = hsv{ 0.13 0.5 1.0 }
-			position = cylindrical	{ 160 180 -120 }
-
-			look_at = {	0.0 18.0 0.0 }
-
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For spot lights
-			outer_cone_angle = 35
-			inner_cone_angle = 0
-		}
-
-		#########################################################################
-		#							LEFT RIM LIGHT								#
-		#########################################################################
-		# 2 = {
-		# 	type = "spot_light"
-		# 	affected_by_shadow = no
-
-		# 	color = hsv{ 0.08 0.4 0.25 }
-		# 	position = cylindrical{ 220 100 50 }
-
-		# 	look_at = { 0 18 0 }
+		# 0 = {
+		# 	type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
+		# 	affected_by_shadow = yes
+
+		# 	color = hsv{ 0.1 0.45 1.2 }	# Hue, saturation, value. Increase value for more intense lights
+		# 	position = cylindrical{ @main_light_radius 	@main_light_height 	30 }	# Radius, height, angle
 
 		# 	# For spot lights and directional lights
 		# 	look_at = { 0 0 0 }
@@ -4243,14 +2380,69 @@ environment_cw_fp2_iberian_spouse = {
 		# 	radius = 1000
 		# 	falloff = 10
 
-		# 	# For spot lights
-		# 	outer_cone_angle = 65
-		# 	inner_cone_angle = 0
+		# 	# For point lights
+		# 	outer_cone_angle = 25
+		# 	inner_cone_angle = 5
 		# }
+
+		#########################################################################
+		#							RIGHT RIM LIGHT								#
+		#########################################################################
+		1 = {
+			type = "spot_light"
+			affected_by_shadow = yes
+
+			color = hsv{ 0.09 0.5 1.15 }
+			position = cylindrical	{ 160.0 250 -125 }
+
+			look_at = {	0.0 18.0 0.0 }
+
+
+			# For spot lights and directional lights
+			look_at = { 0 0 0 }
+			look_at_node = {
+				default = camera_torso_look_at
+			}
+
+			# For spot lights and point lights
+			radius = 1000
+			falloff = 10
+
+			# For spot lights
+			outer_cone_angle = 55
+			inner_cone_angle = 0
+		}
+
+		#########################################################################
+		#							LEFT RIM LIGHT								#
+		#########################################################################
+		2 = {
+			type = "spot_light"
+			affected_by_shadow = no
+
+			color = hsv{ 0.09 0.6 0.2 }
+			position = cylindrical{ 220 100 55 }
+
+			look_at = { 0 18 0 }
+
+			# For spot lights and directional lights
+			look_at = { 0 0 0 }
+			look_at_node = {
+				default = camera_torso_look_at
+			}
+
+			# For spot lights and point lights
+			radius = 1000
+			falloff = 10
+
+			# For spot lights
+			outer_cone_angle = 65
+			inner_cone_angle = 0
+		}
 	}
 
 	shadow_camera = {
-		position = cylindrical { 150 250 35 }
+		position = cylindrical { 175 250 -35 }
 		look_at = { 0 0 0 }
 		look_at_node = {
 			default = camera_torso_look_at
@@ -4259,7 +2451,6 @@ environment_cw_fp2_iberian_spouse = {
 		camera_near_far = { 100 1350 }
 	}
 }
-
 
 #########################################################################
 #########################################################################
@@ -5334,8 +3525,8 @@ environment_frontend_mediterranean_secondary = {
 
 ### FP3 Iranian
 environment_fp3_frontend_iranian_main = {
-	cubemap = "gfx/portraits/environments/frontend_fp3_iranian_01.dds"
-	cubemap_intensity = 0.6
+	cubemap = "gfx/portraits/environments/castle_interior_01_fire.dds"
+	cubemap_intensity = @main_cubemap_intensity
 
 	lights = {
 		#########################################################################
@@ -5345,11 +3536,11 @@ environment_fp3_frontend_iranian_main = {
 			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
 			affected_by_shadow = yes
 
-			color = hsv{ 0.1 0.85 3.0 }	# Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ 260 	360 	-100 }	# Radius, height, angle
+			color = hsv{ 0.1 0.45 1.5 }	# Hue, saturation, value. Increase value for more intense lights
+			position = cylindrical{ @main_light_radius 	@main_light_height 	30 }	# Radius, height, angle
 
 			# For spot lights and directional lights
-			look_at = { 0 -40 0 }
+			look_at = { 0 0 0 }
 			look_at_node = {
 				default = camera_torso_look_at
 			}
@@ -5359,7 +3550,7 @@ environment_fp3_frontend_iranian_main = {
 			falloff = 10
 
 			# For point lights
-			outer_cone_angle = 15
+			outer_cone_angle = 25
 			inner_cone_angle = 5
 		}
 
@@ -5367,63 +3558,48 @@ environment_fp3_frontend_iranian_main = {
 		#							RIGHT RIM LIGHT								#
 		#########################################################################
 		1 = {
-			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
-			affected_by_shadow = yes
+			type = "spot_light"
+			affected_by_shadow = no
+			color = hsv{ 0.05 0.8 0.3 }
+			position = cylindrical{ @main_light_radius 200 -120 }
 
-			color = hsv{ 0.6 0.3 0.6 } # Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ 200 	120	  110 } # Radius, height, angle
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
+			look_at = { 0 -35 0 }
 			look_at_node = {
 				default = camera_torso_look_at
 			}
 
-			# For spot lights and point lights
 			radius = 1000
-			falloff = 10
+			falloff = 50
 
-			# For point lights
-			outer_cone_angle = 55
+			outer_cone_angle = 18
 			inner_cone_angle = 0
 		}
 
-	 	#########################################################################
-	 	#							LEFT RIM LIGHT								#
-	 	#########################################################################
+		#########################################################################
+		#							LEFT RIM LIGHT								#
+		#########################################################################
 		2 = {
-			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
+			type = "directional_light"
 			affected_by_shadow = yes
 
-			color = hsv{ 0.1 0.85 2.0 } # Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ 200 	200	  -150 } # Radius, height, angle
+			color = hsv{ 0.6 0.3 1.6 }
+			position = cylindrical{ 200 100 -160 }
 
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For point lights
-			outer_cone_angle = 55
-			inner_cone_angle = 0
+			look_at = { 0 18 0 }
 		}
 	}
 
 	shadow_camera = {
-		position = cylindrical { 260 	360 	-60 } # Radius, height, angle
+		position = cylindrical { @main_light_radius 	300	30 }	# Radius, height, angle
 		look_at = { 0 0	0 }
 		look_at_node = {
 			default = camera_torso_look_at
 		}
 		fov = 50
-		camera_near_far = { 10 650 }
+		camera_near_far = { 100 500 }
 	}
 }
+
 environment_fp3_frontend_iranian_secondary = {
 	cubemap = "gfx/portraits/environments/frontend_fp3_iranian_01.dds"
 	cubemap_intensity = 0.6
@@ -6855,7 +5031,7 @@ environment_event_church = {
 			affected_by_shadow = yes
 
 			color = hsv{ 0.08 0.7 0.4 } # Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ @main_light_radius 	200 	30 } # Radius, height, angle
+			position = cylindrical{ @main_light_radius 200 30 } # Radius, height, angle
 
 			# For spot lights and directional lights
 			look_at = { 0 0 0 }
@@ -7968,66 +6144,94 @@ environment_event_garden = {
 
 environment_event_genericcamp = {
 	cubemap = "gfx/portraits/environments/events_genericcamp_01.dds"
-	cubemap_intensity = 0.33
+	cubemap_intensity = 0.55
 
 	lights = {
-
-		#################################################################
-		#                       KEY / MAIN LIGHT                        #
-		#################################################################
+		#########################################################################
+		#								KEY LIGHT								#
+		#########################################################################
 		0 = {
 			type = "spot_light"
 			affected_by_shadow = yes
 
-			color = hsv{ 0.07 0.6 1.1 }
-			position = cylindrical{ 220 280  30 }   # radius, height, angle
+			color = hsv{ 0.1 0.6 1.35 }
+			position = cylindrical	{ 188 320 -55 }
 
-			look_at_node = { default = camera_torso_look_at }
+			look_at = {	0 0 0 }
+			# For spot lights and directional lights
+			look_at = { 0 15 0 }
+			look_at_node = {
+				default = camera_torso_look_at
+			}
 
-			radius   = 1000
-			falloff  = 12
-			outer_cone_angle = 35
-			inner_cone_angle = 5
-		}
+			# For spot lights and point lights
+			radius = 1000
+			falloff = 10
 
-		#################################################################
-		#                         FILL LIGHT                            #
-		#################################################################
-		1 = {
-			type = "spot_light"
-			affected_by_shadow = no        # fill light usually doesn’t cast
-
-			# Neutral / slightly cool to balance the key
-			color = hsv{ 0.07 0.5 0.3 }
-			position = cylindrical{ 220 180 -30 }
-
-			look_at_node = { default = camera_torso_look_at }
-
-			radius   = 1000
-			falloff  = 18
-			outer_cone_angle = 45
+			# For point lights
+			outer_cone_angle = 27
 			inner_cone_angle = 0
 		}
 
-		#################################################################
-		#                         RIM / KICK                            #
-		#################################################################
-		2 = {
-			type = "directional_light"
+		#########################################################################
+		#							RIGHT RIM LIGHT								#
+		#########################################################################
+		1 = {
+			type = "directional_light"	# Valid types are "spot_light", "point_light", and "directional_light"
 			affected_by_shadow = yes
 
-			color = hsv{ 0.07 0.7 1.1 }
+			color = hsv{ 0.1 0.5 0.8 } # Hue, saturation, value. Increase value for more intense lights
+			position = cylindrical{ 100 	200	-150 } # Radius, height, angle
+
+			# For spot lights and directional lights
+			look_at = { 0 0 0 }
+			look_at_node = {
+				default = camera_torso_look_at
+			}
+
+			# # For spot lights and point lights
+			# radius = 1000
+			# falloff = 10
+
+			# # For point lights
+			# outer_cone_angle = 85
+			# inner_cone_angle = 0
+		}
+
+		#########################################################################
+		#							LEFT RIM LIGHT								#
+		#########################################################################
+		2 = {
+			type = "directional_light"	# Valid types are "spot_light", "point_light", and "directional_light"
+			affected_by_shadow = yes
+
+			color = hsv{ 0.1 0.5 0.2 } # Hue, saturation, value. Increase value for more intense lights
 			position = cylindrical{ 100 	200	  80 } # Radius, height, angle
 
-			look_at_node = { default = camera_torso_look_at }
+			# For spot lights and directional lights
+			look_at = { 0 0 0 }
+			look_at_node = {
+				default = camera_torso_look_at
+			}
+
+			# # For spot lights and point lights
+			# radius = 1000
+			# falloff = 10
+
+			# # For point lights
+			# outer_cone_angle = 85
+			# inner_cone_angle = 0
 		}
 	}
 
 	shadow_camera = {
-		position = cylindrical{ 220 280 30 }
-		look_at_node = { default = camera_torso_look_at }
-		fov = 50
-		camera_near_far = { 50 600 }
+		position = cylindrical{ 200 320 -55 }
+		look_at = { 0 0	0 }
+		look_at_node = {
+			default = camera_torso_look_at
+		}
+		fov = 30
+		camera_near_far = { 10 650 }
 	}
 }
 
@@ -9732,7 +7936,7 @@ environment_event_fp1_throneroom_nontribal = {
 	}
 
 	shadow_camera = {
-		position = cylindrical{ 100 	140	-20 } # Radius, height, angle
+		position = cylindrical{ 100 140	-20 } # Radius, height, angle
 		look_at = { 0 0	0 }
 		look_at_node = {
 			default = camera_torso_look_at
@@ -10247,7 +8451,6 @@ environment_fp1_frontend_tribal_main = {
 			color = hsv{ 0.07 0.7 2.4 }
 			position = cylindrical	{ 38 300  0 } # Radius, height, angle
 
-			look_at = {	0 0 0 }
 			# For spot lights and directional lights
 			look_at = { 0 0 0 }
 			look_at_node = {
@@ -10820,22 +9023,21 @@ environment_fp1_frontend_nontribal_heir = {
 environment_fp1_cw_tribal_main = {
 
 	cubemap = "gfx/portraits/environments/events_fp1_throneroom_tribal.dds"
-	cubemap_intensity = 1.6
+	cubemap_intensity = 1.4
 
 	lights = {
 		#########################################################################
 		#								KEY LIGHT								#
 		#########################################################################
 		0 = {
-			type = "spot_light"
+			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
 			affected_by_shadow = yes
 
-			color = hsv{ 0.12 0.4 1.2 }
-			position = cylindrical	{ 120 200  20 } # Radius, height, angle
+			color = hsv{ 0.08 0.55 1.3 }	# Hue, saturation, value. Increase value for more intense lights
+			position = cylindrical{ 200 300 20 }	# Radius, height, angle
 
-			look_at = {	0 0 0 }
 			# For spot lights and directional lights
-			look_at = { 0 0 0 }
+			look_at = { 0 10 0 }
 			look_at_node = {
 				default = camera_torso_look_at
 			}
@@ -10845,35 +9047,28 @@ environment_fp1_cw_tribal_main = {
 			falloff = 10
 
 			# For point lights
-			outer_cone_angle = 35
-			inner_cone_angle = 0
-
-
+			outer_cone_angle = 25
+			inner_cone_angle = 5
 		}
 
 		#########################################################################
 		#							RIGHT RIM LIGHT								#
 		#########################################################################
 		1 = {
-
-			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
+			type = "spot_light"
 			affected_by_shadow = yes
+			color = hsv{ 0.1 0.6 0.3 }
+			position = cylindrical{ @main_light_radius 200 -120 }
 
-			color = hsv{ 0.08 0.7 1.2 } # Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ 100 	260	  -120 } # Radius, height, angle
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
+			look_at = { 0 -35 0 }
 			look_at_node = {
 				default = camera_torso_look_at
 			}
 
-			# For spot lights and point lights
 			radius = 1000
-			falloff = 10
+			falloff = 50
 
-			# For point lights
-			outer_cone_angle = 85
+			outer_cone_angle = 18
 			inner_cone_angle = 0
 		}
 
@@ -10881,36 +9076,24 @@ environment_fp1_cw_tribal_main = {
 		#							LEFT RIM LIGHT								#
 		#########################################################################
 		2 = {
-			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
+			type = "directional_light"
 			affected_by_shadow = yes
 
-			color = hsv{ 0.08 0.7 1.2 } # Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ 100 	260	  90 } # Radius, height, angle
+			color = hsv{ 0.08 0.75 1.6 }
+			position = cylindrical{ 200 100 -160 }
 
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For point lights
-			outer_cone_angle = 85
-			inner_cone_angle = 0
+			look_at = { 0 18 0 }
 		}
 	}
 
 	shadow_camera = {
-		position = cylindrical { 120 200  20 } # Radius, height, angle
-		look_at = { 0 0	0 } 
+		position = cylindrical { 200 300 15 }	# Radius, height, angle
+		look_at = { 0 10	0 }
 		look_at_node = {
 			default = camera_torso_look_at
 		}
 		fov = 50
-		camera_near_far = { 10 650 }
+		camera_near_far = { 100 500 }
 	}
 }
 
@@ -10925,15 +9108,14 @@ environment_fp1_cw_tribal_spouse = {
 		#								KEY LIGHT								#
 		#########################################################################
 		0 = {
-			type = "spot_light"
+			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
 			affected_by_shadow = yes
 
-			color = hsv{ 0.07 0.7 0.6 }
-			position = cylindrical	{ 88 180  0 } # Radius, height, angle
+			color = hsv{ 0.08 0.55 1.1 }	# Hue, saturation, value. Increase value for more intense lights
+			position = cylindrical{ 200 300 10 }	# Radius, height, angle
 
-			look_at = {	0 0 0 }
 			# For spot lights and directional lights
-			look_at = { 0 0 0 }
+			look_at = { 0 10 0 }
 			look_at_node = {
 				default = camera_torso_look_at
 			}
@@ -10943,35 +9125,28 @@ environment_fp1_cw_tribal_spouse = {
 			falloff = 10
 
 			# For point lights
-			outer_cone_angle = 45
-			inner_cone_angle = 0
-
-
+			outer_cone_angle = 25
+			inner_cone_angle = 5
 		}
 
 		#########################################################################
 		#							RIGHT RIM LIGHT								#
 		#########################################################################
 		1 = {
-
-			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
+			type = "spot_light"
 			affected_by_shadow = yes
+			color = hsv{ 0.1 0.6 0.3 }
+			position = cylindrical{ @main_light_radius 200 -120 }
 
-			color = hsv{ 0.08 0.7 1.4 } # Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ 140 	260	  -130 } # Radius, height, angle
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
+			look_at = { 0 -35 0 }
 			look_at_node = {
 				default = camera_torso_look_at
 			}
 
-			# For spot lights and point lights
 			radius = 1000
-			falloff = 10
+			falloff = 50
 
-			# For point lights
-			outer_cone_angle = 85
+			outer_cone_angle = 18
 			inner_cone_angle = 0
 		}
 
@@ -10979,36 +9154,24 @@ environment_fp1_cw_tribal_spouse = {
 		#							LEFT RIM LIGHT								#
 		#########################################################################
 		2 = {
-			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
+			type = "directional_light"
 			affected_by_shadow = yes
 
-			color = hsv{ 0.08 0.7 1.4 } # Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ 140 	360	  150 } # Radius, height, angle
+			color = hsv{ 0.08 0.75 1.6 }
+			position = cylindrical{ 200 100 -160 }
 
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For point lights
-			outer_cone_angle = 85
-			inner_cone_angle = 0
+			look_at = { 0 18 0 }
 		}
 	}
 
 	shadow_camera = {
-		position = cylindrical{ 38 180  0 } # Radius, height, angle
-		look_at = { 0 0	0 } 
+		position = cylindrical { 200 300 15 }	# Radius, height, angle
+		look_at = { 0 10 0 }
 		look_at_node = {
 			default = camera_torso_look_at
 		}
 		fov = 50
-		camera_near_far = { 10 650 }
+		camera_near_far = { 100 500 }
 	}
 }
 
@@ -11016,8 +9179,8 @@ environment_fp1_cw_tribal_spouse = {
 ### Character View FP1 Non-tribal
 environment_fp1_cw_nontribal_main = {
 
-	cubemap = "gfx/portraits/environments/events_fp1_throneroom_nontribal.dds"
-	cubemap_intensity = 1.6
+	cubemap = "gfx/portraits/environments/events_fp1_throneroom_tribal.dds"
+	cubemap_intensity = 1.2
 
 	lights = {
 		#########################################################################
@@ -11027,12 +9190,12 @@ environment_fp1_cw_nontribal_main = {
 			type = "spot_light"
 			affected_by_shadow = yes
 
-			color = hsv{ 0.07 0.6 1.7 }
-			position = cylindrical	{ 88 250  0 } # Radius, height, angle
+			color = hsv{ 0.07 0.6 1.5 }
+			position = cylindrical	{ 175 250 0 } # Radius, height, angle
 
-			look_at = {	0 0 0 }
+			look_at = {	0  0 }
 			# For spot lights and directional lights
-			look_at = { 0 0 0 }
+			look_at = { 0 10 0 }
 			look_at_node = {
 				default = camera_torso_look_at
 			}
@@ -11056,8 +9219,8 @@ environment_fp1_cw_nontribal_main = {
 			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
 			affected_by_shadow = yes
 
-			color = hsv{ 0.07 1.0 1 } # Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ 200 	200	  110 } # Radius, height, angle
+			color = hsv{ 0.07 1.0 0.75 } # Hue, saturation, value. Increase value for more intense lights
+			position = cylindrical{ 200 200	110 } # Radius, height, angle
 
 			# For spot lights and directional lights
 			look_at = { 0 0 0 }
@@ -11081,8 +9244,8 @@ environment_fp1_cw_nontribal_main = {
 			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
 			affected_by_shadow = yes
 
-			color = hsv{ 0.07 1.0 0.5 } # Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ 200 	200	  -110 } # Radius, height, angle
+			color = hsv{ 0.07 1.0 0.35 } # Hue, saturation, value. Increase value for more intense lights
+			position = cylindrical{ 200 200	-110 } # Radius, height, angle
 
 			# For spot lights and directional lights
 			look_at = { 0 0 0 }
@@ -11101,7 +9264,7 @@ environment_fp1_cw_nontribal_main = {
 	}
 
 	shadow_camera = {
-		position = cylindrical { 88 250  0 } # Radius, height, angle
+		position = cylindrical { 150 250 0 } # Radius, height, angle
 		look_at = { 0 0	0 }
 		look_at_node = {
 			default = camera_torso_look_at
@@ -11113,9 +9276,9 @@ environment_fp1_cw_nontribal_main = {
 
 
 environment_fp1_cw_nontribal_spouse = {
-
-	cubemap = "gfx/portraits/environments/events_fp1_throneroom_nontribal.dds"
-	cubemap_intensity = 1.6
+	
+	cubemap = "gfx/portraits/environments/events_fp1_throneroom_tribal.dds"
+	cubemap_intensity = 1.2
 
 	lights = {
 		#########################################################################
@@ -11125,12 +9288,12 @@ environment_fp1_cw_nontribal_spouse = {
 			type = "spot_light"
 			affected_by_shadow = yes
 
-			color = hsv{ 0.07 0.6 0.3 }
-			position = cylindrical	{ 88 300  0 } # Radius, height, angle
+			color = hsv{ 0.07 0.6 1.1 }
+			position = cylindrical	{ 175 250 0 } # Radius, height, angle
 
-			look_at = {	0 0 0 }
+			look_at = {	0  0 }
 			# For spot lights and directional lights
-			look_at = { 0 0 0 }
+			look_at = { 0 8 0 }
 			look_at_node = {
 				default = camera_torso_look_at
 			}
@@ -11140,7 +9303,7 @@ environment_fp1_cw_nontribal_spouse = {
 			falloff = 10
 
 			# For point lights
-			outer_cone_angle = 20
+			outer_cone_angle = 30
 			inner_cone_angle = 0
 
 
@@ -11154,7 +9317,7 @@ environment_fp1_cw_nontribal_spouse = {
 			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
 			affected_by_shadow = yes
 
-			color = hsv{ 0.07 1.0 0.8 } # Hue, saturation, value. Increase value for more intense lights
+			color = hsv{ 0.07 1.0 0.5 } # Hue, saturation, value. Increase value for more intense lights
 			position = cylindrical{ 200 	200	  110 } # Radius, height, angle
 
 			# For spot lights and directional lights
@@ -11179,8 +9342,8 @@ environment_fp1_cw_nontribal_spouse = {
 			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
 			affected_by_shadow = yes
 
-			color = hsv{ 0.07 1.0 0.5 } # Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ 200 	200	  -110 } # Radius, height, angle
+			color = hsv{ 0.07 1.0 0.35 } # Hue, saturation, value. Increase value for more intense lights
+			position = cylindrical{ 200 200	-90 } # Radius, height, angle
 
 			# For spot lights and directional lights
 			look_at = { 0 0 0 }
@@ -11199,7 +9362,7 @@ environment_fp1_cw_nontribal_spouse = {
 	}
 
 	shadow_camera = {
-		position = cylindrical { 88 300  0 } # Radius, height, angle
+		position = cylindrical { 150 250 0 } # Radius, height, angle
 		look_at = { 0 0	0 }
 		look_at_node = {
 			default = camera_torso_look_at
@@ -12448,7 +10611,7 @@ environment_event_bp1_courtyard_mena = {
 environment_event_bp1_desert = {
 
 	cubemap = "gfx/portraits/environments/events_bp1_desert.dds"
-	cubemap_intensity = 0.5
+	cubemap_intensity = 0.4
 
 	lights = {
 		#########################################################################
@@ -12458,8 +10621,8 @@ environment_event_bp1_desert = {
 			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
 			affected_by_shadow = yes
 
-			color = hsv{ 0.06 0.45 1.7 }	# Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ 160 	360 	30 }	# Radius, height, angle
+			color = hsv{ 0.06 0.95 4.7 }	# Hue, saturation, value. Increase value for more intense lights
+			position = cylindrical{ 160 	360 	-100 }	# Radius, height, angle
 
 			# For spot lights and directional lights
 			look_at = { 0 0 0 }
@@ -12484,7 +10647,7 @@ environment_event_bp1_desert = {
 			type = "directional_light"	# Valid types are "spot_light", "point_light", and "directional_light"
 			affected_by_shadow = yes
 
-			color = hsv{ 0.6 0.9 0.5 } # Hue, saturation, value. Increase value for more intense lights
+			color = hsv{ 0.6 0.7 0.5 } # Hue, saturation, value. Increase value for more intense lights
 			position = cylindrical{ 200 	250	  -130 } # Radius, height, angle
 
 			# For spot lights and directional lights
@@ -12510,7 +10673,7 @@ environment_event_bp1_desert = {
 			type = "directional_light"	# Valid types are "spot_light", "point_light", and "directional_light"
 			affected_by_shadow = yes
 
-			color = hsv{ 0.6 0.9 0.5 } # Hue, saturation, value. Increase value for more intense lights
+			color = hsv{ 0.6 0.7 0.0 } # Hue, saturation, value. Increase value for more intense lights
 			position = cylindrical{ 200 	250	  130 } # Radius, height, angle
 
 			# For spot lights and directional lights
@@ -12530,7 +10693,7 @@ environment_event_bp1_desert = {
 	}
 
 	shadow_camera = {
-		position = cylindrical { 160 	360 	30 } # Radius, height, angle
+		position = cylindrical { 160 	360 	-80 } # Radius, height, angle
 		look_at = { 0 0	0 }
 		look_at_node = {
 			default = camera_torso_look_at
@@ -14872,7 +13035,7 @@ environment_steppe_feast  = {
 			}
 
 			# For spot lights and point lights
-			radius = 350
+			radius = 450
 			falloff = 20
 
 			# For point lights
@@ -14897,7 +13060,7 @@ environment_steppe_feast  = {
 			}
 
 			# For spot lights and point lights
-			radius = 350
+			radius = 450
 			falloff = 20
 
 			# For point lights
@@ -14922,7 +13085,7 @@ environment_steppe_feast  = {
 			}
 
 			# For spot lights and point lights
-			radius = 400
+			radius = 450
 			falloff = 10
 
 			# For point lights
@@ -15656,7 +13819,7 @@ environment_travel_desert = {
 
 environment_travel_mountain_settlement = {
 	cubemap = "gfx/portraits/environments/events_ep2_mountains_settlement.dds"
-	cubemap_intensity = 0.35
+	cubemap_intensity = 0.65
 
 	lights = {
 		#########################################################################
@@ -15666,8 +13829,8 @@ environment_travel_mountain_settlement = {
 			type = "spot_light"
 			affected_by_shadow = yes
 
-			color = hsv{ 0.48 0.25 2 }
-			position = cylindrical	{ 300 400 -75 }
+			color = hsv{ 0.08 0.3 2 }
+			position = cylindrical	{ 300 400 -95 }
 
 			look_at = {	0 0 0 }
 			# For spot lights and directional lights
@@ -15681,7 +13844,7 @@ environment_travel_mountain_settlement = {
 			falloff = 10
 
 			# For point lights
-			outer_cone_angle = 75
+			outer_cone_angle = 25
 			inner_cone_angle = 25
 		}
 
@@ -15692,7 +13855,7 @@ environment_travel_mountain_settlement = {
 			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
 			affected_by_shadow = yes
 
-			color = hsv{ 0.46 0.25 1.7 } # Hue, saturation, value. Increase value for more intense lights
+			color = hsv{ 0.46 0.25 0.5 } # Hue, saturation, value. Increase value for more intense lights
 			position = cylindrical{ 300 50	35 } # Radius, height, angle
 
 			# For spot lights and directional lights
@@ -15717,7 +13880,7 @@ environment_travel_mountain_settlement = {
 			type = "directional_light"
 			affected_by_shadow = yes
 
-			color = hsv{ 0.1 0.6 3.5  }
+			color = hsv{ 0.1 0.6 0.5  }
 			position = cylindrical{ 288 320 -165 }
 
 			look_at = { 0 18 0 }
@@ -15729,7 +13892,7 @@ environment_travel_mountain_settlement = {
 	}
 
 	shadow_camera = {
-		position = cylindrical{ 90 320 -75 }
+		position = cylindrical{ 300 400 -95 }
 		look_at = { 0 0	0 }
 		look_at_node = {
 			default = camera_torso_look_at
@@ -15741,7 +13904,7 @@ environment_travel_mountain_settlement = {
 
 environment_travel_steppe_settlement = {
 	cubemap = "gfx/portraits/environments/events_ep2_steppe_settlement.dds"
-	cubemap_intensity = 0.55
+	cubemap_intensity = 0.35
 
 	lights = {
 		#########################################################################
@@ -15751,10 +13914,9 @@ environment_travel_steppe_settlement = {
 			type = "directional_light"
 			affected_by_shadow = yes
 
-			color = hsv{ 0.15 0.35 2 }
+			color = hsv{ 0.15 0.35 1.1 }
 			position = cylindrical	{ 300 400 -75 }
 
-			look_at = {	0 0 0 }
 			# For spot lights and directional lights
 			look_at = { 0 0 0 }
 			look_at_node = {
@@ -15774,11 +13936,11 @@ environment_travel_steppe_settlement = {
 		#							RIGHT RIM LIGHT								#
 		#########################################################################
 		1 = {
-			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
+			type = "directional_light"	# Valid types are "spot_light", "point_light", and "directional_light"
 			affected_by_shadow = yes
 
-			color = hsv{ 0.09 0.45 .75 } # Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ 300 50 45 } # Radius, height, angle
+			color = hsv{ 0.09 0.45 0.45 } # Hue, saturation, value. Increase value for more intense lights
+			position = cylindrical{ 200 400 15 } # Radius, height, angle
 
 			# For spot lights and directional lights
 			look_at = { 0 0 0 }
@@ -15787,11 +13949,11 @@ environment_travel_steppe_settlement = {
 			}
 
 			# For spot lights and point lights
-			radius = 350
+			radius = 450
 			falloff = 10
 
 			# For point lights
-			outer_cone_angle = 55
+			outer_cone_angle = 75
 			inner_cone_angle = 0
 		}
 
@@ -17789,8 +15951,8 @@ environment_bp2_courtyard = {
 			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
 			affected_by_shadow = yes
 
-			color = hsv{ 0.08 0.4 3 }	# Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ 150 250 55 } # Radius, height, angle
+			color = hsv{ 0.08 0.4 2.25 }	# Hue, saturation, value. Increase value for more intense lights
+			position = cylindrical{ 250 250 55 } # Radius, height, angle
 
 			# For spot lights and directional lights
 			look_at = { 0 0 0 }
@@ -17886,12 +16048,12 @@ environment_bp2_courtyard = {
 	}
 
 	shadow_camera = {
-		position = cylindrical { 150 250 45 }
+		position = cylindrical { 250 350 55 }
 		look_at = { 0 0 0 }
 		look_at_node = {
 			default = camera_torso_look_at
 		}
-		fov = 50
+		fov = 80
 		camera_near_far = { 100 1350 }
 	}
 }
@@ -18636,7 +16798,7 @@ environment_ce1_catacombs = {
 			type = "point_light"	# Valid types are "spot_light", "point_light", and "directional_light"
 			affected_by_shadow = yes
 
-			color = hsv{ 0.06 .8 3.5 }	# Hue, saturation, value. Increase value for more intense lights
+			color = hsv{ 0.06 0.8 3.5 }	# Hue, saturation, value. Increase value for more intense lights
 			position = cylindrical{ 90 -40 -45 } # Radius, height, angle
 
 			# For spot lights and directional lights
@@ -19704,31 +17866,6 @@ environment_bp3_hills_winter = {
 		#								KEY LIGHT								#
 		#########################################################################
 		0 = {
-			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
-			affected_by_shadow = no
-
-			color = hsv{ 0.5 0.65 1 }	# Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ @main_light_radius 	@main_light_height 	-65 }	# Radius, height, angle
-
-			# For spot lights and directional lights
-			look_at = { 0 0 0 }
-			look_at_node = {
-				default = camera_torso_look_at
-			}
-
-			# For spot lights and point lights
-			radius = 1000
-			falloff = 10
-
-			# For point lights
-			outer_cone_angle = 25
-			inner_cone_angle = 5
-		}
-
-		#########################################################################
-		#							RIGHT RIM LIGHT								#
-		#########################################################################
-		1 = {
 			type = "spot_light"
 			affected_by_shadow = yes
 			color = hsv{ 0.05 0.8 4 }
@@ -19744,6 +17881,31 @@ environment_bp3_hills_winter = {
 
 			outer_cone_angle = 18
 			inner_cone_angle = 0
+		}
+
+		#########################################################################
+		#							RIGHT RIM LIGHT								#
+		#########################################################################
+		1 = {
+			type = "directional_light"	# Valid types are "spot_light", "point_light", and "directional_light"
+			affected_by_shadow = no
+
+			color = hsv{ 0.55 0.65 0.6 }	# Hue, saturation, value. Increase value for more intense lights
+			position = cylindrical{ @main_light_radius 	@main_light_height 	-65 }	# Radius, height, angle
+
+			# For spot lights and directional lights
+			look_at = { 0 0 0 }
+			look_at_node = {
+				default = camera_torso_look_at
+			}
+
+			# For spot lights and point lights
+			radius = 1000
+			falloff = 10
+
+			# For point lights
+			outer_cone_angle = 25
+			inner_cone_angle = 5
 		}
 
 		#########################################################################
@@ -19773,7 +17935,7 @@ environment_bp3_hills_winter = {
 
 environment_bp3_plains_winter = {
 	cubemap = "gfx/portraits/environments/bp3_plains_winter.dds"
-	cubemap_intensity = .75
+	cubemap_intensity = .35
 
 	lights = {
 		#########################################################################
@@ -19783,8 +17945,8 @@ environment_bp3_plains_winter = {
 			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
 			affected_by_shadow = yes
 
-			color = hsv{ .55 .55 2 }	# Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ @main_light_radius 	@main_light_height 45 } # Radius, height, angle
+			color = hsv{ .6 .4 2 }	# Hue, saturation, value. Increase value for more intense lights
+			position = cylindrical{ @main_light_radius 	@main_light_height 25 } # Radius, height, angle
 
 			# For spot lights and directional lights
 			look_at = { 0 -15 0 }
@@ -19797,7 +17959,7 @@ environment_bp3_plains_winter = {
 			falloff = 10
 
 			# For point lights
-			outer_cone_angle = 65
+			outer_cone_angle = 35
 			inner_cone_angle = 5
 		}
 
@@ -19837,19 +17999,19 @@ environment_bp3_plains_winter = {
 	}
 
 	shadow_camera = {
-		position = cylindrical { @main_light_radius @main_light_height	45 }	# Radius, height, angle
+		position = cylindrical { @main_light_radius @main_light_height	25 }	# Radius, height, angle
 		look_at = { 0 0	0 }
 		look_at_node = {
 			default = camera_torso_look_at
 		}
-		fov = 50
+		fov = 70
 		camera_near_far = { 100 500 }
 	}
 }
 
 environment_bp3_steppe_winter = {
 	cubemap = "gfx/portraits/environments/bp3_steppe_winter.dds"
-	cubemap_intensity = @main_cubemap_intensity
+	cubemap_intensity = 0.5
 
 	lights = {
 		#########################################################################
@@ -19859,8 +18021,8 @@ environment_bp3_steppe_winter = {
 			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
 			affected_by_shadow = yes
 
-			color = hsv{ 0.6 .55 3 }	# Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ @main_light_radius 	@main_light_height 	-30 }	# Radius, height, angle
+			color = hsv{ 0.055 .75 3 }	# Hue, saturation, value. Increase value for more intense lights
+			position = cylindrical{ @main_light_radius 	@main_light_height 	-50 }	# Radius, height, angle
 
 			# For spot lights and directional lights
 			look_at = { 0 0 0 }
@@ -19873,7 +18035,7 @@ environment_bp3_steppe_winter = {
 			falloff = 10
 
 			# For point lights
-			outer_cone_angle = 55
+			outer_cone_angle = 65
 			inner_cone_angle = 5
 		}
 
@@ -19883,7 +18045,7 @@ environment_bp3_steppe_winter = {
 		1 = {
 			type = "spot_light"
 			affected_by_shadow = no
-			color = hsv{ .05 .85 1.5 }
+			color = hsv{ .05 .85 0 }
 			position = cylindrical{ @main_light_radius @main_light_height 90 }
 
 			look_at = { 0 0 0 }
@@ -19894,7 +18056,7 @@ environment_bp3_steppe_winter = {
 			radius = 1000
 			falloff = 50
 
-			outer_cone_angle = 15
+			outer_cone_angle = 55
 			inner_cone_angle = 0
 		}
 
@@ -19913,7 +18075,7 @@ environment_bp3_steppe_winter = {
 	}
 
 	shadow_camera = {
-		position = cylindrical { @main_light_radius @main_light_height	30 }	# Radius, height, angle
+		position = cylindrical { @main_light_radius @main_light_height	-50 }	# Radius, height, angle
 		look_at = { 0 0	0 }
 		look_at_node = {
 			default = camera_torso_look_at
@@ -19935,8 +18097,8 @@ environment_bp3_wetlands_winter = {
 			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
 			affected_by_shadow = yes
 
-			color = hsv{ 0.1 0.45 1.5 }	# Hue, saturation, value. Increase value for more intense lights
-			position = cylindrical{ @main_light_radius 	@main_light_height 	-30 }	# Radius, height, angle
+			color = hsv{ 0.1 0.45 0.5 }	# Hue, saturation, value. Increase value for more intense lights
+			position = cylindrical{ @main_light_radius 	@main_light_height 	60 }	# Radius, height, angle
 
 			# For spot lights and directional lights
 			look_at = { 0 0 0 }
@@ -19959,8 +18121,8 @@ environment_bp3_wetlands_winter = {
 		1 = {
 			type = "spot_light"
 			affected_by_shadow = no
-			color = hsv{ 0.55 0.8 5 }
-			position = cylindrical{ @main_light_radius @main_light_height 75 }
+			color = hsv{ 0.6 0.6 1 }
+			position = cylindrical{ @main_light_radius @main_light_height -75 }
 
 			look_at = { 0 -35 0 }
 			look_at_node = {
@@ -19970,7 +18132,7 @@ environment_bp3_wetlands_winter = {
 			radius = 1000
 			falloff = 50
 
-			outer_cone_angle = 30
+			outer_cone_angle = 40
 			inner_cone_angle = 0
 		}
 
@@ -19989,7 +18151,7 @@ environment_bp3_wetlands_winter = {
 	}
 
 	shadow_camera = {
-		position = cylindrical { @main_light_radius @main_light_height	75 }# Radius, height, angle
+		position = cylindrical { @main_light_radius 	@main_light_height 	60 }# Radius, height, angle
 		look_at = { 0 0	0 }
 		look_at_node = {
 			default = camera_torso_look_at
@@ -20087,7 +18249,7 @@ environment_bp3_mountain_winter = {
 			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
 			affected_by_shadow = yes
 
-			color = hsv{ 0.55 .65 3.5 }	# Hue, saturation, value. Increase value for more intense lights
+			color = hsv{ 0.6 .5 2.5 }	# Hue, saturation, value. Increase value for more intense lights
 			position = cylindrical{ @main_light_radius 	@main_light_height 35 }	# Radius, height, angle
 
 			# For spot lights and directional lights
@@ -20153,7 +18315,7 @@ environment_bp3_mountain_winter = {
 
 environment_bp3_coast = {
 	cubemap = "gfx/portraits/environments/bp3_coast.dds"
-	cubemap_intensity = .5
+	cubemap_intensity = .3
 
 	lights = {
 		#########################################################################
@@ -20177,7 +18339,7 @@ environment_bp3_coast = {
 			falloff = 100
 
 			# For point lights
-			outer_cone_angle = 100
+			outer_cone_angle = 55
 			inner_cone_angle = 5
 		}
 
@@ -20217,85 +18379,12 @@ environment_bp3_coast = {
 	}
 
 	shadow_camera = {
-		position = cylindrical { @main_light_radius @main_light_height	-110 }	# Radius, height, angle
+		position = cylindrical { @main_light_radius @main_light_height	-105 }	# Radius, height, angle
 		look_at = { 0 0	0 }
 		look_at_node = {
 			default = camera_torso_look_at
 		}
 		fov = 50
 		camera_near_far = { 100 500 }
-	}
-}
-
-#########################################################################
-#      CHARACTER-CREATOR – Neutral three-point studio lighting          #
-#########################################################################
-
-environment_character_creator_neutral = {
-
-	cubemap = "gfx/portraits/environments/frontend_west_01.dds" # <-- swap if needed
-	cubemap_intensity = 0.33          # keeps reflections subtle
-
-	lights = {
-
-		#################################################################
-		#                       KEY / MAIN LIGHT                        #
-		#################################################################
-		0 = {
-			type = "spot_light"
-			affected_by_shadow = yes
-
-			# Very slightly warm white
-			color = hsv{ 0.08 0.10 1.10 }
-			position = cylindrical{ 220 280  30 }   # radius, height, angle
-
-			look_at_node = { default = camera_torso_look_at }
-
-			radius   = 1000
-			falloff  = 12
-			outer_cone_angle = 35
-			inner_cone_angle = 5
-		}
-
-		#################################################################
-		#                         FILL LIGHT                            #
-		#################################################################
-		1 = {
-			type = "spot_light"
-			affected_by_shadow = no        # fill light usually doesn’t cast
-
-			# Neutral / slightly cool to balance the key
-			color = hsv{ 0.60 0.05 0.60 }
-			position = cylindrical{ 220 180 -30 }
-
-			look_at_node = { default = camera_torso_look_at }
-
-			radius   = 1000
-			falloff  = 18
-			outer_cone_angle = 45
-			inner_cone_angle = 0
-		}
-
-		#################################################################
-		#                         RIM / KICK                            #
-		#################################################################
-		2 = {
-			type = "directional_light"
-			affected_by_shadow = yes
-
-			# Cool blue rim to carve the silhouette
-			color = hsv{ 0.55 0.20 1.30 }
-			position = cylindrical{ 300 200 -150 }
-
-			look_at_node = { default = camera_torso_look_at }
-		}
-	}
-
-	# Keeps shadow map tight around the bust so it doesn’t waste resolution
-	shadow_camera = {
-		position = cylindrical{ 220 280 30 }
-		look_at_node = { default = camera_torso_look_at }
-		fov = 50
-		camera_near_far = { 50 600 }
 	}
 }

@@ -3808,7 +3808,10 @@ dwarven_yearly.0217 = {
 		is_available_adult = yes
 		is_imprisoned = no
 		is_dwarf = yes
-		NOT = { has_trait = beardless }
+		NOR = {
+			has_trait = beardless_plague
+			has_trait = beardless
+		}
 		NOR = {
 			has_character_modifier = lotr_dwarven_flavor_beard_soap_modifier
 			has_character_modifier = lotr_dwarven_flavor_beard_braid_modifier

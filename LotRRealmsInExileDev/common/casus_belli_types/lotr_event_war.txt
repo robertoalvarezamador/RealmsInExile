@@ -9032,8 +9032,7 @@ dol_amroth_burn_umbar_cb = { # Burn Umbar war
 	mutually_exclusive_titles = { always = yes }
 
 	allowed_for_character = {
-		has_character_flag = dol_amroth_ready_to_burn_umbar
-		has_title = title:k_belfalas
+		always = no # Event war triggered by decision 
 	}
 
 	allowed_against_character = {
@@ -9121,7 +9120,7 @@ dol_amroth_burn_umbar_cb = { # Burn Umbar war
 
 		scope:attacker = { show_pow_release_message_effect = yes }
 
-		scope:attacker = { remove_character_flag = dol_amroth_ready_to_burn_umbar }
+		#scope:attacker = { remove_character_flag = dol_amroth_ready_to_burn_umbar }
 
 		#Fame distribution
 		modify_all_participants_fame_values = {

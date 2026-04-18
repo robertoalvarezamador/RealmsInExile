@@ -560,7 +560,13 @@ marriage_interaction_auto_accept_trigger = {
 make_concubine_is_shown_trigger = {
 	scope:actor = {
 		allowed_concubines = yes
-		is_adult = yes
+		# is_adult = yes
+		# LotR
+		is_lotr_adult = yes
+		is_elf = no
+		is_dwarf = no
+		cannot_be_killed = no
+		NOT = { has_trait = cannot_marry }
 	}
 	scope:recipient = {
 		OR = {
@@ -628,7 +634,8 @@ wants_young_wife = {
 		female = no
 		adult = yes
 	}
-	age < 30
+	# age < 30
+	age_plus_10 < middle_age #LotR
 	NOT = {
 		any_child = {
 			count >= 2
