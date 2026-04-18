@@ -1963,7 +1963,15 @@ gondor.0506 = { # A dream from long ago... Will Aragorn marry Arwen?
 
 	option = { # I cannot betray my heart's desire. Marry Arwen.
 		name = gondor.0506.a
-		trigger = { character:lineofelrond4 = { is_alive = yes } }
+		trigger = { 
+			character:lineofelrond4 = { is_alive = yes }
+			character:lineisildur42 = {
+				NOR = {
+					is_married = yes
+					has_trait = widowed
+				}
+			}
+		}
 
 		if = {
 			limit = {
@@ -2028,7 +2036,15 @@ gondor.0506 = { # A dream from long ago... Will Aragorn marry Arwen?
 
 	option = {  # Perhaps there is another. Marry Éowyn.
 		name = gondor.0506.b
-		trigger = { character:lineofeofor18 = { is_alive = yes } }
+		trigger = { 
+			character:lineofeofor18 = { is_alive = yes } 
+			character:lineisildur42 = {
+				NOR = {
+					is_married = yes
+					has_trait = widowed
+				}
+			}
+		}
 
 		if = {
 			limit = {
@@ -2083,7 +2099,15 @@ gondor.0506 = { # A dream from long ago... Will Aragorn marry Arwen?
 
 	option = {  # Marry Lothíriel of Dol Amroth.
 		name = gondor.0506.c
-		trigger = { character:dolamroth31 = { is_alive = yes } }
+		trigger = { 
+			character:dolamroth31 = { is_alive = yes } 
+			character:lineisildur42 = {
+				NOR = {
+					is_married = yes
+					has_trait = widowed
+				}
+			}
+		}
 
 		if = {
 			limit = {
@@ -2143,6 +2167,12 @@ gondor.0506 = { # A dream from long ago... Will Aragorn marry Arwen?
 			title:e_gondor.holder ?= { in_diplomatic_range = title:e_bellakar.holder }
 			title:e_bellakar.holder ?= { faith_is_good = yes }
 			character:lineoftumakveh145 = { is_alive = yes }
+			character:lineisildur42 = {
+				NOR = {
+					is_married = yes
+					has_trait = widowed
+				}
+			}
 		}
 
 		if = {
@@ -2423,8 +2453,8 @@ gondor.0509 = { # First Child of Arwen and Aragorn - Eldarion
 		create_character = {
 			dynasty_house = root.house
 			name = "Eldarion"
-			faith = root.faith
-			culture = root.culture
+			faith = character:lineisildur42.faith
+			culture = character:lineisildur42.culture
 			gender_female_chance = 0
 			age = 0
 			mother = character:lineofelrond4
@@ -2519,8 +2549,8 @@ gondor.0511 = { # Second Child of Arwen and Aragorn - Tindómerel
 		create_character = {
 			dynasty_house = root.house
 			name = "Tind_omerel"
-			faith = root.faith
-			culture = root.culture
+			faith = character:lineisildur42.faith
+			culture = character:lineisildur42.culture
 			gender_female_chance = 100
 			age = 0
 			mother = character:lineofelrond4
@@ -2615,8 +2645,8 @@ gondor.0513 = { # Third Child of Arwen and Aragorn - Vanimeldë
 		create_character = {
 			dynasty_house = root.house
 			name = "Vanimeld_e_e"
-			faith = root.faith
-			culture = root.culture
+			faith = character:lineisildur42.faith
+			culture = character:lineisildur42.culture
 			gender_female_chance = 100
 			age = 0
 			mother = character:lineofelrond4
@@ -2711,8 +2741,8 @@ gondor.0515 = { # Fourth Child of Arwen and Aragorn - Altáriel
 		create_character = {
 			dynasty_house = root.house
 			name = "Alt_ariel"
-			faith = root.faith
-			culture = root.culture
+			faith = character:lineisildur42.faith
+			culture = character:lineisildur42.culture
 			gender_female_chance = 100
 			age = 0
 			mother = character:lineofelrond4
