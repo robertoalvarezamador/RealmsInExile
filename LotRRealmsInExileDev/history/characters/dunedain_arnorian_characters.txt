@@ -472,19 +472,17 @@ lineisildur11 = {
 
 lineisildur12 = { # First King of Arthedain. Quarreled with his brothers even long before he ascended the throne, upon his ascension they strove against him, fracturing and destroying the kingdom
 	name = Amlaith			
- 
+
 	dynasty_house = house_isildur			
 	religion = faith_edain
 	culture = arnorian
 
-	father = lineisildur11			
- 
+	father = lineisildur11
+
 	trait = just
 	trait = diligent
 	trait = impatient
-	trait = blood_of_numenor_7
-	trait = education_stewardship_2
-	
+
 	diplomacy = 3 
 	martial = 5 
 	stewardship = 7 
@@ -492,17 +490,21 @@ lineisildur12 = { # First King of Arthedain. Quarreled with his brothers even lo
 	learning = 8 
 	prowess = 8
 
+    trait = education_stewardship_2
+
+    trait = blood_of_numenor_7
+
 	4759.3.2 = {
 		birth = yes		
 		effect = {
 			learn_language = language_sindarin
 		}			
 	}
-	
+
 	4820.4.7 = {
 		add_spouse = lineofceleberyn12sister 
 	}
- 
+
 	4979.3.5 = {
 		death = { death_reason = death_natural_causes } 
 	}
@@ -13035,37 +13037,36 @@ lineoforodhos67sister = {
     }
 }
 
-
 ########################
 ### Line of Cardolan ###
 ########################
 
 ###TA 861-936###		4894-4969
-linecardolan1 = {	
+linecardolan1 = {
 	name = Thorondor	# Might need a Quenya name
 		
 	dynasty_house = house_isildur
 	religion = faith_edain	
 	culture = arnorian	
 		
-	father = lineisildur11	
-		
-	
-	trait = education_stewardship_4
+	father = lineisildur11
+
 	trait = arrogant
 	trait = stubborn
 	trait = ambitious
-		
+
+    trait = education_stewardship_4
 
 	trait = blood_of_numenor_7
-	4771.1.1 = {
+
+	4771.11.6 = {
 		birth = yes
 		effect = {
 			learn_language = language_sindarin
 		}
 	}
 
-    4832.1.1 = {
+    4831.7.3 = {
         add_spouse = lineofcaladir35ister
     }
 
@@ -13074,10 +13075,11 @@ linecardolan1 = {
         dynasty_house = house_cardolan	
 	}
 		
-	4969.1.1 = {
-		death = { death_reason = death_natural_causes }
+	4969.9.6 = {
+		death = { death_reason = death_mysterious }
 	}
-}	
+}
+
 ###TA 936-1001###		4969-5034
 linecardolan2 = {	
 	name = Turamarth #Turambar	
@@ -13096,7 +13098,8 @@ linecardolan2 = {
     trait = education_martial_2
 
 	trait = blood_of_numenor_7
-	4834.1.1 = {
+
+	4832.5.28 = {
 		birth = yes
 		effect = {
 			learn_language = language_sindarin
@@ -13107,31 +13110,31 @@ linecardolan2 = {
         dynasty_house = house_cardolan
     }
 		
-	5034.1.1 = {
-		death = { death_reason = death_natural_causes }
+	5034.12.15 = {
+		death = { death_reason = death_drinking_passive }
 	}
 }	
 
 linecardolan2sister = {	
 	name = Helloth #TEMP - Propably needs quenya name
     female = yes
-		
+
 	dynasty_house = house_isildur
 	religion = faith_edain	
 	culture = arnorian	
-		
+
 	father = linecardolan1	
     mother = lineofcaladir35ister
-		
+
 	trait = deceitful
     trait = patient
     trait = arrogant
-		
-    trait = education_intrigue_3
 
+    trait = education_intrigue_3
     trait = beauty_good_2
 
-	trait = blood_of_numenor_6
+	trait = blood_of_numenor_7
+
 	4839.6.1 = {
 		birth = yes
 		effect = {
@@ -13143,28 +13146,28 @@ linecardolan2sister = {
         dynasty_house = house_cardolan
     }
 		
-	5046.1.1 = {
+	5053.5.29 = {
 		death = { death_reason = death_natural_causes }
 	}
 }	
 
 linecardolan2brother = {	
     name = Elvegil # TEMP Also propably needs a Quenya name
-		
+
 	dynasty_house = house_isildur
 	religion = faith_edain	
 	culture = arnorian	
-		
+
 	father = linecardolan1	
     mother = lineofcaladir35ister
-		
+
 	trait = gregarious
     trait = patient
     trait = generous
-		
-    trait = education_diplomacy_3
 
-	trait = blood_of_numenor_6
+    trait = education_diplomacy_3
+	trait = blood_of_numenor_7
+
 	4844.5.24 = {
 		birth = yes
 		effect = {
@@ -13176,7 +13179,7 @@ linecardolan2brother = {
         dynasty_house = house_cardolan
     }
 		
-	5050.1.1 = {
+	5062.5.20 = {
 		death = { death_reason = death_natural_causes }
 	}
 }
@@ -13184,24 +13187,22 @@ linecardolan2brother = {
 ###TA 1001-1079###		
 linecardolan3 = {	
 	name = Cirion #Ciryon
-		
+
 	dynasty_house = house_isildur	
     religion = faith_edain
 	culture = arnorian	
-		
+
 	father = linecardolan2	
-		
-		
-		
 
 	trait = blood_of_numenor_7
+
 	4895.1.1 = {
 		birth = yes
 		effect = {
 			learn_language = language_sindarin
 		}
 	}
-	
+
     4900.1.1 = {
         dynasty_house = house_cardolan
     }
@@ -13209,83 +13210,85 @@ linecardolan3 = {
 	5112.1.1 = {
 		death = { death_reason = death_natural_causes }
 	}
-}	
+}
+
 ###TA 1079-1153###		
 linecardolan4 = {	
 	name = Aranhir	#Aranhir 
-		
+
 	dynasty_house = house_cardolan	
 	religion = faith_edain	
 	culture = arnorian	
-		
+
 	father = linecardolan3	
-		
-		
-		
 
 	trait = blood_of_numenor_7
+
 	4975.1.1 = {
-		birth = 4975.1.1
+		birth = yes
 		effect = {
 			learn_language = language_sindarin
 		}
 	}
-		
+
 	5186.1.1 = {
-		death = 5186.1.1
+		death = {
+            death_reason = death_natural_causes
+        }
 	}
-}	
+}
+
 ###TA 1153-1235###		
-linecardolan5 = {	
+linecardolan5 = {
 	name = Calemennil	
-		
+
 	dynasty_house = house_cardolan	
 	religion = faith_edain	
 	culture = arnorian	
-		
-	father = linecardolan4	
-		
-		
-		
 
-	trait = blood_of_numenor_7
-	5076.1.1 = {
-		birth = 5076.1.1
+	father = linecardolan4	
+
+	trait = blood_of_numenor_6
+
+	5062.1.1 = {
+		birth = yes
 		effect = {
 			learn_language = language_sindarin
 		}
 	}
-		
+
 	5268.1.1 = {
 		death = {
-			death_reason = death_natural_causes
+			death_reason = death_gout_ridden
 		}
 	}
 }
+
 ###TA 1235-1287###
 linecardolan6 = { # Victorious claimant of the Cardolani succession crisis due to the support of house Caladir and Arthedain
-	name = Targon	 #Targon 
-		
+	name = Targon
+
 	dynasty_house = house_cardolan	
 	religion = faith_edain	
 	culture = arnorian	
 		
 	father = linecardolan5	
-		
-	
+
     trait = ambitious
     trait = impatient
     trait = vengeful
-    trait = education_stewardship_4
-		
 
-	trait = blood_of_numenor_7
+    trait = education_stewardship_4
+
+	trait = blood_of_numenor_6
+
 	5134.1.1 = {
 		birth = yes
 		effect = {
 			learn_language = language_sindarin
 		}
 	}
+
 	5201.7.1 = {
 		add_spouse = lineedhellos43 
 	}
@@ -13296,53 +13299,20 @@ linecardolan6 = { # Victorious claimant of the Cardolani succession crisis due t
         }
 	}
 }
-###TA 1287-1300###
-linecardolan7 = { # Tarastor of Cardolan, last King thereof. 
-	name = Tarastor	  
-		
-	dynasty_house = house_cardolan	
-	religion = faith_edain	
-	culture = arnorian	
-	sexuality = heterosexual
-		
-	father = linecardolan6	
-    mother = lineedhellos43
-	
-	trait = education_diplomacy_2
-	trait = arrogant
-	trait = greedy
-	trait = gregarious
-	trait = lifestyle_hunter
-		
-		
 
-	trait = blood_of_numenor_7
-	5213.1.1 = {
-		birth = yes
-		effect = {
-			learn_language = language_sindarin
-		}
-	}
-		
-	5333.1.1 = { # Tarastor's death brings an end to the direct line of Thorondor and the Kings of Cardolan. His aunt's son takes over the title of 'Prince of Cardolan'
-		death = {
-            death_reason = death_horse_riding_accident
-        }
-    }
-}
-
-linecardolan8 = { # Sister of King Targon of Cardolan, the family of her husband would become the Princes of Cardolan
+linecardolan7 = { # Sister of King Targon of Cardolan, the family of her husband would become the Princes of Cardolan
 	name = Nirnadel
 	female = yes
-		
+
 	dynasty_house = house_cardolan	
 	religion = faith_edain	
 	culture = arnorian	
-		
+
 	father = linecardolan5	
 
-	trait = blood_of_numenor_7
-	5138.5.12 = {
+	trait = blood_of_numenor_6
+
+	5136.5.12 = {
 		birth = yes
 		effect = {
 			learn_language = language_sindarin
@@ -13356,7 +13326,112 @@ linecardolan8 = { # Sister of King Targon of Cardolan, the family of her husband
 	}
 }
 
-lineofcardolan8 = { # Minaglar, the King who might have been
+linecardolan8 = { # Second brother of Targon, claimant to the throne of Cardolan, he had the support of the southern coastal regions
+	name = Maeron
+		
+	dynasty_house = house_cardolan	
+	religion = faith_edain	
+	culture = arnorian	
+		
+	father = linecardolan5	
+
+	trait = blood_of_numenor_6
+
+	5138.1.12 = {
+		birth = yes
+	}
+		
+	5275.1.1 = {
+		death = { # Dies in the Cardolani wars of succession
+            death_reason = death_battle
+        }
+	}
+}
+
+linecardolan9 = { # Third brother of Targon, claimant to the throne of Cardolan, he had the support of Rhudaur
+	name = Caladvir
+		
+	dynasty_house = house_cardolan	
+	religion = faith_edain	
+	culture = arnorian	
+		
+	father = linecardolan5	
+
+	trait = blood_of_numenor_6
+
+	5141.4.13 = {
+		birth = yes
+	}
+		
+	5275.1.1 = {
+		death = { # fleeing into Rhudaur, Caladvir disappears from history
+            death_reason = death_vanished
+        }
+	}
+}
+
+###TA 1287-1300###
+linecardolan10 = { # Tarastor of Cardolan, last King thereof. 
+	name = Tarastor	  
+
+	dynasty_house = house_cardolan	
+	religion = faith_edain	
+	culture = arnorian
+
+	father = linecardolan6	
+    mother = lineedhellos43
+
+    sexuality = heterosexual
+
+	trait = arrogant
+	trait = greedy
+	trait = gregarious
+
+    trait = education_diplomacy_2
+	trait = lifestyle_hunter
+
+	trait = blood_of_numenor_6
+
+	5213.1.1 = {
+		birth = yes
+		effect = {
+			learn_language = language_sindarin
+		}
+	}
+
+	5333.1.1 = { # Tarastor's death brings an end to the direct line of Thorondor and the Kings of Cardolan. His aunt's son takes over the title of 'Prince of Cardolan'
+		death = {
+            death_reason = death_horse_riding_accident
+        }
+    }
+}
+
+linecardolan11 = { # Daughter of Maeron
+	name = Eirien
+    female = yes
+		
+	dynasty_house = house_cardolan	
+	religion = faith_edain	
+	culture = arnorian
+	
+	father = linecardolan8	
+
+	trait = beauty_good_1
+
+	trait = blood_of_numenor_6
+
+	5212.1.1 = {
+		birth = yes
+	}
+
+	5378.1.1 = {
+		death = {
+            death_reason = death_childbirth
+        }
+	}
+}
+
+linecardolan12 = { # Minaglar, the King who might have been
 	name = Minaglar	  
 		
 	dynasty_house = house_cardolan	
@@ -13364,16 +13439,15 @@ lineofcardolan8 = { # Minaglar, the King who might have been
 	culture = arnorian	
 	sexuality = heterosexual
 		
-	father = linecardolan7	
+	father = linecardolan10	
 	
 	trait = education_stewardship_3
 	trait = diligent
 	trait = calm
 	trait = gregarious
-		
-		
 
-	trait = blood_of_numenor_7
+	trait = blood_of_numenor_6
+
 	5273.1.1 = {
 		birth = yes
 		effect = {
@@ -13388,7 +13462,7 @@ lineofcardolan8 = { # Minaglar, the King who might have been
     }
 }
 
-lineofcardolan9 = { # Sister of Minaglar
+linecardolan13 = { # Sister of Minaglar
 	name = Tinuviel
 		
 	dynasty_house = house_cardolan	
@@ -13397,7 +13471,7 @@ lineofcardolan9 = { # Sister of Minaglar
 	sexuality = heterosexual
 	female = yes
 		
-	father = linecardolan7	
+	father = linecardolan10	
 	
 	trait = education_stewardship_3
 	trait = diligent
@@ -13405,9 +13479,9 @@ lineofcardolan9 = { # Sister of Minaglar
 	trait = compassionate
 	
 	trait = beauty_good_2
-		
 
-	trait = blood_of_numenor_7
+	trait = blood_of_numenor_6
+
 	5280.1.1 = {
 		birth = yes
 		effect = {
@@ -13420,82 +13494,6 @@ lineofcardolan9 = { # Sister of Minaglar
             death_reason = death_assassination
         }
     }	
-}
-
-
-### Claimants to Cardolan ###
-lineofcardolan10 = { # Second brother of Targon, claimant to the throne of Cardolan, he had the support of the southern coastal regions
-	name = Maeron
-		
-	dynasty_house = house_cardolan	
-	religion = faith_edain	
-	culture = arnorian	
-		
-	father = linecardolan5	
-		
-		
-		
-
-	trait = blood_of_numenor_7
-	5136.1.1 = {
-		birth = yes
-	}
-		
-	5275.1.1 = {
-		death = { # Dies in the Cardolani wars of succession
-            death_reason = death_battle
-        }
-	}
-}
-
-lineofcardolan11 = { # Daughter of Maeron
-	name = Eirien
-		
-	dynasty_house = house_cardolan	
-	religion = faith_edain	
-	culture = arnorian
-	female = yes
-		
-	father = lineofcardolan10	
-		
-	
-	trait = beauty_good_1
-		
-
-	trait = blood_of_numenor_6
-	5212.1.1 = {
-		birth = yes
-	}
-		
-	5378.1.1 = {
-		death = {
-            death_reason = death_natural_causes
-        }
-	}
-}
-
-lineofcardolan12 = { # Third brother of Targon, claimant to the throne of Cardolan, he had the support of Rhudaur
-	name = Caladvir
-		
-	dynasty_house = house_cardolan	
-	religion = faith_edain	
-	culture = arnorian	
-		
-	father = linecardolan5	
-		
-		
-		
-
-	trait = blood_of_numenor_7
-	5138.1.1 = {
-		birth = 5112.1.1
-	}
-		
-	5275.1.1 = {
-		death = { # fleeing into Rhudaur, Caladvir disappears from history
-            death_reason = death_vanished
-        }
-	}
 }
 
 #####################
@@ -15076,7 +15074,7 @@ lineofcaladir41 = { # Wedded Nirnadel, sister of King Targon of Cardolan
     }
 
     5247.5.27 = {
-        add_spouse = linecardolan8
+        add_spouse = linecardolan7
     }
 
     5329.8.27 = {
@@ -15132,7 +15130,7 @@ lineofcaladir43 = {
 	dna = tarvegil_dna
 
     father = lineofcaladir41
-    mother = linecardolan8
+    mother = linecardolan7
 
     sexuality = heterosexual
 
@@ -23050,29 +23048,32 @@ lineofcerentir51 = { # Carthaen, captain of Arnor. Died fighting against the wig
 }
 
 
-##In 1349, Argeleb I claimed all Arnor as the last male-line descendant of Isildur## 
+##In 1349, Argeleb I claimed all Arnor as the last male-line descendant of Isildur##
 
-## Line of Rhudaur ##		
+#######################
+### Line of Rhudaur ###
+#######################
+
 # TA 861-951		
 linerhudaur1 = { # First King of Rhudaur, Galadhion was known as a vigorous and ambitious king
 	name = Galadhion #Sindarin equivalent of Aldarion
-		
+
 	dynasty_house = house_isildur
 	religion = faith_edain	
 	culture = arnorian	
-    
-		
-	father = lineisildur11	
-	
+
+	father = lineisildur11
+
 	trait = just
 	trait = ambitious
 	trait = diligent
-		
+
 	trait = education_diplomacy_3
 
 	trait = blood_of_numenor_7
-	4778.1.1 = {
-		birth = yes #861
+
+	4778.8.4 = {
+		birth = yes
 		effect = {
 			learn_language = language_sindarin
 		}
@@ -23087,28 +23088,30 @@ linerhudaur1 = { # First King of Rhudaur, Galadhion was known as a vigorous and 
     }
 
 	4984.1.1 = {
-		death = { death_reason = death_natural_causes } #951
+		death = { death_reason = death_stress }
 	}
-}	
+}
+
 #####TA 951-988
 linerhudaur2 = {	
 	name = Orodreth	
-		
+
 	dynasty_house = house_isildur	
 	religion = faith_edain	
 	culture = arnorian	
-		
+
 	father = linerhudaur1
     mother = linehunen21sister	
-		
+
 	trait = ambitious
     trait = stubborn
     trait = brave
-		
+
     trait = education_martial_3
 
 	trait = blood_of_numenor_7
-	4850.1.1 = {
+
+	4840.10.4 = {
 		birth = yes
 		effect = {
 			learn_language = language_sindarin
@@ -23119,32 +23122,31 @@ linerhudaur2 = {
         dynasty_house = house_rhudaur
     }
 
-	5021.1.1 = {
-		death = { death_reason = death_natural_causes }			  ###988
+	5021.6.5 = {
+		death = { death_reason = death_pneumonic }
 	}
 }
 
 linerhudaur2brother = {	
 	name = Elion # TEMP propably needs a Quenya name	
-		
+
 	dynasty_house = house_isildur	
 	religion = faith_edain	
 	culture = arnorian	
-		
+
 	father = linerhudaur1
     mother = linehunen21sister	
-		
+
 	trait = impatient
     trait = arrogant
     trait = diligent
-		
 
     trait = education_stewardship_2
-
     trait = intellect_good_1
 
-	trait = blood_of_numenor_6
-	4856.6.1 = {
+	trait = blood_of_numenor_7
+
+	4846.7.19 = {
 		birth = yes
 		effect = {
 			learn_language = language_sindarin
@@ -23155,7 +23157,7 @@ linerhudaur2brother = {
         dynasty_house = house_rhudaur
     }
 
-	5025.1.1 = {
+	5061.6.5 = {
 		death = { death_reason = death_natural_causes }
 	}
 }
@@ -23200,82 +23202,102 @@ linerhudaur2sister = {
 #####TA 988-1031	
 linerhudaur3 = { # Elenethron the Strong, who led the Rhudaurim against both Cardolan and Arthedain. It is from him that the later Ruadcara would claim descent
 	name = Elenthorn
-		
+
 	dynasty_house = house_rhudaur	
 	religion = faith_edain	
 	culture = arnorian	
-		
-	father = linerhudaur2	
 	
-	trait = education_martial_3
+	father = linerhudaur2	
+
 	trait = brave
 	trait = ambitious
 	trait = wrathful
-	trait = strong
-		
-		
+
+	trait = education_martial_3
+    trait = strong
 
 	trait = blood_of_numenor_7
-	4920.7.7 = {
+
+	4890.7.7 = {
 		birth = yes
 		effect = {
 			learn_language = language_sindarin
 		}
 	}
-		
-	5064.1.1 = {
-		death = { death_reason = death_natural_causes }	 ###1031
+
+    5021.6.5 = {
+        give_nickname = nick_the_strong
+        effect = {
+            add_character_flag = {
+                flag = had_nickname_event
+            }
+        }
+    }
+
+	5064.7.30 = { # Died repulsing an invasion by the Angmarrim people, but secured a peaceful reign for his son
+		death = { death_reason = death_battle }
 	}
 }
+
 #####TA 1031-1107
 linerhudaur4 = { # Edhelion the Scholar, he was renowned for spending more time in Imladris than in his own capital, and only reluctantly married and had his son Forodagnir. Many propose his late marriage and relative lack of attention for his son led to the later flaws of Forodagnir
 	name = Edhelion	# Eldarion 
-		
+
 	dynasty_house = house_rhudaur	
 	religion = faith_edain	
 	culture = arnorian	
-		
+
 	father = linerhudaur3	
-	
-	trait = scholar
-	trait = education_learning_3
+
 	trait = shy
 	trait = temperate
 	trait = cynical
-		
-		
 
-	trait = blood_of_numenor_7
-	4983.2.30 = {
+    trait = education_learning_3
+    trait = scholar
+
+	trait = blood_of_numenor_6
+
+	4933.2.30 = {
 		birth = yes
 		effect = {
 			learn_language = language_sindarin
 		}
 	}
+
+    5064.7.30 = {
+        give_nickname = nick_the_scholar
+        effect = {
+            add_character_flag = {
+                flag = had_nickname_event
+            }
+        }
+    }
 		
-	5140.1.1 = { # 1107 T.A.
-		death = yes 
+	5140.2.4 = {
+		death = {
+            death_reason = death_natural_causes
+        }
 	}
 }
+
 #####TA 1107-1176	
 linerhudaur5 = { # Elamarth the Indulgent, a weak king of Rhudaur who focused more on courtly ritual and his own pleasures than on governance. Proclaimed himself as 'Forodagnir' after driving off encroaching Angmarin peasants in the north. Slain and usurped by Ruadcara
 	name = Elamarth #Later known as Forodagnir/Forodacil 
-		
+
 	dynasty_house = house_rhudaur	
 	religion = faith_edain	
 	culture = arnorian	
-		
+
 	father = linerhudaur4
 
 	trait = lazy
 	trait = gluttonous
 	trait = forgiving
-		
-		
-		
 
-	trait = blood_of_numenor_7
-	5102.7.4 = { # Born as Elamarth of Rhudaur, 'Star-Fortune'
+	trait = blood_of_numenor_6
+
+	5082.7.4 = { # Born as Elamarth of Rhudaur, 'Star-Fortune'
 		birth = yes
 		effect = {
 			learn_language = language_sindarin
@@ -23285,49 +23307,51 @@ linerhudaur5 = { # Elamarth the Indulgent, a weak king of Rhudaur who focused mo
 	5188.4.22 = { # Names himself 'North-Victor' after driving off encroaching Angmarin on the northern border and the Trollshaws. This self-aggrandizement infuriates many Hillmen chiefs, who feel he did little while they fought off the invaders.
 		name = Forodagnir # North-Victor
 	}
-		
+
 	5209.1.1 = { # 1176 - Ruadcara the Hill-King claims the throne of Rhudaur, slaying Forodagnir
 		death = { 
 			death_reason = death_duel
-			killer = lineruadcara
+			killer = linearamir10
 		}
 	}
 }
+
 #####TA 1231-1307	###5264-5340
-linerhudaur6 = { # Dúnedain Queen of Rhudaur, she went into hiding upon the death of her father, eventually managing to reclaim the throne from Ruadcara by rallying support from the Dúnedain nobility. However, her harsh nature and hatred of the Hillmen she ruled (engendered in part by the death of her father at the hands of the half-Hillman Ruadcara) greatly alienated the Hillmen, making them fertile ground for Angmar
-	name = Elwen			########55years at 1231
+linerhudaur6 = { # Queen of Rhudaur, she went into hiding upon the death of her father, eventually managing to reclaim the throne from Ruadcara by rallying support from the Dúnedain nobility. However, her harsh nature and hatred of the Hillmen she ruled (engendered in part by the death of her father at the hands of the half-Hillman Ruadcara) greatly alienated the Hillmen, making them fertile ground for Angmar
+	name = Elwen
 	female = yes
-		
+
 	dynasty_house = house_rhudaur	
 	religion = faith_edain	
 	culture = arnorian	
-		
-	father = linerhudaur5	
-	
-	intrigue = 17
-	
-	trait = sadistic		
-	# trait = callous #opposite of sadistic
+
+	father = linerhudaur5
+
+    trait = sadistic
+	trait = vengeful
 	trait = ambitious
-	trait = education_intrigue_4	
-	
+
+	intrigue = 17
+
+	trait = education_intrigue_4
 	trait = beauty_good_3
-		
 
 	trait = blood_of_numenor_6
+
 	5201.4.11 = {
-		birth = 5201.1.1
+		birth = yes
 		effect = {
 			learn_language = language_sindarin
 		}
 	}
-		
-	5340.1.1 = {	###5340
+
+	5340.1.1 = {
 		death = {
 			death_reason = death_poison
 		}
 	}
 }
+
 # TA 1307-1347
 linerhudaur7 = { # Last Dúnedain King of Rhudaur, Aldor attempted to atone for the cruelties of his mother's reign, and was known personally as gregarious and good-natured, but instead was beset nigh-constantly by revolts from the Hillmen, ultimately being slain by Hwaldar the Hill-Chief
 	name = Aldor
@@ -23335,24 +23359,25 @@ linerhudaur7 = { # Last Dúnedain King of Rhudaur, Aldor attempted to atone for 
 	dynasty_house = house_rhudaur	
 	religion = faith_edain	
 	culture = arnorian
-		
+
 	mother = linerhudaur6	
-		
-		
+
 	trait = gregarious
 	trait = generous
 	trait = brave
-	trait = depressed_1 # On account of the constant revolts he faced, Aldor grew more depressed as his reign progressed
-		
+
+    trait = education_diplomacy_3
+    trait = depressed_1 # On account of the constant revolts he faced, Aldor grew more depressed as his reign progressed
 
 	trait = blood_of_numenor_6
-	5311.1.1 = {
-		birth = 5311.1.1
+
+	5236.11.25 = {
+		birth = yes
 		effect = {
 			learn_language = language_sindarin
 		}
 	}
-		
+
 	5372.6.12 = { # Slain in battle by Hwaldar, marking an end to the Dúnedain kings of Rhudaur
 		death = {
 			death_reason = death_battle
@@ -96850,6 +96875,36 @@ lineendril35 = {
     }
 }
 
+lineendril35b = {
+    name = Boriel
+    female = yes
+
+    dynasty = dynasty_endril
+    religion = faith_edain
+    culture = arnorian
+
+    father = lineendril34
+    mother = lineendril33
+
+    sexuality = heterosexual
+
+    trait = just
+    trait = patient
+    trait = calm
+
+    trait = education_diplomacy_1
+
+	trait = blood_of_numenor_6
+
+    5164.1.3 = {
+        birth = yes
+    }
+
+    5264.1.1 = {
+        death = { death_reason = death_siege }
+    }
+}
+
 lineendril36 = {
     name = Eldacar
 
@@ -96881,38 +96936,6 @@ lineendril36 = {
 
     5338.7.23 = {
         death = { death_reason = death_natural_causes }
-    }
-}
-
-lineendril35b = {
-    name = Boriel
-    female = yes
-
-    dynasty = dynasty_endril
-    religion = faith_edain
-    culture = arnorian
-
-    father = lineendril34
-    mother = lineendril33
-
-    sexuality = heterosexual
-
-    
-
-    trait = just
-    trait = patient
-    trait = calm
-
-    trait = education_diplomacy_1
-
-
-	trait = blood_of_numenor_6
-    5184.1.3 = {
-        birth = yes
-    }
-
-    5264.1.1 = {
-        death = { death_reason = death_siege }
     }
 }
 
@@ -104236,33 +104259,35 @@ lineofamdirach25 = {
 # They were banished in a fit of paranoia by Amlaith and fled to Cardolan, where they were granted rule of a county in the South Downs
 # They became some of the greatest opponnents of Arthedain, and were instrumental in many later conflicts
 
-lineisildur123 = { # Middle Sister (3rd kid) of the 3 brothers, always clossest to the 2nd, exiled by Amlaith 
-	name = Edhellos	
-	
+lineisildur123 = { # Sister of the 3 brothers, always clossest to the 2nd, exiled by Amlaith 
+	name = Edhellos
+    female = yes	
+
 	dynasty_house = house_isildur			
 	religion = faith_edain
 	culture = arnorian
-	sexuality = heterosexual
-	female = yes
-	
-	father = lineisildur11			
-	
+
+	father = lineisildur11
+
+    sexuality = heterosexual
+
 	trait = humble
 	trait = forgiving
 	trait = patient 
-	trait = intellect_good_2
-	trait = beauty_good_1
-	trait = education_learning_3
-	
+
 	diplomacy = 6		
 	martial = 4	
 	stewardship = 7	
 	intrigue = 2			
 	learning = 10			
-	prowess = 3	
+	prowess = 3
+
+    trait = education_learning_3
+    trait = intellect_good_2
+	trait = beauty_good_1
 
 	trait = blood_of_numenor_7
-	
+
 	4768.5.25 = {
 		birth = yes		
 		effect = {
@@ -104270,17 +104295,15 @@ lineisildur123 = { # Middle Sister (3rd kid) of the 3 brothers, always clossest 
 			learn_language = language_quenya
 		}			
 	}
-	
-	4825.6.30={
+
+	4825.6.30 = {
 		add_spouse = lineedhellos1
 	}
-	
-	#4894.11.12 = {
-	   #banished
-   #}
-   
-	5007.10.11 = { # 974 (234)
-		 death = { death_reason = death_natural_causes }
+
+	# Banished in 4894.11.12
+
+	4992.10.11 = {
+		death = { death_reason = death_natural_causes }
 	}
 }
 
