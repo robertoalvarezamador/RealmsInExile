@@ -1783,16 +1783,18 @@ seregul.0103 = { # How to tackle the Mag?
 		title:k_pel = {
 			random_in_de_jure_hierarchy = {
 				limit = {
-					holder = { is_independent_ruler = yes }
-					holder.culture ?= {
-						OR = {
-							this = culture:mag
-							any_parent_culture_or_above = { this = culture:mag }
+					AND = {
+						holder = { is_independent_ruler = yes }
+						holder.culture ?= {
+							OR = {
+								this = culture:mag
+								any_parent_culture_or_above = { this = culture:mag }
+							}
 						}
 					}
 				}
+				holder = { save_scope_as = mag_ruler }
 			}
-			holder = { save_scope_as = mag_ruler }
 		}
 		
 	}
@@ -2266,6 +2268,7 @@ seregul.0252 = { # Time's up, the heartlands of Pél revolt!
 				add_defender ?= prev
 			}
 		}
+		remove_character_modifier = pel_destabilized_modifier
 	}
 	after = {
 		trigger_event = {
