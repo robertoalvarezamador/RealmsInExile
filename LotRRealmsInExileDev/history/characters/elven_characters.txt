@@ -5139,6 +5139,7 @@ lineofrumil1 = { # Rumil of Tirion, teacher of Feanor, Loremaster of the Noldor 
 			track = historian
 			value = 100
         }
+		trait = sailed_west
 	}
 
 	2289.1.1 = {
@@ -5173,6 +5174,7 @@ lineofrumil2 = {
 	2.1.1 = { #-3450.1.1
 		birth = yes
 		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
+		trait = sailed_west
 	}
 
 	2289.1.1 = {
@@ -6557,6 +6559,10 @@ lineofainarion5 = {
 		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 	}
 
+	4029.5.12 = { 
+		trait = widowed
+	}
+
 	7120.8.20 = {
 		add_trait = sailed_west
 		employer = lineoffinwe8
@@ -7809,6 +7815,7 @@ lineofsarisse = { # Formerly of Gondolin, now a lady in north Lindon
 lineoflauriel = { # A former compatriot of Maglor, who took up leadership of what of his folk remained in Lindon after the end of the First Age
 	name = Lauriel
 	female = yes
+	dna = lauriel_dna
 
 	dynasty = dynasty_lauriel
 	religion = faith_eldar
@@ -12077,6 +12084,13 @@ lineofeltariel = { # Eltariel, Blade of Galadriel
 		effect = {
 			add_character_flag = no_auto_family
 			lotr_set_signature_weapon_history_effect = { WEAPON = flag:sword }
+			if = {
+				limit = {
+					is_ruler = no
+					exists = title:k_lothlorien.holder
+				}
+				set_employer = title:k_lothlorien.holder
+			}
 		}
 	}
 
@@ -20281,6 +20295,10 @@ lineoflungom2 = {
 
 	259.4.10 = {
 		employer = lineofailastud1
+	}
+
+	4039.9.4 = {
+		trait = widowed
 	}
 }
 

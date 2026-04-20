@@ -781,6 +781,25 @@ lotr_intro_events.0013 = { # Introduction to Alilêl, the Solitary Blade
 	}
 }
 
+lotr_intro_events.0014 = { # Introduction to Amroth of Lorien
+	content_source = realms_dlc
+	type = character_event	
+	title = lotr_intro_events.0014.t
+	desc = lotr_intro_events.0014.desc
+	theme = elven
+
+	override_background = {
+		reference = lorien_day
+	}
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+	option = { 
+		name = lotr_intro_events.0014.a
+	}
+}
+
 ############################
 ###	   				     ###
 ### Dwarven Intro Events ###
@@ -2883,7 +2902,7 @@ lotr_intro_events.6230 = { # Introduction to Steward Beren
 	}
 	left_portrait = {
 		character = root
-		animation = personality_cynical
+		animation = personality_bold
 	}
 
 	option = {
@@ -2891,6 +2910,26 @@ lotr_intro_events.6230 = { # Introduction to Steward Beren
 		custom_tooltip = lotr_intro_events.6230.a.tt
 	}
 }
+
+lotr_intro_events.6231 = { # Introduction to Romendacil II 
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.6231.t
+	desc = lotr_intro_events.6231.desc
+	theme = gondor
+	override_background = {
+		reference = minas_tirith
+	}
+	left_portrait = {
+		character = root
+		animation = personality_cynical
+	}
+
+	option = {
+		name = lotr_intro_events.6231.a
+	}
+}
+
 
 ### Rohan ###
 

@@ -2076,19 +2076,32 @@ marriage_ai_accept_modifier = { ###MARRIAGE SCRIPTED MODIFIERS###
 		desc = TRADITION_PENALTY_BELLAKARANI
 	}
 
-	modifier = {
-		add = -250 # To stop them marrying people off to random powerful natives 
-		scope:recipient.culture = { has_cultural_parameter = dislikes_marrying_outside_of_tradition_blacknumenorean }
-		NOT = { scope:actor.culture = { has_cultural_parameter = dislikes_marrying_outside_of_tradition_blacknumenorean } }
+	modifier = { # No Adunaic outsider marriage
+		## Actual modifier
+		add = -250
+
+		## Triggers
+		scope:recipient = {
+			culture = {
+				has_cultural_parameter = dislikes_marrying_outside_adunai_heritage
+			}
+		}
+		NOT = {
+			scope:actor.culture = { 
+				lotr_culture_has_adunaic_supremacy_tradition = yes
+			}
+		}
+		
+		## Description
 		desc = TRADITION_PENALTY_BLACKNUMENOREAN
 	}
 
-	modifier = {
-		add = -250 # dito
-		scope:recipient.culture = { has_cultural_parameter = dislikes_marrying_outside_of_tradition_kharadunai }
-		NOT = { scope:actor.culture = { has_cultural_parameter = dislikes_marrying_outside_of_tradition_kharadunai } }
-		desc = TRADITION_PENALTY_KHARADUNAI
-	}
+#	modifier = {
+#		add = -250 # dito
+#		scope:recipient.culture = { has_cultural_parameter = dislikes_marrying_outside_of_tradition_kharadunai }
+#		NOT = { scope:actor.culture = { has_cultural_parameter = dislikes_marrying_outside_of_tradition_kharadunai } }
+#		desc = TRADITION_PENALTY_KHARADUNAI
+#	}
 
 	modifier = { # Neither the princes of the Balan-lai nor their heirs should marry
 		add = -750

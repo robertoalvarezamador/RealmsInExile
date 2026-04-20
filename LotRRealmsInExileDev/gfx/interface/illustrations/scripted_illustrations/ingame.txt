@@ -64,7 +64,7 @@ character_view_bg = {
 	}
 
 	environment = {
-		reference = "environment_character_creator_neutral"
+		reference = "environment_event_temple"
 
 		trigger = {
 			is_alive = no
@@ -7045,7 +7045,7 @@ character_view_bg = {
 	
 	################ LotR: REALMS IN EXILE PRIORTY ABOVE VANILLA THRONE ROOMS #################
 
-	# Sauruman / Orthanc Background
+	# Dol Amroth
 
 	texture = {
 		reference = "character_view/throneroom_dol_amroth.dds"
@@ -7056,22 +7056,6 @@ character_view_bg = {
 					exists = capital_county
 					capital_county = title:c_dol_amroth
 					has_title = title:c_dol_amroth
-				}
-				AND = {
-					exists = primary_spouse
-					primary_spouse = {
-						exists = capital_county
-						capital_county = title:c_dol_amroth
-						has_title = title:c_dol_amroth
-					}
-				}
-				AND = {
-					exists = betrothed
-					betrothed = {
-						exists = capital_county
-						capital_county = title:c_dol_amroth
-						has_title = title:c_dol_amroth
-					}
 				}
 				AND = {
 					exists = host
@@ -7096,27 +7080,57 @@ character_view_bg = {
 					has_title = title:c_dol_amroth
 				}
 				AND = {
-					exists = primary_spouse
-					primary_spouse = {
-						exists = capital_county
-						capital_county = title:c_dol_amroth
-						has_title = title:c_dol_amroth
-					}
-				}
-				AND = {
-					exists = betrothed
-					betrothed = {
-						exists = capital_county
-						capital_county = title:c_dol_amroth
-						has_title = title:c_dol_amroth
-					}
-				}
-				AND = {
 					exists = host
 					host = {
 						exists = capital_county
 						capital_county = title:c_dol_amroth
 						has_title = title:c_dol_amroth
+					}
+				}
+			}
+		}
+	}
+
+	# Pelargir
+
+	texture = {
+		reference = "character_view/throneroom_pelargir.dds"
+
+		trigger = {
+			OR = {
+				AND = {
+					exists = capital_county
+					capital_county = title:c_pelargir
+					has_title = title:c_pelargir
+				}
+				AND = {
+					exists = host
+					host = {
+						exists = capital_county
+						capital_county = title:c_pelargir
+						has_title = title:c_pelargir
+					}
+				}
+			}
+		}
+	}
+	
+	environment = {
+		reference = "environment_throneroom_pelargir"
+
+		trigger = {
+			OR = {
+				AND = {
+					exists = capital_county
+					capital_county = title:c_pelargir
+					has_title = title:c_pelargir
+				}
+				AND = {
+					exists = host
+					host = {
+						exists = capital_county
+						capital_county = title:c_pelargir
+						has_title = title:c_pelargir
 					}
 				}
 			}
@@ -7735,6 +7749,177 @@ character_view_bg = {
 			}
 		}
 	}
+
+	# Dúnedain, mid rank
+	texture = {
+		reference = "character_view/throneroom_gondor_mid.dds"
+
+		trigger = {
+			OR = {
+				AND = {
+				 	exists = primary_title
+					primary_title.tier = tier_duchy
+					OR = {
+						culture = { has_cultural_pillar = heritage_dunedain }
+						culture = { has_cultural_pillar = heritage_northern_adunaic }
+					}
+					has_dunedain_court_illustration_trigger = yes
+				}
+				AND = {
+					exists = primary_spouse
+					primary_spouse = {
+						exists = primary_title
+						primary_title.tier = tier_duchy
+						OR = {
+							culture = { has_cultural_pillar = heritage_dunedain }
+							culture = { has_cultural_pillar = heritage_northern_adunaic }
+						}
+						has_dunedain_court_illustration_trigger = yes
+					}
+				}
+				AND = {
+					exists = betrothed
+					betrothed = {
+						exists = primary_title
+						primary_title.tier = tier_duchy
+						OR = {
+							culture = { has_cultural_pillar = heritage_dunedain }
+							culture = { has_cultural_pillar = heritage_northern_adunaic }
+						}
+						has_dunedain_court_illustration_trigger = yes
+					}
+				}
+				AND = {
+					exists = host
+					host = {
+						exists = primary_title
+						primary_title.tier = tier_duchy
+						OR = {
+							culture = { has_cultural_pillar = heritage_dunedain }
+							culture = { has_cultural_pillar = heritage_northern_adunaic }
+						}
+						has_dunedain_court_illustration_trigger = yes
+					}
+				}
+			}
+		}
+	}
+	
+	environment = {
+		reference = "environment_gondor_mid"
+
+		trigger = {
+			OR = {
+				AND = {
+					exists = primary_title
+					primary_title.tier = tier_duchy
+					OR = {
+						culture = { has_cultural_pillar = heritage_dunedain }
+						culture = { has_cultural_pillar = heritage_northern_adunaic }
+					}
+					has_dunedain_court_illustration_trigger = yes
+				}
+				AND = {
+					exists = host
+					host = {
+						exists = primary_title
+						primary_title.tier = tier_duchy
+						OR = {
+							culture = { has_cultural_pillar = heritage_dunedain }
+							culture = { has_cultural_pillar = heritage_northern_adunaic }
+						}
+						has_dunedain_court_illustration_trigger = yes
+					}
+				}
+			}
+		}
+	}
+
+	# Dúnedain, low rank
+	texture = {
+		reference = "character_view/throneroom_gondor_low.dds"
+
+		trigger = {
+			OR = {
+				AND = {
+				 	exists = primary_title
+					primary_title.tier < tier_duchy
+					OR = {
+						culture = { has_cultural_pillar = heritage_dunedain }
+						culture = { has_cultural_pillar = heritage_northern_adunaic }
+					}
+					has_dunedain_court_illustration_trigger = yes
+				}
+				AND = {
+					exists = primary_spouse
+					primary_spouse = {
+						exists = primary_title
+						primary_title.tier < tier_duchy
+						OR = {
+							culture = { has_cultural_pillar = heritage_dunedain }
+							culture = { has_cultural_pillar = heritage_northern_adunaic }
+						}
+						has_dunedain_court_illustration_trigger = yes
+					}
+				}
+				AND = {
+					exists = betrothed
+					betrothed = {
+						exists = primary_title
+						primary_title.tier < tier_duchy
+						OR = {
+							culture = { has_cultural_pillar = heritage_dunedain }
+							culture = { has_cultural_pillar = heritage_northern_adunaic }
+						}
+						has_dunedain_court_illustration_trigger = yes
+					}
+				}
+				AND = {
+					exists = host
+					host = {
+						exists = primary_title
+						primary_title.tier < tier_duchy
+						OR = {
+							culture = { has_cultural_pillar = heritage_dunedain }
+							culture = { has_cultural_pillar = heritage_northern_adunaic }
+						}
+						has_dunedain_court_illustration_trigger = yes
+					}
+				}
+			}
+		}
+	}
+	
+	environment = {
+		reference = "environment_cw_mediterranean_main"
+
+		trigger = {
+			OR = {
+				AND = {
+					exists = primary_title
+					primary_title.tier < tier_duchy
+					OR = {
+						culture = { has_cultural_pillar = heritage_dunedain }
+						culture = { has_cultural_pillar = heritage_northern_adunaic }
+					}
+					has_dunedain_court_illustration_trigger = yes
+				}
+				AND = {
+					exists = host
+					host = {
+						exists = primary_title
+						primary_title.tier < tier_duchy
+						OR = {
+							culture = { has_cultural_pillar = heritage_dunedain }
+							culture = { has_cultural_pillar = heritage_northern_adunaic }
+						}
+						has_dunedain_court_illustration_trigger = yes
+					}
+				}
+			}
+		}
+	}
+
 
 	# Utter South Natives, tribal
 	texture = {
@@ -9607,64 +9792,24 @@ character_view_bg = {
 	}
 
 	# Elf, Noldor Thronerooms
-	# Noldor Emperor
+
+	# Imladris
 	texture = {
-		reference = "event_scenes/throneroom_noldor.dds"
+		reference = "character_view/throneroom_rivendell.dds"
 
 		trigger = {
 			OR = {
 				AND = {
-					exists = capital_province
-					culture = { 
-						OR = { 
-							has_cultural_pillar = heritage_calaquendi 
-							has_cultural_pillar = heritage_quendi 
-							has_cultural_pillar = heritage_lomiquendi 
-						}
-					}
-					highest_held_title_tier > tier_kingdom
-				}
-				AND = {
-					exists = primary_spouse
-					primary_spouse = {
-						NOT = { is_ruler = yes }
-						exists = capital_province
-						culture = { 
-							OR = { 
-								has_cultural_pillar = heritage_calaquendi 
-								has_cultural_pillar = heritage_quendi 
-								has_cultural_pillar = heritage_lomiquendi 
-							}
-						}
-						highest_held_title_tier > tier_kingdom
-					}
-				}
-				AND = {
-					exists = betrothed
-					betrothed = {
-						exists = capital_province
-						culture = { 
-							OR = { 
-								has_cultural_pillar = heritage_calaquendi 
-								has_cultural_pillar = heritage_quendi 
-								has_cultural_pillar = heritage_lomiquendi 
-							}
-						}
-						highest_held_title_tier > tier_kingdom
-					}
+					exists = capital_county
+					capital_county = title:c_imladris
+					has_title = title:c_imladris
 				}
 				AND = {
 					exists = host
 					host = {
-						exists = capital_province
-						culture = { 
-							OR = { 
-								has_cultural_pillar = heritage_calaquendi 
-								has_cultural_pillar = heritage_quendi 
-								has_cultural_pillar = heritage_lomiquendi 
-							}
-						}
-						highest_held_title_tier > tier_kingdom
+						exists = capital_county
+						capital_county = title:c_imladris
+						has_title = title:c_imladris
 					}
 				}
 			}
@@ -9672,62 +9817,21 @@ character_view_bg = {
 	}
 	
 	environment = {
-		reference = "environment_noldor_emperor"
+		reference = "environment_rivendell"
 
 		trigger = {
 			OR = {
 				AND = {
-					exists = capital_province
-					culture = { 
-						OR = { 
-							has_cultural_pillar = heritage_calaquendi 
-							has_cultural_pillar = heritage_quendi 
-							has_cultural_pillar = heritage_lomiquendi 
-						}
-					}
-					highest_held_title_tier > tier_kingdom
-				}
-				AND = {
-					exists = primary_spouse
-					primary_spouse = {
-						NOT = { is_ruler = yes }
-						exists = capital_province
-						culture = { 
-							OR = { 
-								has_cultural_pillar = heritage_calaquendi 
-								has_cultural_pillar = heritage_quendi 
-								has_cultural_pillar = heritage_lomiquendi 
-							}
-						}
-						highest_held_title_tier > tier_kingdom
-					}
-				}
-				AND = {
-					exists = betrothed
-					betrothed = {
-						exists = capital_province
-						culture = { 
-							OR = { 
-								has_cultural_pillar = heritage_calaquendi 
-								has_cultural_pillar = heritage_quendi 
-								has_cultural_pillar = heritage_lomiquendi 
-							}
-						}
-						highest_held_title_tier > tier_kingdom
-					}
+					exists = capital_county
+					capital_county = title:c_imladris
+					has_title = title:c_imladris
 				}
 				AND = {
 					exists = host
 					host = {
-						exists = capital_province
-						culture = { 
-							OR = { 
-								has_cultural_pillar = heritage_calaquendi 
-								has_cultural_pillar = heritage_quendi 
-								has_cultural_pillar = heritage_lomiquendi 
-							}
-						}
-						highest_held_title_tier > tier_kingdom
+						exists = capital_county
+						capital_county = title:c_imladris
+						has_title = title:c_imladris
 					}
 				}
 			}
@@ -9749,7 +9853,7 @@ character_view_bg = {
 							has_cultural_pillar = heritage_lomiquendi 
 						}
 					}
-					highest_held_title_tier = tier_kingdom
+					highest_held_title_tier >= tier_kingdom
 				}
 				AND = {
 					exists = primary_spouse
@@ -9763,7 +9867,7 @@ character_view_bg = {
 								has_cultural_pillar = heritage_lomiquendi 
 							}
 						}
-						highest_held_title_tier = tier_kingdom
+						highest_held_title_tier >= tier_kingdom
 					}
 				}
 				AND = {
@@ -9777,7 +9881,7 @@ character_view_bg = {
 								has_cultural_pillar = heritage_lomiquendi 
 							}
 						}
-						highest_held_title_tier = tier_kingdom
+						highest_held_title_tier >= tier_kingdom
 					}
 				}
 				AND = {
@@ -9791,7 +9895,7 @@ character_view_bg = {
 								has_cultural_pillar = heritage_lomiquendi 
 							}
 						}
-						highest_held_title_tier = tier_kingdom
+						highest_held_title_tier >= tier_kingdom
 					}
 				}
 			}
@@ -9811,7 +9915,7 @@ character_view_bg = {
 							has_cultural_pillar = heritage_lomiquendi 
 						}
 					}
-					highest_held_title_tier = tier_kingdom
+					highest_held_title_tier >= tier_kingdom
 				}
 				AND = {
 					exists = primary_spouse
@@ -9825,7 +9929,7 @@ character_view_bg = {
 								has_cultural_pillar = heritage_lomiquendi 
 							}
 						}
-						highest_held_title_tier = tier_kingdom
+						highest_held_title_tier >= tier_kingdom
 					}
 				}
 				AND = {
@@ -9839,7 +9943,7 @@ character_view_bg = {
 								has_cultural_pillar = heritage_lomiquendi 
 							}
 						}
-						highest_held_title_tier = tier_kingdom
+						highest_held_title_tier >= tier_kingdom
 					}
 				}
 				AND = {
@@ -9853,7 +9957,7 @@ character_view_bg = {
 								has_cultural_pillar = heritage_lomiquendi 
 							}
 						}
-						highest_held_title_tier = tier_kingdom
+						highest_held_title_tier >= tier_kingdom
 					}
 				}
 			}
