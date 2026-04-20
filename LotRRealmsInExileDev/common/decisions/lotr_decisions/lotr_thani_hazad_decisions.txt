@@ -565,7 +565,6 @@ decision_beat_barasi = {
 		current_year >= 7000 # Pel has shattered
 		is_independent_ruler = yes
 		has_title = title:k_pel
-
 		NOT = {
 			is_target_in_global_variable_list = {
 				name = unavailable_unique_decisions
@@ -578,6 +577,7 @@ decision_beat_barasi = {
 		NOT = { 
 			character:lineofzuberi7 = {
 				has_title = title:d_barasi
+				is_independent_ruler = yes
 			}
 		}
 		OR = {
@@ -585,7 +585,7 @@ decision_beat_barasi = {
 				text = barasi_development
 				title:c_shalala.development_level <= 7
 			}
-			completely_controls = title:d_barasi
+			completely_controls = title:c_shalala
 		}
 	}
 
@@ -601,12 +601,9 @@ decision_beat_barasi = {
 	effect = {
 		custom_tooltip = beat_barasi_effect
 		if = {
-			limit = { 
-				root = {
-				has_title = title:c_shalala
-				}
-			}
-			add_prestige = 250
+			limit = { title:c_shalala.holder = root }
+			add_prestige = 300
+			title:c_shalala.title_province = { set_holding_type = castle_holding }
 		}
 		else = {
 			title:d_barasi = {
@@ -621,7 +618,6 @@ decision_beat_barasi = {
 				}
 				resolve_title_and_vassal_change = scope:title_change
 			}
-
 		}
 		trigger_event = seregul.0005
 		add_to_global_variable_list = {
@@ -769,13 +765,14 @@ decision_beat_mag = {
 	}
 
 	effect = {
-		custom_tooltip = beat_mag_effect
-		add_to_global_variable_list = {
-			name = unavailable_unique_decisions
-			target = flag:decision_beat_mag
+		custom_tooltip = {
+			text =beat_mag_effect
+			add_to_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:decision_beat_mag
+			}
+			trigger_event = seregul.0103
 		}
-		
-		trigger_event = seregul.0103
 	}
 }
 
@@ -847,13 +844,14 @@ decision_beat_elves = {
 	}
 
 	effect = {
-		custom_tooltip = beat_elves_effect
-		add_to_global_variable_list = {
-			name = unavailable_unique_decisions
-			target = flag:decision_beat_elves
+		custom_tooltip = {
+			text = beat_elves_effect
+			add_to_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:decision_beat_elves
+			}
+			trigger_event = seregul.0202
 		}
-		
-		trigger_event = seregul.0202
 	}
 }
 
@@ -908,6 +906,7 @@ decision_stabilize_pel = {	# Make your vassals like you
 					any_dejure_vassal_title_holder = {
 						highest_held_title_tier > tier_barony
 						highest_held_title_tier < tier_kingdom
+						is_vassal_of = root
 						OR = {
 	 						opinion = {
 	 							target = root
@@ -955,6 +954,22 @@ decision_stabilize_pel = {	# Make your vassals like you
 		remove_character_flag = seregul_focusing_west
 		remove_character_flag = seregul_focusing_east
 		remove_character_flag = seregul_focusing_everywhere
+		if = { 
+			limit = { is_ai = yes }
+			create_title_and_vassal_change = {
+				type = swear_fealty
+				save_scope_as = change
+			}
+			title:k_pel = {
+				every_dejure_vassal_title_holder = {
+					limit = { is_independent_ruler = yes }
+					change_liege ?= {
+						liege = root
+						change = scope:change
+					}
+				}
+			}
+		}
 	}
 }
 

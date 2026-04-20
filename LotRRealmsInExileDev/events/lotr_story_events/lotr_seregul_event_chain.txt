@@ -23,55 +23,6 @@
 #	seregul.0400 - seregul.0501
 ###########
 
-#### Scripted Effects ####
-
-scripted_effect change_oligarchic_holdings_rulers = {
-		if = {
-			limit = { any_sub_realm_county = { this = title:c_shalala } }
-			title:c_shalala = { add_to_list = transfer_list }	
-		}
-		if = {
-			limit = { any_sub_realm_county = { this = title:c_kwambiri } }
-			title:c_kwambiri = { add_to_list = transfer_list }	
-		}
-
-		create_title_and_vassal_change = {
-			type = $TYPE_TITLE_CHANGE$
-			save_scope_as = change
-			add_claim_on_loss = no
-		}
-
-		every_in_list = {
-			list = transfer_list
-			change_title_holder = {
-				holder = $NEW_HOLDER$
-				change = scope:change
-				take_baronies = yes
-			}
-			if = {
-				limit = { title_province ?= { NOT = { has_holding_type = $HOLDING_TYPE$ } } }
-				title_province ?= { set_holding_type = $HOLDING_TYPE$ }
-			}
-			if = {
-				limit = { always = $CONTROL_LOWERED_BOOL$}
-				random_list = {
-					33 = {
-						change_county_control = -30
-					}
-					33 = {
-						change_county_control = -60
-					}
-					33 = {
-						change_county_control = -90
-					}
-				}
-			}
-			resolve_title_and_vassal_change = scope:change
-		}
-}
-
-#### Events ####
-
 seregul.9998 = { #How dare anyone else become the leader of the Balan Lai?!
 	content_source = realms_dlc
 	type = character_event
@@ -905,15 +856,15 @@ seregul.0005 = { #What to do with the defeated?
 
 	immediate = {
 		create_character = {
-			gender_female_chance = actor_soldier_female_chance
+			gender_female_chance = 15
 			location = root.location
-			template = adoring_fan_character
+			template = loyal_fan_character
 			faith = root.faith
 			culture = root.culture
 			save_scope_as = potential_oligarchic_vassal
 		}
 		create_character = {
-			gender_female_chance = actor_soldier_female_chance
+			gender_female_chance = 15
 			location = root.location
 			template = loyal_fan_character 
 			faith = title:c_shalala.faith
@@ -936,20 +887,38 @@ seregul.0005 = { #What to do with the defeated?
    
 	option = { #I shall rule it!
 		name = seregul.0005.a
-
-		change_oligarchic_holdings_rulers = {
-			NEW_HOLDER = title:k_pel.holder
-			HOLDING_TYPE = castle_holding
-			CONTROL_LOWERED_BOOL = yes
-			TYPE_TITLE_CHANGE = usurped
+		create_title_and_vassal_change = {
+			type = usurped
+			save_scope_as = change
+			add_claim_on_loss = yes
 		}
+		title:c_shalala = {
+			change_title_holder_include_vassals = {
+				holder = title:k_pel.holder
+				change = scope:change
+				take_baronies = yes
+			}
+			random_list = {
+				33 = {
+					change_county_control = -30
+				}
+				33 = {
+					change_county_control = -60
+				}
+				33 = {
+					change_county_control = -90
+				}
+			}
+		}
+		title:c_shalala.title_province = { set_holding_type = castle_holding }
+		resolve_title_and_vassal_change = scope:change
 		add_stress = medium_stress_impact_loss
 		add_dread = 5
 		every_vassal_or_below = {
 			limit = {
 				OR = {
-					culture = title:d_barasi.previous_holder.culture
-					faith = title:d_barasi.previous_holder.faith
+					culture = title:c_shalala.previous_holder.culture
+					faith = title:c_shalala.previous_holder.faith
 				}
 				highest_held_title_tier > tier_barony
 			}
@@ -975,18 +944,24 @@ seregul.0005 = { #What to do with the defeated?
 	option = { #I shall integrate it
 		name = seregul.0005.b
 		# Oligarch, vassals grumpy
-
-		change_oligarchic_holdings_rulers = {
-			NEW_HOLDER = scope:potential_oligarchic_vassal
-			HOLDING_TYPE = city_holding
-			CONTROL_LOWERED_BOOL = no
-			TYPE_TITLE_CHANGE = swear_fealty
+		create_title_and_vassal_change = {
+			type = granted
+			save_scope_as = change
+			add_claim_on_loss = no
 		}
+		title:c_shalala = {
+			change_title_holder_include_vassals = {
+				holder = scope:potential_oligarchic_vassal
+				change = scope:change
+				take_baronies = yes
+			}
+		}
+		resolve_title_and_vassal_change = scope:change
 		every_vassal_or_below = {
 			limit = {
 				OR = {
-					culture = title:d_barasi.holder.culture
-					faith = title:d_barasi.holder.faith
+					culture = title:c_shalala.previous_holder.culture
+					faith = title:c_shalala.previous_holder.faith
 				}
 				highest_held_title_tier > tier_barony
 			}
@@ -1018,21 +993,28 @@ seregul.0005 = { #What to do with the defeated?
 				add_trait = paranoid
 			}
 		}
-		change_oligarchic_holdings_rulers = {
-			NEW_HOLDER = scope:local_oligarchic_vassal
-			HOLDING_TYPE = city_holding
-			CONTROL_LOWERED_BOOL = no
-			TYPE_TITLE_CHANGE = swear_fealty
+		create_title_and_vassal_change = {
+			type = granted
+			save_scope_as = change
+			add_claim_on_loss = no
 		}
+		title:c_shalala = {
+			change_title_holder_include_vassals = {
+				holder = scope:local_oligarchic_vassal
+				change = scope:change
+				take_baronies = yes
+			}
+		}
+		resolve_title_and_vassal_change = scope:change
 		every_vassal_or_below = {
 			limit = {
 				OR = {
-					culture = title:d_barasi.holder.culture
-					faith = title:d_barasi.holder.faith
+					culture = title:c_shalala.previous_holder.culture
+					faith = title:c_shalala.previous_holder.faith
 				}
 				highest_held_title_tier > tier_barony
 			}
-			add_opinion = { modifier = pleased_opinion target = root opinion = 50 }
+			add_opinion = { modifier = pleased_opinion target = root opinion = 40 }
 		}
 		ai_chance = {
 			base = 0 # LotR: This should be tied to WotR mode.
@@ -1090,17 +1072,17 @@ seregul.0006 = { #What about the Druedain?
 
 	immediate = {
 		title:k_pel = { #Make sure there ARE chaialla in Pel
-			random_in_de_jure_hierarchy = {
+			random_dejure_vassal_title_holder = {
 				limit = {
-					holder = { is_independent_ruler = yes }
-					holder.culture ?= {
+					is_independent_ruler = yes
+					culture = {
 						OR = {
 							this = culture:chaialla
 							any_parent_culture_or_above = { this = culture:chaialla }
 						}
 					}
 				}
-				holder = { save_scope_as = chaialla_ruler }
+				save_scope_as = chaialla_ruler 
 			}
 		}
 	}
@@ -1136,105 +1118,17 @@ seregul.0006 = { #What about the Druedain?
 			}
 			modifier = { # Game Rule
 				has_game_rule = weighted_ai_behavior
-				add = 10
+				add = 25
 			}
 			modifier = { # Game Rule
 				has_game_rule = random_ai_behavior
-				add = 33
+				add = 50
 			}
 		}
 	}
    
-	option = { #Protectorate or tributary via diplo/intrigue challenge
+	option = { #Vassal via diplo/intrigue challenge
 		name = seregul.0006.b
-
-		duel = {
-			skill = diplomacy
-			skill = intrigue
-			value = high_skill_rating
-			33 = { # Becomes tributary with truce, so no cheesing
-				compare_modifier = {
-					value = scope:duel_value
-					multiplier = 3.5
-					# Always give _some_ chance.
-					min = -39
-				}
-				desc = seregul.0006.b.tt.tributary
-				send_interface_toast = {
-					type = event_toast_effect_good
-					title = seregul.0006.b.tt.tributary
-					left_icon = root
-				}
-				add_truce_both_ways = {
-					character = scope:chaialla_ruler
-					days = 3650
-					name = TRUCE_RELEASED_AS_TRIBUTARY
-				}
-			}
-			33 = { # Becomes protectorate with truce, so no cheesing
-				compare_modifier = {
-					value = scope:duel_value
-					multiplier = -3.5
-					# Limit how low the off-chance can go.
-					min = -19
-				}
-				desc = seregul.0006.b.tt.protectorate
-				send_interface_toast = {
-					type = event_toast_effect_bad
-					title = seregul.0006.b.tt.protectorate
-					left_icon = root
-					add_truce_both_ways = {
-						character = scope:chaialla_ruler
-						days = 3650
-						name = TRUCE_RELEASED_AS_TRIBUTARY
-					}
-				}
-			}
-			15 = { # Gets a free truce with you!
-				compare_modifier = {
-					value = scope:duel_value
-					multiplier = -3.5
-					# Limit how low the off-chance can go.
-					min = -19
-				}
-				desc = seregul.0006.b.tt.nothing
-				send_interface_toast = {
-					type = event_toast_effect_bad
-					title = seregul.0006.b.tt.nothing
-					left_icon = root
-				}
-				add_truce_both_ways = {
-					character = scope:chaialla_ruler
-					days = 1095
-					name = TRUCE_ENFORCE_TRUCE
-				}
-				add_stress = minor_stress_impact_gain
-			}
-		}
-
-		stress_impact = {
-			brave = miniscule_stress_impact_loss
-			craven = minor_stress_impact_gain
-		}
-		ai_chance = {
-			base = 0 # LotR: This should be tied to WotR mode.
-			modifier = { # Game Rule
-				has_game_rule = default_ai_behavior
-				add = 0
-			}
-			modifier = { # Game Rule
-				has_game_rule = weighted_ai_behavior
-				add = 15
-			}
-			modifier = { # Game Rule
-				has_game_rule = random_ai_behavior
-				add = 33
-			}
-		}
-	}
-   
-	option = { #Vassal via harder diplo/intrigue challenge
-		name = seregul.0006.c
 
 		duel = {
 			skill = diplomacy
@@ -1247,16 +1141,15 @@ seregul.0006 = { #What about the Druedain?
 					# Always give _some_ chance.
 					min = -39
 				}
-				desc = seregul.0006.c.tt.vassal
+				desc = seregul.0006.b.tt.vassal
 				send_interface_toast = {
 					type = event_toast_effect_good
-					title = seregul.0006.c.tt.vassal
+					title = seregul.0006.b.tt.vassal
 					left_icon = root
 				}
 				create_title_and_vassal_change = {
 					type = swear_fealty
 					save_scope_as = title_change
-					add_claim_on_loss = no
 				}
 				scope:chaialla_ruler = {
 					change_liege = {
@@ -1266,7 +1159,7 @@ seregul.0006 = { #What about the Druedain?
 				}
 				resolve_title_and_vassal_change = scope:title_change
 			}
-			20 = { # Becomes tributary with truce, so no cheesing
+			20 = { # War it is
 				compare_modifier = {
 					value = scope:duel_value
 					multiplier = -3.5
@@ -1274,35 +1167,15 @@ seregul.0006 = { #What about the Druedain?
 					min = -19
 				}
 				desc = seregul.0006.b.tt.tributary
-				send_interface_toast = {
-					type = event_toast_effect_bad
-					title = seregul.0006.b.tt.tributary
-					left_icon = root
-					add_truce_both_ways = {
-						character = scope:chaialla_ruler
-						days = 3650
-						name = TRUCE_RELEASED_AS_TRIBUTARY
-					}
+				start_war = {
+					casus_belli = vassalization_cb
+					target = scope:chaialla_ruler
 				}
-			}
-			15 = { # Becomes protectorate with truce, so no cheesing
-				compare_modifier = {
-					value = scope:duel_value
-					multiplier = -3.5
-					# Limit how low the off-chance can go.
-					min = -19
+				every_vassal_or_below = {
+					limit = { highest_held_title_tier > tier_barony }
+					add_opinion = { modifier = insult_opinion target = root opinion = -15 }
 				}
-				desc = seregul.0006.b.tt.protectorate
-				send_interface_toast = {
-					type = event_toast_effect_bad
-					title = seregul.0006.b.tt.protectorate
-					left_icon = root
-				}
-				add_truce_both_ways = {
-					character = scope:chaialla_ruler
-					days = 1095
-					name = TRUCE_ENFORCE_TRUCE
-				}
+				add_prestige = medium_prestige_loss
 			}
 		}
 		ai_chance = {
@@ -1317,7 +1190,7 @@ seregul.0006 = { #What about the Druedain?
 			}
 			modifier = { # Game Rule
 				has_game_rule = random_ai_behavior
-				add = 34
+				add = 50
 			}
 		}
 	}
@@ -1409,115 +1282,66 @@ seregul.0101 = { # Bandits and Magri
 						target = scope:mag_ruler
 					}
 				}
-			}
-		}
-		ai_chance = {
-			base = 0 # LotR: This should be tied to WotR mode.
-			modifier = { # Game Rule
-				has_game_rule = weighted_ai_behavior
-				add = 15
-			}
-			modifier = { # Game Rule
-				has_game_rule = random_ai_behavior
-				add = 25
-			}
-		}
-	}
-   
-	option = {#Gives a truce with bandits, and the bandits start a war with you as an ally to take out the Magr
-		name = seregul.0101.b
-		scope:bandit_ruler = {
-			add_unpressed_claim = scope:mag_ruler.primary_title
-			start_war = {
-				casus_belli = claim_cb
-				target = scope:mag_ruler
-				claimant = scope:bandit_ruler
-				target_title = scope:mag_ruler.primary_title
-			}
-		}
-
-		scope:bandit_ruler = {
-			random_character_war = {
-				limit = {
-					using_cb = claim_cb
-					primary_defender = scope:mag_ruler
+				start_war = {
+					casus_belli = de_jure_cb
+					target = scope:bandit_king
 				}
-				save_scope_as = join_war
-			}
-		}
-		add_truce_both_ways = {
-			character = scope:bandit_ruler
-			days = 1825
-			name = TRUCE_ENFORCE_TRUCE
-		}
-		ai_chance = {
-			base = 0 # LotR: This should be tied to WotR mode.
-			modifier = { # Game Rule
-				has_game_rule = weighted_ai_behavior
-				add = 10
-			}
-			modifier = { # Game Rule
-				has_game_rule = random_ai_behavior
-				add = 25
-			}
-		}
-	}
-   
-	option = {#Gives a truce with Magr, and the Magr start a war with you as an ally to take out the bandits
-		name = seregul.0101.c
-		scope:mag_ruler = {
-			start_war = {
-				casus_belli = vassalization_cb
-				target = scope:bandit_ruler
-			}
-		}
-
-		scope:mag_ruler = {
-			random_character_war = {
-				limit = {
-					using_cb = vassalization_cb
-					primary_defender = scope:bandit_ruler
+				start_war = {
+					casus_belli = de_jure_cb
+					target = scope:mag_ruler
 				}
-				save_scope_as = join_war
+				every_vassal_or_below = {
+					limit = {
+						culture != root.culture
+						religion != root.culture
+					}
+					add_opinion ?= { modifier = outraged_opinion target = root opinion = -15 }
+				}
+				add_dread = 10
 			}
-		}
-		add_truce_both_ways = {
-			character = scope:mag_ruler
-			days = 1825
-			name = TRUCE_ENFORCE_TRUCE
 		}
 		ai_chance = {
 			base = 0 # LotR: This should be tied to WotR mode.
 			modifier = { # Game Rule
 				has_game_rule = weighted_ai_behavior
-				add = 5
+				add = 25
 			}
 			modifier = { # Game Rule
 				has_game_rule = random_ai_behavior
-				add = 25
+				add = 50
 			}
 		}
 	}
 
 	option = { # Pick them off individually
-		name = seregul.0101.d
-		add_unpressed_claim = scope:bandit_ruler.primary_title
-		add_unpressed_claim = scope:mag_ruler.primary_title
+		name = seregul.0101.b
+		start_war = {
+			casus_belli = de_jure_cb
+			target = scope:bandit_king
+		}
+		start_war = {
+			casus_belli = de_jure_cb
+			target = scope:mag_ruler
+		}
+		every_vassal_or_below = {
+			limit = {
+				culture != root.culture
+				religion != root.culture
+			}
+			add_opinion ?= { modifier = outraged_opinion target = root opinion = -30 }
+		}
+		add_dread = 20
 		ai_chance = {
 			base = 0 # LotR: This should be tied to WotR mode.
 			modifier = { # Game Rule
 				has_game_rule = weighted_ai_behavior
-				add = 70
+				add = 75
 			}
 			modifier = { # Game Rule
 				has_game_rule = random_ai_behavior
-				add = 25
+				add = 50
 			}
 		}
-	}
-	
-	after = {
-		scope:join_war ?= { add_attacker = root }
 	}
 }
 
@@ -1529,17 +1353,10 @@ seregul.0102 = { # How to Pacify the Bandits?
 	desc = {
 		first_valid = {
 			triggered_desc = {
-				trigger = {
-					has_character_flag = seregul_focusing_east
-					scope:mag_ruler = { culture = culture:mag }
-				}
+				trigger = { has_character_flag = seregul_focusing_east }
 				desc = seregul.0102.desc.a
 			}
-			triggered_desc = {
-				trigger = { has_character_flag = seregul_focusing_east }
-				desc = seregul.0102.desc.b
-			}
-			desc = seregul.0102.desc.c
+			desc = seregul.0102.desc.b
 		}
 	}
 	left_portrait = {
@@ -1673,55 +1490,13 @@ seregul.0102 = { # How to Pacify the Bandits?
 			}
 			modifier = { # Game Rule
 				has_game_rule = random_ai_behavior
-				add = 34
-			}
-		}
-	}
-   
-	option = { #Get the Mag to help
-		trigger = {
-			scope:mag_ruler = { culture = culture:mag }
-		}
-		name = seregul.0102.b
-		scope:mag_ruler = {
-			start_war = {
-				casus_belli = vassalization_cb
-				target = scope:bandit_ruler
-			}
-		}
-		scope:mag_ruler = {
-			random_character_war = {
-				limit = {
-					using_cb = vassalization_cb
-					primary_defender = scope:bandit_ruler
-				}
-				save_scope_as = join_war
-			}
-		}
-		add_truce_both_ways = {
-			character = scope:mag_ruler
-			days = 1825
-			name = TRUCE_ENFORCE_TRUCE
-		}
-		ai_chance = {
-			base = 0 # LotR: This should be tied to WotR mode.
-			modifier = { # Game Rule
-				has_game_rule = default_ai_behavior
-				add = 0
-			}
-			modifier = { # Game Rule
-				has_game_rule = weighted_ai_behavior
-				add = 15
-			}
-			modifier = { # Game Rule
-				has_game_rule = random_ai_behavior
-				add = 33
+				add = 50
 			}
 		}
 	}
    
 	option = { #Conquest
-		name = seregul.0102.c
+		name = seregul.0102.b
 		start_war = {
 			casus_belli = county_conquest_cb
 			target = scope:bandit_king
@@ -1746,11 +1521,11 @@ seregul.0102 = { # How to Pacify the Bandits?
 			}
 			modifier = { # Game Rule
 				has_game_rule = weighted_ai_behavior
-				add = 10
+				add = 25
 			}
 			modifier = { # Game Rule
 				has_game_rule = random_ai_behavior
-				add = 33
+				add = 50
 			}
 		}
 	}
@@ -2175,6 +1950,22 @@ seregul.0251 = { # Five years to stabilize Pél!
 		trigger_event = {
 			id = seregul.0252
 			years = 5
+		}
+	}
+	option = { # I have unfinished business in Barasi
+		name = seregul.0251.b
+		trigger = { 
+			NAND = { 
+				completely_controls = title:c_shalala 
+				is_target_in_global_variable_list = {
+					name = unavailable_unique_decisions
+					target = flag:decision_beat_barasi
+				}
+			}
+		}
+		start_war = {
+			casus_belli = de_jure_cb
+			target = title:c_shalala.holder
 		}
 	}
 }
