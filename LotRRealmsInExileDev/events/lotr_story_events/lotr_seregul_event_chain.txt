@@ -1937,6 +1937,14 @@ seregul.0251 = { # Five years to stabilize Pél!
 			}
 		}
 	}
+	immediate = {
+		title:d_shanwo = {
+			every_de_jure_county_holder = {
+				limit = { is_independent_ruler = yes }
+				add_to_list = target_character
+			}
+		}
+	}
    
 	option = { # Sure I will stabilize
 		name = seregul.0251.a 
@@ -1954,18 +1962,31 @@ seregul.0251 = { # Five years to stabilize Pél!
 	}
 	option = { # I have unfinished business in Barasi
 		name = seregul.0251.b
-		trigger = { 
-			NAND = { 
-				completely_controls = title:c_shalala 
-				is_target_in_global_variable_list = {
-					name = unavailable_unique_decisions
-					target = flag:decision_beat_barasi
-				}
-			}
-		}
+		trigger = { NOT = { completely_controls = title:c_shalala } }
 		start_war = {
 			casus_belli = de_jure_cb
 			target = title:c_shalala.holder
+		}
+	}
+	option = { # I have unfinished business in the East
+		name = seregul.0252.c
+		trigger = { NOT = { completely_controls = title:d_shanwo } }
+		every_in_list = {
+			list = target_character
+			character:lineofagathohin173 = {
+				start_war ?= {
+					casus_belli = de_jure_cb
+					target ?= prev
+				}
+			}
+		}
+	}
+	option = { # I have unfinished business in the West
+		name = seregul.0252.d
+		trigger = { NOT = { completely_controls = title:c_mokuba } }
+		start_war = {
+			casus_belli = de_jure_cb
+			target = title:c_mokuba.holder
 		}
 	}
 }
@@ -2370,9 +2391,6 @@ seregul.0303 = { # The Offer...
 	opening = seregul.0303.t
 	desc = seregul.0303.desc
 	sender = title:e_thon_an_kharlokh.holder 
-	immediate = {
-		title:d_balan_lai_leader.holder.capital_county.title_province = { save_scope_as = seregul_destination }
-	}
    
 	option = { #Accept
 		name = seregul.0303.a 
@@ -2400,11 +2418,7 @@ seregul.0303 = { # The Offer...
 	option = { # Bring this to the Balan Lai
 		name = seregul.0303.b
 		custom_tooltip = seregul.0303.b.tt
-		start_travel_plan = {
-			destination = scope:seregul_destination
-			can_cancel_planning = no
-			on_arrival_event = seregul.0304
-		}
+		trigger_event = seregul.0316
 		ai_chance = {
 			base = 0 # LotR: This should be tied to WotR mode.
 			modifier = { # Game Rule
@@ -2419,6 +2433,43 @@ seregul.0303 = { # The Offer...
 				has_game_rule = random_ai_behavior
 				add = 50
 			}
+		}
+	}
+}
+
+seregul.0316 = { # Bring this to the Balan-Lai
+	content_source = realms_dlc
+	type = character_event
+	theme = diplomacy
+	title = seregul.0316.t
+	desc = seregul.0316.desc
+
+	left_portrait = {
+		character = root
+		animation = personality_honorable
+	}
+	immediate = {
+		title:d_balan_lai_leader.holder.capital_county.title_province = { save_scope_as = seregul_destination }
+	}
+
+	option = {
+		trigger = { is_available_adult = yes }
+		name = seregul.0316.a
+		start_travel_plan = {
+			destination = scope:seregul_destination
+			can_cancel_planning = no
+			on_arrival_event = seregul.0304
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+	option = {
+		trigger = { is_available_adult = no }
+		name = seregul.0316.b
+		trigger_event = {
+			id = seregul.0316
+			months = 4
 		}
 	}
 }
