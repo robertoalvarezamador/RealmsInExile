@@ -1293,7 +1293,7 @@ seregul.0101 = { # Bandits and Magri
 				every_vassal_or_below = {
 					limit = {
 						culture != root.culture
-						religion != root.culture
+						faith != root.faith
 					}
 					add_opinion ?= { modifier = outraged_opinion target = root opinion = -15 }
 				}
@@ -1326,7 +1326,7 @@ seregul.0101 = { # Bandits and Magri
 		every_vassal_or_below = {
 			limit = {
 				culture != root.culture
-				religion != root.culture
+				faith != root.faith
 			}
 			add_opinion ?= { modifier = outraged_opinion target = root opinion = -30 }
 		}
@@ -1659,8 +1659,8 @@ seregul.0103 = { # How to tackle the Mag?
 				every_vassal_or_below = {
 					limit = {
 						OR = {
-							culture != root
-							faith != root
+							culture != root.culture
+							faith != root.faith
 						}
 						highest_held_title_tier > tier_barony
 					}
@@ -1764,8 +1764,8 @@ seregul.0201 = { #Focus West
 				every_vassal_or_below = {
 					limit = {
 						OR = {
-							culture != root
-							faith != root
+							culture != root.culture
+							faith != root.faith
 						}
 						highest_held_title_tier > tier_barony
 					}
@@ -1799,8 +1799,8 @@ seregul.0201 = { #Focus West
 		every_vassal_or_below = {
 			limit = {
 				OR = {
-					culture != root
-					faith != root
+					culture != root.culture
+					faith != root.faith
 				}
 				highest_held_title_tier > tier_barony
 			}
@@ -1904,8 +1904,8 @@ seregul.0202 = { #Negotiate with Terilaen
 				every_vassal_or_below = {
 					limit = {
 						OR = {
-							culture != root
-							faith != root
+							culture != root.culture
+							faith != root.faith
 						}
 						highest_held_title_tier > tier_barony
 					}
