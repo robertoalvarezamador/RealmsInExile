@@ -385,22 +385,24 @@ seregul.0002 = { #The Fate of your wife
 	theme = bastardy
 	title = seregul.0002.t
 	desc = {
-		triggered_desc = {
-			trigger = {
-				OR = {
-					any_scheme = {
-						type = murder
-						scheme_target_character = character:lineofzuberi7
-					}
-					any_scheme = {
-						type = abduct
-						scheme_target_character = character:lineofzuberi7
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					OR = {
+						any_scheme = {
+							type = murder
+							scheme_target_character = character:lineofzuberi7
+						}
+						any_scheme = {
+							type = abduct
+							scheme_target_character = character:lineofzuberi7
+						}
 					}
 				}
+				desc = seregul.0002.desc
 			}
-			desc = seregul.0002.desc
+			desc = seregul.0002.desc.b
 		}
-		desc = seregul.0002.desc.b
 	}
 
 	left_portrait = {
@@ -2050,11 +2052,13 @@ seregul.0202 = { #Negotiate with Terilaen
 	theme = elven
 	title = seregul.0202.t
 	desc = {
-		triggered_desc = {
-			trigger = { has_character_flag = seregul_focusing_west }
-			desc = seregul.0202.desc.a
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_character_flag = seregul_focusing_west }
+				desc = seregul.0202.desc.a
+			}
+			desc = seregul.0202.desc.b
 		}
-		desc = seregul.0202.desc.b
 	}
 	
 	left_portrait = {
@@ -2300,11 +2304,13 @@ seregul.0254 = { # Seregul has lost Pél!
 	theme = war
 	title = seregul.0254.t
 	desc = {
-		triggered_desc = {
-			trigger = { highest_held_title_tier > tier_county }
-			desc = seregul.0254.desc.a
+		first_valid = {
+			triggered_desc = {
+				trigger = { highest_held_title_tier > tier_county }
+				desc = seregul.0254.desc.a
+			}
+			desc = seregul.0254.desc.b
 		}
-		desc = seregul.0254.desc.b
 	}
 	left_portrait = {
 		character = root
@@ -2745,11 +2751,13 @@ seregul.0305 = { # How to fight the SH?
 	theme = intrigue
 	title = seregul.0305.t
 	desc = {
-		triggered_desc = {
-			trigger = { root = character:lineofagathohin173 }
-			desc = seregul.0305.desc.a
+		first_valid = {
+			triggered_desc = {
+				trigger = { root = character:lineofagathohin173 }
+				desc = seregul.0305.desc.a
+			}
+			desc = seregul.0305.desc.b
 		}
-		desc = seregul.0305.desc.b
 	}
 	left_portrait = {
 		character = root
@@ -3859,20 +3867,22 @@ seregul.0412 = { # DOW on the Balan Lai
 	theme = war
 	title = seregul.0412.t
 	desc = {
-		triggered_desc = {
-			trigger = {
-				exists = title:e_thon_an_kharlokh
-				title:e_thon_an_kharlokh.holder ?= {
-					is_target_in_global_variable_list = {
-						name = unavailable_unique_decisions
-						target = flag:decision_murder_bellakar
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					exists = title:e_thon_an_kharlokh
+					title:e_thon_an_kharlokh.holder ?= {
+						is_target_in_global_variable_list = {
+							name = unavailable_unique_decisions
+							target = flag:decision_murder_bellakar
+						}
+						is_at_war = no
 					}
-					is_at_war = no
 				}
+				desc = seregul.0412.desc.a
 			}
-			desc = seregul.0412.desc.a
+			desc = seregul.0412.desc.b
 		}
-		desc = seregul.0412.desc.b
 	}
 	
 	left_portrait = {
@@ -4190,11 +4200,13 @@ seregul.0416 = { # Stormhost's demands
 	theme = war
 	title = seregul.0416.t
 	desc = {
-		triggered_desc = {
-			trigger = { exists = global_var:stormhost_helped }
-			desc = seregul.0416.desc.a
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = global_var:stormhost_helped }
+				desc = seregul.0416.desc.a
+			}
+			desc = seregul.0416.desc.b
 		}
-		desc = seregul.0416.desc.b
 	}
 	
 	left_portrait = {
