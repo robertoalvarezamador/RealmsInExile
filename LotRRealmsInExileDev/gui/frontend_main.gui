@@ -305,7 +305,7 @@ widget = {
 							vbox = {
 								spacing = 10
 								hbox = {
-									visible = "[And( POPSStatusIsLoggedIn, Not( POPStatusIsUserNameEmpty ) )]"
+									visible = "[And( StatusIsLoggedIn, Not( StatusIsUserNameEmpty ) )]"
 									spacing = 10
 
 									button_primary_big_realms = {
@@ -350,7 +350,7 @@ widget = {
 								}
 
 								hbox = {
-									visible = "[Or( Not( POPSStatusIsLoggedIn ), POPStatusIsUserNameEmpty )]"
+									visible = "[Or( Not( StatusIsLoggedIn ), StatusIsUserNameEmpty )]"
 									spacing = 10
 
 									button_primary_big_realms = {
