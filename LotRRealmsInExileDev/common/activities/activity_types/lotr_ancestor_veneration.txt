@@ -933,15 +933,17 @@ activity_ancestor_veneration = {
 		in_diplomatic_range = scope:host
 		lotr_can_be_activity_guest = yes
 	}
-
+	
 	host_intents = {
-		intents = { reduce_stress_intent }
+		intents = { reduce_stress_intent legitimacy_intent ancestor_veneration_study_hard_intent }
 		default = reduce_stress_intent
+		player_defaults = { reduce_stress_intent }
 	}
 
 	guest_intents = {
-		intents = { reduce_stress_intent }
+		intents = { reduce_stress_intent legitimacy_intent ancestor_veneration_study_hard_intent }
 		default = reduce_stress_intent
+		player_defaults = { reduce_stress_intent }
 	}
 	
 	travel_entourage_selection = {
