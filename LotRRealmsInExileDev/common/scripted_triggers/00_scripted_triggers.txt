@@ -602,30 +602,5 @@ has_different_clothing_gfx = {
 }
 
 current_date_is_start_date_trigger = {
-	OR = {
-		# AND = {
-		# 	game_start_date = 867.1.1
-		# 	current_date = 867.1.1
-		# }
-		# AND = {
-		# 	game_start_date = 1066.09.15
-		# 	current_date = 1066.09.15
-		# }
-		# AND = {
-		# 	game_start_date = 1178.10.1
-		# 	current_date = 1178.10.1
-		# }
-		AND = { #LOTR - WOTR
-			game_start_date = 7033.1.1
-			current_date = 7033.1.1
-		}
-		AND = { #LOTR - LW
-			game_start_date = 6787.1.1
-			current_date = 6787.1.1
-		}
-		AND = { # LOTR - ROA
-			game_start_date = 5382.5.1
-			current_date = 5382.5.1
-		}
-	}
+	has_global_variable = is_game_start_date
 }

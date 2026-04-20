@@ -788,7 +788,14 @@ offer_vassalization_interaction = {
 						character_is_realm_neighbor = scope:recipient
 					}
 				}
-				scope:recipient.capital_province = { squared_distance = { target = scope:actor.capital_province value < 200000 } }
+				scope:recipient = {
+					# landless ruler count as within realm
+					trigger_if = {
+						limit = { is_landed = no }
+						NOT = { capital_county.holder = { target_is_same_character_or_above = scope:actor } }
+					}
+					capital_province = { squared_distance = { target = scope:actor.capital_province value < 200000 } }
+				}
 			}
 			add = -250
 		}
@@ -800,7 +807,14 @@ offer_vassalization_interaction = {
 						character_is_realm_neighbor = scope:recipient
 					}
 				}
-				scope:recipient.capital_province = { squared_distance = { target = scope:actor.capital_province value >= 200000 } }
+				scope:recipient = {
+					# landless ruler count as within realm
+					trigger_if = {
+						limit = { is_landed = no }
+						NOT = { capital_county.holder = { target_is_same_character_or_above = scope:actor } }
+					}
+					capital_province = { squared_distance = { target = scope:actor.capital_province value >= 200000 } }
+				}
 			}
 			add = -500
 		}
@@ -1727,8 +1741,13 @@ offer_fealty_interaction = {
 					NOT = {
 						any_neighboring_top_liege_realm_owner = { this = scope:recipient }
 					}
+					# landless ruler count as within realm
+					trigger_if = {
+						limit = { is_landed = no }
+						NOT = { capital_county.holder = { target_is_same_character_or_above = scope:actor } }
+					}
+					capital_province = { squared_distance = { target = scope:recipient.capital_province value < 200000 } }
 				}
-				scope:actor.capital_province = { squared_distance = { target = scope:recipient.capital_province value < 200000 } }
 			}
 			add = -15
 		}
@@ -1739,14 +1758,13 @@ offer_fealty_interaction = {
 					NOT = {
 						any_neighboring_top_liege_realm_owner = { this = scope:recipient }
 					}
-				}
-				trigger_if = {
-					limit = {
-						exists = scope:recipient.suzerain
-						scope:recipient.suzerain != scope:actor
+					# landless ruler count as within realm
+					trigger_if = {
+						limit = { is_landed = no }
+						NOT = { capital_county.holder = { target_is_same_character_or_above = scope:actor } }
 					}
+					capital_province = { squared_distance = { target = scope:recipient.capital_province value >= 200000 } }
 				}
-				scope:actor.capital_province = { squared_distance = { target = scope:recipient.capital_province value >= 200000 } }
 			}
 			add = -25
 		}
@@ -2155,7 +2173,7 @@ force_vote_in_succession_election_interaction = {
 
 	extra_icon = "gfx/interface/icons/character_interactions/hook_icon.dds"
 
-	on_accept = { #TRIG COMPATCH
+	on_accept = {
 		scope:actor = {
 			send_interface_message = {
 				type = event_title_good
@@ -2442,7 +2460,7 @@ grant_independence_interaction = {
 
 	auto_accept = yes
 
-	on_accept = { #TRIG COMPATCH
+	on_accept = {
 		scope:actor = {
 			stress_impact = {
 				ambitious = medium_stress_impact_gain
@@ -2694,7 +2712,7 @@ expose_secret_interaction = {
 
 	desc = expose_secret_interaction_desc
 
-	is_shown = { # TRIG COMPATCH
+	is_shown = {
 		scope:recipient = {
 			any_secret = {
 				is_known_by = scope:actor

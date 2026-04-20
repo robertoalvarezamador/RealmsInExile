@@ -506,10 +506,11 @@ create_artifact_animal_hide_effect = {
 					NOT = { exists = scope:animal_hide_size }
 				}
 				save_scope_value_as = { name = animal_hide_size value = flag:big }
-				}
+			}
+			scope:owner = {
 				create_artifact = {	
 					name = artifact_animal_hide_big_name
-				creator = scope:creator
+					creator = scope:creator
 					description = placeholder
 					visuals = large_animal_hide
 					type = animal_hide_big
@@ -518,56 +519,59 @@ create_artifact_animal_hide_effect = {
 					quality = scope:quality
 					save_scope_as = newly_created_artifact
 				}
-			scope:newly_created_artifact = {
-				# Set grandeur
-				add_scaled_artifact_modifier_grandeur_big_effect = yes
-				# Set prestige
-				add_scaled_artifact_modifier_prestige_effect = yes
-			}
-			}
-			else = {
+				scope:newly_created_artifact = {
+					# Set grandeur
+					add_scaled_artifact_modifier_grandeur_big_effect = yes
+					# Set prestige
+					add_scaled_artifact_modifier_prestige_effect = yes
+				}	
+			}				
+		}
+		else = {
 			if = {
 				limit = {
 					NOT = { exists = scope:animal_hide_size }
 				}
 				save_scope_value_as = { name = animal_hide_size value = flag:small }
 			}
-				create_artifact = {	
-				name = artifact_small_hide_name
-				creator = scope:creator
+			scope:owner = {
+				create_artifact = {
+					name = artifact_small_hide_name
+					creator = scope:creator
 					description = placeholder
-				visuals = small_animal_hide
-				type = animal_hide
+					visuals = small_animal_hide
+					type = animal_hide
 					modifier = artifact_placeholder_modifier
 					wealth = scope:wealth
 					quality = scope:quality
 					save_scope_as = newly_created_artifact
 				}
-			scope:newly_created_artifact = {
-				if = {
-					limit = {
-						has_artifact_feature = animal_hide_type_cat
-						exists = scope:owner.var:story_cycle_cat_name
+				scope:newly_created_artifact = {
+					if = {
+						limit = {
+							has_artifact_feature = animal_hide_type_cat
+							exists = scope:owner.var:story_cycle_cat_name
+						}
+						set_variable = {
+							name = pet_name
+							value = scope:owner.var:story_cycle_cat_name
+						}
 					}
-					set_variable = {
-						name = pet_name
-						value = scope:owner.var:story_cycle_cat_name
+					else_if = {
+						limit = {
+							has_artifact_feature = animal_hide_type_dog
+							exists = scope:owner.var:story_cycle_dog_name
+						}
+						set_variable = {
+							name = pet_name
+							value = scope:owner.var:story_cycle_dog_name
+						}
 					}
+					# Set grandeur
+					add_scaled_artifact_modifier_grandeur_small_effect = yes
+					# Set prestige
+					add_scaled_artifact_modifier_minor_prestige_effect = yes
 				}
-				else_if = {
-					limit = {
-						has_artifact_feature = animal_hide_type_dog
-						exists = scope:owner.var:story_cycle_dog_name
-					}
-					set_variable = {
-						name = pet_name
-						value = scope:owner.var:story_cycle_dog_name
-					}
-				}
-				# Set grandeur
-				add_scaled_artifact_modifier_grandeur_small_effect = yes
-				# Set prestige
-				add_scaled_artifact_modifier_minor_prestige_effect = yes
 			}
 		}
 		scope:newly_created_artifact = {
@@ -626,7 +630,7 @@ create_artifact_animal_hide_effect = {
 				}
 			}
 			else_if = {
-				limit = { artifact_type = animal_hide_big }
+				limit = { artifact_slot_type = animal_hide_big }
 				set_artifact_name = artifact_animal_hide_big_name
 			}
 			else = { set_artifact_name = artifact_small_hide_name }
@@ -909,10 +913,11 @@ create_artifact_animal_trinket_effect = {
 						scope:owner.var:animal_type ?= flag:tiger
 						scope:owner.var:animal_type ?= flag:wolf
 						scope:owner.var:animal_type ?= flag:lynx
-						scope:owner.var:animal_type ?= flag:warg
-						scope:owner.var:animal_type ?= flag:caragor
+						scope:owner.var:animal_type ?= flag:wolf
 						scope:owner.var:animal_type ?= flag:dog
 						scope:owner.var:animal_type ?= flag:hyena
+						scope:owner.var:animal_type ?= flag:warg #LotR
+						scope:owner.var:animal_type ?= flag:caragor #LotR
 					}
 				}
 				create_artifact = {	
@@ -3480,6 +3485,18 @@ get_book_content_quality_effect = {
 						}
 						add = 60
 					}
+					else_if = {
+						limit = {
+							has_trait = education_martial_4
+						}
+						add = 80
+					}
+					else_if = {
+						limit = {
+							has_trait = education_martial_5
+						}
+						add = 100
+					}
 				}
 			}
 			else_if = {
@@ -3511,6 +3528,18 @@ get_book_content_quality_effect = {
 						}
 						add = 60
 					}
+					else_if = {
+						limit = {
+							has_trait = education_diplomacy_4
+						}
+						add = 80
+					}
+					else_if = {
+						limit = {
+							has_trait = education_diplomacy_5
+						}
+						add = 100
+					}
 				}
 			}
 			else_if = {
@@ -3541,6 +3570,18 @@ get_book_content_quality_effect = {
 							has_trait = education_stewardship_3
 						}
 						add = 60
+					}
+					else_if = {
+						limit = {
+							has_trait = education_stewardship_4
+						}
+						add = 80
+					}
+					else_if = {
+						limit = {
+							has_trait = education_stewardship_5
+						}
+						add = 100
 					}
 				}
 			}
@@ -3576,6 +3617,18 @@ get_book_content_quality_effect = {
 						}
 						add = 60
 					}
+					else_if = {
+						limit = {
+							has_trait = education_intrigue_4
+						}
+						add = 80
+					}
+					else_if = {
+						limit = {
+							has_trait = education_intrigue_5
+						}
+						add = 100
+					}
 				}
 			}
 			else_if = {
@@ -3606,6 +3659,18 @@ get_book_content_quality_effect = {
 							has_trait = education_learning_3
 						}
 						add = 60
+					}
+					else_if = {
+						limit = {
+							has_trait = education_learning_4
+						}
+						add = 80
+					}
+					else_if = {
+						limit = {
+							has_trait = education_learning_5
+						}
+						add = 100
 					}
 				}
 			}
@@ -4304,19 +4369,19 @@ create_artifact_book_effect = {
 						AND = {
 							has_artifact_feature = book_subject_cannibal
 							NOT = {
-								trait_is_criminal_in_faith_trigger = { TRAIT = cannibal FAITH = scope:owner.faith GENDER_CHARACTER = scope:owner }
+								trait_is_criminal_in_faith_trigger = { TRAIT = trait:cannibal FAITH = scope:owner.faith GENDER_CHARACTER = scope:owner }
 							}
 						}
 						AND = {
 							has_artifact_feature = book_subject_witch
 							NOT = {
-								trait_is_criminal_in_faith_trigger = { TRAIT = witch FAITH = scope:owner.faith GENDER_CHARACTER = scope:owner }
+								trait_is_criminal_in_faith_trigger = { TRAIT = trait:witch FAITH = scope:owner.faith GENDER_CHARACTER = scope:owner }
 							}
 						}
 						AND = {
 							has_artifact_feature = book_subject_deviant
 							NOT = {
-								trait_is_criminal_in_faith_trigger = { TRAIT = deviant FAITH = scope:owner.faith GENDER_CHARACTER = scope:owner }
+								trait_is_criminal_in_faith_trigger = { TRAIT = trait:deviant FAITH = scope:owner.faith GENDER_CHARACTER = scope:owner }
 							}
 						}
 
@@ -4495,15 +4560,15 @@ create_artifact_book_effect = {
 						OR = {
 							scope:topic = flag:curse_sorcery
 							scope:topic = flag:poisons
-							scope:topic = flag:tedjin
-							scope:topic = flag:castamir
+							scope:topic = flag:tedjin #LotR
+							scope:topic = flag:castamir #LotR
 						}
 					}
 					trigger_else = {
 						OR = {
 							has_artifact_feature = book_topic_witch_curse_sorcery
 							has_artifact_feature = book_topic_intrigue_poisons
-							has_artifact_feature = book_topic_castamir
+							has_artifact_feature = book_topic_castamir #LotR
 						}
 					}
 				}
@@ -4543,18 +4608,18 @@ create_artifact_book_effect = {
 						OR = {
 							scope:topic = flag:love_sorcery
 							scope:topic = flag:seduction
-							scope:topic = flag:kinslaying
-							scope:topic = flag:akallabeth
-							scope:topic = flag:arnor
+							scope:topic = flag:kinslaying #LotR
+							scope:topic = flag:akallabeth #LotR
+							scope:topic = flag:arnor #LotR
 						}
 					}
 					trigger_else = {
 						OR = {
 							has_artifact_feature = book_topic_witch_love_sorcery
 							has_artifact_feature = book_topic_intrigue_seduction
-							has_artifact_feature = book_topic_kinslaying
-							has_artifact_feature = book_topic_akallabeth
-							has_artifact_feature = book_topic_arnor
+							has_artifact_feature = book_topic_kinslaying #LotR
+							has_artifact_feature = book_topic_akallabeth #LotR
+							has_artifact_feature = book_topic_arnor #LotR
 						}
 					}
 				}
@@ -4824,19 +4889,19 @@ create_artifact_book_effect = {
 							exists = scope:topic
 						}
 						scope:topic = flag:poetry
-						scope:topic = flag:sundering_elves
-						scope:topic = flag:last_alliance
-						scope:topic = flag:debt_elendil
-						scope:topic = flag:beruthiel
-						scope:topic = flag:arud_tumakveh
+						scope:topic = flag:sundering_elves #LotR
+						scope:topic = flag:last_alliance #LotR
+						scope:topic = flag:debt_elendil #LotR
+						scope:topic = flag:beruthiel #LotR
+						scope:topic = flag:arud_tumakveh #LotR
 					}
 					trigger_else = {
 						has_artifact_feature = book_topic_diplomacy_poetry
-						has_artifact_feature = book_topic_sundering_elves
-						has_artifact_feature = book_topic_last_alliance
-						has_artifact_feature = book_topic_debt_elendil
-						has_artifact_feature = book_topic_beruthiel
-						has_artifact_feature = book_topic_arud_tumakveh
+						has_artifact_feature = book_topic_sundering_elves #LotR
+						has_artifact_feature = book_topic_last_alliance #LotR
+						has_artifact_feature = book_topic_debt_elendil #LotR
+						has_artifact_feature = book_topic_beruthiel #LotR
+						has_artifact_feature = book_topic_arud_tumakveh #LotR
 					}
 				}
 				if = {
@@ -5028,7 +5093,7 @@ create_artifact_book_effect = {
 						OR = {
 							has_artifact_feature = book_topic_diplomacy_dynasty
 							has_artifact_feature = book_topic_diplomacy_dynasty_big
-							has_artifact_feature = book_topic_thani_hazad
+							has_artifact_feature = book_topic_thani_hazad #LotR
 						}
 					}
 				}
@@ -5169,22 +5234,22 @@ create_artifact_book_effect = {
 						}
 						OR = {
 							scope:topic = flag:military
-							scope:topic = flag:tedjin
-							scope:topic = flag:angband
-							scope:topic = flag:hurin
-							scope:topic = flag:storm_king
-							scope:topic = flag:eorl
-							scope:topic = flag:minastir
+							scope:topic = flag:tedjin #LotR
+							scope:topic = flag:angband #LotR
+							scope:topic = flag:hurin #LotR
+							scope:topic = flag:storm_king #LotR
+							scope:topic = flag:eorl #LotR
+							scope:topic = flag:minastir #LotR
 						}
 					}
 					trigger_else = {
 						has_artifact_feature = book_topic_martial_military
-						has_artifact_feature = book_topic_tedjin
-						has_artifact_feature = book_topic_angband
-						has_artifact_feature = book_topic_hurin
-						has_artifact_feature = book_topic_storm_king
-						has_artifact_feature = book_topic_eorl
-						has_artifact_feature = book_topic_minastir
+						has_artifact_feature = book_topic_tedjin #LotR
+						has_artifact_feature = book_topic_angband #LotR
+						has_artifact_feature = book_topic_hurin #LotR
+						has_artifact_feature = book_topic_storm_king #LotR
+						has_artifact_feature = book_topic_eorl #LotR
+						has_artifact_feature = book_topic_minastir #LotR
 					}
 				}
 				if = {
@@ -5246,10 +5311,10 @@ create_artifact_book_effect = {
 						OR = {
 							scope:topic = flag:science
 							#scope:topic = flag:aristotle
-							scope:topic = flag:luthien
-							scope:topic = flag:eregion
-							scope:topic = flag:numenor
-							scope:topic = flag:kinstrife
+							scope:topic = flag:luthien #LotR
+							scope:topic = flag:eregion #LotR
+							scope:topic = flag:numenor #LotR
+							scope:topic = flag:kinstrife #LotR
 						}
 					}
 					trigger_else = {
@@ -5259,10 +5324,10 @@ create_artifact_book_effect = {
 							#has_artifact_feature = book_topic_learning_aristotle
 							has_artifact_feature = book_topic_learning_metaphysical_conundrums
 							has_artifact_feature = book_topic_learning_tome_collections
-							has_artifact_feature = book_topic_luthien
-							has_artifact_feature = book_topic_eregion
-							has_artifact_feature = book_topic_numenor
-							has_artifact_feature = book_topic_kinstrife
+							has_artifact_feature = book_topic_luthien #LotR
+							has_artifact_feature = book_topic_eregion #LotR
+							has_artifact_feature = book_topic_numenor #LotR
+							has_artifact_feature = book_topic_kinstrife #LotR
 						}
 					}
 				}
@@ -5343,7 +5408,7 @@ create_artifact_book_effect = {
 						}
 						OR = {
 							scope:topic = flag:religious
-							scope:topic = flag:ainulindale
+							scope:topic = flag:ainulindale #LotR
 							scope:topic = flag:prayers
 							#scope:topic = flag:golden_legend
 							#scope:topic = flag:hours
@@ -5354,7 +5419,7 @@ create_artifact_book_effect = {
 							has_artifact_feature = book_topic_learning_religious
 							has_artifact_feature = book_topic_learning_religious_big
 							has_artifact_feature = book_topic_learning_prayers
-							has_artifact_feature = book_topic_learning_ainulindale
+							has_artifact_feature = book_topic_learning_ainulindale #LotR
 							#has_artifact_feature = book_topic_learning_hours #LotR
 							#has_artifact_feature = book_topic_learning_golden_legend #LotR
 							has_artifact_feature = book_topic_learning_theological_treaties
@@ -5394,16 +5459,16 @@ create_artifact_book_effect = {
 			 				exists = scope:topic
 			 			}
 			 			OR = {
-			 				scope:topic = flag:leithian
-			 				scope:topic = flag:narn
-							scope:topic = flag:gondolin
+			 				scope:topic = flag:leithian #LotR
+			 				scope:topic = flag:narn #LotR
+							scope:topic = flag:gondolin #LotR
 			 			}
 			 		}
 			 		trigger_else = {
 			 			OR = {
-			 				has_artifact_feature = book_topic_learning_leithian
-			 				has_artifact_feature = book_topic_learning_narn
-							has_artifact_feature = book_topic_learning_gondolin
+			 				has_artifact_feature = book_topic_learning_leithian #LotR
+			 				has_artifact_feature = book_topic_learning_narn #LotR
+							has_artifact_feature = book_topic_learning_gondolin #LotR
 			 			}
 			 		}
 			 	}
@@ -5707,19 +5772,19 @@ create_artifact_book_effect = {
 						}
 						OR = {
 							scope:topic = flag:gold
-							scope:topic = flag:fall_gondolin
-							scope:topic = flag:bellakar
-							scope:topic = flag:disquiet_noldor
-							scope:topic = flag:umbar
+							scope:topic = flag:fall_gondolin #LotR
+							scope:topic = flag:bellakar #LotR
+							scope:topic = flag:disquiet_noldor #LotR
+							scope:topic = flag:umbar #LotR
 						}
 					}
 					trigger_else = {
 						OR = {
 							has_artifact_feature = book_topic_alchemy_gold
-							has_artifact_feature = book_topic_fall_gondolin
-							has_artifact_feature = book_topic_bellakar
-							has_artifact_feature = book_topic_disquiet_noldor
-							has_artifact_feature = book_topic_umbar
+							has_artifact_feature = book_topic_fall_gondolin #LotR
+							has_artifact_feature = book_topic_bellakar #LotR
+							has_artifact_feature = book_topic_disquiet_noldor #LotR
+							has_artifact_feature = book_topic_umbar #LotR
 						}
 					}
 				}
@@ -6273,7 +6338,7 @@ create_artifact_book_effect = {
 				}
 				if = { #We give a bigger boost here if it's illegal since they get nothing else
 					limit = {
-						trait_is_criminal_in_faith_trigger = { TRAIT = cannibal FAITH = root.faith GENDER_CHARACTER = root }
+						trait_is_criminal_in_faith_trigger = { TRAIT = trait:cannibal FAITH = root.faith GENDER_CHARACTER = root }
 					}
 					add_artifact_modifier = artifact_dread_baseline_add_2_modifier
 					add_artifact_modifier = artifact_vassal_opinion_penalty_1_modifier
@@ -6305,7 +6370,7 @@ create_artifact_book_effect = {
 				}
 				if = { #We give a bigger boost here if it's illegal since they get nothing else
 					limit = {
-						trait_is_criminal_in_faith_trigger = { TRAIT = witch FAITH = root.faith GENDER_CHARACTER = root }
+						trait_is_criminal_in_faith_trigger = { TRAIT = trait:witch FAITH = root.faith GENDER_CHARACTER = root }
 					}
 					add_artifact_modifier = artifact_dread_gain_mult_2_modifier
 					add_artifact_modifier = artifact_monthly_learning_lifestyle_xp_2_modifier
@@ -6321,7 +6386,7 @@ create_artifact_book_effect = {
 				}
 				if = { #We give a bigger boost here if it's illegal since they get nothing else
 					limit = {
-						trait_is_criminal_in_faith_trigger = { TRAIT = deviant FAITH = root.faith GENDER_CHARACTER = root }
+						trait_is_criminal_in_faith_trigger = { TRAIT = trait:deviant FAITH = root.faith GENDER_CHARACTER = root }
 					}
 					add_artifact_modifier = artifact_vassal_opinion_penalty_1_modifier
 					add_artifact_modifier = artifact_stress_gain_2_modifier

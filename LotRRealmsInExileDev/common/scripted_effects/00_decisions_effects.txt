@@ -221,11 +221,42 @@ accept_cannibalism_decision_effect = {
 }
 
 found_university_decision_event_effect = {
-	#nothing
+	if = {
+		limit = {
+			OR = {
+				has_bad_nickname = yes
+				has_any_nickname = no
+			}
+		}
+		give_nickname = nick_the_scholar
+	}
+
+	hidden_effect = {
+		#Event that gives you highly skilled courtier
+		trigger_event = {
+			id = major_decisions.2011
+			days = { 50 365 }
+		}
+	}
 }
 
 found_university_decision_effect = {
-	#nothing
+	found_university_decision_event_effect = yes
+
+	if = {
+		limit = {
+			NOT = { has_variable = university }
+		}
+		show_as_tooltip = {
+			every_held_title = {
+				custom = decision_found_university_custom
+				title_tier = barony
+				title_capital_county.title_province = {
+					add_special_building_slot = generic_university
+				}
+			}
+		}
+	}
 }
 
 lunatic_building_decision_effect = {
@@ -267,7 +298,7 @@ found_witch_coven_decision_effects = {
 convert_whole_realm_to_feudalism_effect = {
 	#TOOLTIP INFO
 	#PLAYER EFFECTS
-
+	
 	hidden_effect = {
 		## Spawn holdings in tribal counties
 		
@@ -297,6 +328,16 @@ convert_whole_realm_to_feudalism_effect = {
 					}
 				}
 				set_holding_type = church_holding
+			}
+			hidden_effect = {
+				if = {
+					limit = { has_county_modifier = mpo_siberian_permafrost_modifier }
+					remove_county_modifier = mpo_siberian_permafrost_modifier
+				}
+				else_if = {
+					limit = { has_county_modifier = mpo_siberian_permafrost_modifier_bad }
+					remove_county_modifier = mpo_siberian_permafrost_modifier_bad
+				}
 			}
 		}
 		
@@ -371,6 +412,16 @@ convert_whole_realm_to_feudalism_effect = {
 						}
 					}
 					set_holding_type = city_holding
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = { has_county_modifier = mpo_siberian_permafrost_modifier }
+					remove_county_modifier = mpo_siberian_permafrost_modifier
+				}
+				else_if = {
+					limit = { has_county_modifier = mpo_siberian_permafrost_modifier_bad }
+					remove_county_modifier = mpo_siberian_permafrost_modifier_bad
 				}
 			}
 		}
@@ -448,6 +499,16 @@ convert_whole_realm_to_feudalism_effect = {
 					set_holding_type = church_holding
 				}
 			}
+			hidden_effect = {
+				if = {
+					limit = { has_county_modifier = mpo_siberian_permafrost_modifier }
+					remove_county_modifier = mpo_siberian_permafrost_modifier
+				}
+				else_if = {
+					limit = { has_county_modifier = mpo_siberian_permafrost_modifier_bad }
+					remove_county_modifier = mpo_siberian_permafrost_modifier_bad
+				}
+			}
 		}
 
 		##Sort out new buildings for liege and all vassals
@@ -465,7 +526,6 @@ convert_whole_realm_to_feudalism_effect = {
 					NOT = { is_in_list = feudal_conversion }
 				}
 				add_to_list = feudal_conversion
-
 			}
 		}
 		every_in_list = {
@@ -488,11 +548,39 @@ convert_whole_realm_to_feudalism_effect = {
 			}
 			remove_variable = tribal_to_feudal_building_level
 			remove_from_list = feudal_conversion
+			hidden_effect = {
+				county = {
+					if = {
+						limit = { has_county_modifier = mpo_siberian_permafrost_modifier }
+						remove_county_modifier = mpo_siberian_permafrost_modifier
+					}
+					else_if = {
+						limit = { has_county_modifier = mpo_siberian_permafrost_modifier_bad }
+						remove_county_modifier = mpo_siberian_permafrost_modifier_bad
+					}
+				}
+			}
 		}
 	}
 	
+	 #LotR - Liege is elven? Convert to feudal and ensure levy law is correct!
+	if = { #LotR
+		limit = {
+			top_liege != this
+			liege = { 
+				OR = {
+					government_has_flag = government_is_elven
+				}
+			}
+		}
+		change_government = feudal_government
+		vassal_contract_set_obligation_level = {
+			type = feudal_government_levies
+			level = feudal_levies_exempt
+		}
+	}
 	##Liege has Soryo? Convert to Soryo!
-	if = {
+	else_if = {
 		limit = {
 			has_tgp_dlc_trigger = yes
 			top_liege != this
@@ -516,14 +604,15 @@ convert_whole_realm_to_feudalism_effect = {
 		}
 	}
 	##Liege has clan? Convert to clan!
-	if = {
+	else_if = {
 		limit = {
 			top_liege != this
 			OR = {
 				liege = { government_has_flag = government_is_clan }
 				AND = {
 					liege = { government_has_flag = government_is_tribal }
-					ep3_is_clan_inclined_trigger = yes
+					#religion = religion:islam_religion #LotR
+					ep3_is_clan_inclined_trigger = yes #LotR
 				}
 			}
 		}
@@ -537,29 +626,11 @@ convert_whole_realm_to_feudalism_effect = {
 				liege = { government_has_flag = government_is_feudal }
 				AND = {
 					liege = { government_has_flag = government_is_tribal }
-					NOT = {
-						ep3_is_clan_inclined_trigger = yes
-					}
+					NOT = { religion = religion:islam_religion }
 				}
 			}
 		}
 		change_government = feudal_government
-	}
-	##Liege is elven? Convert to feudal and ensure levy law is correct! #LotR
-	else_if = {
-		limit = {
-			top_liege != this
-			liege = { 
-				OR = {
-					government_has_flag = government_is_elven
-				}
-			}
-		}
-		change_government = feudal_government
-		vassal_contract_set_obligation_level = {
-			type = feudal_government_levies
-			level = feudal_levies_exempt
-		}
 	}
 	##You're an independent Japanese Heritage Character? Convert to Soryo!
 	else_if = {
@@ -569,6 +640,7 @@ convert_whole_realm_to_feudalism_effect = {
 			culture.culture_head ?= { government_is_japanese_trigger = yes }
 			always = no # LOTR TODO
 		}
+		add_character_flag = can_become_japanese_feudal # Used in the can_get_government of japan_feudal_government
 		change_government = japan_feudal_government
 		if = {
 			limit = {
@@ -589,8 +661,9 @@ convert_whole_realm_to_feudalism_effect = {
 	##You're an independent Apysaic or Talathrim? Convert to clan!
 	else_if = {
 		limit = {
-			is_independent_ruler = yes
-			ep3_is_clan_inclined_trigger = yes
+			top_liege = this
+			#faith = { religion_tag = islam_religion } #LotR
+			ep3_is_clan_inclined_trigger = yes #LotR
 		}
 		change_government = clan_government
 	}
@@ -602,6 +675,17 @@ convert_whole_realm_to_feudalism_effect = {
 		}
 		##General
 		custom_tooltip = all_holding_will_change
+		if = {
+			limit = {
+				any_sub_realm_county = {
+					OR = {
+						has_county_modifier = mpo_siberian_permafrost_modifier
+						has_county_modifier = mpo_siberian_permafrost_modifier_bad
+					}
+				}
+			}
+			custom_tooltip = all_permafrost_will_clear
+		}
 		##Liege has clan? Convert to clan!
 		if = {
 			limit = {
@@ -622,7 +706,8 @@ convert_whole_realm_to_feudalism_effect = {
 		if = { #LotR
 			limit = {
 				top_liege = this
-				ep3_is_clan_inclined_trigger = yes
+				#ep3_is_clan_inclined_trigger = yes #LotR
+				#faith = { religion_tag = islam_religion } #LotR
 			}
 			custom_tooltip = clan_vassals_will_convert
 		}
@@ -667,6 +752,7 @@ convert_whole_realm_to_feudalism_effect = {
 			}
 			every_vassal_or_below = {
 				limit = { government_has_flag = government_is_tribal }
+				add_character_flag = can_become_japanese_feudal # Used in the can_get_government of japan_feudal_government
 				change_government = japan_feudal_government
 				if = {
 					limit = {
@@ -1332,11 +1418,11 @@ learn_language_linguist_effect = {
 			limit = {
 				NOT = { knows_language_of_culture = $LINGUIST$.culture }
 			}
-	    	start_scheme = {
+			start_scheme = {
 				type = learn_language
 				target_character = $LINGUIST$
 			}
-	    }
+		}
 	}
 }
 
@@ -1459,6 +1545,27 @@ linguist_random_realm_effect = {
 	}
 }
 
+isolate_single_character_effect = {
+	add_character_flag = {
+		flag = blocked_from_leaving
+		years = 5
+	}
+	add_character_modifier = {
+		modifier = isolating_modifier
+		years = 5
+	}
+	if = {
+		limit = { exists = involved_activity }
+		if = {
+			limit = { involved_activity.activity_host = root }
+			invalidate_activity = involved_activity
+		}
+		else = {
+			remove_from_activity = involved_activity
+		}
+	}
+}
+
 isolate_family_decision_effect = {
 	show_as_tooltip = {
 		every_close_family_member = {
@@ -1475,8 +1582,21 @@ isolate_family_decision_effect = {
 			modifier = isolating_modifier
 			years = 5
 		}
+		if = {
+			limit = { exists = involved_activity }
+			if = {
+				limit = { involved_activity.activity_host = root }
+				invalidate_activity = involved_activity
+			}
+			else = {
+				remove_from_activity = involved_activity
+			}
+		}
 	}
-	custom_tooltip = travelling_will_break_isolation_tt
+	if = {
+		limit = { NOT = { exists = current_travel_plan } }
+		custom_tooltip = travelling_will_break_isolation_tt
+	}
 	hidden_effect = {
 		every_close_family_member = {
 			custom = every_close_family_member_at_court
@@ -1489,14 +1609,7 @@ isolate_family_decision_effect = {
 					target = prev
 				}
 			}
-			add_character_flag = {
-				flag = blocked_from_leaving
-				years = 5
-			}
-			add_character_modifier = {
-				modifier = isolating_modifier
-				years = 5
-			}
+			isolate_single_character_effect = yes
 		}
 		every_consort = {
 			limit = {
@@ -1508,19 +1621,9 @@ isolate_family_decision_effect = {
 					target = prev
 				}
 			}
-			add_character_flag = {
-				flag = blocked_from_leaving
-				years = 5
-			}
-			add_character_modifier = {
-				modifier = isolating_modifier
-				years = 5
-			}
+			isolate_single_character_effect = yes
 		}
-		add_character_modifier = {
-			modifier = isolating_modifier
-			years = 5
-		}
+		isolate_single_character_effect = yes
 		set_variable = {
 			name = isolating_cooldown_var
 			years = 1
@@ -1587,12 +1690,12 @@ flagellation_decision_effect = {
 	#Be kind to the AI
 	if = {
 		limit = { is_ai = yes }
-		random_list = { 
-			75 = { 
-				#No increase 
+		random_list = {
+			75 = {
+				#No increase
 			}
-			25 = { 
-				increase_wounds_effect = { REASON = whipping } 
+			25 = {
+				increase_wounds_effect = { REASON = whipping }
 			}
 		}
 	}
@@ -1612,4 +1715,15 @@ flagellation_decision_effect = {
 		}
 	}
 
+}
+restore_carthage_scripted_effect = {
+
+}
+
+#################################################
+	##Create Cossack Kingdom Decision Effect##
+	## By: Björn S
+#################################################
+
+create_cossack_scripted_effect = {
 }

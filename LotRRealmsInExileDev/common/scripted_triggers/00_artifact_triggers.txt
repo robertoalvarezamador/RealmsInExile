@@ -25,6 +25,90 @@ artifact_value_trigger = {
 		artifact_high_rarity_trigger = yes
 	}
 }
+artifact_is_worthy_to_improve_trigger = {
+	NOR = {
+		has_variable = ai_to_ai_destroy_in_sieges
+		has_variable = unwanted_artifact
+		has_variable = cursed_artifact
+		has_variable = 1025_treasure_map
+	}
+}
+artifact_can_be_gift_base_trigger = {
+	NOR = {
+		has_variable = ai_to_ai_destroy_in_sieges
+		has_variable = unwanted_artifact
+		has_variable = cursed_artifact
+		has_variable = 1025_treasure_map
+		has_variable = ungiftable
+		has_variable = is_tribute_mission_artifact
+		has_variable = artifact_prevent_transfer # not enforced in all script but make life easier for modders.
+	}
+}
+# e.g. a formal tribute gift 
+artifact_can_be_gift_advance_trigger = {
+	artifact_can_be_gift_base_trigger = yes
+	NOR = {
+		has_variable = banner_dynasty
+		has_variable = banner_house
+		has_variable = bunga_mas_created_by
+		var:artifact_succession_title ?= { is_title_created = yes }
+	}
+}
+
+artifact_can_be_gift_to_trigger = {
+	artifact_can_be_gift_base_trigger = yes
+	trigger_if = {
+		limit = {
+			NOT = { $RECIPIENT$ = { has_artifact_claim = prev } }
+		}
+		trigger_if = {
+			limit = {
+				has_variable = banner_dynasty
+			}
+			$RECIPIENT$.dynasty ?= var:banner_dynasty
+			artifact_owner = {
+				# it make no sense giving your own banner to other member if you are dynast
+				NAND = {
+					var:banner_dynasty.dynast ?= this
+					has_royal_court = yes
+				}
+			}
+		}
+		trigger_if = {
+			limit = {
+				has_variable = banner_house
+			}
+			$RECIPIENT$.house ?= var:banner_house
+			artifact_owner = {
+				# it make no sense giving your own banner to other member if you are dynast
+				NAND = {
+					var:banner_house.house_head ?= this
+					has_royal_court = yes
+				}
+			}
+		}
+		trigger_if = {
+			limit = {
+				has_variable = relic_religion
+			}
+			# make no sense gifting relic to heathen, but sending heathen stuff to others are acceptable
+			OR = {
+				artifact_owner.religion != var:relic_religion
+				$RECIPIENT$.religion = var:relic_religion
+			}
+		}
+		trigger_if = {
+			limit = {
+				var:artifact_succession_title ?= { is_title_created = yes }
+			}
+			# either its title destroyed, or recipient is rightfully owner, or you are not the title's holder
+			OR = {
+				var:artifact_succession_title.holder = $RECIPIENT$
+				var:artifact_succession_title.holder != artifact_owner
+			}
+		}
+	}
+}
 
 artifact_region_trigger = {
 	trigger_if = {
@@ -132,10 +216,10 @@ artifact_needs_pattern_trigger = {
 		has_artifact_feature = box_decoration_carved
 
 		# Bowl
-		artifact_type = bowl
+		artifact_slot_type = bowl
 
 		# Plate
-		artifact_type = plate
+		artifact_slot_type = plate
 	}
 }
 
@@ -178,8 +262,8 @@ artifact_needs_material_wire_trigger = {
 		has_artifact_feature = ring_adornment_runes
 
 		# Necklace
-		artifact_type = necklace
-		artifact_type = necklace_pedestal
+		artifact_slot_type = necklace
+		artifact_slot_type = necklace_pedestal
 	}
 }
 
@@ -205,8 +289,8 @@ artifact_needs_material_gem_trigger = {
 		has_artifact_feature = book_decoration_gems
 		has_artifact_feature = book_decoration_gems_and_clasp
 
-		artifact_type = necklace
-		artifact_type = necklace_pedestal
+		artifact_slot_type = necklace
+		artifact_slot_type = necklace_pedestal
 	}
 }
 
@@ -582,7 +666,7 @@ portrait_should_wield_axe_trigger = {
 			any_equipped_character_artifact = { artifact_slot_type = primary_armament }
 			NOT = { has_variable = temporary_signature_weapon }
 		}
-		any_equipped_character_artifact = { artifact_type = axe }
+		any_equipped_character_artifact = { artifact_slot_type = axe }
 	}
 	trigger_else = {
 		has_variable = signature_weapon
@@ -595,7 +679,7 @@ portrait_should_wield_hammer_trigger = {
 			any_equipped_character_artifact = { artifact_slot_type = primary_armament }
 			NOT = { has_variable = temporary_signature_weapon }
 		}
-		any_equipped_character_artifact = { artifact_type = hammer }
+		any_equipped_character_artifact = { artifact_slot_type = hammer }
 	}
 	trigger_else = {
 		has_variable = signature_weapon
@@ -608,7 +692,7 @@ portrait_should_wield_longaxe_trigger = {
 			any_equipped_character_artifact = { artifact_slot_type = primary_armament }
 			NOT = { has_variable = temporary_signature_weapon }
 		}
-		any_equipped_character_artifact = { artifact_type = longaxe }
+		any_equipped_character_artifact = { artifact_slot_type = longaxe }
 	}
 	trigger_else = {
 		has_variable = signature_weapon
@@ -621,7 +705,7 @@ portrait_should_wield_mace_trigger = {
 			any_equipped_character_artifact = { artifact_slot_type = primary_armament }
 			NOT = { has_variable = temporary_signature_weapon }
 		}
-		any_equipped_character_artifact = { artifact_type = mace }
+		any_equipped_character_artifact = { artifact_slot_type = mace }
 	}
 	trigger_else = {
 		has_variable = signature_weapon
@@ -634,7 +718,7 @@ portrait_should_wield_spear_trigger = {
 			any_equipped_character_artifact = { artifact_slot_type = primary_armament }
 			NOT = { has_variable = temporary_signature_weapon }
 		}
-		any_equipped_character_artifact = { artifact_type = spear }
+		any_equipped_character_artifact = { artifact_slot_type = spear }
 	}
 	trigger_else = {
 		has_variable = signature_weapon
@@ -647,7 +731,7 @@ portrait_should_wield_dagger_trigger = {
 			any_equipped_character_artifact = { artifact_slot_type = primary_armament }
 			NOT = { has_variable = temporary_signature_weapon }
 		}
-		any_equipped_character_artifact = { artifact_type = dagger }
+		any_equipped_character_artifact = { artifact_slot_type = dagger }
 	}
 	trigger_else = {
 		has_variable = signature_weapon
@@ -660,7 +744,7 @@ portrait_should_wield_sword_trigger = {
 			any_equipped_character_artifact = { artifact_slot_type = primary_armament }
 			NOT = { has_variable = temporary_signature_weapon }
 		}
-		any_equipped_character_artifact = { artifact_type = sword }
+		any_equipped_character_artifact = { artifact_slot_type = sword }
 	}
 	trigger_else = {
 		has_variable = signature_weapon
@@ -1282,7 +1366,7 @@ artifact_feature_pattern_wolf_trigger = {
 	trigger_if = {
 		limit = {
 			exists = scope:newly_created_artifact
-			scope:newly_created_artifact = { artifact_type = book }
+			scope:newly_created_artifact = { artifact_slot_type = book }
 		}
 		scope:newly_created_artifact = {
 			OR = {
@@ -1358,7 +1442,7 @@ artifact_feature_pattern_war_god_trigger = {
 	trigger_if = {
 		limit = {
 			exists = scope:newly_created_artifact
-			scope:newly_created_artifact = { artifact_type = book }
+			scope:newly_created_artifact = { artifact_slot_type = book }
 		}
 		scope:newly_created_artifact = {
 			OR = {
@@ -1384,7 +1468,7 @@ artifact_feature_pattern_religion_trigger = {
 	trigger_if = {
 		limit = {
 			exists = scope:newly_created_artifact
-			scope:newly_created_artifact = { artifact_type = book }
+			scope:newly_created_artifact = { artifact_slot_type = book }
 		}
 		scope:newly_created_artifact = { has_artifact_feature = book_subject_learning }
 	}
@@ -1402,7 +1486,7 @@ artifact_feature_pattern_eschatology_trigger = {
 	trigger_if = {
 		limit = {
 			exists = scope:newly_created_artifact
-			scope:newly_created_artifact = { artifact_type = book }
+			scope:newly_created_artifact = { artifact_slot_type = book }
 		}
 		scope:newly_created_artifact = {
 			OR = {
@@ -1425,7 +1509,7 @@ artifact_feature_pattern_religious_symbol_trigger = {
 	trigger_if = {
 		limit = {
 			exists = scope:newly_created_artifact
-			scope:newly_created_artifact = { artifact_type = book }
+			scope:newly_created_artifact = { artifact_slot_type = book }
 		}
 		scope:newly_created_artifact = {
 			OR = {
@@ -1448,7 +1532,7 @@ artifact_feature_pattern_gibberish_trigger = {
 	trigger_if = {
 		limit = {
 			exists = scope:newly_created_artifact
-			scope:newly_created_artifact = { artifact_type = book }
+			scope:newly_created_artifact = { artifact_slot_type = book }
 		}
 		scope:newly_created_artifact = {
 			OR = {
@@ -1473,7 +1557,7 @@ artifact_feature_pattern_culture_symbol_trigger = {
 	trigger_if = {
 		limit = {
 			exists = scope:newly_created_artifact
-			scope:newly_created_artifact = { artifact_type = book }
+			scope:newly_created_artifact = { artifact_slot_type = book }
 		}
 		scope:newly_created_artifact = {
 			OR = {
@@ -1496,7 +1580,7 @@ artifact_feature_pattern_culture_style_trigger = {
 	trigger_if = {
 		limit = {
 			exists = scope:newly_created_artifact
-			scope:newly_created_artifact = { artifact_type = book }
+			scope:newly_created_artifact = { artifact_slot_type = book }
 		}
 		scope:newly_created_artifact = {
 			OR = {
@@ -1519,7 +1603,7 @@ artifact_feature_pattern_dynasty_shield_trigger = {
 	trigger_if = {
 		limit = {
 			exists = scope:newly_created_artifact
-			scope:newly_created_artifact = { artifact_type = book }
+			scope:newly_created_artifact = { artifact_slot_type = book }
 		}
 		scope:newly_created_artifact = {
 			OR = {
@@ -1540,7 +1624,7 @@ artifact_feature_pattern_dynasty_motifs_trigger = {
 	trigger_if = {
 		limit = {
 			exists = scope:newly_created_artifact
-			scope:newly_created_artifact = { artifact_type = book }
+			scope:newly_created_artifact = { artifact_slot_type = book }
 		}
 		scope:newly_created_artifact = {
 			OR = {
@@ -1575,7 +1659,7 @@ artifact_feature_pattern_geometric_trigger = {
 artifact_feature_pattern_quotes_trigger = {
 	trigger_if = {
 		limit = { exists = scope:newly_created_artifact }
-		NOT = { scope:newly_created_artifact = { artifact_type = book } }
+		NOT = { scope:newly_created_artifact = { artifact_slot_type = book } }
 	}
 	always = yes
 }
@@ -1590,7 +1674,7 @@ artifact_feature_pattern_bodies_trigger = {
 	trigger_if = {
 		limit = { exists = scope:newly_created_artifact }
 		scope:newly_created_artifact = {
-			artifact_type = book
+			artifact_slot_type = book
 			OR = {
 				has_artifact_feature = book_subject_cannibal
 				has_artifact_feature = book_subject_deviant
@@ -2420,6 +2504,7 @@ relic_war_valid_religious_artefact_trigger = {
 			can_benefit_from_artifact = prev
 		}
 	}
+	NOT = { has_variable = artifact_prevent_transfer }
 }
 
 relic_war_valid_struggle_artefact_trigger = {
@@ -2513,15 +2598,15 @@ portrait_should_wield_longbow_trigger = {
 		limit = {
 			any_equipped_character_artifact = {
 				OR = {
-					artifact_type = longbow
-					artifact_type = bow
+					artifact_slot_type = longbow
+					artifact_slot_type = bow
 				}
 			}
 		}
 		OR = {
-			any_equipped_character_artifact = { artifact_type = longbow }
+			any_equipped_character_artifact = { artifact_slot_type = longbow }
 			any_equipped_character_artifact = {
-				artifact_type = bow
+				artifact_slot_type = bow
 				creator ?= { artifact_use_elven_unit_visuals_trigger = yes }
 			}
 		}
@@ -2537,7 +2622,7 @@ portrait_should_wield_longbow_trigger = {
 }
 
 portrait_should_wield_crossbow_trigger = {
-	any_equipped_character_artifact = { artifact_type = crossbow }
+	any_equipped_character_artifact = { artifact_slot_type = crossbow }
 }
 
 artifact_war_claimable_artifact_trigger = {

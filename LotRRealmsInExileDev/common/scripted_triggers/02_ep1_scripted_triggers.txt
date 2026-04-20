@@ -74,8 +74,8 @@ ep1_is_sponsor_valid_inspiration_basic = {
 ep1_character_had_or_has_inspiration_type_trigger = {
 	OR = {
 		AND = {
-			exists = var:created_artifact_type
-			var:created_artifact_type = flag:$TYPE$
+			exists = var:created_artifact_slot_type
+			var:created_artifact_slot_type = flag:$TYPE$
 		}
 		inspiration ?= { has_inspiration_type = $TYPE$_inspiration }
 	}
@@ -310,18 +310,7 @@ target_of_powerful_faction_trigger = {
 
 province_has_no_holding_trigger = { # province has no holding
 	has_ongoing_construction = no
-	NOR = {
-		has_holding_type = castle_holding
-		has_holding_type = tribal_holding
-		has_holding_type = city_holding
-		has_holding_type = church_holding
-		has_holding_type = herder_holding
-		has_holding_type = nomad_holding
-		has_holding_type = temple_citadel_holding
-		has_holding_type = elven_holding # LOTR
-		has_holding_type = dwarven_holding # LOTR
-		has_holding_type = settlement_holding # LOTR
-	}
+	has_holding = no
 }
 
 county_has_all_holding_types = { # county has all three holding types

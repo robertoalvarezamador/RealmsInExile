@@ -145,10 +145,16 @@ minor_religious_war = {
 		# Filter for struggles
 		trigger_if = {
 			limit = {
+				scope:attacker = {
+					any_character_struggle = {
+						involvement = involved
+						is_struggle_type = iberian_struggle
+					}
+				}
 				scope:defender = {
 					any_character_struggle = {
 						involvement = involved
-						is_struggle_type = iberian_struggle #LotR
+						is_struggle_type = iberian_struggle
 					}
 				}
 			}
@@ -180,10 +186,10 @@ minor_religious_war = {
 			#Faith change does not immediately invalidate, it's run through event war_event.3100
 			scope:war = { exists = var:invalidate_defender_faith_change }
 			scope:war = { exists = var:invalidate_attacker_faith_change }
-			scope:attacker = {
+			scope:attacker = { #LotR
 				has_culture = culture:wastelands
 			}
-			scope:defender = {
+			scope:defender = { #LotR
 				has_culture = culture:wastelands
 			}
 		}
@@ -686,8 +692,10 @@ religious_war = {
 	# Additional requirements to the defines in 00_casus_belli_groups.txt
 	allowed_for_character = {
 		scope:attacker.faith = {
-			NOT = { has_doctrine_parameter = unreformed }
-			NOT = { has_doctrine_parameter = holy_wars_forbidden }
+			NOR = { 
+				has_doctrine_parameter = unreformed
+				has_doctrine_parameter = holy_wars_forbidden
+			}
 		}
 		NOR = { 
 			government_has_flag = government_is_nomadic
@@ -836,6 +844,12 @@ religious_war = {
 		# Filter for struggles
 		trigger_if = {
 			limit = {
+				scope:attacker = {
+					any_character_struggle = {
+						involvement = involved
+						is_struggle_type = iberian_struggle
+					}
+				}
 				scope:defender = {
 					any_character_struggle = {
 						involvement = involved
@@ -846,7 +860,7 @@ religious_war = {
 			are_holy_wars_disabled_in_struggle_phase_trigger = yes
 		}
 		are_holy_wars_disabled_by_struggle_conciliation_trigger = no # Disabled against other involved faiths in FP2 Conciliation ending
-		trigger_if = {
+		trigger_if = { #LotR
 			limit = {
 				OR = {
 					dwarf_and_goblin_underground_county_cb_trigger = no
@@ -878,10 +892,10 @@ religious_war = {
 			#Faith change does not immediately invalidate, it's run through event war_event.3100
 			scope:war = { exists = var:invalidate_defender_faith_change }
 			scope:war = { exists = var:invalidate_attacker_faith_change }
-			scope:attacker = {
+			scope:attacker = { #LotR
 				has_culture = culture:wastelands
 			}
-			scope:defender = {
+			scope:defender = { #LotR
 				has_culture = culture:wastelands
 			}
 		}
@@ -1585,10 +1599,16 @@ major_religious_war = {
 		# Filter for struggles
 		trigger_if = {
 			limit = {
+				scope:attacker = {
+					any_character_struggle = {
+						involvement = involved
+						is_struggle_type = iberian_struggle
+					}
+				}
 				scope:defender = {
 					any_character_struggle = {
 						involvement = involved
-						is_struggle_type = iberian_struggle #LotR
+						is_struggle_type = iberian_struggle
 					}
 				}
 			}
@@ -1617,7 +1637,7 @@ major_religious_war = {
 			}
 		}
 		
-		trigger_if = {
+		trigger_if = { #LotR
 			limit = {
 				OR = {
 					dwarf_and_goblin_underground_county_cb_trigger = no
@@ -1649,10 +1669,10 @@ major_religious_war = {
 			#Faith change does not immediately invalidate, it's run through event war_event.3100
 			scope:war = { exists = var:invalidate_defender_faith_change }
 			scope:war = { exists = var:invalidate_attacker_faith_change }
-			scope:attacker = {
+			scope:attacker = { #LotR
 				has_culture = culture:wastelands
 			}
-			scope:defender = {
+			scope:defender = { #LotR
 				has_culture = culture:wastelands
 			}
 		}

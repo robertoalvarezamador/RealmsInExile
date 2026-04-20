@@ -356,13 +356,13 @@ set_signature_weapon_effect = {
 			any_equipped_character_artifact = {
 				artifact_slot_type = primary_armament
 				OR = {
-					artifact_type = axe
-					artifact_type = longaxe
-					artifact_type = hammer
-					artifact_type = spear
-					artifact_type = mace
-					artifact_type = dagger
-					artifact_type = sword
+					artifact_slot_type = axe
+					artifact_slot_type = longaxe
+					artifact_slot_type = hammer
+					artifact_slot_type = spear
+					artifact_slot_type = mace
+					artifact_slot_type = dagger
+					artifact_slot_type = sword
 				}
 			}
 		}
@@ -370,13 +370,13 @@ set_signature_weapon_effect = {
 			limit = {
 				artifact_slot_type = primary_armament
 				OR = {
-					artifact_type = axe
-					artifact_type = longaxe
-					artifact_type = hammer
-					artifact_type = spear
-					artifact_type = mace
-					artifact_type = dagger
-					artifact_type = sword
+					artifact_slot_type = axe
+					artifact_slot_type = longaxe
+					artifact_slot_type = hammer
+					artifact_slot_type = spear
+					artifact_slot_type = mace
+					artifact_slot_type = dagger
+					artifact_slot_type = sword
 				}
 			}
 			save_scope_as = equipped_signature_weapon
@@ -386,49 +386,49 @@ set_signature_weapon_effect = {
 					value = scope:equipped_signature_weapon
 				}
 				if = {
-					limit = { scope:equipped_signature_weapon = { artifact_type = axe } }
+					limit = { scope:equipped_signature_weapon = { artifact_slot_type = axe } }
 					set_variable = {
 						name = signature_weapon
 						value = flag:axe
 					}
 				}
 				if = {
-					limit = { scope:equipped_signature_weapon = { artifact_type = longaxe } }
+					limit = { scope:equipped_signature_weapon = { artifact_slot_type = longaxe } }
 					set_variable = {
 						name = signature_weapon
 						value = flag:longaxe
 					}
 				}
 				if = {
-					limit = { scope:equipped_signature_weapon = { artifact_type = hammer } }
+					limit = { scope:equipped_signature_weapon = { artifact_slot_type = hammer } }
 					set_variable = {
 						name = signature_weapon
 						value = flag:hammer
 					}
 				}
 				if = {
-					limit = { scope:equipped_signature_weapon = { artifact_type = spear } }
+					limit = { scope:equipped_signature_weapon = { artifact_slot_type = spear } }
 					set_variable = {
 						name = signature_weapon
 						value = flag:spear
 					}
 				}
 				if = {
-					limit = { scope:equipped_signature_weapon = { artifact_type = mace } }
+					limit = { scope:equipped_signature_weapon = { artifact_slot_type = mace } }
 					set_variable = {
 						name = signature_weapon
 						value = flag:mace
 					}
 				}
 				if = {
-					limit = { scope:equipped_signature_weapon = { artifact_type = dagger } }
+					limit = { scope:equipped_signature_weapon = { artifact_slot_type = dagger } }
 					set_variable = {
 						name = signature_weapon
 						value = flag:dagger
 					}
 				}
 				if = {
-					limit = { scope:equipped_signature_weapon = { artifact_type = sword } }
+					limit = { scope:equipped_signature_weapon = { artifact_slot_type = sword } }
 					set_variable = {
 						name = signature_weapon
 						value = flag:sword

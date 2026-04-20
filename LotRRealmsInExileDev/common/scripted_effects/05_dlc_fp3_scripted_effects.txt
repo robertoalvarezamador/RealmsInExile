@@ -539,7 +539,7 @@ fp3_struggle_apply_supporter_detractor_war_won_catalysts_effect = {
 					scope:winner = scope:attacker
 					exists = scope:war.var:struggle_defender_tier
 				}
-				highest_held_title_tier > scope:war.var:struggle_defender_tier
+				highest_held_title_tier <= scope:war.var:struggle_defender_tier
 			}
 			# Else, scope:defender won.
 			trigger_if = {
@@ -547,7 +547,7 @@ fp3_struggle_apply_supporter_detractor_war_won_catalysts_effect = {
 					scope:winner = scope:defender
 					exists = scope:war.var:struggle_attacker_tier
 				}
-				highest_held_title_tier > scope:war.var:struggle_attacker_tier
+				highest_held_title_tier <= scope:war.var:struggle_attacker_tier
 			}
 			scope:war = {
 				NOT = { has_variable = used_for_struggle_catalyst_on_war_ended }
@@ -638,7 +638,7 @@ fp3_struggle_apply_supporter_detractor_war_won_catalysts_effect = {
 					scope:winner = scope:attacker
 					exists = scope:war.var:struggle_defender_tier
 				}
-				highest_held_title_tier > scope:war.var:struggle_defender_tier
+				highest_held_title_tier <= scope:war.var:struggle_defender_tier
 			}
 			# Else, scope:defender won.
 			trigger_if = {
@@ -646,7 +646,7 @@ fp3_struggle_apply_supporter_detractor_war_won_catalysts_effect = {
 					scope:winner = scope:defender
 					exists = scope:war.var:struggle_attacker_tier
 				}
-				highest_held_title_tier > scope:war.var:struggle_attacker_tier
+				highest_held_title_tier <= scope:war.var:struggle_attacker_tier
 			}
 			any_character_struggle = {
 				involvement = involved
@@ -675,32 +675,6 @@ fp3_struggle_apply_supporter_detractor_war_won_catalysts_effect = {
 		}
 	}
 }
-fp3_struggle_apply_catalyst_interloper_uninvolved_gain_struggle_titles = {
-	if = {
-		limit = {
-			scope:war = {
-				var:struggle_scope_defender ?= struggle:persian_struggle
-				var:struggle_involvement_defender ?= flag:involved
-			}
-			scope:attacker = {
-				OR = {
-					fp3_character_uninvolved_in_struggle_trigger = yes
-					fp3_character_interloper_in_struggle_trigger = yes
-				}
-			}
-			struggle:persian_struggle = {
-				phase_has_catalyst = catalyst_interloper_uninvolved_gain_struggle_titles
-			}
-		}
-		struggle:persian_struggle = {
-			activate_struggle_catalyst = {
-				catalyst = catalyst_interloper_uninvolved_gain_struggle_titles
-				character = scope:attacker
-			}
-			log_debug_variable_for_persian_struggle_effect = { VAR = concession_catalyst_interloper_uninvolved_gain_struggle_titles }
-		}
-	}
-}
 
 ###################################
 # MISC Effects
@@ -710,6 +684,7 @@ remove_any_education_traits_effect = { # Looks ugly but performance is better th
 	remove_trait = education_martial_2
 	remove_trait = education_martial_3
 	remove_trait = education_martial_4
+	remove_trait = education_martial_5
 	remove_trait = education_martial_prowess_1
 	remove_trait = education_martial_prowess_2
 	remove_trait = education_martial_prowess_3
@@ -718,18 +693,22 @@ remove_any_education_traits_effect = { # Looks ugly but performance is better th
 	remove_trait = education_learning_2
 	remove_trait = education_learning_3
 	remove_trait = education_learning_4
+	remove_trait = education_learning_5
 	remove_trait = education_intrigue_1
 	remove_trait = education_intrigue_2
 	remove_trait = education_intrigue_3
 	remove_trait = education_intrigue_4
+	remove_trait = education_intrigue_5
 	remove_trait = education_stewardship_1
 	remove_trait = education_stewardship_2
 	remove_trait = education_stewardship_3
 	remove_trait = education_stewardship_4
+	remove_trait = education_stewardship_5
 	remove_trait = education_diplomacy_1
 	remove_trait = education_diplomacy_2
 	remove_trait = education_diplomacy_3
 	remove_trait = education_diplomacy_4
+	remove_trait = education_diplomacy_5
 }
 
 fp3_struggle_ending_concession_effects = {
@@ -1151,7 +1130,7 @@ fp3_sundered_caliphate_effects = {
 				 	fp3_character_involved_in_struggle_trigger = yes
 				 	this = scope:the_caliph
 				}
-				NOT = { this = scope:sunderer }
+				this != scope:sunderer
 			}
 			trigger_event = fp3_struggle.0192
 		}
