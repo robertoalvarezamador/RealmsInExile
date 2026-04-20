@@ -1543,6 +1543,77 @@ ancestor_veneration.0050 = {
 				}
 			}
 		}
+		if = {
+			limit = {
+				has_activity_intent = inspire_hope_intent
+			}
+			if = {
+				limit = {
+					scope:activity = {
+						NOT = {
+							has_activity_option = {
+								category = ancestor_veneration_funding
+								option = ancestor_veneration_extra_funding
+							}
+						}
+					}
+				}
+				# LotR - Gain a bit of hope via intent 
+				every_attending_character = {
+					if = {
+						limit = {
+							has_activity_intent = inspire_hope_intent
+						}
+						scope:activity = {
+							add_activity_log_entry = {
+								key = gained_hope_log
+								tags = { good }
+								# this line below adds the entry to the Effects section of the conclusion UI
+								show_in_conclusion = yes
+								character = root
+		
+								root = {
+									add_elven_hope_effect = { VALUE = medium_elven_hope_gain HOPE_EFFECT = effect_elven_hope_ancestor_veneration_explored }
+								}
+							}
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:activity = {
+						NOT = {
+							has_activity_option = {
+								category = ancestor_veneration_funding
+								option = ancestor_veneration_extra_funding
+							}
+						}
+					}
+				}
+				# LotR - Gain a bit of hope via intent 
+				every_attending_character = {
+					if = {
+						limit = {
+							has_activity_intent = inspire_hope_intent
+						}
+						scope:activity = {
+							add_activity_log_entry = {
+								key = gained_hope_log
+								tags = { good }
+								# this line below adds the entry to the Effects section of the conclusion UI
+								show_in_conclusion = yes
+								character = root
+		
+								root = {
+									add_elven_hope_effect = { VALUE = minor_elven_hope_gain HOPE_EFFECT = effect_elven_hope_ancestor_veneration_explored }
+								}
+							}
+						}
+					}
+				}
+			}
+		}
 		scope:activity = {
 			add_activity_log_entry = {
 				key = history_completed_log

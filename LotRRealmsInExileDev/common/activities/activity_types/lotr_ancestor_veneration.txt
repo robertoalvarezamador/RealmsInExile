@@ -238,32 +238,10 @@ activity_ancestor_veneration = {
 		# +++ / triple plus good
 		triggered_desc = {
 			trigger = { 
-				# Mazalabkân
-				has_building = wonder_mazalabkan
+				# Tower of Orthanc
+				has_building_or_higher = wonder_isengard_04
 			}
-			desc = activity_ancestor_veneration_province_desc_wonder_mazalabkan
-		}
-		triggered_desc = {
-			trigger = { 
-				# Gundabad
-				has_building = wonder_gundabad_02
-			}
-			desc = activity_ancestor_veneration_province_desc_wonder_gundabad_02
-		}
-		triggered_desc = {
-			trigger = { 
-				# Mirrormere
-				has_building = wonder_mirrormere
-			}
-			desc = activity_ancestor_veneration_province_desc_wonder_mirrormere
-		}
-		triggered_desc = {
-			trigger = { 
-				# Throne of Durin
-				has_building = wonder_durin_throne_t5
-				has_ruined_great_building = no
-			}
-			desc = activity_ancestor_veneration_province_desc_wonder_durin_throne_t5
+			desc = activity_ancestor_veneration_province_desc_wonder_isengard
 		}
 		triggered_desc = {
 			trigger = { 
@@ -299,6 +277,35 @@ activity_ancestor_veneration = {
 				has_building = dwarven_hoard_05
 			}
 			desc = activity_ancestor_veneration_province_desc_dwarven_hoard_05
+		}
+		triggered_desc = {
+			trigger = { 
+				# Mazalabkân
+				has_building = wonder_mazalabkan
+			}
+			desc = activity_ancestor_veneration_province_desc_wonder_mazalabkan
+		}
+		triggered_desc = {
+			trigger = { 
+				# Gundabad
+				has_building = wonder_gundabad_02
+			}
+			desc = activity_ancestor_veneration_province_desc_wonder_gundabad_02
+		}
+		triggered_desc = {
+			trigger = { 
+				# Mirrormere
+				has_building = wonder_mirrormere
+			}
+			desc = activity_ancestor_veneration_province_desc_wonder_mirrormere
+		}
+		triggered_desc = {
+			trigger = { 
+				# Throne of Durin
+				has_building = wonder_durin_throne_t5
+				has_ruined_great_building = no
+			}
+			desc = activity_ancestor_veneration_province_desc_wonder_durin_throne_t5
 		}
 		triggered_desc = {
 			trigger = { 
@@ -554,6 +561,16 @@ activity_ancestor_veneration = {
 		# BUILDINGS
 		# Triple good / +++
 		if = {
+			limit = {
+				has_building_or_higher = wonder_isengard_04
+			}
+			add = 150
+		}
+		if = {
+			limit = { has_building_or_higher = dwarven_hoard_01 }
+			add = 150
+		}
+		if = {
 			limit = { has_building = wonder_mazalabkan }
 			add = 150
 		}
@@ -570,10 +587,6 @@ activity_ancestor_veneration = {
 				has_building = wonder_durin_throne_t5 
 				has_ruined_great_building = no
 			}
-			add = 150
-		}
-		if = {
-			limit = { has_building_or_higher = dwarven_hoard_01 }
 			add = 150
 		}
 		if = {
@@ -935,13 +948,13 @@ activity_ancestor_veneration = {
 	}
 	
 	host_intents = {
-		intents = { reduce_stress_intent legitimacy_intent ancestor_veneration_study_hard_intent }
+		intents = { reduce_stress_intent legitimacy_intent ancestor_veneration_study_hard_intent inspire_hope_intent }
 		default = reduce_stress_intent
 		player_defaults = { reduce_stress_intent }
 	}
 
 	guest_intents = {
-		intents = { reduce_stress_intent legitimacy_intent ancestor_veneration_study_hard_intent }
+		intents = { reduce_stress_intent legitimacy_intent ancestor_veneration_study_hard_intent inspire_hope_intent }
 		default = reduce_stress_intent
 		player_defaults = { reduce_stress_intent }
 	}
@@ -990,6 +1003,114 @@ activity_ancestor_veneration = {
 					}
 				}
 				#Maximum cost reduction
+				if = {
+					limit = {
+						scope:province ?= { has_building_or_higher = wonder_isengard_04 }
+					}
+					add = {
+						value = 0
+						add = {
+							value = ancestor_veneration_activity_base_cost
+							add = {
+								value = ancestor_veneration_activity_base_cost
+								multiply = activity_cost_scale_by_era
+								subtract = ancestor_veneration_activity_base_cost
+							}
+						}
+						multiply = ancestor_veneration_activity_cost_discount_max_value
+						desc = ancestor_veneration_cost_discount_wonder_isengard
+					}
+				}
+				if = {
+					limit = {
+						scope:province ?= { has_building = dwarven_hoard_01 }
+					}
+					add = {
+						value = 0
+						add = {
+							value = ancestor_veneration_activity_base_cost
+							add = {
+								value = ancestor_veneration_activity_base_cost
+								multiply = activity_cost_scale_by_era
+								subtract = ancestor_veneration_activity_base_cost
+							}
+						}
+						multiply = ancestor_veneration_activity_cost_discount_max_value
+						desc = ancestor_veneration_cost_discount_dwarven_hoard_01
+					}
+				}
+				if = {
+					limit = {
+						scope:province ?= { has_building = dwarven_hoard_02 }
+					}
+					add = {
+						value = 0
+						add = {
+							value = ancestor_veneration_activity_base_cost
+							add = {
+								value = ancestor_veneration_activity_base_cost
+								multiply = activity_cost_scale_by_era
+								subtract = ancestor_veneration_activity_base_cost
+							}
+						}
+						multiply = ancestor_veneration_activity_cost_discount_max_value
+						desc = ancestor_veneration_cost_discount_dwarven_hoard_02
+					}
+				}
+				if = {
+					limit = {
+						scope:province ?= { has_building = dwarven_hoard_03 }
+					}
+					add = {
+						value = 0
+						add = {
+							value = ancestor_veneration_activity_base_cost
+							add = {
+								value = ancestor_veneration_activity_base_cost
+								multiply = activity_cost_scale_by_era
+								subtract = ancestor_veneration_activity_base_cost
+							}
+						}
+						multiply = ancestor_veneration_activity_cost_discount_max_value
+						desc = ancestor_veneration_cost_discount_dwarven_hoard_03
+					}
+				}
+				if = {
+					limit = {
+						scope:province ?= { has_building = dwarven_hoard_04 }
+					}
+					add = {
+						value = 0
+						add = {
+							value = ancestor_veneration_activity_base_cost
+							add = {
+								value = ancestor_veneration_activity_base_cost
+								multiply = activity_cost_scale_by_era
+								subtract = ancestor_veneration_activity_base_cost
+							}
+						}
+						multiply = ancestor_veneration_activity_cost_discount_max_value
+						desc = ancestor_veneration_cost_discount_dwarven_hoard_04
+					}
+				}
+				if = {
+					limit = {
+						scope:province ?= { has_building = dwarven_hoard_05 }
+					}
+					add = {
+						value = 0
+						add = {
+							value = ancestor_veneration_activity_base_cost
+							add = {
+								value = ancestor_veneration_activity_base_cost
+								multiply = activity_cost_scale_by_era
+								subtract = ancestor_veneration_activity_base_cost
+							}
+						}
+						multiply = ancestor_veneration_activity_cost_discount_max_value
+						desc = ancestor_veneration_cost_discount_dwarven_hoard_05
+					}
+				}
 				if = {
 					limit = {
 						scope:province ?= { has_building = wonder_mazalabkan }
@@ -1063,96 +1184,6 @@ activity_ancestor_veneration = {
 						}
 						multiply = ancestor_veneration_activity_cost_discount_max_value
 						desc = ancestor_veneration_cost_discount_wonder_durin_throne
-					}
-				}
-				if = {
-					limit = {
-						scope:province ?= { has_building_or_higher = dwarven_hoard_01 }
-					}
-					add = {
-						value = 0
-						add = {
-							value = ancestor_veneration_activity_base_cost
-							add = {
-								value = ancestor_veneration_activity_base_cost
-								multiply = activity_cost_scale_by_era
-								subtract = ancestor_veneration_activity_base_cost
-							}
-						}
-						multiply = ancestor_veneration_activity_cost_discount_max_value
-						desc = ancestor_veneration_cost_discount_dwarven_hoard_01
-					}
-				}
-				if = {
-					limit = {
-						scope:province ?= { has_building_or_higher = dwarven_hoard_02 }
-					}
-					add = {
-						value = 0
-						add = {
-							value = ancestor_veneration_activity_base_cost
-							add = {
-								value = ancestor_veneration_activity_base_cost
-								multiply = activity_cost_scale_by_era
-								subtract = ancestor_veneration_activity_base_cost
-							}
-						}
-						multiply = ancestor_veneration_activity_cost_discount_max_value
-						desc = ancestor_veneration_cost_discount_dwarven_hoard_02
-					}
-				}
-				if = {
-					limit = {
-						scope:province ?= { has_building_or_higher = dwarven_hoard_03 }
-					}
-					add = {
-						value = 0
-						add = {
-							value = ancestor_veneration_activity_base_cost
-							add = {
-								value = ancestor_veneration_activity_base_cost
-								multiply = activity_cost_scale_by_era
-								subtract = ancestor_veneration_activity_base_cost
-							}
-						}
-						multiply = ancestor_veneration_activity_cost_discount_max_value
-						desc = ancestor_veneration_cost_discount_dwarven_hoard_03
-					}
-				}
-				if = {
-					limit = {
-						scope:province ?= { has_building_or_higher = dwarven_hoard_04 }
-					}
-					add = {
-						value = 0
-						add = {
-							value = ancestor_veneration_activity_base_cost
-							add = {
-								value = ancestor_veneration_activity_base_cost
-								multiply = activity_cost_scale_by_era
-								subtract = ancestor_veneration_activity_base_cost
-							}
-						}
-						multiply = ancestor_veneration_activity_cost_discount_max_value
-						desc = ancestor_veneration_cost_discount_dwarven_hoard_04
-					}
-				}
-				if = {
-					limit = {
-						scope:province ?= { has_building_or_higher = dwarven_hoard_05 }
-					}
-					add = {
-						value = 0
-						add = {
-							value = ancestor_veneration_activity_base_cost
-							add = {
-								value = ancestor_veneration_activity_base_cost
-								multiply = activity_cost_scale_by_era
-								subtract = ancestor_veneration_activity_base_cost
-							}
-						}
-						multiply = ancestor_veneration_activity_cost_discount_max_value
-						desc = ancestor_veneration_cost_discount_dwarven_hoard_05
 					}
 				}
 				if = {
