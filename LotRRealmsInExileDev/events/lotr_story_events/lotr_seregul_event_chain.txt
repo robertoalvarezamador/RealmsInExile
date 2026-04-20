@@ -2454,10 +2454,12 @@ seregul.0304 = { # Bring the Issue to the Balan Lai
 					title = seregul.0304.toast
 					left_icon = root
 					right_icon = this
-					struggle:thani_hazad_struggle = {
-						activate_struggle_catalyst = {
-							catalyst = catalyst_stormhost_threatens
-							character = root
+					show_as_tooltip = {
+						struggle:thani_hazad_struggle = {
+							activate_struggle_catalyst = {
+								catalyst = catalyst_stormhost_threatens
+								character = root
+							}
 						}
 					}
 				}
@@ -2532,6 +2534,14 @@ seregul.0304 = { # Bring the Issue to the Balan Lai
 			craven = -15
 			brave = 10
 			ambitious = 20
+		}
+	}
+	after = {
+		struggle:thani_hazad_struggle = {
+			activate_struggle_catalyst = {
+				catalyst = catalyst_stormhost_threatens
+				character = root
+			}
 		}
 	}
 }
