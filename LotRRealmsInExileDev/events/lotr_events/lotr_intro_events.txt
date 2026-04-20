@@ -4462,14 +4462,31 @@ lotr_intro_events.7506 = { # Introduction to Seregul
 
 	option = {
 		name = lotr_intro_events.7506.a
-		# trigger_event = {
-		# 	id = lotr_seregul_events.9999
-		#    days = 30 
-		# }
-		# trigger_event = {
-		# 	id = lotr_seregul_events.0301
-		#    days = { 300 400 }
-		# }
+		hidden_effect = { 
+			title:d_kurdurasi.holder = {
+				add_truce_both_ways = {
+					character = character:lineofbandit1
+					years = 10
+					name = TRUCE_TRADE_DEAL
+				}
+			}
+		}
+		trigger_event = {
+			id = seregul.9999
+			days = 3
+		}
+		trigger_event = {
+			id = seregul.0001
+			days = 7
+		}
+		trigger_event = {
+			id = seregul.0300
+		   days = { 300 400 }
+		}
+		trigger_event = {
+			id = seregul.0251
+			years = 5
+		}
 	}
 }
 
