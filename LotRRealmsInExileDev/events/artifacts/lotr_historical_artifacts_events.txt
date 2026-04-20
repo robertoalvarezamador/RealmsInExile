@@ -833,24 +833,15 @@ lotr_historical_artifacts.0001 = { # Moved to scripted effect
 
 		if = {
 			limit = {
-				current_date < 5978.1.1 #Minas Ithil is taken
+				current_date < 6035.1.1 #Minas Ithil is taken
 				title:e_gondor.holder ?= { is_human = yes }
 			}
 			title:e_gondor.holder = {
 				create_artifact_palantir_minasithil_effect = { OWNER = this }
 			}
 		}
-		else_if = {
-			limit = {
-				current_date < 6034.1.1 #Sauron returns to Mordor
-				title:k_morgul.holder ?= { is_nazgul = yes }
-			}
-			title:k_morgul.holder = {
-				create_artifact_palantir_minasithil_effect = { OWNER = this }
-			}
-		}
 		else = {
-			character:lineofsauron = {
+			title:e_mordor.holder ?= {
 				create_artifact_palantir_minasithil_effect = { OWNER = this }
 			}
 		}
@@ -1393,8 +1384,8 @@ lotr_historical_artifacts.0001 = { # Moved to scripted effect
 
 		if = {
 			limit = {
-				current_date > 6785.1.1
-				current_date < 6977.1.1
+				current_date >= 6785.1.1
+				current_date <= 6977.1.1
 			}
 			dynasty:dynasty_aivadiuria.dynast ?= { # Ruler of Dale receives Black Arrow
 				create_artifact_black_arrow_effect = { OWNER = this }

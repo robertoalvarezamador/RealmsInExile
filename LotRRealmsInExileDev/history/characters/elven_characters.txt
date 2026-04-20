@@ -12084,6 +12084,13 @@ lineofeltariel = { # Eltariel, Blade of Galadriel
 		effect = {
 			add_character_flag = no_auto_family
 			lotr_set_signature_weapon_history_effect = { WEAPON = flag:sword }
+			if = {
+				limit = {
+					is_ruler = no
+					exists = title:k_lothlorien.holder
+				}
+				set_employer = title:k_lothlorien.holder
+			}
 		}
 	}
 
