@@ -1657,23 +1657,12 @@ ep3_interactions_events.0111 = {
 					scope:recipient = { can_equip_artifact = prev }
 					artifact_can_be_gift_to_trigger = { RECIPIENT = scope:recipient }
 					NOT = { scope:actor = { can_equip_artifact = prev } }
-					NOR = { #LotR
-						AND = { 
-							has_variable = ring_of_power
-							sauron_is_alive = yes
-						}
-						has_variable = silmaril	
-					}
 				}
 				alternative_limit = { #LotR
 					scope:recipient = { can_equip_artifact = prev }
+					artifact_can_be_gift_to_trigger = { RECIPIENT = scope:recipient }
 					NOT = { scope:actor = { can_benefit_from_artifact = prev } }
-					nor = {
-						AND = { 
-							has_variable = ring_of_power
-							sauron_is_alive = yes
-						}
-						has_variable = silmaril
+					NOR = {
 						trigger_if = {
 							limit = { has_variable = artifact_succession_title }
 							scope:actor = var:artifact_succession_title.holder
