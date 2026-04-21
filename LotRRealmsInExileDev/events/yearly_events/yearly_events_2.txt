@@ -461,7 +461,7 @@ yearly.1002 = { #by Mathilda Bjarnehed
 		scope:married_seducer = {
 			is_alive = yes
 		}
-	}	
+	}
 
 	immediate = {
 		scope:married_seducer = {
@@ -928,7 +928,7 @@ scripted_effect yearly_1010_imprison_random_list_effect = {
 			modifier = {
 				scope:hunter = {
 					hunt_lifestyle_track_greater_equal_trigger = { TRACK = hunter GREATER_EQUAL = 100 }
-			}
+				}
 				add = 25
 			}
 			show_as_tooltip = {
@@ -1211,9 +1211,9 @@ yearly.1010 = { #by Mathilda Bjarnehed
 		any_courtier = { yearly_1010_abductee_trigger = yes }
 		OR = {
 			cp:councillor_marshal ?= {
-			is_available_ai = yes
-			NOT = { has_trait = wounded_3 }
-		}
+				is_available_ai = yes
+				NOT = { has_trait = wounded_3 }
+			}
 			employs_court_position = huntperson_camp_officer		
 		}
 	}
@@ -2309,21 +2309,21 @@ yearly.1020 = { #by Mathilda Bjarnehed
 		}
 		if = {
 			limit = { is_landed = yes }
-		#Add all vip (the high-up requesting your help) options to a list
-		top_liege = {
-			if = {
+			#Add all vip (the high-up requesting your help) options to a list
+			top_liege = {
+				if = {
+					limit = { yearly_1020_vip_trigger = yes }
+					add_to_list = vip_options
+				}
+				every_vassal = {
+					limit = { yearly_1020_vip_trigger = yes }
+					add_to_list = vip_options
+				}
+			}
+			every_neighboring_top_liege_realm_owner = {
 				limit = { yearly_1020_vip_trigger = yes }
 				add_to_list = vip_options
 			}
-			every_vassal = {
-				limit = { yearly_1020_vip_trigger = yes }
-				add_to_list = vip_options
-			}
-		}
-		every_neighboring_top_liege_realm_owner = {
-			limit = { yearly_1020_vip_trigger = yes }
-			add_to_list = vip_options
-		}
 		}
 		else = {
 			capital_province.county.holder.top_liege = {
@@ -2465,11 +2465,11 @@ yearly.1020 = { #by Mathilda Bjarnehed
 		#Place names
 		if = {
 			limit = { is_landed = yes }
-		random_held_title = {
+			random_held_title = {
 				title_tier = county
-			save_scope_as = my_county
+				save_scope_as = my_county
+			}
 		}
-	}
 		else = {
 			capital_county = { save_scope_as = my_county }
 		}
@@ -2849,7 +2849,7 @@ scripted_trigger yearly_1030_could_get_deviant_secret_trigger = {
 	#is_adult = yes
 	is_lotr_adult = yes
 	save_temporary_scope_as = shunned_or_criminal_check
-	trait_is_shunned_or_criminal_in_my_or_lieges_faith_trigger = { TRAIT = deviant GENDER_CHARACTER = scope:shunned_or_criminal_check }
+	trait_is_shunned_or_criminal_in_my_or_lieges_faith_trigger = { TRAIT = trait:deviant GENDER_CHARACTER = scope:shunned_or_criminal_check }
 }
 
 
@@ -2867,7 +2867,7 @@ scripted_trigger yearly_1030_could_get_homosexual_secret_trigger = {
 		has_sexuality = bisexual
 	}
 	save_temporary_scope_as = shunned_or_criminal_check
-	trait_is_shunned_or_criminal_in_my_or_lieges_faith_trigger = { TRAIT = sodomite GENDER_CHARACTER = scope:shunned_or_criminal_check }
+	trait_is_shunned_or_criminal_in_my_or_lieges_faith_trigger = { TRAIT = trait:sodomite GENDER_CHARACTER = scope:shunned_or_criminal_check }
 }
 
 scripted_trigger yearly_1030_could_get_cannibal_secret_trigger = {
@@ -2879,7 +2879,7 @@ scripted_trigger yearly_1030_could_get_cannibal_secret_trigger = {
 	#is_adult = yes
 	is_lotr_adult = yes
 	save_temporary_scope_as = shunned_or_criminal_check
-	trait_is_shunned_or_criminal_in_my_or_lieges_faith_trigger = { TRAIT = cannibal GENDER_CHARACTER = scope:shunned_or_criminal_check }
+	trait_is_shunned_or_criminal_in_my_or_lieges_faith_trigger = { TRAIT = trait:cannibal GENDER_CHARACTER = scope:shunned_or_criminal_check }
 }
 
 scripted_trigger yearly_1030_could_get_non_believer_secret_trigger = {
@@ -2901,7 +2901,7 @@ scripted_trigger yearly_1030_could_get_witch_secret_trigger = {
 	#is_adult = yes
 	is_lotr_adult = yes
 	save_temporary_scope_as = shunned_or_criminal_check
-	trait_is_shunned_or_criminal_in_my_or_lieges_faith_trigger = { TRAIT = witch GENDER_CHARACTER = scope:shunned_or_criminal_check }
+	trait_is_shunned_or_criminal_in_my_or_lieges_faith_trigger = { TRAIT = trait:witch GENDER_CHARACTER = scope:shunned_or_criminal_check }
 }
 
 scripted_trigger yearly_1030_suitable_target_trigger = {
@@ -2925,7 +2925,7 @@ scripted_trigger yearly_1030_suitable_target_trigger = {
 }
 
 scripted_trigger yearly_1030_hooked_character_trigger = {
-		is_available_ai_adult = yes
+	is_available_ai_adult = yes
 	location = root.location
 }
 
@@ -4399,7 +4399,7 @@ yearly.1050 = { #by Mathilda Bjarnehed
 			}
 			else = {
 				add_trait_xp = {
-				trait = lifestyle_blademaster
+					trait = lifestyle_blademaster
 					value = 10
 				}
 			}
@@ -4735,7 +4735,7 @@ yearly.1051 = { #by Mathilda Bjarnehed
 				if = {
 					limit = { has_trait = lifestyle_blademaster }
 					add_trait_xp = {
-					trait = lifestyle_blademaster
+						trait = lifestyle_blademaster
 						value = 10
 					}
 				}
@@ -4748,7 +4748,7 @@ yearly.1051 = { #by Mathilda Bjarnehed
 				if = {
 					limit = { has_trait = lifestyle_blademaster }
 					add_trait_xp = {
-					trait = lifestyle_blademaster
+						trait = lifestyle_blademaster
 						value = 5
 					}
 				}
@@ -4765,12 +4765,12 @@ yearly.1051 = { #by Mathilda Bjarnehed
 					if = {
 						limit = { has_trait = lifestyle_blademaster }
 						add_trait_xp = {
-						trait = lifestyle_blademaster
+							trait = lifestyle_blademaster
 							value = 5
 						}
 					}
 					else = { add_trait = lifestyle_blademaster }
-				}
+				}		
 				add_prestige = medium_prestige_value
 			}
 			#Murder
@@ -7474,9 +7474,7 @@ yearly.1090 = { #by Mathilda Bjarnehed
 				limit = { NOT = { exists = scope:traveler } }
 
 				random_independent_ruler = {
-					limit = {
-						yearly_1090_foreign_ruler_for_creation_trigger = yes
-					}
+					limit = { yearly_1090_foreign_ruler_for_creation_trigger = yes }
 					save_scope_as = creation_template_ruler
 				}
 

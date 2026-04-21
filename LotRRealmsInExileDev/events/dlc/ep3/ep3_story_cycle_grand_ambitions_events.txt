@@ -526,6 +526,7 @@ grand_ambitions.0003 = {
 	immediate = {
 		# Create Adventurer
 		save_scope_as = adventurer
+		clear_saved_scope = lost_primary_title
 		hidden_effect = {
 			# Plus for our memory variable.
 			scope:story.var:target_title = { save_scope_as = lost_primary_title }
@@ -2762,7 +2763,11 @@ grand_ambitions.0180 = {
 	}
 	right_portrait = {
 		character = root.faith.religious_head
-		animation = acknowledging
+		triggered_animation = {
+			trigger = { religion = religion:christianity_religion }
+			animation = acknowledging # anim uses crucifix scepter
+		}
+		animation = war_over_tie
 	}
 
 	trigger = {
@@ -3596,11 +3601,15 @@ grand_ambitions.0201 = {
 
 	left_portrait = {
 		character = root
-		animation = scepter
+		triggered_animation = {
+			trigger = { religion = religion:christianity_religion }
+			animation = scepter # anim uses crucifix scepter
+		}
+		animation = war_over_tie
 	}
 	right_portrait = {
 		character = root.faith.religious_head
-		animation = acknowledging
+		animation = obsequious_bow
 	}
 
 	immediate = { save_scope_as = root_scope }
@@ -3923,7 +3932,11 @@ grand_ambitions.0300 = {
 
 	left_portrait = {
 		character = root
-		animation = acknowledging
+		triggered_animation = {
+			trigger = { religion = religion:christianity_religion }
+			animation = acknowledging # anim uses crucifix scepter
+		}
+		animation = war_over_tie
 	}
 	right_portrait = {
 		character = scope:foreign_ruler

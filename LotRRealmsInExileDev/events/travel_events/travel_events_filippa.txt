@@ -909,13 +909,13 @@ scripted_trigger is_suitable_guide_trigger = {
 		}
 		#Random educated person
 		AND = {
-				learning > medium_skill_rating
-				OR = {
-					has_trait = scholar
-					has_trait = education_learning_3
-					has_trait = education_learning_4
-					has_trait = education_learning_5
-				}
+			learning > medium_skill_rating
+			OR = {
+				has_trait = scholar
+				has_trait = education_learning_3
+				has_trait = education_learning_4
+				has_trait = education_learning_5
+			}
 			#Organized person
 			OR = {
 				has_trait = logistician
@@ -961,10 +961,10 @@ travel_events.2002 = {
 			}
 		}
 		trigger_else = {
-		static_group_filter = {
-			group = travel_events.2002
-			match = 0.5
-		}
+			static_group_filter = {
+				group = travel_events.2002
+				match = 0.5
+			}
 		}
 		is_available_travelling = yes
 		is_playable_character = yes
@@ -3696,10 +3696,10 @@ travel_events.2010 = {
 			}
 			##Do we like the child?
 			modifier = {
-					opinion = {
-						target = scope:fallen_child
-						value >= low_positive_opinion
-					}
+				opinion = {
+					target = scope:fallen_child
+					value >= low_positive_opinion
+				}
 				add = 50
 			}
 			modifier = {
@@ -4233,14 +4233,14 @@ travel_events.2012 = {
 			modifier = {
 				trigger_if = {
 					limit = { exists = scope:guard_type_character }
-				OR = {
-					opinion = {
-						target = scope:guard_type_character
-						value <= low_negative_opinion
+					OR = {
+						opinion = {
+							target = scope:guard_type_character
+							value <= low_negative_opinion
+						}
+						has_relation_potential_rival = scope:guard_type_character
+						has_relation_rival = scope:guard_type_character
 					}
-					has_relation_potential_rival = scope:guard_type_character
-					has_relation_rival = scope:guard_type_character
-				}
 				}
 				trigger_else = { always = no }
 				add = -50
@@ -4248,7 +4248,7 @@ travel_events.2012 = {
 			modifier = {
 				trigger_if = {
 					limit = { exists = scope:guard_type_character }
-				has_relation_best_friend = scope:guard_type_character
+					has_relation_best_friend = scope:guard_type_character
 				}
 				trigger_else = { always = no }
 				add = 50
@@ -7727,13 +7727,11 @@ travel_events.2021 = {
 		play_music_cue = "mx_cue_low_key_positive"
 		#Generate a random trinket
 		hidden_effect = {
-			scope:estate_character = {
-				generate_trinket_effect = {
-					TRINKET_RECEIVER = root
-					TRINKET_GIVER = root
-					GRAB_ALL_TRINKETS = yes
-					HISTORY_TYPE = stolen_unknown
-				}
+			generate_trinket_effect = {
+				TRINKET_RECEIVER = root
+				TRINKET_GIVER = root
+				GRAB_ALL_TRINKETS = yes
+				HISTORY_TYPE = stolen_unknown
 			}
 		}
 	}
@@ -7955,46 +7953,9 @@ travel_events.2022 = {
 			limit = { has_character_flag = bauble_find }
 			play_music_cue = "mx_cue_low_key_positive"
 		}
-		#Pack scare resolution
-		else_if = {
-			limit = { has_character_flag = went_with_the_pack }
-			play_music_cue = "mx_cue_low_key_positive"
-			if = {
-				limit = {
-					OR = {
-						has_trait = craven
-						has_trait = paranoid
-					}
-				}
-				stress_impact = {
-					base = medium_stress_impact_gain
-				}
-			}
-			else = {
-				stress_impact = {
-					base = minor_stress_impact_gain
-				}
-			}
-		}
-		#Scare resolution
+		#Pack scare / Scare resolution
 		else = {
 			play_music_cue = "mx_cue_negative"
-			if = {
-				limit = {
-					OR = {
-						has_trait = craven
-						has_trait = paranoid
-					}
-				}
-				stress_impact = {
-					base = major_stress_impact_gain
-				}
-			}
-			else = {
-				stress_impact = {
-					base = medium_stress_impact_gain
-				}
-			}
 		}
 	}
 	#A1: Murder Attempt - Someone tried to murder me! And YOU'RE probably in on it!
@@ -10164,7 +10125,7 @@ travel_events.2028 = {
 }
 
 #Visit a cereal field - Encounter a heathen
-travel_events.2029 = { 
+travel_events.2029 = {
 	type = character_event
 	title = travel_events.2029.t
 	desc = travel_events.2029.desc
@@ -11078,7 +11039,6 @@ travel_events.2032 = {
 	#You should become my court physician
 	option = {
 		name = travel_events.2032.b
-
 		trigger = {
 			can_employ_court_position_type = court_physician_court_position
 			NOR = {
@@ -11092,7 +11052,6 @@ travel_events.2032 = {
 				}
 			}
 		}
-
 		remove_short_term_gold = minor_gold_value
 		add_character_flag = hired_physician
 		add_courtier = scope:herbalist_character
@@ -16514,7 +16473,7 @@ travel_events.2110 = {
 				factor = 3
 			}
 			modifier = {
-					has_relation_rival = scope:knight_to_sacrifice
+				has_relation_rival = scope:knight_to_sacrifice
 
 				factor = 2
 			}

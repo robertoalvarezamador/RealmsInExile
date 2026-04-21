@@ -1008,6 +1008,10 @@ stewardship_domain.1073 = {
 		name = stewardship_domain.1073.a
 		
 		trigger = { culture = { culture_conversion_to_allowed_culture = { TARGET = scope:target_county.culture } } is_ai = no }
+		
+		trigger = { # This can cause culture-gore, so avoid the ai taking it
+			is_ai = no
+		}
 
 		add_stewardship_lifestyle_xp = medium_lifestyle_xp
 		duel = {
@@ -6877,7 +6881,7 @@ stewardship_domain_special.1500 = {
 				days = { 7 14 }
 			}
 
-			#Starts up the random event cycle, with the 1st event occuring after 30-45 days.
+			#Starts up the random event cycle, with the 1st event occurring after 30-45 days.
 			set_variable = {
 				name = stewardship_domain_special_1500_remaining_random_events
 				value = 4 #4 random events for the longer/expensive option.
@@ -6954,7 +6958,7 @@ stewardship_domain_special.1500 = {
 				days = { 7 14 }
 			}
 
-			#Starts up the random event cycle, with the 1st event occuring after 30-45 days.
+			#Starts up the random event cycle, with the 1st event occurring after 30-45 days.
 			set_variable = {
 				name = stewardship_domain_special_1500_remaining_random_events
 				value = 3 #3 random events for the shorter/cheaper option.
@@ -9276,6 +9280,12 @@ stewardship_domain_special.3012 = {
 				modifier = county_increased_opinion_modifier
 				years = 25
 			}
+			if = {
+				limit = {
+					has_county_modifier = peasant_war_lost_county_modifier
+				}
+				remove_county_modifier = peasant_war_lost_county_modifier
+			}
 		}
 		add_dread = minor_dread_gain
 
@@ -9296,15 +9306,15 @@ stewardship_domain_special.3012 = {
 
 		trigger_event = {
 			id = stewardship_domain_special.3014
-		}						
-	
+		}
+
 		ai_chance = {
 			base = 50
 			ai_value_modifier = {
 				ai_vengefulness = 0.5
 			}
-		}			
-	}	
+		}
+	}
 
 	# Throw Some Gold Around
 	option = {
@@ -9314,12 +9324,18 @@ stewardship_domain_special.3012 = {
 			save_scope_value_as = {
 				name = stewardship_domain_special_3012_spent_gold
 				value = yes
-			}	
+			}
 		}
 		scope:stewardship_domain_special_3010_county = {
 			add_county_modifier = {
 				modifier = county_increased_opinion_modifier
 				years = 25
+			}
+			if = {
+				limit = {
+					has_county_modifier = peasant_war_lost_county_modifier
+				}
+				remove_county_modifier = peasant_war_lost_county_modifier
 			}
 		}
 		stress_impact = {
@@ -9334,8 +9350,8 @@ stewardship_domain_special.3012 = {
 			ai_value_modifier = {
 				ai_greed = -0.5
 			}
-		}			
-	}	
+		}
+	}
 
 }
 

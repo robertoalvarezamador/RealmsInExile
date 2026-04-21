@@ -106,7 +106,7 @@ game_rule.1001 = { #by Mathilda Bjarnehed
 	hidden = yes
 	
 	trigger = {
-		is_from_ruler_designer = no # Do not modify the family of somoene from the ruler designer
+		is_from_ruler_designer = no # Do not modify the family of someone from the ruler designer
 		#Is in need of family
 		NOT = {
 			exists = player_heir
@@ -131,7 +131,7 @@ game_rule.1001 = { #by Mathilda Bjarnehed
 			government_has_flag = government_is_republic
 			government_has_flag = government_is_theocracy
 			has_character_flag = do_not_generate_starting_family
-			
+			government_has_flag = government_is_herder
 			has_culture = culture:wastelands #LotR
 			is_elf = yes #LotR
 			has_character_flag = no_auto_family
@@ -171,8 +171,8 @@ game_rule.1001 = { #by Mathilda Bjarnehed
 					every_child = {
 						limit = {
 							age >= 35
-			}
-				save_scope_as = childless_heir
+						}
+						save_scope_as = childless_heir
 						game_rule_create_spouse_and_children = { CHARACTER = scope:childless_heir LOCATION = scope:location_scope }
 					}
 				}
@@ -1624,20 +1624,20 @@ game_rule.1101 = {
 	}
 	right_portrait = {
 		character = scope:loser
-		# triggered_animation = {
-		# 	trigger = {
-		# 		scope:loser = {
-		# 			NOT = { is_in_list = kill_list }
-		# 		}
-		# 	}
-		# 	animation = random_weapon_yield
-		# }
-		# triggered_animation = {
-		# 	trigger = {
-		# 		scope:loser = { is_in_list = kill_list }
-		# 	}
-		# 	animation = map_fear
-		# }
+		triggered_animation = {
+			trigger = {
+				scope:loser = {
+					NOT = { is_in_list = kill_list }
+				}
+			}
+			animation = random_weapon_yield
+		}
+		triggered_animation = {
+			trigger = {
+				scope:loser = { is_in_list = kill_list }
+			}
+			animation = map_fear
+		}
 	}
 	override_background = { reference = battlefield }
 
