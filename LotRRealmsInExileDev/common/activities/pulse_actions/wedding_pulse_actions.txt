@@ -727,10 +727,6 @@ wedding_gift = {
 						artifact_can_be_gift_to_trigger = { RECIPIENT = scope:second }
 						is_equipped = no
 						#LotR
-						NOR = { # So the AI doesn't hand out its most precious stuff
-							has_variable = ungiftable
-							has_variable = ai_ungiftable
-						}
 						trigger_if = { # If it's an Elven wedding and you have minor Elven artifacts, pick them
 							limit = {
 								scope:second = { is_elf = yes }
@@ -738,10 +734,6 @@ wedding_gift = {
 									any_character_artifact = {
 										has_variable = elven
 										is_equipped = no
-										NOR = {
-											has_variable = ungiftable
-											has_variable = ai_ungiftable
-										}
 									}
 								}
 							}
