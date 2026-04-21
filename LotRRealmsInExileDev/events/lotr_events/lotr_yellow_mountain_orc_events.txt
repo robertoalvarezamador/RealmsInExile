@@ -785,7 +785,7 @@ yellow_mountain_orc.200 = {			#RoA Ulzog and Khorahil
 	desc = yellow_mountain_orc.200.desc
 	theme = learning
 	override_background = {
-		reference = throne_room_orc
+		reference = throne_room_evil
 	}
 	left_portrait = {
 		character = root
@@ -793,8 +793,9 @@ yellow_mountain_orc.200 = {			#RoA Ulzog and Khorahil
 	}
 	
 	immediate = {
-		
+
 	}
+	
 	option = { #Convert
 		name = yellow_mountain_orc.200.a
 		set_character_faith_with_conversion = faith:faith_murghuri
@@ -808,7 +809,11 @@ yellow_mountain_orc.200 = {			#RoA Ulzog and Khorahil
 		add_trait = diligent
 		add_character_modifier = {
 			modifier = orcs_settling_mablad_dum
-			years = 50
+			years = 5
+		}
+		add_character_modifier = {
+			modifier = orcs_infrastructure_support
+			years = 5
 		}
 		ai_chance = {
 			base = 100 
@@ -822,5 +827,116 @@ yellow_mountain_orc.200 = {			#RoA Ulzog and Khorahil
             reason = rival_grave_insult
             involved_character = character:lineofulkhash6
         }		
+	}	
+}
+
+yellow_mountain_orc.201 = {			#Petition Nazgul Decision event
+	content_source = realms_dlc
+	type = character_event
+	title = yellow_mountain_orc.201.t
+	desc = yellow_mountain_orc.201.desc
+	theme = tributary
+	override_background = {
+		reference = throne_room_evil
+	}
+	left_portrait = {
+		character = root
+		animation = beg
+	}
+	
+	immediate = {		
+		save_scope_as = orc_petitioner
+		scope:petitioned_nazgul = { 
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = yellow_mountain_orc.201.a.tt
+				left_icon = scope:petitioned_nazgul
+				right_icon = scope:orc_petitioner
+				add_piety = 100				
+			}
+			add_hook = {
+				target = scope:orc_petitioner
+				type = favor_hook
+			}
+		}		
+	}
+	option = { #Development Aid
+		name = yellow_mountain_orc.201.a
+		add_character_modifier = {
+			modifier = orcs_settling_mablad_dum
+			years = 5
+		}
+	}
+	option = { #Armies
+		name = yellow_mountain_orc.201.b
+		random_list = {
+			25 = {
+				spawn_army = {
+					uses_supply = yes
+					inheritable = no
+					name = dark_reinforcements
+					men_at_arms = {
+						type = orc_trackers
+						stacks = {
+							value = 2
+							multiply = scope:orc_petitioner.primary_title.tier
+						}
+					}
+					location = capital_province
+				}				
+			}
+			25 = {
+				spawn_army = {
+					uses_supply = yes
+					inheritable = no
+					name = dark_reinforcements
+					men_at_arms = {
+						type = orc_archers
+						stacks = {
+							value = 2
+							multiply = scope:orc_petitioner.primary_title.tier
+						}
+					}
+					location = capital_province
+				}				
+			}
+			25 = {
+				spawn_army = {
+					uses_supply = yes
+					inheritable = no
+					name = dark_reinforcements
+					men_at_arms = {
+						type = orc_warriors
+						stacks = {
+							value = 2
+							multiply = scope:orc_petitioner.primary_title.tier
+						}
+					}
+					location = capital_province
+				}				
+			}
+			25 = {
+				spawn_army = {
+					uses_supply = yes
+					inheritable = no
+					name = dark_reinforcements
+					men_at_arms = {
+						type = orc_pikemen
+						stacks = {
+							value = 2
+							multiply = scope:orc_petitioner.primary_title.tier
+						}
+					}
+					location = capital_province
+				}				
+			}
+		}		
+	}
+	option = { #Infrastructure Support
+		name = yellow_mountain_orc.201.c
+		add_character_modifier = {
+			modifier = orcs_infrastructure_support
+			years = 5
+		}		
 	}	
 }

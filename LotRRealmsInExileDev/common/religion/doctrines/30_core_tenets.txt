@@ -6651,6 +6651,50 @@
 		}
 	}
 	
+	tenet_wraith_worship = { # Unlocks Petition Murghuri decision for Yellow Mountain orcs
+		icon = tenet_primacy_of_mandos
+
+		is_shown = {
+			religion = religion:southern_orcish_religion
+		}
+		can_pick = {
+			custom_description = {
+				text = doctrine_no_head_of_faith_trigger
+				doctrine:doctrine_no_head = { is_in_list = selected_doctrines }
+			}
+			custom_description = {
+				text = incompatible_tenet_false_conversion_sanction_trigger
+				NOT = {
+					doctrine:tenet_false_conversion_sanction = { is_in_list = selected_doctrines }
+				}
+			}
+		}
+
+		piety_cost = {
+			value = faith_tenet_cost_high
+			# Multiplier for keeping same tenet
+			if = {
+				limit = { has_doctrine = tenet_wraith_worship }
+				multiply = faith_unchanged_doctrine_cost_mult
+			}			
+		}
+
+		parameters = {
+			petition_nazgul_decision = yes
+		}
+
+		character_modifier = {
+			different_faith_liege_opinion = 15
+			opinion_of_different_faith_liege = 15
+			monthly_piety_gain_per_dread_add = 0.01
+			dread_gain_mult = 0.1
+		}
+
+		traits = {
+			virtues = { nazgul = { scale = 3 weight = 2 } }			
+		}
+	}
+	
 	tenet_deep_worship = {		#Deep Cultist Nameless Thing worship- Adorcism+
 		icon = core_tenet_bhakti
 
@@ -6677,6 +6721,7 @@
 
 		parameters = {
 			spirit_possession_active = yes
+			deep_cult_decision = yes
 		}
 
 		character_modifier = {
