@@ -658,24 +658,28 @@ decision_beat_bandits = {
 	}
 
 	is_valid = {
-		trigger_if = {
-			limit = { has_character_flag = seregul_focusing_south }
-			completely_controls = title:d_barasi
-		}
-		trigger_if = {
-			limit = { has_character_flag = seregul_focusing_west }
-			completely_controls = title:d_pel
-		}
-		trigger_else = {
-			OR = {
+		OR = {
+			AND = {
 				custom_tooltip = {
-					text = focused_east
-					has_character_flag = seregul_focusing_east
+					text = focused_south
+					has_character_flag = seregul_focusing_south
 				}
+				completely_controls = title:d_barasi
+			}
+			AND = {
 				custom_tooltip = {
-					text = focused_everywhere
-					has_character_flag = seregul_focusing_everywhere
+					text = focused_west
+					has_character_flag = seregul_focusing_west
 				}
+				completely_controls = title:d_pel
+			}
+			custom_tooltip = {
+				text = focused_east
+				has_character_flag = seregul_focusing_east
+			}
+			custom_tooltip = {
+				text = focused_everywhere
+				has_character_flag = seregul_focusing_everywhere
 			}
 		}
 		NOT = { has_truce = title:c_obishamba.holder }
@@ -800,24 +804,28 @@ decision_beat_elves = {
 	}
 
 	is_valid = {
-		trigger_if = { 
-			limit = { has_character_flag = seregul_focusing_south }
-			completely_controls = title:d_barasi
-		}
-		trigger_if = {
-			limit = { has_character_flag = seregul_focusing_east }
-			completely_controls = title:d_shanwo
-		}
-		trigger_else = {
-			OR = {
+		OR = {
+			AND = {
 				custom_tooltip = {
-					text = focused_west
-					has_character_flag = seregul_focusing_west
+					text = focused_south
+					has_character_flag = seregul_focusing_south
 				}
+				completely_controls = title:d_barasi
+			}
+			AND = {
 				custom_tooltip = {
-					text = focused_everywhere
-					has_character_flag = seregul_focusing_everywhere
+					text = focused_east
+					has_character_flag = seregul_focusing_east
 				}
+				completely_controls = title:d_shanwo
+			}
+			custom_tooltip = {
+				text = focused_west
+				has_character_flag = seregul_focusing_west
+			}
+			custom_tooltip = {
+				text = focused_everywhere
+				has_character_flag = seregul_focusing_everywhere
 			}
 		}
 		NOT = { has_truce = title:c_mokuba.holder }
@@ -893,22 +901,20 @@ decision_stabilize_pel = {	# Make your vassals like you
 	 		limit = { is_ai = no }
 			custom_tooltip = {
 				text = stabilize_pel
-				title:k_pel = {
-					any_dejure_vassal_title_holder = {
-						count = all
-						highest_held_title_tier > tier_barony
-						highest_held_title_tier < tier_kingdom
-						holds_landed_title = yes
-						is_vassal_of = root
-						OR = {
-	 						opinion = {
-	 							target = root
-	 							value >= 50
-	 						}
-							has_dread_level_towards = {
-								target = root
-								level = 2
-							}
+				any_vassal = {
+					count = all
+					any_held_title = { target_is_de_jure_liege_or_above = title:k_pel }
+					highest_held_title_tier > tier_barony
+					highest_held_title_tier < tier_kingdom
+					holds_landed_title = yes
+					OR = {
+	 					opinion = {
+	 						target = root
+	 						value >= 50
+	 					}
+						has_dread_level_towards = {
+							target = root
+							level = 2
 						}
 					}
 				}

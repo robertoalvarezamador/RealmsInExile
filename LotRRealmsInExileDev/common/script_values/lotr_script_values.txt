@@ -1095,41 +1095,47 @@ every_confederation_member_value = {
 
 lotr_seregul_stabilize_values = {
 	value = 0
-	title:k_pel = {
-		every_dejure_vassal_title_holder = {
-			limit = {
-				highest_held_title_tier > tier_barony
-				highest_held_title_tier < tier_kingdom
-				holds_landed_title = yes
-				is_vassal_of = root
-				OR = {
-	 				opinion = {
-	 					target = root
-						value >= 50
-					}
-					has_dread_level_towards = {
-						target = root
-						level = 2
-					}
+	every_vassal = {
+		limit = {
+			any_held_title = { target_is_de_jure_liege_or_above = title:k_pel }
+			highest_held_title_tier > tier_barony
+			highest_held_title_tier < tier_kingdom
+			holds_landed_title = yes
+			OR = {
+	 			opinion = {
+	 				target = root
+	 				value >= 50
+	 			}
+				has_dread_level_towards = {
+					target = root
+					level = 2
 				}
 			}
-			add = 1
 		}
+		add = 1
 	}
 }
 
 lotr_seregul_total = {
 	value = 0
-	title:k_pel = { 
-		every_dejure_vassal_title_holder = {
-			limit = {
-				highest_held_title_tier > tier_barony
-				highest_held_title_tier < tier_kingdom
-				holds_landed_title = yes
-				is_vassal_of = root
+	every_vassal = {
+		limit = {
+			any_held_title = { target_is_de_jure_liege_or_above = title:k_pel }
+			highest_held_title_tier > tier_barony
+			highest_held_title_tier < tier_kingdom
+			holds_landed_title = yes
+			OR = {
+	 			opinion = {
+	 				target = root
+	 				value >= 50
+	 			}
+				has_dread_level_towards = {
+					target = root
+					level = 2
+				}
 			}
-			add = 1 
-		} 
+		}
+		add = 1
 	}
 }
 
