@@ -10791,7 +10791,7 @@ set_armor_artifact_type_effect = {
 # Create the armor
 # -OWNER is always needed
 # -CREATOR needs a scope, if you want no smith specified you can use "random_dummy_gender_effect = yes" before the armor creation effect and then scope:dummy_gender for CREATOR
-# -SET_ARMOR_TYPE has to be a flag, and has to be one of the armor types used in set_armor_artifact_slot_type_effect and ArtifactArmorFullName custom loc key. Use "flag:no" for a random type.
+# -SET_ARMOR_TYPE has to be a flag, and has to be one of the armor types used in set_armor_artifact_type_effect and ArtifactArmorFullName custom loc key. Use "flag:no" for a random type.
 # If scope:adventurer exists this will result in the history entry reading that the weapon was discovered instead of made.
 #
 # Example:
@@ -10827,7 +10827,7 @@ create_artifact_armor_effect = {
 				limit = {
 					exists = scope:smith
 				}
-				set_armor_artifact_slot_type_effect = {
+				set_armor_artifact_type_effect = {
 					BASE_SCOPE = scope:smith
 					NO_TYPE = no
 				}
@@ -10837,7 +10837,7 @@ create_artifact_armor_effect = {
 				}
 			}
 			else = {
-				set_armor_artifact_slot_type_effect = {
+				set_armor_artifact_type_effect = {
 					BASE_SCOPE = scope:owner
 					NO_TYPE = no
 				}
@@ -14336,7 +14336,7 @@ create_artifact_bow_effect = {
 			limit = { scope:bow_type_is_set = flag:no }
 			if = {
 				limit = { exists = scope:bowyer }
-				set_bow_artifact_slot_type_effect = {
+				set_bow_artifact_type_effect = {
 					BASE_SCOPE = scope:bowyer
 					NO_TYPE = no
 				}
@@ -14346,7 +14346,7 @@ create_artifact_bow_effect = {
 				}
 			}
 			else = {
-				set_bow_artifact_slot_type_effect = {
+				set_bow_artifact_type_effect = {
 					BASE_SCOPE = scope:owner
 					NO_TYPE = no
 				}

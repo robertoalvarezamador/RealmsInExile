@@ -1003,11 +1003,12 @@ tgp_capital_not_in_chinese_naming_region = {
 }
 
 tgp_has_unique_chinese_naming = {
-	OR = {
-		capital_county.title_province ?= { tgp_is_in_chinese_naming_region = yes }
-		scope:title.capital_county.title_province ?= { tgp_is_in_chinese_naming_region = yes }
-		culture = { tgp_has_cultural_naming_in_chinese = no }
-	}
+	always = no #LotR
+	# OR = { #LotR
+	# 	capital_county.title_province ?= { tgp_is_in_chinese_naming_region = yes }
+	# 	scope:title.capital_county.title_province ?= { tgp_is_in_chinese_naming_region = yes }
+	# 	culture = { tgp_has_cultural_naming_in_chinese = no }
+	# }
 }
 
 tgp_chinese_naming_tier_trigger = {
