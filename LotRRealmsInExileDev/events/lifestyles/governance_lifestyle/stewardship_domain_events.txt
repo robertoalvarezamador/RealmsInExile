@@ -1007,9 +1007,8 @@ stewardship_domain.1073 = {
 	option = {
 		name = stewardship_domain.1073.a
 		
-		trigger = { culture = { culture_conversion_to_allowed_culture = { TARGET = scope:target_county.culture } } is_ai = no }
-		
 		trigger = { # This can cause culture-gore, so avoid the ai taking it
+		 	culture = { culture_conversion_to_allowed_culture = { TARGET = scope:target_county.culture } } #LotR
 			is_ai = no
 		}
 

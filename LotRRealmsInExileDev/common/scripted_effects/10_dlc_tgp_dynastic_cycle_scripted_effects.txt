@@ -1754,6 +1754,39 @@ tgp_assign_china_realm_name_options_effect = {
 	}
 }
 
+tgp_fire_china_realm_name_event_effect = {
+	if = {
+		limit = {
+			is_ai = no
+		}
+		trigger_event = {
+			id = tgp_dynastic_cycle.9000
+			days = 1 # so the player gets to choose first
+		}
+	}
+	else = {
+		trigger_event = {
+			id = tgp_dynastic_cycle.9000
+			days = 2
+		}
+	}
+}
+
+tgp_fire_china_realm_name_event_for_vassals_effect = {
+	every_vassal = {
+		# Because a change in liege isn't triggered when the title being destroyed
+		limit = {
+			tgp_use_chinese_naming_trigger = yes
+			primary_title = {
+				has_custom_title_name = no
+			}
+			tgp_chinese_naming_tier_trigger = yes
+			tgp_has_unique_chinese_naming = yes
+		}
+		tgp_fire_china_realm_name_event_effect = yes
+	}
+}
+
 # Custom situation history entry setup on phase change
 tgp_dynastic_cycle_record_history_phase_change_effect = {
 

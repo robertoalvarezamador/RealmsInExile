@@ -64,7 +64,7 @@
 					limit = {
 						NOT = { has_variable = artifact_weapon_type }
 					}
-					set_weapon_artifact_slot_type_effect = {
+					set_weapon_artifact_type_effect = {
 						BASE_SCOPE = scope:inspiration_owner
 						NO_TYPE = yes
 					}
@@ -1837,7 +1837,7 @@ bow_inspiration = {
 
 	on_creation = {
 		hidden_effect = { #If they haven't specified what they're gonna make we decide it here
-			set_bow_artifact_slot_type_effect = {
+			set_bow_artifact_type_effect = {
 				BASE_SCOPE = scope:inspiration_owner
 				NO_TYPE = yes
 			}

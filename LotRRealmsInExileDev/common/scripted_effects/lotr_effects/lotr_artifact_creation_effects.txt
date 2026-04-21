@@ -759,3 +759,64 @@ create_artifact_ny_cennacatt_tome_assassin_effect = {
 		save_scope_as = epic
 	}
 }
+
+lotr_create_artifact_weapon_longaxe_effect = {
+	if = {
+		limit = { exists = scope:adventurer }
+		create_artifact = {
+			name = artifact_longaxe_name
+			description = placeholder # Will be re-generated once decorations are added in the post-creation effects.
+			visuals = longaxe
+			type = longaxe
+			modifier = artifact_prowess_1_modifier
+			wealth = scope:wealth
+			quality = scope:quality
+			save_scope_as = newly_created_artifact
+			history = {
+				location = scope:location
+				actor = scope:adventurer
+				recipient = root
+				type = discovered
+			}
+		}
+	}
+	else_if = {
+		limit = { exists = scope:smith }
+		create_artifact = {
+			name = artifact_longaxe_name
+			creator = scope:smith
+			description = placeholder # Will be re-generated once decorations are added in the post-creation effects.
+			visuals = longaxe
+			type = longaxe
+			modifier = artifact_prowess_1_modifier
+			wealth = scope:wealth
+			quality = scope:quality
+			save_scope_as = newly_created_artifact
+		}
+	}
+	else_if = {
+		limit = {
+			scope:host ?= $OWNER$
+			scope:activity ?= { has_activity_type = activity_tournament }
+		}
+		tournament_contest_weapon_prize_effect = { VISUALS = longaxe TYPE = longaxe }
+	}
+	else = {
+		create_artifact = {
+			name = artifact_longaxe_name
+			description = placeholder # Will be re-generated once decorations are added in the post-creation effects.
+			visuals = longaxe
+			type = longaxe
+			modifier = artifact_prowess_1_modifier
+			wealth = scope:wealth
+			quality = scope:quality
+			save_scope_as = newly_created_artifact
+			history = { type = created_before_history }
+		}
+	}
+	scope:newly_created_artifact = {
+		get_longaxe_decoration_effect = yes
+		get_artifact_feature_references_effect = yes
+		set_artifact_description = artifact_longaxe_description
+	}
+}

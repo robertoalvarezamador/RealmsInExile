@@ -149,12 +149,8 @@ ai_has_warlike_personality = {
 }
 
 ai_has_cautious_personality = {
-	OR = { #LOTR
-	this = character:linesteward38 #Denethor is cautious - BALANCE CHANGE, discuss with Hendrix before changing
-	AND = { #LOTR
-	ai_boldness <= 0
-	
 	OR = {
+		this = character:linesteward38 #Denethor is cautious - BALANCE CHANGE, discuss with Hendrix before changing
 		has_trait = paranoid
 		has_trait = craven
 		AND = {

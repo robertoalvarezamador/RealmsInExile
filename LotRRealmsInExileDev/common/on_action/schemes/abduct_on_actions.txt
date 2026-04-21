@@ -22,28 +22,9 @@ abduct_succeeded = {
 		abduct_outcome.2002 #On the Way
 		abduct_outcome.2003 #Unwelcome Guests
 	}
-
 	effect = {
-		scope:target = {
-			if = {
-				limit = {
-					is_alive = yes
-					scope:owner = { is_alive = yes }
-					scope:owner = { any_character_struggle = { is_struggle_type = thani_hazad_struggle } }
-					any_character_struggle = { is_struggle_type = thani_hazad_struggle }
-				}
-				every_character_struggle = {
-					involvement = involved
-					activate_struggle_catalyst = {
-						catalyst = catalyst_abduct_scheme
-						character = scope:owner
-					}
-				}
-			}
-		}
-		### Lotr ###
 		scope:owner = {
-			if = {
+			if = { #LotR
 				limit = {
 					is_alive = yes
 					has_trait = balan_lai_member
@@ -51,8 +32,56 @@ abduct_succeeded = {
 				}
 				trigger_event = lotr_thani_hazad.3016
 			}
+			random = { # chance of inspiring a knight to become eligible for scoundrel accolade
+				chance = 2
+				modifier = {
+					factor = accolade_progress # scales with accolade progress
+				}
+				modifier = { # must have an eligible knight
+					NOT = {
+						any_knight = {
+							can_unlock_accolade_attribute_trigger = {
+								ATTRIBUTE = scoundrel
+							}
+						}
+					}
+					factor = 0
+				}
+				save_scope_as = accolade_liege
+				set_variable = {
+					name = accolade_progress
+					value = 0
+				}
+				random_knight = {
+					limit = {
+						can_unlock_accolade_attribute_trigger = {
+							ATTRIBUTE = scoundrel
+						}
+					}
+					weight = {
+						base = 1
+						modifier = {
+							add = 50
+							is_acclaimed = yes
+						}
+					}
+					save_scope_as = accolade_knight
+				}
+				send_interface_message = {
+					type = msg_accolade_eligibility
+					title = accolade_scoundrel_unlock.t
+					left_icon = scope:accolade_knight
+					right_icon = scope:accolade_liege
+					custom_tooltip = accolade_scoundrel_unlock.tt
+					scope:accolade_knight = {
+						set_variable = {
+							name = scoundrel_attribute_unlock
+							value = yes
+						}
+					}	
+				}
+			}
 		}
-				
 	}
 }
 
@@ -67,7 +96,7 @@ abduct_failed = {
 		abduct_outcome.4003 #Unwelcome Guests
 	}
 	
-	effect = {
+	effect = { #LotR
 		scope:owner = {
 			if = {
 				limit = {
