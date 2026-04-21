@@ -42,6 +42,17 @@ artifact_can_be_gift_base_trigger = {
 		has_variable = ungiftable
 		has_variable = is_tribute_mission_artifact
 		has_variable = artifact_prevent_transfer # not enforced in all script but make life easier for modders.
+		#LotR
+		has_variable = silmaril
+		AND = { #Only the Lord of Gifts can hand out Ring of Power, unless he's dead
+			has_variable = ring_of_power
+			sauron_is_alive = yes
+			artifact_owner != character:lineofsauron
+		}
+		AND = { #So the AI doesn't hand out certain artifacts
+			has_variable = ai_ungiftable
+			artifact_owner = { is_ai = yes }
+		}
 	}
 }
 # e.g. a formal tribute gift 
@@ -52,6 +63,8 @@ artifact_can_be_gift_advance_trigger = {
 		has_variable = banner_house
 		has_variable = bunga_mas_created_by
 		var:artifact_succession_title ?= { is_title_created = yes }
+		#LotR
+		var:heirloom_of_title ?= { is_title_created = yes }
 	}
 }
 
@@ -105,6 +118,18 @@ artifact_can_be_gift_to_trigger = {
 			OR = {
 				var:artifact_succession_title.holder = $RECIPIENT$
 				var:artifact_succession_title.holder != artifact_owner
+			}
+		}
+		trigger_if = { #LotR
+			limit = {
+				var:heirloom_of_title ?= { is_title_created = yes }
+			}
+			# either its title destroyed, or recipient is rightfully owner, or you are not the title's holder
+			OR = {
+				var:heirloom_of_title.holder = $RECIPIENT$
+				var:heirloom_of_title.holder.player_heir = $RECIPIENT$
+				var:heirloom_of_title.holder != artifact_owner
+				var:heirloom_of_title.holder.player_heir != artifact_owner
 			}
 		}
 	}

@@ -64,20 +64,6 @@ gift_artifact_interaction = {
 		#Artifacts locked from being giftable by a variable
 		scope:target = {
 			artifact_can_be_gift_to_trigger = { RECIPIENT = scope:recipient }
-		}
-		#LotR
-		trigger_if = { #Only the Lord of Gifts will hand out Rings of Power
-			limit = { 
-				scope:target = { has_variable = ring_of_power }
-				sauron_is_alive = yes
-			}
-			scope:actor = { is_sauron = yes }
-		}
-		trigger_if = { #Story items can't be gifted by the AI
-			limit = { 
-				scope:target = { has_variable = ai_ungiftable }
-			}
-			scope:actor = { is_ai = no }
 		}			
 	}
 
