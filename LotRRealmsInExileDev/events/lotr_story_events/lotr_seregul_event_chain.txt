@@ -302,9 +302,8 @@ seregul.0001 = { #The Fate of the Mayor
 			add_opinion = { modifier = insult_opinion target = root opinion = -50 }
 		}
 		start_war = {
-			casus_belli = duchy_conquest_cb
+			casus_belli = stabilize_pel_cb
 			target = character:lineofzuberi7
-			target_title = title:d_barasi
 		}
 		ai_chance = {
 			base = 0 # LotR: This should be tied to WotR mode.
@@ -746,14 +745,11 @@ seregul.0004 = { #How to deal with the city?
 	}
    
 	option = { #War
-		trigger = {
-			NOT = { is_at_war_with = title:d_barasi.holder }
-		}
+		trigger = { NOT = { is_at_war_with = title:d_barasi.holder } }
 		name = seregul.0004.a 
 		start_war = {
-			casus_belli = duchy_conquest_cb
+			casus_belli = stabilize_pel_cb
 			target = title:d_barasi.holder
-			target_title = title:d_barasi
 		}
 		add_dread = 15
 		every_vassal_or_below = {
@@ -1089,22 +1085,12 @@ seregul.0006 = { #What about the Druedain?
    
 	option = { #Conquer, vassals get grumpy 
 		name = seregul.0006.a
-		if = {
-			limit = { scope:chaialla_ruler.primary_title.tier = tier_duchy }
-			start_war = {
-				casus_belli = duchy_conquest_cb
-				target = scope:chaialla_ruler
-				target_title = scope:chaialla_ruler.primary_title
-			}
+
+		start_war = {
+			casus_belli = stabilize_pel_cb
+			target = scope:chaialla_ruler
 		}
-		else_if = {
-			limit = { scope:chaialla_ruler.primary_title.tier = tier_county }
-			start_war = {
-				casus_belli = duchy_conquest_cb
-				target = scope:chaialla_ruler
-				target_title = scope:chaialla_ruler.primary_title
-			}
-		}
+
 		add_dread = 5
 		every_vassal_or_below = {
 			limit = { highest_held_title_tier > tier_barony }
@@ -1168,7 +1154,7 @@ seregul.0006 = { #What about the Druedain?
 				}
 				desc = seregul.0006.b.tt.tributary
 				start_war = {
-					casus_belli = vassalization_cb
+					casus_belli = stabilize_pel_cb
 					target = scope:chaialla_ruler
 				}
 				every_vassal_or_below = {
@@ -1283,11 +1269,11 @@ seregul.0101 = { # Bandits and Magri
 					}
 				}
 				start_war = {
-					casus_belli = de_jure_cb
+					casus_belli = stabilize_pel_cb
 					target = scope:bandit_ruler
 				}
 				start_war = {
-					casus_belli = de_jure_cb
+					casus_belli = stabilize_pel_cb
 					target = scope:mag_ruler
 				}
 				every_vassal_or_below = {
@@ -1316,11 +1302,11 @@ seregul.0101 = { # Bandits and Magri
 	option = { # Pick them off individually
 		name = seregul.0101.b
 		start_war = {
-			casus_belli = de_jure_cb
+			casus_belli = stabilize_pel_cb
 			target = scope:bandit_ruler
 		}
 		start_war = {
-			casus_belli = de_jure_cb
+			casus_belli = stabilize_pel_cb
 			target = scope:mag_ruler
 		}
 		every_vassal_or_below = {
@@ -1462,7 +1448,7 @@ seregul.0102 = { # How to Pacify the Bandits?
 					min = -19
 				}
 				start_war = {
-					casus_belli = vassalization_cb
+					casus_belli = stabilize_pel_cb
 					target = title:c_obishamba.holder
 				}
 				every_vassal_or_below = {
@@ -1498,9 +1484,8 @@ seregul.0102 = { # How to Pacify the Bandits?
 	option = { #Conquest
 		name = seregul.0102.b
 		start_war = {
-			casus_belli = county_conquest_cb
+			casus_belli = stabilize_pel_cb
 			target = scope:bandit_king
-			target_title = scope:bandit_king.primary_title
 		}
 		add_dread = 20
 		every_vassal_or_below = {
@@ -1537,7 +1522,6 @@ seregul.0102 = { # How to Pacify the Bandits?
 			vassal_contract_set_obligation_level = { type = feudal_government_levies level = 1 }
 			remove_variable = bandit_king_vassalized
 		}
-		scope:join_war = { add_attacker = root }
 	}
 }
 
@@ -1579,9 +1563,8 @@ seregul.0103 = { # How to tackle the Mag?
 	option = { #Conquest
 		name = seregul.0103.a
 		start_war = {
-			casus_belli = duchy_conquest_cb
+			casus_belli = stabilize_pel_cb
 			target = scope:mag_ruler
-			target_title = scope:mag_ruler.primary_title
 		}
 		add_dread = 20
 		every_vassal_or_below = {
@@ -1653,7 +1636,7 @@ seregul.0103 = { # How to tackle the Mag?
 					min = -19
 				}
 				start_war = {
-					casus_belli = vassalization_cb
+					casus_belli = stabilize_pel_cb
 					target = scope:mag_ruler
 				}
 				every_vassal_or_below = {
@@ -1758,7 +1741,7 @@ seregul.0201 = { #Focus West
 					min = -19
 				}
 				start_war = {
-					casus_belli = vassalization_cb
+					casus_belli = stabilize_pel_cb
 					target = scope:toya
 				}
 				every_vassal_or_below = {
@@ -1789,7 +1772,7 @@ seregul.0201 = { #Focus West
 	option = { #Hope that you are faster than the elves!
 		name = seregul.0201.b
 		start_war = {
-			casus_belli = vassalization_cb
+			casus_belli = stabilize_pel_cb
 			target = scope:toya
 		}
 		add_character_modifier = {
@@ -1898,7 +1881,7 @@ seregul.0202 = { #Negotiate with Terilaen
 					min = -19
 				}
 				start_war = {
-					casus_belli = vassalization_cb
+					casus_belli = stabilize_pel_cb
 					target = scope:toya
 				}
 				every_vassal_or_below = {
@@ -1964,7 +1947,7 @@ seregul.0251 = { # Five years to stabilize Pél!
 		name = seregul.0251.b
 		trigger = { NOT = { completely_controls = title:c_shalala } }
 		start_war = {
-			casus_belli = de_jure_cb
+			casus_belli = stabilize_pel_cb
 			target = title:c_shalala.holder
 		}
 	}
@@ -1975,7 +1958,7 @@ seregul.0251 = { # Five years to stabilize Pél!
 			list = target_character
 			character:lineofagathohin173 = {
 				start_war ?= {
-					casus_belli = de_jure_cb
+					casus_belli = stabilize_pel_cb
 					target ?= prev
 				}
 			}
@@ -1985,7 +1968,7 @@ seregul.0251 = { # Five years to stabilize Pél!
 		name = seregul.0252.d
 		trigger = { NOT = { completely_controls = title:c_mokuba } }
 		start_war = {
-			casus_belli = de_jure_cb
+			casus_belli = stabilize_pel_cb
 			target = title:c_mokuba.holder
 		}
 	}
@@ -2259,6 +2242,7 @@ seregul.0300 = { # Think to the future
 		add_prestige = medium_prestige_gain
 		confederation = {
 			every_confederation_member = {
+				limit = { this != root }
 				add_opinion = {
 					modifier = grateful_opinion
 					opinion = 10
@@ -2437,7 +2421,7 @@ seregul.0303 = { # The Offer...
 	}
 }
 
-seregul.0316 = { # Bring this to the Balan-Lai
+seregul.0316 = { # When will I bring this to the Balan Lai
 	content_source = realms_dlc
 	type = character_event
 	theme = diplomacy
@@ -2498,18 +2482,23 @@ seregul.0304 = { # Bring the Issue to the Balan Lai
 		animation = schadenfreude
 	}
 	immediate = {
-		struggle:thani_hazad_struggle = {
-				every_involved_ruler = {
-				limit = { this != root }
-				send_interface_toast = {
-					title = seregul.0304.toast
-					left_icon = root
-					right_icon = this
-					show_as_tooltip = {
-						struggle:thani_hazad_struggle = {
-							activate_struggle_catalyst = {
-								catalyst = catalyst_stormhost_threatens
-								character = root
+		hidden_effect = {
+			struggle:thani_hazad_struggle = {
+					every_involved_ruler = {
+					limit = { 
+						this != root 
+						has_trait = balan_lai_member
+					}
+					send_interface_toast = {
+						title = seregul.0304.toast
+						left_icon = root
+						right_icon = this
+						show_as_tooltip = {
+							struggle:thani_hazad_struggle = {
+								activate_struggle_catalyst = {
+									catalyst = catalyst_stormhost_threatens
+									character = root
+								}
 							}
 						}
 					}
