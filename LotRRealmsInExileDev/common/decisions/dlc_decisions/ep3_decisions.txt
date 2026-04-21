@@ -1,4 +1,5 @@
-﻿hold_triumph_decision = {
+﻿### Hold a Triumph ###
+hold_triumph_decision = {
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/ep3_decision_hold_triumph.dds"
 	}
@@ -1848,7 +1849,10 @@ adopt_state_faith = {
 			add_piety = massive_piety_gain
 			top_liege = {
 				if = {
-					limit = { faith = primary_title.state_faith }
+					limit = {
+						faith = primary_title.state_faith
+						this != root
+					}
 					add_opinion = {
 						target = root
 						modifier = converted_to_state_faith_opinion
@@ -1966,6 +1970,7 @@ adopt_state_faith = {
 	}
 }
 
+### Found Salon ###
 found_salon_decision = {
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/decision_golden_age.dds"
@@ -2890,7 +2895,10 @@ foster_integration_decision = {
 		}
 		if = {
 			limit = {
-				top_liege = { is_ai = yes }
+				top_liege = {
+					is_ai = yes
+					this != root
+				}
 			}
 			top_liege = {
 				add_opinion = {
@@ -2961,6 +2969,7 @@ foster_integration_decision = {
 	}
 }
 
+### Gather Faction Support ###
 gather_faction_support_decision = {
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds"
