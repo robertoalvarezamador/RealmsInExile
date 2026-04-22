@@ -489,7 +489,16 @@ decision_bellakar_vassalise_izindubeth = {
 	
 	is_shown = {
 		current_year >= 6000
-		global_var:bellakar_south_focus = yes		
+		global_var:bellakar_south_focus = yes	
+		NOT = {
+			OR = { 
+				any_vassal_or_below = {
+					has_title = title:k_izindizanda_eruhinim
+				}
+				has_title = title:k_izindizanda_eruhinim
+			}
+		}
+		exists = title:k_izindizanda_eruhinim.holder	
 		culture = {
 			has_cultural_pillar = heritage_bellakari
 		}
