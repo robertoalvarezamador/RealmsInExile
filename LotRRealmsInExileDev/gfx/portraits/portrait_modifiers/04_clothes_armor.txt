@@ -1586,7 +1586,7 @@
                 mode = add
                 gene = clothes
                 template = numenorean_war_clothes
-				range = { 0 0.49 } # For the randomness to work correctly
+				range = { 0 0.24 } # For the randomness to work correctly
             }
             accessory = {
 				mode = add
@@ -1629,7 +1629,7 @@
                 mode = add
                 gene = clothes
                 template = numenorean_war_clothes
-				range = { 0 0.49 } # For the randomness to work correctly
+				range = { 0 0.24 } # For the randomness to work correctly
             }
             accessory = {
 				mode = add
@@ -1662,7 +1662,7 @@
                 mode = add
                 gene = clothes
                 template = numenorean_war_clothes
-				range = { 0.51 1 } # For the randomness to work correctly
+				range = { 0.26 0.49 } # For the randomness to work correctly
             }
             accessory = {
 				mode = add
@@ -1671,7 +1671,7 @@
 				range = { 0 1 }
 			}
         }
-        outfit_tags = { military_outfit numenorean_war_prince black_numenorean_war_prince }
+        outfit_tags = { military_outfit numenorean_war_prince }
         weight = {
             base = 0
             modifier = {
@@ -1685,6 +1685,123 @@
                 portrait_royalty_armor_in_army_trigger = {
                     CULTURE_INPUT = numenorean
                 }
+            }
+        }
+    }
+
+    ## Black Numenorean ##	
+	
+    black_numenorean_war_low = {#Black Numenorean
+        dna_modifiers = {
+            accessory = {
+                mode = add
+                gene = clothes
+                template = numenorean_war_clothes
+				range = { 0.51 0.74 } # For the randomness to work correctly
+            }
+            accessory = {
+				mode = add
+				gene = cloaks
+				template = no_cloak
+				range = { 0 1 }
+			}
+        }
+        outfit_tags = { military_outfit black_numenorean_war_low }
+        weight = {
+            base = 0
+            modifier = {
+                add = 150
+                OR = {
+                    portrait_commoner_armor_trigger = { 
+                        CULTURE_INPUT = numenorean
+                    }
+                    portrait_low_nobles_armor_trigger = { 
+                        CULTURE_INPUT = numenorean
+                    }
+                }
+                scope:culture = culture:black_numenorean
+            }
+            modifier = {
+                add = 21        # So priests who are actively serving in a raised army as a commander or knight wear armor instead of priest robes
+                OR = {
+                    portrait_commoner_armor_in_army_trigger = { 
+                        CULTURE_INPUT = numenorean
+                    }
+                    portrait_low_nobles_armor_in_army_trigger = { 
+                        CULTURE_INPUT = numenorean
+                    }
+                }
+                scope:culture = culture:black_numenorean
+            }
+        }
+    }
+
+    black_numenorean_war_high = {#Black Numenorean
+        dna_modifiers = {
+            accessory = {
+                mode = add
+                gene = clothes
+                template = numenorean_war_clothes
+				range = { 0.51 0.74 } # For the randomness to work correctly
+            }
+            accessory = {
+				mode = add
+				gene = cloaks
+				template = no_cloak
+				range = { 0 1 }
+			}
+        }
+        outfit_tags = { military_outfit black_numenorean_war_high }
+        weight = {
+            base = 0
+            modifier = {
+                add = 150
+                portrait_high_nobles_armor_trigger = {
+                    CULTURE_INPUT = numenorean
+                }
+                scope:culture = culture:black_numenorean
+            }
+            modifier = {
+                add = 21        # So priests who are actively serving in a raised army as a commander or knight wear armor instead of priest robes
+                portrait_high_nobles_armor_in_army_trigger = {
+                    CULTURE_INPUT = numenorean
+                }
+                scope:culture = culture:black_numenorean
+            }
+        }
+    }
+
+    black_numenorean_war_royalty = {#Black Numenorean
+        dna_modifiers = {
+            accessory = {
+                mode = add
+                gene = clothes
+                template = numenorean_war_clothes
+				range = { 0.76 1 } # For the randomness to work correctly
+            }
+            accessory = {
+				mode = add
+				gene = cloaks
+				template = no_cloak
+				range = { 0 1 }
+			}
+        }
+        outfit_tags = { military_outfit black_numenorean_war_prince }
+        weight = {
+            base = 0
+            modifier = {
+                add = 150
+                portrait_royalty_armor_trigger = {
+                    CULTURE_INPUT = numenorean
+                }
+                scope:culture = culture:black_numenorean
+            }
+            modifier = {
+                add = 21        # So priests who are actively serving in a raised army as a commander or knight wear armor instead of priest robes
+                portrait_royalty_armor_in_army_trigger = {
+                    CULTURE_INPUT = numenorean
+                }
+                scope:culture = culture:black_numenorean
             }
         }
     }
@@ -2545,7 +2662,7 @@
             base = 0
             modifier = {
                 add = 100
-                has_ep2_dlc_trigger = yes				
+                #has_ep2_dlc_trigger = yes				
                OR = {
                     portrait_commoner_armor_trigger = {
                         CULTURE_INPUT = umbar
@@ -2554,18 +2671,16 @@
                         CULTURE_INPUT = umbar
                     }
 				}
-                has_ep2_dlc_trigger = yes
-                portrait_era1_armor_trigger = yes 
+                #portrait_era1_armor_trigger = yes 
             }
             modifier = {
                 add = 21
-                has_ep2_dlc_trigger = yes				
+                #has_ep2_dlc_trigger = yes				
 				OR = {
  					portrait_commoner_armor_in_army_trigger = { 
                         CULTURE_INPUT = umbar
                     }
-                 } 				
-                has_ep2_dlc_trigger = yes  
+                } 				
             }
         }
     }	
@@ -2576,33 +2691,113 @@
                 mode = add
                 gene = clothes
                 template = umbarean_war_clothes
-				range = { 0.5 1.0 } # For the randomness to work correctly
+				range = { 0.51 0.74 } # For the randomness to work correctly
             }
         }
         outfit_tags = { military_outfit umbar_war_prince }
         weight = {
             base = 0
             modifier = {
-                add = 100
+                add = 200
                 portrait_high_nobles_armor_trigger = {
                     CULTURE_INPUT = umbar
                 }
-                has_ep3_dlc_trigger = yes
-                portrait_era1_trigger = yes
+                #has_ep3_dlc_trigger = yes
+                #portrait_era1_trigger = yes
             }
             modifier = {
                 add = 21        # So priests who are actively serving in a raised army as a commander or knight wear armor instead of priest robes
                 portrait_high_nobles_armor_in_army_trigger = {
                     CULTURE_INPUT = umbar
                 }
-                has_ep3_dlc_trigger = yes
-				OR = {
-                    portrait_era1_armor_trigger = yes
-                    portrait_era2_armor_trigger = yes
+                #has_ep3_dlc_trigger = yes
+				# OR = {
+                #     portrait_era1_armor_trigger = yes
+                #     portrait_era2_armor_trigger = yes
+                # }
+            }
+        }
+    }
+
+    tanturaki_war_low = {#Tanturaki
+        dna_modifiers = {
+            accessory = {
+                mode = add
+                gene = clothes
+                template = anbalukkhori_war_clothes
+				range = { 0.0 0.49 } # For the randomness to work correctly
+            }
+            accessory = {
+				mode = add
+				gene = cloaks
+				template = no_cloak
+				range = { 0 1 }
+			}
+        }
+        outfit_tags = { military_outfit tanturaki_war_low }
+        weight = {
+            base = 0
+            modifier = {
+                add = 200
+                OR = {
+                    portrait_commoner_armor_trigger = { 
+                        CULTURE_INPUT = numenorean
+                    }
+                    portrait_low_nobles_armor_trigger = { 
+                        CULTURE_INPUT = numenorean
+                    }
                 }
+                scope:culture = culture:tanturaki
+            }
+            modifier = {
+                add = 21        # So priests who are actively serving in a raised army as a commander or knight wear armor instead of priest robes
+                OR = {
+                    portrait_commoner_armor_in_army_trigger = { 
+                        CULTURE_INPUT = numenorean
+                    }
+                    portrait_low_nobles_armor_in_army_trigger = { 
+                        CULTURE_INPUT = numenorean
+                    }
+                } 
+                scope:culture = culture:tanturaki
             }
         }
     }	
+	
+    tanturaki_war_high = {#Tanturaki
+        dna_modifiers = {
+            accessory = {
+                mode = add
+                gene = clothes
+                template = anbalukkhori_war_clothes
+				range = { 0.76 1.0 } # For the randomness to work correctly
+            }
+            accessory = {
+				mode = add
+				gene = cloaks
+				template = no_cloak
+				range = { 0 1 }
+			}
+        }
+        outfit_tags = { military_outfit tanturaki_war_high southern_adunai_war_prince }
+        weight = {
+            base = 0
+            modifier = {
+                add = 250
+                portrait_high_nobles_armor_trigger = {
+                    CULTURE_INPUT = numenorean
+                }
+                scope:culture = culture:tanturaki
+            }
+            modifier = {
+                add = 50       # So priests who are actively serving in a raised army as a commander or knight wear armor instead of priest robes
+                portrait_high_nobles_armor_in_army_trigger = {
+                    CULTURE_INPUT = numenorean
+                }
+                scope:culture = culture:tanturaki
+            }
+        }
+    }
 
     anbalukkhori_war_low = {#Anbalukkhori
         dna_modifiers = {
@@ -2632,7 +2827,7 @@
                         CULTURE_INPUT = anbalukkhori
                     }
                 }
-                has_ep2_dlc_trigger = yes
+                #has_ep2_dlc_trigger = yes
             }
             modifier = {
                 add = 21        # So priests who are actively serving in a raised army as a commander or knight wear armor instead of priest robes
@@ -2644,7 +2839,7 @@
                         CULTURE_INPUT = anbalukkhori
                     }
                 }  
-                has_ep2_dlc_trigger = yes
+                #has_ep2_dlc_trigger = yes
             }
         }
     }	
@@ -2655,7 +2850,7 @@
                 mode = add
                 gene = clothes
                 template = anbalukkhori_war_clothes
-				range = { 0.5 1.0 } # For the randomness to work correctly
+				range = { 0.76 1.0 } # For the randomness to work correctly
             }
             accessory = {
 				mode = add
@@ -2668,18 +2863,18 @@
         weight = {
             base = 0
             modifier = {
-                add = 100
+                add = 125
                 portrait_high_nobles_armor_trigger = {
                     CULTURE_INPUT = anbalukkhori
                 }
-                has_ep2_dlc_trigger = yes
+                #has_ep2_dlc_trigger = yes
             }
             modifier = {
                 add = 21        # So priests who are actively serving in a raised army as a commander or knight wear armor instead of priest robes
                 portrait_high_nobles_armor_in_army_trigger = {
                     CULTURE_INPUT = anbalukkhori
                 } 
-                has_ep2_dlc_trigger = yes
+                #has_ep2_dlc_trigger = yes
             }
         }
     }
@@ -2712,7 +2907,7 @@
                         CULTURE_INPUT = bellakari
                     }
                 }
-                has_ep3_dlc_trigger = yes
+                #has_ep3_dlc_trigger = yes
             }
             modifier = {
                 add = 21        # So priests who are actively serving in a raised army as a commander or knight wear armor instead of priest robes
@@ -2724,12 +2919,12 @@
                         CULTURE_INPUT = bellakari
                     }
                 }
-                has_ep3_dlc_trigger = yes
+                #has_ep3_dlc_trigger = yes
 			}	
             modifier = {
                add = 200
 				portrait_wear_armor_trigger = yes
-                has_ep3_dlc_trigger = yes				
+                #has_ep3_dlc_trigger = yes				
  				exists = liege				
 				liege.culture = {
 					has_clothing_gfx = bellakari_clothing_gfx
@@ -2744,7 +2939,7 @@
                 mode = add
                 gene = clothes
                 template = bellakari_war_clothes
-				range = { 0.5 1.0 } # For the randomness to work correctly
+				range = { 0.51 1.0 } # For the randomness to work correctly
             }
             accessory = {
 				mode = add
@@ -2757,18 +2952,18 @@
         weight = {
             base = 0
             modifier = {
-                add = 100
+                add = 250
                 portrait_high_nobles_armor_trigger = {
                     CULTURE_INPUT = bellakari
                 }
-                has_ep3_dlc_trigger = yes
+                #has_ep3_dlc_trigger = yes
             }
             modifier = {
                 add = 21        # So priests who are actively serving in a raised army as a commander or knight wear armor instead of priest robes
                 portrait_high_nobles_armor_in_army_trigger = {
                     CULTURE_INPUT = bellakari
                 }
-                has_ep3_dlc_trigger = yes
+               # has_ep3_dlc_trigger = yes
             }
         }
     }

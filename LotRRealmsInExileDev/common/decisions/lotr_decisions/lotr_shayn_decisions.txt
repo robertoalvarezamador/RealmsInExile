@@ -1488,12 +1488,28 @@ decision_establish_lyneria_overland_trade = { #Trade with Lyneria by land
 
 		prestige_level >= 3
 
-		custom_tooltip = { # Make contact with Lyneria
-			text = decision_establish_lyneria_sea_trade_confed
-			title:c_lyneria.holder = {
-				any_confederation = {
-					any_confederation_member = {
-						is_allied_to = root 
+		trigger_if = {
+			limit = {
+				exists = title:c_lyneria.holder.confederation
+			}
+			custom_tooltip = { # Make contact with Lyneria
+				text = decision_establish_lyneria_sea_trade_confed
+				title:c_lyneria.holder = {
+					any_confederation = {
+						any_confederation_member = {
+							is_allied_to = root 
+						}
+					}
+				}
+			}
+		}
+		trigger_else = {
+			custom_tooltip = {
+				text = decision_establish_lyneria_sea_trade_ruler
+				any_ally = {
+					culture ?= culture:lynerian
+					capital_province ?= {
+						geographical_region = middleearth_uttersouth_shayn_lyneria
 					}
 				}
 			}
@@ -1717,12 +1733,28 @@ decision_establish_lyneria_sea_trade = { #Trade with Lyneria by Sea
 
 		prestige_level >= 3
 
-		custom_tooltip = { # Make contact with Lyneria
-			text = decision_establish_lyneria_sea_trade_confed
-			title:c_lyneria.holder = {
-				any_confederation = {
-					any_confederation_member = {
-						is_allied_to = root 
+		trigger_if = {
+			limit = {
+				exists = title:c_lyneria.holder.confederation
+			}
+			custom_tooltip = { # Make contact with Lyneria
+				text = decision_establish_lyneria_sea_trade_confed
+				title:c_lyneria.holder = {
+					any_confederation = {
+						any_confederation_member = {
+							is_allied_to = root 
+						}
+					}
+				}
+			}
+		}
+		trigger_else = {
+			custom_tooltip = {
+				text = decision_establish_lyneria_sea_trade_ruler
+				any_ally = {
+					culture ?= culture:lynerian
+					capital_province ?= {
+						geographical_region = middleearth_uttersouth_shayn_lyneria
 					}
 				}
 			}
@@ -1900,12 +1932,28 @@ decision_establish_lyneria_coastal_trade = { #Trade with Lyneria by land along t
 
 		prestige_level >= 3
 
-		custom_tooltip = { # Make contact with Lyneria
-			text = decision_establish_lyneria_sea_trade_confed
-			title:c_lyneria.holder = {
-				any_confederation = {
-					any_confederation_member = {
-						is_allied_to = root 
+		trigger_if = {
+			limit = {
+				exists = title:c_lyneria.holder.confederation
+			}
+			custom_tooltip = { # Make contact with Lyneria
+				text = decision_establish_lyneria_sea_trade_confed
+				title:c_lyneria.holder = {
+					any_confederation = {
+						any_confederation_member = {
+							is_allied_to = root 
+						}
+					}
+				}
+			}
+		}
+		trigger_else = {
+			custom_tooltip = {
+				text = decision_establish_lyneria_sea_trade_ruler
+				any_ally = {
+					culture ?= culture:lynerian
+					capital_province ?= {
+						geographical_region = middleearth_uttersouth_shayn_lyneria
 					}
 				}
 			}

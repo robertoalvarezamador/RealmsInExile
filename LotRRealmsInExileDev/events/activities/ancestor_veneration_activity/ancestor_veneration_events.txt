@@ -1376,6 +1376,240 @@ ancestor_veneration.0050 = {
 	}
 	
 	immediate = {
+		if = {
+			limit = {
+				has_activity_intent = reduce_stress_intent
+			}
+			if = {
+				limit = {
+					scope:activity = {
+						has_activity_option = {
+							category = ancestor_veneration_funding
+							option = ancestor_veneration_extra_funding
+						}
+					}
+				}
+				scope:activity = {
+					add_activity_log_entry = {
+						key = ancestor_veneration_lost_stress_log
+						tags = { good }
+						# this line below adds the entry to the Effects section of the conclusion UI
+						show_in_conclusion = yes
+						character = root
+
+						root = {
+							add_stress = major_stress_loss
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:activity = {
+						NOT = {
+							has_activity_option = {
+								category = ancestor_veneration_funding
+								option = ancestor_veneration_extra_funding
+							}
+						}
+					}
+				}
+				scope:activity = {
+					add_activity_log_entry = {
+						key = ancestor_veneration_lost_stress_log
+						tags = { good }
+						# this line below adds the entry to the Effects section of the conclusion UI
+						show_in_conclusion = yes
+						character = root
+
+						root = {
+							add_stress = medium_stress_loss
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_activity_intent = legitimacy_intent
+			}
+			if = {
+				limit = {
+					scope:activity = {
+						has_activity_option = {
+							category = ancestor_veneration_funding
+							option = ancestor_veneration_extra_funding
+						}
+					}
+				}
+				scope:activity = {
+					add_activity_log_entry = {
+						key = ancestor_veneration_increased_legitimacy_log
+						tags = { good }
+						# this line below adds the entry to the Effects section of the conclusion UI
+						show_in_conclusion = yes
+						character = root
+
+						root = {
+							add_legitimacy = medium_legitimacy_gain
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:activity = {
+						NOT = {
+							has_activity_option = {
+								category = ancestor_veneration_funding
+								option = ancestor_veneration_extra_funding
+							}
+						}
+					}
+				}
+				scope:activity = {
+					add_activity_log_entry = {
+						key = ancestor_veneration_increased_legitimacy_log
+						tags = { good }
+						# this line below adds the entry to the Effects section of the conclusion UI
+						show_in_conclusion = yes
+						character = root
+
+						root = {
+							add_legitimacy = minor_legitimacy_gain
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_activity_intent = ancestor_veneration_study_hard_intent
+			}
+			if = {
+				limit = {
+					scope:activity = {
+						has_activity_option = {
+							category = ancestor_veneration_funding
+							option = ancestor_veneration_extra_funding
+						}
+					}
+				}
+				scope:activity = {
+					add_activity_log_entry = {
+						key = ancestor_veneration_studied_hard_log
+						tags = { good }
+						# this line below adds the entry to the Effects section of the conclusion UI
+						show_in_conclusion = yes
+						character = root
+
+						root = {
+							add_diplomacy_lifestyle_xp = 200
+							add_martial_lifestyle_xp = 200
+							add_stewardship_lifestyle_xp = 200
+							add_intrigue_lifestyle_xp = 200
+							add_learning_lifestyle_xp = 200
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:activity = {
+						NOT = {
+							has_activity_option = {
+								category = ancestor_veneration_funding
+								option = ancestor_veneration_extra_funding
+							}
+						}
+					}
+				}
+				scope:activity = {
+					add_activity_log_entry = {
+						key = ancestor_veneration_studied_hard_log
+						tags = { good }
+						# this line below adds the entry to the Effects section of the conclusion UI
+						show_in_conclusion = yes
+						character = root
+
+						root = {
+							add_diplomacy_lifestyle_xp = 100
+							add_martial_lifestyle_xp = 100
+							add_stewardship_lifestyle_xp = 100
+							add_intrigue_lifestyle_xp = 100
+							add_learning_lifestyle_xp = 100
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_activity_intent = inspire_hope_intent
+			}
+			if = {
+				limit = {
+					scope:activity = {
+						NOT = {
+							has_activity_option = {
+								category = ancestor_veneration_funding
+								option = ancestor_veneration_extra_funding
+							}
+						}
+					}
+				}
+				# LotR - Gain a bit of hope via intent 
+				if = {
+					limit = {
+						has_activity_intent = inspire_hope_intent
+					}
+					scope:activity = {
+						add_activity_log_entry = {
+							key = gained_hope_log
+							tags = { good }
+							# this line below adds the entry to the Effects section of the conclusion UI
+							show_in_conclusion = yes
+							character = root
+	
+							root = {
+								add_elven_hope_effect = { VALUE = medium_elven_hope_gain HOPE_EFFECT = effect_elven_hope_studied_dwarves }
+							}
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:activity = {
+						NOT = {
+							has_activity_option = {
+								category = ancestor_veneration_funding
+								option = ancestor_veneration_extra_funding
+							}
+						}
+					}
+				}
+				# LotR - Gain a bit of hope via intent 
+				if = {
+					limit = {
+						has_activity_intent = inspire_hope_intent
+					}
+					scope:activity = {
+						add_activity_log_entry = {
+							key = gained_hope_log
+							tags = { good }
+							# this line below adds the entry to the Effects section of the conclusion UI
+							show_in_conclusion = yes
+							character = root
+	
+							root = {
+								add_elven_hope_effect = { VALUE = minor_elven_hope_gain HOPE_EFFECT = effect_elven_hope_ancestor_veneration_explored }
+							}
+						}
+					}
+				}
+			}
+		}
 		scope:activity = {
 			add_activity_log_entry = {
 				key = history_completed_log

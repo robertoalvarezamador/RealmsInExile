@@ -802,14 +802,14 @@ activity_explore_history = {
 					has_building_or_higher = wonder_isengard_good_04 
 				}
 			}
-			add = 150
+			add = 100
 		}
 		if = {
 			limit = { 
 				has_building_or_higher = wonder_minas_anor_01
 				NOT = { has_building_or_higher = wonder_minas_anor_06 }
 			}
-			add = 150
+			add = 100
 		}
 		if = {
 			limit = { has_building = wonder_port_of_pelargir_01 }
@@ -1104,13 +1104,15 @@ activity_explore_history = {
 	}
 
 	host_intents = {
-		intents = { reduce_stress_intent }
+		intents = { reduce_stress_intent legitimacy_intent explore_history_study_hard_intent inspire_hope_intent }
 		default = reduce_stress_intent
+		player_defaults = { reduce_stress_intent }
 	}
 
 	guest_intents = {
-		intents = { reduce_stress_intent }
+		intents = { reduce_stress_intent legitimacy_intent explore_history_study_hard_intent inspire_hope_intent }
 		default = reduce_stress_intent
+		player_defaults = { reduce_stress_intent }
 	}
 	
 	travel_entourage_selection = {

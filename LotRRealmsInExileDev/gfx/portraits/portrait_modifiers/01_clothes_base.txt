@@ -1040,7 +1040,7 @@ clothes_base = { # The lowest priority group of clothes with triggers based on r
 			modifier = {
 				add = 110
 				OR = {				
-					has_ce1_dlc_trigger = yes
+					has_ep2_dlc_trigger = yes
 				}
 				OR = {
 					portrait_high_nobles_clothing_trigger = {
@@ -5516,6 +5516,85 @@ clothes_base = { # The lowest priority group of clothes with triggers based on r
                 portrait_high_nobles_clothing_trigger = {
                     CULTURE_INPUT = western_proxy
                 }   
+			}
+		}
+	}
+	
+	## Arnorian Proxy ##
+	
+	arnorian_clothes_common = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = gondorian_low_clothes
+				range = { 0.01 0.39 } # For the randomness to work correctly
+			}
+		}	
+		weight = {
+			base = 0
+			modifier = {
+				add = 95
+				OR = {
+					has_ce1_dlc_trigger = no
+				}
+				portrait_commoner_clothing_trigger = {
+                    CULTURE_INPUT = arnorian
+                }
+			}
+		}
+	}
+
+	arnorian_clothes_low = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = gondorian_low_clothes
+				range = { 0.50 0.89 } # For the randomness to work correctly
+			}
+		}	
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				OR = {				
+                	has_ep2_dlc_trigger = no
+				}
+				portrait_low_nobles_clothing_trigger = { 
+                    CULTURE_INPUT = arnorian
+                }
+			}
+		}
+	}
+
+	arnorian_clothes_high = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = gondorian_high_clothes
+				range = { 0.0 1.0 } # For the randomness to work correctly
+			}
+		}	
+		weight = {
+			base = 0
+			modifier = {
+				add = 115
+				OR = {				
+					has_ep2_dlc_trigger = no
+				}
+				OR = {
+					portrait_high_nobles_clothing_trigger = {
+						CULTURE_INPUT = arnorian
+					}
+					portrait_royalty_clothing_trigger = { 
+						CULTURE_INPUT = arnorian
+					}
+					portrait_imperial_clothing_trigger = { 
+						CULTURE_INPUT = arnorian
+					}					
+				}				
 			}
 		}
 	}

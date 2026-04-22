@@ -665,6 +665,11 @@ decision_approach_rohan_for_horses = {
 		title:k_rohan.holder ?= {
 			top_liege = this # is_independent_ruler = yes
 		}
+		
+		#Can't own Rohan
+		NOT = {
+			has_title = title:k_rohan
+		}
 
 		NOT = {
 			is_target_in_global_variable_list = {

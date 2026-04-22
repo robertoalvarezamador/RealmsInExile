@@ -504,7 +504,15 @@ fire_intro_events_1349 = {
 		}
 		lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = story_content }
 	}
-	
+
+	## GONDOR ##
+	character:lineofanarion24 = { # Romendacil II of Gondor 
+		trigger_event = {
+			id = lotr_intro_events.6231
+			days = 1
+		}
+		lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = story_content }
+	}
 	## ENEDHWAITH ##
 	character:linemabon9 = { # Éira of Dunland
 		if = {
@@ -548,31 +556,7 @@ fire_intro_events_1349 = {
 		}
 	}
 	
-	## HARAD ##
-	character:lineofadrais3 = { # Pakirh Adraias/Paul Atreides
-		if = {
-			limit = {
-				is_alive = yes
-			}
-			trigger_event = {
-				id = lotr_intro_events.7516
-				days = 1 
-			}
-			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = story_content }
-		}
-	}
-	character:lineofharruaban1 = { # Vatrad Harruaban/Vladimir Harkonnen
-		if = {
-			limit = {
-				is_alive = yes
-			}
-			trigger_event = {
-				id = lotr_intro_events.7517
-				days = 1 
-			}
-			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
-		}
-	}
+	## ANDUIN ##
 	character:lineurgal5 = { # Kultamieli the Merciless 
 		if = {
 			limit = {
@@ -621,8 +605,34 @@ fire_intro_events_1349 = {
 			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = story_content }
 		}
 	}
+	
+	## HARAD ##
+	character:lineofadrais3 = { # Pakirh Adraias/Paul Atreides
+		if = {
+			limit = {
+				is_alive = yes
+			}
+			trigger_event = {
+				id = lotr_intro_events.7516
+				days = 1 
+			}
+			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = story_content }
+		}
+	}
+	character:lineofharruaban1 = { # Vatrad Harruaban/Vladimir Harkonnen
+		if = {
+			limit = {
+				is_alive = yes
+			}
+			trigger_event = {
+				id = lotr_intro_events.7517
+				days = 1 
+			}
+			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
+		}
+	}
 	## YELLOW MOUNTAINS ##
-		character:lineofulkhash6 = {
+	character:lineofulkhash6 = {
 		if = {
 			limit = {
 				is_alive = yes
@@ -631,6 +641,20 @@ fire_intro_events_1349 = {
 			trigger_event = {
 				id = lotr_intro_events.4011
 				days = 1
+			}
+			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
+		}
+	}
+
+	## Elves ##
+	character:lineofamdir3 = { # Amroth of Lorien
+		if = {
+			limit = {
+				is_alive = yes
+			}
+			trigger_event = {
+				id = lotr_intro_events.0014
+				days = 1 
 			}
 			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
 		}

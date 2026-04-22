@@ -769,6 +769,7 @@ dwarven_helm_value = { # 10%
 					OR = {
 						has_variable = durins_helm
 						has_variable = azaghal_helmet
+						has_variable = dragon_helm_of_dor_lomin
 					}
 				}
 			}
@@ -1089,6 +1090,40 @@ every_confederation_member_value = {
 	value = 0
 	confederation = { 
 		every_confederation_member = { add = 1 }
+	}
+}
+
+lotr_seregul_stabilize_values = {
+	value = 0
+	title:k_pel = {
+		every_de_jure_county_holder = {
+			limit = {
+				is_vassal_of = root
+				OR = {
+					opinion = {
+						target = root
+						value >= 50
+					}
+					has_dread_level_towards = {
+						target = root
+						level = 2
+					}
+				}
+			}
+			add = 1
+		}
+	}
+}
+
+lotr_seregul_total = {
+	value = 0
+	title:k_pel = {
+		every_de_jure_county_holder = { 
+			limit = {
+				is_vassal_of = root 
+			}
+		add = 1
+		}
 	}
 }
 

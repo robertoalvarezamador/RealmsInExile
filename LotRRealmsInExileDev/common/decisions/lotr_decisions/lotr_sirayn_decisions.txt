@@ -1372,6 +1372,7 @@ decision_chennacatti_animal_sacrifice = {
 }
 
 # Sikentr Decisions
+#by Naugrim04
 decision_sikentr_empire = {
 	title = decision_sikentr_empire_title
 	picture = {
@@ -1468,6 +1469,7 @@ decision_sikentr_empire = {
 	}
 }
 
+#by Naugrim04
 decision_sikentr_empire_expand_khy = {
 	title = decision_sikentr_empire_expand_khy_title
 	picture = {
@@ -1539,6 +1541,7 @@ decision_sikentr_empire_expand_khy = {
 	}
 }
 
+#by Naugrim04
 decision_sikentr_empire_expand_ray = {
 	title = decision_sikentr_empire_expand_ray_title
 	picture = {
@@ -2724,7 +2727,7 @@ decision_form_powa_military_kingdom = {
 ############################
 #### KHORAHIL DECISIONS ####
 ############################
-
+#by Naugrim04
 decision_favor_overseers = { #AKA Stabilise Sirayn
 	title = decision_favor_overseers
 	picture = {
@@ -2795,4 +2798,96 @@ decision_favor_overseers = { #AKA Stabilise Sirayn
 		}
 
 	}
+}
+
+#by Naugrim04
+decision_khorahil_infiltrate_yellow_mountains = { #For RoA Khorahil and Indur - unlock character interactions to influence politics in the Yellow Mountains
+	title = decision_khorahil_infiltrate_yellow_mountains
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_urukhai_03.dds"
+	}
+	sort_order = 200
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 0
+		empire = 12
+		hegemony = 12
+	}
+	ai_potential = {
+		always = yes
+	}
+	ai_will_do = {
+		base = 100
+	}
+
+	selection_tooltip = decision_khorahil_infiltrate_yellow_mountains_tooltip
+	desc = decision_khorahil_infiltrate_yellow_mountains_desc
+	confirm_text = decision_khorahil_infiltrate_yellow_mountains_confirm
+
+
+	decision_group_type = realms_in_exile_major
+
+	is_shown = {
+		is_nazgul = yes
+		capital_county = {
+			title_province = {
+				geographical_region = custom_petition_murghuri_region
+			}
+		}
+		NOT = {
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:decision_khorahil_infiltrate_yellow_mountains
+			}
+		}
+	}
+	is_valid = {
+		is_independent_ruler = yes
+		OR = {
+			piety_level >= 2
+			prestige_level >= 2
+		}
+		intrigue >= 15
+	}
+	cost = {
+		prestige = 250
+	}
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_at_war = no
+	}
+	
+	effect = {
+		custom_tooltip = {
+			text = decision_khorahil_infiltrate_yellow_mountains.tt
+			every_ruler = {
+				limit = {
+					AND = {
+						capital_county = {
+							title_province = {
+								geographical_region = custom_petition_murghuri_region
+							}
+						}
+						has_trait = nazgul
+						is_independent_ruler = yes
+					}							
+				}
+				trigger_event = sirayn.0003
+			}
+		}
+		custom_tooltip = {
+			text = decision_khorahil_infiltrate_yellow_mountains.tt2
+		}
+		custom_tooltip = {
+			text = decision_khorahil_infiltrate_yellow_mountains.tt3
+		}
+		add_to_global_variable_list = {
+			name = unavailable_unique_decisions
+			target = flag:decision_khorahil_infiltrate_yellow_mountains
+		}
+	}
+
 }

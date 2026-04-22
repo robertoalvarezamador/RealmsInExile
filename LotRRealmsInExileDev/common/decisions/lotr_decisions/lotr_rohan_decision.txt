@@ -420,9 +420,12 @@ decision_reunite_the_eotheod = {
 			custom_tooltip = decision_embrace_eotheod_culture_get_innovations
 			hidden_effect = {
 				reset_culture_creation_date = yes
-				get_all_innovations_from = culture:rohirrim
-				get_all_innovations_from = culture:leofring
-				get_all_innovations_from = culture:framling
+				every_culture_global = {
+					limit = { has_cultural_pillar = heritage_eotheod }
+					culture:eotheod = {
+						get_all_innovations_from ?= prev
+					}
+				}
 			}
 		}
 
@@ -448,21 +451,13 @@ decision_reunite_the_eotheod = {
 			limit = { 
 				any_spouse = { 
 					is_landed = no 
-					OR = {
-						culture = culture:framling
-						culture = culture:leofring
-						culture = culture:rohirrim
-					}
+					culture = { has_cultural_pillar = heritage_eotheod }
 				} 
 			}
 			every_spouse = {
 				limit = {
 					is_landed = no
-					OR = {
-						culture = culture:framling
-						culture = culture:leofring
-						culture = culture:rohirrim
-					}
+					culture = { has_cultural_pillar = heritage_eotheod }
 				}
 				if = {
 					limit = { is_ai = yes }
@@ -476,22 +471,14 @@ decision_reunite_the_eotheod = {
 				any_close_family_member = {
 					is_landed = no
 					NOT = { is_spouse_of = root }
-					OR = {
-						culture = culture:framling
-						culture = culture:leofring
-						culture = culture:rohirrim
-					}
+					culture = { has_cultural_pillar = heritage_eotheod }
 				}
 			}
 			every_close_family_member = {
 				limit = {
 					is_landed = no
 					NOT = { is_spouse_of = root }
-					OR = {
-						culture = culture:framling
-						culture = culture:leofring
-						culture = culture:rohirrim
-					}
+					culture = { has_cultural_pillar = heritage_eotheod }
 				}
 				custom = all_unlanded_family_members
 				if = {
@@ -504,21 +491,13 @@ decision_reunite_the_eotheod = {
 		if = {
 			limit = {
 				any_child = {
-					OR = {
-						culture = culture:framling
-						culture = culture:leofring
-						culture = culture:rohirrim
-					}
+					culture = { has_cultural_pillar = heritage_eotheod }
 				}
 			}
 			every_child = {
 				limit = {
 					NOT = { 
-						OR = {
-							culture = culture:framling
-							culture = culture:leofring
-							culture = culture:rohirrim
-						}
+						culture = { has_cultural_pillar = heritage_eotheod }
 					}
 				}
 				custom = all_children_custom
@@ -534,21 +513,13 @@ decision_reunite_the_eotheod = {
 		if = {
 			limit = {
 				any_vassal_or_below = {
-					OR = {
-						culture = culture:framling
-						culture = culture:leofring
-						culture = culture:rohirrim
-					}
+					culture = { has_cultural_pillar = heritage_eotheod }
 				}
 			}
 			every_vassal_or_below = {
 				custom = embrace_eotheod_culture_vassals_custom
 				limit = {
-					OR = {
-						culture = culture:framling
-						culture = culture:leofring
-						culture = culture:rohirrim
-					}
+					culture = { has_cultural_pillar = heritage_eotheod }
 				}
 				if = {
 					limit = { is_ai = yes }
@@ -560,21 +531,13 @@ decision_reunite_the_eotheod = {
 						limit = { 
 							any_spouse = { 
 								is_landed = no
-								OR = {
-									culture = culture:framling
-									culture = culture:leofring
-									culture = culture:rohirrim
-								}
+								culture = { has_cultural_pillar = heritage_eotheod }
 							} 
 						}
 						every_spouse = {
 							limit = {
 								is_landed = no
-								OR = {
-									culture = culture:framling
-									culture = culture:leofring
-									culture = culture:rohirrim
-								}
+								culture = { has_cultural_pillar = heritage_eotheod }
 							}
 							if = {
 								limit = { is_ai = yes }
@@ -588,22 +551,14 @@ decision_reunite_the_eotheod = {
 							any_close_family_member = {
 								is_landed = no
 								NOT = { is_spouse_of = prev }
-								OR = {
-									culture = culture:framling
-									culture = culture:leofring
-									culture = culture:rohirrim
-								}
+								culture = { has_cultural_pillar = heritage_eotheod }
 							}
 						}
 						every_close_family_member = {
 							limit = {
 								is_landed = no
 								NOT = { is_spouse_of = prev }
-								OR = {
-									culture = culture:framling
-									culture = culture:leofring
-									culture = culture:rohirrim
-								}
+								culture = { has_cultural_pillar = heritage_eotheod }
 							}
 							custom = all_unlanded_family_members
 							if = {
@@ -616,20 +571,12 @@ decision_reunite_the_eotheod = {
 					if = {
 						limit = {
 							any_child = {
-								OR = {
-									culture = culture:framling
-									culture = culture:leofring
-									culture = culture:rohirrim
-								}
+								culture = { has_cultural_pillar = heritage_eotheod }
 							}
 						}
 						every_child = {
 							limit = {
-								OR = {
-									culture = culture:framling
-									culture = culture:leofring
-									culture = culture:rohirrim
-								}
+								culture = { has_cultural_pillar = heritage_eotheod }
 							}
 							custom = all_children_custom
 							if = {
@@ -642,21 +589,13 @@ decision_reunite_the_eotheod = {
 					if = {
 						limit = {
 							any_vassal_or_below = {
-								OR = {
-									culture = culture:framling
-									culture = culture:leofring
-									culture = culture:rohirrim
-								}
+								culture = { has_cultural_pillar = heritage_eotheod }
 							}
 						}
 						every_vassal_or_below = {
 							custom = embrace_eotheod_culture_vassals_custom
 							limit = {
-								OR = {
-									culture = culture:framling
-									culture = culture:leofring
-									culture = culture:rohirrim
-								}
+								culture = { has_cultural_pillar = heritage_eotheod }
 							}
 							if = {
 								limit = { is_ai = yes }
@@ -668,21 +607,13 @@ decision_reunite_the_eotheod = {
 									limit = { 
 										any_spouse = { 
 											is_landed = no 
-											OR = {
-												culture = culture:framling
-												culture = culture:leofring
-												culture = culture:rohirrim
-											}
+											culture = { has_cultural_pillar = heritage_eotheod }
 										} 
 									}
 									every_spouse = {
 										limit = {
 											is_landed = no
-											OR = {
-												culture = culture:framling
-												culture = culture:leofring
-												culture = culture:rohirrim
-											}
+											culture = { has_cultural_pillar = heritage_eotheod }
 										}
 										if = {
 											limit = { is_ai = yes }
@@ -696,22 +627,14 @@ decision_reunite_the_eotheod = {
 										any_close_family_member = {
 											is_landed = no
 											NOT = { is_spouse_of = prev }
-											OR = {
-												culture = culture:framling
-												culture = culture:leofring
-												culture = culture:rohirrim
-											}
+											culture = { has_cultural_pillar = heritage_eotheod }
 										}
 									}
 									every_close_family_member = {
 										limit = {
 											is_landed = no
 											NOT = { is_spouse_of = prev }
-											OR = {
-												culture = culture:framling
-												culture = culture:leofring
-												culture = culture:rohirrim
-											}
+											culture = { has_cultural_pillar = heritage_eotheod }
 										}
 										custom = all_unlanded_family_members
 										if = {
@@ -724,20 +647,12 @@ decision_reunite_the_eotheod = {
 								if = {
 									limit = {
 										any_child = {
-											OR = {
-												culture = culture:framling
-												culture = culture:leofring
-												culture = culture:rohirrim
-											}
+											culture = { has_cultural_pillar = heritage_eotheod }
 										}
 									}
 									every_child = {
 										limit = {
-											OR = {
-												culture = culture:framling
-												culture = culture:leofring
-												culture = culture:rohirrim
-											}
+											culture = { has_cultural_pillar = heritage_eotheod }
 										}
 										custom = all_children_custom
 										if = {

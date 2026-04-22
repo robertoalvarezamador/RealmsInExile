@@ -25,6 +25,7 @@
 
 	is_valid_showing_failures_only = {
 		NOT = { scope:actor = { is_at_war_with = scope:recipient } }
+		NOT = { scope:actor = { has_character_modifier = pel_destabilized_modifier } }
 	}
 
 	can_send = {
