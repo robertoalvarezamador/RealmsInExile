@@ -1407,53 +1407,9 @@ window = {
 			}
 		}
 	}
+	LotRRecyclePerk = {} #LotR
 }
 
-	widget = { #LotR
-		visible = "[GetVariableSystem.Exists('lotr_recycle_perk_points')]"
-		size = { 300 300 }
-		parentanchor = right
-		position = { -130 190 }
-		background = {
-			using = Background_Area_Solid
-			alpha = 1
-		}
-
-		state = {
-			name = _show
-			using = Animation_FadeIn_Quick
-		}
-
-		state = {
-			name = _hide
-			using = Animation_FadeOut_Quick
-		}
-
-		vbox = {
-			datamodel = "[CharacterLifestyleWindow.GetLifestyles]"
-			item = {
-				hbox = {
-					layoutpolicy_horizontal = expanding
-					icon = {
-						size = { 40 40 }
-						texture = "[Lifestyle.GetIcon]"
-						framesize = { 160 160 }
-					}
-					text_single = {
-						text = "lotr_recycle_perk_point_xp"
-					}
-					button_plus = { # CharacterLifestyleWindow.GetSelectedLifestyle
-						size = { 40 40 }
-						onclick = "[GetScriptedGui(Concatenate(Concatenate('lotr_recycle_',Lifestyle.GetKey),'_effect')).Execute( GuiScope.SetRoot( CharacterLifestyleWindow.GetCharacter.MakeScope ).End)]"
-						onclick = "[GetScriptedGui(Concatenate('lotr_recycle_',CharacterLifestyleWindow.GetSelectedLifestyle.GetKey)).Execute( GuiScope.SetRoot( CharacterLifestyleWindow.GetCharacter.MakeScope ).End)]" # 
-						enabled = "[And(GetScriptedGui(Concatenate('lotr_recycle_',CharacterLifestyleWindow.GetSelectedLifestyle.GetKey)).IsValid( GuiScope.SetRoot( CharacterLifestyleWindow.GetCharacter.MakeScope ).End), Not(ObjectsEqual(CharacterLifestyleWindow.GetSelectedLifestyle.GetKey,Lifestyle.GetKey)))]"
-						tooltip = "[GetScriptedGui(Concatenate(Concatenate('lotr_recycle_',Lifestyle.GetKey),'_effect')).BuildTooltip( GuiScope.SetRoot( CharacterLifestyleWindow.GetCharacter.MakeScope ).End)]"
-					}
-				}
-			}
-		}
-	}
-}
 
 types Lifestyle 
 {
@@ -1711,8 +1667,4 @@ types Lifestyle
 			}
 		}
 	}
-}
-
-types LotRCompatibilityTypes {
-    type lotr_warning_lifestyle = widget { visible = no }
 }
