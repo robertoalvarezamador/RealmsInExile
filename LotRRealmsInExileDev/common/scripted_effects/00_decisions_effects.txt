@@ -626,7 +626,8 @@ convert_whole_realm_to_feudalism_effect = {
 				liege = { government_has_flag = government_is_feudal }
 				AND = {
 					liege = { government_has_flag = government_is_tribal }
-					NOT = { religion = religion:islam_religion }
+					#NOT = { religion = religion:islam_religion } #LotR
+					ep3_is_clan_inclined_trigger = no #LotR
 				}
 			}
 		}

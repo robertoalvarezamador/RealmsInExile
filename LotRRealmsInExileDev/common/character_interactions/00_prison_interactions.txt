@@ -8386,44 +8386,44 @@ systematically_maim_character_interaction = {
 				limit = {
 					scope:actor = { is_ai = yes }
 				}
-				#We're AI and Byzantium
-				trigger_if = {
-					limit = {
-						scope:actor = {
-							culture = { has_cultural_pillar = heritage_byzantine }
-						}
-					}
-					scope:recipient = {
-						is_ai = yes #Not gonna depose player characters, for now
-						OR = {
-							is_close_or_extended_family_of = scope:actor
-							is_vassal_or_below_of = scope:actor #Weigh this for Byz AI in the modifiers below
-							has_relation_rival = scope:actor
-							is_courtier_of = scope:actor
-						}
-						NOT = {
-							is_heir_of = scope:actor
-						}
-					}
-					#Get rid of rivals despite potentially liking them
-					trigger_if = {
-						limit = {
-							scope:recipient = { has_relation_rival = scope:actor }
-						}
-						always = yes
-					}
-					#Only get rid of family members if we dislike them
-					trigger_else = {
-						scope:actor = {
-							opinion = {
-								target = scope:recipient
-								value <= medium_negative_opinion
-							}
-						}
-					}
-				}
+				# #We're AI and Byzantium #LotR
+				# trigger_if = {
+				# 	limit = {
+				# 		scope:actor = {
+				# 			culture = { has_cultural_pillar = heritage_byzantine }
+				# 		}
+				# 	}
+				# 	scope:recipient = {
+				# 		is_ai = yes #Not gonna depose player characters, for now
+				# 		OR = {
+				# 			is_close_or_extended_family_of = scope:actor
+				# 			is_vassal_or_below_of = scope:actor #Weigh this for Byz AI in the modifiers below
+				# 			has_relation_rival = scope:actor
+				# 			is_courtier_of = scope:actor
+				# 		}
+				# 		NOT = {
+				# 			is_heir_of = scope:actor
+				# 		}
+				# 	}
+				# 	#Get rid of rivals despite potentially liking them
+				# 	trigger_if = {
+				# 		limit = {
+				# 			scope:recipient = { has_relation_rival = scope:actor }
+				# 		}
+				# 		always = yes
+				# 	}
+				# 	#Only get rid of family members if we dislike them
+				# 	trigger_else = {
+				# 		scope:actor = {
+				# 			opinion = {
+				# 				target = scope:recipient
+				# 				value <= medium_negative_opinion
+				# 			}
+				# 		}
+				# 	}
+				# }
 				#We're not Byzantium but plain AI
-				trigger_else = {
+				trigger_if = { #LotR, trigger_else in vanilla
 					scope:recipient = {
 						is_ai = yes #Not gonna depose player characters, for now
 						is_close_or_extended_family_of = scope:actor
@@ -8445,28 +8445,28 @@ systematically_maim_character_interaction = {
 					}
 				}
 			}
-			#Enhanced Take the Vows for Byzantium players -- who do we want to boot to a monastery far, far away?
-			trigger_else_if = {
-				limit = {
-					scope:actor = {
-						culture = { has_cultural_pillar = heritage_byzantine }
-					}
-				}
-				scope:recipient = {
-					is_ai = yes #Not gonna depose player characters, for now
-					custom_description = {
-						text = "release_byz_vows_invalid"
-						object = scope:recipient
-						subject = scope:actor
-						OR = {
-							is_close_or_extended_family_of = scope:actor
-							is_vassal_or_below_of = scope:actor
-							has_relation_rival = scope:actor
-							is_courtier_of = scope:actor
-						}
-					}
-				}
-			}
+			# #Enhanced Take the Vows for Byzantium players -- who do we want to boot to a monastery far, far away? #LotR
+			# trigger_else_if = {
+			# 	limit = {
+			# 		scope:actor = {
+			# 			culture = { has_cultural_pillar = heritage_byzantine }
+			# 		}
+			# 	}
+			# 	scope:recipient = {
+			# 		is_ai = yes #Not gonna depose player characters, for now
+			# 		custom_description = {
+			# 			text = "release_byz_vows_invalid"
+			# 			object = scope:recipient
+			# 			subject = scope:actor
+			# 			OR = {
+			# 				is_close_or_extended_family_of = scope:actor
+			# 				is_vassal_or_below_of = scope:actor
+			# 				has_relation_rival = scope:actor
+			# 				is_courtier_of = scope:actor
+			# 			}
+			# 		}
+			# 	}
+			# }
 			#Otherwise standard procedure Take the Vows requirements
 			trigger_else = {
 				scope:recipient = {
@@ -8836,18 +8836,18 @@ systematically_maim_character_interaction = {
 			scope:take_vows = {
 				send_child_to_clergy_effect = yes
 				#Does Byzan go hay-wire with deposing vassals?
-				if = {
-					limit = {
-						scope:actor = {
-							is_ai = yes
-							culture = { has_cultural_pillar = heritage_byzantine }
-						}
-					}
-					debug_log = debug_ai_byzan_forced_vows_on_prison_release
-					debug_log_scopes = yes
-				}
+				# if = { #LotR
+				# 	limit = {
+				# 		scope:actor = {
+				# 			is_ai = yes
+				# 			culture = { has_cultural_pillar = heritage_byzantine }
+				# 		}
+				# 	}
+				# 	debug_log = debug_ai_byzan_forced_vows_on_prison_release
+				# 	debug_log_scopes = yes
+				# }
 				#Does the AI in general go haywire with deposing prisoners?
-				else_if = {
+				if = { #LotR, else_if in vanilla
 					limit = {
 						scope:actor = { is_ai = yes }
 					}

@@ -2261,28 +2261,28 @@ scripted_effect finalise_combat_results_effect = {
 				}
 			}
 			## believes in valhalla
-			else_if = {
-				limit = {
-					# Specific to Germanic pagans.
-					religion = religion:germanic_religion
-					# And they gotta be warlike.
-					faith = {
-						OR = {
-							has_doctrine_parameter = warmonger
-							has_doctrine_parameter = conquest_cb_enabled
-							has_doctrine_parameter = invasion_cb_enabled
-							has_doctrine_parameter = great_holy_wars_active_if_reformed
-							has_doctrine_parameter = clergy_can_fight
-							has_doctrine_parameter = cheaper_holy_wars_active
-							has_doctrine_parameter = great_holy_wars_active
-						}
-					}
-				}
-				save_scope_value_as = {
-					name = death_rattle
-					value = flag:valhalla
-				}
-			}
+			# else_if = { #LotR
+			# 	limit = {
+			# 		# Specific to Germanic pagans.
+			# 		religion = religion:germanic_religion
+			# 		# And they gotta be warlike.
+			# 		faith = {
+			# 			OR = {
+			# 				has_doctrine_parameter = warmonger
+			# 				has_doctrine_parameter = conquest_cb_enabled
+			# 				has_doctrine_parameter = invasion_cb_enabled
+			# 				has_doctrine_parameter = great_holy_wars_active_if_reformed
+			# 				has_doctrine_parameter = clergy_can_fight
+			# 				has_doctrine_parameter = cheaper_holy_wars_active
+			# 				has_doctrine_parameter = great_holy_wars_active
+			# 			}
+			# 		}
+			# 	}
+			# 	save_scope_value_as = {
+			# 		name = death_rattle
+			# 		value = flag:valhalla
+			# 	}
+			# }
 			# Otherwise, we default to the fallback.
 			## scream
 			else = {
