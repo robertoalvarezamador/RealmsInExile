@@ -7,7 +7,7 @@ lotr_health_events.1098 = {
 		first_valid = {
 			triggered_desc = {
 				trigger = { is_travelling = yes }
-				desc = lotr_health_events.travel.t
+				desc = health.travel.t
 			}
 			desc = health.1016.t
 		}
@@ -45,7 +45,7 @@ lotr_health_events.1098 = {
 		}
 		character = scope:physician
 		triggered_animation = {
-			trigger = { scope:physician = { health_event_is_worried_trigger = { CHARACTER = scope:sick_character } } }
+			trigger = { scope:physician = { health_event_is_worried_trigger = { CHARACTER = root } } }
 			animation = worry
 		}
 		triggered_animation = {
@@ -296,7 +296,7 @@ lotr_health_events.1099 = {
 		}
 		character = scope:physician
 		triggered_animation = {
-			trigger = { scope:physician = { health_event_is_worried_trigger = { CHARACTER = scope:sick_character } } }
+			trigger = { scope:physician = { health_event_is_worried_trigger = { CHARACTER = root } } }
 			animation = worry
 		}
 		triggered_animation = {
