@@ -739,13 +739,13 @@ contract_disease_notify_effect = {
 		limit = { scope:disease_type = flag:bubonic_plague }
 		trigger_event = { id = health.1011 days = { 5 15 } }
 	}
-	else_if = {			# lotr beardless plague
+	else_if = {	#LotR Beardless Plague
 		limit = { scope:disease_type = flag:beardless_plague }
-		trigger_event = { id = health.1098 days = { 5 15 } }
+		trigger_event = { id = lotr_health_events.1098 days = { 5 15 } }
 	}	
-	else_if = {
+	else_if = { #LotR Black Breath
 		limit = { scope:disease_type = flag:black_breath }
-		trigger_event = { id = health.1099 days = { 5 15 } }
+		trigger_event = { id = lotr_health_events.1099 days = { 5 15 } }
 	}
 }
 
