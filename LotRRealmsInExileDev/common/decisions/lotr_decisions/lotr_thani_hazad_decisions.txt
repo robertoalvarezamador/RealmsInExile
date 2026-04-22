@@ -901,20 +901,21 @@ decision_stabilize_pel = {	# Make your vassals like you
 	 		limit = { is_ai = no }
 			custom_tooltip = {
 				text = stabilize_pel
-				any_vassal = {
-					count = all
-					any_held_title = { target_is_de_jure_liege_or_above = title:k_pel }
-					highest_held_title_tier > tier_barony
-					highest_held_title_tier < tier_kingdom
-					holds_landed_title = yes
-					OR = {
-	 					opinion = {
-	 						target = root
-	 						value >= 50
-	 					}
-						has_dread_level_towards = {
-							target = root
-							level = 2
+				title:k_pel = {
+					any_de_jure_county_holder = {
+						count = all
+						trigger_if = {
+							limit = { is_vassal_of = root }
+							OR = {
+								opinion = {
+									target = root
+									value >= 50
+								}
+								has_dread_level_towards = {
+									target = root
+									level = 2
+								}
+							}
 						}
 					}
 				}
