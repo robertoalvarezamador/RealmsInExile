@@ -3831,15 +3831,6 @@ intrigue_dread.4200 = {
 intrigue_dread.4201 = {
 	type = character_event
 	title = intrigue_dread.4201.t
-	trigger = { # Redundancy check		
-		OR = {
-			exists = capital_county
-			exists = top_liege.capital_county
-		}
-		NOT = {
-			has_culture = culture:wastelands
-		}
-	}
 	desc = {
 		desc = intrigue_dread.4201.desc.intro
 		first_valid = {
@@ -3856,10 +3847,13 @@ intrigue_dread.4201 = {
 		desc = intrigue_dread.4201.desc.outro
 	}
 	
-	trigger = { # Redundancy check
+	trigger = { # Redundancy check		
 		OR = {
 			exists = capital_county
 			exists = top_liege.capital_county
+		}
+		NOT = {
+			has_culture = culture:wastelands
 		}
 	}
 	theme = intrigue_intimidation_focus

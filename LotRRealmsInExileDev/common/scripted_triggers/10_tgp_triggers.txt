@@ -958,48 +958,48 @@ take_vows_available_trigger = {
 	}
 }
 
-tgp_capital_not_in_chinese_naming_region = {
-	# capital_county.title_province ?= {
-	# 	NOR = {
-	# 		geographical_region = tgp_ba_region
-	# 		geographical_region = tgp_cai_region
-	# 		geographical_region = tgp_cao_region
-	# 		geographical_region = tgp_chen_region
-	# 		geographical_region = tgp_chu_region
-	# 		geographical_region = tgp_dai_region
-	# 		geographical_region = tgp_dian_region
-	# 		geographical_region = tgp_gan_region
-	# 		geographical_region = tgp_gui_region
-	# 		geographical_region = tgp_han_region
-	# 		geographical_region = tgp_huai_region
-	# 		geographical_region = tgp_jin_region
-	# 		geographical_region = tgp_jing_region
-	# 		geographical_region = tgp_lai_region
-	# 		geographical_region = tgp_liang_region
-	# 		geographical_region = tgp_lu_region
-	# 		geographical_region = tgp_min_region
-	# 		geographical_region = tgp_qi_region
-	# 		geographical_region = tgp_qian_region
-	# 		geographical_region = tgp_shu_region
-	# 		geographical_region = tgp_song_region
-	# 		geographical_region = tgp_sui_region
-	# 		geographical_region = tgp_tang_region
-	# 		geographical_region = tgp_wei_region
-	# 		geographical_region = tgp_wu_region
-	# 		geographical_region = tgp_xia_region
-	# 		geographical_region = tgp_xiang_region
-	# 		geographical_region = tgp_xing_region
-	# 		geographical_region = tgp_xu_region
-	# 		geographical_region = tgp_yang_region
-	# 		geographical_region = tgp_yin_region
-	# 		geographical_region = tgp_yong_region
-	# 		geographical_region = tgp_yue_region
-	# 		geographical_region = tgp_zhao_region
-	# 		geographical_region = tgp_zheng_region
-	# 		geographical_region = tgp_zhou_region
-	# 	}
+tgp_use_chinese_naming_trigger = {
+	government_has_flag = government_is_celestial
+}
+
+tgp_is_in_chinese_naming_region = {
+	# OR = {
+	# 	# whole startup h_china
+	# 	geographical_region = world_asia_china
+	# 	# outside h_china
+	# 	geographical_region = tgp_bao_region
+	# 	geographical_region = tgp_kang_region
+	# 	geographical_region = tgp_liao_region
+	# 	geographical_region = tgp_yuan_ferghana_region
+	# 	# partly outside
+	# 	geographical_region = tgp_liang_west_region
+	# 	geographical_region = tgp_cheng_region
 	# }
-	always = no
+	always = no #LOTR
+}
+
+tgp_has_cultural_naming_in_chinese = {
+	OR = {
+		# has_cultural_pillar = heritage_viet
+		# has_cultural_pillar = heritage_japonic
+		# has_cultural_pillar = heritage_tibetan
+		# has_cultural_pillar = heritage_buyeo
+		# has_cultural_pillar = heritage_korean
+		# has_name_list = name_list_jurchen
+		# has_cultural_pillar = heritage_mongolic
+		# culture_is_or_has_ancestor_trigger = { CULTURE = culture:bouxcuengh }
+		# culture_is_or_has_ancestor_trigger = { CULTURE = culture:bai }
+		# culture_is_or_has_ancestor_trigger = { CULTURE = culture:yi }
+		# culture_is_or_has_ancestor_trigger = { CULTURE = culture:tai }
+		# culture_is_or_has_ancestor_trigger = { CULTURE = culture:yughur }
+		# culture_is_or_has_ancestor_trigger = { CULTURE = culture:uyghur }
+		# has_cultural_pillar = heritage_hmongic
+		# culture_is_or_has_ancestor_trigger = { CULTURE = culture:cham }
+		# has_cultural_pillar = heritage_byzantine
+		# culture_is_or_has_ancestor_trigger = { CULTURE = culture:roman }
+		# culture_is_or_has_ancestor_trigger = { CULTURE = culture:avar }
+		always = no #LOTR
+	}
 }
 
 tgp_has_unique_chinese_naming = {
