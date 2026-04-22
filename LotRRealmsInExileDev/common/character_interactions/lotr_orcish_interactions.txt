@@ -777,3 +777,176 @@ attempt_conversion_of_local_ruler_murghuri_interaction = {
 		religion_demand_conversion_default_modifier = yes
 	}
 }
+
+funnel_resources_interaction = {
+	category = interaction_category_diplomacy
+	common_interaction = yes
+	icon = request_funding_interaction
+
+	desc = funnel_resources_interaction_desc
+
+	cooldown_against_recipient = { years = 5 }
+	
+	is_shown = {
+		scope:actor = {
+			is_nazgul = yes
+			capital_county = {
+				title_province = {
+					geographical_region = custom_petition_murghuri_region
+				}
+			}
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:decision_khorahil_infiltrate_yellow_mountains
+			}
+		}
+		scope:recipient = {
+			is_ai = yes
+			is_ruler = yes
+			is_landed = yes
+			is_orc = yes
+			capital_county = {
+				title_province = {
+					geographical_region = middleearth_mountains_yellow
+				}
+			}
+		}	
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			gold >= 150
+		}
+		scope:recipient = {
+			custom_tooltip = {	#They're already well-developed
+				text = funnel_resources_interaction.tt
+				monthly_character_income < 20
+			}
+		}
+
+	}
+	
+	on_accept = {
+		scope:actor = {
+			remove_short_term_gold = 150
+		}
+		scope:recipient = {			
+			# Tell scope:recipient what's up.
+			send_interface_toast = {
+				type = event_toast_effect_neutral
+				title = funnel_resources_interaction.tt.recipient_notification
+				left_icon = scope:actor
+			}
+			add_character_modifier = {
+				modifier = orcs_funneled_resources
+				years = 5
+			}
+		}
+	}
+	
+	auto_accept = yes
+
+	# AI
+	ai_targets = { 
+		ai_recipients = neighboring_rulers_including_tributary_borders 
+		max = 10
+	}
+	ai_targets = { 
+		ai_recipients = hooked_characters 
+		max = 10
+	}
+	
+	ai_targets = { 
+		ai_recipients = tributaries
+		max = 10
+	}
+	
+	ai_potential = { gold > 300 }
+	
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 12
+		duchy = 12
+		kingdom = 12
+		empire = 12
+		hegemony = 12
+	}
+
+	ai_will_do = {
+		base = 0
+		modifier = { # Rejects characters that he really dislikes
+			add = -100
+			scope:actor = {
+				opinion = { target = scope:recipient value <= -50 }
+			}			
+		}		
+		modifier = { # Rejects characters that he dislikes
+			add = -20
+			scope:actor = {
+				opinion = { target = scope:recipient value <= 0 }
+			}			
+		}		
+		modifier = { # Favors characters that he likes
+			add = 5
+			scope:actor = {
+				opinion = { target = scope:recipient value >= 25 }
+			}			
+		}
+		modifier = { # Favors characters that he really likes
+			add = 5
+			scope:actor = {
+				opinion = { target = scope:recipient value >= 50 }
+			}			
+		}
+		modifier = { # Favors characters that he loves
+			add = 10
+			scope:actor = {
+				opinion = { target = scope:recipient value >= 75 }
+			}			
+		}		
+		modifier = { # Favor Cult of the Murghuri
+			add = 20
+			scope:recipient = {
+				faith = {
+					has_doctrine = tenet_wraith_worship
+				}
+			}
+		}
+		modifier = { # Favor poorly developed recipients
+			add = 10
+			scope:recipient = {
+				monthly_character_income <= 10
+			}
+		}
+		modifier = { # Favor very poorly developed recipients
+			add = 10
+			scope:recipient = {
+				monthly_character_income <= 5
+			}
+		}
+		modifier = { # Favor tributaries
+			add = 10
+			scope:recipient = {
+				scope:recipient.suzerain = scope:actor
+			}
+		}
+		modifier = { # You have money to burn!
+			add = 100
+			scope:actor = {
+				gold > 1000
+			}
+		}
+		# modifier = { # Tighten the purse strings
+			# add = -100
+			# scope:actor = {
+				# gold < 300
+			# }
+		# }
+		modifier = { # Tighten the purse strings
+			add = -10
+			scope:actor = {
+				gold < 500
+			}
+		}
+	}
+}
