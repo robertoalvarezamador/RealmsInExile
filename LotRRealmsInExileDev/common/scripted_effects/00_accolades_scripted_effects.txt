@@ -1865,28 +1865,28 @@ save_varangian_successor_culture_effect = {
 			# }
 			always = no #LotR
 		}
-		# random_culture_global = { #LotR
-		# 	limit = {
-		# 		OR = {
-		# 			has_cultural_parameter = unlock_maa_huscarls
-		# 			has_cultural_parameter = unlock_maa_varangian_veterans
-		# 		}
-		# 		culture_number_of_counties > 0
-		# 		any_culture_duchy = {
-		# 			NOT = {
-		# 				this = title:d_iceland
-		# 			}
-		# 		}
-		# 		NOT = {
-		# 			this = culture:estonian
-		# 		}
-		# 		NAND = {
-		# 			this = culture:anglo_saxon
-		# 			current_date < 1067
-		# 		}
-		# 	}
-		# 	save_scope_as = varangian_culture
-		# }
+		random_culture_global = { #LotR
+			limit = {
+				OR = {
+					has_cultural_parameter = unlock_maa_huscarls
+					has_cultural_parameter = unlock_maa_varangian_veterans
+				}
+				culture_number_of_counties > 0
+				# any_culture_duchy = {
+				# 	NOT = {
+				# 		this = title:d_iceland
+				# 	}
+				# }
+				# NOT = {
+				# 	this = culture:estonian
+				# }
+				# NAND = {
+				# 	this = culture:anglo_saxon
+				# 	current_date < 1067
+				# }
+			}
+			save_scope_as = varangian_culture
+		}
 	}
 }
 

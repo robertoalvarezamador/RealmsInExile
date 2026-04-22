@@ -7553,6 +7553,9 @@ scripted_trigger fund_inspiration_0071_option_incense_burner_sculpture_trigger =
 	# These occurred in other faiths too, so we don't restrict their religious usage, but were much more ubiquitous in Islam.
 	# religion = religion:islam_religion #LotR
 }
+scripted_trigger fund_inspiration_0071_option_crafting_tools_trigger = {
+	NOT = { exists = scope:smith_type_crafting_tools_option }
+}
 scripted_effect fund_inspiration_0071_pick_options_to_show_effect = {
 	#What options do we show?
 	hidden_effect = {
@@ -7609,6 +7612,15 @@ scripted_effect fund_inspiration_0071_pick_options_to_show_effect = {
 				}
 				save_scope_value_as = {
 					name = smith_type_incense_burner_sculpture_option
+					value = yes
+				}
+			}
+			10 = { # LOTR
+				trigger = {
+					fund_inspiration_0071_option_crafting_tools_trigger = yes
+				}
+				save_scope_value_as = {
+					name = smith_type_crafting_tools_option
 					value = yes
 				}
 			}

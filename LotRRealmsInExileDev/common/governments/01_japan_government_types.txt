@@ -136,13 +136,13 @@ japan_feudal_government = { # Soryo
 	vassal_contract_group = japan_feudal_vassal
 
 	can_get_government = {
+		always = no # LOTR Disabled, for now
 		has_tgp_dlc_trigger = yes
-	#	OR = {
-	#		top_liege = { government_is_japanese_trigger = yes } # Soryo not created outside Ritsuryo/Soryo Realms
-	#		domicile ?= { is_domicile_type = japanese_manor } # Vassalized Ritsuryo/Soryo stay Soryo
-	#	}
-		# LOTR Disabled, for now
-		always = no
+		OR = {
+			top_liege = { government_is_japanese_trigger = yes } # Soryo not created outside Ritsuryo/Soryo Realms
+			domicile ?= { is_domicile_type = japanese_manor } # Vassalized Ritsuryo/Soryo stay Soryo
+			has_character_flag = can_become_japanese_feudal
+		}
 	}
 
 	# The Regent always remains in the same place.
