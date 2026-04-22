@@ -2450,6 +2450,12 @@ decision_petition_nazgul = { #Murghuri Cultists petition local Nazgul
 		empire = 12
 		hegemony = 12
 	}
+	ai_potential = {
+		always = yes
+	}
+	ai_will_do = {
+		base = 100
+	}
 	
 	is_shown = {
 		faith = {
@@ -2465,22 +2471,25 @@ decision_petition_nazgul = { #Murghuri Cultists petition local Nazgul
 		}
 	}	
 	is_valid = {
-		is_independent_ruler = yes
 		piety_level >= 2
+		capital_county = {
+			title_province = {
+				geographical_region = custom_petition_murghuri_region
+				#geographical_region = middleearth_mountains_yellow #if QA says that it's too much, we can restrict to just the Yellow Mountains
+			}
+		}	
 		custom_tooltip = {
 			text = decision_petition_nazgul.tt
 			any_ruler = {
-				limit = {
-					AND = {
-						#in_diplomatic_range = root #Witch-King has unlimited diplo range? Yellow Mountain orcs can reach him in Angmar
-						capital_county = {
-							title_province = {
-								geographical_region = custom_petition_murghuri_region
-							}
-						}						
-						has_trait = nazgul
-						is_independent_ruler = yes						
-					}
+				AND = {
+					#in_diplomatic_range = root #Witch-King has unlimited diplo range? Yellow Mountain orcs can reach him in Angmar
+					capital_county = {
+						title_province = {
+							geographical_region = custom_petition_murghuri_region
+						}
+					}						
+					has_trait = nazgul
+					is_independent_ruler = yes						
 				}
 			}
 		}		

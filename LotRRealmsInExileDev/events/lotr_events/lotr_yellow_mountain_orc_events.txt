@@ -816,7 +816,15 @@ yellow_mountain_orc.200 = {			#RoA Ulzog and Khorahil
 			years = 5
 		}
 		ai_chance = {
-			base = 100 
+			base = 100
+			modifier = { # If player is Indur, they don't submit	
+				character:nazgul4 = { is_ai = no } 
+				add = -100
+			}
+			modifier = { # If player is Khorahil, they don't submit	
+				add = -100
+				character:nazgul5 = { is_ai = no } 
+			}				
 		}
 	}
 	option = { #Don't Convert
@@ -852,11 +860,14 @@ yellow_mountain_orc.201 = {			#Petition Nazgul Decision event
 				title = yellow_mountain_orc.201.a.tt
 				left_icon = scope:petitioned_nazgul
 				right_icon = scope:orc_petitioner
-				add_piety = 100				
-			}
-			add_hook = {
-				target = scope:orc_petitioner
-				type = favor_hook
+				add_piety = {
+					value = 50
+					multiply = scope:orc_petitioner.primary_title.tier
+				}			
+				add_hook = {
+					target = scope:orc_petitioner
+					type = favor_hook
+				}			
 			}
 		}		
 	}
