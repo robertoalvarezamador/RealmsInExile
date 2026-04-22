@@ -2204,10 +2204,10 @@ ep3_governor_yearly.3020 = {
 	}
 	left_portrait = {
 		character = scope:emperor
-		triggered_animation = {
-			trigger = { religion = religion:christianity_religion }
-			animation = acknowledging # anim uses crucifix scepter
-		}
+		# triggered_animation = { #LOTR TODO Stewards when Rod of Stewards is finished
+		# 	trigger = { religion = religion:christianity_religion }
+		# 	animation = acknowledging # anim uses crucifix scepter
+		# }
 		animation = war_over_tie
 	}
 
@@ -3298,10 +3298,10 @@ ep3_governor_yearly.3040 = {
 	}
 	left_portrait = {
 		character = scope:emperor
-		triggered_animation = {
-			trigger = { religion = religion:christianity_religion }
-			animation = acknowledging # anim uses crucifix scepter
-		}
+		# triggered_animation = { #LOTR TODO Stewards when Rod of Stewards is finished
+		# 	trigger = { religion = religion:christianity_religion }
+		# 	animation = acknowledging # anim uses crucifix scepter
+		# }
 		animation = war_over_tie
 		camera = camera_event_left_forward
 	}
@@ -3816,31 +3816,31 @@ ep3_governor_yearly.3040 = {
 				size = 1
 			}
 		}
-		else_if = {
-			limit = {
-				culture = {
-					has_cultural_parameter = unlock_maa_hussar
-				}
-			}
-			create_maa_regiment = {
-				type = hussar
-				check_can_recruit = no
-				size = 1
-			}
-		}
-		else_if = {
-			limit = {
-				culture = {
-					has_cultural_parameter = unlock_maa_monaspa
-				}
-			}
-			create_maa_regiment = {
-				type = monaspa
-				check_can_recruit = no
-				title = root.primary_title
-				size = 1
-			}
-		}
+		# else_if = { #LotR
+		# 	limit = {
+		# 		culture = {
+		# 			has_cultural_parameter = unlock_maa_hussar
+		# 		}
+		# 	}
+		# 	create_maa_regiment = {
+		# 		type = hussar
+		# 		check_can_recruit = no
+		# 		size = 1
+		# 	}
+		# }
+		# else_if = { #LotR
+		# 	limit = {
+		# 		culture = {
+		# 			has_cultural_parameter = unlock_maa_monaspa
+		# 		}
+		# 	}
+		# 	create_maa_regiment = {
+		# 		type = monaspa
+		# 		check_can_recruit = no
+		# 		title = root.primary_title
+		# 		size = 1
+		# 	}
+		# }
 		else_if = {
 			limit = {
 				culture = {
@@ -3854,42 +3854,42 @@ ep3_governor_yearly.3040 = {
 				size = 1
 			}
 		}
-		else_if = {
-			limit = {
-				culture = {
-					has_cultural_parameter = unlock_maa_mubarizun
-				}
-			}
-			create_maa_regiment = {
-				type = mubarizun
-				check_can_recruit = no
-				size = 1
-			}
-		}
-		else_if = {
-			limit = {
-				culture = {
-					has_cultural_parameter = unlock_maa_tawashi
-				}
-			}
-			create_maa_regiment = {
-				type = tawashi
-				check_can_recruit = no
-				size = 1
-			}
-		}
-		else_if = {
-			limit = {
-				culture = {
-					has_cultural_parameter = unlock_maa_conrois
-				}
-			}
-			create_maa_regiment = {
-				type = conrois
-				check_can_recruit = no
-				size = 1
-			}
-		}
+		# else_if = { #LotR
+		# 	limit = {
+		# 		culture = {
+		# 			has_cultural_parameter = unlock_maa_mubarizun
+		# 		}
+		# 	}
+		# 	create_maa_regiment = {
+		# 		type = mubarizun
+		# 		check_can_recruit = no
+		# 		size = 1
+		# 	}
+		# }
+		# else_if = { #LotR
+		# 	limit = {
+		# 		culture = {
+		# 			has_cultural_parameter = unlock_maa_tawashi
+		# 		}
+		# 	}
+		# 	create_maa_regiment = {
+		# 		type = tawashi
+		# 		check_can_recruit = no
+		# 		size = 1
+		# 	}
+		# }
+		# else_if = { #LotR
+		# 	limit = {
+		# 		culture = {
+		# 			has_cultural_parameter = unlock_maa_conrois
+		# 		}
+		# 	}
+		# 	create_maa_regiment = {
+		# 		type = conrois
+		# 		check_can_recruit = no
+		# 		size = 1
+		# 	}
+		# }
 		else_if = {
 			limit = {
 				OR = {
@@ -3903,30 +3903,30 @@ ep3_governor_yearly.3040 = {
 				size = 1
 			}
 		}
-		else_if = {
-			limit = {
-				culture = {
-					has_innovation = innovation_pike_columns
-				}
-			}
-			create_maa_regiment = {
-				type = picchieri
-				check_can_recruit = no
-				size = 1
-			}
-		}
-		else_if = {
-			limit = {
-				culture = {
-					has_cultural_parameter = unlock_maa_druzhina
-				}
-			}
-			create_maa_regiment = {
-				type = druzhina
-				check_can_recruit = no
-				size = 1
-			}
-		}
+		# else_if = { #LotR
+		# 	limit = {
+		# 		culture = {
+		# 			has_innovation = innovation_pike_columns
+		# 		}
+		# 	}
+		# 	create_maa_regiment = {
+		# 		type = picchieri
+		# 		check_can_recruit = no
+		# 		size = 1
+		# 	}
+		# }
+		# else_if = { #LotR
+		# 	limit = {
+		# 		culture = {
+		# 			has_cultural_parameter = unlock_maa_druzhina
+		# 		}
+		# 	}
+		# 	create_maa_regiment = {
+		# 		type = druzhina
+		# 		check_can_recruit = no
+		# 		size = 1
+		# 	}
+		# }
 		else_if = {
 			limit = {
 				mpo_can_recruit_nomad_heavy_cavalry_maa_trigger = yes
@@ -4222,19 +4222,19 @@ ep3_governor_yearly.3040 = {
 				size = 2
 			}
 		}
-		else_if = {
-			limit = {
-				culture = {
-					has_cultural_parameter = unlock_maa_monaspa
-				}
-			}
-			create_maa_regiment = {
-				type = monaspa
-				check_can_recruit = no
-				title = root.primary_title
-				size = 1
-			}
-		}
+		# else_if = { #LotR
+		# 	limit = {
+		# 		culture = {
+		# 			has_cultural_parameter = unlock_maa_monaspa
+		# 		}
+		# 	}
+		# 	create_maa_regiment = {
+		# 		type = monaspa
+		# 		check_can_recruit = no
+		# 		title = root.primary_title
+		# 		size = 1
+		# 	}
+		# }
 		else_if = {
 			limit = {
 				culture = {
@@ -4248,58 +4248,58 @@ ep3_governor_yearly.3040 = {
 				size = 1
 			}
 		}
-		else_if = {
-			limit = {
-				culture = {
-					has_cultural_parameter = unlock_maa_hussar
-				}
-			}
-			create_maa_regiment = {
-				type = hussar
-				check_can_recruit = no
-				title = root.primary_title
-				size = 2
-			}
-		}
-		else_if = {
-			limit = {
-				culture = {
-					has_cultural_parameter = unlock_maa_mubarizun
-				}
-			}
-			create_maa_regiment = {
-				type = mubarizun
-				check_can_recruit = no
-				title = root.primary_title
-				size = 2
-			}
-		}
-		else_if = {
-			limit = {
-				culture = {
-					has_cultural_parameter = unlock_maa_tawashi
-				}
-			}
-			create_maa_regiment = {
-				type = tawashi
-				check_can_recruit = no
-				title = root.primary_title
-				size = 2
-			}
-		}
-		else_if = {
-			limit = {
-				culture = {
-					has_cultural_parameter = unlock_maa_conrois
-				}
-			}
-			create_maa_regiment = {
-				type = conrois
-				check_can_recruit = no
-				title = root.primary_title
-				size = 2
-			}
-		}
+		# else_if = { #LotR
+		# 	limit = {
+		# 		culture = {
+		# 			has_cultural_parameter = unlock_maa_hussar
+		# 		}
+		# 	}
+		# 	create_maa_regiment = {
+		# 		type = hussar
+		# 		check_can_recruit = no
+		# 		title = root.primary_title
+		# 		size = 2
+		# 	}
+		# }
+		# else_if = { #LotR
+		# 	limit = {
+		# 		culture = {
+		# 			has_cultural_parameter = unlock_maa_mubarizun
+		# 		}
+		# 	}
+		# 	create_maa_regiment = {
+		# 		type = mubarizun
+		# 		check_can_recruit = no
+		# 		title = root.primary_title
+		# 		size = 2
+		# 	}
+		# }
+		# else_if = { #LotR
+		# 	limit = {
+		# 		culture = {
+		# 			has_cultural_parameter = unlock_maa_tawashi
+		# 		}
+		# 	}
+		# 	create_maa_regiment = {
+		# 		type = tawashi
+		# 		check_can_recruit = no
+		# 		title = root.primary_title
+		# 		size = 2
+		# 	}
+		# }
+		# else_if = { #LotR
+		# 	limit = {
+		# 		culture = {
+		# 			has_cultural_parameter = unlock_maa_conrois
+		# 		}
+		# 	}
+		# 	create_maa_regiment = {
+		# 		type = conrois
+		# 		check_can_recruit = no
+		# 		title = root.primary_title
+		# 		size = 2
+		# 	}
+		# }
 		else_if = {
 			limit = {
 				OR = {
@@ -4314,32 +4314,32 @@ ep3_governor_yearly.3040 = {
 				size = 2
 			}
 		}
-		else_if = {
-			limit = {
-				culture = {
-					has_innovation = innovation_pike_columns
-				}
-			}
-			create_maa_regiment = {
-				type = picchieri
-				check_can_recruit = no
-				title = root.primary_title
-				size = 2
-			}
-		}
-		else_if = {
-			limit = {
-				culture = {
-					has_cultural_parameter = unlock_maa_druzhina
-				}
-			}
-			create_maa_regiment = {
-				type = druzhina
-				check_can_recruit = no
-				title = root.primary_title
-				size = 2
-			}
-		}
+		# else_if = { #LotR
+		# 	limit = {
+		# 		culture = {
+		# 			has_innovation = innovation_pike_columns
+		# 		}
+		# 	}
+		# 	create_maa_regiment = {
+		# 		type = picchieri
+		# 		check_can_recruit = no
+		# 		title = root.primary_title
+		# 		size = 2
+		# 	}
+		# }
+		# else_if = {
+		# 	limit = {
+		# 		culture = {
+		# 			has_cultural_parameter = unlock_maa_druzhina
+		# 		}
+		# 	}
+		# 	create_maa_regiment = {
+		# 		type = druzhina
+		# 		check_can_recruit = no
+		# 		title = root.primary_title
+		# 		size = 2
+		# 	}
+		# }
 		else_if = {
 			limit = {
 				mpo_can_recruit_nomad_heavy_cavalry_maa_trigger = yes

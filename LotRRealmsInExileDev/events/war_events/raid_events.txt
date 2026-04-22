@@ -1324,13 +1324,13 @@ raiding.0023 = {
 					has_bad_nickname = yes
 				}
 			}
-			if = {
-				limit = {
-					culture = { has_cultural_pillar = heritage_north_germanic }
-				}
-				give_nickname = nick_the_viking
-			}
-			else_if = {
+			# if = { #LotR
+			# 	limit = {
+			# 		culture = { has_cultural_pillar = heritage_north_germanic }
+			# 	}
+			# 	give_nickname = nick_the_viking
+			# }
+			if = { #LotR, else_if in vanilla
 				limit = {
 					is_male = yes
 				}

@@ -18547,11 +18547,12 @@ journey_activity_background = {
 	# Beach natural wonder
 	background = {
 		trigger = {
-			scope:activity ?= {
-				activity_location ?= {
-					has_building_or_higher = ha_long_bay_01
-				}
-			}
+			always = no #LOTR TODO
+			# scope:activity ?= {
+			# 	activity_location ?= {
+			# 		has_building_or_higher = ha_long_bay_01
+			# 	}
+			# }
 		}
 		reference = "gfx/interface/illustrations/event_scenes/bp3_coast.dds"
 		environment = "environment_bp3_coast"
@@ -21339,5 +21340,14 @@ coronation_activity_background = {
 		reference = "gfx/interface/illustrations/event_scenes/feast.dds"
 		environment = "environment_event_feast"
 		ambience = "event:/SFX/Events/Backgrounds/feasthall"
+	}
+}
+
+#### TGP Japan Fullscreen Backgrounds ####
+tgp_fullscreen_japanese_shogunate = {
+	background = {	# Intro
+		reference = "gfx/interface/illustrations/event_story/tgp_japanese_shogunate.dds"
+		environment = "environment_tgp_frontend_japan_main"
+		ambience = "event:/DLC/EP4/SFX/Events/Story_Events/tgp_dynastic_cycle_shogunate"
 	}
 }

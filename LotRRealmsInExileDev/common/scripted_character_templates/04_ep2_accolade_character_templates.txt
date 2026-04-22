@@ -3860,21 +3860,21 @@ accolade_pike_character = {
 		}
 
 		# Cultural Traditions
-		if = {
-			limit = {
-				current_date < 1400
-				scope:new_owner = {
-					has_title = title:e_byzantium
-				}
-				culture = {
-					OR = {
-						has_cultural_parameter = unlock_maa_huscarls
-						has_cultural_parameter = unlock_maa_varangian_veterans
-					}
-				}
-			}
-			add_trait = varangian
-		}
+		# if = { #LotR
+		# 	limit = {
+		# 		current_date < 1400
+		# 		scope:new_owner = {
+		# 			has_title = title:e_byzantium
+		# 		}
+		# 		culture = {
+		# 			OR = {
+		# 				has_cultural_parameter = unlock_maa_huscarls
+		# 				has_cultural_parameter = unlock_maa_varangian_veterans
+		# 			}
+		# 		}
+		# 	}
+		# 	add_trait = varangian
+		# }
 
 		# Cultural Traditions
 		#if = {
@@ -4669,21 +4669,21 @@ accolade_lancer_character = {
 		}
 
 		# Cultural Traditions
-		if = {
-			limit = {
-				current_date < 1400
-				scope:new_owner = {
-					has_title = title:e_byzantium
-				}
-				culture = {
-					OR = {
-						has_cultural_parameter = unlock_maa_huscarls
-						has_cultural_parameter = unlock_maa_varangian_veterans
-					}
-				}
-			}
-			add_trait = varangian
-		}
+		# if = { #LotR
+		# 	limit = {
+		# 		current_date < 1400
+		# 		scope:new_owner = {
+		# 			has_title = title:e_byzantium
+		# 		}
+		# 		culture = {
+		# 			OR = {
+		# 				has_cultural_parameter = unlock_maa_huscarls
+		# 				has_cultural_parameter = unlock_maa_varangian_veterans
+		# 			}
+		# 		}
+		# 	}
+		# 	add_trait = varangian
+		# }
 		if = {
 			limit = {
 				culture = {
@@ -6385,13 +6385,13 @@ accolade_master_of_revels_character = {
 				add = 30
 				culture = { has_cultural_parameter = poet_trait_more_common }
 			}
-			modifier = {
-				add = 15
-				OR = {
-					culture = { has_cultural_pillar = heritage_north_germanic }
-					religion = religion:germanic_religion
-				}
-			}
+			# modifier = { #LotR
+			# 	add = 15
+			# 	OR = {
+			# 		culture = { has_cultural_pillar = heritage_north_germanic }
+			# 		religion = religion:germanic_religion
+			# 	}
+			# }
 		}
 		set_interesting_traits_and_modifiers_effect = yes
 	}
@@ -6475,21 +6475,21 @@ accolade_house_knight_character = {
 		}
 		add_trait = bastard
 		add_trait = disputed_heritage
-		if = {
-			limit = {
-				current_date < 1400
-				scope:new_owner = {
-					has_title = title:e_byzantium
-				}
-				culture = {
-					OR = {
-						has_cultural_parameter = unlock_maa_huscarls
-						has_cultural_parameter = unlock_maa_varangian_veterans
-					}
-				}
-			}
-			add_trait = varangian
-		}
+		# if = { #LotR
+		# 	limit = {
+		# 		current_date < 1400
+		# 		scope:new_owner = {
+		# 			has_title = title:e_byzantium
+		# 		}
+		# 		culture = {
+		# 			OR = {
+		# 				has_cultural_parameter = unlock_maa_huscarls
+		# 				has_cultural_parameter = unlock_maa_varangian_veterans
+		# 			}
+		# 		}
+		# 	}
+		# 	add_trait = varangian
+		# }
 		# Cultural Traditions
 		if = {
 			limit = {
