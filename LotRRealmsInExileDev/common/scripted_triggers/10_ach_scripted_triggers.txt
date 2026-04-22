@@ -85,11 +85,9 @@ is_important_hof_trigger = {
 coronation_has_proper_artifact_trigger = {
 	trigger_if = {
 		limit = {
-			faith = {
-				coronation_proper_artifact_crown_trigger = yes
-				coronation_proper_artifact_regalia_trigger = no
-				coronation_proper_artifact_throne_trigger = no #LotR
-			}
+			coronation_proper_artifact_regalia_trigger = yes
+			coronation_proper_artifact_crown_trigger = no
+			coronation_proper_artifact_throne_trigger = no #LotR
 		}
 		any_character_artifact = {
 			artifact_slot_type = helmet
@@ -97,11 +95,9 @@ coronation_has_proper_artifact_trigger = {
 	}
 	trigger_else_if = {
 		limit = {
-			faith = {
-				coronation_proper_artifact_regalia_trigger = yes
-				coronation_proper_artifact_crown_trigger = no
-				coronation_proper_artifact_throne_trigger = no #LotR
-			}
+			coronation_proper_artifact_regalia_trigger = yes
+			coronation_proper_artifact_crown_trigger = no
+			coronation_proper_artifact_throne_trigger = no #LotR
 		}
 		any_character_artifact = {
 			artifact_slot_type = regalia
