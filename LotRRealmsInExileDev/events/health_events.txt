@@ -12370,7 +12370,8 @@ health.7000 = {
 		first_valid = {
 			triggered_desc = {
 				trigger = {
-					health_age_equivalent <= 40
+					# age <= 40
+					health_age_equivalent <= 40 #LotR
 				}
 				desc = health.7000.desc_collapse
 			}
@@ -12388,14 +12389,18 @@ health.7000 = {
 	trigger = {
 		NOR = {
 			has_trait = infirm
-			cannot_be_killed = yes
+			has_game_rule = off_elderly_health
+			has_trait_with_flag = is_immortal
+			#LotR
 			is_elf = yes
-			lotr_canon_safe_from_harm_trigger = yes
+			cannot_be_killed = yes
 		}
 		OR = {
-			health_age_equivalent >= 50
+			# age >= 45
+			health_age_equivalent >= 45 #LotR
 			AND = {
-				health_age_equivalent >= 30
+				# age >= 30
+				health_age_equivalent >= 30 #LotR
 				OR = {
 					has_trait = physique_bad
 					has_trait = spindly
@@ -12410,10 +12415,14 @@ health.7000 = {
 
 		modifier = { #Shouldn't happen randomly for healthy characters
 			health >= good_health
+			# age < 60
+			health_age_equivalent < 60 #LotR
 			factor = 0
 		}
 		modifier = {
 			health >= fine_health
+			# age < 60
+			health_age_equivalent < 60 #LotR
 			factor = 0.8
 		}
 		modifier = {
@@ -12432,29 +12441,24 @@ health.7000 = {
 			has_trait = physique_bad_3
 			factor = 1.5
 		}
-		# LOTR: No children or young adults becoming infirm.
 		modifier = {
-			health_age_equivalent < 50
-			factor = 0
-		}
-		modifier = {
-			health_age_equivalent < 60
+			# age < 50
+			health_age_equivalent < 50 #LotR
 			factor = 0.7
 		}
 		modifier = {
-			health_age_equivalent > 60
+			# age > 60
+			health_age_equivalent > 60 #LotR
 			factor = 2
 		}
 		modifier = {
-			health_age_equivalent > 70
+			# age > 70
+			health_age_equivalent > 70 #LotR
 			factor = 2
 		}
 		modifier = {
-			health_age_equivalent > 80
-			factor = 2
-		}
-		modifier = {
-			health_age_equivalent > 90
+			# age > 80
+			health_age_equivalent > 80 #LotR
 			factor = 3
 		}
 		modifier = {
@@ -12616,15 +12620,21 @@ health.7200 = {
 			has_game_rule = off_elderly_health
 			has_game_rule = infirm_only_elderly_health
 			has_trait_with_flag = is_immortal
+			#LotR
+			is_elf = yes
+			cannot_be_killed = yes
 		}
 		OR = {
-			age >= 50
+			# age >= 50
+			health_age_equivalent > 50 #LotR
 			AND = {
-				age >= 45
+				# age >= 45
+				health_age_equivalent >= 45 #LotR
 				stress_level >= 1
 			}
 			AND = {
-				age >= 30
+				# age >= 30
+				health_age_equivalent >= 30 #LotR
 				stress_level >= 2
 			}
 		}
@@ -12635,12 +12645,14 @@ health.7200 = {
 
 		modifier = { #Can happen randomly for healthy characters, but very rare
 			health >= good_health
-			age < 60
+			# age < 60
+			health_age_equivalent < 60 #LotR
 			factor = 0.1
 		}
 		modifier = {
 			health >= fine_health
-			age < 60
+			# age < 60
+			health_age_equivalent < 60 #LotR
 			factor = 0.8
 		}
 		modifier = {
@@ -12652,23 +12664,28 @@ health.7200 = {
 			factor = 5
 		}
 		modifier = {
-			age < 50
+			# age < 50
+			health_age_equivalent < 50 #LotR
 			factor = 0.7
 		}
 		modifier = {
-			age < 40
+			# age < 40
+			health_age_equivalent < 40 #LotR
 			factor = 0.5
 		}
 		modifier = {
-			age > 60
+			# age > 60
+			health_age_equivalent > 60 #LotR
 			factor = 2
 		}
 		modifier = {
-			age > 70
+			# age > 70
+			health_age_equivalent > 70 #LotR
 			factor = 2
 		}
 		modifier = {
-			age > 80
+			# age > 80
+			health_age_equivalent > 80 #LotR
 			factor = 3
 		}
 		# Genetics
@@ -12830,13 +12847,17 @@ health.7300 = {
 			match = 0.8
 		}
 		is_incapable = no
-		age >= 45
+		# age >= 45
+		health_age_equivalent >= 45 #LotR
 		NOR = {
 			has_trait = clouded_eyes
 			has_trait = blind
 			has_game_rule = off_elderly_health
 			has_game_rule = infirm_only_elderly_health
 			has_trait_with_flag = is_immortal
+			#LotR
+			is_elf = yes
+			cannot_be_killed = yes
 		}
 	}
 
@@ -12845,12 +12866,14 @@ health.7300 = {
 
 		modifier = { # This _can_ happen for healthy characters, it's not that bad
 			health >= good_health
-			age < 60
+			# age < 60
+			health_age_equivalent < 60 #LotR
 			factor = 0.7
 		}
 		modifier = {
 			health >= fine_health
-			age < 60
+			# age < 60
+			health_age_equivalent < 60 #LotR
 			factor = 0.5
 		}
 		modifier = {
@@ -12858,15 +12881,18 @@ health.7300 = {
 			factor = 2
 		}
 		modifier = {
-			age > 60
+			# age > 60
+			health_age_equivalent < 60 #LotR
 			factor = 2
 		}
 		modifier = {
-			age > 70
+			# age > 70
+			health_age_equivalent > 70 #LotR
 			factor = 2
 		}
 		modifier = {
-			age > 80
+			# age > 80
+			health_age_equivalent > 80 #LotR
 			factor = 3
 		}
 		# Genetics
@@ -12972,11 +12998,16 @@ health.7400 = {
 			has_game_rule = off_elderly_health
 			has_game_rule = infirm_only_elderly_health
 			has_trait_with_flag = is_immortal
+			#LotR
+			is_elf = yes
+			cannot_be_killed = yes
 		}
 		OR = {
-			age >= 45
+			# age >= 45
+			health_age_equivalent >= 45 #LotR
 			AND = {
-				age >= 30
+				# age >= 30
+				health_age_equivalent >= 30 #LotR
 				OR = {
 					has_trait = physique_bad
 					has_trait = spindly
@@ -12991,12 +13022,14 @@ health.7400 = {
 
 		modifier = { #Shouldn't happen randomly for healthy characters
 			health >= good_health
-			age < 60
+			# age < 60
+			health_age_equivalent < 60 #LotR
 			factor = 0
 		}
 		modifier = {
 			health >= fine_health
-			age < 60
+			# age < 60
+			health_age_equivalent < 60 #LotR
 			factor = 0.8
 		}
 		modifier = {
@@ -13016,19 +13049,23 @@ health.7400 = {
 			factor = 1.5
 		}
 		modifier = {
-			age < 50
+			# age < 50
+			health_age_equivalent < 50 #LotR
 			factor = 0.7
 		}
 		modifier = {
-			age > 60
+			# age > 60
+			health_age_equivalent > 60 #LotR
 			factor = 2
 		}
 		modifier = {
-			age > 70
+			# age > 70
+			health_age_equivalent > 70 #LotR
 			factor = 2
 		}
 		modifier = {
-			age > 80
+			# age > 80
+			health_age_equivalent > 80 #LotR
 			factor = 3
 		}
 		modifier = {
@@ -13171,12 +13208,16 @@ health.7500 = {
 			match = 0.8
 		}
 		is_incapable = no
-		age >= 45
+		# age >= 45
+		health_age_equivalent >= 45 #LotR
 		NOR = {
 			has_trait = fragile_bones
 			has_game_rule = off_elderly_health
 			has_game_rule = infirm_only_elderly_health
 			has_trait_with_flag = is_immortal
+			#LotR
+			is_elf = yes
+			cannot_be_killed = yes
 		}
 	}
 
@@ -13185,12 +13226,14 @@ health.7500 = {
 
 		modifier = { #Shouldn't happen randomly for healthy characters
 			health >= good_health
-			age < 60
+			# age < 60
+			health_age_equivalent < 60 #LotR
 			factor = 0
 		}
 		modifier = {
 			health >= fine_health
-			age < 60
+			# age < 60
+			health_age_equivalent < 60 #LotR
 			factor = 0.8
 		}
 		modifier = {
@@ -13210,19 +13253,23 @@ health.7500 = {
 			factor = 1.5
 		}
 		modifier = {
-			age < 50
+			# age < 50
+			health_age_equivalent < 50 #LotR
 			factor = 0.7
 		}
 		modifier = {
-			age > 60
+			# age > 60
+			health_age_equivalent > 60 #LotR
 			factor = 2
 		}
 		modifier = {
-			age > 70
+			# age > 70
+			health_age_equivalent > 70 #LotR
 			factor = 2
 		}
 		modifier = {
-			age > 80
+			# age > 80
+			health_age_equivalent > 80 #LotR
 			factor = 3
 		}
 		modifier = {
