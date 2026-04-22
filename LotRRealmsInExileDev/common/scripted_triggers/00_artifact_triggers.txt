@@ -241,7 +241,7 @@ artifact_needs_pattern_trigger = {
 		has_artifact_feature = box_decoration_carved
 
 		# Bowl
-		artifact_slot_type = bowl
+		artifact_type = bowl
 
 		# Plate
 		artifact_slot_type = plate
@@ -691,7 +691,7 @@ portrait_should_wield_axe_trigger = {
 			any_equipped_character_artifact = { artifact_slot_type = primary_armament }
 			NOT = { has_variable = temporary_signature_weapon }
 		}
-		any_equipped_character_artifact = { artifact_slot_type = axe }
+		any_equipped_character_artifact = { artifact_type = axe }
 	}
 	trigger_else = {
 		has_variable = signature_weapon
@@ -704,7 +704,7 @@ portrait_should_wield_hammer_trigger = {
 			any_equipped_character_artifact = { artifact_slot_type = primary_armament }
 			NOT = { has_variable = temporary_signature_weapon }
 		}
-		any_equipped_character_artifact = { artifact_slot_type = hammer }
+		any_equipped_character_artifact = { artifact_type = hammer }
 	}
 	trigger_else = {
 		has_variable = signature_weapon
@@ -717,7 +717,7 @@ portrait_should_wield_longaxe_trigger = {
 			any_equipped_character_artifact = { artifact_slot_type = primary_armament }
 			NOT = { has_variable = temporary_signature_weapon }
 		}
-		any_equipped_character_artifact = { artifact_slot_type = longaxe }
+		any_equipped_character_artifact = { artifact_type = longaxe }
 	}
 	trigger_else = {
 		has_variable = signature_weapon
@@ -730,7 +730,7 @@ portrait_should_wield_mace_trigger = {
 			any_equipped_character_artifact = { artifact_slot_type = primary_armament }
 			NOT = { has_variable = temporary_signature_weapon }
 		}
-		any_equipped_character_artifact = { artifact_slot_type = mace }
+		any_equipped_character_artifact = { artifact_type = mace }
 	}
 	trigger_else = {
 		has_variable = signature_weapon
@@ -743,7 +743,7 @@ portrait_should_wield_spear_trigger = {
 			any_equipped_character_artifact = { artifact_slot_type = primary_armament }
 			NOT = { has_variable = temporary_signature_weapon }
 		}
-		any_equipped_character_artifact = { artifact_slot_type = spear }
+		any_equipped_character_artifact = { artifact_type = spear }
 	}
 	trigger_else = {
 		has_variable = signature_weapon
@@ -756,7 +756,7 @@ portrait_should_wield_dagger_trigger = {
 			any_equipped_character_artifact = { artifact_slot_type = primary_armament }
 			NOT = { has_variable = temporary_signature_weapon }
 		}
-		any_equipped_character_artifact = { artifact_slot_type = dagger }
+		any_equipped_character_artifact = { artifact_type = dagger }
 	}
 	trigger_else = {
 		has_variable = signature_weapon
@@ -769,7 +769,7 @@ portrait_should_wield_sword_trigger = {
 			any_equipped_character_artifact = { artifact_slot_type = primary_armament }
 			NOT = { has_variable = temporary_signature_weapon }
 		}
-		any_equipped_character_artifact = { artifact_slot_type = sword }
+		any_equipped_character_artifact = { artifact_type = sword }
 	}
 	trigger_else = {
 		has_variable = signature_weapon
@@ -2623,15 +2623,15 @@ portrait_should_wield_longbow_trigger = {
 		limit = {
 			any_equipped_character_artifact = {
 				OR = {
-					artifact_slot_type = longbow
-					artifact_slot_type = bow
+					artifact_type = longbow
+					artifact_type = bow
 				}
 			}
 		}
 		OR = {
-			any_equipped_character_artifact = { artifact_slot_type = longbow }
+			any_equipped_character_artifact = { artifact_type = longbow }
 			any_equipped_character_artifact = {
-				artifact_slot_type = bow
+				artifact_type = bow
 				creator ?= { artifact_use_elven_unit_visuals_trigger = yes }
 			}
 		}
