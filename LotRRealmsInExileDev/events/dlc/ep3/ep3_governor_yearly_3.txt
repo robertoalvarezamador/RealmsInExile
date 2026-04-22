@@ -4132,28 +4132,28 @@ ep3_governor_yearly.3040 = {
 				}
 			}
 		}
-		else_if = {
-			limit = {
-				culture = {
-					has_cultural_parameter = unlock_maa_cataphract
-				}
-				short_term_gold >= 300
-				capital_province = {
-					NOR = {
-						terrain = hills
-						terrain = mountains
-						terrain = desert_mountains
-						terrain = wetlands
-					}
-				}
-			}
-			create_maa_regiment = {
-				type = cataphract
-				check_can_recruit = no
-				title = root.primary_title
-				size = 1
-			}
-		}
+		# else_if = { #LotR
+		# 	limit = {
+		# 		culture = {
+		# 			has_cultural_parameter = unlock_maa_cataphract
+		# 		}
+		# 		short_term_gold >= 300
+		# 		capital_province = {
+		# 			NOR = {
+		# 				terrain = hills
+		# 				terrain = mountains
+		# 				terrain = desert_mountains
+		# 				terrain = wetlands
+		# 			}
+		# 		}
+		# 	}
+		# 	create_maa_regiment = {
+		# 		type = cataphract
+		# 		check_can_recruit = no
+		# 		title = root.primary_title
+		# 		size = 1
+		# 	}
+		# }
 		# else_if = { #LotR
 		# 	limit = {
 		# 		culture = {

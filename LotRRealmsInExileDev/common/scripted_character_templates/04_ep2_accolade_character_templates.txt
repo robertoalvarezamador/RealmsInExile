@@ -4896,21 +4896,21 @@ accolade_besieger_character = {
 		assign_martial_education_from_squires_quality_effect = yes		
 		add_trait = military_engineer
 		# Cultural Traditions
-		if = {
-			limit = {
-				current_date < 1400
-				scope:new_owner = {
-					has_title = title:e_byzantium
-				}
-				culture = {
-					OR = {
-						has_cultural_parameter = unlock_maa_huscarls
-						has_cultural_parameter = unlock_maa_varangian_veterans
-					}
-				}
-			}
-			add_trait = varangian
-		}
+		# if = { #LotR
+		# 	limit = {
+		# 		current_date < 1400
+		# 		scope:new_owner = {
+		# 			has_title = title:e_byzantium
+		# 		}
+		# 		culture = {
+		# 			OR = {
+		# 				has_cultural_parameter = unlock_maa_huscarls
+		# 				has_cultural_parameter = unlock_maa_varangian_veterans
+		# 			}
+		# 		}
+		# 	}
+		# 	add_trait = varangian
+		# }
 		if = {
 			limit = {
 				culture = {
