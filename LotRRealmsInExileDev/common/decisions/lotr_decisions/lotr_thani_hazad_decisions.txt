@@ -649,6 +649,7 @@ decision_beat_bandits = {
 		current_year >= 7000 # Pel has shattered 
 		is_independent_ruler = yes
 		has_title = title:k_pel
+		title:c_obishamba.holder = { is_independent_ruler = yes }
 		NOT = {
 			is_target_in_global_variable_list = {
 				name = unavailable_unique_decisions
@@ -935,6 +936,7 @@ decision_stabilize_pel = {	# Make your vassals like you
 			modifier = seregul_stabilized_pel_modifier
 			years = 10
 		}
+		add_legitimacy = 1000
 		root.dynasty = { add_dynasty_prestige = 250 }
 		title:k_pel = { 
 			add_title_law = single_heir_succession_law

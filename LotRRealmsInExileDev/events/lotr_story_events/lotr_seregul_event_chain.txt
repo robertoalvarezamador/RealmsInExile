@@ -236,7 +236,7 @@ seregul.0001 = { #The Fate of the Mayor
 		character:lineofzuberi7 = { save_scope_as = mayor }
 		add_character_modifier = {
 			modifier = seregul_plotting_modifier
-			months = 18
+			months = 12
 		}
 	}
    
@@ -1125,7 +1125,7 @@ seregul.0006 = { #What about the Druedain?
 					value = scope:duel_value
 					multiplier = 3.5
 					# Always give _some_ chance.
-					min = -39
+					min = -32
 				}
 				desc = seregul.0006.b.tt.vassal
 				send_interface_toast = {
@@ -1459,6 +1459,7 @@ seregul.0102 = { # How to Pacify the Bandits?
 						}
 						highest_held_title_tier > tier_barony
 					}
+					add_prestige = medium_prestige_loss
 					add_dread = 10
 					add_opinion = { modifier = insult_opinion target = root opinion = -25 }
 				}
@@ -1647,6 +1648,7 @@ seregul.0103 = { # How to tackle the Mag?
 						}
 						highest_held_title_tier > tier_barony
 					}
+					add_prestige = medium_prestige_loss
 					add_dread = 5
 					add_opinion = { modifier = insult_opinion target = root opinion = -25 }
 				}
@@ -1752,6 +1754,7 @@ seregul.0201 = { #Focus West
 						}
 						highest_held_title_tier > tier_barony
 					}
+					add_prestige = major_prestige_loss
 					add_dread = 10
 					add_opinion = { modifier = insult_opinion target = root opinion = -50 }
 				}
