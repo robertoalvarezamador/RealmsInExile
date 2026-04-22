@@ -3,9 +3,19 @@
 	
 	icon = {
 		trigger = {
-			always = yes
+			# always = yes
+			is_elf = no
+			dynasty != dynasty:dynasty_eorl
 		}
 		reference = "gfx/interface/icons/regimenttypes/nomad_lancers.dds"
+	}
+	icon = {
+		trigger = { dynasty = dynasty:dynasty_eorl }
+		reference = "gfx/interface/icons/regimenttypes/eorlingas_warriors.dds"
+	}
+	icon = {
+		trigger = { is_elf = yes }
+		reference = "gfx/interface/icons/regimenttypes/grey_elven_heavy_cavalry.dds"
 	}
 	background = {
 		reference = "gfx/interface/illustrations/event_scenes/courtyard.dds"
