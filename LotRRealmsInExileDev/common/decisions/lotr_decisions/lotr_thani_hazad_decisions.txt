@@ -936,7 +936,10 @@ decision_stabilize_pel = {	# Make your vassals like you
 			years = 10
 		}
 		root.dynasty = { add_dynasty_prestige = 250 }
-		title:k_pel = { add_title_law = single_heir_succession_law }
+		title:k_pel = { 
+			add_title_law = single_heir_succession_law
+			remove_title_law = vassal_conclave_dynastic_elective_succession_law
+		}
 		add_to_global_variable_list = {
 			name = unavailable_unique_decisions
 			target = flag:decision_stabilize_pel
