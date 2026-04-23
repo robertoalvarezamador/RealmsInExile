@@ -2,7 +2,7 @@
 
 grant_vassal_interaction = {
 	category = interaction_category_vassal
-	common_interaction = yes
+	common_interaction = no
 	interface = transfer_vassal
 	icon = icon_vassal
 
@@ -1681,10 +1681,7 @@ force_onto_council = {
 			NAND = {
 				has_council_position = councillor_court_chaplain
 				faith = {
-					OR = {
-						has_doctrine = doctrine_clerical_succession_temporal_fixed_appointment
-						has_doctrine = doctrine_clerical_succession_spiritual_fixed_appointment
-					}
+					has_doctrine_parameter = clerical_appointment_fixed
 				}
 			}
 		}
@@ -2291,7 +2288,7 @@ ask_for_pardon_interaction = {
 		first_valid = {
 			triggered_desc = {
 				trigger = {
-					scope:actor != scope:recipient.liege
+					scope:actor.top_liege != scope:recipient
 				}
 				desc = ask_for_pardon_interaction_minister_desc
 			}
@@ -2332,7 +2329,9 @@ ask_for_pardon_interaction = {
 
 	is_highlighted = {
 		OR = {
-			has_usable_hook = scope:recipient
+			scope:actor = {
+				has_usable_hook = scope:recipient
+			}
 			AND = {
 				scope:recipient = {
 					has_title = title:e_minister_of_justice
@@ -3506,14 +3505,14 @@ give_vassal_directive_interaction = {
 		is_valid = {
 			scope:recipient = {
 				custom_tooltip = {
-					text = lotr_subrealm_has_county_of_other_faith
+					text = lotr_subrealm_has_county_of_other_faith #LotR
 					any_sub_realm_county = {
 						faith != scope:recipient.faith
-						trigger_if = {
+						trigger_if = { #LotR
 							limit = { title_province = { terrain = halls } }
 							scope:recipient = { is_underground_race = yes }
 						}
-						trigger_if = {
+						trigger_if = { #LotR
 							limit = { title_province = { has_holding_type = elven_holding } }
 							scope:recipient = { is_elf = yes }
 						}
@@ -3533,14 +3532,14 @@ give_vassal_directive_interaction = {
 		is_valid = {
 			scope:recipient = {
 				custom_tooltip = {
-					text = lotr_subrealm_has_county_of_other_culture
+					text = lotr_subrealm_has_county_of_other_culture #LotR
 					any_sub_realm_county = {
 						culture != scope:recipient.culture
-						trigger_if = {
+						trigger_if = { #LotR
 							limit = { title_province = { terrain = halls } }
 							scope:recipient = { is_underground_race = yes }
 						}
-						trigger_if = {
+						trigger_if = { #LotR
 							limit = { title_province = { has_holding_type = elven_holding } }
 							scope:recipient = { is_elf = yes }
 						}
@@ -4090,6 +4089,7 @@ grant_court_position = {
 		scope:recipient = {
 			liege ?= scope:actor
 			tgp_is_ceremonial_liege_trigger = no
+			NOT = { has_character_flag = travel_option_added_character }
 		}
 	}
 

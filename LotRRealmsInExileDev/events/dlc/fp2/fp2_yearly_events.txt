@@ -5,7 +5,7 @@
 ## 1001	- 1001	Chess Two by Daniel Moore
 ## 1002	- 1002	Compromising Position by Daniel Moore
 ## 1003	- 1003	Tilting at Giants by Daniel Moore
-## 1004	- 1004	The Hawk of Quarysh by Daniel Moore
+## 1004	- 1004	The Hawk of Quraysh by Daniel Moore
 ## 1005	- 1005	Lost Viking by Daniel Moore
 ## 1006	- 1007	Viking Cheese by Daniel Moore
 ## 1008	- 1008	Consuming the Cheese by Daniel Moore
@@ -282,6 +282,11 @@ fp2_yearly.1002 = {
 		}
 	}
 
+	after = {
+		scope:deviant_courtier = {
+			remove_character_flag = is_naked
+		}
+	}
 }
 
 ###################################
@@ -467,7 +472,7 @@ fp2_yearly.1003 = {
 # }
 
 ###################################
-# Lost Viking -> Lost Corsair
+# Lost Viking
 # By Daniel Moore
 ###################################
 fp2_yearly.1005 = {
@@ -653,7 +658,7 @@ fp2_yearly.1005 = {
 }
 
 ###################################
-# Viking Cheese -> Dwarven Cheese
+# Viking Cheese
 # By Daniel Moore
 ###################################
 fp2_yearly.1006 = {
@@ -4318,21 +4323,21 @@ fp2_yearly.8000 = {
 		create_character = { #this is the head of faith's emissary
 			age = { young_age old_age }
 			location = root.capital_province
-			gender_female_chance = root_faith_dominant_gender_female_chance #could be female, if given the right context.  
-			trait = zealous 
+			gender_female_chance = root_faith_dominant_gender_female_chance #could be female, if given the right context.
+			trait = zealous
 			template = priest_character_template
-			save_scope_as = hof_emissary 	#this saves him as a scope so we can get nice effects to bounce off him! 
-		}	
+			save_scope_as = hof_emissary 	#this saves him as a scope so we can get nice effects to bounce off him!
+		}
 	}
 
-	
-	option = { #Destroying fine wine? Have the caliph gone insane? 
+
+	option = { #Destroying fine wine? Have the caliph gone insane?
 		name = fp2_yearly.8000.a
 		trigger = {
 			NOT = { has_trait = zealous }
 			OR = {
 				has_trait = drunkard
-				has_trait = gregarious 
+				has_trait = gregarious
 				has_trait = lifestyle_reveler
 			}
 		}
@@ -4347,7 +4352,7 @@ fp2_yearly.8000 = {
         	}
    		}
 
-   		stress_impact = { 
+   		stress_impact = {
    			craven = minor_stress_impact_gain
    			temperate = medium_stress_impact_gain
    			trusting = minor_stress_impact_gain
@@ -4383,16 +4388,16 @@ fp2_yearly.8000 = {
 			}
    		}
 
-   		stress_impact = { 
+   		stress_impact = {
    			compassionate = minor_stress_impact_gain
    			cynical = minor_stress_impact_gain
-   			gluttonous = medium_stress_impact_gain 
+   			gluttonous = medium_stress_impact_gain
    			gregarious = medium_stress_impact_gain
    			lifestyle_reveler = major_stress_impact_gain
    			drunkard = massive_stress_impact_gain
    		}
 
-   		add_piety = major_piety_gain 
+   		add_piety = major_piety_gain
 
    		scope:vinoclast_caliph = {
    			add_opinion = {
@@ -4402,12 +4407,12 @@ fp2_yearly.8000 = {
    			}
    		}
 
-   		scope:vineyard_county = { 
+   		scope:vineyard_county = {
 			add_county_modifier = {
-				modifier = vineyards_burnt_county_modifier 
-				years = 20 
+				modifier = vineyards_burnt_county_modifier
+				years = 20
 			}
-		}	
+		}
 
 		if = {
 			limit = { has_title = title:c_riavod }
@@ -4906,7 +4911,7 @@ fp2_yearly.8003 = {
 		is_landed = yes
 		is_ai = no
 		any_child = {
-			is_available_child = yes 
+			is_available_child = yes
   			age >= 6
   			age <= 13
 			NOT = { has_trait = blind }
@@ -4948,9 +4953,9 @@ fp2_yearly.8003 = {
 				is_available_child = yes
   				age >= 6
   				age <= 13
-				NOT = {	has_trait = blind}		
+				NOT = {	has_trait = blind}
 			}
-			save_scope_as = enthusiastic_child 
+			save_scope_as = enthusiastic_child
 		}
 
 		root.capital_province = { save_scope_as = flight_capital }
@@ -5022,14 +5027,14 @@ fp2_yearly.8003 = {
 			# set_global_variable = averroes_created 	
 		# }
 
-		# else = { #or it defaults to a random one 
+		# else = { #or it defaults to a random one
 			create_character = {
 				age = { middle_age total_life_expectancy }
 				location = root.capital_province
 				template = scholar_character
 				trait = intellect_good_2
 				trait = education_learning_3
-				trait = architect 
+				trait = architect
 				random_traits_list = {
 					count = 3
 					brave = {}
@@ -5067,38 +5072,100 @@ fp2_yearly.8003 = {
    		}
 
    		random_list = {
-   			60 = {
-   				send_interface_toast = {
+	   		30 = {
+	   			trigger = {
+	   				scope:enthusiastic_child = {
+	   					number_of_personality_traits <= 2
+	   					NOT = { has_trait = brave }
+	   				}
+	   			}
+				send_interface_toast = {
 					title = polymath_flight_attempt_toast.success
 					left_icon = scope:enthusiastic_child
 					right_icon = scope:flying_polymath
-   					add_prestige = medium_prestige_gain
-   					add_courtier = scope:flying_polymath
-   					random = {
-   						chance = 20
-   						scope:enthusiastic_child = { add_trait_force_tooltip = brave }
-   					}
-   				}
-   			}
-   			40 = {
-   				send_interface_toast = {
+					add_prestige = medium_prestige_gain
+					add_courtier = scope:flying_polymath
+					scope:enthusiastic_child = { add_trait_force_tooltip = brave }
+				}
+	   		}
+	   		30 = {
+				send_interface_toast = {
+					title = polymath_flight_attempt_toast.success
+					left_icon = scope:enthusiastic_child
+					right_icon = scope:flying_polymath
+					add_prestige = medium_prestige_gain
+					add_courtier = scope:flying_polymath
+				}
+				modifier = {
+					add = 30
+	   				scope:enthusiastic_child = {
+	   					OR = {
+	   						number_of_personality_traits >= 3
+	   						has_trait = brave
+	   					}
+	   				}
+				}
+	   		}
+	   		20 = {
+	   			trigger = {
+	   				scope:enthusiastic_child = {
+	   					number_of_personality_traits <= 2
+	   					NOT = { has_trait = sadistic }
+	   				}
+	   			}
+				send_interface_toast = {
 					title = polymath_flight_attempt_toast.failure
 					left_icon = scope:enthusiastic_child
 					right_icon = scope:flying_polymath
-   					scope:flying_polymath = {
-   						death = { death_reason = death_flight_attempt }
-   					}
-   					random_list = {
-						50 = {
-							scope:enthusiastic_child = { add_trait_force_tooltip = depressed_1 }
-						}
-						50 = {
-							scope:enthusiastic_child = { add_trait_force_tooltip = sadistic}
-						}
+					scope:flying_polymath = {
+						death = { death_reason = death_flight_attempt }
 					}
+					scope:enthusiastic_child = { add_trait_force_tooltip = sadistic}
 				}
 			}
-   		}
+	   		20 = {
+	   			trigger = {
+	   				scope:enthusiastic_child = {
+	   					NOT = { has_trait = depressed }
+	   				}
+	   			}
+				send_interface_toast = {
+					title = polymath_flight_attempt_toast.failure
+					left_icon = scope:enthusiastic_child
+					right_icon = scope:flying_polymath
+					scope:flying_polymath = {
+						death = { death_reason = death_flight_attempt }
+					}
+					scope:enthusiastic_child = { add_trait_force_tooltip = depressed_1 }
+				}
+				modifier = {
+					add = 20
+	   				scope:enthusiastic_child = {
+	   					number_of_personality_traits >= 3
+	   				}
+				}
+	   		}
+	   		40 = {
+	   			trigger = {
+	   				scope:enthusiastic_child = {
+						has_trait = depressed
+			   			OR = {
+			   				has_trait = brave
+			   				has_trait = sadistic
+			   			}
+	   				}
+	   			}
+				send_interface_toast = {
+					title = polymath_flight_attempt_toast.failure
+					left_icon = scope:enthusiastic_child
+					right_icon = scope:flying_polymath
+					scope:flying_polymath = {
+						death = { death_reason = death_flight_attempt }
+					}
+					scope:enthusiastic_child = { add_stress = minor_stress_gain }
+				}
+	   		}
+	   	}
 
    		stress_impact = { #Compassionate people worry about bystanders getting hurt
    			compassionate = minor_stress_impact_gain
@@ -5568,7 +5635,6 @@ fp2_yearly.8005 = {
 			# desc = fp2_yearly.8005.desc_pre_troubadours
 		# }
 	}
-
 	theme = love
 	left_portrait = {
 		character = root
@@ -5576,7 +5642,7 @@ fp2_yearly.8005 = {
 	}
 
 	cooldown = { years = 50 }
-	
+
 	trigger = {
 		has_fp2_dlc_trigger = yes
 		is_landed_or_landless_administrative = yes

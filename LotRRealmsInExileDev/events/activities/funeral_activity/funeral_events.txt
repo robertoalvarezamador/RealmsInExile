@@ -62,7 +62,7 @@ funeral.0002 = {
 }
 
 # Enter passive state - you arrived
-funeral.0010 = { 
+funeral.0010 = {
 	type = activity_event
 	title = funeral.0010.t
 	desc = {
@@ -775,7 +775,6 @@ funeral.1000 = {
 	trigger = {
 		scope:activity = {
 			any_attending_character = {
-				#is_adult = yes
 				is_lotr_adult = yes
 				this != root
 				any_memory = {
@@ -795,7 +794,6 @@ funeral.1000 = {
 		scope:activity = {
 			random_attending_character = {
 				limit = {
-					#is_adult = yes
 					is_lotr_adult = yes
 					this != root
 					any_memory = {
@@ -1387,7 +1385,7 @@ funeral.1010 = {
 				faith = { has_doctrine_parameter = family_rites }
 				age >= scope:deceased.age
 			}
-			add_merit_if_relevant_effect = { 
+			add_merit_if_relevant_effect = {
 				MERIT = miniscule_merit_value
 			}
 		}

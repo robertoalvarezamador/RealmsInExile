@@ -357,9 +357,8 @@ court_ongoing.0502 = { #by Mathilda Bjarnehed
 	}
 
 	trigger = {
-		exists = scope:scheme
-		scope:scheme = {
-			scheme_type = courting 
+		any_targeting_scheme = {
+			scope:scheme ?= this
 		}
 	}
 
@@ -809,7 +808,6 @@ court_ongoing.0503 = { #by Mathilda Bjarnehed
 ####################################
 ###SAVE TARGET FROM FART SHAME <3###
 ####################################
-#TODO_CD_EP3: try to rewrite it, add custom loc or change the tone
 #court_ongoing.1000 = { #by Mathilda Bjarnehed
 #	type = character_event
 #	title = court_ongoing.1000.t

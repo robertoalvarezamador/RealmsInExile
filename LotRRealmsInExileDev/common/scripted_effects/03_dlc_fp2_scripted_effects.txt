@@ -1152,18 +1152,18 @@ purchase_truce_interaction_activate_catalyst_effect = {
 clean_revolt_county_modifiers_from_faction_members_effect = {
 	every_faction_county_member = {
 		if = {
-				limit = { has_county_modifier = small_investment_in_revolt_modifier	}
-				remove_county_modifier = small_investment_in_revolt_modifier
-			}
-			else_if = {
-				limit = { has_county_modifier = medium_investment_in_revolt_modifier	}
-				remove_county_modifier = medium_investment_in_revolt_modifier
-			}
-			else_if = {
-				limit = { has_county_modifier = high_investment_in_revolt_modifier	}
-				remove_county_modifier = high_investment_in_revolt_modifier
-			}
+			limit = { has_county_modifier = small_investment_in_revolt_modifier	}
+			remove_county_modifier = small_investment_in_revolt_modifier
 		}
+		else_if = {
+			limit = { has_county_modifier = medium_investment_in_revolt_modifier	}
+			remove_county_modifier = medium_investment_in_revolt_modifier
+		}
+		else_if = {
+			limit = { has_county_modifier = high_investment_in_revolt_modifier	}
+			remove_county_modifier = high_investment_in_revolt_modifier
+		}
+	}
 }
 
 generate_troops_from_revolt_county_modifiers_effect = {
@@ -1218,7 +1218,7 @@ generate_troops_from_revolt_county_modifiers_effect = {
 						}
 
 						spawn_army = {
-							name = event_troop_default_name
+							name = peasant_troops_name
 							levies = var:number_rebel_reinforcements
 							location = scope:chosen_location
 							war = scope:war
@@ -1451,7 +1451,7 @@ fp2_lyonese_monk_return_territories_effect = {
 		}
 		scope:acolyte = {
 			every_held_title = {
-				limit = { tier >= tier_county }
+				title_tier >= county
 				change_title_holder = {
 					holder = scope:acolyte_host
 					change = scope:change

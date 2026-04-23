@@ -1419,7 +1419,7 @@ tgp_japan_yearly_events.1060 = {
 			}
 			triggered_desc = {
 				trigger = { scope:prisoner = { days_in_prison >= 400 } }
-				desc = tgp_japan_yearly_events.1060.desc_long
+				desc = tgp_japan_yearly_events.1060.desc_young
 			}
 			triggered_desc = {
 				trigger = {
@@ -2967,6 +2967,7 @@ tgp_japan_yearly_events.1121 = {
 		if = {
 			limit = {
 				scope:sc_victor = scope:strong_leader
+				scope:warrior_monk = { is_alive = yes }
 			}
 			scope:strong_leader = {
 				send_interface_toast = {
@@ -3231,6 +3232,7 @@ tgp_japan_yearly_events.1140 = {
 	lower_center_portrait = scope:local_ruler
 
 	trigger = {
+		is_ai = no
 		has_tgp_dlc_trigger = yes
 		is_available_travelling_adult = yes
 		is_location_valid_for_travel_event_on_land = yes
@@ -3247,7 +3249,8 @@ tgp_japan_yearly_events.1140 = {
 			house.house_head = root
 			prestige_level >= 2
 		}
-		# title:e_japan.holder != root
+		is_independent_ruler = no
+		tgp_is_ceremonial_liege_trigger = no
 	}
 
 	immediate = {
@@ -3280,7 +3283,7 @@ tgp_japan_yearly_events.1140 = {
 			gold = minor_gold_value
 		}
 
-		house = { 
+		house = {
 			change_house_relation_effect = {
 				HOUSE = scope:local_ruler.house
 				VALUE = house_relation_damage_minor_value
@@ -3505,7 +3508,7 @@ tgp_japan_yearly_events.1150 = {
 			}
 		}
 		#Improve house relations
-		house = { 
+		house = {
 			change_house_relation_effect = {
 				HOUSE = scope:emperor.house
 				VALUE =  house_relation_improve_medium_value
@@ -4139,12 +4142,11 @@ tgp_japan_yearly_events.1151 = {
 }
 
 scripted_trigger is_suitable_spouse_or_concubine_tgp_japan_1160 = {
-	top_liege = house.house_head
+	liege ?= house.house_head
 	liege = {
 		is_ai = yes # sanity check so as to not yeet a player's courtier
 	}
 	is_available_ai_adult = yes
-	is_house_head = no # this would be weird otherwise
 	is_ruler = no # this would be weirder otherwise
 	OR = {
 		can_marry_character_trigger = { CHARACTER = root }
@@ -4191,9 +4193,9 @@ tgp_japan_yearly_events.1160 = {
 	lower_center_portrait = scope:feuding_house.house_head
 
 	trigger = {
+		is_at_war = no
 		has_tgp_dlc_trigger = yes
 		is_available_adult = yes
-		is_at_war = no
 		exists = house
 		house.house_head = root
 		house = {

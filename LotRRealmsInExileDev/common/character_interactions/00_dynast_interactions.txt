@@ -24,13 +24,13 @@ disinherit_interaction = {
 		scope:actor = {
 			is_dynast = yes
 			dynasty = scope:recipient.dynasty
-			is_in_valinor = no
+			is_in_valinor = no #LotR
 		}
 		scope:recipient = {
 			NOT = {
 				has_trait = disinherited
 			}
-			is_in_valinor = no
+			is_in_valinor = no #LotR
 		}
 	}
 
@@ -333,7 +333,7 @@ disinherit_interaction = {
 						has_trait = incestuous
 					}
 					NOT = { is_incestuous_trigger = yes }
-					trait_is_criminal_in_faith_trigger = { TRAIT = incestuous FAITH = scope:actor.faith GENDER_CHARACTER = scope:recipient }
+					trait_is_criminal_in_faith_trigger = { TRAIT = trait:incestuous FAITH = scope:actor.faith GENDER_CHARACTER = scope:recipient }
 				}
 				AND = {
 					scope:recipient = {
@@ -349,7 +349,7 @@ disinherit_interaction = {
 						has_trait = adulterer
 						has_trait = fornicator
 					}
-					trait_is_criminal_in_faith_trigger = { TRAIT = adulterer FAITH = scope:actor.faith GENDER_CHARACTER = scope:recipient }
+					trait_is_criminal_in_faith_trigger = { TRAIT = trait:adulterer FAITH = scope:actor.faith GENDER_CHARACTER = scope:recipient }
 				}
 				AND = {
 					scope:recipient = {
@@ -359,7 +359,7 @@ disinherit_interaction = {
 						has_trait = adulterer
 						has_trait = fornicator
 					}
-					trait_is_criminal_in_faith_trigger = { TRAIT = fornicator FAITH = scope:actor.faith GENDER_CHARACTER = scope:recipient }
+					trait_is_criminal_in_faith_trigger = { TRAIT = trait:fornicator FAITH = scope:actor.faith GENDER_CHARACTER = scope:recipient }
 				}
 				AND = {
 					scope:recipient = {
@@ -368,7 +368,7 @@ disinherit_interaction = {
 					NOT = {
 						is_deviant_trigger = yes
 					}
-					trait_is_criminal_in_faith_trigger = { TRAIT = deviant FAITH = scope:actor.faith GENDER_CHARACTER = scope:recipient }
+					trait_is_criminal_in_faith_trigger = { TRAIT = trait:deviant FAITH = scope:actor.faith GENDER_CHARACTER = scope:recipient }
 				}
 				AND = {
 					scope:recipient = {
@@ -377,7 +377,7 @@ disinherit_interaction = {
 					NOT = {
 						is_witch_trigger = yes
 					}
-					trait_is_criminal_in_faith_trigger = { TRAIT = witch FAITH = scope:actor.faith GENDER_CHARACTER = scope:recipient }
+					trait_is_criminal_in_faith_trigger = { TRAIT = trait:witch FAITH = scope:actor.faith GENDER_CHARACTER = scope:recipient }
 				}
 				AND = {
 					scope:recipient = {
@@ -389,7 +389,7 @@ disinherit_interaction = {
 							type = secret_homosexual
 						}
 					}
-					trait_is_criminal_in_faith_trigger = { TRAIT = sodomite FAITH = scope:actor.faith GENDER_CHARACTER = scope:recipient }
+					trait_is_criminal_in_faith_trigger = { TRAIT = trait:sodomite FAITH = scope:actor.faith GENDER_CHARACTER = scope:recipient }
 				}
 				AND = {
 					scope:recipient = {
@@ -398,7 +398,7 @@ disinherit_interaction = {
 					NOT = {
 						is_cannibal_trigger = yes
 					}
-					trait_is_criminal_in_faith_trigger = { TRAIT = cannibal FAITH = scope:actor.faith GENDER_CHARACTER = scope:recipient }
+					trait_is_criminal_in_faith_trigger = { TRAIT = trait:cannibal FAITH = scope:actor.faith GENDER_CHARACTER = scope:recipient }
 				}
 			}
 		}
@@ -625,7 +625,7 @@ disinherit_children_interaction = {
 						has_trait = incestuous
 					}
 					NOT = { is_incestuous_trigger = yes }
-					trait_is_criminal_in_faith_trigger = { TRAIT = incestuous FAITH = scope:actor.faith GENDER_CHARACTER = scope:recipient }
+					trait_is_criminal_in_faith_trigger = { TRAIT = trait:incestuous FAITH = scope:actor.faith GENDER_CHARACTER = scope:recipient }
 				}
 				AND = {
 					scope:recipient = {
@@ -641,7 +641,7 @@ disinherit_children_interaction = {
 						has_trait = adulterer
 						has_trait = fornicator
 					}
-					trait_is_criminal_in_faith_trigger = { TRAIT = adulterer FAITH = scope:actor.faith GENDER_CHARACTER = scope:recipient }
+					trait_is_criminal_in_faith_trigger = { TRAIT = trait:adulterer FAITH = scope:actor.faith GENDER_CHARACTER = scope:recipient }
 				}
 				AND = {
 					scope:recipient = {
@@ -651,7 +651,7 @@ disinherit_children_interaction = {
 						has_trait = adulterer
 						has_trait = fornicator
 					}
-					trait_is_criminal_in_faith_trigger = { TRAIT = fornicator FAITH = scope:actor.faith GENDER_CHARACTER = scope:recipient }
+					trait_is_criminal_in_faith_trigger = { TRAIT = trait:fornicator FAITH = scope:actor.faith GENDER_CHARACTER = scope:recipient }
 				}
 				AND = {
 					scope:recipient = {
@@ -660,7 +660,7 @@ disinherit_children_interaction = {
 					NOT = {
 						is_deviant_trigger = yes
 					}
-					trait_is_criminal_in_faith_trigger = { TRAIT = deviant FAITH = scope:actor.faith GENDER_CHARACTER = scope:recipient }
+					trait_is_criminal_in_faith_trigger = { TRAIT = trait:deviant FAITH = scope:actor.faith GENDER_CHARACTER = scope:recipient }
 				}
 				AND = {
 					scope:recipient = {
@@ -669,7 +669,7 @@ disinherit_children_interaction = {
 					NOT = {
 						is_witch_trigger = yes
 					}
-					trait_is_criminal_in_faith_trigger = { TRAIT = witch FAITH = scope:actor.faith GENDER_CHARACTER = scope:recipient }
+					trait_is_criminal_in_faith_trigger = { TRAIT = trait:witch FAITH = scope:actor.faith GENDER_CHARACTER = scope:recipient }
 				}
 				AND = {
 					scope:recipient = {
@@ -681,7 +681,7 @@ disinherit_children_interaction = {
 							type = secret_homosexual
 						}
 					}
-					trait_is_criminal_in_faith_trigger = { TRAIT = sodomite FAITH = scope:actor.faith GENDER_CHARACTER = scope:recipient }
+					trait_is_criminal_in_faith_trigger = { TRAIT = trait:sodomite FAITH = scope:actor.faith GENDER_CHARACTER = scope:recipient }
 				}
 				AND = {
 					scope:recipient = {
@@ -690,7 +690,7 @@ disinherit_children_interaction = {
 					NOT = {
 						is_cannibal_trigger = yes
 					}
-					trait_is_criminal_in_faith_trigger = { TRAIT = cannibal FAITH = scope:actor.faith GENDER_CHARACTER = scope:recipient }
+					trait_is_criminal_in_faith_trigger = { TRAIT = trait:cannibal FAITH = scope:actor.faith GENDER_CHARACTER = scope:recipient }
 				}
 			}
 		}
@@ -730,11 +730,11 @@ restore_inheritance_interaction = {
 		scope:actor = {
 			is_dynast = yes
 			dynasty = scope:recipient.dynasty
-			is_in_valinor = no
+			is_in_valinor = no #LotR
 		}
 		scope:recipient = {
 			has_trait = disinherited
-			is_in_valinor = no
+			is_in_valinor = no #LotR
 		}
 	}
 
@@ -1026,7 +1026,7 @@ denounce_interaction = {
 						has_trait = incestuous
 					}
 					NOT = { is_incestuous_trigger = yes }
-					trait_is_criminal_in_faith_trigger = { TRAIT = incestuous FAITH = scope:actor.faith GENDER_CHARACTER = scope:recipient }
+					trait_is_criminal_in_faith_trigger = { TRAIT = trait:incestuous FAITH = scope:actor.faith GENDER_CHARACTER = scope:recipient }
 				}
 				AND = {
 					scope:recipient = {
@@ -1042,7 +1042,7 @@ denounce_interaction = {
 						has_trait = adulterer
 						has_trait = fornicator
 					}
-					trait_is_criminal_in_faith_trigger = { TRAIT = adulterer FAITH = scope:actor.faith GENDER_CHARACTER = scope:recipient }
+					trait_is_criminal_in_faith_trigger = { TRAIT = trait:adulterer FAITH = scope:actor.faith GENDER_CHARACTER = scope:recipient }
 				}
 				AND = {
 					scope:recipient = {
@@ -1052,7 +1052,7 @@ denounce_interaction = {
 						has_trait = adulterer
 						has_trait = fornicator
 					}
-					trait_is_criminal_in_faith_trigger = { TRAIT = fornicator FAITH = scope:actor.faith GENDER_CHARACTER = scope:recipient }
+					trait_is_criminal_in_faith_trigger = { TRAIT = trait:fornicator FAITH = scope:actor.faith GENDER_CHARACTER = scope:recipient }
 				}
 				AND = {
 					scope:recipient = {
@@ -1061,7 +1061,7 @@ denounce_interaction = {
 					NOT = {
 						is_deviant_trigger = yes
 					}
-					trait_is_criminal_in_faith_trigger = { TRAIT = deviant FAITH = scope:actor.faith GENDER_CHARACTER = scope:recipient }
+					trait_is_criminal_in_faith_trigger = { TRAIT = trait:deviant FAITH = scope:actor.faith GENDER_CHARACTER = scope:recipient }
 				}
 				AND = {
 					scope:recipient = {
@@ -1070,7 +1070,7 @@ denounce_interaction = {
 					NOT = {
 						is_witch_trigger = yes
 					}
-					trait_is_criminal_in_faith_trigger = { TRAIT = witch FAITH = scope:actor.faith GENDER_CHARACTER = scope:recipient }
+					trait_is_criminal_in_faith_trigger = { TRAIT = trait:witch FAITH = scope:actor.faith GENDER_CHARACTER = scope:recipient }
 				}
 				AND = {
 					scope:recipient = {
@@ -1082,7 +1082,7 @@ denounce_interaction = {
 							type = secret_homosexual
 						}
 					}
-					trait_is_criminal_in_faith_trigger = { TRAIT = sodomite FAITH = scope:actor.faith GENDER_CHARACTER = scope:recipient }
+					trait_is_criminal_in_faith_trigger = { TRAIT = trait:sodomite FAITH = scope:actor.faith GENDER_CHARACTER = scope:recipient }
 				}
 				AND = {
 					scope:recipient = {
@@ -1091,7 +1091,7 @@ denounce_interaction = {
 					NOT = {
 						is_cannibal_trigger = yes
 					}
-					trait_is_criminal_in_faith_trigger = { TRAIT = cannibal FAITH = scope:actor.faith GENDER_CHARACTER = scope:recipient }
+					trait_is_criminal_in_faith_trigger = { TRAIT = trait:cannibal FAITH = scope:actor.faith GENDER_CHARACTER = scope:recipient }
 				}
 			}
 		}
@@ -1273,11 +1273,11 @@ call_dynasty_member_to_war_interaction = {
 			any_character_war = {
 				is_war_leader = scope:actor
 			}
-			is_in_valinor = no
+			is_in_valinor = no #LotR
 		}
 		scope:recipient = {
 			is_ruler = yes
-			is_in_valinor = no
+			is_in_valinor = no #LotR
 		}
 
 		scope:recipient = {
@@ -1674,7 +1674,7 @@ dynast_end_dynasty_wars_interaction = {
 			is_dynast = yes
 			religion = scope:recipient.religion
 			dynasty = scope:recipient.dynasty
-			is_in_valinor = no
+			is_in_valinor = no #LotR
 		}
 
 		scope:recipient = {
@@ -1684,7 +1684,7 @@ dynast_end_dynasty_wars_interaction = {
 				primary_attacker = scope:recipient
 				primary_defender.dynasty = scope:recipient.dynasty
 			}
-			is_in_valinor = no
+			is_in_valinor = no #LotR
 		}
 	}
 
@@ -1731,17 +1731,18 @@ dynast_legitimize_bastard_interaction = {
 	desc = dynast_legitimize_bastard_interaction_desc
 
 	is_shown = {
-		scope:actor = scope:recipient.dynasty.dynast
 		scope:actor = {
+			this = scope:recipient.dynasty.dynast
 			religion = scope:recipient.religion
 			house != scope:recipient.house
 			faith = { has_doctrine_parameter = bastards_legitimize }
-			is_in_valinor = no
+			is_in_valinor = no #LotR
 		}
 		scope:recipient = {
 			has_trait = bastard
+			this != scope:actor
 			faith = { has_doctrine_parameter = bastards_legitimize }
-			is_in_valinor = no
+			is_in_valinor = no #LotR
 		}
 	}
 

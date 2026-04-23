@@ -30,9 +30,9 @@
 ##		bp2_yearly.2025 # Murder special ending
 ## Adulthood Events - Good 						bp2_yearly.2030-39
 ##		bp2_yearly.2030 # Imaginary friend reveals they are an angel
-##		bp2_yearly.2031 # Honor your Imaginary Friend at the Holy Site 
+##		bp2_yearly.2031 # Honor your Imaginary Friend at the Holy Site
 ## Adulthood Events - Neutral					bp2_yearly.2040
-##		bp2_yearly.2040 # Neutral ending 
+##		bp2_yearly.2040 # Neutral ending
 ### END Imaginary Friend Events
 ##
 ## Laying Foundations							bp2_yearly.2100
@@ -726,6 +726,13 @@ bp2_yearly.2010 = {
 			name = imaginary_friend_name
 			value = scope:name_option_1
 		}
+		random_owned_story = {
+			type = story_cycle_imaginary_friend
+			set_variable = {
+				name = imaginary_friend_name
+				value = scope:name_option_1
+			}
+		}
 		create_character_memory = {
 			type = imaginary_friend_gained_memory
 			duration = { years = memory_default_duration }
@@ -745,6 +752,13 @@ bp2_yearly.2010 = {
 			name = imaginary_friend_name
 			value = scope:name_option_2
 		}
+		random_owned_story = {
+			type = story_cycle_imaginary_friend
+			set_variable = {
+				name = imaginary_friend_name
+				value = scope:name_option_2
+			}
+		}
 		create_character_memory = {
 			type = imaginary_friend_gained_memory
 			duration = { years = memory_default_duration }
@@ -763,6 +777,13 @@ bp2_yearly.2010 = {
 		set_variable = {
 			name = imaginary_friend_name
 			value = scope:name_option_3
+		}
+		random_owned_story = {
+			type = story_cycle_imaginary_friend
+			set_variable = {
+				name = imaginary_friend_name
+				value = scope:name_option_3
+			}
 		}
 		create_character_memory = {
 			type = imaginary_friend_gained_memory
@@ -2493,7 +2514,7 @@ scripted_effect bp2_yearly_2020_choose_new_murder_target_effect = {
 					save_temporary_scope_as = best_friend_target
 					root = {
 						can_start_scheme = {
-							type = murder 	
+							type = murder
 							target_character = scope:best_friend_target
 						}
 					}
@@ -2510,7 +2531,7 @@ scripted_effect bp2_yearly_2020_choose_new_murder_target_effect = {
 					save_temporary_scope_as = guest_target
 					root = {
 						can_start_scheme = {
-							type = murder 	
+							type = murder
 							target_character = scope:guest_target
 						}
 					}
@@ -2524,7 +2545,7 @@ scripted_effect bp2_yearly_2020_choose_new_murder_target_effect = {
 					save_temporary_scope_as = guest_target
 					root = {
 						can_start_scheme = {
-							type = murder 	
+							type = murder
 							target_character = scope:guest_target
 						}
 					}
@@ -2544,7 +2565,7 @@ scripted_trigger bp2_yearly_2020_is_there_a_new_murder_target_trigger = {
 			save_temporary_scope_as = family_target
 			root = {
 				can_start_scheme = {
-					type = murder 	
+					type = murder
 					target_character = scope:family_target
 				}
 			}
@@ -2554,7 +2575,7 @@ scripted_trigger bp2_yearly_2020_is_there_a_new_murder_target_trigger = {
 			save_temporary_scope_as = spouse_target
 			root = {
 				can_start_scheme = {
-					type = murder 	
+					type = murder
 					target_character = scope:spouse_target
 				}
 			}
@@ -2567,7 +2588,7 @@ scripted_trigger bp2_yearly_2020_is_there_a_new_murder_target_trigger = {
 			save_temporary_scope_as = friend_target
 			root = {
 				can_start_scheme = {
-					type = murder 	
+					type = murder
 					target_character = scope:friend_target
 				}
 			}
@@ -2580,7 +2601,7 @@ scripted_trigger bp2_yearly_2020_is_there_a_new_murder_target_trigger = {
 			save_temporary_scope_as = best_friend_target
 			root = {
 				can_start_scheme = {
-					type = murder 	
+					type = murder
 					target_character = scope:best_friend_target
 				}
 			}
@@ -2592,7 +2613,7 @@ scripted_trigger bp2_yearly_2020_is_there_a_new_murder_target_trigger = {
 			save_temporary_scope_as = guest_target
 			root = {
 				can_start_scheme = {
-					type = murder 	
+					type = murder
 					target_character = scope:guest_target
 				}
 			}
@@ -2606,20 +2627,20 @@ bp2_yearly.2020 = {
 	content_source = dlc_009
 	title = bp2_yearly.2020.t
 	desc = bp2_yearly.2020.desc
-	theme = friend_relation 
+	theme = friend_relation
 	override_background = { reference = corridor_night }
 
 	left_portrait = {
 		character = root
 		animation = fear
-	} 
+	}
 	right_portrait = {
-		character = scope:imaginary_friend 
+		character = scope:imaginary_friend
 		animation = spymaster
 		hide_info = yes
 	}
 	lower_center_portrait = scope:murder_target
-	
+
 	trigger = {
 		has_bp2_dlc_trigger = yes
 		is_valid_for_imaginary_friend_adult_event_trigger = yes
@@ -2640,17 +2661,17 @@ bp2_yearly.2020 = {
 		}
 	}
 
-	option = { 
+	option = {
 		name = bp2_yearly.2020.a
 		if = {
 			limit = {
 				can_start_scheme = {
-					type = murder 	
+					type = murder
 					target_character = scope:murder_target
 				}
 			}
 			start_scheme = {
-				type = murder 
+				type = murder
 				target_character = scope:murder_target
 			}
 		}
@@ -2702,8 +2723,8 @@ bp2_yearly.2021 = {
 	content_source = dlc_009
 	title = bp2_yearly.2021.t
 	desc = bp2_yearly.2021.desc
-	theme = friend_relation 
-	
+	theme = friend_relation
+
 	left_portrait = {
 		character = root
 		animation = happiness
@@ -2735,20 +2756,20 @@ bp2_yearly.2021 = {
 		}
 	}
 
-	option = { 
+	option = {
 		name = bp2_yearly.2021.a
 
 		show_as_unavailable = {
 			NOT = {
 				can_start_scheme = {
-					type = murder 	
+					type = murder
 					target_character = scope:new_murder_target
 				}
 			}
 		}
 
 		start_scheme = {
-			type = murder 
+			type = murder
 			target_character = scope:new_murder_target
 		}
 		# Recursively fire event in 90 days to check if the character has started a scheme
@@ -2780,7 +2801,7 @@ bp2_yearly.2021 = {
 			base = 50
 		}
 	}
-	
+
 	option = {
 		name = bp2_yearly.2021.c
 
@@ -2817,15 +2838,15 @@ bp2_yearly.2022 = {
 			desc = bp2_yearly.2022.desc.next_target
 		}
 	}
-	theme = friend_relation 
+	theme = friend_relation
 	override_background = { reference = corridor_night }
 
 	left_portrait = {
 		character = root
 		animation = paranoia
-	} 
+	}
 	right_portrait = {
-		character = scope:imaginary_friend 
+		character = scope:imaginary_friend
 		animation = laugh
 		hide_info = yes
 	}
@@ -2844,21 +2865,21 @@ bp2_yearly.2022 = {
 		# Basic bonuses
 		add_dread = medium_dread_gain
 		add_stress = major_stress_loss
-		# Add lunacy if they don't have it already 
+		# Add lunacy if they don't have it already
 		if = {
 			limit = {
 				NOT = { has_trait = lunatic_1 }
 			}
 			add_trait = lunatic_1
 		}
-		# Increment murder count 
+		# Increment murder count
 		if = {
-			limit = {	
+			limit = {
 				NOT = { has_variable = imaginary_friend_murder_count }
 			}
 			set_variable = {
 				name = imaginary_friend_murder_count
-				value = 1 
+				value = 1
 			}
 		}
 		else = {
@@ -2872,19 +2893,19 @@ bp2_yearly.2022 = {
 		bp2_yearly_2020_choose_new_murder_target_effect = yes
 	}
 
-	option = { 
+	option = {
 		name = bp2_yearly.2022.a
 		flavor = bp2_yearly.2019.a.tt
 
 		if = {
 			limit = {
 				can_start_scheme = {
-					type = murder 	
+					type = murder
 					target_character = scope:new_murder_target
 				}
 			}
 			start_scheme = {
-				type = murder 
+				type = murder
 				target_character = scope:new_murder_target
 			}
 		}
@@ -2946,15 +2967,15 @@ bp2_yearly.2023 = {
 	}
 	theme = friend_relation
 	override_background = { reference = corridor_night }
-	
+
 	left_portrait = {
 		character = root
 		animation = worry
 	}
 	right_portrait = {
 		character = scope:imaginary_friend
-		animation = anger 
-		hide_info = yes 
+		animation = anger
+		hide_info = yes
 	}
 	lower_center_portrait = scope:new_murder_target
 
@@ -2969,24 +2990,24 @@ bp2_yearly.2023 = {
 		bp2_yearly_2020_choose_new_murder_target_effect = yes
 	}
 
-	option = { 
+	option = {
 		name = bp2_yearly.2023.a
 		if = {
 			limit = {
 				can_start_scheme = {
-					type = murder 	
+					type = murder
 					target_character = scope:new_murder_target
 				}
 			}
 			start_scheme = {
-				type = murder 
+				type = murder
 				target_character = scope:new_murder_target
 			}
 		}
 		else = {
 			custom_tooltip = imaginary_friend_future_murder_scheme_tt
 			set_variable = {
-				name = imaginary_friend_murder_target 
+				name = imaginary_friend_murder_target
 				value = scope:new_murder_target
 			}
 		}
@@ -3040,15 +3061,15 @@ bp2_yearly.2024 = {
 	}
 	theme = friend_relation
 	override_background = { reference = corridor_night }
-	
+
 	left_portrait = {
 		character = root
 		animation = worry
 	}
 	right_portrait = {
 		character = scope:imaginary_friend
-		animation = anger 
-		hide_info = yes 
+		animation = anger
+		hide_info = yes
 	}
 	lower_center_portrait = scope:new_murder_target
 
@@ -3063,24 +3084,24 @@ bp2_yearly.2024 = {
 		bp2_yearly_2020_choose_new_murder_target_effect = yes
 	}
 
-	option = { 
+	option = {
 		name = bp2_yearly.2024.a
 		if = {
 			limit = {
 				can_start_scheme = {
-					type = murder 	
+					type = murder
 					target_character = scope:new_murder_target
 				}
 			}
 			start_scheme = {
-				type = murder 
+				type = murder
 				target_character = scope:new_murder_target
 			}
 		}
 		else = {
 			custom_tooltip = imaginary_friend_future_murder_scheme_tt
 			set_variable = {
-				name = imaginary_friend_murder_target 
+				name = imaginary_friend_murder_target
 				value = scope:new_murder_target
 			}
 		}
@@ -3129,10 +3150,10 @@ bp2_yearly.2025 = {
 	content_source = dlc_009
 	title = bp2_yearly.2025.t
 	desc = bp2_yearly.2025.desc
-	theme = friend_relation 
+	theme = friend_relation
 
 	override_background = { reference = corridor_night }
-	
+
 	left_portrait = {
 		character = root
 		animation = manic
@@ -3145,14 +3166,14 @@ bp2_yearly.2025 = {
 	lower_center_portrait = scope:target
 
 	trigger = {
-		has_bp2_dlc_trigger = yes 
+		has_bp2_dlc_trigger = yes
 	}
 
 	immediate = {
-		necromance_imaginary_friend_character_effect = yes 
+		necromance_imaginary_friend_character_effect = yes
 	}
 
-	option = { 
+	option = {
 		name = bp2_yearly.2025.a
 		set_nickname_effect = { NICKNAME = nick_the_mad }
 		add_character_modifier = {
@@ -3174,16 +3195,16 @@ bp2_yearly.2025 = {
 	}
 }
 
-## GOOD IMAGINARY FRIEND 
+## GOOD IMAGINARY FRIEND
 # Imaginary friend reveals they are an angel
 bp2_yearly.2030 = {
 	type = character_event
 	content_source = dlc_009
 	title = bp2_yearly.2030.t
 	desc = bp2_yearly.2030.desc
-	theme = friend_relation 
+	theme = friend_relation
 	override_background = { reference = relaxing_room }
-		
+
 	left_portrait = {
 		character = root
 		animation = admiration
@@ -3195,7 +3216,7 @@ bp2_yearly.2030 = {
 	}
 
 	trigger = {
-		 has_bp2_dlc_trigger = yes 
+		 has_bp2_dlc_trigger = yes
 		 is_valid_for_imaginary_friend_adult_event_trigger = yes
 		 NOT = { has_character_flag = bp2_yearly_2030 }
 	}
@@ -3203,26 +3224,26 @@ bp2_yearly.2030 = {
 	immediate = {
 		necromance_imaginary_friend_character_effect = yes
 		add_character_flag = bp2_yearly_2030
-		# Pick a random holy site that you can pilgrimage to 
+		# Pick a random holy site that you can pilgrimage to
 		faith = {
 			random_holy_site = { save_scope_as = target_holy_site }
 		}
 		random_owned_story = {
 			type = story_cycle_imaginary_friend
 			set_variable = {
-				name = pilgrimage_destination 
+				name = pilgrimage_destination
 				value = scope:target_holy_site.title_province
 			}
 		}
 	}
 
-	option = { # Start a pilgrimage right now 
+	option = { # Start a pilgrimage right now
 		name = bp2_yearly.2030.a
 		custom_tooltip = bp2_yearly.2030.a.tt
 		open_view_data = {
 			view = activity_list_detail_host_window
 			data = activity_type:activity_pilgrimage
-			player = root 
+			player = root
 		}
 		add_character_flag = {
 			flag = imaginary_friend_pilgrimage_discount
@@ -3237,14 +3258,14 @@ bp2_yearly.2030 = {
 		ai_chance = {
 			base = 50
 			modifier = {
-				factor = 0 
+				factor = 0
 				has_trait = cynical
 			}
 		}
 	}
 
 	option = { # cynical is baffled
-		name = bp2_yearly.2030.b 
+		name = bp2_yearly.2030.b
 		trigger = { has_trait = cynical }
 
 		remove_trait = cynical
@@ -3288,7 +3309,7 @@ bp2_yearly.2030 = {
 	}
 }
 
-# Honor your Imaginary Friend at the Holy Site 
+# Honor your Imaginary Friend at the Holy Site
 bp2_yearly.2031 = {
 	type = activity_event
 	content_source = dlc_009
@@ -3319,38 +3340,38 @@ bp2_yearly.2031 = {
 		}
 		reference = ep2_holy_site_indian
 	}
-	
+
 	left_portrait = {
 		character = root
 		animation = personality_honorable
 	}
 	right_portrait = {
-		character = scope:imaginary_friend 
+		character = scope:imaginary_friend
 		animation = personality_zealous
-		hide_info = yes 
+		hide_info = yes
 	}
 
 	trigger = {
-		 has_bp2_dlc_trigger = yes 
+		 has_bp2_dlc_trigger = yes
 	}
 
 	immediate = {
-		 necromance_imaginary_friend_character_effect = yes 
+		 necromance_imaginary_friend_character_effect = yes
 	}
 
 	weight_multiplier = {
-		base = 1 
+		base = 1
 		modifier = {
-			has_trait = zealous 
+			has_trait = zealous
 			add = 1
 		}
 		modifier = {
-			has_learning_lifestyle_trait_trigger = yes 
-			add = 1 
+			has_learning_lifestyle_trait_trigger = yes
+			add = 1
 		}
 	}
 
-	option = { 
+	option = {
 		name = bp2_yearly.2031.a
 		# Effects
 		if = {
@@ -3381,20 +3402,20 @@ bp2_yearly.2031 = {
 				value = 50
 			}
 		}
-		# Add activity log entry 
+		# Add activity log entry
 		scope:activity = {
 			add_activity_log_entry = {
 				key = imaginary_friend_pilgrimage_log
-				show_in_conclusion = yes 
+				show_in_conclusion = yes
 				score = 50
 				character = scope:activity.activity_host
 			}
 		}
-		# Add memory 
+		# Add memory
 		create_character_memory = { type = honored_imaginary_friend_memory }
 		scope:new_memory = {
 			set_variable = {
-				name = location 
+				name = location
 				value = root.location
 			}
 			set_variable = {
@@ -3412,7 +3433,7 @@ bp2_yearly.2031 = {
 		scope:imaginary_friend = { silent_disappearance_effect = yes }
 		random_owned_story = {
 			type = story_cycle_imaginary_friend
-			end_story = yes  
+			end_story = yes
 		}
 		if = {
 			limit = { has_character_modifier = imaginary_friend_modifier }
@@ -3421,7 +3442,7 @@ bp2_yearly.2031 = {
 	}
 }
 
-## NEUTRAL ENDING 
+## NEUTRAL ENDING
 bp2_yearly.2040 = {
 	type = character_event
 	content_source = dlc_009
@@ -3439,7 +3460,7 @@ bp2_yearly.2040 = {
 	}
 	theme = friend_relation
 	override_background = { reference = relaxing_room }
-	
+
 	left_portrait = {
 		character = root
 		animation = thinking
@@ -3447,20 +3468,20 @@ bp2_yearly.2040 = {
 	right_portrait = {
 		character = scope:imaginary_friend
 		animation = personality_compassionate
-		hide_info = yes 
+		hide_info = yes
 	}
 
 	lower_center_portrait = scope:lover
 	lower_right_portrait = scope:friend
 
 	trigger = {
-		has_bp2_dlc_trigger = yes 
+		has_bp2_dlc_trigger = yes
 		is_valid_for_imaginary_friend_adult_event_trigger = yes
 		NOT = { has_character_flag = bp2_yearly_2030 }
 		OR = {
 			any_relation = {
 				type = friend
-				NOT = { has_relation_best_friend = root } 
+				NOT = { has_relation_best_friend = root }
 			}
 			AND = {
 				root = { num_of_relation_lover < 2 }
@@ -3488,19 +3509,19 @@ bp2_yearly.2040 = {
 	}
 
 	immediate = {
-		necromance_imaginary_friend_character_effect = yes 
+		necromance_imaginary_friend_character_effect = yes
 		add_character_flag = bp2_yearly_2030
-		# Find characters to manipulate 
-		# Friend -> best friend 
+		# Find characters to manipulate
+		# Friend -> best friend
 		if = {
 			limit = {
 				any_relation = {
 					type = friend
-					NOT = { has_relation_best_friend = root } 
+					NOT = { has_relation_best_friend = root }
 				}
 			}
 			random_relation = {
-				type = friend 
+				type = friend
 				limit = {
 					NOT = { has_relation_best_friend = root }
 				}
@@ -3541,10 +3562,10 @@ bp2_yearly.2040 = {
 			}
 			save_scope_as = lover
 		}
-		
+
 	}
 
-	option = { 
+	option = {
 		name = bp2_yearly.2040.a
 		trigger = { exists = scope:lover }
 		set_relation_lover = {
@@ -3561,7 +3582,7 @@ bp2_yearly.2040 = {
 		name = bp2_yearly.2040.b
 		trigger = { exists = scope:friend }
 		set_relation_best_friend = {
-			reason = best_friend_imaginary_friend 
+			reason = best_friend_imaginary_friend
 			target = scope:friend
 		}
 
@@ -3602,13 +3623,13 @@ scripted_trigger bp2_yearly_2000_pick_child_interlocutor_trigger = {
 		}
 		location = {
 			any_character_in_location = {
-				is_available_ai_child = yes 
+				is_available_ai_child = yes
 				age > root.age_minus_3
 				age >= 4
 				OR = {
-					liege = root 
+					liege = root
 					is_courtier_of = root
-					is_pool_guest_of = root 
+					is_pool_guest_of = root
 				}
 				this != root
 			}
@@ -3628,7 +3649,7 @@ scripted_effect bp2_yearly_2000_pick_child_interlocutor_effect = {
 		}
 		random_sibling = {
 			limit = {
-				is_available_ai_child = yes 
+				is_available_ai_child = yes
 				age > root.age_minus_3
 				age >= 4
 				location = root.location
@@ -3640,13 +3661,13 @@ scripted_effect bp2_yearly_2000_pick_child_interlocutor_effect = {
 		location = {
 			random_character_in_location = {
 				limit = {
-					is_available_ai_child = yes 
+					is_available_ai_child = yes
 					age > root.age_minus_3
 					age >= 4
 					OR = {
-						liege = root 
+						liege = root
 						is_courtier_of = root
-						is_pool_guest_of = root 
+						is_pool_guest_of = root
 					}
 					this != root
 				}
@@ -3656,15 +3677,15 @@ scripted_effect bp2_yearly_2000_pick_child_interlocutor_effect = {
 	}
 }
 
-# Build something with your friend, get a some xp I guess 
+# Build something with your friend, get a some xp I guess
 bp2_yearly.2100 = {
 	type = character_event
 	content_source = dlc_009
 	title = bp2_yearly.2100.t
 	desc = bp2_yearly.2100.desc
-	theme = friend_relation 
+	theme = friend_relation
 	override_background = { reference = garden }
-	
+
 	left_portrait = {
 		character = root
 		animation = thinking
@@ -3679,7 +3700,7 @@ bp2_yearly.2100 = {
 		is_available_child = yes
 		age >= 5
 		age <= 15
-		bp2_yearly_2000_pick_child_interlocutor_trigger = yes 
+		bp2_yearly_2000_pick_child_interlocutor_trigger = yes
 		OR = {
 			has_variable = education_diplomacy_variable
 			has_variable = education_martial_variable
@@ -3694,7 +3715,7 @@ bp2_yearly.2100 = {
 	immediate = {
 		# Pick an interlocutor
 		bp2_yearly_2000_pick_child_interlocutor_effect = yes
-		# Pick a random second option to show 
+		# Pick a random second option to show
 		if = {
 			limit = { has_variable = education_diplomacy_variable }
 			add_character_flag = option_a
@@ -3824,7 +3845,7 @@ bp2_yearly.2100 = {
 			}
 		}
 	}
-	
+
 	option = { # Stewardship
 		name = bp2_yearly.2100.c
 		trigger = { has_character_flag = option_c }
@@ -3846,7 +3867,7 @@ bp2_yearly.2100 = {
 			}
 		}
 	}
-	
+
 	option = { # Intrigue
 		name = bp2_yearly.2100.d
 		trigger = { has_character_flag = option_d }
@@ -3868,7 +3889,7 @@ bp2_yearly.2100 = {
 			}
 		}
 	}
-	
+
 	option = { # Learning
 		name = bp2_yearly.2100.e
 		trigger = { has_character_flag = option_e }
@@ -3923,7 +3944,7 @@ bp2_yearly.2110 = {
 	desc = bp2_yearly.2110.desc
 	theme = friend_relation
 	override_background = { reference = courtyard }
-	
+
 	left_portrait = {
 		character = root
 		animation = celebrate_sword
@@ -3938,12 +3959,12 @@ bp2_yearly.2110 = {
 	trigger = {
 		is_ai = no
 		has_bp2_dlc_trigger = yes
-		is_available_child = yes 
+		is_available_child = yes
 		age >= 6
 		number_of_personality_traits < 3
 		NOR = {
 			has_trait = humble
-			has_trait = arrogant 
+			has_trait = arrogant
 		}
 		bp2_yearly_2000_pick_child_interlocutor_trigger = yes
 	}
@@ -3951,13 +3972,13 @@ bp2_yearly.2110 = {
 	weight_multiplier = {
 		base = 1
 		modifier = {
-			is_ai = no 
+			is_ai = no
 			factor = 10
 		}
 	}
 
 	immediate = {
-		bp2_yearly_2000_pick_child_interlocutor_effect = yes 
+		bp2_yearly_2000_pick_child_interlocutor_effect = yes
 	}
 
 	option = { # Humble
@@ -3976,7 +3997,7 @@ bp2_yearly.2110 = {
 
 	option = { # Arrogant
 		name = bp2_yearly.2110.b
-		add_trait = arrogant 
+		add_trait = arrogant
 
 		ai_chance = {
 			base = 30
@@ -3988,7 +4009,7 @@ bp2_yearly.2110 = {
 			pensive = minor_stress_impact_gain
 		}
 	}
-	
+
 	option = { # Remain Silent
 		name = bp2_yearly.2110.c
 
@@ -4003,9 +4024,9 @@ bp2_yearly.2120 = {
 	content_source = dlc_009
 	title = bp2_yearly.2120.t
 	desc = bp2_yearly.2120.desc
-	theme = friend_relation 
+	theme = friend_relation
 	override_background = { reference = bp1_kitchen_western }
-	
+
 	left_portrait = {
 		character = root
 		animation = toast_goblet
@@ -4019,13 +4040,13 @@ bp2_yearly.2120 = {
 
 	trigger = {
 		has_bp2_dlc_trigger = yes
-		is_available_child = yes 
+		is_available_child = yes
 		is_ai = no
 		age >= 6
 		number_of_personality_traits < 3
 		NOR = {
 			has_trait = temperate
-			has_trait = gluttonous 
+			has_trait = gluttonous
 		}
 		bp2_yearly_2000_pick_child_interlocutor_trigger = yes
 	}
@@ -4033,13 +4054,13 @@ bp2_yearly.2120 = {
 	weight_multiplier = {
 		base = 1
 		modifier = {
-			is_ai = no 
+			is_ai = no
 			factor = 10
 		}
 	}
 
 	immediate = {
-		bp2_yearly_2000_pick_child_interlocutor_effect = yes 
+		bp2_yearly_2000_pick_child_interlocutor_effect = yes
 	}
 
 	option = { # temperate
@@ -4051,7 +4072,7 @@ bp2_yearly.2120 = {
 		}
 
 		stress_impact = {
-			rowdy = minor_stress_impact_gain 
+			rowdy = minor_stress_impact_gain
 			pensive = minor_stress_impact_loss
 		}
 	}
@@ -4068,7 +4089,7 @@ bp2_yearly.2120 = {
 			pensive = minor_stress_impact_gain
 		}
 	}
-	
+
 	option = { # No way jose
 		name = bp2_yearly.2110.c
 
@@ -4083,9 +4104,9 @@ bp2_yearly.2130 = {
 	content_source = dlc_009
 	title = bp2_yearly.2130.t
 	desc = bp2_yearly.2130.desc
-	theme = friend_relation 
+	theme = friend_relation
 	override_background = { reference = alley_day }
-	
+
 	left_portrait = {
 		character = root
 		animation = clutching_toy
@@ -4100,39 +4121,39 @@ bp2_yearly.2130 = {
 	trigger = {
 		has_bp2_dlc_trigger = yes
 		is_ai = no
-		is_ruler = yes 
-		is_available_child = yes 
+		is_ruler = yes
+		is_available_child = yes
 		age >= 6
 		number_of_personality_traits < 3
 		NOR = {
 			has_trait = generous
-			has_trait = greedy 
+			has_trait = greedy
 		}
 	}
 
 	weight_multiplier = {
 		base = 1
 		modifier = {
-			is_ai = no 
+			is_ai = no
 			factor = 10
 		}
 	}
 
 	immediate = {
-		set_favorite_toy_effect = yes 
+		set_favorite_toy_effect = yes
 		if = {
 			limit = {
 				any_pool_character = {
 					province = root.location
 					age >= root.age_minus_3
-					is_available_ai_child = yes 
+					is_available_ai_child = yes
 				}
 			}
 			random_pool_character = {
 				province = root.location
 				limit = {
 					age >= root.age_minus_3
-					is_available_ai_child = yes 
+					is_available_ai_child = yes
 				}
 				save_scope_as = interlocutor
 			}
@@ -4142,8 +4163,8 @@ bp2_yearly.2130 = {
 				template = child_peasant_character
 				dynasty = none
 				location = root.location
-				culture = root.culture 
-				faith = root.faith 
+				culture = root.culture
+				faith = root.faith
 				gender = root
 				save_scope_as = interlocutor
 			}
@@ -4168,7 +4189,7 @@ bp2_yearly.2130 = {
 
 	option = { # greedy
 		name = bp2_yearly.2130.b
-		add_trait = greedy 
+		add_trait = greedy
 
 		ai_chance = {
 			base = 30
@@ -4178,7 +4199,7 @@ bp2_yearly.2130 = {
 			bossy = minor_stress_impact_loss
 		}
 	}
-	
+
 	option = { # No way jose
 		name = bp2_yearly.2110.c
 
@@ -4193,9 +4214,9 @@ bp2_yearly.2140 = {
 	content_source = dlc_009
 	title = bp2_yearly.2140.t
 	desc = bp2_yearly.2140.desc
-	theme = friend_relation 
+	theme = friend_relation
 	override_background = { reference = corridor_night }
-	
+
 	left_portrait = {
 		character = root
 		animation = disbelief
@@ -4209,28 +4230,28 @@ bp2_yearly.2140 = {
 
 	trigger = {
 		has_bp2_dlc_trigger = yes
-		is_available_child = yes 
+		is_available_child = yes
 		is_ai = no
 		age >= 6
 		age < 12
 		number_of_personality_traits < 3
 		NOR = {
 			has_trait = honest
-			has_trait = deceitful 
+			has_trait = deceitful
 		}
 		OR = {
 			father ?= {
-				is_alive = yes 
-				is_available_ai_adult = yes 
+				is_alive = yes
+				is_available_ai_adult = yes
 			}
 			mother ?= {
-				is_alive = yes 
-				is_available_ai_adult = yes 
+				is_alive = yes
+				is_available_ai_adult = yes
 			}
 			any_relation = {
-				type = guardian 
-				is_alive = yes 
-				is_available_ai_adult = yes 
+				type = guardian
+				is_alive = yes
+				is_available_ai_adult = yes
 			}
 		}
 	}
@@ -4238,7 +4259,7 @@ bp2_yearly.2140 = {
 	weight_multiplier = {
 		base = 1
 		modifier = {
-			is_ai = no 
+			is_ai = no
 			factor = 10
 		}
 	}
@@ -4248,8 +4269,8 @@ bp2_yearly.2140 = {
 		if = {
 			limit = {
 				father ?= {
-					is_alive = yes 
-					is_available_ai_adult = yes 
+					is_alive = yes
+					is_available_ai_adult = yes
 				}
 			}
 			father = { save_scope_as = interlocutor }
@@ -4257,15 +4278,15 @@ bp2_yearly.2140 = {
 		else_if = {
 			limit = {
 				mother ?= {
-					is_alive = yes 
-					is_available_ai_adult = yes 
+					is_alive = yes
+					is_available_ai_adult = yes
 				}
 			}
 			mother = { save_scope_as = interlocutor }
 		}
 		else = {
 			random_relation = {
-				type = guardian 
+				type = guardian
 				save_scope_as = interlocutor
 			}
 		}
@@ -4273,14 +4294,14 @@ bp2_yearly.2140 = {
 
 	option = { # honest
 		name = bp2_yearly.2140.a
-		add_trait = honest 
+		add_trait = honest
 
 		ai_chance = {
 			base = 30
 		}
 
 		stress_impact = {
-			rowdy = minor_stress_impact_gain 
+			rowdy = minor_stress_impact_gain
 		}
 	}
 
@@ -4296,7 +4317,7 @@ bp2_yearly.2140 = {
 			charming = minor_stress_impact_loss
 		}
 	}
-	
+
 	option = { # No way jose
 		name = bp2_yearly.2110.c
 
@@ -4313,7 +4334,7 @@ bp2_yearly.2150 = {
 	desc = bp2_yearly.2150.desc
 	theme = friend_relation
 	override_background = { reference = study }
-	
+
 	left_portrait = {
 		character = root
 		animation = thinking
@@ -4327,11 +4348,11 @@ bp2_yearly.2150 = {
 
 	trigger = {
 		has_bp2_dlc_trigger = yes
-		is_available_child = yes 
+		is_available_child = yes
 		age >= 10
 		NOR = {
 			has_trait = lifestyle_herbalist
-			has_trait = lifestyle_gardener 
+			has_trait = lifestyle_gardener
 		}
 		employs_court_position = court_physician_court_position
 	}
@@ -4360,7 +4381,7 @@ bp2_yearly.2150 = {
 			base = 30
 		}
 	}
-	
+
 	option = { # No way jose
 		name = bp2_yearly.2150.c
 
@@ -4375,9 +4396,9 @@ bp2_yearly.2160 = {
 	content_source = dlc_009
 	title = bp2_yearly.2160.t
 	desc = bp2_yearly.2160.desc
-	theme = friend_relation 
+	theme = friend_relation
 	override_background = { reference = courtyard }
-	
+
 	left_portrait = {
 		character = root
 		animation = worry
@@ -4391,13 +4412,13 @@ bp2_yearly.2160 = {
 
 	trigger = {
 		has_bp2_dlc_trigger = yes
-		is_available_child = yes 
+		is_available_child = yes
 		is_ai = no
 		age >= 6
 		number_of_personality_traits < 3
 		NOR = {
 			has_trait = compassionate
-			has_trait = sadistic 
+			has_trait = sadistic
 		}
 		bp2_yearly_2000_pick_child_interlocutor_trigger = yes
 		OR = {
@@ -4409,7 +4430,7 @@ bp2_yearly.2160 = {
 	weight_multiplier = {
 		base = 1
 		modifier = {
-			is_ai = no 
+			is_ai = no
 			factor = 10
 		}
 	}
@@ -4458,7 +4479,7 @@ bp2_yearly.2160 = {
 			base = 30
 		}
 	}
-	
+
 	option = { # No way jose
 		name = bp2_yearly.2110.c
 

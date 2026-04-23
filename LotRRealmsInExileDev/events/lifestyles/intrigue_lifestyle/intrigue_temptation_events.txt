@@ -111,15 +111,15 @@ intrigue_temptation.2201 = {
 							}
 							modifier = {
 								secret_target ?= {
-										is_close_or_extended_family_of = root
-									}
+									is_close_or_extended_family_of = root
+								}
 
 								add = 150
 							}
 							modifier = {
 								secret_target ?= {
-										is_close_or_extended_family_of = scope:court_owner
-									}
+									is_close_or_extended_family_of = scope:court_owner
+								}
 								add = 100
 							}
 
@@ -146,14 +146,14 @@ intrigue_temptation.2201 = {
 								}
 								modifier = {
 									secret_target ?= {
-											is_close_or_extended_family_of = root
-										}
+										is_close_or_extended_family_of = root
+									}
 									add = 150
 								}
 								modifier = {
 									secret_target ?= {
-											is_close_or_extended_family_of = scope:court_owner
-										}
+										is_close_or_extended_family_of = scope:court_owner
+									}
 									add = 100
 								}
 
@@ -669,12 +669,12 @@ scripted_trigger supportive_of_same_sex_seduction_trigger = {
 		NOR = {
 			trait_is_shunned_or_criminal_in_faith_trigger = {
 				FAITH = scope:supportive_faith
-				TRAIT = sodomite
+				TRAIT = trait:sodomite
 				GENDER_CHARACTER = dummy_female
 			}
 			trait_is_shunned_or_criminal_in_faith_trigger = {
 				FAITH = scope:supportive_faith
-				TRAIT = sodomite
+				TRAIT = trait:sodomite
 				GENDER_CHARACTER = dummy_male
 			}
 		}
@@ -685,12 +685,12 @@ scripted_trigger romantic_partner_is_supportive_of_multiple_partners = {
 	OR = {
 		AND = {
 			faith = { has_doctrine = doctrine_adultery_men_accepted }
-			 sexually_liberal_trigger = yes 
+			sexually_liberal_trigger = yes 
 			root = { is_male = yes }
 		}
 		AND = {
 			faith = { has_doctrine = doctrine_adultery_women_accepted }
-			 sexually_liberal_trigger = yes 
+			sexually_liberal_trigger = yes 
 			root = { is_female = yes }
 		}
 		accepts_adultery_without_penalty_trigger = yes
@@ -1065,7 +1065,7 @@ intrigue_temptation.3010 = { #by Mathilda Bjarnehed
 				send_interface_toast = {
 					title = intrigue_temptation.3010.a.failure
 					left_icon = scope:bar_servant
-				}	
+				}
 				scope:bar_servant = {
 					silent_disappearance_ai_effect = yes
 				}	

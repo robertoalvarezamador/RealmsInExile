@@ -275,7 +275,7 @@ fp1_yearly.0001 = {
 			}
 		}
 	}
-	
+
 	#Fine scope:scapegoat.
 	option = {
 		name = fp1_yearly.0001.c
@@ -1941,7 +1941,10 @@ fp1_yearly.0031 = {
 
 scripted_trigger suitable_islamic_realm_trigger = {
 	#First off, we need people who will consider root a savage.
-	NOT = { government_has_flag = government_is_tribal }
+	NOR = {
+		government_has_flag = government_is_tribal
+		government_has_flag = government_is_nomadic
+	}
 	#Next, filter down to the correct religion.
 	OR = {
 		religion = religion:far_harad_religion #LotR
@@ -2171,13 +2174,19 @@ fp1_yearly.0041 = {
 		#Get scope:explorer as a courtier.
 		add_courtier = scope:explorer
 		#Sort conversion.
-		#set_character_faith_with_conversion = scope:explorer.faith
+		set_character_faith_with_conversion = scope:explorer.faith
+		if = {
+			limit = { 
+				scope:explorer.faith = { has_doctrine = doctrine_monotheist }
+			}
+			custom_description_no_bullet = { text = mandala_monotheist_warning_tt }
+		}
 		#Get scope:sponsoring_liege as a friend, if possible.
 		if = {
 			limit = {
 				can_set_relation_friend_trigger = { CHARACTER = scope:sponsoring_liege }
 			}
-			#set_relation_friend = { reason = friend_converted_explorer target = scope:sponsoring_liege }
+			set_relation_friend = { reason = friend_converted_explorer target = scope:sponsoring_liege }
 			reverse_add_opinion = {
 				target = scope:sponsoring_liege
 				modifier = pious_opinion
@@ -3572,7 +3581,7 @@ fp1_yearly.0071 = {
 		
 		#fp1_is_norse_or_easterling = yes
 		# With a rural, North Germanic capital.
-		any_sub_realm_county = {
+		capital_county = {
 			# Checking the capital, not the character, since it's a local superstition rather than something ye're insisiting on.
 			OR = {
 				title_province = { geographical_region = middleearth_west_arnor_cardolan }
@@ -3588,7 +3597,7 @@ fp1_yearly.0071 = {
 
 	weight_multiplier = {
 		base = 1
-		
+
 		# Weight down a little if you're a hunter, since it means you're probably trimming the local wildlife down quite dramatically.
 		modifier = {
 			add = -0.5
@@ -3605,35 +3614,35 @@ fp1_yearly.0071 = {
 		## Five options of 20% each.
 		random_list = {
 			# A towering bear.
-			150 = {
+			200 = {
 				save_scope_value_as = {
 					name = troll_type
 					value = flag:bear
-				}	
+				}
 			}
 			# An ancient wolf.
-			150 = {
+			200 = {
 				save_scope_value_as = {
 					name = troll_type
 					value = flag:wolf
 				}
 			}
 			# A colossal wolverine. #LotR - Its actually a real troll!
-			500 = {
+			200 = {
 				save_scope_value_as = {
 					name = troll_type
 					value = flag:wolverine
 				}
 			}
 			# A stealthy lynx.
-			100 = {
+			200 = {
 				save_scope_value_as = {
 					name = troll_type
 					value = flag:lynx
 				}
 			}
 			# An enraged moose.
-			100 = {
+			200 = {
 				save_scope_value_as = {
 					name = troll_type
 					value = flag:moose
@@ -3735,7 +3744,7 @@ fp1_yearly.0071 = {
 			}
 		}
 	}
-	
+
 	# Scope:marshal, take care of this.
 	option = {
 		name = fp1_yearly.0071.b
@@ -3773,7 +3782,7 @@ fp1_yearly.0071 = {
 					}
 					desc = fp1_yearly.0071.b.tt_failure
 					root = {
-						send_interface_toast = {	
+						send_interface_toast = {
 							title = fp1_yearly.0071.b.tt_failure
 							left_icon = scope:marshal
 							# Welp, that's a lot of failure involved for everyone.
@@ -3817,7 +3826,7 @@ fp1_yearly.0071 = {
 			}
 		}
 	}
-	
+
 	# It's probably just a bear. Deal with it yourselves, cravens.
 	option = {
 		name = fp1_yearly.0071.c
@@ -3855,7 +3864,7 @@ fp1_yearly.0071 = {
 }
 
 scripted_effect fp1_0081_invalidation_toast_effect = {
-	send_interface_toast = {	
+	send_interface_toast = {
 		title = fp1_yearly.0081.hunt_invalidated
 		left_icon = root
 		custom_tooltip = fp1_yearly.0081.hunt_invalidated.tt
@@ -3921,7 +3930,7 @@ scripted_effect fp1_0081_troll_duel_effect = {
 				min = -49
 			}
 			desc = $FAILURE_TITLE$
-			send_interface_toast = {	
+			send_interface_toast = {
 				title = $FAILURE_TITLE$
 				left_icon = root
 				# Capital_county is unhappy.
@@ -3965,7 +3974,7 @@ scripted_effect fp1_0081_troll_duel_alternate_effect = {
 				min = -49
 			}
 			desc = $FAILURE_TITLE$
-			send_interface_toast = {	
+			send_interface_toast = {
 				title = $FAILURE_TITLE$
 				left_icon = root
 				# The beast merely maims you.
@@ -4030,7 +4039,7 @@ fp1_yearly.0081 = {
 			REASON = death_bear
 		}
 
-		#We need to check that they didn't die - if we apply stress to a dead character the error-log complains 
+		#We need to check that they didn't die - if we apply stress to a dead character the error-log complains
 		if = {
 			limit = {
 				is_alive = yes
@@ -4056,7 +4065,7 @@ fp1_yearly.0081 = {
 			}
 		}
 	}
-	
+
 	# (Berserker) Auto-win due to Hulkery.
 	option = {
 		name = fp1_yearly.0081.b
@@ -4080,7 +4089,7 @@ fp1_yearly.0081 = {
 			base = 10000
 		}
 	}
-	
+
 	# Diplomacy: at it, Wolves of [Capital]!
 	option = {
 		name = fp1_yearly.0081.c
@@ -4114,7 +4123,7 @@ fp1_yearly.0081 = {
 			}
 		}
 	}
-	
+
 	# FLEE!
 	option = {
 		name = fp1_yearly.0081.d
@@ -4193,7 +4202,7 @@ fp1_yearly.0082 = {
 			REASON = death_wolf
 		}
 
-		#We need to check that they didn't die - if we apply stress to a dead character the error-log complains 
+		#We need to check that they didn't die - if we apply stress to a dead character the error-log complains
 		if = {
 			limit = {
 				is_alive = yes
@@ -4219,7 +4228,7 @@ fp1_yearly.0082 = {
 			}
 		}
 	}
-	
+
 	# (Berserker) Auto-win due to Hulkery.
 	option = {
 		name = fp1_yearly.0082.b
@@ -4243,7 +4252,7 @@ fp1_yearly.0082 = {
 			base = 10000
 		}
 	}
-	
+
 	# Martial: rally! Form a circle!
 	option = {
 		name = fp1_yearly.0082.c
@@ -4277,7 +4286,7 @@ fp1_yearly.0082 = {
 			}
 		}
 	}
-	
+
 	# FLEE!
 	option = {
 		name = fp1_yearly.0082.d
@@ -4370,7 +4379,7 @@ fp1_yearly.0083 = {
 			REASON = death_wolverine
 		}
 
-		#We need to check that they didn't die - if we apply stress to a dead character the error-log complains 
+		#We need to check that they didn't die - if we apply stress to a dead character the error-log complains
 		if = {
 			limit = {
 				is_alive = yes
@@ -4396,7 +4405,7 @@ fp1_yearly.0083 = {
 			}
 		}
 	}
-	
+
 	# (Berserker) Auto-win due to Hulkery.
 	option = {
 		name = fp1_yearly.0083.b
@@ -4420,7 +4429,7 @@ fp1_yearly.0083 = {
 			base = 10000
 		}
 	}
-	
+
 	# Stewardship: there's a lodge near here, fall back for reinforcements!
 	option = {
 		name = fp1_yearly.0083.c
@@ -4454,7 +4463,7 @@ fp1_yearly.0083 = {
 			}
 		}
 	}
-	
+
 	# FLEE!
 	option = {
 		name = fp1_yearly.0083.d
@@ -4568,7 +4577,7 @@ fp1_yearly.0084 = {
 			}
 		}
 	}
-	
+
 	# (Berserker) Auto-win due to Hulkery.
 	option = {
 		name = fp1_yearly.0084.b
@@ -4592,7 +4601,7 @@ fp1_yearly.0084 = {
 			base = 10000
 		}
 	}
-	
+
 	# Intrigue: quiet; you two flank it, we'll flush it towards you...
 	option = {
 		name = fp1_yearly.0084.c
@@ -4626,7 +4635,7 @@ fp1_yearly.0084 = {
 			}
 		}
 	}
-	
+
 	# FLEE!
 	option = {
 		name = fp1_yearly.0084.d
@@ -4718,7 +4727,7 @@ fp1_yearly.0085 = {
 			REASON = death_moose
 		}
 
-		#We need to check that they didn't die - if we apply stress to a dead character the error-log complains 
+		#We need to check that they didn't die - if we apply stress to a dead character the error-log complains
 		if = {
 			limit = {
 				is_alive = yes
@@ -4744,7 +4753,7 @@ fp1_yearly.0085 = {
 			}
 		}
 	}
-	
+
 	# (Berserker) Auto-win due to Hulkery.
 	option = {
 		name = fp1_yearly.0085.b
@@ -4768,7 +4777,7 @@ fp1_yearly.0085 = {
 			base = 10000
 		}
 	}
-	
+
 	# Learning: remember its weak spot, spears and bows only!
 	option = {
 		name = fp1_yearly.0085.c
@@ -4802,7 +4811,7 @@ fp1_yearly.0085 = {
 			}
 		}
 	}
-	
+
 	# FLEE!
 	option = {
 		name = fp1_yearly.0085.d
@@ -5105,7 +5114,7 @@ fp1_yearly.0101 = {
 
 	weight_multiplier = {
 		base = 1
-		
+
 		# Weight up for traits that make you a known woman/man of letters.
 		modifier = {
 			add = 0.5
@@ -5189,7 +5198,7 @@ fp1_yearly.0101 = {
 					min = -49
 				}
 				desc = fp1_yearly.0101.a.tt_failure
-				send_interface_toast = {	
+				send_interface_toast = {
 					title = fp1_yearly.0101.a.tt_failure
 					left_icon = scope:riddler
 					# Gain opinion with your court for participating.
@@ -5238,7 +5247,7 @@ fp1_yearly.0101 = {
 			}
 		}
 	}
-	
+
 	# Entertaining, I'll play! [learning]
 	option = {
 		name = fp1_yearly.0101.b
@@ -5279,7 +5288,7 @@ fp1_yearly.0101 = {
 					min = -49
 				}
 				desc = fp1_yearly.0101.a.tt_failure
-				send_interface_toast = {	
+				send_interface_toast = {
 					title = fp1_yearly.0101.a.tt_failure
 					left_icon = scope:riddler
 					# Gain opinion with your court for participating.
@@ -5328,7 +5337,7 @@ fp1_yearly.0101 = {
 			}
 		}
 	}
-	
+
 	# Here's one: who has no brain and belongs in the dungeon?
 	option = {
 		name = fp1_yearly.0101.c
@@ -5359,35 +5368,35 @@ fp1_yearly.0101 = {
 						# You hear a whispered nickname behind your back...
 						random_list = {
 							20 = {
-								send_interface_toast = {	
+								send_interface_toast = {
 									title = fp1_yearly.0101.c.tt_nickname
 									left_icon = root
 									give_nickname = nick_the_stonefaced
 								}
 							}
 							20 = {
-								send_interface_toast = {	
+								send_interface_toast = {
 									title = fp1_yearly.0101.c.tt_nickname
 									left_icon = root
 									give_nickname = nick_the_dry
 								}
 							}
 							20 = {
-								send_interface_toast = {	
+								send_interface_toast = {
 									title = fp1_yearly.0101.c.tt_nickname
 									left_icon = root
 									give_nickname = nick_the_joyless
 								}
 							}
 							20 = {
-								send_interface_toast = {	
+								send_interface_toast = {
 									title = fp1_yearly.0101.c.tt_nickname
 									left_icon = root
 									give_nickname = nick_lacks_laughs
 								}
 							}
 							20 = {
-								send_interface_toast = {	
+								send_interface_toast = {
 									title = fp1_yearly.0101.c.tt_nickname
 									left_icon = root
 									give_nickname = nick_the_dull
@@ -5664,7 +5673,7 @@ scripted_effect fp1_0111_correct_accusation_effect = {
 	# Give $CHARACTER$ a witch secret & expose it.
 	$CHARACTER$ = {
 		# Hide the witch effect, so that you can't just *see* who the witch is by who'll be exposed.
-		hidden_effect = {	
+		hidden_effect = {
 			random_secret = {
 				type = secret_witch
 				expose_secret = root
@@ -5726,7 +5735,7 @@ scripted_effect fp1_0111_select_accusation_effect = {
 	## Guessed correctly!
 	if = {
 		limit = { $CHARACTER$ = scope:culprit }
-		send_interface_toast = {	
+		send_interface_toast = {
 			title = fp1_yearly.0111.tt.correct_accusation
 			left_icon = $CHARACTER$
 			right_icon = scope:accursed
@@ -5740,7 +5749,7 @@ scripted_effect fp1_0111_select_accusation_effect = {
 	}
 	## Otherwise, you dun goofed.
 	else = {
-		send_interface_toast = {	
+		send_interface_toast = {
 			title = fp1_yearly.0111.tt.false_accusation
 			left_icon = $CHARACTER$
 			right_icon = scope:accursed
@@ -5799,35 +5808,35 @@ fp1_yearly.0111 = {
 			triggered_desc = {
 				trigger = { scope:clue_trait_1 = flag:lazy_or_arbitrary }
 				desc = fp1_yearly.0111.desc.trait_1.lazy_or_arbitrary
-			} 
+			}
 			triggered_desc = {
 				trigger = { scope:clue_trait_1 = flag:wrathful_or_impatient }
 				desc = fp1_yearly.0111.desc.trait_1.wrathful_or_impatient
-			} 
+			}
 			triggered_desc = {
 				trigger = { scope:clue_trait_1 = flag:calm_or_patient }
 				desc = fp1_yearly.0111.desc.trait_1.calm_or_patient
-			} 
+			}
 			triggered_desc = {
 				trigger = { scope:clue_trait_1 = flag:sadistic_or_arrogant }
 				desc = fp1_yearly.0111.desc.trait_1.sadistic_or_arrogant
-			} 
+			}
 			triggered_desc = {
 				trigger = { scope:clue_trait_1 = flag:callous_or_ambitious }
 				desc = fp1_yearly.0111.desc.trait_1.callous_or_ambitious
-			} 
+			}
 			triggered_desc = {
 				trigger = { scope:clue_trait_1 = flag:deceitful_or_craven }
 				desc = fp1_yearly.0111.desc.trait_1.deceitful_or_craven
-			} 
+			}
 			triggered_desc = {
 				trigger = { scope:clue_trait_1 = flag:brave_or_trusting }
 				desc = fp1_yearly.0111.desc.trait_1.brave_or_trusting
-			} 
+			}
 			triggered_desc = {
 				trigger = { scope:clue_trait_1 = flag:paranoid_or_vengeful }
 				desc = fp1_yearly.0111.desc.trait_1.paranoid_or_vengeful
-			} 
+			}
 			desc = fp1_yearly.0111.desc.trait_1.fallback
 		}
 		# Grammatical stop.
@@ -5837,35 +5846,35 @@ fp1_yearly.0111 = {
 			triggered_desc = {
 				trigger = { scope:clue_trait_2 = flag:lazy_or_arbitrary }
 				desc = fp1_yearly.0111.desc.trait_2.lazy_or_arbitrary
-			} 
+			}
 			triggered_desc = {
 				trigger = { scope:clue_trait_2 = flag:wrathful_or_impatient }
 				desc = fp1_yearly.0111.desc.trait_2.wrathful_or_impatient
-			} 
+			}
 			triggered_desc = {
 				trigger = { scope:clue_trait_2 = flag:calm_or_patient }
 				desc = fp1_yearly.0111.desc.trait_2.calm_or_patient
-			} 
+			}
 			triggered_desc = {
 				trigger = { scope:clue_trait_2 = flag:sadistic_or_arrogant }
 				desc = fp1_yearly.0111.desc.trait_2.sadistic_or_arrogant
-			} 
+			}
 			triggered_desc = {
 				trigger = { scope:clue_trait_2 = flag:callous_or_ambitious }
 				desc = fp1_yearly.0111.desc.trait_2.callous_or_ambitious
-			} 
+			}
 			triggered_desc = {
 				trigger = { scope:clue_trait_2 = flag:deceitful_or_craven }
 				desc = fp1_yearly.0111.desc.trait_2.deceitful_or_craven
-			} 
+			}
 			triggered_desc = {
 				trigger = { scope:clue_trait_2 = flag:brave_or_trusting }
 				desc = fp1_yearly.0111.desc.trait_2.brave_or_trusting
-			} 
+			}
 			triggered_desc = {
 				trigger = { scope:clue_trait_2 = flag:paranoid_or_vengeful }
 				desc = fp1_yearly.0111.desc.trait_2.paranoid_or_vengeful
-			} 
+			}
 			desc = fp1_yearly.0111.desc.trait_2.fallback
 		}
 		desc = fp1_yearly.0111.desc.outro
@@ -5895,13 +5904,12 @@ fp1_yearly.0111 = {
 		faith = {
 			NOT = { has_doctrine_parameter = witchcraft_accepted }
 		}
-		#faith_is_evil = no		#honestly in an evil faith they are probably more likely to curse eachother f anything
 		OR = {
 			fp1_is_norse_tribal = yes
 			# Allow this after feudalisation, but not for kings and emperors with more important things going on.
 			AND = {
 				fp1_is_norse = yes
-				highest_held_title_tier <= tier_duchy 
+				highest_held_title_tier <= tier_duchy
 			}
 		}
 		# Make sure we have a suitably superstitious character for scope:courtier.
@@ -5919,7 +5927,7 @@ fp1_yearly.0111 = {
 
 	weight_multiplier = {
 		base = 1
-		
+
 		# Witches see more of this type of thing in their court.
 		modifier = {
 			add = 1
@@ -6387,7 +6395,7 @@ fp1_yearly.0111 = {
 			}
 		}
 	}
-	
+
 	# Scope:suspect_b, I think...
 	option = {
 		name = fp1_yearly.0111.b
@@ -6425,7 +6433,7 @@ fp1_yearly.0111 = {
 			}
 		}
 	}
-	
+
 	# Sounds like scope:suspect_c!
 	option = {
 		name = fp1_yearly.0111.c
@@ -6518,7 +6526,7 @@ fp1_yearly.0111 = {
 					min = -49
 				}
 				desc = fp1_yearly.0111.d.tt_failure
-				send_interface_toast = {	
+				send_interface_toast = {
 					title = fp1_yearly.0111.d.tt_failure
 					left_icon = scope:accursed
 					# Scope:accursed has a melt-down.
@@ -7083,7 +7091,7 @@ fp1_yearly.0511 = {
 			}
 		}
 	}
-	
+
 	# [HighGod], [HealthGod], and [FortuneGod] too, get *rid* of it!
 	option = {
 		name = fp1_yearly.0511.b
@@ -7207,6 +7215,7 @@ fp1_yearly.0511 = {
 				is_berserker = yes	#lotr
 			}
 		}
+		trait = lifestyle_hunter
 
 		# Scope:stinker benefits.
 		scope:stinker = {
@@ -7426,7 +7435,7 @@ fp1_yearly.0521 = {
 			}
 		}
 	}
-	
+
 	# Throw a match against them.
 	option = {
 		name = fp1_yearly.0521.b
@@ -7474,7 +7483,7 @@ fp1_yearly.0521 = {
 			}
 		}
 	}
-	
+
 	# Beat them into the ground with superior martial know-how.
 	option = {
 		name = fp1_yearly.0521.c
@@ -7521,7 +7530,7 @@ fp1_yearly.0521 = {
 					min = -49
 				}
 				desc = fp1_yearly.0521.c.tt_failure
-				send_interface_toast = {	
+				send_interface_toast = {
 					title = fp1_yearly.0521.c.tt_failure
 					left_icon = scope:child
 					# Clearly you're taking this *way* too seriously.
@@ -7745,7 +7754,7 @@ fp1_yearly.0531 = {
 
 	weight_multiplier = {
 		base = 1
-		
+
 		# Weight up for outdoorsy kids.
 		modifier = {
 			add = 1
@@ -9589,8 +9598,8 @@ scripted_trigger fp1_0581_wrong_gender_child_wishes_to_fight_trigger = {
 		}
 	}
 	trigger_else = {
-	# For ease, they must share your faith.
-	faith = root.faith
+		# For ease, they must share your faith.
+		faith = root.faith
 	}
 	# Have an appropriate matching personality.
 	OR = {
@@ -9651,7 +9660,7 @@ fp1_yearly.0581 = {
 			culture = { NOT = { has_cultural_parameter = martial_custom_equal_combatant } }
 		}
 		trigger_else = {
-		# Can't be following an equal faith.
+			# Can't be following an equal faith.
 			faith = { NOT = { has_doctrine_parameter = combatant_can_be_either_gender_if_no_roco } }
 		}
 		# Any child of yours might want to be a shieldperson when they grow up.
@@ -9660,8 +9669,8 @@ fp1_yearly.0581 = {
 
 	weight_multiplier = {
 		base = 1
-		
-		# Shieldmaidens are something of an inspiration, and thus 
+
+		# Shieldmaidens are something of an inspiration, and thus
 		modifier = {
 			add = 1
 			has_trait = shieldmaiden
@@ -9782,7 +9791,7 @@ fp1_yearly.0581 = {
 			}
 		}
 	}
-	
+
 	# A noble goal! Have at thee, rogue!
 	option = {
 		name = fp1_yearly.0581.b
@@ -9843,7 +9852,7 @@ fp1_yearly.0581 = {
 			}
 		}
 	}
-	
+
 	# Perhaps. You should practice by ambushing scope:victim.
 	option = {
 		name = fp1_yearly.0581.c
@@ -10012,7 +10021,7 @@ fp1_yearly.0591 = {
 			desc = fp1_yearly.0591.desc.kidnapped_child		#
 			desc = fp1_yearly.0591.desc.drunken_arson		#
 			desc = fp1_yearly.0591.desc.lost_dog			#
-			desc = fp1_yearly.0591.desc.disrupted_wedding	
+			desc = fp1_yearly.0591.desc.disrupted_wedding
 			desc = fp1_yearly.0591.desc.suspicious_will		#
 			desc = fp1_yearly.0591.desc.sheltered_criminal	#
 			desc = fp1_yearly.0591.desc.bad_luck			#
@@ -10034,15 +10043,14 @@ fp1_yearly.0591 = {
 		NOT = { has_character_flag = had_event_fp1_yearly_0591 }
 		is_landed_or_landless_administrative = yes
 		# Filter to flavour-appropriate characters.
-		fp1_is_norse = yes
-	#	culture = { has_innovation = innovation_all_things }
+		#culture = { has_innovation = innovation_all_things }
 		# Ensure you have at least two counties that can fight with each other.
 		any_held_title = { fp1_0591_fighting_counties_at_thing_trigger = yes }
 	}
 
 	weight_multiplier = {
 		base = 1
-		
+
 		# Weight up a little for mainland Scandinavia.
 		modifier = {
 			add = 0.5
@@ -10107,7 +10115,7 @@ fp1_yearly.0591 = {
 			}
 		}
 	}
-	
+
 	# Side with scope:county_b.
 	option = {
 		name = fp1_yearly.0591.b
@@ -10147,7 +10155,7 @@ fp1_yearly.0591 = {
 			}
 		}
 	}
-	
+
 	# Deliberately wind them both up.
 	option = {
 		name = fp1_yearly.0591.c
@@ -10260,13 +10268,12 @@ fp1_yearly.0601 = {
 		is_landed = yes
 		# Filter to flavour-appropriate characters.
 	#	culture = { has_innovation = innovation_all_things }
-		fp1_is_norse = yes
 		any_held_title = { fp1_0601_valid_county_for_things_trigger = yes }
 	}
 
 	weight_multiplier = {
 		base = 1
-		
+
 		# Weight up a little for mainland Scandinavia.
 		modifier = {
 			add = 0.5
@@ -10318,7 +10325,7 @@ fp1_yearly.0601 = {
 					min = -49
 				}
 				desc = fp1_yearly.0601.a.tt_failure
-				send_interface_toast = {	
+				send_interface_toast = {
 					title = fp1_yearly.0601.a.tt_failure
 					left_icon = root
 					add_prestige = medium_prestige_loss
@@ -10356,7 +10363,7 @@ fp1_yearly.0601 = {
 			}
 		}
 	}
-	
+
 	# (Diplomacy) Daydream of more interesting diplomatic problems.
 	option = {
 		name = fp1_yearly.0601.b
@@ -10399,7 +10406,7 @@ fp1_yearly.0601 = {
 			}
 		}
 	}
-	
+
 	# (Martial) Daydream up new strategies.
 	option = {
 		name = fp1_yearly.0601.c
@@ -10442,7 +10449,7 @@ fp1_yearly.0601 = {
 			}
 		}
 	}
-	
+
 	# (Stewardship) Daydream up new taxes to charge them.
 	option = {
 		name = fp1_yearly.0601.d
@@ -10485,7 +10492,7 @@ fp1_yearly.0601 = {
 			}
 		}
 	}
-	
+
 	# (Intrigue) Daydream up new ways to keep them under control.
 	option = {
 		name = fp1_yearly.0601.e
@@ -10528,7 +10535,7 @@ fp1_yearly.0601 = {
 			}
 		}
 	}
-	
+
 	# (Learning) Daydream of your favourite book.
 	option = {
 		name = fp1_yearly.0601.f
@@ -10571,7 +10578,7 @@ fp1_yearly.0601 = {
 			}
 		}
 	}
-	
+
 	# Give in and doze off.
 	option = {
 		name = fp1_yearly.0601.g
@@ -10590,7 +10597,7 @@ fp1_yearly.0601 = {
 				}
 				random = {
 					chance = 1
-					send_interface_toast = {	
+					send_interface_toast = {
 						title = fp1_yearly.0601.g.nickname
 						left_icon = root
 						give_nickname = nick_the_snorer
@@ -10673,7 +10680,7 @@ fp1_yearly.0611 = {
 		NOT = { has_character_flag = had_event_fp1_yearly_0611 }
 		is_landed = yes
 		# Filter to flavour-appropriate characters.
-		fp1_is_norse = yes
+		fp1_is_norse_tribal = yes
 		# You must qualify for imitation in some way.
 		OR = {
 			has_trait = viking
@@ -10693,9 +10700,9 @@ fp1_yearly.0611 = {
 		any_child = { fp1_0611_victim_child_candidate_trigger = yes }
 	}
 
-	weight_multiplier = {	
+	weight_multiplier = {
 		base = 1
-		
+
 		# Weight up a little for each qualifying trait.
 		modifier = {
 			add = 0.25
@@ -10773,7 +10780,7 @@ fp1_yearly.0611 = {
 					min = -49
 				}
 				desc = fp1_yearly.0611.a.tt_failure
-				send_interface_toast = {	
+				send_interface_toast = {
 					title = fp1_yearly.0611.a.tt_failure
 					left_icon = scope:child_a
 					right_icon = scope:child_b
@@ -10814,7 +10821,7 @@ fp1_yearly.0611 = {
 			}
 		}
 	}
-	
+
 	# Laud scope:child_a for their goals.
 	option = {
 		name = fp1_yearly.0611.b
@@ -10865,7 +10872,7 @@ fp1_yearly.0611 = {
 			}
 		}
 	}
-	
+
 	# Teach scope:child_b how to deal with bullies.
 	option = {
 		name = fp1_yearly.0611.c
@@ -11054,7 +11061,7 @@ fp1_yearly.0621 = {
 			}
 		}
 	}
-	
+
 	# Nothing now: maybe when you're older, you can earn your own.
 	option = {
 		name = fp1_yearly.0621.b
@@ -11075,7 +11082,7 @@ fp1_yearly.0621 = {
 			}
 		}
 	}
-	
+
 	# Away with you! This is for the adults.
 	option = {
 		name = fp1_yearly.0621.c
@@ -11208,7 +11215,7 @@ fp1_yearly.0631 = {
 		}
 		# Grab an appropriate knight.
 		random_knight = {
-			limit = { 
+			limit = {
 				fp1_0631_suitable_cynical_knight_trigger = { ARMY = scope:raiding_army }
 			}
 			# Weight up cynical knights.
@@ -11260,7 +11267,7 @@ fp1_yearly.0631 = {
 					min = -49
 				}
 				desc = fp1_yearly.0631.a.tt_failure
-				send_interface_toast = {	
+				send_interface_toast = {
 					title = fp1_yearly.0631.a.tt_failure
 					left_icon = scope:cynic
 					add_piety = minor_piety_loss
@@ -11319,7 +11326,7 @@ fp1_yearly.0631 = {
 			}
 		}
 	}
-	
+
 	# Quietly keep your own tribute too.
 	option = {
 		name = fp1_yearly.0631.b
@@ -11354,7 +11361,7 @@ fp1_yearly.0631 = {
 			}
 		}
 	}
-	
+
 	# Shrug and move on.
 	option = {
 		name = fp1_yearly.0631.c
@@ -12168,7 +12175,7 @@ fp1_yearly.0661 = {
 					min = -49
 				}
 				desc = fp1_yearly.0661.a.tt_failure
-				send_interface_toast = {	
+				send_interface_toast = {
 					title = fp1_yearly.0661.a.tt_failure
 					left_icon = scope:knight
 					add_prestige = minor_prestige_loss
@@ -12188,8 +12195,8 @@ fp1_yearly.0661 = {
 		ai_chance = {
 			base = 100
 			ai_value_modifier = {
-				ai_energy = 0.5	
-				ai_boldness = 0.5	
+				ai_energy = 0.5
+				ai_boldness = 0.5
 				ai_honor = 0.5
 				ai_sociability = 0.25
 			}
@@ -12225,8 +12232,8 @@ fp1_yearly.0661 = {
 		ai_chance = {
 			base = 100
 			ai_value_modifier = {
-				ai_energy = 0.5	
-				ai_boldness = 0.5	
+				ai_energy = 0.5
+				ai_boldness = 0.5
 				ai_honor = 0.5
 				ai_sociability = 0.25
 			}
@@ -12276,7 +12283,7 @@ fp1_yearly.0661 = {
 					min = -49
 				}
 				desc = fp1_yearly.0661.b.tt_failure
-				send_interface_toast = {	
+				send_interface_toast = {
 					title = fp1_yearly.0661.b.tt_failure
 					left_icon = scope:knight
 					add_prestige = medium_prestige_loss
@@ -12298,8 +12305,8 @@ fp1_yearly.0661 = {
 		ai_chance = {
 			base = 100
 			ai_value_modifier = {
-				ai_energy = 0.5	
-				ai_boldness = 0.5	
+				ai_energy = 0.5
+				ai_boldness = 0.5
 				ai_sociability = 0.25
 				ai_honor = -0.5
 			}
@@ -12321,7 +12328,7 @@ fp1_yearly.0661 = {
 			}
 		}
 	}
-	
+
 	# *Competitive* skiing? With no hunting? Get lost.
 	option = {
 		name = fp1_yearly.0661.c
@@ -12422,7 +12429,7 @@ fp1_yearly.0671 = {
 
 	weight_multiplier = {
 		base = 1
-		
+
 		# Weight according to winter scale.
 		character_capital_has_snow_suitable_for_activities = { CHARACTER = root }
 	}
@@ -12508,7 +12515,7 @@ fp1_yearly.0671 = {
 			}
 		}
 	}
-	
+
 	# Come on, let's get a tray from the kitchen.
 	option = {
 		name = fp1_yearly.0671.b
@@ -12552,7 +12559,7 @@ fp1_yearly.0671 = {
 			}
 		}
 	}
-	
+
 	# Go ask your [sibling].
 	option = {
 		name = fp1_yearly.0671.c
@@ -12685,7 +12692,7 @@ fp1_yearly.0681 = {
 
 	weight_multiplier = {
 		base = 1
-		
+
 		# Weight up a bit for adventurers & vikings.
 		modifier = {
 			add = 0.5
@@ -12745,7 +12752,7 @@ fp1_yearly.0681 = {
 			}
 		}
 	}
-	
+
 	# _Hah_! You'll never be a true warrior, child.
 	option = {
 		name = fp1_yearly.0681.b
@@ -12801,7 +12808,7 @@ fp1_yearly.0681 = {
 			}
 		}
 	}
-	
+
 	# We'll talk about it when you're older.
 	option = {
 		name = fp1_yearly.0681.c
@@ -12914,7 +12921,7 @@ fp1_yearly.0691 = {
 
 	weight_multiplier = {
 		base = 1
-		
+
 		# Knights feel more comfortable converting away if you're not particularly religious.
 		modifier = {
 			add = 0.5
@@ -13007,7 +13014,7 @@ fp1_yearly.0691 = {
 					min = -49
 				}
 				desc = fp1_yearly.0691.a.tt_failure
-				send_interface_toast = {	
+				send_interface_toast = {
 					title = fp1_yearly.0691.a.tt_failure
 					left_icon = scope:knight
 					# They leave.
@@ -13052,7 +13059,7 @@ fp1_yearly.0691 = {
 			}
 		}
 	}
-	
+
 	# GetFaith.GetReligion.GetName? You've gone mad. Guards!
 	option = {
 		name = fp1_yearly.0691.b
@@ -13129,7 +13136,7 @@ fp1_yearly.0691 = {
 			}
 		}
 	}
-	
+
 	# You may go if you wish.
 	option = {
 		name = fp1_yearly.0691.c
@@ -15244,8 +15251,9 @@ fp1_yearly.1061 = {
 		religion = religion:gwathuirim_religion
 #		religion = religion:germanic_religion
 		# Shouldn't ever happen, but just in case, exempt sky burials so that the character is never buried twice.
-		NOT = {
+		NOR = {
 			faith = { has_doctrine_parameter = sky_burials_active }
+			has_dead_character_variable = body_has_been_disposed
 		}
 		# And we shouldn't really be erecting glorious mounds to long lives that were actually cut short too early.
 		age >= 30
@@ -15448,6 +15456,10 @@ fp1_yearly.1062 = {
 		is_available_even_at_war_adult = yes
 		# Must still be the same faith as scope:ship_funeral_candidate, for ease of loc and such.
 		faith = scope:ship_funeral_candidate.faith
+		# Check that they haven't been buried already (e.g. via funeral activity)
+		scope:ship_funeral_candidate = {
+			NOT = { has_dead_character_variable = body_has_been_disposed }
+		}
 	}
 
 	# A small stone ship.
@@ -15496,7 +15508,7 @@ fp1_yearly.1062 = {
 			}
 		}
 	}
-	
+
 	# A grand stone ship.
 	option = {
 		name = fp1_yearly.1062.b
@@ -15544,7 +15556,7 @@ fp1_yearly.1062 = {
 			}
 		}
 	}
-	
+
 	# An purpose-built ornate grave ship.
 	option = {
 		name = fp1_yearly.1062.c
@@ -16324,11 +16336,16 @@ fp1_yearly.1063 = {
 		is_available_even_at_war_adult = yes
 		# Must still be the same faith as scope:ship_funeral_candidate, for ease of loc and such.
 		faith = scope:ship_funeral_candidate.faith
+
+		# Check that they haven't been buried already (e.g. via funeral activity)
+		scope:ship_funeral_candidate = {
+			NOT = { has_dead_character_variable = body_has_been_disposed }
+		}
 	}
 
 	on_trigger_fail = {
 		# Return invested monies.
-		send_interface_toast = {	
+		send_interface_toast = {
 			title = fp1_yearly.1063.trigger_failure.tt
 			left_icon = scope:ship_funeral_candidate
 			add_gold = var:ship_burial_reimbursement
@@ -16577,6 +16594,14 @@ fp1_yearly.1063 = {
 	}
 
 	after = {
+		scope:ship_funeral_candidate = {
+			set_dead_character_variable = {
+				name = body_has_been_disposed
+				value = yes
+				years = 5
+			}
+		}
+
 		# Clear up remaining values on the character.
 		fp1_funeral_longship_clear_variables_effect = yes
 	}
@@ -16614,7 +16639,7 @@ fp1_yearly.1071 = {
 
 	weight_multiplier = {
 		base = 1
-		
+
 		# Weight up a bit for the healthy types.
 		modifier = {
 			add = 0.5
@@ -16663,7 +16688,7 @@ fp1_yearly.1071 = {
 			}
 		}
 	}
-	
+
 	# I suppose I could take a little extra care...
 	option = {
 		name = fp1_yearly.1071.b
@@ -16694,7 +16719,7 @@ fp1_yearly.1071 = {
 			}
 		}
 	}
-	
+
 	# Just the usual is fine.
 	option = {
 		name = fp1_yearly.1071.c

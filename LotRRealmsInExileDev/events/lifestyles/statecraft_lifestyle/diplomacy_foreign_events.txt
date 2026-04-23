@@ -811,45 +811,45 @@ diplomacy_foreign.3004 = {
 					AND = { # High Diplomacy
 						scope:first_topic_to_write_about = flag:lifestyle_diplomat
 						OR = {
-								has_diplomacy_lifestyle_trait_trigger = yes
-								has_lifestyle = diplomacy_lifestyle
-								diplomacy >= 10
-							}
+							has_diplomacy_lifestyle_trait_trigger = yes
+							has_lifestyle = diplomacy_lifestyle
+							diplomacy >= 10
 						}
+					}
 					AND = { # High Diplomacy
 						scope:first_topic_to_write_about = flag:lifestyle_general
 						OR = {
-								has_martial_lifestyle_trait_trigger = yes
-								has_lifestyle = martial_lifestyle
-								martial >= 10
-							}
+							has_martial_lifestyle_trait_trigger = yes
+							has_lifestyle = martial_lifestyle
+							martial >= 10
 						}
+					}
 					AND = { # High Diplomacy
 						scope:first_topic_to_write_about = flag:lifestyle_administrator
 						OR = {
-								has_stewardship_lifestyle_trait_trigger = yes
-								has_lifestyle = stewardship_lifestyle
-								stewardship >= 10
-							}
+							has_stewardship_lifestyle_trait_trigger = yes
+							has_lifestyle = stewardship_lifestyle
+							stewardship >= 10
 						}
+					}
 					AND = { # High Diplomacy
 						scope:first_topic_to_write_about = flag:lifestyle_schemer
 						OR = {
-								has_intrigue_lifestyle_trait_trigger = yes
-								has_lifestyle = intrigue_lifestyle
-								intrigue >= 10
-							}
+							has_intrigue_lifestyle_trait_trigger = yes
+							has_lifestyle = intrigue_lifestyle
+							intrigue >= 10
 						}
+					}
 					AND = { # High Diplomacy
 						scope:first_topic_to_write_about = flag:lifestyle_scholar
 						OR = {
-								has_learning_lifestyle_trait_trigger = yes
-								has_lifestyle = learning_lifestyle
-								learning >= 10
-							}
+							has_learning_lifestyle_trait_trigger = yes
+							has_lifestyle = learning_lifestyle
+							learning >= 10
 						}
 					}
 				}
+			}
 			scope:ruler = {
 				trigger_event = {
 					id = diplomacy_foreign.3007
@@ -1915,7 +1915,7 @@ diplomacy_foreign_special.1020 = {
 		hidden_effect = {
 			random_list = {
 				1 = { #Success
-					modifier = { #Don't like hunting and would have preferred luncheon = no chance of success
+					modifier = { #Don't like hunting and would have prefered luncheon = no chance of success
 						diplomacy_foreign_special_1020_prefers_hunt_trigger = no
 						diplomacy_foreign_special_1020_prefers_luncheon_trigger = yes
 						factor = 0
@@ -1972,7 +1972,7 @@ diplomacy_foreign_special.1020 = {
 		hidden_effect = {
 			random_list = {
 				1 = { #Success
-					modifier = { #Don't like luncheon and would have preferred hunting = no chance of success
+					modifier = { #Don't like luncheon and would have prefered hunting = no chance of success
 						diplomacy_foreign_special_1020_prefers_luncheon_trigger = no
 						diplomacy_foreign_special_1020_prefers_hunt_trigger = yes
 						factor = 0
@@ -2081,7 +2081,7 @@ diplomacy_foreign_special.1021 = {
 		hidden_effect = {
 			random_list = {
 				1 = { #Success
-					modifier = { #Don't like dance and would have preferred holy place = no chance of success
+					modifier = { #Don't like dance and would have prefered holy place = no chance of success
 						diplomacy_foreign_special_1021_prefers_dance_trigger = no
 						diplomacy_foreign_special_1021_prefers_holy_place_trigger = yes
 						factor = 0
@@ -2138,7 +2138,7 @@ diplomacy_foreign_special.1021 = {
 		hidden_effect = {
 			random_list = {
 				1 = { #Success
-					modifier = { #Don't like holy place and would have preferred dance = no chance of success
+					modifier = { #Don't like holy place and would have prefered dance = no chance of success
 						diplomacy_foreign_special_1021_prefers_holy_place_trigger = no
 						diplomacy_foreign_special_1021_prefers_dance_trigger = yes
 						factor = 0
@@ -2310,7 +2310,7 @@ diplomacy_foreign_special.1022 = {
 				list = possible_interesting_relations
 				weight = {
 					base = 1
-					modifier = { #General compatability
+					modifier = { #General compatibility
 						factor = 10
 						ai_values_divergence = {
 							target = scope:foreign_guest
@@ -4749,8 +4749,6 @@ diplomacy_foreign.1104 = {
 			base = 50
 		}
 	}
-
-	#TODO_CD_EP2 add option to offer a grand wedding if possible
 	
 	option = { # Ending.
 		name = diplomacy_foreign.1103.b

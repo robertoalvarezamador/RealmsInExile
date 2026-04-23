@@ -104,10 +104,9 @@ spawn_earthquake_in_county_effect = {
 			value = 0
 		}
 
-		# Potentially overridden below based on region
 		save_scope_value_as = {
 			name = min_severity
-			value = 1
+			value = scope:epicenter_county.title_province.natural_disaster_earthquake_min_severity
 		}
 		save_scope_value_as = {
 			name = max_severity
@@ -297,14 +296,13 @@ spawn_flood_in_county_effect = {
 			value = 0
 		}
 
-		# Potentially overridden below based on region
 		save_scope_value_as = {
 			name = min_severity
-			value = 1
+			value = scope:epicenter_county.title_province.natural_disaster_flood_min_severity
 		}
 		save_scope_value_as = {
 			name = max_severity
-			value = 3
+			value = scope:epicenter_county.title_province.natural_disaster_flood_max_severity
 		}
 
 		# scope:flood_county.title_province ?= {

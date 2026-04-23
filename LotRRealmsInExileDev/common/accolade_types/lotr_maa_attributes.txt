@@ -74,6 +74,8 @@
 tamer_attribute = {
 	adjective = accolade_monster_taming
 	noun = accolade_tamer
+	icon = "gfx/interface/icons/knight_badge/icons/accolade_trait_aggressive_red.dds"
+	portrait_pose = "throne_room_one_handed_passive_2"
 	accolade_categories = { men_at_arms army_bonus militant forceful leader aggressive defensive cavalry heavy_fighter }
 
 	
@@ -86,6 +88,13 @@ tamer_attribute = {
 			has_trait = physique_good
 			has_trait = shrewd
 		}
+	}
+	#founding and successor requirements
+	squire_perfect_fit = {
+		marauder_attribute_trigger = yes
+	}
+	squire_acceptable_fit = {
+		marauder_attribute_acceptable_trigger = yes
 	}
 
 	weight = {
@@ -157,7 +166,7 @@ tamer_attribute = {
 
 	ranks = {
 		# Elephants are incredibly deadly but also really expensive. So what if. *What if*. We reduced the cost to run them as we started to buff them? Scream, cry, seethe, cope, etc.
-		100 = {
+		1 = {
 			liege_modifier = {
 				monster_maintenance_mult = @monstrous_attr_monst_maint_1
 				monster_max_size_add = @monstrous_attr_monst_max_size_1
@@ -165,7 +174,7 @@ tamer_attribute = {
 			}
 			knight_army_modifier = { monster_damage_mult = @monstrous_attr_monst_damage_1 }
 		}
-		300 = {
+		2 = {
 			liege_modifier = {
 				monster_maintenance_mult = @monstrous_attr_monst_maint_1
 				monster_max_size_add = @monstrous_attr_monst_max_size_1
@@ -173,43 +182,13 @@ tamer_attribute = {
 			}
 			knight_army_modifier = { monster_damage_mult = @monstrous_attr_monst_damage_1 }
 		}
-		600 = {
+		3 = {
 			liege_modifier = {
 				monster_maintenance_mult = @monstrous_attr_monst_maint_2 
 				monster_max_size_add = @monstrous_attr_monst_max_size_2
 				dread_baseline_add = @dread_base_bonus_tier_2_value
 			}
 			knight_army_modifier = { monster_damage_mult = @monstrous_attr_monst_damage_2 }
-		}
-		1000 = {
-			liege_modifier = {
-				monster_maintenance_mult = @monstrous_attr_monst_maint_2
-				monster_max_size_add = @monstrous_attr_monst_max_size_2
-				dread_baseline_add = @dread_base_bonus_tier_2_value
-			}
-			knight_army_modifier = { monster_damage_mult = @monstrous_attr_monst_damage_2 }
-		}
-		1500 = {
-			liege_modifier = {
-				monster_maintenance_mult = @monstrous_attr_monst_maint_3
-				monster_max_size_add = @monstrous_attr_monst_max_size_3
-				dread_baseline_add = @dread_base_bonus_tier_3_value
-			}
-			knight_army_modifier = {
-				monster_damage_mult = @monstrous_attr_monst_damage_3
-				monster_toughness_mult = @monstrous_attr_monst_tough_3
-			}
-		}
-		2100 = {
-			liege_modifier = {
-				monster_maintenance_mult = @monstrous_attr_monst_maint_3
-				monster_max_size_add = @monstrous_attr_monst_max_size_3
-				dread_baseline_add = @dread_base_bonus_tier_3_value
-			}
-			knight_army_modifier = {
-				monster_damage_mult = @monstrous_attr_monst_damage_3
-				monster_toughness_mult = @monstrous_attr_monst_tough_3
-			}
 		}
 	}
 }
