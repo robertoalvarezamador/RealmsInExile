@@ -4801,10 +4801,8 @@ lotr_intro_events.7518 = { # Introduction to Azulzir's Travels Laamp
 		add_character_modifier = {	#Makes first trip possible
 			modifier = azulzir_prepared_travel
 			years = 1
-		}			
-		create_maa_regiment = { type = zagar_an_adunai check_can_recruit = no size = 2 }
-		create_maa_regiment = { type = ephalzagar_an_adunai check_can_recruit = no size = 2 }			
-		add_gold = 250
+		}					
+		add_gold = 750 # inhereted Fortune from father
 	}
 
 
@@ -4819,7 +4817,7 @@ lotr_intro_events.7518 = { # Introduction to Azulzir's Travels Laamp
 		add_prestige = minor_prestige_gain		
         start_travel_plan = { #Travel to the caravan
             destination = title:c_arpel.title_province
-            on_arrival_event = lotr_thani_hazad.4001
+            on_arrival_event = lotr_thani_hazad.4010
             return_trip = no
             players_use_planner = no
 			travel_with_domicile = yes
@@ -4838,7 +4836,7 @@ lotr_intro_events.7518 = { # Introduction to Azulzir's Travels Laamp
 		}	
         add_prestige = minor_prestige_gain
         start_travel_plan = { #Travel to the caravan
-            destination = title:c_tariketh_an_kharat.title_province
+            destination = title:c_adunazain.title_province
             on_arrival_event = lotr_thani_hazad.4000
             return_trip = no
             players_use_planner = no
