@@ -24260,12 +24260,6 @@
 				template = all_beards
 				value = 0.0
 			}
-			accessory = {
-				mode = add
-				gene = headgear
-				template = muranian_low_headgear
-				accessory = male_non_islamic_iranian_bulb_02_low
-			}			
 		}   
 		weight = {
 			base = 0
@@ -24277,6 +24271,31 @@
 			}
 		}
 	}
+	sanakht_portrait = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = no_hairstyles
+				accessory = bald
+			}
+            accessory = {
+				mode = add
+				gene = beards
+				template = all_beards
+				value = 0.0
+			}
+		}   
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				exists = this
+				exists = character:lineof27thdynasty15
+				this = character:lineof27thdynasty15
+			}
+		}
+	}	
 	makha_portrait = { 
 		dna_modifiers = {
 			accessory = {
