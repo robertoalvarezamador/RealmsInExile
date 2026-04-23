@@ -677,10 +677,12 @@ decision_beat_bandits = {
 			custom_tooltip = {
 				text = focused_east
 				has_character_flag = seregul_focusing_east
+				has_character_flag = east_event
 			}
 			custom_tooltip = {
 				text = focused_everywhere
 				has_character_flag = seregul_focusing_everywhere
+				has_character_flag = east_event
 			}
 		}
 		NOT = { has_truce = title:c_obishamba.holder }
@@ -823,10 +825,12 @@ decision_beat_elves = {
 			custom_tooltip = {
 				text = focused_west
 				has_character_flag = seregul_focusing_west
+				has_character_flag = west_event
 			}
 			custom_tooltip = {
 				text = focused_everywhere
 				has_character_flag = seregul_focusing_everywhere
+				has_character_flag = west_event
 			}
 		}
 		NOT = { has_truce = title:c_mokuba.holder }
@@ -932,16 +936,16 @@ decision_stabilize_pel = {	# Make your vassals like you
 	}
 
 	effect = {
-		add_character_modifier = {
-			modifier = seregul_stabilized_pel_modifier
-			years = 10
+		show_as_tooltip = {
+			add_character_modifier = {
+				modifier = seregul_stabilized_pel_modifier
+				years = 10
+			}
+			add_legitimacy = 1000
+			root.dynasty = { add_dynasty_prestige = 250 }
+			title:k_pel = { add_title_law = single_heir_succession_law }
 		}
-		add_legitimacy = 1000
-		root.dynasty = { add_dynasty_prestige = 250 }
-		title:k_pel = { 
-			add_title_law = single_heir_succession_law
-			remove_title_law = vassal_conclave_dynastic_elective_succession_law
-		}
+		trigger_event = seregul.0250
 		add_to_global_variable_list = {
 			name = unavailable_unique_decisions
 			target = flag:decision_stabilize_pel
