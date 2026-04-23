@@ -5,6 +5,7 @@
 #	lotr_thani_hazad.1000 - 1200 ==> Stormhost spy at Balan-lai court event chain
 #	lotr_thani_hazad.1999 - 2200 ==> Tulwangi Rebellion event chain
 #	lotr_thani_hazad.3000 - 3500 ==> Imrazôr & Arimîth event chain
+#	lotr_thani_hazad.4000 - 4200 ==> Azulzir's Travel events.
 #	lotr_thani_hazad.9000 - 9999 ==> Balan-lai mechanic events  
 #
 #
@@ -795,6 +796,15 @@ lotr_thani_hazad.1200 = { # You find out the truth
 lotr_thani_hazad.1999 = { #Triggers on Tom
  	scope = none
 	hidden = yes
+	trigger = { 
+		NOT = {
+			faith:faith_tulwang = {
+				any_faith_character = {
+					has_character_flag = tulwangi_leader_character
+				} 
+			}
+		}
+	}
  	immediate = {
  		spawn_tulwangi_leader_character_effect = yes
  		scope:tulwangi_leader = {
@@ -3350,6 +3360,10 @@ lotr_thani_hazad.3002 = { # Decide when to start your visit tour of the princes
 		character = scope:arimith
 		animation = happiness
 	}
+	trigger = {
+		scope:arimith = { is_alive = yes }
+		scope:imrazor = { is_alive = yes }
+	}
 	immediate = {
 		character:lineofkrassabarohin103 = { 
 			save_scope_as = arimith 
@@ -3379,7 +3393,7 @@ lotr_thani_hazad.3002 = { # Decide when to start your visit tour of the princes
 			scope:phorakon = { # Make him live just a bit longer
 				add_character_modifier = {
 					modifier = uncanny_health_lotr_modifier
-					years = 3
+					years = 2
 				}
 			}
 			title:d_alsarias.holder = {
@@ -3877,6 +3891,10 @@ lotr_thani_hazad.3006 = { # After taking a break, is it time to continue the tou
 		character = scope:arimith
 		animation = happiness
 	}
+	trigger = {
+		scope:arimith = { is_alive = yes }
+		scope:imrazor = { is_alive = yes }
+	}
 	immediate = {
 		character:lineofkrassabarohin103 = { save_scope_as = arimith }
 		character:linealsariastwo37 = { save_scope_as = imrazor }
@@ -4254,6 +4272,10 @@ lotr_thani_hazad.3009 = { # Decide to go home or continue the trip
 		custom_tooltip = imrazor_vote_against
 	}
 	option = { # Continue the travels and go to Derei
+		trigger = {
+			scope:arimith = { is_alive = yes }
+			scope:imrazor = { is_alive = yes }
+		}
 		name = lotr_thani_hazad.3009.a 
 		add_prestige = 50
 		set_variable = cannot_cancel_travel
@@ -4316,6 +4338,10 @@ lotr_thani_hazad.3010 = { # After taking a break, is it time to continue the tou
 	right_portrait = {
 		character = scope:arimith
 		animation = happiness
+	}
+	trigger = {
+		scope:arimith = { is_alive = yes }
+		scope:imrazor = { is_alive = yes }
 	}
 	immediate = {
 		character:lineofkrassabarohin103 = { save_scope_as = arimith }
@@ -4554,6 +4580,10 @@ lotr_thani_hazad.3014 = { # After arriving home, we must think about Seregul
 	lower_center_portrait = {
 		character = scope:seregul
 	}
+	trigger = {
+		scope:arimith = { is_alive = yes }
+		scope:imrazor = { is_alive = yes }
+	}
 	immediate = {
 		character:lineofkrassabarohin103 = { save_scope_as = arimith }
 		character:linealsariastwo37 = { save_scope_as = imrazor }
@@ -4706,6 +4736,10 @@ lotr_thani_hazad.3015 = { # Consider if we want to visit Seregul's successor
 	right_portrait = {
 		character = scope:arimith
 		animation = personality_cynical
+	}
+	trigger = {
+		scope:arimith = { is_alive = yes }
+		scope:imrazor = { is_alive = yes }
 	}
 	immediate = {
 		character:lineofkrassabarohin103 = { save_scope_as = arimith }
@@ -5372,6 +5406,12 @@ lotr_thani_hazad.3027 = { # Re-enable marriage if Imrazor or Amirith dies
 				if = { limit = { has_trait = cannot_marry } }
 				remove_trait = cannot_marry 
 			}
+			character:lineofkrassabarohin103 = {
+				random_owned_story = {
+					limit = { story_type = story_imrazor_arimith }
+					end_story = yes
+				}
+			}
 		}
 		if = { # Amirith dies and Imrazor is alive
 			limit = { 
@@ -5381,6 +5421,12 @@ lotr_thani_hazad.3027 = { # Re-enable marriage if Imrazor or Amirith dies
 			scope:imrazor = { 
 				if = { limit = { has_trait = cannot_marry } }
 				remove_trait = cannot_marry 
+			}
+			character:linealsariastwo37 = {
+				random_owned_story = {
+					limit = { story_type = story_imrazor_arimith }
+					end_story = yes
+				}
 			}
 		}
 	}
@@ -5741,6 +5787,117 @@ lotr_thani_hazad.3035 = { # Reaction event for Seregul or his successor
 		scope:chain_participant = { trigger_event = lotr_thani_hazad.3118 }
 	}
 }
+
+####################################
+##### Azulzir's Travels events #####
+lotr_thani_hazad.4000 = { # 3 options Arrival in Zadan An Adun, continue to Korlea? or perhaps further afield? or stay
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_thani_hazad.4000.t
+	desc = lotr_thani_hazad.4000.desc
+	theme = travel_learning
+	override_background = { reference = ep3_city_gate }
+
+	left_portrait = {
+		character = root
+		animation = writing
+	}
+
+	option = { # Continue on to Korlea
+		name = lotr_thani_hazad.4000.a
+		custom_tooltip = lotr_thani_hazad.4000.a.tt
+		domicile ?= { change_provisions = major_provisions_gain }
+		add_prestige = minor_prestige_gain
+		start_travel_plan = {
+			destination = title:c_korlea.title_province
+            #on_arrival_event = lotr_thani_hazad.4001
+            return_trip = no
+            players_use_planner = no
+			travel_with_domicile = yes
+            on_arrival_destinations = all
+        }	
+		ai_chance = { base = 40 }
+	}
+
+	option = { # Press on as far as you can
+		name = lotr_thani_hazad.4000.b 
+		custom_tooltip = lotr_thani_hazad.4000.b.tt
+		domicile ?= { change_provisions = major_provisions_gain }
+		add_prestige = medium_prestige_gain
+		start_travel_plan = { #spin the wheel eventualy
+			destination = title:c_nilulonde.title_province
+            #on_arrival_event = lotr_thani_hazad.4001
+            return_trip = no
+            players_use_planner = no
+			travel_with_domicile = yes
+            on_arrival_destinations = all
+        }	
+		ai_chance = { base = 35 }
+	}
+
+	option = { # Stay in Zadan An-Adun
+		name = lotr_thani_hazad.4000.c
+		custom_tooltip = lotr_thani_hazad.4000.c.tt
+		add_gold = 50
+		add_prestige = minor_prestige_gain
+		ai_chance = { base = 25 }
+	}
+}
+
+lotr_thani_hazad.4001 = { # 3 options Arrival at Arpel, continue to Mag and Tumag, as far east as we can go or stay
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_thani_hazad.4001.t
+	desc = lotr_thani_hazad.4001.desc
+	theme = travel_learning
+	override_background = { reference = docks_adunai }
+
+	left_portrait = {
+		character = root
+		animation = throne_room_writer
+	}
+
+	option = { # Continue on to Mag
+		name = lotr_thani_hazad.4001.a
+		custom_tooltip = lotr_thani_hazad.4001.a.tt
+		domicile ?= { change_provisions = major_provisions_gain }
+		add_prestige = minor_prestige_gain
+		start_travel_plan = {
+			destination = title:c_ayahopa.title_province
+            #on_arrival_event = lotr_thani_hazad.4001
+            return_trip = no
+            players_use_planner = no
+			travel_with_domicile = yes
+            on_arrival_destinations = all
+        }	
+		ai_chance = { base = 40 }
+	}
+
+	option = { # Press on as far as you can
+		name = lotr_thani_hazad.4001.b
+		custom_tooltip = lotr_thani_hazad.4001.b.tt
+		domicile ?= { change_provisions = major_provisions_gain }
+		add_prestige = medium_prestige_gain
+		start_travel_plan = { #spin the wheel eventualy 
+			destination = title:c_ardinak.title_province # specifically landing here can and will allow you to turn evil and do sorcery maybe perhapse 
+            #on_arrival_event = lotr_thani_hazad.4001
+            return_trip = no
+            players_use_planner = no
+			travel_with_domicile = yes
+            on_arrival_destinations = all
+        }	
+		ai_chance = { base = 35 }
+	}
+
+	option = { # Stay in Arpel
+		name = lotr_thani_hazad.4001.c
+		custom_tooltip = lotr_thani_hazad.4001.c.tt
+		add_gold = 50
+		add_prestige = minor_prestige_gain
+		ai_chance = { base = 25 }
+	}
+}
+
 
 #####################################
 ##### Balan-lai mechanic events #####

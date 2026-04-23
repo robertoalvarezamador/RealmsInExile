@@ -7535,6 +7535,299 @@ character_view_bg = {
 		}
 	}
 
+	# Arnorian
+
+	# High
+	texture = {
+		reference = "character_view/throneroom_arnor_high.dds"
+
+		trigger = {
+			OR = {
+				AND = {
+					exists = capital_province
+					capital_province = {
+						geographical_region = middleearth_west_arnor
+					}
+					exists = primary_title
+					primary_title.tier >= tier_kingdom
+					OR = {
+						culture = { has_cultural_pillar = heritage_dunedain }
+						culture = { has_cultural_pillar = heritage_northern_adunaic }
+					}
+					NOR = {
+						OR = {
+							has_culture = culture:dunedain_ranger
+							has_culture = culture:uialedain
+						}
+					}
+				}
+				AND = {
+					exists = host
+					host = {
+						AND = {
+							exists = capital_province
+							capital_province = {
+								geographical_region = middleearth_west_arnor
+							}
+							exists = primary_title
+							primary_title.tier >= tier_kingdom
+							OR = {
+								culture = { has_cultural_pillar = heritage_dunedain }
+								culture = { has_cultural_pillar = heritage_northern_adunaic }
+							}
+							NOR = {
+								has_culture = culture:dunedain_ranger
+								has_culture = culture:uialedain
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	
+	environment = {
+		reference = "environment_dunedain_rangers"
+
+		trigger = {
+			OR = {
+				AND = {
+					exists = capital_province
+					capital_province = {
+						geographical_region = middleearth_west_arnor
+					}
+					exists = primary_title
+					primary_title.tier >= tier_kingdom
+					OR = {
+						culture = { has_cultural_pillar = heritage_dunedain }
+						culture = { has_cultural_pillar = heritage_northern_adunaic }
+					}
+					NOR = {
+						OR = {
+							has_culture = culture:dunedain_ranger
+							has_culture = culture:uialedain
+						}
+					}
+				}
+				AND = {
+					exists = host
+					host = {
+						AND = {
+							exists = capital_province
+							capital_province = {
+								geographical_region = middleearth_west_arnor
+							}
+							exists = primary_title
+							primary_title.tier >= tier_kingdom
+							OR = {
+								culture = { has_cultural_pillar = heritage_dunedain }
+								culture = { has_cultural_pillar = heritage_northern_adunaic }
+							}
+							NOR = {
+								has_culture = culture:dunedain_ranger
+								has_culture = culture:uialedain
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	# Mid
+	texture = {
+		reference = "character_view/throneroom_arnor_mid.dds"
+
+		trigger = {
+			OR = {
+				AND = {
+					exists = capital_province
+					capital_province = {
+						geographical_region = middleearth_west_arnor
+					}
+					exists = primary_title
+					primary_title.tier = tier_duchy
+					OR = {
+						culture = { has_cultural_pillar = heritage_dunedain }
+						culture = { has_cultural_pillar = heritage_northern_adunaic }
+					}
+					NOR = {
+						OR = {
+							has_culture = culture:dunedain_ranger
+							has_culture = culture:uialedain
+						}
+					}
+				}
+				AND = {
+					exists = host
+					host = {
+						AND = {
+							exists = capital_province
+							capital_province = {
+								geographical_region = middleearth_west_arnor
+							}
+							exists = primary_title
+							primary_title.tier = tier_duchy
+							OR = {
+								culture = { has_cultural_pillar = heritage_dunedain }
+								culture = { has_cultural_pillar = heritage_northern_adunaic }
+							}
+							NOR = {
+								has_culture = culture:dunedain_ranger
+								has_culture = culture:uialedain
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	
+	environment = {
+		reference = "environment_dunedain_rangers"
+
+		trigger = {
+			OR = {
+				AND = {
+					exists = capital_province
+					capital_province = {
+						geographical_region = middleearth_west_arnor
+					}
+					exists = primary_title
+					primary_title.tier = tier_duchy
+					OR = {
+						culture = { has_cultural_pillar = heritage_dunedain }
+						culture = { has_cultural_pillar = heritage_northern_adunaic }
+					}
+					NOR = {
+						OR = {
+							has_culture = culture:dunedain_ranger
+							has_culture = culture:uialedain
+						}
+					}
+				}
+				AND = {
+					exists = host
+					host = {
+						AND = {
+							exists = capital_province
+							capital_province = {
+								geographical_region = middleearth_west_arnor
+							}
+							exists = primary_title
+							primary_title.tier = tier_duchy
+							OR = {
+								culture = { has_cultural_pillar = heritage_dunedain }
+								culture = { has_cultural_pillar = heritage_northern_adunaic }
+							}
+							NOR = {
+								has_culture = culture:dunedain_ranger
+								has_culture = culture:uialedain
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	# Low
+	texture = {
+		reference = "character_view/throneroom_arnor_low.dds"
+
+		trigger = {
+			OR = {
+				AND = {
+					exists = capital_province
+					capital_province = {
+						geographical_region = middleearth_west_arnor
+					}
+					exists = primary_title
+					primary_title.tier <= tier_county
+					OR = {
+						culture = { has_cultural_pillar = heritage_dunedain }
+						culture = { has_cultural_pillar = heritage_northern_adunaic }
+					}
+					NOR = {
+						OR = {
+							has_culture = culture:dunedain_ranger
+							has_culture = culture:uialedain
+						}
+					}
+				}
+				AND = {
+					exists = host
+					host = {
+						AND = {
+							exists = capital_province
+							capital_province = {
+								geographical_region = middleearth_west_arnor
+							}
+							exists = primary_title
+							primary_title.tier <= tier_county
+							OR = {
+								culture = { has_cultural_pillar = heritage_dunedain }
+								culture = { has_cultural_pillar = heritage_northern_adunaic }
+							}
+							NOR = {
+								has_culture = culture:dunedain_ranger
+								has_culture = culture:uialedain
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	
+	environment = {
+		reference = "environment_dunedain_rangers"
+
+		trigger = {
+			OR = {
+				AND = {
+					exists = capital_province
+					capital_province = {
+						geographical_region = middleearth_west_arnor
+					}
+					exists = primary_title
+					primary_title.tier <= tier_county
+					OR = {
+						culture = { has_cultural_pillar = heritage_dunedain }
+						culture = { has_cultural_pillar = heritage_northern_adunaic }
+					}
+					NOR = {
+						OR = {
+							has_culture = culture:dunedain_ranger
+							has_culture = culture:uialedain
+						}
+					}
+				}
+				AND = {
+					exists = host
+					host = {
+						AND = {
+							exists = capital_province
+							capital_province = {
+								geographical_region = middleearth_west_arnor
+							}
+							exists = primary_title
+							primary_title.tier <= tier_county
+							OR = {
+								culture = { has_cultural_pillar = heritage_dunedain }
+								culture = { has_cultural_pillar = heritage_northern_adunaic }
+							}
+							NOR = {
+								has_culture = culture:dunedain_ranger
+								has_culture = culture:uialedain
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
 	# Northern Dúnedain
 
 	texture = {

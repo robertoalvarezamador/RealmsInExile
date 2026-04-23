@@ -626,6 +626,9 @@ ep2_tournament_events.0004 = {
 					NOT = {
 						has_trait = scarred
 					}
+					#LotR
+					is_elf = no
+					cannot_be_killed = no
 				}
 				add_trait = scarred
 			}
@@ -1454,6 +1457,9 @@ ep2_tournament_events.0010 = {
 							NOT = {
 								has_trait = scarred
 							}
+							#LotR
+							is_elf = no
+							cannot_be_killed = no
 						}
 						add_trait = scarred
 					}
@@ -1880,6 +1886,9 @@ ep2_tournament_events.0011 = {
 							NOT = {
 								has_trait = scarred
 							}
+							#LotR
+							is_elf = no
+							cannot_be_killed = no
 						}
 						add_trait = scarred
 					}
@@ -3461,6 +3470,9 @@ ep2_tournament_events.1004 = {
 								NOT = {
 									has_trait = scarred
 								}
+								#LotR
+								is_elf = no
+								cannot_be_killed = no
 							}
 							add_trait = scarred
 						}
@@ -5701,6 +5713,9 @@ ep2_tournament_events.1013 = {
 						NOT = {
 							has_trait = scarred
 						}
+						#LotR
+						is_elf = no
+						cannot_be_killed = no
 					}
 					add_trait = scarred
 				}
@@ -9658,16 +9673,22 @@ ep2_tournament_events.2504 = {
 				}
 				custom_tooltip = ep2_tournament_events.2504.b.tt.success
 				increase_wounds_effect = { REASON = fight }
-				add_trait = scarred
-				add_trait_xp = {
-	                trait = scarred
-	                value = {
-	                    integer_range = {
-	                        min = 25
-	                        max = 60
-	                    }
-	                }
-	            }
+				if = { #LotR
+					limit = {
+						is_elf = no
+						cannot_be_killed = no
+					}
+					add_trait = scarred
+					add_trait_xp = {
+						trait = scarred
+						value = {
+							integer_range = {
+								min = 25
+								max = 60
+							}
+						}
+					}
+				}
 			}
 			#Your physician is unable to save your nose
 			10 = {
@@ -12183,6 +12204,9 @@ ep2_tournament_events.4008 = {
 								NOT = {
 									has_trait = scarred
 								}
+								#LotR
+								is_elf = no
+								cannot_be_killed = no
 							}
 							add_trait = scarred
 						}
@@ -14318,6 +14342,9 @@ ep2_tournament_events.6502 = {
 					NOT = {
 						has_trait = scarred
 					}
+					#LotR
+					is_elf = no
+					cannot_be_killed = no
 				}
 				add_trait = scarred
 			}
@@ -14437,6 +14464,9 @@ ep2_tournament_events.6502 = {
 										has_trait = scarred
 									}
 								}
+								#LotR
+								is_elf = no
+								cannot_be_killed = no
 							}
 							add_trait = scarred
 						}
@@ -14531,6 +14561,9 @@ ep2_tournament_events.6502 = {
 					NOT = {
 						has_trait = scarred
 					}
+					#LotR
+					is_elf = no
+					cannot_be_killed = no
 				}
 				add_trait = scarred
 			}
