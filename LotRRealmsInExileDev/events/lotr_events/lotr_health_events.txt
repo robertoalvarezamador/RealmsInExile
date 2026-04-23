@@ -1,5 +1,22 @@
 ﻿namespace = lotr_health_events
 
+scripted_trigger lotr_health_event_is_worried_trigger = { # Copy of health_event_is_worried_trigger in health_events.txt, since you can't use inline triggers outside their file
+	OR = {
+		ai_compassion >= medium_positive_ai_value
+		dread_modified_ai_boldness = {
+			dreaded_character = $CHARACTER$
+			value <= medium_negative_ai_value
+		}
+		has_relation_friend = $CHARACTER$
+		has_relation_lover = $CHARACTER$
+		opinion = {
+			target = $CHARACTER$
+			value >= high_positive_opinion
+		}
+	}
+	$CHARACTER$.health < fine_health
+}
+
 #You contract beardless plague
 lotr_health_events.1098 = {
 	type = character_event
@@ -45,7 +62,7 @@ lotr_health_events.1098 = {
 		}
 		character = scope:physician
 		triggered_animation = {
-			trigger = { scope:physician = { health_event_is_worried_trigger = { CHARACTER = root } } }
+			trigger = { scope:physician = { lotr_health_event_is_worried_trigger = { CHARACTER = root } } }
 			animation = worry
 		}
 		triggered_animation = {
@@ -296,7 +313,7 @@ lotr_health_events.1099 = {
 		}
 		character = scope:physician
 		triggered_animation = {
-			trigger = { scope:physician = { health_event_is_worried_trigger = { CHARACTER = root } } }
+			trigger = { scope:physician = { lotr_health_event_is_worried_trigger = { CHARACTER = root } } }
 			animation = worry
 		}
 		triggered_animation = {
