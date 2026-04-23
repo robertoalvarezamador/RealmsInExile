@@ -4774,6 +4774,91 @@ lotr_intro_events.7517 = { #Introduction to Vatrad Harruaban/Vladimir Harkonnen,
 	}
 }
 
+lotr_intro_events.7518 = { # Introduction to Azulzir's Travels Laamp
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.7518.t
+	desc = lotr_intro_events.7518.desc
+	theme = travel_learning
+	override_background = { reference = docks_adunai }
+	left_portrait = {
+		character = root
+		animation = happy_teacher
+	}
+
+	trigger = {
+		has_dlc_feature = landless_playable # Don't trigger if not acutally a laamp
+	}
+
+	immediate = {
+		domicile = {
+			add_domicile_building = camp_main_02
+			add_domicile_building = baggage_train_02
+			add_domicile_building = barber_tent_01
+			add_domicile_building = barber_tent_reference_corpus			
+			add_domicile_building = baggage_train_scribes
+		}	
+		add_character_modifier = {	#Makes first trip possible
+			modifier = azulzir_prepared_travel
+			years = 1
+		}			
+		create_maa_regiment = { type = zagar_an_adunai check_can_recruit = no size = 2 }
+		create_maa_regiment = { type = ephalzagar_an_adunai check_can_recruit = no size = 2 }			
+		add_gold = 250
+	}
+
+
+	option = {# I hope to see the utter south, with all its trade and vibrancy, and return to share what I have discovered!
+		name = lotr_intro_events.7518.a
+		custom_tooltip = lotr_intro_events.7518.a.tt
+		domicile ?= { change_provisions = medium_provisions_gain }
+		domicile = { 
+			add_domicile_building = supply_tent_02			
+			add_domicile_building = supply_tent_sutler
+		}
+		add_prestige = minor_prestige_gain		
+        start_travel_plan = { #Travel to the caravan
+            destination = title:c_arpel.title_province
+            on_arrival_event = lotr_thani_hazad.4001
+            return_trip = no
+            players_use_planner = no
+			travel_with_domicile = yes
+            on_arrival_destinations = all
+        }			
+		ai_chance = { base = 50 } #Sometimes he will head mag and khy!
+	}
+
+	option = {# I hope to see the all the lands of the adunai, and see what has become of the legacy of our forefathers!
+		name = lotr_intro_events.7518.b
+		custom_tooltip = lotr_intro_events.7518.b.tt
+		domicile ?= { change_provisions = medium_provisions_gain }
+		domicile = { 
+			add_domicile_building = camp_fire_02			
+			add_domicile_building = camp_fire_local_hangers_on
+		}	
+        add_prestige = minor_prestige_gain
+        start_travel_plan = { #Travel to the caravan
+            destination = title:c_tariketh_an_kharat.title_province
+            on_arrival_event = lotr_thani_hazad.4000
+            return_trip = no
+            players_use_planner = no
+			travel_with_domicile = yes
+            on_arrival_destinations = all
+        }		
+		ai_chance = { base = 50 } #Sometimes he will head northwards to An-balkumagan and Bellakar!		
+	}
+
+	option = { # I Hope to explore the world, find a new home, and get away from the city life!
+		name = lotr_intro_events.7518.c
+		custom_tooltip = lotr_intro_events.7518.c.tt
+		domicile ?= { change_provisions = medium_provisions_gain }
+		domicile = {
+			add_domicile_building = settlement_supplies_02
+		}		
+		ai_chance = { base = 0 } #player only so we don't random adunai somewhere
+	}
+}
+
 ########################
 #    Mumakan & Shayn   #
 ########################
