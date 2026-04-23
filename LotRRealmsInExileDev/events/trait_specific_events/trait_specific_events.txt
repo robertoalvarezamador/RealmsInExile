@@ -44,6 +44,7 @@
 #AI event to assign traits
 trait_specific.0001 = {
 	hidden = yes
+	orphan = yes
 
 	weight_multiplier = {
 		base = 1
@@ -69,17 +70,11 @@ trait_specific.0001 = {
 			#Depressed
 			6 = {
 				trigger = { NOT = { has_trait = depressed } }
-				ai_value_modifier = {
-					ai_energy = -0.5
-				}
 				add_trait = depressed_1
 			}
 			#Drunkard
 			10 = {
-				trigger = { 
-					NOT = { has_trait = drunkard }
-					can_be_drunkard = yes
-				}
+				trigger = { NOT = { has_trait = drunkard } }
 				modifier = {
 					add = 2
 					has_trait = lifestyle_reveler
@@ -276,7 +271,8 @@ trait_specific.1001 = {
 	
 	trigger = {
 		NOT = { has_trait = lunatic }
-		NOT = { is_elf = yes }
+		NOT = { has_character_flag = had_recent_event_trait_specific_lunatic }
+		is_elf = no #LotR
 	}
 
 	weight_multiplier = {
@@ -284,6 +280,13 @@ trait_specific.1001 = {
 		modifier = { #Less likely if you already have an extreme trait
 			add = -0.75
 			has_special_content_trait = yes
+		}
+	}
+
+	immediate = {
+		add_character_flag = {
+			flag = had_recent_event_trait_specific_lunatic
+			years = 10
 		}
 	}
 
@@ -310,7 +313,8 @@ trait_specific.1002 = {
 	
 	trigger = {
 		NOT = { has_trait = lunatic }
-		NOT = { is_elf = yes }
+		NOT = { has_character_flag = had_recent_event_trait_specific_lunatic }
+		is_elf = no #LotR
 	}
 
 	weight_multiplier = {
@@ -318,6 +322,13 @@ trait_specific.1002 = {
 		modifier = { #Less likely if you already have an extreme trait
 			add = -0.75
 			has_special_content_trait = yes
+		}
+	}
+
+	immediate = {
+		add_character_flag = {
+			flag = had_recent_event_trait_specific_lunatic
+			years = 10
 		}
 	}
 
@@ -344,7 +355,7 @@ trait_specific.1010 = {
 	
 	trigger = {
 		NOT = { has_trait = lunatic }
-		NOT = { is_elf = yes }
+		is_elf = no #LotR
 	}
 
 	immediate = {
@@ -389,7 +400,8 @@ trait_specific.2001 = {
 	
 	trigger = {
 		NOT = { has_trait = possessed }
-		NOT = { is_elf = yes }
+		NOT = { has_character_flag = had_recent_event_trait_specific_possessed }
+		is_elf = no #LotR
 	}
 
 	weight_multiplier = {
@@ -397,6 +409,13 @@ trait_specific.2001 = {
 		modifier = { #Less likely if you already have an extreme trait
 			add = -0.75
 			has_special_content_trait = yes
+		}
+	}
+
+	immediate = {
+		add_character_flag = {
+			flag = had_recent_event_trait_specific_possessed
+			years = 10
 		}
 	}
 
@@ -424,7 +443,7 @@ trait_specific.2002 = {
 	
 	trigger = {
 		NOT = { has_trait = possessed }
-		NOT = { is_elf = yes }
+		is_elf = no #LotR
 	}
 
 	immediate = {
@@ -467,16 +486,21 @@ trait_specific.3001 = {
 	
 	trigger = {
 		NOT = { has_trait = depressed }
+		NOT = { has_character_flag = had_recent_event_trait_specific_depressed }
 	}
 
 	weight_multiplier = {
-		base = 1.25
+		base = 1
 		modifier = { #Less likely if you already have an extreme trait
 			add = -0.75
 			has_special_content_trait = yes
 		}
-		ai_value_modifier = {
-			ai_energy = -0.5
+	}
+
+	immediate = {
+		add_character_flag = {
+			flag = had_recent_event_trait_specific_depressed
+			years = 10
 		}
 	}
 
@@ -706,7 +730,7 @@ trait_specific.4001 = {
 	}
 
 	weight_multiplier = {
-		base = 0.70
+		base = 1
 		modifier = { #Less likely if you already have an "extreme" trait
 			add = -0.5
 			has_special_content_trait = yes
@@ -910,6 +934,7 @@ trait_specific.5002 = {
 #You are put in an extreme situation
 #by Linnéa Thimrén
 trait_specific.5003 = {
+	orphan = yes
 	type = character_event
 	title = trait_specific.5003.t
 	desc = trait_specific.5003.desc
@@ -1224,7 +1249,6 @@ trait_specific.7001 = {
 
 	option = {
 		name = trait_specific.7001.a
-		trigger = { can_be_drunkard = yes }
 		add_trait = drunkard
 	}
 
@@ -1619,7 +1643,7 @@ trait_specific.8501 = {
 		random_courtier_or_guest = {
 			limit = {
 				is_available_ai_adult = yes
-				cannot_be_killed = no
+				cannot_be_killed = no #LotR
 				NOT = {
 					has_trait = lisping
 					has_trait = compassionate
@@ -1742,10 +1766,10 @@ trait_specific.8501 = {
 				}
 				can_start_scheme = {
 					target_character = scope:mean_courtier
-				type = seduce
-			}
-			NOT = { is_elf = yes }
-			scope:mean_courtier = { NOT = { is_elf = yes }}
+					type = seduce
+				}
+			is_elf = no #LotR
+			scope:mean_courtier = { is_elf = no } #LotR
 		}
 		trait = lustful
 
