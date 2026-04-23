@@ -4748,7 +4748,18 @@ d_druadan_forest = { # Taur Drúadan
 c_dru_bhuta = { #Drû Bhûta
     3901.7.3 = {
         holder = lineoderdrighu1 #Mo_o_rghu
-		change_development_level = 6 		
+		change_development_level = 6 	
+		effect = {
+			holder ?= {
+				if = {
+					limit = {
+						is_independent_ruler = no
+					}
+					vassal_contract_set_obligation_level = { type = title_revocation_rights level = 1 }
+					vassal_contract_set_obligation_level = { type = religious_rights level = 1 }
+				}
+			}
+		}	
     }
     3911.7.3 = {
 		liege = d_doranorien

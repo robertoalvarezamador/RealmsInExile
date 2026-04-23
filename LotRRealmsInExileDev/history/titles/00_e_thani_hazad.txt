@@ -5021,6 +5021,14 @@ d_mispir = {
 	3770.1.1 = {
 		holder = linemispir1
 		government = oligarchy_government	
+		effect = {
+			holder ?= {
+				start_tributary = {
+					contract_group = tributary_protectorate
+					suzerain = title:d_balan_lai_leader.holder
+				}
+			}
+        }
 	}
 	3902.8.21 = {
 		holder = linemispir2
