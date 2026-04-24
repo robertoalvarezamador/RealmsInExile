@@ -1,6 +1,7 @@
 ﻿
 scribe_travel_option_character = {
 	age = { 25 30 }
+	dynasty = none
 	gender_female_chance = 50
 	
 	trait = devoted
@@ -501,6 +502,53 @@ court_tutor_court_position_template = {
 	
 	random_traits_list = {
 		count = 2
+		just = {}
+		chaste = {}
+		content = {}
+		humble = {}
+	}
+	
+	after_creation = {
+		if = { #LotR
+			limit = { is_wastelands = yes }
+			lotr_character_template_wilderness_effect = yes
+		}
+		lotr_character_template_age_traits_effect = { #LOTR trait/lifespan fixes
+			MAX = middle_age
+			MIN = young_age
+		}
+	}
+}
+
+court_guru_court_position_template = {
+	age = { 40 55 }
+	gender_female_chance = root_faith_dominant_gender_female_chance
+	
+	dynasty = none
+	
+	random_traits = no
+	
+	random_traits_list = {
+		count = 1
+		education_learning_3 = {}
+		education_learning_4 = {}
+		education_learning_5 = {}
+	}
+	trait = patient
+	trait = calm
+	trait = devoted
+	trait = lifestyle_mystic
+	
+	learning = { 8 14 }
+	
+	random_traits_list = {
+		count = { 0 1 }
+		scholar = {}
+		theologian = {}
+	}
+	
+	random_traits_list = {
+		count = 1
 		just = {}
 		chaste = {}
 		content = {}

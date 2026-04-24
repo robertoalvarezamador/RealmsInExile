@@ -53,7 +53,7 @@ namespace = health
 #Recover from being Wounded
 health.0001 = {
 	hidden = yes
-	
+
 	trigger = {
 		has_trait = wounded_1
 	}
@@ -142,7 +142,7 @@ health.0002 = {
 		character = root
 		animation = sick
 	}
-	
+
 	trigger = {
 		has_trait = wounded_2
 	}
@@ -268,7 +268,7 @@ health.0004 = {
 		character = root
 		animation = sick
 	}
-	
+
 	trigger = {
 		has_character_modifier = infected_wound_modifier
 		NOT = { is_in_prison_type = dungeon } #Special dungeon event for this.
@@ -511,7 +511,7 @@ health.0104 = {
 		}
 		animation = idle
 	}
-	
+
 	immediate = {
 		play_music_cue = "mx_cue_illness"
 		save_scope_as = sick_character
@@ -681,7 +681,7 @@ health.0202 = {
 		}
 		animation = idle
 	}
-	
+
 	trigger = {
 		has_trait_rank = {
 			trait = wounded
@@ -786,7 +786,7 @@ health.0202 = {
 		ai_chance = { base = 0 }
 	}
 
-	
+
 }
 
 #Gangrene! Event or notification?
@@ -833,7 +833,7 @@ health.0204 = {
 			desc = health.0204.court_physician.desc
 		}
 	}
-	
+
 	theme = healthcare
 	override_background = {
 		trigger = { is_travelling = yes }
@@ -855,7 +855,7 @@ health.0204 = {
 		}
 		animation = idle
 	}
-	
+
 	trigger = {
 		has_trait_rank = {
 			trait = wounded
@@ -907,7 +907,7 @@ health.0204 = {
 		find_court_physician_effect = yes
 		ai_chance = { base = 5 }
 	}
-	
+
 	#OK
 	option = {
 		trigger = {
@@ -959,7 +959,7 @@ health.0204 = {
 		ai_chance = { base = 0 }
 	}
 
-	
+
 }
 
 
@@ -1070,7 +1070,7 @@ health.1001 = {
 	trigger = {
 		can_contract_disease_trigger = { DISEASE = ill }
 	}
-	
+
 	weight_multiplier = {
 		base = 1
 
@@ -1164,7 +1164,7 @@ health.1001 = {
 			}
 			text = pilgrimage.0041.b
 		}
-		flavor = health.travel.option.home.flavor 
+		flavor = health.travel.option.home.flavor
 		trigger = {
 			is_travelling = yes
 			current_travel_plan = {
@@ -1179,7 +1179,7 @@ health.1001 = {
 		}
 		#Go back home, damnit
 		if = {
-			limit = { 
+			limit = {
 				involved_activity ?= { has_activity_type = activity_pilgrimage }
 			}
 			#Removed in the on_travel_plan_complete on_action
@@ -1286,7 +1286,7 @@ health.1001 = {
 		}
 		ai_chance = { base = 0 }
 	}
-	
+
 }
 
 
@@ -1312,7 +1312,7 @@ health.1002 = {
 			desc = health.1002.court_physician.desc
 		}
 	}
-	
+
 	theme = healthcare
 	override_background = {
 		trigger = { is_travelling = yes }
@@ -1362,8 +1362,7 @@ health.1002 = {
 			factor = 35
 		}
 		modifier = {
-			#is_adult = no
-			is_lotr_adult = no
+			is_adult = no
 			factor = 2
 		}
 		modifier = {
@@ -1388,7 +1387,7 @@ health.1002 = {
 		trigger = {
 			NOT = { exists = scope:physician }
 			is_playable_character = yes
-			is_travelling = no 
+			is_travelling = no
 		}
 		name = health.3101.e
 		find_court_physician_effect = yes
@@ -1412,7 +1411,7 @@ health.1002 = {
 			is_travelling = yes
 			current_travel_plan ={
 				travel_plan_owner = root
-				can_cancel = yes 
+				can_cancel = yes
 			}
 			involved_activity ?= {
 				NOR = {
@@ -1453,7 +1452,7 @@ health.1002 = {
 		risky_disease_treatment_effect = { PATIENT = root TREATMENT_PICKER = root }
 		ai_chance = { base = 1 }
 	}
-	
+
 	#Mystic treatment
 	option = {
 		trigger = {
@@ -1526,7 +1525,7 @@ health.1003 = {
 			}
 			desc = health.1003.desc
 		}
-		
+
 		triggered_desc = {
 			trigger = {
 				court_physician_available_trigger = yes
@@ -1606,11 +1605,11 @@ health.1003 = {
 		modifier = {
 			has_trait = temperate
 			factor = 0.8
-		}		
+		}
 		modifier = {
 			has_character_modifier = obese_modifier
 			factor = 1.5
-		}	
+		}
 		modifier = {
 			any_parent = {
 				has_trait = gout_ridden
@@ -1645,7 +1644,7 @@ health.1003 = {
 				amenity_level = { target = court_food_quality value = 5 }
 			}
 			factor = 1.5
-		}	
+		}
 	}
 
 	immediate = {
@@ -1683,7 +1682,7 @@ health.1003 = {
 			is_travelling = yes
 			current_travel_plan ={
 				travel_plan_owner = root
-				can_cancel = yes 
+				can_cancel = yes
 			}
 			involved_activity ?= {
 				NOR = {
@@ -1724,7 +1723,7 @@ health.1003 = {
 		risky_disease_treatment_effect = { PATIENT = root TREATMENT_PICKER = root }
 		ai_chance = { base = 1 }
 	}
-	
+
 	#Mystic treatment
 	option = {
 		trigger = {
@@ -1868,7 +1867,7 @@ health.1004 = {
 			is_travelling = yes
 			current_travel_plan ={
 				travel_plan_owner = root
-				can_cancel = yes 
+				can_cancel = yes
 			}
 			involved_activity ?= {
 				NOR = {
@@ -1909,7 +1908,7 @@ health.1004 = {
 		risky_disease_treatment_effect = { PATIENT = root TREATMENT_PICKER = root }
 		ai_chance = { base = 1 }
 	}
-	
+
 	#Mystic treatment
 	option = {
 		trigger = {
@@ -1976,7 +1975,7 @@ health.1005 = {
 			desc = health.1005.court_physician.desc
 		}
 	}
-	
+
 	theme = healthcare
 	override_background = {
 		trigger = { is_travelling = yes }
@@ -2072,7 +2071,7 @@ health.1005 = {
 			is_travelling = yes
 			current_travel_plan ={
 				travel_plan_owner = root
-				can_cancel = yes 
+				can_cancel = yes
 			}
 			involved_activity ?= {
 				NOR = {
@@ -2113,7 +2112,7 @@ health.1005 = {
 		risky_disease_treatment_effect = { PATIENT = root TREATMENT_PICKER = root }
 		ai_chance = { base = 1 }
 	}
-	
+
 	#Mystic treatment
 	option = {
 		trigger = {
@@ -2180,7 +2179,7 @@ health.1006 = {
 			desc = health.1006.court_physician.desc
 		}
 	}
-	
+
 	theme = healthcare
 	override_background = {
 		trigger = { is_travelling = yes }
@@ -2276,7 +2275,7 @@ health.1006 = {
 			is_travelling = yes
 			current_travel_plan ={
 				travel_plan_owner = root
-				can_cancel = yes 
+				can_cancel = yes
 			}
 			involved_activity ?= {
 				NOR = {
@@ -2317,7 +2316,7 @@ health.1006 = {
 		risky_disease_treatment_effect = { PATIENT = root TREATMENT_PICKER = root }
 		ai_chance = { base = 1 }
 	}
-	
+
 	#Mystic treatment
 	option = {
 		trigger = {
@@ -2448,7 +2447,7 @@ health.1007 = {
 		}
 		modifier = { #Increasingly common after 55
 			is_male = yes
-			health_age_equivalent >= 55 #Males have a higher risk later in life
+			health_age_equivalent > 55 #Males have a higher risk later in life
 			factor = 3
 		}
 		modifier = { #Increasingly common after 55
@@ -2462,6 +2461,29 @@ health.1007 = {
 		}
 		modifier = { #Increasingly common after 70
 			health_age_equivalent >= 70
+			factor = 2
+		}
+		modifier = { #More common if you have an elder trait
+			health_age_equivalent >= 45
+			any_character_trait = {
+				has_trait_flag = age_related_ailment
+			}
+			factor = 3
+		}
+		modifier = { #Parent had cancer
+			health_age_equivalent >= 45
+			any_parent = {
+				even_if_dead = yes
+				has_trait = cancer
+			}
+			factor = 3
+		}
+		modifier = { #Grandparent had cancer
+			health_age_equivalent >= 45
+			any_grandparent = {
+				even_if_dead = yes
+				has_trait = cancer
+			}
 			factor = 2
 		}
 	}
@@ -2478,7 +2500,7 @@ health.1007 = {
 		trigger = {
 			NOT = { exists = scope:physician }
 			is_playable_character = yes
-			is_travelling = no 
+			is_travelling = no
 		}
 		name = health.3101.e
 		find_court_physician_effect = yes
@@ -2502,7 +2524,7 @@ health.1007 = {
 			is_travelling = yes
 			current_travel_plan ={
 				travel_plan_owner = root
-				can_cancel = yes 
+				can_cancel = yes
 			}
 			involved_activity ?= {
 				NOR = {
@@ -2543,7 +2565,7 @@ health.1007 = {
 		risky_disease_treatment_effect = { PATIENT = root TREATMENT_PICKER = root }
 		ai_chance = { base = 1 }
 	}
-	
+
 	#Mystic treatment
 	option = {
 		trigger = {
@@ -2692,7 +2714,7 @@ health.1008 = {
 			is_travelling = yes
 			current_travel_plan ={
 				travel_plan_owner = root
-				can_cancel = yes 
+				can_cancel = yes
 			}
 			involved_activity ?= {
 				NOR = {
@@ -2851,7 +2873,7 @@ health.1012 = {
 			is_travelling = yes
 			current_travel_plan ={
 				travel_plan_owner = root
-				can_cancel = yes 
+				can_cancel = yes
 			}
 			involved_activity ?= {
 				NOR = {
@@ -2880,7 +2902,7 @@ health.1012 = {
 
 #"Lover's pox" progresses to Great Pox
 health.1013 = {
-	type = character_event 
+	type = character_event
 	title = {
 		first_valid = {
 			triggered_desc = {
@@ -2900,7 +2922,7 @@ health.1013 = {
 			desc = health.1013.court_physician.desc
 		}
 	}
-	
+
 	theme = healthcare
 	override_background = {
 		trigger = { is_travelling = yes }
@@ -2937,7 +2959,7 @@ health.1013 = {
 		trigger = { is_travelling = yes }
 		reference = terrain_travel
 	}
-	
+
 	trigger = {
 		can_contract_disease_trigger = { DISEASE = great_pox }
 		has_trait = early_great_pox
@@ -2993,7 +3015,7 @@ health.1013 = {
 			is_travelling = yes
 			current_travel_plan ={
 				travel_plan_owner = root
-				can_cancel = yes 
+				can_cancel = yes
 			}
 			involved_activity ?= {
 				NOR = {
@@ -3034,7 +3056,7 @@ health.1013 = {
 		risky_disease_treatment_effect = { PATIENT = root TREATMENT_PICKER = root }
 		ai_chance = { base = 1 }
 	}
-	
+
 	#Mystic treatment
 	option = {
 		trigger = {
@@ -3076,7 +3098,7 @@ health.1013 = {
 		}
 		ai_chance = { base = 0 }
 	}
-}	
+}
 
 
 #Great pox leads to lunacy
@@ -3089,7 +3111,7 @@ health.1014 = {
 		character = root
 		animation = paranoia
 	}
-	
+
 	trigger = {
 		has_trait = great_pox
 		NOT = { has_trait = lunatic }
@@ -3129,7 +3151,7 @@ health.1010 = {
 			desc = health.1010.end.desc
 		}
 	}
-	
+
 	theme = healthcare
 	override_background = {
 		trigger = { is_travelling = yes }
@@ -3209,7 +3231,7 @@ health.1010 = {
 		trigger = {
 			court_physician_available_trigger = no
 			is_ruler = yes
-			is_travelling = no 
+			is_travelling = no
 		}
 		name = health.3101.e
 		find_court_physician_effect = yes
@@ -3233,7 +3255,7 @@ health.1010 = {
 			is_travelling = yes
 			current_travel_plan ={
 				travel_plan_owner = root
-				can_cancel = yes 
+				can_cancel = yes
 			}
 			involved_activity ?= {
 				NOR = {
@@ -3274,7 +3296,7 @@ health.1010 = {
 		risky_disease_treatment_effect = { PATIENT = root TREATMENT_PICKER = root }
 		ai_chance = { base = 1 }
 	}
-	
+
 	#Mystic treatment
 	option = {
 		trigger = {
@@ -3385,14 +3407,6 @@ health.1011 = {
 	weight_multiplier = {
 		base = 1
 
-		# Dúnedain and orcs get ill less often.
-		modifier = { 
-			OR = { 
-				has_trait = blood_of_numenor
-				is_orc = yes
-			}
-			factor = 0.5
-		}
 		modifier = {
 			health <= fine_health
 			factor = 1.1
@@ -3402,14 +3416,13 @@ health.1011 = {
 			factor = 1.1
 		}
 		modifier = {
-			#is_adult = no
-			is_lotr_adult = no
+			is_adult = no
 			factor = 1.5
 		}
-		# modifier = {
-		# 	current_date < 1346.1.1
-		# 	factor = 0
-		# }
+		modifier = {
+			current_date < 1346.1.1
+			factor = 0
+		}
 	}
 
 	immediate = {
@@ -3424,8 +3437,8 @@ health.1011 = {
 		trigger = {
 			NOT = { exists = scope:physician }
 			is_playable_character = yes
-			is_imprisoned = no 
-			is_travelling = no 
+			is_imprisoned = no
+			is_travelling = no
 		}
 		name = health.3101.e
 		find_court_physician_effect = yes
@@ -3444,12 +3457,12 @@ health.1011 = {
 	### TRAVEL- GO HOME
 	option = {
 		name = health.travel.option.home
-		flavor = health.travel.option.home.flavor 
+		flavor = health.travel.option.home.flavor
 		trigger = {
 			is_travelling = yes
 			current_travel_plan ={
 				travel_plan_owner = root
-				can_cancel = yes 
+				can_cancel = yes
 			}
 			involved_activity ?= {
 				NOR = {
@@ -3458,7 +3471,12 @@ health.1011 = {
 				}
 			}
 		}
-		current_travel_plan = { cancel_travel_plan = yes }
+		current_travel_plan = { 
+			if = {
+				limit = { can_cancel = yes }
+				cancel_travel_plan = yes
+			}
+		}
 		ai_chance = { base = 1 }
 	}
 	###COURT PHYSICIAN OPTIONS###
@@ -3485,7 +3503,7 @@ health.1011 = {
 		risky_disease_treatment_effect = { PATIENT = root TREATMENT_PICKER = root }
 		ai_chance = { base = 1 }
 	}
-	
+
 	#Mystic treatment
 	option = {
 		trigger = {
@@ -3531,7 +3549,7 @@ health.1011 = {
 	#You're going to rot away in prison most likely
 	option = {
 		trigger = {
-			is_imprisoned = yes 
+			is_imprisoned = yes
 		}
 		name = health.3101.f
 	}
@@ -3570,7 +3588,7 @@ health.1015 = {
 	}
 	right_portrait = {
 		trigger = {
-			NOT = { root = scope:physician }
+			root != scope:physician
 			trigger_if = {
 				limit = { is_travelling = yes }
 				current_travel_plan = {
@@ -3635,8 +3653,8 @@ health.1015 = {
 		trigger = {
 			NOT = { exists = scope:physician }
 			is_playable_character = yes
-			is_imprisoned = no 
-			is_travelling = no 
+			is_imprisoned = no
+			is_travelling = no
 		}
 		name = {
 			trigger = {
@@ -3687,12 +3705,12 @@ health.1015 = {
 	### TRAVEL- GO HOME
 	option = {
 		name = health.travel.option.home
-		flavor = health.travel.option.home.flavor 
+		flavor = health.travel.option.home.flavor
 		trigger = {
 			is_travelling = yes
 			current_travel_plan ={
 				travel_plan_owner = root
-				can_cancel = yes 
+				can_cancel = yes
 			}
 			involved_activity ?= {
 				NOR = {
@@ -3701,7 +3719,12 @@ health.1015 = {
 				}
 			}
 		}
-		current_travel_plan = { cancel_travel_plan = yes }
+		current_travel_plan = { 
+			if = {
+				limit = { can_cancel = yes }
+				cancel_travel_plan = yes
+			}
+		}
 		ai_chance = { base = 1 }
 	}
 	###COURT PHYSICIAN OPTIONS###
@@ -3728,7 +3751,7 @@ health.1015 = {
 		risky_disease_treatment_effect = { PATIENT = root TREATMENT_PICKER = root }
 		ai_chance = { base = 1 }
 	}
-	
+
 	#Mystic treatment
 	option = {
 		trigger = {
@@ -3774,13 +3797,13 @@ health.1015 = {
 	#You're going to rot away in prison most likely
 	option = {
 		trigger = {
-			is_imprisoned = yes 
+			is_imprisoned = yes
 		}
 		name = health.3101.f
 	}
 }
 
-#You contract dysentery 
+#You contract dysentery
 health.1016 = {
 	type = character_event
 	title = {
@@ -3813,7 +3836,7 @@ health.1016 = {
 	}
 	right_portrait = {
 		trigger = {
-			NOT = { root = scope:physician }
+			root != scope:physician
 			trigger_if = {
 				limit = { is_travelling = yes }
 				current_travel_plan = {
@@ -3878,8 +3901,8 @@ health.1016 = {
 		trigger = {
 			NOT = { exists = scope:physician }
 			is_playable_character = yes
-			is_imprisoned = no 
-			is_travelling = no 
+			is_imprisoned = no
+			is_travelling = no
 		}
 		name = {
 			trigger = {
@@ -3930,12 +3953,12 @@ health.1016 = {
 	### TRAVEL- GO HOME
 	option = {
 		name = health.travel.option.home
-		flavor = health.travel.option.home.flavor 
+		flavor = health.travel.option.home.flavor
 		trigger = {
 			is_travelling = yes
 			current_travel_plan ={
 				travel_plan_owner = root
-				can_cancel = yes 
+				can_cancel = yes
 			}
 			involved_activity ?= {
 				NOR = {
@@ -3976,7 +3999,7 @@ health.1016 = {
 		risky_disease_treatment_effect = { PATIENT = root TREATMENT_PICKER = root }
 		ai_chance = { base = 1 }
 	}
-	
+
 	#Mystic treatment
 	option = {
 		trigger = {
@@ -4022,7 +4045,7 @@ health.1016 = {
 	#You're going to rot away in prison most likely
 	option = {
 		trigger = {
-			is_imprisoned = yes 
+			is_imprisoned = yes
 		}
 		name = health.3101.f
 	}
@@ -4126,8 +4149,8 @@ health.1017 = {
 		trigger = {
 			NOT = { exists = scope:physician }
 			is_playable_character = yes
-			is_imprisoned = no 
-			is_travelling = no 
+			is_imprisoned = no
+			is_travelling = no
 		}
 		name = {
 			trigger = {
@@ -4178,12 +4201,12 @@ health.1017 = {
 	### TRAVEL- GO HOME
 	option = {
 		name = health.travel.option.home
-		flavor = health.travel.option.home.flavor 
+		flavor = health.travel.option.home.flavor
 		trigger = {
 			is_travelling = yes
 			current_travel_plan ={
 				travel_plan_owner = root
-				can_cancel = yes 
+				can_cancel = yes
 			}
 			involved_activity ?= {
 				NOR = {
@@ -4224,7 +4247,7 @@ health.1017 = {
 		risky_disease_treatment_effect = { PATIENT = root TREATMENT_PICKER = root }
 		ai_chance = { base = 1 }
 	}
-	
+
 	#Mystic treatment
 	option = {
 		trigger = {
@@ -4270,483 +4293,7 @@ health.1017 = {
 	#You're going to rot away in prison most likely
 	option = {
 		trigger = {
-			is_imprisoned = yes 
-		}
-		name = health.3101.f
-	}
-}
-
-#You contract beardless plague
-health.1098 = {
-	type = character_event
-	title = {
-		first_valid = {
-			triggered_desc = {
-				trigger = { is_travelling = yes }
-				desc = health.travel.t
-			}
-			desc = health.1016.t
-		}
-	}
-	desc = {
-		desc = health.1016.desc
-		triggered_desc = {
-			trigger = {
-				court_physician_available_trigger = yes
-				liege_picks_treatment_trigger = no
-			}
-			desc = health.1098.court_physician.desc
-		}
-	}
-	theme = healthcare
-	override_background = {
-		trigger = { is_travelling = yes }
-		reference = terrain
-	}
-	left_portrait = {
-		character = root
-		animation = sick
-	}
-	right_portrait = {
-		trigger = {
-			root != scope:physician
-			trigger_if = {
-				limit = { is_travelling = yes }
-				current_travel_plan = {
-					any_entourage_character = {
-						has_court_position = court_physician_court_position
-					}
-				}
-			}
-		}
-		character = scope:physician
-		triggered_animation = {
-			trigger = { scope:physician = { health_event_is_worried_trigger = { CHARACTER = scope:sick_character } } }
-			animation = worry
-		}
-		triggered_animation = {
-			trigger = { scope:physician = { ai_rationality >= 0 } } #Don't look rational if you're not
-			animation = personality_rational
-		}
-		animation = idle
-	}
-
-	override_background = {
-		trigger = { is_travelling = yes }
-		reference = terrain_travel
-	}
-
-	trigger = {
-		can_contract_disease_trigger = { DISEASE = beardless_plague }
-		is_dwarf = yes
-		NOT = { has_trait = dwarf_father }
-		NOT = { has_game_rule = default_ai_behavior }
-	}
-
-	weight_multiplier = {
-		base = 1
-
-		modifier = {
-			health <= fine_health
-			factor = 1.1
-		}
-		modifier = {
-			health <= poor_health
-			factor = 1.1
-		}
-		modifier = {
-			#is_adult = no
-			is_lotr_adult = no
-			factor = 1.5
-		}
-		modifier = {
-			current_date < 1346.1.1
-			factor = 0
-		}
-	}
-
-	immediate = {
-		play_music_cue = "mx_cue_illness"
-		save_court_physician_as_effect = { SCOPE_NAME = physician }
-		contract_disease_effect = { DISEASE = beardless_plague TREATMENT_EVENT = no } #Adds the trait, sends event "health.2101" about contagious disease to liege/host/imprisoner, sends event "health.2201" to those who care
-	}
-
-	###NO COURT PHYSICIAN OPTIONS###
-	#Find physician
-	option = {
-		trigger = {
-			NOT = { exists = scope:physician }
-			is_playable_character = yes
-			is_imprisoned = no 
-			is_travelling = no 
-		}
-		name = {
-			trigger = {
-				NOR = {
-					has_character_flag = seeking_epidemic_treatment
-					has_character_flag = searching_for_physician
-				}
-			}
-			text = health.3101.e
-		}
-		name = {
-			trigger = {
-				OR = {
-					has_character_flag = seeking_epidemic_treatment
-					has_character_flag = searching_for_physician
-				}
-			}
-			text = health.3101.e.already_looking
-		}
-		if = {
-			limit = {
-				NOR = {
-					has_character_flag = seeking_epidemic_treatment
-					has_character_flag = searching_for_physician
-				}
-			}
-			find_court_physician_effect = yes
-		}
-		else = {
-			custom_tooltip = health_3101_already_looking_tt
-		}
-		ai_chance = { base = 5 }
-	}
-
-	#OK
-	option = {
-		trigger = {
-			exists = scope:physician
-			liege_picks_treatment_trigger = yes
-			NOR = {
-				has_character_flag = seeking_epidemic_treatment
-				has_character_flag = searching_for_physician
-			}
-		}
-		name = health.1098.a
-		ai_chance = { base = 1 }
-	}
-	### TRAVEL- GO HOME
-	option = {
-		name = health.travel.option.home
-		flavor = health.travel.option.home.flavor 
-		trigger = {
-			is_travelling = yes
-			current_travel_plan ={
-				travel_plan_owner = root
-				can_cancel = yes 
-			}
-			involved_activity ?= {
-				NOR = {
-					has_activity_type = activity_tour
-					is_required_special_guest = root
-				}
-			}
-		}
-		current_travel_plan = { 
-			if = {
-				limit = { can_cancel = yes }
-				cancel_travel_plan = yes
-			}
-		}
-		ai_chance = { base = 1 }
-	}
-	###COURT PHYSICIAN OPTIONS###
-	#Safe treatment
-	option = {
-		trigger = {
-			exists = scope:physician
-			liege_picks_treatment_trigger = no
-			court_physician_available_when_traveling_trigger = yes
-		}
-		name = health.3101.a
-		safe_disease_treatment_effect = { PATIENT = root TREATMENT_PICKER = root }
-		ai_chance = { base = 10 }
-	}
-
-	#Risky treatment
-	option = {
-		trigger = {
-			exists = scope:physician
-			liege_picks_treatment_trigger = no
-			court_physician_available_when_traveling_trigger = yes
-		}
-		name = health.3101.b
-		risky_disease_treatment_effect = { PATIENT = root TREATMENT_PICKER = root }
-		ai_chance = { base = 1 }
-	}
-	
-	#Mystic treatment
-	option = {
-		trigger = {
-			court_physician_available_trigger = yes
-			liege_picks_treatment_trigger = no
-			scope:physician = { has_trait = lifestyle_mystic }
-		}
-		name = health.3101.c
-		mystic_disease_treatment_effect = { PATIENT = root TREATMENT_PICKER = root }
-		ai_chance = {
-			base = 0.5
-			modifier = {
-				add = -0.5
-				ai_zeal >= 0
-			}
-		}
-	}
-
-	#No treatment
-	option = {
-		name = {
-			text = {
-				first_valid = {
-					triggered_desc = {
-						trigger = { is_travelling = yes }
-						desc = health.travel.option.continue
-					}
-					desc = health.3101.d
-				}
-			}
-		}
-		if = {
-			limit = {
-				exists = scope:physician
-				liege_picks_treatment_trigger = no
-				court_physician_available_when_traveling_trigger = yes
-			}
-			no_disease_treatment_effect = yes
-		}
-		ai_chance = { base = 0 }
-	}
-
-	#You're going to rot away in prison most likely
-	option = {
-		trigger = {
-			is_imprisoned = yes 
-		}
-		name = health.3101.f
-	}
-}
-
-#You contract the Black Breath
-health.1099 = {
-	type = character_event
-	title = {
-		first_valid = {
-			triggered_desc = {
-				trigger = { is_travelling = yes }
-				desc = health.travel.t
-			}
-			desc = health.1099.t
-		}
-	}
-	desc = {
-		desc = health.1099.desc
-		triggered_desc = {
-			trigger = {
-				court_physician_available_trigger = yes
-				liege_picks_treatment_trigger = no
-			}
-			desc = health.1099.court_physician.desc
-		}
-	}
-	theme = healthcare
-	override_background = {
-		trigger = { is_travelling = yes }
-		reference = terrain
-	}
-	left_portrait = {
-		character = root
-		animation = sick
-	}
-	right_portrait = {
-		trigger = {
-			root != scope:physician
-			trigger_if = {
-				limit = { is_travelling = yes }
-				current_travel_plan = {
-					any_entourage_character = {
-						has_court_position = court_physician_court_position
-					}
-				}
-			}
-		}
-		character = scope:physician
-		triggered_animation = {
-			trigger = { scope:physician = { health_event_is_worried_trigger = { CHARACTER = scope:sick_character } } }
-			animation = worry
-		}
-		triggered_animation = {
-			trigger = { scope:physician = { ai_rationality >= 0 } } #Don't look rational if you're not
-			animation = personality_rational
-		}
-		animation = idle
-	}
-
-	override_background = {
-		trigger = { is_travelling = yes }
-		reference = terrain_travel
-	}
-
-	override_background = {
-		trigger = { is_travelling = yes }
-		reference = terrain_travel
-	}
-
-	trigger = {
-		can_contract_disease_trigger = { DISEASE = black_breath }
-	}
-
-	weight_multiplier = {
-		base = 1
-		
-		# Dúnedain and orcs get ill less often.
-		modifier = { 
-			OR = { 
-				has_trait = blood_of_numenor
-				is_orc = yes
-			}
-			factor = 0.5
-		}
-		modifier = {
-			health <= fine_health
-			factor = 1.1
-		}
-		modifier = {
-			health <= poor_health
-			factor = 1.1
-		}
-		modifier = {
-			#is_adult = no
-			is_lotr_adult = no
-			factor = 1.5
-		}
-	}
-
-	immediate = {
-		play_music_cue = "mx_cue_illness"
-		save_court_physician_as_effect = { SCOPE_NAME = physician }
-		contract_disease_effect = { DISEASE = black_breath TREATMENT_EVENT = no } #Adds the trait, sends event "health.2201" to those who care
-	}
-
-	###NO COURT PHYSICIAN OPTIONS###
-	#Find physician
-	option = {
-		trigger = {
-			NOT = { exists = scope:physician }
-			is_playable_character = yes
-			is_imprisoned = no 
-			is_travelling = no 
-		}
-		name = health.3101.e
-		find_court_physician_effect = yes
-		ai_chance = { base = 5 }
-	}
-
-	#OK
-	option = {
-		trigger = {
-			exists = scope:physician
-			liege_picks_treatment_trigger = yes
-		}
-		name = health.1099.a
-		ai_chance = { base = 1 }
-	}
-	### TRAVEL- GO HOME
-	option = {
-		name = health.travel.option.home
-		flavor = health.travel.option.home.flavor 
-		trigger = {
-			is_travelling = yes
-			current_travel_plan ={
-				travel_plan_owner = root
-				can_cancel = yes 
-			}
-			involved_activity ?= {
-				NOR = {
-					has_activity_type = activity_tour
-					is_required_special_guest = root
-				}
-			}
-		}
-		current_travel_plan = { 
-			if = {
-				limit = { can_cancel = yes }
-				cancel_travel_plan = yes
-			}
-		}
-		ai_chance = { base = 1 }
-	}
-	###COURT PHYSICIAN OPTIONS###
-	#Safe treatment
-	option = {
-		trigger = {
-			exists = scope:physician
-			liege_picks_treatment_trigger = no
-			court_physician_available_when_traveling_trigger = yes
-		}
-		name = health.3101.a
-		safe_disease_treatment_effect = { PATIENT = root TREATMENT_PICKER = root }
-		ai_chance = { base = 10 }
-	}
-
-	#Risky treatment
-	option = {
-		trigger = {
-			exists = scope:physician
-			liege_picks_treatment_trigger = no
-			court_physician_available_when_traveling_trigger = yes
-		}
-		name = health.3101.b
-		risky_disease_treatment_effect = { PATIENT = root TREATMENT_PICKER = root }
-		ai_chance = { base = 1 }
-	}
-	
-	#Mystic treatment
-	option = {
-		trigger = {
-			court_physician_available_trigger = yes
-			liege_picks_treatment_trigger = no
-			scope:physician = { has_trait = lifestyle_mystic }
-		}
-		name = health.3101.c
-		mystic_disease_treatment_effect = { PATIENT = root TREATMENT_PICKER = root }
-		ai_chance = {
-			base = 0.5
-			modifier = {
-				add = -0.5
-				ai_zeal >= 0
-			}
-		}
-	}
-
-	#No treatment
-	option = {
-		name = {
-			text = {
-				first_valid = {
-					triggered_desc = {
-						trigger = { is_travelling = yes }
-						desc = health.travel.option.continue
-					}
-					desc = health.3101.d
-				}
-			}
-		}
-		if = {
-			limit = {
-				exists = scope:physician
-				liege_picks_treatment_trigger = no
-				court_physician_available_when_traveling_trigger = yes
-			}
-			no_disease_treatment_effect = yes
-		}
-		ai_chance = { base = 0 }
-	}
-
-	#You're going to rot away in prison most likely
-	option = {
-		trigger = {
-			is_imprisoned = yes 
+			is_imprisoned = yes
 		}
 		name = health.3101.f
 	}
@@ -5045,7 +4592,7 @@ health.1110 = {
 			remove_trait_force_tooltip = smallpox
 		}
 	}
-	
+
 	after = {
 		random = {
 			chance = 10
@@ -5137,7 +4684,7 @@ health.1112 = {
 			remove_trait_force_tooltip = measles
 		}
 	}
-	
+
 	after = {
 		random = {
 			chance = 5
@@ -5273,7 +4820,7 @@ health.1116 = {
 ####################
 
 #Lover's pox contagion
-health.1200 = {	
+health.1200 = {
 	hidden = yes
 
 	trigger = {
@@ -5334,7 +4881,7 @@ health.1200 = {
 			if = {
 				limit = { #Quick
 					OR = {
-						has_trait = lustful	
+						has_trait = lustful
 						has_trait = seducer
 						has_trait = lifestyle_reveler
 					}
@@ -5357,12 +4904,12 @@ health.1200 = {
 					days = { 700 2500 }
 				}
 			}
-		}	
+		}
 	}
 }
 
 #Great Pox contagion
-health.1201 = {	
+health.1201 = {
 	hidden = yes
 
 	trigger = {
@@ -5376,8 +4923,7 @@ health.1201 = {
 		if = {
 			limit = { #Children, celibate characters, rejected_from_marriage_bed_modifier characters and characters without partners (or with sick partners) won't spread the disease
 				OR = {
-					#is_adult = no
-					is_lotr_adult = no
+					is_adult = no
 					has_trait = celibate
 					has_character_modifier = rejected_from_marriage_bed_modifier
 					NOR = {
@@ -5425,7 +4971,7 @@ health.1201 = {
 			if = {
 				limit = { #Quick
 					OR = {
-						has_trait = lustful	
+						has_trait = lustful
 						has_trait = seducer
 						has_trait = lifestyle_reveler
 					}
@@ -5448,7 +4994,7 @@ health.1201 = {
 					days = { 1000 3000 }
 				}
 			}
-		}	
+		}
 	}
 }
 
@@ -5563,7 +5109,7 @@ health.1203 = {
 			#Add everyone in the same court (ruler, prisoners, guests) and friendly scheme targets/owners to list
 			create_contagion_list_effect = { SICK_CHARACTER = root CONTAGION_COURT_OWNER = scope:contagion_court_owner }
 
-			
+
 			random_list = {
 				20 = { #Contagion successful
 					random_in_list = {
@@ -5683,7 +5229,7 @@ health.2001 = {
 		character = scope:std_partner
 		animation = shame
 	}
-	
+
 	trigger = {
 		is_playable_character = yes
 	}
@@ -5721,7 +5267,7 @@ health.2001 = {
 			trigger = { health_2001_std_from_you_trigger = yes }
 			text = health.2001.a.sick
 		}
-		
+
 		show_as_tooltip = { #Actually happens in 2003
 			if = {
 				limit = { has_relation_lover = scope:std_partner }
@@ -5741,7 +5287,7 @@ health.2001 = {
 
 		hidden_effect = {
 			scope:std_partner = {
-				trigger_event = health.2003	
+				trigger_event = health.2003
 			}
 		}
 
@@ -5758,10 +5304,10 @@ health.2001 = {
 				ai_vengefulness = medium_chance_impact_positive_ai_value #200 if positive vengefulness is "high"
 				ai_compassion = high_chance_impact_negative_ai_value #400 if negative compassion is "high"
 			}
-				opinion_modifier = {
-					opinion_target = scope:std_partner
-					multiplier = -5
-				}
+			opinion_modifier = {
+				opinion_target = scope:std_partner
+				multiplier = -5
+			}
 			modifier = {
 				has_trait = paranoid
 				add = 100
@@ -5906,7 +5452,7 @@ health.2002 = {
 			text = health.2002.a.sick
 		}
 
-		
+
 		show_as_tooltip = { #Actually happens in 2003
 			if = {
 				limit = { has_relation_lover = scope:std_partner }
@@ -5926,7 +5472,7 @@ health.2002 = {
 
 		hidden_effect = {
 			scope:std_partner = {
-				trigger_event = health.2003	
+				trigger_event = health.2003
 			}
 		}
 
@@ -6228,7 +5774,7 @@ health.2101 = {
 						is_child_of = scope:sick_character
 						is_parent_of = scope:sick_character
 						AND = {
-							exists = scope:sick_character	
+							exists = scope:sick_character
 							player_heir = scope:sick_character
 						}
 					}
@@ -6364,7 +5910,7 @@ health.2101 = {
 		risky_disease_treatment_effect = { PATIENT = scope:sick_character TREATMENT_PICKER = root }
 		ai_chance = { base = 1 }
 	}
-	
+
 	#Mystic
 	option = {
 		trigger = {
@@ -6423,12 +5969,12 @@ health.2101 = {
 			}
 			text = health.3102.e_child
 		}
-		scope:sick_character = { pick_own_disease_treatment_effect = yes }	
+		scope:sick_character = { pick_own_disease_treatment_effect = yes }
 		ai_chance = { base = 0 }
 	}
-	
+
 	#Release them
-	option = {	
+	option = {
 		trigger = {
 			scope:sick_character = {
 				is_imprisoned = yes
@@ -6439,7 +5985,7 @@ health.2101 = {
 		name = health.2101.c
 		scope:sick_character = { release_from_prison = yes }
 	}
-}		
+}
 
 #There is no longer an outbreak! (send by story)
 health.2102 = { #by Mathilda Bjarnehed
@@ -6492,7 +6038,7 @@ health.2102 = { #by Mathilda Bjarnehed
 	immediate = {
 		play_music_cue = "mx_cue_peace_ensues"
 	}
-	
+
 	option = {
 	}
 }
@@ -6757,7 +6303,7 @@ health.2201 = {
 		risky_disease_treatment_effect = { PATIENT = scope:sick_character TREATMENT_PICKER = root }
 		ai_chance = { base = 1 }
 	}
-	
+
 	#Mystic
 	option = {
 		trigger = {
@@ -6816,7 +6362,7 @@ health.2201 = {
 			}
 			text = health.3102.e_child
 		}
-		scope:sick_character = { pick_own_disease_treatment_effect = yes }	
+		scope:sick_character = { pick_own_disease_treatment_effect = yes }
 		ai_chance = { base = 0 }
 	}
 
@@ -7533,7 +7079,7 @@ health.3001 = {
 				#LOW-MEDIUM-SKILL CHARACTER
 				random_pool_character = {
 					province = root.capital_province
-					limit = { 
+					limit = {
 						health_3001_low_skill_physician_trigger = yes
 						has_trait = lifestyle_physician
 						NOT = { scope:excellent_skill_option ?= this }
@@ -7557,14 +7103,14 @@ health.3001 = {
 				#MYSTIC CHARACTER (optional, only if available in pool)
 				random_pool_character = {
 					province = root.capital_province
-					limit = { 
+					limit = {
 						health_3001_mystic_physician_trigger = yes
 						has_trait = lifestyle_physician
 						NOT = { scope:excellent_skill_option ?= this }
 						NOT = { scope:high_skill_option ?= this }
 						NOT = { scope:low_skill_option ?= this }
 					}
-					alternative_limit = { 
+					alternative_limit = {
 						health_3001_mystic_physician_trigger = yes
 						NOT = { scope:excellent_skill_option ?= this }
 						NOT = { scope:high_skill_option ?= this }
@@ -7627,7 +7173,7 @@ health.3001 = {
 					save_scope_as = low_skill_option
 				}
 			}
-			
+
 			#Backup low generation
 			if = {
 				limit = { NOT = { exists = scope:low_skill_option } }
@@ -7840,7 +7386,7 @@ health.3001 = {
 			ai_value_modifier = {
 				ai_zeal = tiny_chance_impact_negative_ai_value
 				max = 20
-			}	
+			}
 		}
 	}
 
@@ -8368,7 +7914,7 @@ health.3101 = {
 	left_portrait = {
 		character = root
 		triggered_animation = {
-			trigger = { 
+			trigger = {
 				OR = {
 					has_trait = bubonic_plague
 					has_trait = dysentery
@@ -8377,7 +7923,7 @@ health.3101 = {
 			animation = sick_stomach
 		}
 		triggered_animation = {
-			trigger = { 
+			trigger = {
 				OR = {
 					has_trait = typhus
 					has_trait = measles
@@ -8386,7 +7932,7 @@ health.3101 = {
 			animation = shiver
 		}
 		triggered_animation = {
-			trigger = { 
+			trigger = {
 				OR = {
 					has_trait = smallpox
 					has_trait = ill
@@ -8410,7 +7956,7 @@ health.3101 = {
 		}
 		animation = physician
 	}
-	
+
 	trigger = {
 		has_treatable_disease_trigger = yes
 		court_physician_available_trigger = yes
@@ -8445,7 +7991,7 @@ health.3101 = {
 		risky_disease_treatment_effect = { PATIENT = root TREATMENT_PICKER = root }
 		ai_chance = { base = 1 }
 	}
-	
+
 	#Mystic
 	option = {
 		trigger = {
@@ -8575,7 +8121,7 @@ health.3102 = {
 		}
 		animation = physician
 	}
-	
+
 	trigger = {
 		scope:sick_character = {
 			has_treatable_disease_trigger = yes
@@ -8613,7 +8159,7 @@ health.3102 = {
 		risky_disease_treatment_effect = { PATIENT = scope:sick_character TREATMENT_PICKER = root }
 		ai_chance = { base = 1 }
 	}
-	
+
 	#Mystic
 	option = {
 		trigger = {
@@ -8662,7 +8208,7 @@ health.3102 = {
 			}
 			text = health.3102.e_child
 		}
-		scope:sick_character = { pick_own_disease_treatment_effect = yes }	
+		scope:sick_character = { pick_own_disease_treatment_effect = yes }
 		ai_chance = { base = 0 }
 	}
 }
@@ -8704,7 +8250,7 @@ health.3103 = {
 			desc = health.safe_treatment.18.desc
 		}
 		desc = health.3103.end.desc
-	}	
+	}
 	theme = healthcare
 	override_background = {
 		trigger = { scope:physician ?= { is_travelling = yes } exists = scope:background_terrain_scope }
@@ -8748,13 +8294,13 @@ health.3103 = {
 		hidden_effect = {
 			if = {
 				limit = {
-                        has_global_variable = tutorial_completed
-                    }
+					has_global_variable = tutorial_completed
+				}
 				add_character_flag = force_court_positions_tutorial
 			}
 		}
 	}
-}	
+}
 
 #SAFE TREATMENT: FAILURE
 scripted_trigger health_failed_physician_fears_trigger = {
@@ -8801,7 +8347,7 @@ health.3104 = {
 			desc = health.safe_treatment.18.desc
 		}
 		desc = health.3104.end.desc
-	}	
+	}
 	theme = healthcare
 	override_background = {
 		trigger = { scope:physician ?= { is_travelling = yes } exists = scope:background_terrain_scope }
@@ -8903,13 +8449,13 @@ health.3104 = {
 		hidden_effect = {
 			if = {
 				limit = {
-                        has_global_variable = tutorial_completed
-                    }
+					has_global_variable = tutorial_completed
+				}
 				add_character_flag = force_court_positions_tutorial
 			}
 		}
 	}
-}	
+}
 
 #RISKY TREATMENT: CRITICAL SUCCESS
 scripted_trigger health_successful_physician_happy_for_trigger = {
@@ -9003,7 +8549,7 @@ health.3105 = {
 		}
 		desc = health.3105.end.desc
 	}
-	
+
 	theme = healthcare
 	override_background = {
 		trigger = { scope:physician ?= { is_travelling = yes } exists = scope:background_terrain_scope }
@@ -9047,15 +8593,15 @@ health.3105 = {
 
 	#I am healed!
 	option = {
-		name = health.3105.a	
+		name = health.3105.a
 	}
 
 	after = {
 		hidden_effect = {
 			if = {
 				limit = {
-                        has_global_variable = tutorial_completed
-                    }
+					has_global_variable = tutorial_completed
+				}
 				add_character_flag = force_court_positions_tutorial
 			}
 		}
@@ -9140,8 +8686,8 @@ health.3106 = {
 			}
 		}
 		desc = health.3106.end.desc
-	}	
-	
+	}
+
 	theme = healthcare
 	override_background = {
 		trigger = { scope:physician ?= { is_travelling = yes } exists = scope:background_terrain_scope }
@@ -9179,15 +8725,15 @@ health.3106 = {
 
 	#I feel better!
 	option = {
-		name = health.3106.a	
+		name = health.3106.a
 	}
 
 	after = {
 		hidden_effect = {
 			if = {
 				limit = {
-                        has_global_variable = tutorial_completed
-                    }
+					has_global_variable = tutorial_completed
+				}
 				add_character_flag = force_court_positions_tutorial
 			}
 		}
@@ -9278,7 +8824,7 @@ health.3107 = {
 			}
 			desc = health.3107.end.desc
 		}
-	}	
+	}
 	theme = healthcare
 	override_background = {
 		trigger = { scope:physician ?= { is_travelling = yes } exists = scope:background_terrain_scope }
@@ -9322,7 +8868,7 @@ health.3107 = {
 	#I'm dying
 	option = {
 		trigger = { has_character_flag = die_risky_treatment }
-		name = health.3107.a	
+		name = health.3107.a
 
 		#Message for close relatives, or punishment event if relative is your liege
 		inform_liege_about_disease_treatment_effect = { TREATMENT = risky OUTCOME = death }
@@ -9343,7 +8889,7 @@ health.3107 = {
 
 		chastise_physician_effect = yes
 		inform_liege_about_disease_treatment_effect = { TREATMENT = risky OUTCOME = failure } #Messages my relatives
-		
+
 		ai_chance = {
 			factor = 30
 			modifier = {
@@ -9363,7 +8909,7 @@ health.3107 = {
 
 		forgive_physician_effect = yes
 		inform_liege_about_disease_treatment_effect = { TREATMENT = risky OUTCOME = failure } #Messages my relatives
-		
+
 		ai_chance = {
 			factor = 20
 			ai_value_modifier = {
@@ -9430,8 +8976,8 @@ health.3107 = {
 		hidden_effect = {
 			if = {
 				limit = {
-                        has_global_variable = tutorial_completed
-                    }
+					has_global_variable = tutorial_completed
+				}
 				add_character_flag = force_court_positions_tutorial
 			}
 		}
@@ -9505,8 +9051,8 @@ health.3108 = {
 			}
 		}
 		desc = health.3108.end.desc
-	}	
-	
+	}
+
 	theme = healthcare
 	override_background = {
 		trigger = { scope:physician ?= { is_travelling = yes } exists = scope:background_terrain_scope }
@@ -9538,7 +9084,7 @@ health.3108 = {
 
 	#I am healed!
 	option = {
-		name = health.3108.a	
+		name = health.3108.a
 
 	}
 
@@ -9546,8 +9092,8 @@ health.3108 = {
 		hidden_effect = {
 			if = {
 				limit = {
-                        has_global_variable = tutorial_completed
-                    }
+					has_global_variable = tutorial_completed
+				}
 				add_character_flag = force_court_positions_tutorial
 			}
 		}
@@ -9618,8 +9164,8 @@ health.3109 = {
 			}
 		}
 		desc = health.3109.end.desc
-	}	
-	
+	}
+
 	theme = healthcare
 	override_background = {
 		trigger = { scope:physician ?= { is_travelling = yes } exists = scope:background_terrain_scope }
@@ -9645,7 +9191,7 @@ health.3109 = {
 
 	#I am healed!
 	option = {
-		name = health.3109.a	
+		name = health.3109.a
 
 	}
 
@@ -9653,8 +9199,8 @@ health.3109 = {
 		hidden_effect = {
 			if = {
 				limit = {
-                        has_global_variable = tutorial_completed
-                    }
+					has_global_variable = tutorial_completed
+				}
 				add_character_flag = force_court_positions_tutorial
 			}
 		}
@@ -9726,7 +9272,7 @@ health.3110 = {
 			}
 		}
 		desc = health.3110.end.desc
-	}	
+	}
 	theme = healthcare
 	override_background = {
 		trigger = { scope:physician ?= { is_travelling = yes } exists = scope:background_terrain_scope }
@@ -9764,7 +9310,7 @@ health.3110 = {
 		name = health.3107.b
 
 		chastise_physician_effect = yes
-		
+
 		ai_chance = {
 			factor = 30
 			modifier = {
@@ -9783,7 +9329,7 @@ health.3110 = {
 		name = health.3107.c
 
 		forgive_physician_effect = yes
-		
+
 		ai_chance = {
 			factor = 20
 			ai_value_modifier = {
@@ -9840,13 +9386,13 @@ health.3110 = {
 			}
 		}
 	}
-	
+
 	after = {
 		hidden_effect = {
 			if = {
 				limit = {
-                        has_global_variable = tutorial_completed
-                    }
+					has_global_variable = tutorial_completed
+				}
 				add_character_flag = force_court_positions_tutorial
 			}
 		}
@@ -9947,7 +9493,7 @@ health.3200 = {
 		}
 
 		chastise_physician_effect = yes
-		
+
 		ai_chance = {
 			factor = 30
 			modifier = {
@@ -9963,7 +9509,7 @@ health.3200 = {
 		trigger = { scope:sick_character != scope:physician }
 
 		forgive_physician_effect = yes
-		
+
 		ai_chance = {
 			factor = 20
 			ai_value_modifier = {
@@ -9973,7 +9519,7 @@ health.3200 = {
 			}
 		}
 	}
-	
+
 	#Imprison!
 	option = {
 		name = health.3107.d
@@ -10019,7 +9565,7 @@ health.3200 = {
 		}
 
 		chastise_physician_effect = yes
-		
+
 		ai_chance = { #Will be only option available if it's available
 			base = 100
 		}
@@ -10035,12 +9581,12 @@ health.3201 = {
 		first_valid = {
 			triggered_desc = {
 				trigger = {
-						scope:sick_character = {
+					scope:sick_character = {
 							var:treatment_strategy = flag:occult
 							var:treatment_strategy = flag:occult_cannibal
 							var:treatment_strategy = flag:occult_deviant
 						}
-					}
+				}
 				desc = {
 					first_valid = {
 						triggered_desc = {
@@ -10055,7 +9601,7 @@ health.3201 = {
 			}
 			desc = health.3201.questionable.desc
 		}
-	}	
+	}
 	theme = healthcare
 	override_background = {
 		trigger = { scope:sick_character ?= { is_travelling = yes } exists = scope:background_terrain_scope }
@@ -10076,7 +9622,7 @@ health.3201 = {
 		}
 		animation = shame
 	}
-	
+
 	immediate = {
 		scope:sick_character.location ?= { save_scope_as = background_terrain_scope }
 		disease_treatment_result_tooltip_effect = { TREATMENT = risky OUTCOME = failure }
@@ -10090,7 +9636,7 @@ health.3201 = {
 		}
 
 		chastise_physician_effect = yes
-		
+
 		ai_chance = {
 			factor = 30
 			modifier = {
@@ -10106,7 +9652,7 @@ health.3201 = {
 		trigger = { scope:sick_character != scope:physician }
 
 		forgive_physician_effect = yes
-		
+
 		ai_chance = {
 			factor = 20
 			ai_value_modifier = {
@@ -10116,7 +9662,7 @@ health.3201 = {
 			}
 		}
 	}
-	
+
 	#Imprison!
 	option = {
 		name = health.3107.d
@@ -10162,7 +9708,7 @@ health.3201 = {
 		}
 
 		chastise_physician_effect = yes
-		
+
 		ai_chance = { #Will be only option available if it's available
 			base = 100
 		}
@@ -10418,7 +9964,7 @@ health.4000 = {
 			}
 			text = health.3102.e_child
 		}
-		scope:sick_character = { pick_own_wound_treatment_effect = yes }	
+		scope:sick_character = { pick_own_wound_treatment_effect = yes }
 		ai_chance = { base = 0 }
 	}
 
@@ -10519,7 +10065,7 @@ health.4001 = {
 		}
 		desc = health.3101.end.desc
 	}
-	
+
 	theme = healthcare
 	override_background = {
 		trigger = { is_travelling = yes }
@@ -10755,7 +10301,7 @@ health.4002 = {
 			}
 			text = health.3102.e_child
 		}
-		scope:sick_character = { pick_own_wound_treatment_effect = yes }	
+		scope:sick_character = { pick_own_wound_treatment_effect = yes }
 		ai_chance = { base = 0 }
 	}
 }
@@ -10804,7 +10350,7 @@ health.4101 = {
 	option = {
 		name = health.4101.a
 	}
-}	
+}
 
 #safe treatment - failure!
 health.4102 = {
@@ -10827,7 +10373,7 @@ health.4102 = {
 		}
 		desc = health.4102.desc_end
 	}
-	
+
 	theme = healthcare
 	override_background = {
 		trigger = { scope:physician ?= { is_travelling = yes } exists = scope:background_terrain_scope }
@@ -10976,7 +10522,7 @@ health.4103 = {
 		}
 		desc = health.4103.end.desc
 	}
-	
+
 	theme = healthcare
 	override_background = {
 		trigger = { scope:physician ?= { is_travelling = yes } exists = scope:background_terrain_scope }
@@ -11159,7 +10705,7 @@ health.4105 = {
 	#I'm dying
 	option = {
 		trigger = { has_character_flag = die_surgery }
-		name = health.3107.a	
+		name = health.3107.a
 
 		#Message for close relatives, or punishment event if relative is your liege
 		inform_liege_about_wound_treatment_effect = { TREATMENT = risky OUTCOME = death }
@@ -11180,7 +10726,7 @@ health.4105 = {
 
 		chastise_physician_effect = yes
 		inform_liege_about_wound_treatment_effect = { TREATMENT = risky OUTCOME = failure } #Messages my relatives
-		
+
 		ai_chance = {
 			factor = 30
 			modifier = {
@@ -11200,7 +10746,7 @@ health.4105 = {
 
 		forgive_physician_effect = yes
 		inform_liege_about_wound_treatment_effect = { TREATMENT = risky OUTCOME = failure } #Messages my relatives
-		
+
 		ai_chance = {
 			factor = 20
 			ai_value_modifier = {
@@ -11277,7 +10823,7 @@ health.4105 = {
 #To increase weight more rapidly, and steadily, when taking the gain_weight_decision
 health.5004 = {
 	hidden = yes
-	
+
 	trigger = {
 		has_character_modifier = gaining_weight_modifier # Will continue to trigger until you take the decision to stop
 	}
@@ -11294,7 +10840,7 @@ health.5004 = {
 #To reduce weight more rapidly, and steadily, when taking the lose_weight_decision
 health.5005 = {
 	hidden = yes
-	
+
 	trigger = {
 		has_character_modifier = losing_weight_modifier # Will continue to trigger until you take the decision to stop
 	}
@@ -11871,12 +11417,12 @@ health.6004 = {
 		reference = corridor_day
 	}
 
-	immediate = {
-		committed_suicide_effect = yes
-	}
-
 	option = {
 		name = health.6004.a
+	}
+
+	immediate = {
+		committed_suicide_effect = yes
 	}
 }
 
@@ -11964,12 +11510,12 @@ health.6007 = {
 		animation = sick
 	}
 
-	immediate = {
-		committed_suicide_effect = yes
-	}
-
 	option = {
 		name = health.6004.a
+	}
+
+	immediate = {
+		committed_suicide_effect = yes
 	}
 }
 
@@ -12041,12 +11587,12 @@ health.6010 = {
 		animation = sick
 	}
 
-	immediate = {
-		committed_suicide_effect = yes
-	}
-
 	option = {
 		name = health.6004.a
+	}
+
+	immediate = {
+		committed_suicide_effect = yes
 	}
 }
 
@@ -12098,7 +11644,7 @@ health.6100 = {
 		character = scope:friendly_person
 		animation = personality_compassionate
 	}
-	
+
 	trigger = {
 		scope:friendly_person = {
 			is_alive = yes
@@ -12156,7 +11702,7 @@ health.6200 = {
 	theme = death
 	left_portrait = root
 	right_portrait = scope:close_person
-	
+
 	trigger = {
 		has_trait = incapable
 	}
@@ -12829,7 +12375,8 @@ health.7000 = {
 		first_valid = {
 			triggered_desc = {
 				trigger = {
-					health_age_equivalent <= 40
+					# age <= 40
+					health_age_equivalent <= 40 #LotR
 				}
 				desc = health.7000.desc_collapse
 			}
@@ -12845,16 +12392,20 @@ health.7000 = {
 	theme = physical_health
 
 	trigger = {
-		NOR = { 
+		NOR = {
 			has_trait = infirm
-			cannot_be_killed = yes
+			has_game_rule = off_elderly_health
+			has_trait_with_flag = is_immortal
+			#LotR
 			is_elf = yes
-			lotr_canon_safe_from_harm_trigger = yes
+			cannot_be_killed = yes
 		}
 		OR = {
-			health_age_equivalent >= 50
+			# age >= 45
+			health_age_equivalent >= 45 #LotR
 			AND = {
-				health_age_equivalent >= 30
+				# age >= 30
+				health_age_equivalent >= 30 #LotR
 				OR = {
 					has_trait = physique_bad
 					has_trait = spindly
@@ -12869,11 +12420,19 @@ health.7000 = {
 
 		modifier = { #Shouldn't happen randomly for healthy characters
 			health >= good_health
+			# age < 60
+			health_age_equivalent < 60 #LotR
 			factor = 0
 		}
 		modifier = {
 			health >= fine_health
+			# age < 60
+			health_age_equivalent < 60 #LotR
 			factor = 0.8
+		}
+		modifier = {
+			health < fine_health
+			factor = 2
 		}
 		modifier = {
 			health <= poor_health
@@ -12887,58 +12446,68 @@ health.7000 = {
 			has_trait = physique_bad_3
 			factor = 1.5
 		}
-		# LOTR: No children or young adults becoming infirm.
 		modifier = {
-			health_age_equivalent < 50
-			factor = 0
-		}
-		modifier = {
-			health_age_equivalent < 60
+			# age < 50
+			health_age_equivalent < 50 #LotR
 			factor = 0.7
 		}
 		modifier = {
-			health_age_equivalent > 60
+			# age > 60
+			health_age_equivalent > 60 #LotR
 			factor = 2
 		}
 		modifier = {
-			health_age_equivalent > 70
+			# age > 70
+			health_age_equivalent > 70 #LotR
 			factor = 2
 		}
 		modifier = {
-			health_age_equivalent > 80
-			factor = 2
-		}
-		modifier = {
-			health_age_equivalent > 90
+			# age > 80
+			health_age_equivalent > 80 #LotR
 			factor = 3
 		}
 		modifier = {
-			has_trait = athletic 
+			has_trait = athletic
 			factor = 0.8
 		}
 		modifier = {
-			has_trait = whole_of_body 
-			factor = 0.5
-		}
-		modifier = {
-			has_trait = physique_good_1
+			has_trait = whole_of_body
 			factor = 0.8
 		}
 		modifier = {
-			has_trait = physique_good_2
-			factor = 0.5
-		}
-		modifier = {
-			has_trait = physique_good_3
-			factor = 0.3
+			has_trait = physique_good
+			factor = 0.8
 		}
 		modifier = {
 			has_trait = cancer
 			factor = 3
 		}
+		modifier = { # More likely if you have 2+ elderly traits
+			any_character_trait = {
+				count >= 2
+				has_trait_flag = age_related_ailment
+			}
+			factor = 3
+		}
 		modifier = {
 			faith = { has_doctrine_parameter = less_likely_to_become_infirm }
 			factor = 0.5
+		}
+		modifier = {
+			culture = { has_cultural_parameter = less_likely_to_gain_elder_health_traits }
+			factor = 0.5
+		}
+		modifier = { # Less likely before developing another age-related trait
+			trigger_if = {
+				limit = {
+					has_game_rule = infirm_only_elderly_health
+				}
+				always = no
+			}
+			NOT = {
+				has_trait_with_flag = age_related_ailment
+			}
+			factor = 0.25
 		}
 	}
 
@@ -12977,13 +12546,14 @@ health.7100 = {
 		OR = {
 			has_trait = infirm
 			has_trait = incapable
+			has_trait = withering_mind
 		}
 		NOR = {
-			has_trait = depressed 
-			has_character_flag = had_event_health_7100 
+			has_trait = depressed
+			has_character_flag = had_event_health_7100
 		}
 	}
-	
+
 	weight_multiplier = {
 		base = 1
 		modifier = {
@@ -13016,6 +12586,779 @@ health.7100 = {
 		name = health.7100.a
 
 		add_trait = depressed_1
+	}
+}
+
+# Your mind starts to wither
+health.7200 = {
+	type = character_event
+	title = health.7200.t
+
+	desc = health.7200.desc
+
+	left_portrait = {
+		character = root
+		animation = delirium
+	}
+	theme = mental_health
+	
+	override_background = {
+		trigger = {
+			is_imprisoned = yes
+		}
+		reference = dungeon
+	}
+	override_background = { reference = terrain }
+	
+	override_effect_2d = { reference = fog }
+	
+	widget = { gui = event_window_widget_vfx_fog container = foreground_shader_vfx_container }
+
+	trigger = {
+		static_group_filter = {
+			group = does_not_get_withering_mind
+			match = 0.8
+		}
+		is_incapable = no
+		NOR = {
+			has_trait = withering_mind
+			has_game_rule = off_elderly_health
+			has_game_rule = infirm_only_elderly_health
+			has_trait_with_flag = is_immortal
+			#LotR
+			is_elf = yes
+			cannot_be_killed = yes
+		}
+		OR = {
+			# age >= 50
+			health_age_equivalent > 50 #LotR
+			AND = {
+				# age >= 45
+				health_age_equivalent >= 45 #LotR
+				stress_level >= 1
+			}
+			AND = {
+				# age >= 30
+				health_age_equivalent >= 30 #LotR
+				stress_level >= 2
+			}
+		}
+	}
+
+	weight_multiplier = {
+		base = 1
+
+		modifier = { #Can happen randomly for healthy characters, but very rare
+			health >= good_health
+			# age < 60
+			health_age_equivalent < 60 #LotR
+			factor = 0.1
+		}
+		modifier = {
+			health >= fine_health
+			# age < 60
+			health_age_equivalent < 60 #LotR
+			factor = 0.8
+		}
+		modifier = {
+			health < fine_health
+			factor = 2
+		}
+		modifier = {
+			health <= poor_health
+			factor = 5
+		}
+		modifier = {
+			# age < 50
+			health_age_equivalent < 50 #LotR
+			factor = 0.7
+		}
+		modifier = {
+			# age < 40
+			health_age_equivalent < 40 #LotR
+			factor = 0.5
+		}
+		modifier = {
+			# age > 60
+			health_age_equivalent > 60 #LotR
+			factor = 2
+		}
+		modifier = {
+			# age > 70
+			health_age_equivalent > 70 #LotR
+			factor = 2
+		}
+		modifier = {
+			# age > 80
+			health_age_equivalent > 80 #LotR
+			factor = 3
+		}
+		# Genetics
+		modifier = {
+			any_parent = {
+				even_if_dead = yes
+				has_trait = withering_mind
+			}
+			factor = 2
+		}
+		modifier = {
+			OR = {
+				any_grandparent = {
+					even_if_dead = yes
+					has_trait = withering_mind
+				}
+				any_great_grandparent = {
+					even_if_dead = yes
+					has_trait = withering_mind
+				}
+			}
+			factor = 1.5
+		}
+		# Social understimulation / mental stress
+		modifier = {
+			has_trait = reclusive 
+			factor = 2
+		}
+		modifier = {
+			has_trait = drunkard 
+			factor = 2
+		}
+		modifier = {
+			stress_level >= 1
+			factor = 2
+		}
+		modifier = {
+			stress_level >= 2
+			factor = 2
+		}
+		modifier = {
+			stress_level >= 3
+			factor = 3
+		}
+		modifier = {
+			is_imprisoned = yes
+			is_in_prison_type = dungeon
+			factor = 3
+		}
+		# Poor diet, in either direction
+		modifier = {
+			OR = {
+				has_character_modifier = obese_modifier
+				has_character_modifier = malnourished_modifier
+			}
+			factor = 2
+		}
+		# Social stimulation / good mental health
+		modifier = {
+			stress_level < 1
+			factor = 0.5
+		}
+		modifier = {
+			has_trait = family_first
+			factor = 0.25
+		}
+		modifier = {
+			has_trait = seducer
+			factor = 0.25
+		}
+		modifier = {
+			has_trait = lifestyle_reveler
+			factor = 0.75
+		}
+		modifier = { # Out and about
+			is_travelling = yes
+			factor = 0.75
+		}
+		modifier = { # Actively socializing
+			exists = involved_activity
+			factor = 0.75
+		}
+		modifier = {
+			culture = {
+				has_cultural_parameter = withering_mind_less_likely
+			}
+			factor = 0.5
+		}
+		modifier = {
+			culture = { has_cultural_parameter = less_likely_to_gain_elder_health_traits }
+			factor = 0.5
+		}
+		modifier = {
+			any_relation = { type = lover }
+			factor = 0.75
+		}
+		modifier = {
+			any_relation = { type = friend }
+			factor = 0.5
+		}
+		modifier = {
+			num_of_relation_lover >= 3
+			factor = 0.5
+		}
+		modifier = {
+			num_of_relation_friend >= 3
+			factor = 0.25
+		}
+		modifier = {
+			current_extra_languages >= 1
+			factor = {
+				value = 1
+				subtract = {
+					value = 0.1
+					multiply = current_extra_languages
+				}
+			}
+		}
+		modifier = {
+			num_of_relation_lover <= 0
+			num_of_relation_friend <= 0
+			factor = 1.5
+		}
+	}
+
+	option = {
+		name = health.7200.a
+
+		add_trait = withering_mind
+	}
+}
+
+# Your eyes start to cloud
+health.7300 = {
+	type = character_event
+	title = health.7300.t
+
+	desc = health.7300.desc
+
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	theme = physical_health
+	
+	override_background = {
+		trigger = {
+			is_imprisoned = yes
+		}
+		reference = dungeon
+	}
+	override_background = { reference = garden }
+	
+	widget = { gui = event_window_widget_vfx_godray container = foreground_shader_vfx_container }
+
+	trigger = {
+		static_group_filter = {
+			group = does_not_get_clouded_eyes
+			match = 0.8
+		}
+		is_incapable = no
+		# age >= 45
+		health_age_equivalent >= 45 #LotR
+		NOR = {
+			has_trait = clouded_eyes
+			has_trait = blind
+			has_game_rule = off_elderly_health
+			has_game_rule = infirm_only_elderly_health
+			has_trait_with_flag = is_immortal
+			#LotR
+			is_elf = yes
+			cannot_be_killed = yes
+		}
+	}
+
+	weight_multiplier = {
+		base = 1
+
+		modifier = { # This _can_ happen for healthy characters, it's not that bad
+			health >= good_health
+			# age < 60
+			health_age_equivalent < 60 #LotR
+			factor = 0.7
+		}
+		modifier = {
+			health >= fine_health
+			# age < 60
+			health_age_equivalent < 60 #LotR
+			factor = 0.5
+		}
+		modifier = {
+			health < fine_health
+			factor = 2
+		}
+		modifier = {
+			# age > 60
+			health_age_equivalent < 60 #LotR
+			factor = 2
+		}
+		modifier = {
+			# age > 70
+			health_age_equivalent > 70 #LotR
+			factor = 2
+		}
+		modifier = {
+			# age > 80
+			health_age_equivalent > 80 #LotR
+			factor = 3
+		}
+		# Genetics
+		modifier = {
+			any_parent = {
+				even_if_dead = yes
+				has_trait = clouded_eyes
+			}
+			factor = 1.5
+		}
+		modifier = {
+			OR = {
+				any_grandparent = {
+					even_if_dead = yes
+					has_trait = clouded_eyes
+				}
+				any_great_grandparent = {
+					even_if_dead = yes
+					has_trait = clouded_eyes
+				}
+			}
+			factor = 1.25
+		}
+		# Location
+		modifier = {
+			is_travelling = yes
+			factor = 1.25
+		}
+		modifier = {
+			culture = { has_cultural_parameter = less_likely_to_gain_elder_health_traits }
+			factor = 0.5
+		}
+		modifier = { # Glare
+			is_ruler = yes # For performance reasons we limit this as checking modifiers is expensive
+			location = {
+				OR = {
+					has_province_modifier = winter_normal_modifier
+					has_province_modifier = winter_harsh_modifier
+				}
+			}
+			factor = 1.5
+		}
+		modifier = { # Bright sunlight
+			location = {
+				OR = {
+					terrain = desert
+					terrain = desert_mountains
+				}
+			}
+			factor = 1.25
+		}
+		modifier = { # Shade
+			location = {
+				OR = {
+					terrain = jungle
+					terrain = forest
+				}
+			}
+			factor = 0.75
+		}
+		# Lifestyle
+		modifier = {
+			has_trait = drunkard
+			factor = 2
+		}
+	}
+
+	option = {
+		name = health.7300.a
+
+		add_trait = clouded_eyes
+	}
+}
+
+# Your heart starts faltering
+health.7400 = {
+	type = character_event
+	title = health.7400.t
+
+	desc = health.7400.desc
+
+	left_portrait = {
+		character = root
+		animation = poison
+	}
+	theme = physical_health
+	
+	override_background = {
+		trigger = {
+			is_imprisoned = yes
+		}
+		reference = dungeon
+	}
+
+	trigger = {
+		static_group_filter = {
+			group = does_not_get_faltering_heart
+			match = 0.8
+		}
+		is_incapable = no
+		NOR = {
+			has_trait = faltering_heart
+			has_game_rule = off_elderly_health
+			has_game_rule = infirm_only_elderly_health
+			has_trait_with_flag = is_immortal
+			#LotR
+			is_elf = yes
+			cannot_be_killed = yes
+		}
+		OR = {
+			# age >= 45
+			health_age_equivalent >= 45 #LotR
+			AND = {
+				# age >= 30
+				health_age_equivalent >= 30 #LotR
+				OR = {
+					has_trait = physique_bad
+					has_trait = spindly
+					has_trait = weak
+				}
+			}
+		}
+	}
+
+	weight_multiplier = {
+		base = 1
+
+		modifier = { #Shouldn't happen randomly for healthy characters
+			health >= good_health
+			# age < 60
+			health_age_equivalent < 60 #LotR
+			factor = 0
+		}
+		modifier = {
+			health >= fine_health
+			# age < 60
+			health_age_equivalent < 60 #LotR
+			factor = 0.8
+		}
+		modifier = {
+			health < fine_health
+			factor = 2
+		}
+		modifier = {
+			health <= poor_health
+			factor = 5
+		}
+		modifier = {
+			has_trait = physique_bad_2
+			factor = 1.2
+		}
+		modifier = {
+			has_trait = physique_bad_3
+			factor = 1.5
+		}
+		modifier = {
+			# age < 50
+			health_age_equivalent < 50 #LotR
+			factor = 0.7
+		}
+		modifier = {
+			# age > 60
+			health_age_equivalent > 60 #LotR
+			factor = 2
+		}
+		modifier = {
+			# age > 70
+			health_age_equivalent > 70 #LotR
+			factor = 2
+		}
+		modifier = {
+			# age > 80
+			health_age_equivalent > 80 #LotR
+			factor = 3
+		}
+		modifier = {
+			culture = { has_cultural_parameter = less_likely_to_gain_elder_health_traits }
+			factor = 0.5
+		}
+		# Genetics
+		modifier = {
+			any_parent = {
+				even_if_dead = yes
+				has_trait = faltering_heart
+			}
+			factor = 2
+		}
+		modifier = {
+			OR = {
+				any_grandparent = {
+					even_if_dead = yes
+					has_trait = faltering_heart
+				}
+				any_great_grandparent = {
+					even_if_dead = yes
+					has_trait = faltering_heart
+				}
+			}
+			factor = 1.5
+		}
+		modifier = {
+			is_male = yes
+			factor = 1.5
+		}
+		modifier = {
+			is_female = yes
+			fertility <= 0
+			factor = 1.25
+		}
+		# Lifestyle
+		modifier = {
+			has_trait = drunkard 
+			factor = 2
+		}
+		modifier = {
+			has_trait = hashishiyah 
+			factor = 1.25
+		}
+		modifier = {
+			has_trait = impatient 
+			factor = 1.25
+		}
+		modifier = {
+			has_trait = irritable 
+			factor = 2
+		}
+		modifier = {
+			has_trait = wrathful 
+			factor = 1.5
+		}
+		modifier = {
+			has_trait = stubborn 
+			factor = 1.5
+		}
+		modifier = {
+			stress_level >= 1
+			factor = 1.5
+		}
+		modifier = {
+			stress_level >= 2
+			factor = 1.5
+		}
+		modifier = {
+			stress_level >= 3
+			factor = 2
+		}
+		modifier = {
+			stress_level < 1
+			factor = 0.5
+		}
+		modifier = {
+			has_trait = athletic
+			factor = 0.5
+		}
+		modifier = {
+			has_trait = whole_of_body
+			factor = 0.8
+		}
+		modifier = {
+			has_trait = physique_good
+			factor = 0.8
+		}
+		modifier = {
+			has_trait = temperate
+			factor = 0.5
+		}
+		modifier = {
+			has_trait = calm
+			factor = 0.25
+		}
+		modifier = {
+			has_trait = patient
+			factor = 0.5
+		}
+		modifier = {
+			has_character_modifier = obese_modifier
+			factor = 2
+		}
+	}
+
+	option = {
+		name = health.7400.a
+
+		add_trait = faltering_heart
+	}
+}
+
+# Your bones start weakening
+health.7500 = {
+	type = character_event
+	title = health.7500.t
+
+	desc = health.7500.desc
+
+	left_portrait = {
+		character = root
+		animation = pain
+		outfit_tags = { nightgown }
+	}
+	theme = physical_health
+	
+	override_background = {
+		trigger = {
+			is_imprisoned = yes
+		}
+		reference = dungeon
+	}
+	override_background = { reference = bedchamber }
+
+	trigger = {
+		static_group_filter = {
+			group = does_not_get_fragile_bones
+			match = 0.8
+		}
+		is_incapable = no
+		# age >= 45
+		health_age_equivalent >= 45 #LotR
+		NOR = {
+			has_trait = fragile_bones
+			has_game_rule = off_elderly_health
+			has_game_rule = infirm_only_elderly_health
+			has_trait_with_flag = is_immortal
+			#LotR
+			is_elf = yes
+			cannot_be_killed = yes
+		}
+	}
+
+	weight_multiplier = {
+		base = 1
+
+		modifier = { #Shouldn't happen randomly for healthy characters
+			health >= good_health
+			# age < 60
+			health_age_equivalent < 60 #LotR
+			factor = 0
+		}
+		modifier = {
+			health >= fine_health
+			# age < 60
+			health_age_equivalent < 60 #LotR
+			factor = 0.8
+		}
+		modifier = {
+			health < fine_health
+			factor = 2
+		}
+		modifier = {
+			health <= poor_health
+			factor = 5
+		}
+		modifier = {
+			has_trait = physique_bad_2
+			factor = 1.2
+		}
+		modifier = {
+			has_trait = physique_bad_3
+			factor = 1.5
+		}
+		modifier = {
+			# age < 50
+			health_age_equivalent < 50 #LotR
+			factor = 0.7
+		}
+		modifier = {
+			# age > 60
+			health_age_equivalent > 60 #LotR
+			factor = 2
+		}
+		modifier = {
+			# age > 70
+			health_age_equivalent > 70 #LotR
+			factor = 2
+		}
+		modifier = {
+			# age > 80
+			health_age_equivalent > 80 #LotR
+			factor = 3
+		}
+		modifier = {
+			culture = { has_cultural_parameter = less_likely_to_gain_elder_health_traits }
+			factor = 0.5
+		}
+		# Genetics / unchangeable factors
+		modifier = {
+			any_parent = {
+				even_if_dead = yes
+				has_trait = fragile_bones
+			}
+			factor = 1.5
+		}
+		modifier = {
+			any_sibling = {
+				even_if_dead = yes
+				has_trait = fragile_bones
+			}
+			factor = 1.25
+		}
+		modifier = {
+			is_female = yes
+			factor = 1.5
+		}
+		modifier = {
+			has_trait = cancer
+			factor = 2
+		}
+		modifier = {
+			fertility <= 0
+			factor = 1.5
+		}
+		# Lifestyle
+		modifier = {
+			has_trait = drunkard
+			factor = 1.5
+		}
+		modifier = {
+			has_trait = hashishiyah
+			factor = 1.25
+		}
+		modifier = { # Weight-bearing excercise
+			has_trait = athletic
+			factor = 0.5
+		}
+		modifier = {
+			has_trait = whole_of_body 
+			factor = 0.8
+		}
+		modifier = {
+			has_trait = physique_good
+			factor = 0.8
+		}
+		modifier = { # Being underweight weakens bone
+			has_character_modifier = malnourished_modifier
+			factor = 3
+		}
+		modifier = { # Assume good eating habits
+			has_trait = temperate
+			factor = 0.5
+		}
+		modifier = { # Assume sedentary lifestyle
+			has_character_modifier = obese_modifier
+			factor = 1.5
+		}
+		modifier = { # Assume sedentary lifestyle
+			has_trait = reclusive
+			factor = 1.25
+		}
+		modifier = { # Assume high calcium intake
+			has_trait = gluttonous
+			factor = 0.75
+		}
+		modifier = { # Assume high calcium intake
+			has_trait = comfort_eater
+			factor = 0.75
+		}
+	}
+
+	option = {
+		name = health.7500.a
+
+		add_trait = fragile_bones
 	}
 }
 

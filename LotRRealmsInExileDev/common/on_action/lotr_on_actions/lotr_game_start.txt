@@ -657,7 +657,7 @@ lotr_on_game_start = {
 		#County Modifiers LW
 		if = { # 6820 TA
 			#Gram Modifiers
-			limit = {game_start_date = 6787.1.1 }
+			limit = { game_start_date = 6787.1.1 }
 			title:c_baruk_zigil = {
 				add_county_modifier = orc_anarchy_county_modifier
 			}
@@ -723,217 +723,16 @@ lotr_on_game_start = {
 					desc = clan_unity_historical_circumstances.desc
 				}
 			}
+			
 			## Thorin's Tomb in Erebor
 			title:c_throne_of_erebor = { add_county_modifier = thorins_tomb_modifier }
 		}
-
-		title:d_shire.holder ?= {
-			if = {
-				limit = {
-					is_independent_ruler = no
-				}
-				vassal_contract_set_obligation_level = { type = title_revocation_rights level = 1 }
-			}
-		}
-		title:c_dru_bhuta.holder ?= { ## Druedain Autonomy
-			if = {
-				limit = {
-					is_independent_ruler = no
-				}
-				vassal_contract_set_obligation_level = { type = title_revocation_rights level = 1 }
-				vassal_contract_set_obligation_level = { type = religious_rights level = 1 }
-			}
-		}
-
 
 		#################################
 		### Historical Confederations ###
 		#################################
 
-		### Logath Confederation ###
-		if = {
-			limit = {
-				game_start_date >= 6690 # Kingdom fractured into loose confederation
-				title:c_sadvar.holder.culture = culture:logath
-			}
-			title:c_sadvar.holder = {
-				create_confederation = {
-					name = CONFEDERATION_NAME_LOGATH
-				}
-				scope:new_confederation = {
-					set_variable = {
-						name = confederation_culture
-						value = culture:logath
-					}
-				}
-				every_independent_ruler = {
-					limit = {
-						is_landed = yes
-						highest_held_title_tier > tier_barony
-						highest_held_title_tier < tier_kingdom
-						culture = culture:logath
-						is_confederation_member = no
-					}
-					scope:new_confederation = {
-						add_confederation_member = prev
-					}
-				}
-			}
-		}
-
-		### Three Tigers Coalition ###
-		if = {
-			limit = {
-				game_start_date >= 6700
-				game_start_date <= 6900
-			}
-			title:c_bathiria.holder = {
-				create_confederation = {
-					name = CONFEDERATION_NAME_TIGERS
-				}
-				scope:new_confederation = {
-					set_variable = {
-						name = confederation_culture
-						value = culture:poan
-					}
-					# add_confederation_member = title:d_sadhradamrun.holder
-					add_confederation_member = title:d_nafar_poan.holder
-					add_confederation_member = title:d_zhar_daniz.holder
-				}
-			}
-		}
-
-		### Kalathun Confederation ###
-		if = {
-			limit = {
-				game_start_date >= 6700
-				game_start_date <= 6900
-			}
-			title:c_vynusal.holder = {
-				create_confederation = {
-					name = CONFEDERATION_NAME_KALATHUN
-				}
-				scope:new_confederation = {
-					set_variable = {
-						name = confederation_culture
-						value = culture:ayten
-					}
-					# add_confederation_member = title:c_rohmakhar.holder
-					add_confederation_member = title:c_phandurim.holder
-					add_confederation_member = title:c_velkarim.holder
-				}
-			}
-		}
-
-		### Estanrewas Confederation ###
-		if = {
-			limit = {
-				game_start_date >= 5345
-				game_start_date <= 5385
-			}
-			title:c_framsburg.holder = {
-				create_confederation = {
-					name = CONFEDERATION_NAME_ESTANREWAS
-				}
-				scope:new_confederation = {
-					set_variable = {
-						name = confederation_culture
-						value = culture:estarewas
-					}
-					add_confederation_member = title:c_taurau.holder
-					add_confederation_member = title:c_feorlond.holder
-					add_confederation_member = title:c_langburg.holder
-					add_confederation_member = title:c_mithlin_vale.holder
-					add_confederation_member = title:c_marsham.holder
-				}
-			}
-		}
-
-		### Lynerian League ###
-		if = {
-			limit = {
-				OR = {
-					AND = {
-						game_start_date >= 3000
-						game_start_date <= 6730 # Codyan pupet duchy
-					}
-					game_start_date >= 6824
-				}
-
-			}
-			title:c_lyneria.holder = {
-				create_confederation = {
-					name = CONFEDERATION_NAME_LYNERIA
-				}
-				scope:new_confederation = {
-					set_variable = {
-						name = confederation_culture
-						value = culture:lynerian
-					}
-					set_variable = {
-						name = lotr_can_not_elevate_confederation
-						value = yes
-					}
-					set_variable = {
-						name = lynerian_league_confederation
-						value = yes
-					}
-				}
-				every_independent_ruler = {
-					limit = {
-						is_landed = yes
-						highest_held_title_tier > tier_barony
-						highest_held_title_tier < tier_kingdom
-						culture = culture:lynerian
-						is_confederation_member = no
-						any_held_title = {
-							tier = tier_county
-							OR = {
-								kingdom = title:k_lyneria
-								any_neighboring_county = {
-									kingdom = title:k_lyneria
-								}
-							}
-						}
-					}
-					scope:new_confederation = {
-						add_confederation_member = prev
-					}
-					## Lynerian League Member Intros ##
-					if = {
-						limit = {
-							NOT = { this = character:lineofzantaka1 }
-						}
-						trigger_event = {
-							id = lyneria.0001
-							days = 1
-						}
-					}
-				}
-			}
-		}
-
-		### Bellanarûd Confederation ###
-		if = { #With Bellakars authority weakened, the tribes of the hinterlands have to organize themselves
-			limit = {
-				game_start_date >= 6955
-				game_start_date <= 7056
-			}
-			title:c_ellin.holder = {
-				create_confederation = {
-					name = CONFEDERATION_NAME_BELLANARUD
-				}
-				scope:new_confederation = {
-					set_variable = {
-						name = confederation_culture
-						value = culture:bellanarud
-					}
-					add_confederation_member = title:d_urudath.holder
-					add_confederation_member = title:c_fonir.holder
-					add_confederation_member = title:c_kes_tosith.holder
-				}
-			}
-		}
+		lotr_confederation_setup_effect = yes
 
 		# Set Important Locations for Enter Realm Events #
 		lotr_set_important_location_effect = yes

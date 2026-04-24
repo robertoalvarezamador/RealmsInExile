@@ -2204,7 +2204,11 @@ ep3_governor_yearly.3020 = {
 	}
 	left_portrait = {
 		character = scope:emperor
-		animation = acknowledging
+		# triggered_animation = { #LOTR TODO Stewards when Rod of Stewards is finished
+		# 	trigger = { religion = religion:christianity_religion }
+		# 	animation = acknowledging # anim uses crucifix scepter
+		# }
+		animation = war_over_tie
 	}
 
 	trigger = {
@@ -2232,8 +2236,8 @@ ep3_governor_yearly.3020 = {
 					NOT = {
 						root = { is_incestuous_trigger = yes }
 					}
-					trait_is_criminal_in_faith_trigger = { TRAIT = incestuous FAITH = scope:emperor_temp.faith GENDER_CHARACTER = scope:emperor_temp }
-					trait_is_criminal_in_faith_trigger = { TRAIT = incestuous FAITH = root.faith GENDER_CHARACTER = scope:emperor_temp }
+					trait_is_criminal_in_faith_trigger = { TRAIT = trait:incestuous FAITH = scope:emperor_temp.faith GENDER_CHARACTER = scope:emperor_temp }
+					trait_is_criminal_in_faith_trigger = { TRAIT = trait:incestuous FAITH = root.faith GENDER_CHARACTER = scope:emperor_temp }
 				}
 				AND = {
 					has_trait = kinslayer
@@ -2246,8 +2250,8 @@ ep3_governor_yearly.3020 = {
 					NOT = {
 						root = { has_trait = adulterer }
 					}
-					trait_is_criminal_in_faith_trigger = { TRAIT = adulterer FAITH = scope:emperor_temp.faith GENDER_CHARACTER = scope:emperor_temp }
-					trait_is_criminal_in_faith_trigger = { TRAIT = adulterer FAITH = root.faith GENDER_CHARACTER = scope:emperor_temp }
+					trait_is_criminal_in_faith_trigger = { TRAIT = trait:adulterer FAITH = scope:emperor_temp.faith GENDER_CHARACTER = scope:emperor_temp }
+					trait_is_criminal_in_faith_trigger = { TRAIT = trait:adulterer FAITH = root.faith GENDER_CHARACTER = scope:emperor_temp }
 				}
 				AND = {
 					has_trait = fornicator
@@ -2259,24 +2263,24 @@ ep3_governor_yearly.3020 = {
 							}
 						}
 					}
-					trait_is_criminal_in_faith_trigger = { TRAIT = fornicator FAITH = scope:emperor_temp.faith GENDER_CHARACTER = scope:emperor_temp }
-					trait_is_criminal_in_faith_trigger = { TRAIT = fornicator FAITH = root.faith GENDER_CHARACTER = scope:emperor_temp }
+					trait_is_criminal_in_faith_trigger = { TRAIT = trait:fornicator FAITH = scope:emperor_temp.faith GENDER_CHARACTER = scope:emperor_temp }
+					trait_is_criminal_in_faith_trigger = { TRAIT = trait:fornicator FAITH = root.faith GENDER_CHARACTER = scope:emperor_temp }
 				}
 				AND = {
 					has_trait = deviant
 					NOT = {
 						root = { is_deviant_trigger = yes }
 					}
-					trait_is_criminal_in_faith_trigger = { TRAIT = deviant FAITH = scope:emperor_temp.faith GENDER_CHARACTER = scope:emperor_temp }
-					trait_is_criminal_in_faith_trigger = { TRAIT = deviant FAITH = root.faith GENDER_CHARACTER = scope:emperor_temp }
+					trait_is_criminal_in_faith_trigger = { TRAIT = trait:deviant FAITH = scope:emperor_temp.faith GENDER_CHARACTER = scope:emperor_temp }
+					trait_is_criminal_in_faith_trigger = { TRAIT = trait:deviant FAITH = root.faith GENDER_CHARACTER = scope:emperor_temp }
 				}
 				AND = {
 					has_trait = witch
 					NOT = {
 						root = { is_witch_trigger = yes }
 					}
-					trait_is_criminal_in_faith_trigger = { TRAIT = witch FAITH = scope:emperor_temp.faith GENDER_CHARACTER = scope:emperor_temp }
-					trait_is_criminal_in_faith_trigger = { TRAIT = witch FAITH = root.faith GENDER_CHARACTER = scope:emperor_temp }
+					trait_is_criminal_in_faith_trigger = { TRAIT = trait:witch FAITH = scope:emperor_temp.faith GENDER_CHARACTER = scope:emperor_temp }
+					trait_is_criminal_in_faith_trigger = { TRAIT = trait:witch FAITH = root.faith GENDER_CHARACTER = scope:emperor_temp }
 				}
 				AND = {
 					has_trait = sodomite
@@ -2288,16 +2292,16 @@ ep3_governor_yearly.3020 = {
 							}
 						}
 					}
-					trait_is_criminal_in_faith_trigger = { TRAIT = sodomite FAITH = scope:emperor_temp.faith GENDER_CHARACTER = scope:emperor_temp }
-					trait_is_criminal_in_faith_trigger = { TRAIT = sodomite FAITH = root.faith GENDER_CHARACTER = scope:emperor_temp }
+					trait_is_criminal_in_faith_trigger = { TRAIT = trait:sodomite FAITH = scope:emperor_temp.faith GENDER_CHARACTER = scope:emperor_temp }
+					trait_is_criminal_in_faith_trigger = { TRAIT = trait:sodomite FAITH = root.faith GENDER_CHARACTER = scope:emperor_temp }
 				}
 				AND = {
 					has_trait = cannibal
 					NOT = {
 						root = { is_cannibal_trigger = yes }
 					}
-					trait_is_criminal_in_faith_trigger = { TRAIT = cannibal FAITH = scope:emperor_temp.faith GENDER_CHARACTER = scope:emperor_temp }
-					trait_is_criminal_in_faith_trigger = { TRAIT = cannibal FAITH = root.faith GENDER_CHARACTER = scope:emperor_temp }
+					trait_is_criminal_in_faith_trigger = { TRAIT = trait:cannibal FAITH = scope:emperor_temp.faith GENDER_CHARACTER = scope:emperor_temp }
+					trait_is_criminal_in_faith_trigger = { TRAIT = trait:cannibal FAITH = root.faith GENDER_CHARACTER = scope:emperor_temp }
 				}
 				AND = {
 					root.culture = {
@@ -2342,8 +2346,8 @@ ep3_governor_yearly.3020 = {
 						NOT = {
 							root = { is_incestuous_trigger = yes }
 						}
-						trait_is_criminal_in_faith_trigger = { TRAIT = incestuous FAITH = scope:emperor.faith GENDER_CHARACTER = scope:emperor }
-						trait_is_criminal_in_faith_trigger = { TRAIT = incestuous FAITH = root.faith GENDER_CHARACTER = scope:emperor }
+						trait_is_criminal_in_faith_trigger = { TRAIT = trait:incestuous FAITH = scope:emperor.faith GENDER_CHARACTER = scope:emperor }
+						trait_is_criminal_in_faith_trigger = { TRAIT = trait:incestuous FAITH = root.faith GENDER_CHARACTER = scope:emperor }
 					}
 					random_character_trait = {
 						limit = {
@@ -2376,8 +2380,8 @@ ep3_governor_yearly.3020 = {
 						NOT = {
 							root = { has_trait = adulterer }
 						}
-						trait_is_criminal_in_faith_trigger = { TRAIT = adulterer FAITH = scope:emperor.faith GENDER_CHARACTER = scope:emperor }
-						trait_is_criminal_in_faith_trigger = { TRAIT = adulterer FAITH = root.faith GENDER_CHARACTER = scope:emperor }
+						trait_is_criminal_in_faith_trigger = { TRAIT = trait:adulterer FAITH = scope:emperor.faith GENDER_CHARACTER = scope:emperor }
+						trait_is_criminal_in_faith_trigger = { TRAIT = trait:adulterer FAITH = root.faith GENDER_CHARACTER = scope:emperor }
 					}
 					random_character_trait = {
 						limit = {
@@ -2397,8 +2401,8 @@ ep3_governor_yearly.3020 = {
 								}
 							}
 						}
-						trait_is_criminal_in_faith_trigger = { TRAIT = fornicator FAITH = scope:emperor.faith GENDER_CHARACTER = scope:emperor }
-						trait_is_criminal_in_faith_trigger = { TRAIT = fornicator FAITH = root.faith GENDER_CHARACTER = scope:emperor }
+						trait_is_criminal_in_faith_trigger = { TRAIT = trait:fornicator FAITH = scope:emperor.faith GENDER_CHARACTER = scope:emperor }
+						trait_is_criminal_in_faith_trigger = { TRAIT = trait:fornicator FAITH = root.faith GENDER_CHARACTER = scope:emperor }
 					}
 					random_character_trait = {
 						limit = {
@@ -2413,8 +2417,8 @@ ep3_governor_yearly.3020 = {
 						NOT = {
 							root = { is_deviant_trigger = yes }
 						}
-						trait_is_criminal_in_faith_trigger = { TRAIT = deviant FAITH = scope:emperor.faith GENDER_CHARACTER = scope:emperor }
-						trait_is_criminal_in_faith_trigger = { TRAIT = deviant FAITH = root.faith GENDER_CHARACTER = scope:emperor }
+						trait_is_criminal_in_faith_trigger = { TRAIT = trait:deviant FAITH = scope:emperor.faith GENDER_CHARACTER = scope:emperor }
+						trait_is_criminal_in_faith_trigger = { TRAIT = trait:deviant FAITH = root.faith GENDER_CHARACTER = scope:emperor }
 					}
 					random_character_trait = {
 						limit = {
@@ -2429,8 +2433,8 @@ ep3_governor_yearly.3020 = {
 						NOT = {
 							root = { is_witch_trigger = yes }
 						}
-						trait_is_criminal_in_faith_trigger = { TRAIT = witch FAITH = scope:emperor.faith GENDER_CHARACTER = scope:emperor }
-						trait_is_criminal_in_faith_trigger = { TRAIT = witch FAITH = root.faith GENDER_CHARACTER = scope:emperor }
+						trait_is_criminal_in_faith_trigger = { TRAIT = trait:witch FAITH = scope:emperor.faith GENDER_CHARACTER = scope:emperor }
+						trait_is_criminal_in_faith_trigger = { TRAIT = trait:witch FAITH = root.faith GENDER_CHARACTER = scope:emperor }
 					}
 					random_character_trait = {
 						limit = {
@@ -2450,8 +2454,8 @@ ep3_governor_yearly.3020 = {
 								}
 							}
 						}
-						trait_is_criminal_in_faith_trigger = { TRAIT = sodomite FAITH = scope:emperor.faith GENDER_CHARACTER = scope:emperor }
-						trait_is_criminal_in_faith_trigger = { TRAIT = sodomite FAITH = root.faith GENDER_CHARACTER = scope:emperor }
+						trait_is_criminal_in_faith_trigger = { TRAIT = trait:sodomite FAITH = scope:emperor.faith GENDER_CHARACTER = scope:emperor }
+						trait_is_criminal_in_faith_trigger = { TRAIT = trait:sodomite FAITH = root.faith GENDER_CHARACTER = scope:emperor }
 					}
 					random_character_trait = {
 						limit = {
@@ -2466,8 +2470,8 @@ ep3_governor_yearly.3020 = {
 						NOT = {
 							root = { is_cannibal_trigger = yes }
 						}
-						trait_is_criminal_in_faith_trigger = { TRAIT = cannibal FAITH = scope:emperor.faith GENDER_CHARACTER = scope:emperor }
-						trait_is_criminal_in_faith_trigger = { TRAIT = cannibal FAITH = root.faith GENDER_CHARACTER = scope:emperor }
+						trait_is_criminal_in_faith_trigger = { TRAIT = trait:cannibal FAITH = scope:emperor.faith GENDER_CHARACTER = scope:emperor }
+						trait_is_criminal_in_faith_trigger = { TRAIT = trait:cannibal FAITH = root.faith GENDER_CHARACTER = scope:emperor }
 					}
 					random_character_trait = {
 						limit = {
@@ -3294,7 +3298,11 @@ ep3_governor_yearly.3040 = {
 	}
 	left_portrait = {
 		character = scope:emperor
-		animation = acknowledging
+		# triggered_animation = { #LOTR TODO Stewards when Rod of Stewards is finished
+		# 	trigger = { religion = religion:christianity_religion }
+		# 	animation = acknowledging # anim uses crucifix scepter
+		# }
+		animation = war_over_tie
 		camera = camera_event_left_forward
 	}
 	right_portrait = {
@@ -3744,11 +3752,150 @@ ep3_governor_yearly.3040 = {
 		# 		size = 1
 		# 	}
 		# }
+		# else_if = { #LotR
+		# 	limit = {
+		# 		culture = {
+		# 			has_cultural_parameter = unlock_maa_skoutatoi
+		# 		}
+		# 		capital_province = {
+		# 			NOR = {
+		# 				terrain = farmlands
+		# 				terrain = forest
+		# 				terrain = wetlands
+		# 			}
+		# 		}
+		# 	}
+		# 	create_maa_regiment = {
+		# 		type = skoutatoi
+		# 		check_can_recruit = no
+		# 		size = 1
+		# 	}
+		# }
+		# else_if = { #LotR
+		# 	limit = {
+		# 		culture = {
+		# 			has_cultural_parameter = unlock_maa_akritai
+		# 		}
+		# 		capital_province = {
+		# 			OR = {
+		# 				terrain = forest
+		# 				terrain = wetlands
+		# 			}
+		# 		}
+		# 	}
+		# 	create_maa_regiment = {
+		# 		type = akritai
+		# 		check_can_recruit = no
+		# 		size = 1
+		# 	}
+		# }
+		# else_if = { #LotR
+		# 	limit = {
+		# 		culture = {
+		# 			has_cultural_parameter = unlock_maa_ballistrai
+		# 		}
+		# 		capital_province = {
+		# 			terrain = farmlands
+		# 		}
+		# 	}
+		# 	create_maa_regiment = {
+		# 		type = ballistrai
+		# 		check_can_recruit = no
+		# 		size = 1
+		# 	}
+		# }
+		# else_if = { #LotR
+		# 	limit = {
+		# 		culture = {
+		# 			has_cultural_parameter = unlock_maa_ayrudzi
+		# 		}
+		# 	}
+		# 	create_maa_regiment = {
+		# 		type = ayrudzi
+		# 		check_can_recruit = no
+		# 		size = 1
+		# 	}
+		# }
+		# else_if = { #LotR
+		# 	limit = {
+		# 		culture = {
+		# 			has_cultural_parameter = unlock_maa_hussar
+		# 		}
+		# 	}
+		# 	create_maa_regiment = {
+		# 		type = hussar
+		# 		check_can_recruit = no
+		# 		size = 1
+		# 	}
+		# }
+		# else_if = { #LotR
+		# 	limit = {
+		# 		culture = {
+		# 			has_cultural_parameter = unlock_maa_monaspa
+		# 		}
+		# 	}
+		# 	create_maa_regiment = {
+		# 		type = monaspa
+		# 		check_can_recruit = no
+		# 		title = root.primary_title
+		# 		size = 1
+		# 	}
+		# }
 		else_if = {
 			limit = {
 				culture = {
-					has_cultural_parameter = unlock_maa_horse_archers
+					has_cultural_parameter = unlock_maa_cataphract_archers
 				}
+			}
+			create_maa_regiment = {
+				type = cataphract_archers
+				check_can_recruit = no
+				title = root.primary_title
+				size = 1
+			}
+		}
+		# else_if = { #LotR
+		# 	limit = {
+		# 		culture = {
+		# 			has_cultural_parameter = unlock_maa_mubarizun
+		# 		}
+		# 	}
+		# 	create_maa_regiment = {
+		# 		type = mubarizun
+		# 		check_can_recruit = no
+		# 		size = 1
+		# 	}
+		# }
+		# else_if = { #LotR
+		# 	limit = {
+		# 		culture = {
+		# 			has_cultural_parameter = unlock_maa_tawashi
+		# 		}
+		# 	}
+		# 	create_maa_regiment = {
+		# 		type = tawashi
+		# 		check_can_recruit = no
+		# 		size = 1
+		# 	}
+		# }
+		# else_if = { #LotR
+		# 	limit = {
+		# 		culture = {
+		# 			has_cultural_parameter = unlock_maa_conrois
+		# 		}
+		# 	}
+		# 	create_maa_regiment = {
+		# 		type = conrois
+		# 		check_can_recruit = no
+		# 		size = 1
+		# 	}
+		# }
+		else_if = {
+			limit = {
+				OR = {
+					culture = { culture_has_archer_cavalry_maa = yes }
+					has_trait = nomadic_philosophy
+				}	
 			}
 			create_maa_regiment = {
 				type = horse_archers
@@ -3756,7 +3903,7 @@ ep3_governor_yearly.3040 = {
 				size = 1
 			}
 		}
-		# else_if = {
+		# else_if = { #LotR
 		# 	limit = {
 		# 		culture = {
 		# 			has_innovation = innovation_pike_columns
@@ -3768,7 +3915,7 @@ ep3_governor_yearly.3040 = {
 		# 		size = 1
 		# 	}
 		# }
-		# else_if = {
+		# else_if = { #LotR
 		# 	limit = {
 		# 		culture = {
 		# 			has_cultural_parameter = unlock_maa_druzhina
@@ -3780,6 +3927,28 @@ ep3_governor_yearly.3040 = {
 		# 		size = 1
 		# 	}
 		# }
+		else_if = {
+			limit = {
+				mpo_can_recruit_nomad_heavy_cavalry_maa_trigger = yes
+			}
+			create_maa_regiment = {
+				type = nomad_lancers
+				check_can_recruit = no
+				title = root.primary_title
+				size = 1
+			}
+		}
+		else_if = {
+			limit = {
+				mpo_can_recruit_nomad_maa_trigger = yes
+			}
+			create_maa_regiment = {
+				type = heavy_horse_archers
+				check_can_recruit = no
+				title = root.primary_title
+				size = 2
+			}
+		}
 		else_if = {
 			limit = {
 				culture = {
@@ -3985,7 +4154,7 @@ ep3_governor_yearly.3040 = {
 		# 		size = 1
 		# 	}
 		# }
-		# else_if = {
+		# else_if = { #LotR
 		# 	limit = {
 		# 		culture = {
 		# 			has_cultural_parameter = unlock_maa_skoutatoi
@@ -4005,7 +4174,7 @@ ep3_governor_yearly.3040 = {
 		# 		size = 2
 		# 	}
 		# }
-		# else_if = {
+		# else_if = { #LotR
 		# 	limit = {
 		# 		culture = {
 		# 			has_cultural_parameter = unlock_maa_akritai
@@ -4024,7 +4193,7 @@ ep3_governor_yearly.3040 = {
 		# 		size = 2
 		# 	}
 		# }
-		# else_if = {
+		# else_if = { #LotR
 		# 	limit = {
 		# 		culture = {
 		# 			has_cultural_parameter = unlock_maa_ballistrai
@@ -4040,7 +4209,7 @@ ep3_governor_yearly.3040 = {
 		# 		size = 2
 		# 	}
 		# }
-		# else_if = {
+		# else_if = { #LotR
 		# 	limit = {
 		# 		culture = {
 		# 			has_cultural_parameter = unlock_maa_ayrudzi
@@ -4053,7 +4222,7 @@ ep3_governor_yearly.3040 = {
 		# 		size = 2
 		# 	}
 		# }
-		# else_if = {
+		# else_if = { #LotR
 		# 	limit = {
 		# 		culture = {
 		# 			has_cultural_parameter = unlock_maa_monaspa
@@ -4066,7 +4235,20 @@ ep3_governor_yearly.3040 = {
 		# 		size = 1
 		# 	}
 		# }
-		# else_if = {
+		else_if = {
+			limit = {
+				culture = {
+					has_cultural_parameter = unlock_maa_cataphract_archers
+				}
+			}
+			create_maa_regiment = {
+				type = cataphract_archers
+				check_can_recruit = no
+				title = root.primary_title
+				size = 1
+			}
+		}
+		# else_if = { #LotR
 		# 	limit = {
 		# 		culture = {
 		# 			has_cultural_parameter = unlock_maa_hussar
@@ -4079,7 +4261,7 @@ ep3_governor_yearly.3040 = {
 		# 		size = 2
 		# 	}
 		# }
-		# else_if = {
+		# else_if = { #LotR
 		# 	limit = {
 		# 		culture = {
 		# 			has_cultural_parameter = unlock_maa_mubarizun
@@ -4092,7 +4274,7 @@ ep3_governor_yearly.3040 = {
 		# 		size = 2
 		# 	}
 		# }
-		# else_if = {
+		# else_if = { #LotR
 		# 	limit = {
 		# 		culture = {
 		# 			has_cultural_parameter = unlock_maa_tawashi
@@ -4105,7 +4287,7 @@ ep3_governor_yearly.3040 = {
 		# 		size = 2
 		# 	}
 		# }
-		# else_if = {
+		# else_if = { #LotR
 		# 	limit = {
 		# 		culture = {
 		# 			has_cultural_parameter = unlock_maa_conrois
@@ -4120,8 +4302,9 @@ ep3_governor_yearly.3040 = {
 		# }
 		else_if = {
 			limit = {
-				culture = {
-					has_cultural_parameter = unlock_maa_horse_archers
+				OR = {
+					culture = { culture_has_archer_cavalry_maa = yes }
+					has_trait = nomadic_philosophy
 				}
 			}
 			create_maa_regiment = {
@@ -4131,7 +4314,7 @@ ep3_governor_yearly.3040 = {
 				size = 2
 			}
 		}
-		# else_if = {
+		# else_if = { #LotR
 		# 	limit = {
 		# 		culture = {
 		# 			has_innovation = innovation_pike_columns
@@ -4157,6 +4340,28 @@ ep3_governor_yearly.3040 = {
 		# 		size = 2
 		# 	}
 		# }
+		else_if = {
+			limit = {
+				mpo_can_recruit_nomad_heavy_cavalry_maa_trigger = yes
+			}
+			create_maa_regiment = {
+				type = nomad_lancers
+				check_can_recruit = no
+				title = root.primary_title
+				size = 1
+			}
+		}
+		else_if = {
+			limit = {
+				mpo_can_recruit_nomad_maa_trigger = yes
+			}
+			create_maa_regiment = {
+				type = heavy_horse_archers
+				check_can_recruit = no
+				title = root.primary_title
+				size = 2
+			}
+		}
 		else_if = {
 			limit = {
 				culture = {
@@ -5122,7 +5327,6 @@ ep3_governor_yearly.3050 = {
 # by Jason Cantalini				#
 # 3060	 							#
 #####################################
-
 #Admin Imperial Succession event
 ep3_governor_yearly.3060 = {
 	type = character_event
@@ -5385,15 +5589,6 @@ ep3_governor_yearly.3060 = {
 		camera = camera_event_right_forward
 	}
 	lower_right_portrait = scope:previous_holder
-	trigger = {
-		exists = scope:emperor
-		scope:emperor = {
-			is_alive = yes
-		}
-		top_liege ?= {
-			this = scope:emperor
-		}
-	}
 	immediate = {
 		play_sound_effect = "event:/DLC/EP3/SFX/Stingers/Byzantine_Flavor/ep3_mx_sting_byzantineflavor_become_emperor"
 		tgp_save_realm_ceremonial_liege_effect = yes
@@ -6815,7 +7010,6 @@ ep3_governor_yearly.3070 = {
 					limit = {
 						ep3_governor_yearly_3070_close_governor_trigger = yes
 						save_temporary_scope_as = temp_vassal
-						ep3_governor_yearly_3070_close_governor_trigger = yes
 						"scope:liege.capital_province.squared_distance(scope:temp_vassal.capital_province)" < 25000
 					}
 					save_scope_as = close_governor

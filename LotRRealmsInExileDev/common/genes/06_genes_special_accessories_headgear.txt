@@ -463,8 +463,7 @@
 				male = {
 					##dukes
 					30 = empty
-					10 = male_Circlets_Western_Small_Simple_silver
-					10 = male_headgear_secular_dde_hre_high_nobility_01				
+					20 = male_Circlets_Western_Small_Simple_silver			
 					##royalty
 					25 = male_headgear_secular_dde_hre_high_nobility_02
 					##imperial
@@ -537,10 +536,12 @@
 			dunedain_war_headgear = {
 				index = 23
 				male = {
-					1 = m_headgear_sec_fp4_western_era3_nob_03 # Hood up
+					1 = male_hoods
+					#1 = m_headgear_sec_fp4_western_era3_nob_03 # Hood up, no longer exists in vanilla
 				}
 				female = {
-					1 = f_headgear_sec_fp4_western_era3_nob_03 # Hood up
+					1 = female_hoods
+					#1 = f_headgear_sec_fp4_western_era3_nob_03 # Hood up, no longer exists in vanilla
 				}
 				boy = male
 				girl = female
@@ -4172,7 +4173,6 @@
 					1 = m_headgear_sec_fp4_western_nob_02_com
 					1 = m_headgear_sec_fp4_western_era3_com_01
 					1 = m_headgear_sec_fp4_western_era3_com_02
-					1 = m_headgear_sec_fp4_western_era3_nob_03
 					1 = m_headgear_sec_fp4_western_nob_01_lo
 					1 = m_headgear_sec_fp4_western_nob_02_lo					
 				    1 = m_headgear_sec_fp4_western_roy_01				
@@ -4182,7 +4182,6 @@
 				    1 = f_headgear_sec_fp4_western_nob_01_com
 					1 = f_headgear_sec_fp4_western_era3_com_01
 					1 = f_headgear_sec_fp4_western_era3_com_02
-					1 = f_headgear_sec_fp4_western_era3_nob_03
 					1 = f_headgear_sec_fp4_western_nob_01_lo
 					1 = f_headgear_sec_fp4_western_roy_01		
 				}
@@ -4488,6 +4487,25 @@
 				boy = male
 				girl = female
 			}
+
+			barbershop_vanilla_headgear_sp5 = {
+				index = 22
+				male = {
+					# SP5
+					1 = m_headgear_sec_sp5_byzantine_roy_01
+					1 = m_headgear_sec_sp5_western_roy_01  
+				}
+
+				female = {
+					#SP5
+					1 = f_headgear_sec_sp5_byzantine_roy_01
+					1 = f_headgear_sec_sp5_western_roy_01
+					1 = f_headgear_sec_sp5_western_roy_02
+				}
+
+				boy = male
+				girl = female
+			}
 		}
 
 		# Additive headgear are used in combination with other headgear. Usually crowns worn over veils, or crowns on helmets
@@ -4629,24 +4647,41 @@
 
 			}
 
+			ccp5_bishop_mitre = {
+				index = 10
+				male = {
+					1 = m_headgear_ccp5_western_war_nob_crest_01
+					1 = m_headgear_ccp5_western_war_nob_crest_02
+					1 = m_headgear_ccp5_western_war_nob_crestEra3_01
+					1 = m_headgear_ccp5_western_war_nob_crestEra3_02
+				}
+				female = {
+					1 = f_headgear_ccp5_western_war_nob_crest_01
+					1 = f_headgear_ccp5_western_war_nob_crest_02
+					1 = f_headgear_ccp5_western_war_nob_crestEra3_01
+					1 = f_headgear_ccp5_western_war_nob_crestEra3_02
+				}
+				boy = male
+				girl = female
+			}
+
 		}
 
-		cloak_hoods = { # Special gene used for cloaks that need to be combined with a separate hood
+		clothes_hoods = { # Special gene used for cloaks that need to be combined with a separate hood
 
-			no_cloak_hood = {
+			no_clothes_hood = {
 				index = 0
 			}
 
-			fp4_western_cloak_hoods = {
+			hoods = {
 				index = 1
 				male = {
-					# 1 = m_headgear_sec_fp4_western_era3_nob_03 # Hood specifically made to fit with the CE1 western era3 cloak, this one is pulled up on the head
-					1 = m_headgear_sec_fp4_western_era3_nob_04 # Same but pulled back, not covering the head
+					1 = male_hoods
 				}
 				female = {
-					# 1 = f_headgear_sec_fp4_western_era3_nob_03
-					1 = f_headgear_sec_fp4_western_era3_nob_04
-				}
+					1 = female_hoods
+                }
+           
 				boy = male
 				girl = female
 			}

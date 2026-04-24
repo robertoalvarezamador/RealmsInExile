@@ -5464,21 +5464,15 @@ ep2_locale_events.3002 = {
 				add_to_list = lecherous_knights
 			}
 		}
-		scope:lech1 ?= {
+		scope:lech1 = {
 			hidden_effect = {
-				if = { #LotR
-					limit = { exists = scope:lech2 }
-					had_sex_with_effect = {
-						CHARACTER = scope:lech2
-						PREGNANCY_CHANCE = 50
-					}
+				had_sex_with_effect = {
+					CHARACTER = scope:lech2
+					PREGNANCY_CHANCE = 50
 				}
-				if = { #LotR
-					limit = { exists = scope:lech3 }
-					had_sex_with_effect = {
-						CHARACTER = scope:lech3
-						PREGNANCY_CHANCE = 50
-					}
+				had_sex_with_effect = {
+					CHARACTER = scope:lech3
+					PREGNANCY_CHANCE = 50
 				}
 			}
 			random_secret = {
@@ -5487,14 +5481,11 @@ ep2_locale_events.3002 = {
 			}
 			add_character_flag = is_naked
 		}
-		scope:lech2 ?= {
+		scope:lech2 = {
 			hidden_effect = {
-				if = { #LotR
-					limit = { exists = scope:lech3 }
-					had_sex_with_effect = {
-						CHARACTER = scope:lech3
-						PREGNANCY_CHANCE = 50
-					}
+				had_sex_with_effect = {
+					CHARACTER = scope:lech3
+					PREGNANCY_CHANCE = 50
 				}
 			}
 			random_secret = {
@@ -5503,7 +5494,7 @@ ep2_locale_events.3002 = {
 			}
 			add_character_flag = is_naked
 		}
-		scope:lech3 ?= {
+		scope:lech3 = {
 			random_secret = {
 				type = secret_homosexual
 				reveal_to = root
@@ -5533,7 +5524,7 @@ ep2_locale_events.3002 = {
 			limit = {
 				trait_is_shunned_or_criminal_in_faith_trigger = {
 					FAITH = root.faith
-					TRAIT = adulterer
+					TRAIT = trait:adulterer
 					GENDER_CHARACTER = this
 				}
 			}
@@ -5638,7 +5629,7 @@ ep2_locale_events.3002 = {
 			limit = {
 				trait_is_shunned_or_criminal_in_faith_trigger = {
 					FAITH = root.faith
-					TRAIT = adulterer
+					TRAIT = trait:adulterer
 					GENDER_CHARACTER = this
 				}
 			}
@@ -8888,7 +8879,7 @@ ep2_locale_events.4521 = {
 		}
 	}
 
-	# ...on second thought, you can buy it off me
+	# ...on second thoughts, you can buy it off me
 	option = {
 		name = ep2_locale_events.4521.b
 

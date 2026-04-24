@@ -70,7 +70,7 @@ great_project_earthquake = {
 		reference = @disaster_relief_dwarf
 	}
 	illustration = {
-		reference = @disaster_relief_generic
+		reference = @disaster_relief_generic_earthquake
 	}
 
 	name = {
@@ -1119,7 +1119,7 @@ great_project_earthquake = {
 						if = {
 							limit = { 
 								faith.religious_head ?= { is_alive = yes }
-								NOT = { faith.religious_head = root }
+								faith.religious_head != root
 							}
 							faith.religious_head = {
 								add_opinion = {
@@ -2614,7 +2614,7 @@ great_project_flood = {
 						if = {
 							limit = { 
 								faith.religious_head ?= { is_alive = yes }
-								NOT = { faith.religious_head = root }
+								faith.religious_head != root
 							}
 							faith.religious_head = {
 								add_opinion = {

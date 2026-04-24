@@ -336,6 +336,7 @@ fp3_yearly.2001 = {
 scripted_effect fp3_yearly_2010_create_baker_effect = {
 	create_character = {
 		age = { young_age old_age }
+		dynasty = none
 		location = root.capital_province
 		gender_female_chance = root_faith_dominant_gender_female_chance
 		faith = root.capital_province.faith
@@ -484,11 +485,11 @@ fp3_yearly.2010 = {
 				desc = fp3_yearly.2010.a
 				first_valid = {
 					triggered_desc = {
-						trigger = { culture = { has_cultural_pillar = heritage_southern_apysaic } }
+						trigger = { culture = { has_innovation = innovation_elephantry } }
 						desc = fp3_yearly.2010.a_elephants
 					}
 					triggered_desc = {
-						trigger = { culture = { has_cultural_pillar = heritage_northern_apysaic } }
+						trigger = { culture = { has_innovation = innovation_elephantry } }
 						desc = fp3_yearly.2010.a_camels
 					}
 					desc = fp3_yearly.2010.a_horses
@@ -637,11 +638,11 @@ fp3_yearly.2011 = {
 				desc = fp3_yearly.2010.a
 				first_valid = {
 					triggered_desc = {
-						trigger = { culture = { has_innovation = innovation_mumakil_domestication } }
+						trigger = { culture = { has_innovation = innovation_elephantry } }
 						desc = fp3_yearly.2010.a_elephants
 					}
 					triggered_desc = {
-						trigger = { culture = { has_innovation = innovation_tedjin_warfare } }
+						trigger = { culture = { has_innovation = innovation_elephantry } }
 						desc = fp3_yearly.2010.a_camels
 					}
 					desc = fp3_yearly.2010.a_horses
@@ -817,6 +818,7 @@ fp3_yearly.2020 = {
 			# has_religion = religion:islam_religion
 			employs_tax_collector = yes
 			any_tax_collector = {
+				this != root
 				any_tax_collector_vassal = { this = root }
 				fp3_yearly_2020_is_valid_tax_collector = yes
 			}
@@ -842,6 +844,7 @@ fp3_yearly.2020 = {
 			}
 			random_tax_collector = {
 				limit = {
+					this != root
 					any_tax_collector_vassal = { this = root }
 					fp3_yearly_2020_is_valid_tax_collector = yes
 				}
@@ -1776,7 +1779,7 @@ fp3_yearly.2040 = {
 	cooldown = { years = 5 }
 	
 	trigger = {
-		# has_fp3_dlc_trigger = yes
+		has_fp3_dlc_trigger = yes
 		# Below triggers are similar to is_available_adult but without is_in_army
 		# is_adult = yes
 		# is_alive = yes

@@ -5,6 +5,7 @@
 #	lotr_thani_hazad.1000 - 1200 ==> Stormhost spy at Balan-lai court event chain
 #	lotr_thani_hazad.1999 - 2200 ==> Tulwangi Rebellion event chain
 #	lotr_thani_hazad.3000 - 3500 ==> Imrazôr & Arimîth event chain
+#	lotr_thani_hazad.4000 - 4200 ==> Azulzir's Travel events.
 #	lotr_thani_hazad.9000 - 9999 ==> Balan-lai mechanic events  
 #
 #
@@ -3392,7 +3393,7 @@ lotr_thani_hazad.3002 = { # Decide when to start your visit tour of the princes
 			scope:phorakon = { # Make him live just a bit longer
 				add_character_modifier = {
 					modifier = uncanny_health_lotr_modifier
-					years = 3
+					years = 2
 				}
 			}
 			title:d_alsarias.holder = {
@@ -5786,6 +5787,162 @@ lotr_thani_hazad.3035 = { # Reaction event for Seregul or his successor
 		scope:chain_participant = { trigger_event = lotr_thani_hazad.3118 }
 	}
 }
+
+####################################
+##### Azulzir's Travels events #####
+lotr_thani_hazad.4000 = { # Arrival in the haven of An-Balkumagan
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_thani_hazad.4000.t
+	desc = lotr_thani_hazad.4000.desc
+	theme = travel_learning
+	override_background = { reference = docks_adunai }
+
+	left_portrait = {
+		character = root
+		animation = writing
+		camera = camera_event_standing_with_horse_right
+	}
+
+	option = { # Continue
+		name = lotr_thani_hazad.4000.a
+		custom_tooltip = lotr_thani_hazad.4000.a.tt
+		add_prestige = minor_prestige_gain
+		trigger_event = { id = lotr_thani_hazad.4001 days = 1 }
+		ai_chance = { base = 100 }
+	}
+}
+
+lotr_thani_hazad.4001 = { # The quay and first impressions of the haven
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_thani_hazad.4001.t
+	desc = lotr_thani_hazad.4001.desc
+	theme = travel_learning
+	override_background = { reference = docks_western }
+
+	left_portrait = {
+		character = root
+		animation = personality_cynical
+	}
+
+	option = { # Continue
+		name = lotr_thani_hazad.4001.a
+		custom_tooltip = lotr_thani_hazad.4001.a.tt
+		add_prestige = minor_prestige_gain
+		trigger_event = { id = lotr_thani_hazad.4002 days = 7 }
+		ai_chance = { base = 100 }
+	}
+}
+
+lotr_thani_hazad.4002 = { # 3 options Arrival in Zadan An Adun, continue to Korlea? or perhaps further afield? or stay
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_thani_hazad.4002.t
+	desc = lotr_thani_hazad.4002.desc
+	theme = travel_learning
+	override_background = { reference = ep3_city_gate }
+
+	left_portrait = {
+		character = root
+		animation = frontend_center_idle
+	}
+
+	option = { # Continue on to Korlea
+		name = lotr_thani_hazad.4002.a
+		custom_tooltip = lotr_thani_hazad.4002.a.tt
+		domicile ?= { change_provisions = 1000 }
+		add_prestige = minor_prestige_gain
+		start_travel_plan = {
+			destination = title:c_korlea.title_province
+            #on_arrival_event = lotr_thani_hazad.4001
+            return_trip = no
+            players_use_planner = no
+			travel_with_domicile = yes
+            on_arrival_destinations = all
+        }	
+		ai_chance = { base = 40 }
+	}
+
+	option = { # Press on as far as you can
+		name = lotr_thani_hazad.4002.b 
+		custom_tooltip = lotr_thani_hazad.4002.b.tt
+		domicile ?= { change_provisions = 1000 }
+		add_prestige = medium_prestige_gain
+		start_travel_plan = { #spin the wheel eventualy
+			destination = title:c_urezayan.title_province
+            #on_arrival_event = lotr_thani_hazad.4001
+            return_trip = no
+            players_use_planner = no
+			travel_with_domicile = yes
+            on_arrival_destinations = all
+        }	
+		ai_chance = { base = 35 }
+	}
+
+	option = { # Stay in Zadan An-Adun
+		name = lotr_thani_hazad.4002.c
+		custom_tooltip = lotr_thani_hazad.4002.c.tt
+		add_gold = 50
+		add_prestige = minor_prestige_gain
+		ai_chance = { base = 25 }
+	}
+}
+
+lotr_thani_hazad.4010 = { # 3 options Arrival at Arpel, continue to Mag and Tumag, as far east as we can go or stay
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_thani_hazad.4010.t
+	desc = lotr_thani_hazad.4010.desc
+	theme = travel_learning
+	override_background = { reference = docks_adunai }
+
+	left_portrait = {
+		character = root
+		animation = throne_room_writer
+	}
+
+	option = { # Continue on to Mag
+		name = lotr_thani_hazad.4010.a
+		custom_tooltip = lotr_thani_hazad.4010.a.tt
+		domicile ?= { change_provisions = 2600 }
+		add_prestige = minor_prestige_gain
+		start_travel_plan = {
+			destination = title:c_ayahopa.title_province
+            #on_arrival_event = lotr_thani_hazad.4010
+            return_trip = no
+            players_use_planner = no
+			travel_with_domicile = yes
+            on_arrival_destinations = all
+        }	
+		ai_chance = { base = 40 }
+	}
+
+	option = { # Press on as far as you can
+		name = lotr_thani_hazad.4010.b
+		custom_tooltip = lotr_thani_hazad.4010.b.tt
+		domicile ?= { change_provisions = 2600 }
+		add_prestige = medium_prestige_gain
+		start_travel_plan = { #spin the wheel eventualy 
+			destination = title:c_ardinak.title_province # specifically landing here can and will allow you to turn evil and do sorcery maybe perhapse 
+            #on_arrival_event = lotr_thani_hazad.4010
+            return_trip = no
+            players_use_planner = no
+			travel_with_domicile = yes
+            on_arrival_destinations = all
+        }	
+		ai_chance = { base = 35 }
+	}
+
+	option = { # Stay in Arpel
+		name = lotr_thani_hazad.4010.c
+		custom_tooltip = lotr_thani_hazad.4010.c.tt
+		add_gold = 50
+		add_prestige = minor_prestige_gain
+		ai_chance = { base = 25 }
+	}
+}
+
 
 #####################################
 ##### Balan-lai mechanic events #####

@@ -331,18 +331,18 @@ religious_decision.0002 = {
 							}
 							trigger = {
 								NAND = {
-										has_trait = shrewd
-										has_trait_rank = {
-											trait = intellect_bad
-											rank > 0
-										}
-										has_trait = strong
-										has_trait_rank = {
-											trait = physique_bad
-											rank > 0
-										}
+									has_trait = shrewd
+									has_trait_rank = {
+										trait = intellect_bad
+										rank > 0
+									}
+									has_trait = strong
+									has_trait_rank = {
+										trait = physique_bad
+										rank > 0
 									}
 								}
+							}
 							random_list = {
 								50 = {
 									trigger = {
@@ -545,18 +545,18 @@ religious_decision.0002 = {
 							}
 							trigger = {
 								NAND = {
-										has_trait = shrewd
-										has_trait_rank = {
-											trait = intellect_bad
-											rank > 0
-										}
-										has_trait = strong
-										has_trait_rank = {
-											trait = physique_bad
-											rank > 0
-										}
+									has_trait = shrewd
+									has_trait_rank = {
+										trait = intellect_bad
+										rank > 0
+									}
+									has_trait = strong
+									has_trait_rank = {
+										trait = physique_bad
+										rank > 0
 									}
 								}
+							}
 							random_list = {
 								50 = {
 									trigger = {
@@ -1491,7 +1491,7 @@ religious_decision.0104 = { # Mumakan-adapted version of the vanilla
 
 		ai_chance = {
 			base = 0
-		}		
+		}
 	}
 }
 
@@ -2229,17 +2229,7 @@ religious_decision.0211 = {
 					20 = {
 						trigger = {
 							scope:at_home = no
-							# Must have a negative trait to replace.
-							OR = {
-								has_trait = greedy
-								has_trait = lustful
-								has_trait = gluttonous
-								has_trait = deceitful
-								has_trait = ambitious
-								has_trait = impatient
-								has_trait = sadistic
-								has_trait = wrathful
-							}
+							num_sinful_traits > 0
 						}
 
 						# Greater chance when meditating in one of these terrains.
@@ -2282,7 +2272,7 @@ religious_decision.0211 = {
 							scope:at_home = no
 							# Only in hot regions.
 							scope:meditation_location = {
-								OR = {							
+								OR = {
 									terrain = desert
 									terrain = drylands
 									terrain = saltflats
@@ -2510,48 +2500,7 @@ religious_decision.0211 = {
 		}
 		else_if = {
 			limit = { has_character_flag = meditation_reflection }
-			random_list = {
-				1 = {
-					trigger = {	has_trait = gluttonous }
-					remove_trait = gluttonous
-					add_trait_force_tooltip = temperate
-				}
-				1 = {
-					trigger = {	has_trait = greedy }
-					remove_trait = greedy
-					add_trait_force_tooltip = generous
-				}
-				1 = {
-					trigger = {	has_trait = ambitious }
-					remove_trait = ambitious
-					add_trait_force_tooltip = content
-				}
-				1 = {
-					trigger = {	has_trait = lustful }
-					remove_trait = lustful
-					add_trait_force_tooltip = chaste
-				}
-				1 = {
-					trigger = {	has_trait = deceitful }
-					remove_trait = deceitful
-					add_trait_force_tooltip = honest
-				}
-				1 = {
-					trigger = {	has_trait = sadistic }
-					remove_trait = sadistic
-					add_trait_force_tooltip = compassionate
-				}
-				1 = {
-					trigger = {	has_trait = impatient }
-					remove_trait = impatient
-					add_trait_force_tooltip = patient
-				}
-				1 = {
-					trigger = {	has_trait = wrathful }
-					remove_trait = wrathful
-					add_trait_force_tooltip = calm
-				}
-			}
+			replace_sinful_trait_effect = yes
 			improve_meditation_skill = yes
 		}
 		else_if = {

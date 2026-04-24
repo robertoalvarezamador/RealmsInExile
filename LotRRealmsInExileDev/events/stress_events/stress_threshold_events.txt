@@ -58,7 +58,6 @@ stress_threshold.0001 = {
 		is_imprisoned = no
 	}
 
-
 	immediate = {
 		if = {
 			limit = {
@@ -192,6 +191,24 @@ stress_threshold.0001 = {
 		}
 		else = {
 		}
+		if = {
+			limit = {
+				has_trait = faltering_heart
+				is_incapable = no
+			}
+			send_interface_message = {
+				type = msg_health_change
+				title = your_heart_beats_irregularly_feed_message_title
+				left_icon = root
+				add_trait_xp = { trait = faltering_heart track = faltering_heart value = 25 }
+			}
+			if = {
+				limit = {
+					has_trait_xp = { trait = faltering_heart track = faltering_heart value >= 100 }
+				}
+				death = { death_reason = death_heart_attack }
+			}
+		}
 	}
 }
 
@@ -231,6 +248,51 @@ stress_threshold.0002 = {
 				}
 			}
 			trigger_event = { on_action = stress_threshold_level_1_event_prison days = 0 }
+		}
+		if = {
+			limit = {
+				has_trait = faltering_heart
+				is_incapable = no
+			}
+			if = {
+				limit = {
+					stress_level >= 3
+				}
+				send_interface_message = {
+					type = msg_health_change
+					title = your_heart_beats_irregularly_feed_message_title
+					left_icon = root
+					add_trait_xp = { trait = faltering_heart track = faltering_heart value = 25 }
+				}
+			}
+			else_if = {
+				limit = {
+					stress_level >= 2
+				}
+				send_interface_message = {
+					type = msg_health_change
+					title = your_heart_beats_irregularly_feed_message_title
+					left_icon = root
+					add_trait_xp = { trait = faltering_heart track = faltering_heart value = 15 }
+				}
+			}
+			else_if = {
+				limit = {
+					stress_level >= 1
+				}
+				send_interface_message = {
+					type = msg_health_change
+					title = your_heart_beats_irregularly_feed_message_title
+					left_icon = root
+					add_trait_xp = { trait = faltering_heart track = faltering_heart value = 5 }
+				}
+			}
+			if = {
+				limit = {
+					has_trait_xp = { trait = faltering_heart track = faltering_heart value >= 100 }
+				}
+				death = { death_reason = death_heart_attack }
+			}
 		}
 	}
 }
@@ -2888,30 +2950,30 @@ scripted_effect stress_threshold_fallback_event_select_options_effect = {
 		hidden_effect = { add_character_flag = stress_threshold_option_burdened }
 	}
 	else = {
-	hidden_effect = {
-		while = {
-			limit = { #Run until two options have been found (if two options exists)
-				has_two_stress_threshold_options = no
-				OR = {
-					has_character_flag = stress_threshold_athletic
-					has_character_flag = stress_threshold_inappetetic
-					has_character_flag = stress_threshold_comfort_eater
-					has_character_flag = stress_threshold_profligate
-					has_character_flag = stress_threshold_rakish
-					has_character_flag = stress_threshold_reclusive
-					has_character_flag = stress_threshold_irritable
-					has_character_flag = stress_threshold_contrite
-					has_character_flag = stress_threshold_flagellant
-					has_character_flag = stress_threshold_improvident
-					has_character_flag = stress_threshold_journaller
-					has_character_flag = stress_threshold_confider
-					has_character_flag = stress_threshold_drunkard
-					has_character_flag = stress_threshold_hashishiyah
+		hidden_effect = {
+			while = {
+				limit = { #Run until two options have been found (if two options exists)
+					has_two_stress_threshold_options = no
+					OR = {
+						has_character_flag = stress_threshold_athletic
+						has_character_flag = stress_threshold_inappetetic
+						has_character_flag = stress_threshold_comfort_eater
+						has_character_flag = stress_threshold_profligate
+						has_character_flag = stress_threshold_rakish
+						has_character_flag = stress_threshold_reclusive
+						has_character_flag = stress_threshold_irritable
+						has_character_flag = stress_threshold_contrite
+						has_character_flag = stress_threshold_flagellant
+						has_character_flag = stress_threshold_improvident
+						has_character_flag = stress_threshold_journaller
+						has_character_flag = stress_threshold_confider
+						has_character_flag = stress_threshold_drunkard
+						has_character_flag = stress_threshold_hashishiyah
 						has_character_flag = stress_threshold_burdened
+					}
 				}
-			}
-			random_list = {
-				10 = {
+				random_list = {
+					10 = {
 						trigger = { has_character_flag = stress_threshold_burdened }
 						modifier = {
 							government_allows = merit
@@ -2921,211 +2983,211 @@ scripted_effect stress_threshold_fallback_event_select_options_effect = {
 						remove_character_flag = stress_threshold_burdened
 					}
 					10 = {
-					trigger = { has_character_flag = stress_threshold_athletic }
-					modifier = {
-						#One of your parents/guardian has issues
-						var:witnessed_trait ?= flag:athletic
-						add = 20
+						trigger = { has_character_flag = stress_threshold_athletic }
+						modifier = {
+							#One of your parents/guardian has issues
+							var:witnessed_trait ?= flag:athletic
+							add = 20
+						}
+						add_character_flag = stress_threshold_option_athletic
+						remove_character_flag = stress_threshold_athletic
 					}
-					add_character_flag = stress_threshold_option_athletic
-					remove_character_flag = stress_threshold_athletic
-				}
-				10 = {
-					trigger = { has_character_flag = stress_threshold_inappetetic }
-					modifier = {
-						#One of your parents/guardian has issues
-						var:witnessed_trait ?= flag:inappetetic
-						add = 20
+					10 = {
+						trigger = { has_character_flag = stress_threshold_inappetetic }
+						modifier = {
+							#One of your parents/guardian has issues
+							var:witnessed_trait ?= flag:inappetetic
+							add = 20
+						}
+						add_character_flag = stress_threshold_option_inappetetic
+						remove_character_flag = stress_threshold_inappetetic
 					}
-					add_character_flag = stress_threshold_option_inappetetic
-					remove_character_flag = stress_threshold_inappetetic
-				}
-				10 = {
-					trigger = { has_character_flag = stress_threshold_comfort_eater }
-					modifier = {
-						#One of your parents/guardian has issues
-						var:witnessed_trait ?= flag:comfort_eater
-						add = 20
+					10 = {
+						trigger = { has_character_flag = stress_threshold_comfort_eater }
+						modifier = {
+							#One of your parents/guardian has issues
+							var:witnessed_trait ?= flag:comfort_eater
+							add = 20
+						}
+						add_character_flag = stress_threshold_option_comfort_eater
+						remove_character_flag = stress_threshold_comfort_eater
 					}
-					add_character_flag = stress_threshold_option_comfort_eater
-					remove_character_flag = stress_threshold_comfort_eater
-				}
-				10 = {
-					trigger = { has_character_flag = stress_threshold_profligate }
-					modifier = {
-						#One of your parents/guardian has issues
-						var:witnessed_trait ?= flag:profligate
-						add = 20
+					10 = {
+						trigger = { has_character_flag = stress_threshold_profligate }
+						modifier = {
+							#One of your parents/guardian has issues
+							var:witnessed_trait ?= flag:profligate
+							add = 20
+						}
+						add_character_flag = stress_threshold_option_profligate
+						remove_character_flag = stress_threshold_profligate
 					}
-					add_character_flag = stress_threshold_option_profligate
-					remove_character_flag = stress_threshold_profligate
-				}
-				10 = {
-					trigger = { has_character_flag = stress_threshold_rakish }
-					add_character_flag = stress_threshold_option_rakish
-					remove_character_flag = stress_threshold_rakish
-				}
-				10 = {
-					trigger = { has_character_flag = stress_threshold_reclusive }
-					modifier = {
-						#One of your parents/guardian has issues
-						var:witnessed_trait ?= flag:reclusive
-						add = 20
+					10 = {
+						trigger = { has_character_flag = stress_threshold_rakish }
+						add_character_flag = stress_threshold_option_rakish
+						remove_character_flag = stress_threshold_rakish
 					}
-					add_character_flag = stress_threshold_option_reclusive
-					remove_character_flag = stress_threshold_reclusive
-				}
-				10 = {
-					trigger = { has_character_flag = stress_threshold_irritable }
-					modifier = {
-						#One of your parents/guardian has issues
-						var:witnessed_trait ?= flag:irritable
-						add = 20
+					10 = {
+						trigger = { has_character_flag = stress_threshold_reclusive }
+						modifier = {
+							#One of your parents/guardian has issues
+							var:witnessed_trait ?= flag:reclusive
+							add = 20
+						}
+						add_character_flag = stress_threshold_option_reclusive
+						remove_character_flag = stress_threshold_reclusive
 					}
-					add_character_flag = stress_threshold_option_irritable
-					remove_character_flag = stress_threshold_irritable
-				}
-				10 = {
-					trigger = { has_character_flag = stress_threshold_contrite }
-					modifier = {
-						#One of your parents/guardian has issues
-						var:witnessed_trait ?= flag:contrite
-						add = 20
+					10 = {
+						trigger = { has_character_flag = stress_threshold_irritable }
+						modifier = {
+							#One of your parents/guardian has issues
+							var:witnessed_trait ?= flag:irritable
+							add = 20
+						}
+						add_character_flag = stress_threshold_option_irritable
+						remove_character_flag = stress_threshold_irritable
 					}
-					add_character_flag = stress_threshold_option_contrite
-					remove_character_flag = stress_threshold_contrite
-					contrite_get_secret_scopes_effect = yes
-				}
-				10 = {
-					trigger = { has_character_flag = stress_threshold_flagellant }
-					modifier = {
-						#One of your parents/guardian has issues
-						var:witnessed_trait ?= flag:flagellant
-						add = 20
+					10 = {
+						trigger = { has_character_flag = stress_threshold_contrite }
+						modifier = {
+							#One of your parents/guardian has issues
+							var:witnessed_trait ?= flag:contrite
+							add = 20
+						}
+						add_character_flag = stress_threshold_option_contrite
+						remove_character_flag = stress_threshold_contrite
+						contrite_get_secret_scopes_effect = yes
 					}
-					add_character_flag = stress_threshold_option_flagellant
-					remove_character_flag = stress_threshold_flagellant
-				}
-				10 = {
-					trigger = { has_character_flag = stress_threshold_improvident }
-					modifier = {
-						#One of your parents/guardian has issues
-						var:witnessed_trait ?= flag:improvident
-						add = 20
+					10 = {
+						trigger = { has_character_flag = stress_threshold_flagellant }
+						modifier = {
+							#One of your parents/guardian has issues
+							var:witnessed_trait ?= flag:flagellant
+							add = 20
+						}
+						add_character_flag = stress_threshold_option_flagellant
+						remove_character_flag = stress_threshold_flagellant
 					}
-					add_character_flag = stress_threshold_option_improvident
-					remove_character_flag = stress_threshold_improvident
-				}
-				10 = {
-					trigger = { has_character_flag = stress_threshold_journaller }
-					modifier = {
-						#One of your parents/guardian has issues
-						var:witnessed_trait ?= flag:journaller
-						add = 20
+					10 = {
+						trigger = { has_character_flag = stress_threshold_improvident }
+						modifier = {
+							#One of your parents/guardian has issues
+							var:witnessed_trait ?= flag:improvident
+							add = 20
+						}
+						add_character_flag = stress_threshold_option_improvident
+						remove_character_flag = stress_threshold_improvident
 					}
-					add_character_flag = stress_threshold_option_journaller
-					remove_character_flag = stress_threshold_journaller
-				}
-				10 = {
-					trigger = { has_character_flag = stress_threshold_confider }
-					modifier = {
-						#One of your parents/guardian has issues
-						var:witnessed_trait ?= flag:confider
-						add = 20
+					10 = {
+						trigger = { has_character_flag = stress_threshold_journaller }
+						modifier = {
+							#One of your parents/guardian has issues
+							var:witnessed_trait ?= flag:journaller
+							add = 20
+						}
+						add_character_flag = stress_threshold_option_journaller
+						remove_character_flag = stress_threshold_journaller
 					}
-					add_character_flag = stress_threshold_option_confider
-					remove_character_flag = stress_threshold_confider
-					if = { #To save the confidant!
-						limit = {
-							any_relation = {
+					10 = {
+						trigger = { has_character_flag = stress_threshold_confider }
+						modifier = {
+							#One of your parents/guardian has issues
+							var:witnessed_trait ?= flag:confider
+							add = 20
+						}
+						add_character_flag = stress_threshold_option_confider
+						remove_character_flag = stress_threshold_confider
+						if = { #To save the confidant!
+							limit = {
+								any_relation = {
+									type = friend
+									has_relation_flag = {
+										target = root
+										relation = friend
+										flag = has_been_confided_in
+									}
+								}
+							}
+							random_relation = {
 								type = friend
-								has_relation_flag = {
-									target = root
-									relation = friend
-									flag = has_been_confided_in
+								limit = {
+									has_relation_flag = {
+										target = root
+										relation = friend
+										flag = has_been_confided_in
+									}
 								}
+								save_scope_as = friend
 							}
 						}
-						random_relation = {
-							type = friend
+						else_if = {
 							limit = {
-								has_relation_flag = {
-									target = root
-									relation = friend
-									flag = has_been_confided_in
+								any_relation = {
+									type = best_friend
+									has_relation_flag = {
+										target = root
+										relation = best_friend
+										flag = has_been_confided_in
+									}
 								}
 							}
-							save_scope_as = friend
-						}
-					}
-					else_if = {
-						limit = {
-							any_relation = {
+							random_relation = {
 								type = best_friend
-								has_relation_flag = {
-									target = root
-									relation = best_friend
-									flag = has_been_confided_in
+								limit = {
+									has_relation_flag = {
+										target = root
+										relation = best_friend
+										flag = has_been_confided_in
+									}
 								}
+								save_scope_as = friend
 							}
 						}
-						random_relation = {
-							type = best_friend
-							limit = {
-								has_relation_flag = {
-									target = root
-									relation = best_friend
-									flag = has_been_confided_in
-								}
+						else = {
+							random_relation = {
+								type = friend
+								save_scope_as = friend
 							}
-							save_scope_as = friend
 						}
 					}
-					else = {
-						random_relation = {
-							type = friend
-							save_scope_as = friend
+					10 = {
+						trigger = { has_character_flag = stress_threshold_drunkard }
+						modifier = {
+							#One of your parents/guardian has issues
+							var:witnessed_trait ?= flag:drunkard
+							add = 20
 						}
+						add_character_flag = stress_threshold_option_drunkard
+						remove_character_flag = stress_threshold_drunkard
 					}
-				}
-				10 = {
-					trigger = { has_character_flag = stress_threshold_drunkard }
-					modifier = {
-						#One of your parents/guardian has issues
-						var:witnessed_trait ?= flag:drunkard
-						add = 20
+					10 = {
+						trigger = { has_character_flag = stress_threshold_hashishiyah }
+						modifier = {
+							#One of your parents/guardian has issues
+							var:witnessed_trait ?= flag:hashishiyah
+							add = 20
+						}
+						add_character_flag = stress_threshold_option_hashishiyah
+						remove_character_flag = stress_threshold_hashishiyah
 					}
-					add_character_flag = stress_threshold_option_drunkard
-					remove_character_flag = stress_threshold_drunkard
-				}
-				10 = {
-					trigger = { has_character_flag = stress_threshold_hashishiyah }
-					modifier = {
-						#One of your parents/guardian has issues
-						var:witnessed_trait ?= flag:hashishiyah
-						add = 20
-					}
-					add_character_flag = stress_threshold_option_hashishiyah
-					remove_character_flag = stress_threshold_hashishiyah
 				}
 			}
+			#To clean out the flags that weren't chosen
+			remove_character_flag = stress_threshold_athletic
+			remove_character_flag = stress_threshold_inappetetic
+			remove_character_flag = stress_threshold_comfort_eater
+			remove_character_flag = stress_threshold_profligate
+			remove_character_flag = stress_threshold_rakish
+			remove_character_flag = stress_threshold_reclusive
+			remove_character_flag = stress_threshold_irritable
+			remove_character_flag = stress_threshold_contrite
+			remove_character_flag = stress_threshold_flagellant
+			remove_character_flag = stress_threshold_improvident
+			remove_character_flag = stress_threshold_journaller
+			remove_character_flag = stress_threshold_confider
+			remove_character_flag = stress_threshold_drunkard
+			remove_character_flag = stress_threshold_hashishiyah
 		}
-		#To clean out the flags that weren't chosen
-		remove_character_flag = stress_threshold_athletic
-		remove_character_flag = stress_threshold_inappetetic
-		remove_character_flag = stress_threshold_comfort_eater
-		remove_character_flag = stress_threshold_profligate
-		remove_character_flag = stress_threshold_rakish
-		remove_character_flag = stress_threshold_reclusive
-		remove_character_flag = stress_threshold_irritable
-		remove_character_flag = stress_threshold_contrite
-		remove_character_flag = stress_threshold_flagellant
-		remove_character_flag = stress_threshold_improvident
-		remove_character_flag = stress_threshold_journaller
-		remove_character_flag = stress_threshold_confider
-		remove_character_flag = stress_threshold_drunkard
-		remove_character_flag = stress_threshold_hashishiyah
-	}
 	}
 
 	#To choose the extra, trait specific, options if two fun options haven't been found in the previous step
@@ -8670,7 +8732,7 @@ stress_threshold.2201 = {
 		modifier = { #More likely if you're angry!
 			add = 2
 			OR = {
-			has_trait = wrathful
+				has_trait = wrathful
 				has_trait = irritable
 				has_trait = burdened
 			}
@@ -10773,7 +10835,6 @@ stress_threshold.2321 = {
 		#Check for existing coping mechanisms first.
 		if = { #Irritable (tends to lash out at random)
 			limit = {
-			is_alive = yes
 				has_two_stress_threshold_options = no
 				is_alive = yes
 				has_trait = irritable	
@@ -11846,10 +11907,6 @@ stress_threshold.2331 = {
 			limit = {
 				has_two_stress_threshold_options = no
 				has_trait = confider	
-				any_relation = { # LOTR - Don't fire this if you don't have any friends!
-					type = friend
-					exists = this
-				}
 			}
 			# Set the flag for enabling this event option.
 			add_character_flag = stress_threshold_option_confider
@@ -11941,11 +11998,7 @@ stress_threshold.2331 = {
 		if = { #Confider (has a close confidant)
 			limit = {
 				has_two_stress_threshold_options = no
-				can_be_confider = yes
-				any_relation = { # LOTR - Don't fire this if you don't have any friends!
-					type = friend
-					exists = this
-				}
+				can_be_confider = yes	
 			}
 			# Set the flag for enabling this event option.
 			add_character_flag = stress_threshold_option_confider

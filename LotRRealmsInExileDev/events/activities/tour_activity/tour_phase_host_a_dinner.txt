@@ -1607,6 +1607,9 @@ host_dinner_events.1006 = {
 		}
 	}
 	after = {
+		scope:concubine_scope ?= {
+			remove_character_flag = is_naked
+		}
 		if = {
 			limit = {
 				is_ai = yes
@@ -1614,9 +1617,6 @@ host_dinner_events.1006 = {
 				exists = scope:concubine_scope
 			}
 			scope:concubine_scope = { silent_disappearance_effect = yes }
-		}
-		scope:concubine_scope ?= {
-			remove_character_flag = is_naked
 		}
 	}
 }

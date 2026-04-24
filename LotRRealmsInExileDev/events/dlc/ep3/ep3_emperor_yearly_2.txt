@@ -2,8 +2,8 @@
 
 ##############################
 # EP3 Admin (Emperor) Events #
-# by Claudia Baldassi        #
-# 2000 - 2999	             #
+# by Claudia Baldassi		 #
+# 2000 - 2999				 #
 ##############################
 
 # Byzantine-only: you have reconquered an important city of the long-lost Empire
@@ -750,7 +750,7 @@ ep3_emperor_yearly.2020 = { #LotR
 		character = scope:patriarch
 		animation = anger
 	}
-	
+
 	trigger = {
 		has_ep3_dlc_trigger = yes
 		valid_for_byz_emperor_content_trigger = yes
@@ -761,7 +761,7 @@ ep3_emperor_yearly.2020 = { #LotR
 				target = root
 				value <= 0
 			}
-			# location = root.location
+			location = root.location
 		}
 		has_any_criminal_trait_in_faith_trigger = {
 			CHARACTER = root
@@ -776,7 +776,7 @@ ep3_emperor_yearly.2020 = { #LotR
 		random_character_trait = {
 			limit = {
 				save_temporary_scope_as = temp_trait
-				scoped_trait_is_criminal_in_faith_trigger = { TRAIT = scope:temp_trait FAITH = root.faith GENDER_CHARACTER = root }
+				trait_is_criminal_in_faith_trigger = { TRAIT = scope:temp_trait FAITH = root.faith GENDER_CHARACTER = root }
 			}
 			save_scope_as = target_criminal_trait
 		}
@@ -865,7 +865,7 @@ ep3_emperor_yearly.2020 = { #LotR
 	}
 }
 
-ep3_emperor_yearly.2021 = { #LotR
+ep3_emperor_yearly.2021 = {
 	type = character_event
 	title = ep3_emperor_yearly.2021.t
 	desc = {
@@ -891,20 +891,20 @@ ep3_emperor_yearly.2021 = { #LotR
 		animation = wedding_priest
 	}
 	lower_right_portrait = {
- 		trigger = {
- 			scope:patriarch = { is_alive = no }
- 		}
- 		character = scope:patriarch
- 	}
+		trigger = {
+			scope:patriarch = { is_alive = no }
+		}
+		character = scope:patriarch
+	}
 
- 	trigger = {
- 		exists = faith.religious_head
- 		this != faith.religious_head
- 		has_any_criminal_trait_in_faith_trigger = {
+	trigger = {
+		exists = faith.religious_head
+		this != faith.religious_head
+		has_any_criminal_trait_in_faith_trigger = {
 			CHARACTER = root
 			FAITH = root.faith
 		}
- 	}
+	}
 
 	immediate = {
 		if = {
@@ -1102,7 +1102,7 @@ ep3_emperor_yearly.2030 = {
 			target = scope:new_patriarch
 			type = favor_hook
 		}
-		every_vassal = { 
+		every_vassal = {
 			vassal_stance = zealot
 			limit = {
 				this != scope:new_patriarch
@@ -1114,7 +1114,7 @@ ep3_emperor_yearly.2030 = {
 				opinion = -25
 			}
 		}
-		every_vassal = { 
+		every_vassal = {
 			vassal_stance = glory_hound
 			custom = every_glory_hound_vassal
 			add_opinion = {
@@ -1312,7 +1312,7 @@ ep3_emperor_yearly.2040 = {
 			target = scope:new_patriarch
 			type = favor_hook
 		}
-		every_vassal = { 
+		every_vassal = {
 			vassal_stance = zealot
 			limit = {
 				this != scope:new_patriarch
@@ -1324,7 +1324,7 @@ ep3_emperor_yearly.2040 = {
 				opinion = -35
 			}
 		}
-		every_vassal = { 
+		every_vassal = {
 			vassal_stance = glory_hound
 			custom = every_glory_hound_vassal
 			add_opinion = {
@@ -1823,7 +1823,7 @@ scripted_trigger valid_date_foundation_constantinople_trigger = {
 # }
 
 # Hold Court event: Foreigners bring exotic diplomatic gifts: what are you supposed to do with a giraffe??
-ep3_emperor_yearly.2070 = { #LotR
+ep3_emperor_yearly.2070 = {
 	type = court_event
 	title = ep3_emperor_yearly.2070.t
 	desc = ep3_emperor_yearly.2070.desc
@@ -1922,7 +1922,7 @@ ep3_emperor_yearly.2070 = { #LotR
 			location = root.location
 			faith = scope:giraffe_county.faith
 			culture = scope:giraffe_county.culture
-			gender_female_chance = 50 
+			gender_female_chance = 50
 			save_scope_as = ambassador
 		}
 		court_event_character_flag_effect = yes
@@ -2197,7 +2197,7 @@ ep3_emperor_yearly.2080 = {
 			employs_court_position = high_almoner_court_position
 		}
 		# Court weightings.
- 		ep1_weight_up_for_court_type_modifier = { COURT_TYPE = court_scholarly }
+		ep1_weight_up_for_court_type_modifier = { COURT_TYPE = court_scholarly }
 	}
 
 	immediate = {
@@ -2359,7 +2359,7 @@ ep3_emperor_yearly.2090 = {
 	weight_multiplier = {
 		base = 1
 		# Court weightings.
- 		ep1_weight_up_for_court_type_modifier = { COURT_TYPE = court_diplomatic }
+		ep1_weight_up_for_court_type_modifier = { COURT_TYPE = court_diplomatic }
 	}
 
 	immediate = {
@@ -2593,8 +2593,8 @@ ep3_emperor_yearly.2100 = {
 			}
 		}
 		# Court weightings.
- 		ep1_weight_up_for_court_type_modifier = { COURT_TYPE = court_diplomatic }
- 		ep1_weight_up_for_court_type_modifier = { COURT_TYPE = court_intrigue }
+		ep1_weight_up_for_court_type_modifier = { COURT_TYPE = court_diplomatic }
+		ep1_weight_up_for_court_type_modifier = { COURT_TYPE = court_intrigue }
 	}
 
 	immediate = {
@@ -2619,7 +2619,7 @@ ep3_emperor_yearly.2100 = {
 				}
 				save_scope_as = contested_county
 			}
-			save_scope_as = neighbor	
+			save_scope_as = neighbor
 		}
 		random_top_realm_border_county = {
 			limit = {
@@ -2813,7 +2813,7 @@ ep3_emperor_yearly.2110 = {
 			valid_for_byz_emperor_content_trigger = yes
 		}
 		# Court weightings.
- 		ep1_weight_up_for_court_type_modifier = { COURT_TYPE = court_diplomatic }
+		ep1_weight_up_for_court_type_modifier = { COURT_TYPE = court_diplomatic }
 	}
 
 	immediate = {
@@ -2881,7 +2881,7 @@ ep3_emperor_yearly.2110 = {
 								knows_language_of_culture = scope:capital_culture
 							}
 						}
-					learn_language_of_culture = scope:capital_culture
+						learn_language_of_culture = scope:capital_culture
 					}
 					add_character_flag = created
 				}
@@ -3011,7 +3011,7 @@ scripted_trigger 2120_valid_non_byz_complainer_trigger = {
 	location = root.location
 }
 
-ep3_emperor_yearly.2120 = { #LotR
+ep3_emperor_yearly.2120 = {
 	type = court_event
 	title = ep3_emperor_yearly.2120.t
 	desc = ep3_emperor_yearly.2120.desc
@@ -3073,7 +3073,7 @@ ep3_emperor_yearly.2120 = { #LotR
 	weight_multiplier = {
 		base = 1
 		# Court weightings.
- 		ep1_weight_up_for_court_type_modifier = { COURT_TYPE = court_warlike }
+		ep1_weight_up_for_court_type_modifier = { COURT_TYPE = court_warlike }
 	}
 
 	immediate = {
@@ -3258,7 +3258,7 @@ ep3_emperor_yearly.2130 = {
 	weight_multiplier = {
 		base = 1
 		# Court weightings.
- 		ep1_weight_up_for_court_type_modifier = { COURT_TYPE = court_administrative }
+		ep1_weight_up_for_court_type_modifier = { COURT_TYPE = court_administrative }
 	}
 
 	immediate = {
@@ -3318,7 +3318,7 @@ ep3_emperor_yearly.2130 = {
 	option = {
 		name = ep3_emperor_yearly.2130.b
 		trigger = {
-			scope:prisoner = { 
+			scope:prisoner = {
 				government_allows = administrative
 				is_vassal_or_below_of = root
 				is_landed_or_landless_administrative = yes
@@ -3348,7 +3348,7 @@ ep3_emperor_yearly.2130 = {
 	option = {
 		name = ep3_emperor_yearly.2130.c
 		trigger = {
-			scope:prisoner = { 
+			scope:prisoner = {
 				NOR = {
 					is_vassal_or_below_of = root
 					is_landed_or_landless_administrative = yes
@@ -4334,23 +4334,23 @@ ep3_emperor_yearly.2170 = {
 			valid_for_byz_governor_content_trigger = yes
 			has_tgp_dlc_trigger = yes
 		}
-		
+
 		any_sub_realm_county = {
 			OR = {
 				# any_county_province = { has_building = fairy_chimneys } #LotR
 				AND = {
 					county_control <= 50
 					county_has_province_with_terrain = {
-							terrain = mountains
-							terrain = hills
-							terrain = forest
-							terrain = jungle
-							terrain = desert_mountains
-							terrain = steppe
-							terrain = desert
-						}
+						terrain = mountains
+						terrain = hills
+						terrain = forest
+						terrain = jungle
+						terrain = desert_mountains
+						terrain = steppe
+						terrain = desert
 					}
 				}
+			}
 			NOR = {
 				has_county_modifier = ep3_tunnels_encouraged_county_modifier
 				has_county_modifier = ep3_population_control_county_modifier
@@ -4411,7 +4411,10 @@ ep3_emperor_yearly.2170 = {
 				years = 50
 			}
 		}
-		change_influence = major_influence_gain
+		if = {
+			limit = { government_has_flag = government_has_influence }
+			change_influence = major_influence_gain
+		}
 		stress_impact = {
 			greedy = major_stress_impact_gain
 			paranoid = medium_stress_impact_gain
@@ -5034,7 +5037,7 @@ ep3_emperor_yearly.2190 = {
 ep3_emperor_yearly.2200 = {
 	type = character_event
 	title = ep3_emperor_yearly.2200.t
-	
+
 	desc = {
 		first_valid = {
 			#You have a ceremonial monarch
@@ -5044,7 +5047,7 @@ ep3_emperor_yearly.2200 = {
 				}
 				desc = ep3_emperor_yearly.2200.desc.c_monarch
 			}
-			#Not ceremonial monarch 
+			#Not ceremonial monarch
 			desc = ep3_emperor_yearly.2200.desc
 		}
 	}
@@ -5091,7 +5094,7 @@ ep3_emperor_yearly.2200 = {
 			}
 			top_liege.primary_title.var:administrative_ui_special_title.holder = {
 				save_scope_as = ceremonial_monarch
-			}	 
+			}
 		}
 	}
 
@@ -5126,7 +5129,7 @@ ep3_emperor_yearly.2200 = {
 				}
 			}
 			random_scheme = {
-				type = depose 
+				type = depose
 				limit = {
 					scheme_target_character = scope:liege
 				}
@@ -5572,7 +5575,7 @@ scripted_trigger ep3_2220_valid_county_trigger = {
 		}
 	}
 	any_county_province = {
-		NOR = { 
+		NOR = {
 			has_holding_type = church_holding
 			ep3_2220_famous_monastery_trigger = yes
 		}
@@ -5663,7 +5666,7 @@ ep3_emperor_yearly.2220 = {
 			}
 			random_county_province = {
 				limit = {
-					NOR = { 
+					NOR = {
 						has_holding_type = church_holding
 						ep3_2220_famous_monastery_trigger = yes
 					}
@@ -5856,7 +5859,7 @@ ep3_emperor_yearly.2230 = {
 			generous = major_stress_impact_gain
 			just = major_stress_impact_gain
 			honest = medium_stress_impact_gain
-			compassionate = medium_stress_impact_gain	
+			compassionate = medium_stress_impact_gain
 		}
 		ai_chance = {
 			base = 100
@@ -6239,7 +6242,7 @@ ep3_emperor_yearly.2300 = {
 		}
 		set_character_faith = liege.primary_title.state_faith
 		if = {
-			limit = { 
+			limit = {
 				liege.primary_title.state_faith = { has_doctrine = doctrine_monotheist }
 			}
 			custom_description_no_bullet = { text = mandala_monotheist_warning_tt }
@@ -6395,7 +6398,7 @@ ep3_emperor_yearly.2310 = {
 		}
 		set_character_faith = top_liege.primary_title.state_faith
 		if = {
-			limit = { 
+			limit = {
 				top_liege.primary_title.state_faith = { has_doctrine = doctrine_monotheist }
 			}
 			custom_description_no_bullet = { text = mandala_monotheist_warning_tt }
@@ -6794,7 +6797,7 @@ ep3_emperor_yearly.2340 = {
 		name = ep3_emperor_yearly.2340.a
 		set_character_faith = top_liege.primary_title.state_faith
 		if = {
-			limit = { 
+			limit = {
 				top_liege.primary_title.state_faith = { has_doctrine = doctrine_monotheist }
 			}
 			custom_description_no_bullet = { text = mandala_monotheist_warning_tt }
@@ -6943,7 +6946,7 @@ ep3_emperor_yearly.2401 = {
 		animation = ecstasy
 	}
 
-	trigger = {	
+	trigger = {
 		government_allows = administrative
 		house ?= {
 			is_powerful_family = yes

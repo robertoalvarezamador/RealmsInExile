@@ -683,7 +683,10 @@ wedding_gift = {
 				}
 				is_physically_able_ai_adult = yes
 				location = scope:province
-				has_any_unequipped_artifact = yes
+				any_character_artifact = {
+					artifact_can_be_gift_to_trigger = { RECIPIENT = scope:second }
+					is_equipped = no
+				}
 				OR = {
 					opinion = {
 						target = scope:activity.special_guest:spouse_1
@@ -721,12 +724,9 @@ wedding_gift = {
 			scope:first = {
 				random_character_artifact = {
 					limit = {
+						artifact_can_be_gift_to_trigger = { RECIPIENT = scope:second }
 						is_equipped = no
 						#LotR
-						NOR = { # So the AI doesn't hand out its most precious stuff
-							has_variable = ungiftable
-							has_variable = ai_ungiftable
-						}
 						trigger_if = { # If it's an Elven wedding and you have minor Elven artifacts, pick them
 							limit = {
 								scope:second = { is_elf = yes }
@@ -734,10 +734,6 @@ wedding_gift = {
 									any_character_artifact = {
 										has_variable = elven
 										is_equipped = no
-										NOR = {
-											has_variable = ungiftable
-											has_variable = ai_ungiftable
-										}
 									}
 								}
 							}
@@ -1324,7 +1320,6 @@ knight_praised = {
 					this = scope:host
 				}
 			}
-			accolade = { is_accolade_active = yes }
 		}
 	}
 
@@ -1348,7 +1343,6 @@ knight_praised = {
 						this = scope:host
 					}
 				}
-				accolade = { is_accolade_active = yes }
 			}
 			save_scope_as = first
 			set_variable = {

@@ -66,7 +66,7 @@ stewardship_wealth.1001 = {
 	weight_multiplier = {
 		base = 1
 
-		#Higher chance of occuring the more in-debt you are.
+		#Higher chance of occurring the more in-debt you are.
 		modifier = {
 			gold < -100
 			add = 5
@@ -76,7 +76,7 @@ stewardship_wealth.1001 = {
 			add = 15
 		}
 
-		#Additional chance of occuring if you're actively bleeding money.
+		#Additional chance of occurring if you're actively bleeding money.
 		modifier = {
 			monthly_character_income <= monthly_character_expenses
 			factor = 10
@@ -1040,9 +1040,9 @@ scripted_trigger stewardship_wealth_1061_valid_vassal = {
 	# Must not be a Baron.
 	trigger_if = {
 		limit = {
-			is_vassal_or_below_of = root
+			is_vassal_of = root
 		}
-		highest_held_title_tier > 1
+		highest_held_title_tier > tier_county
 	}
 	# Must be available for events.
 	is_available_ai_adult = yes
@@ -1083,6 +1083,7 @@ stewardship_wealth.1061 = {
 	desc = stewardship_wealth.1061.desc
 	
 	theme = stewardship_wealth_focus
+	cooldown = { years = 10 }
 	left_portrait = {
 		character = scope:vassal
 		animation = idle
@@ -1096,12 +1097,11 @@ stewardship_wealth.1061 = {
 					stewardship_wealth_1061_valid_vassal = yes					
 				}
 			}
-			any_vassal = {
+			any_vassal_or_below = {
 				stewardship_wealth_1061_valid_vassal = yes
 			}
 		}
-		NOR = { 
-			has_character_flag = had_stewardship_wealth_1061_event 
+		NOT = {
 			any_character_artifact = {
 				has_artifact_feature = book_topic_stewardship_old_ledger
 			}
@@ -1125,10 +1125,6 @@ stewardship_wealth.1061 = {
 	}
 
 	immediate = {
-		add_character_flag = {
-			flag = had_stewardship_wealth_1061_event
-			days = 3650
-		}
 		liege = {
 			random_vassal_or_below = {
 				limit = {
@@ -1419,12 +1415,12 @@ stewardship_wealth.5001 = {
 					government_has_flag = government_is_herder
 				}
 			}
-		scope:capital = {
-			add_county_modifier = {
-				modifier = governance_cattle_herd_county_modifier
-				years = 15
+			scope:capital = {
+				add_county_modifier = {
+					modifier = governance_cattle_herd_county_modifier
+					years = 15
+				}
 			}
-		}
 		}
 		else = {
 			scope:capital = {
@@ -1471,12 +1467,12 @@ stewardship_wealth.5001 = {
 								government_has_flag = government_is_herder
 							}
 						}
-					scope:capital = {
-						add_county_modifier = {
-							modifier = governance_large_cattle_herd_county_modifier
-							years = 15
+						scope:capital = {
+							add_county_modifier = {
+								modifier = governance_large_cattle_herd_county_modifier
+								years = 15
+							}
 						}
-					}
 					}
 					else = {
 						scope:capital = {
@@ -2008,6 +2004,8 @@ stewardship_wealth.6001 = {
 	override_background = {
 		reference = market
 	}
+
+	cooldown = { years = 10 }
 
 	trigger = {
 		is_at_war = no

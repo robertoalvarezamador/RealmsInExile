@@ -756,7 +756,7 @@ tournament_events.9003 = {
 		trigger = {
 			has_activity_intent = befriend_attendee_intent
 		}
-		custom_tooltip = available_because_intent_tt
+		reason = activity_intent
 		duel = {
 			skills = { diplomacy intrigue }
 			value = average_skill_rating
@@ -834,7 +834,7 @@ tournament_events.9003 = {
 		trigger = {
 			has_activity_intent = woo_attendee_intent
 		}
-		custom_tooltip = available_because_intent_tt
+		reason = activity_intent
 		random_list = {
 			2 = {
 				desc = tournament_events.9003.lover_attempt.critical_success
@@ -1067,7 +1067,7 @@ tournament_events.9004 = {
 						location = scope:activity.activity_location
 						culture = scope:activity.activity_location.culture
 						faith = scope:activity.activity_location.faith
-						dynasty = generate
+						dynasty = none
 						save_scope_as = falconer_1
 						after_creation = {
 							add_character_flag = created
@@ -1079,7 +1079,7 @@ tournament_events.9004 = {
 						location = scope:activity.activity_location
 						culture = scope:activity.activity_location.culture
 						faith = scope:activity.activity_location.faith
-						dynasty = generate
+						dynasty = none
 						save_scope_as = falconer_2
 						after_creation = {
 							add_character_flag = created
@@ -1526,7 +1526,7 @@ tournament_events.9005 = {
 				}
 			}
 		}
-		custom_tooltip = available_because_intent_tt
+		reason = activity_intent
 		add_prestige = minor_prestige_loss
 		remove_short_term_gold = tiny_gold_value
 		
@@ -1965,7 +1965,7 @@ tournament_events.9006 = {
 			has_activity_intent = win_contest_intent
 			activity_is_competing_trigger = yes
 		}
-		custom_tooltip = available_because_intent_tt
+		reason = activity_intent
 		activity_tournament_change_contestant_score_effect = { SCORE = increase_medium }
 		
 		ai_chance = {

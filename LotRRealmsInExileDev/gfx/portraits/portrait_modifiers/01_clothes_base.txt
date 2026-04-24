@@ -228,7 +228,7 @@ clothes_base = { # The lowest priority group of clothes with triggers based on r
 				mode = add
 				gene = clothes
 				template = silvan_low_clothes
-                range = { 0.41 0.69 } # For the randomness to work correctly
+                range = { 0.81 0.89 } # For the randomness to work correctly
 			}
 		}	
 		weight = {
@@ -245,14 +245,14 @@ clothes_base = { # The lowest priority group of clothes with triggers based on r
 		}
 	}
 
-	##SILVAN ELVES##	
-	silvan_clothes_common = {
+	##Mirkwood ELVES##	
+	lasgalendrim_clothes_common = {
 		dna_modifiers = {
 			accessory = {
 				mode = add
 				gene = clothes
 				template = silvan_low_clothes
-				range = { 0.01 0.49 } # For the randomness to work correctly
+				range = { 0.81 0.89 } # For the randomness to work correctly
 			}
 		}	
 		weight = {
@@ -268,13 +268,13 @@ clothes_base = { # The lowest priority group of clothes with triggers based on r
 		}
 	}
 	
-	silvan_clothes_low = {
+	lasgalendrim_clothes_low = {
 		dna_modifiers = {
 			accessory = {
 				mode = add
 				gene = clothes
 				template = silvan_low_clothes
-				range = { 0.51 0.99 } # For the randomness to work correctly
+				range = { 0.91 0.99 } # For the randomness to work correctly
 			}
 		}	
 		weight = {
@@ -290,13 +290,13 @@ clothes_base = { # The lowest priority group of clothes with triggers based on r
 		}
 	}
 
-	silvan_clothes_high = {
+	lasgalendrim_clothes_high = {
 		dna_modifiers = {
 			accessory = {
 				mode = add
 				gene = clothes
 				template = silvan_high_clothes
-				range = { 0.01 0.49 } # For the randomness to work correctly
+				range = { 0.81 0.89 } # For the randomness to work correctly
 			}
 		}		
 		weight = {
@@ -312,13 +312,13 @@ clothes_base = { # The lowest priority group of clothes with triggers based on r
 		}
 	}
 
-	silvan_clothes_royalty = {
+	lasgalendrim_clothes_royalty = {
 		dna_modifiers = {
 			accessory = {
 				mode = add
 				gene = clothes
 				template = silvan_high_clothes
-				range = { 0.51 0.99 } # For the randomness to work correctly
+				range = { 0.91 0.99 } # For the randomness to work correctly
 			}
 		}		
 		weight = {
@@ -331,6 +331,77 @@ clothes_base = { # The lowest priority group of clothes with triggers based on r
 					}
 					portrait_imperial_clothing_trigger = {
 						CULTURE_INPUT = lasgalendrim
+					}
+				}
+			}
+		}
+	}
+	
+	##SILVAN ELVES##
+	
+	silvan_clothes_common = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = silvan_low_clothes
+				range = { 0.01 0.39 } # For the randomness to work correctly
+			}
+		}	
+		weight = {
+			base = 0
+			modifier = {
+				add = 180
+				scope:culture = culture:silvan				
+				OR = {
+					portrait_commoner_clothing_trigger = {
+						CULTURE_INPUT = elven
+					}
+				}
+			}
+		}
+	}
+
+	silvan_clothes_low = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = silvan_low_clothes
+				range = { 0.41 0.79 } # For the randomness to work correctly
+			}
+		}	
+		weight = {
+			base = 0
+			modifier = {
+				add = 190
+				scope:culture = culture:silvan				
+				OR = {
+					portrait_low_nobles_clothing_trigger = {
+						CULTURE_INPUT = elven
+					}
+				}
+			}
+		}
+	}
+
+	silvan_clothes_high = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = silvan_high_clothes
+				range = { 0.01 0.79 } # For the randomness to work correctly
+			}
+		}		
+		weight = {
+			base = 0
+			modifier = {
+				add = 200
+				scope:culture = culture:silvan				
+				OR = {
+					portrait_high_nobles_clothing_trigger = {
+						CULTURE_INPUT = elven
 					}
 				}
 			}

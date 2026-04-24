@@ -193,7 +193,7 @@ ConstantBuffer( 5 )
 	int			TotalDecalCount;
 	int 		_; // Alignment
 
-	float4 		PatternColorOverrides[16];
+	float4 		PatternColorOverrides[64];
 	float4		CoaColor1;
 	float4		CoaColor2;
 	float4		CoaColor3;
@@ -223,7 +223,7 @@ VertexShader = {
 			return Out;
 		}
 	]]
-	
+
 	
 	MainCode VS_standard
 	{
@@ -254,10 +254,10 @@ PixelShader =
 			#elif defined( PDX_DEBUG_TRANSLUCENCY )
 				Out = DiffuseTranslucency;
 			#else
-			DebugReturn( Out, MaterialProps, LightingProps, EnvironmentMap );
+				DebugReturn( Out, MaterialProps, LightingProps, EnvironmentMap );
 			#endif
 		}
-
+		
 		float3 TangentSpaceToWorldNormal( in VS_OUTPUT_PDXMESHPORTRAIT Input, float3 NormalSample )
 		{
 			float3x3 TBN = Create3x3( normalize( Input.Tangent ), normalize( Input.Bitangent ), normalize( Input.Normal ) );
@@ -279,7 +279,7 @@ PixelShader =
 		// END MOD
 		{
 			GetSpecularAA( Normal, 1.0f, 1.0f, Properties.a );
-			
+
 			SMaterialProperties MaterialProps = GetMaterialProperties( Diffuse.rgb, Normal, saturate( Properties.a ), Properties.g, Properties.b );
 			SLightingProperties LightingProps = GetSunLightingProperties( Input.WorldSpacePos, ShadowTexture );
 			
@@ -292,7 +292,7 @@ PixelShader =
 			CalculatePortraitLights( Input.WorldSpacePos, LightingProps._ShadowTerm, MaterialProps, DiffuseLight, SpecularLight );
 			
 			float3 Color = DiffuseIBL + SpecularIBL + DiffuseLight + SpecularLight;
-			
+
 			#ifdef VARIATIONS_ENABLED
 				ApplyClothFresnel( Input, CameraPosition, Normal, Color );
 			#endif
@@ -522,7 +522,7 @@ PixelShader =
 				PS_COLOR_SSAO Out;
 
 				float2 UV0 = Input.UV0;
-				float4 Diffuse = PdxTex2D( DiffuseMap, UV0 );								
+				float4 Diffuse = PdxTex2D( DiffuseMap, UV0 );
 				float4 Properties = PdxTex2D( PropertiesMap, UV0 );
 				float4 NormalSampleRaw = PdxTex2D( NormalMap, UV0 );
 				#ifdef DOUBLE_SIDED_ENABLED
@@ -588,7 +588,7 @@ PixelShader =
 				PS_COLOR_SSAO Out;
 
 				float2 UV0 = Input.UV0;
-				float4 Diffuse = PdxTex2D( DiffuseMap, UV0 );								
+				float4 Diffuse = PdxTex2D( DiffuseMap, UV0 );
 				clip( Diffuse.a - 1e-5 );
 				float4 Properties = PdxTex2D( PropertiesMap, UV0 );
 				Properties *= vHairPropertyMult;
@@ -934,7 +934,7 @@ Effect portrait_attachment_pattern_alpha_to_coverage
 	VertexShader = "VS_standard"
 	PixelShader = "PS_attachment"
 	BlendState = "alpha_to_coverage"
-	Defines = { "VARIATIONS_ENABLED" "PDX_MESH_BLENDSHAPES"}
+	Defines = { "VARIATIONS_ENABLED" "PDX_MESH_BLENDSHAPES" }
 }
 
 Effect portrait_attachment_pattern_alpha_to_coverageShadow

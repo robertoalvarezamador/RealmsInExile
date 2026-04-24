@@ -174,6 +174,21 @@ contract_disease_effect = {
 			else_if = {
 				limit = { scope:treatment_event = flag:no } #This is just here to stop errors
 			}
+			
+			if = { # Disease gives xp to Infirm
+				limit = {
+					has_trait = infirm
+					NOT = {
+						scope:disease_type = flag:lovers_pox
+					}
+				}
+				send_interface_message = {
+					type = msg_health_change
+					title = your_body_weakens_disease_feed_message_title
+					left_icon = root
+					add_trait_xp = { trait = infirm track = infirm value = 25 }
+				}
+			}
 		}
 
 
@@ -187,7 +202,7 @@ contract_disease_effect = {
 					scope:disease_type = flag:leper
 					scope:disease_type = flag:cancer
 					scope:disease_type = flag:ergotism
-					scope:disease_type = flag:black_breath
+					scope:disease_type = flag:black_breath #LotR
 				}
 			}
 
@@ -197,7 +212,7 @@ contract_disease_effect = {
 					has_trait = ill
 				}
 				remove_trait = ill
-				remove_character_modifier = youthful_vigor_1_modifier
+				remove_character_modifier = youthful_vigor_1_modifier #LotR
 			}
 
 			add_trait_force_tooltip = $DISEASE$
@@ -213,7 +228,7 @@ contract_disease_effect = {
 					scope:disease_type = flag:bubonic_plague
 					scope:disease_type = flag:typhus
 					scope:disease_type = flag:consumption
-					scope:disease_type = flag:beardless_plague
+					scope:disease_type = flag:beardless_plague #LotR
 				}
 			}
 
@@ -252,7 +267,7 @@ contract_disease_effect = {
 				remove_trait = early_great_pox
 			}
 			add_trait_force_tooltip = great_pox
-			remove_character_modifier = youthful_vigor_1_5_modifier
+			remove_character_modifier = youthful_vigor_1_5_modifier #LotR
 
 			hidden_effect = {
 				#Trigger regular contagion checks
@@ -724,13 +739,13 @@ contract_disease_notify_effect = {
 		limit = { scope:disease_type = flag:bubonic_plague }
 		trigger_event = { id = health.1011 days = { 5 15 } }
 	}
-	else_if = {			# lotr beardless plague
+	else_if = {	#LotR Beardless Plague
 		limit = { scope:disease_type = flag:beardless_plague }
-		trigger_event = { id = health.1098 days = { 5 15 } }
+		trigger_event = { id = lotr_health_events.1098 days = { 5 15 } }
 	}	
-	else_if = {
+	else_if = { #LotR Black Breath
 		limit = { scope:disease_type = flag:black_breath }
-		trigger_event = { id = health.1099 days = { 5 15 } }
+		trigger_event = { id = lotr_health_events.1099 days = { 5 15 } }
 	}
 }
 
@@ -1159,11 +1174,33 @@ increase_wounds_no_death_effect = {
 		name = treatment_type
 		value = flag:$REASON$
 	}
-
-	change_trait_rank = {
-		trait = wounded
-		rank = 1
-		max = 3
+	
+	if = {
+		limit = {
+			has_trait_xp = { trait = fragile_bones track = fragile_bones value >= 50 }
+		}
+		change_trait_rank = {
+			trait = wounded
+			rank = 3
+			max = 3
+		}
+	}
+	else_if = {
+		limit = {
+			has_trait = fragile_bones
+		}
+		change_trait_rank = {
+			trait = wounded
+			rank = 2
+			max = 3
+		}
+	}
+	else = {
+		change_trait_rank = {
+			trait = wounded
+			rank = 1
+			max = 3
+		}
 	}
 
 	if = { #Wounds from treatments give no infection and no additional treatment
@@ -1268,7 +1305,7 @@ increase_wounds_effect = {
 					trait = wounded
 					rank < 3
 				}
-				cannot_be_killed = yes
+				cannot_be_killed = yes #LotR
 			}
 		}
 		increase_wounds_no_death_effect = { REASON = $REASON$ }
@@ -1279,7 +1316,7 @@ increase_wounds_effect = {
 				trait = wounded
 				rank = 3
 			}
-			cannot_be_killed = no
+			cannot_be_killed = no #LotR
 		}
 		death = {
 			death_reason = death_$REASON$

@@ -247,6 +247,28 @@ d_laamp_saruman = { # Saruman - Settled in TA 3000!
 	}
 }
 
+d_laamp_radagast = {
+	5033.1.1 = {
+		liege = 0
+		holder = lineofradagast # Radagast
+		government = landless_adventurer_government
+		succession_laws = { landless_adventurer_succession_law }
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_dlc_feature = roads_to_power }
+				}
+				holder = { destroy_title = prev }
+			}
+			create_landless_adventurer_title_history_effect = yes
+			set_variable = { name = adventurer_creation_reason value = flag:historical }
+		}
+	}
+	5433.1.1 = { # Settles down near the Greenwood as it darkens c. 1400
+		holder = 0
+	}
+}
+
 d_laamp_voice_upon_the_sands = { # Pakhir Adraias- Reference to Paul Atreides from Dune, Legitimist LAAMP
 	5380.4.6 = {
 		liege = 0
@@ -1402,6 +1424,28 @@ d_laamp_broken_claw = {
 		}
 	}
 	6790.12.4 = {
+		holder = 0
+	}
+}
+
+d_laamp_azulzirs_travels = {
+	7033.1.1 = {
+		liege = 0
+		holder = lineofzaradancadet22
+		government = landless_adventurer_government
+		succession_laws = { landless_adventurer_succession_law }
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_dlc_feature = roads_to_power }
+				}
+				holder = { destroy_title = prev }
+			}
+			create_landless_adventurer_title_history_effect = yes
+			set_variable = { name = adventurer_creation_reason value = flag:historical }
+		}
+	}
+	7090.12.4 = {
 		holder = 0
 	}
 }
