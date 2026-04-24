@@ -996,7 +996,10 @@ decision_invade_balan_lai = {	# Seregul's folly
 		current_year >= 7000 # Pel has shattered 
 		is_independent_ruler = yes
 		has_title = title:k_pel
-		has_character_flag = accepted_stormhost
+		OR = {
+			has_character_flag = accepted_stormhost
+			has_character_flag = end_of_gifts
+		}
 		NOT = {
 			is_target_in_global_variable_list = {
 				name = unavailable_unique_decisions
