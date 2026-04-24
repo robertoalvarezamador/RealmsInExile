@@ -23,6 +23,153 @@
 #	seregul.0400 - seregul.0501
 ###########
 
+seregul.9996 = { # Seregul became leader on the canon path
+	content_source = realms_dlc
+	type = character_event
+	theme = intrigue
+	override_background = { reference = docks_adunai }
+	title = seregul.9996.t
+	desc = seregul.9996.desc
+
+	left_portrait = {
+		character = root
+		animation = scepter
+	}
+	right_portrait = {
+		character = title:e_thon_an_kharlokh.holder
+		animation = anger
+	}
+	immediate = {
+		add_secret = {
+			type = secret_coup_plotter
+			target = character:lineofagathohin173
+		}
+	}
+	
+	option = {
+		name = seregul.9996.a
+		custom_tooltip = seregul.9996.a.tt
+		if = {
+			limit = { NOT = { has_trait = paranoid } }
+			random = {
+				chance = 10
+				add_trait = paranoid
+			}
+		}
+	}
+	after = {
+		title:e_thon_an_kharlokh.holder = {
+			trigger_event = {
+				id = seregul.9997
+				days = 2
+			}
+		}
+	}
+}
+
+seregul.9997 = { # Stormhost event when Seregul becomes leader
+	content_source = realms_dlc
+	type = character_event
+	theme = intrigue
+	override_background = { reference = docks_adunai }
+	title = seregul.9997.t
+	desc = seregul.9997.desc
+
+	left_portrait = {
+		character = character:lineofagathohin173
+		animation = scepter
+	}
+	right_portrait = {
+		character = root
+		animation = anger
+	}
+	immediate = {
+		character:lineofagathohin173 = {
+			random_secret = {
+				type = secret_coup_plotter
+				save_scope_as = seregul_secret
+			}
+		}
+		title:d_balan_lai_leader.holder.confederation = {
+			every_confederation_member = {
+				limit = { this != character:lineofagathohin173 }
+				add_to_temporary_list = balan_lai
+			}
+		}
+	}
+	option = {
+		trigger = { character:lineofagathohin173 = { has_character_flag = accepted_stormhost } }
+		name = seregul.9997.a
+		add_stress = medium_stress_impact_gain
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 5
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 33
+			}
+		}
+	}
+	option = {
+		trigger = { character:lineofagathohin173 = { has_character_flag = accepted_stormhost } }
+		name = seregul.9997.b
+		add_stress = minor_stress_impact_gain
+		start_scheme = {
+			target_character = character:lineofagathohin173
+			type = murder
+		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 100
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 20
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 33
+			}
+		}
+	}
+	option = {
+		trigger = { character:lineofagathohin173 = { has_character_flag = end_of_gifts } }
+		name = seregul.9997.c
+		add_prestige = medium_prestige_gain
+		add_short_term_gold = 100
+		every_in_list = {
+			list = balan_lai
+			scope:seregul_secret = {
+				reveal_to ?= prev
+			}
+		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 100
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 75
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 34
+			}
+		}
+	}
+}
+
 seregul.9998 = { #How dare anyone else become the leader of the Balan Lai?!
 	content_source = realms_dlc
 	type = character_event
@@ -2377,6 +2524,7 @@ seregul.0301 = { # SH player chooses whether to send the letter
 	immediate = { character:lineofagathohin173 = { save_scope_as = seregul } }
 
 	option = { # Send the letter
+		trigger = { character:lineofagathohin173 != title:d_balan_lai_leader.holder }
 		name = seregul.0301.a
 		custom_tooltip = seregul.0301.a.tt
 		scope:seregul = {
@@ -2469,11 +2617,15 @@ seregul.0303 = { # The Offer...
 	sender = title:e_thon_an_kharlokh.holder 
    
 	option = { #Accept
+		trigger = { character:lineofagathohin173 != title:d_balan_lai_leader.holder }
 		name = seregul.0303.a 
 		custom_tooltip = seregul.0303.a.tt
-		trigger_event = {
-			id = seregul.0400
-			days = { 25 35 }
+		add_character_flag = accepted_stormhost
+		title:e_thon_an_kharlokh.holder = {
+			trigger_event = {
+				id = seregul.0401
+				days = {55 75}
+			}
 		}
 		ai_chance = {
 			base = 0 # LotR: This should be tied to WotR mode.
@@ -3359,7 +3511,7 @@ seregul.0314 = { # Bellakar is being attacked!
 	}
 }
 
-seregul.0315 = { # SH event when the Bellakar war starts
+seregul.0315 = { # AB event when the Bellakar war starts
 	content_source = realms_dlc
 	type = character_event
 	theme = war
@@ -3436,35 +3588,7 @@ seregul.0315 = { # SH event when the Bellakar war starts
 
 ## Work with the Stormhost
 
-seregul.0400 = { # The Offer Accepted 
-	content_source = realms_dlc
-	type = character_event
-	theme = intrigue
-	title = seregul.0400.t
-	desc = seregul.0400.desc
-	
-	left_portrait = {
-		character = root
-		animation = personality_vengeful
-	}
-	right_portrait = {
-		character = title:e_thon_an_kharlokh.holder
-		animation = personality_dishonorable
-	}
-   
-	option = { # I write back 
-		name = seregul.0400.a 
-		add_character_flag = accepted_stormhost
-		title:e_thon_an_kharlokh.holder = {
-			trigger_event = {
-				id = seregul.0401
-				days = {30 40}
-			}
-		}
-	}
-}
-
-seregul.0401 = { # AB event
+seregul.0401 = { # SH event
 	content_source = realms_dlc
 	type = letter_event
 	opening = seregul.0401.t
@@ -3476,6 +3600,7 @@ seregul.0401 = { # AB event
 	}
 
 	option = { # Send him the first gift
+		trigger = { character:lineofagathohin173 != title:d_balan_lai_leader.holder }
 		name = seregul.0401.a
 		custom_tooltip = seregul.0401.a.tt
 		scope:seregul = {
@@ -3484,6 +3609,11 @@ seregul.0401 = { # AB event
 				days = {30 40}
 			}
 		}
+	}
+	option = { # We shouldn't gift the Balan Lai leader
+		trigger = { character:lineofagathohin173 = title:d_balan_lai_leader.holder }
+		name = seregul.0401.b
+		custom_tooltip = seregul.0401.b.tt
 	}
 }
 
@@ -3506,9 +3636,12 @@ seregul.0402 = { # The First Gift
 	option = { # Excellent 
 		name = seregul.0402.a 
 		add_short_term_gold = 200
-		trigger_event = {
-			id = seregul.0403
-			days = {300 400}
+		if = {
+			limit = { character:lineofagathohin173 != title:d_balan_lai_leader.holder }
+			trigger_event = {
+				id = seregul.0403
+				days = {300 400}
+			}
 		}
 	}
 }
@@ -3553,9 +3686,12 @@ seregul.0403 = { # The Second Gift
 			}
 			location = capital_province
 		}
-		trigger_event = {
-			id = seregul.0404
-			days = {300 400}
+		if = {
+			limit = { character:lineofagathohin173 != title:d_balan_lai_leader.holder }
+			trigger_event = {
+				id = seregul.0404
+				days = {300 400}
+			}
 		}	
 	}
 }
@@ -3575,6 +3711,7 @@ seregul.0404 = { # The Final Gift
 		character = title:e_thon_an_kharlokh.holder
 		animation = personality_dishonorable
 	}
+	trigger = { character:lineofagathohin173 != title:d_balan_lai_leader.holder }
    
 	option = { # Excellent 
 		name = seregul.0404.a 
@@ -3582,6 +3719,7 @@ seregul.0404 = { # The Final Gift
 			modifier = seregul_anbalukkhori_advisers_modifier
 			years = 5
 		}
+		remove_character_flag = accepted_stormhost
 		add_character_flag = end_of_gifts
 		trigger_event = {
 			id = seregul.0405
@@ -3597,7 +3735,10 @@ seregul.0405 = {
 		if = {
 			limit = {
 				NOT = {
-					character:lineofagathohin173 = { has_character_flag  = seregul_has_declared_war }
+					character:lineofagathohin173 = { 
+						has_character_flag  = seregul_has_declared_war 
+						this = title:d_balan_lai_leader.holder
+					}
 				}
 				character:lineofagathohin173 = { highest_held_title_tier >= tier_duchy }
 			}
@@ -3644,7 +3785,10 @@ seregul.0407 = {
 		if = {
 			limit = {
 				NOT = {
-					character:lineofagathohin173 = { has_character_flag  = seregul_has_declared_war }
+					character:lineofagathohin173 = { 
+						has_character_flag  = seregul_has_declared_war 
+						this = title:d_balan_lai_leader.holder
+					}
 				}
 				character:lineofagathohin173 = { highest_held_title_tier >= tier_duchy }
 			}
@@ -3691,9 +3835,9 @@ seregul.0409 = {
 		if = {
 			limit = {
 				NOT = {
-					character:lineofagathohin173 = {
-						has_character_flag  = seregul_has_declared_war
-						has_title = title:d_balan_lai_leader
+					character:lineofagathohin173 = { 
+						has_character_flag  = seregul_has_declared_war 
+						this = title:d_balan_lai_leader.holder
 					}
 				}
 				character:lineofagathohin173 = { highest_held_title_tier >= tier_duchy }
@@ -3969,6 +4113,10 @@ seregul.0413 = { # SH event, Seregul calls for aid
 		ai_chance = {
 			base = 0 # LotR: This should be tied to WotR mode.
 			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 100
+			}
+			modifier = { # Game Rule
 				has_game_rule = weighted_ai_behavior
 				add = 60
 			}
@@ -3991,6 +4139,10 @@ seregul.0413 = { # SH event, Seregul calls for aid
 		}
 		ai_chance = {
 			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
 			modifier = { # Game Rule
 				has_game_rule = weighted_ai_behavior
 				add = 40
@@ -4223,6 +4375,10 @@ seregul.0416 = { # Stormhost's demands
 		resolve_title_and_vassal_change = scope:change2
 		ai_chance = {
 			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 100
+			}
 			modifier = { # Game Rule
 				has_game_rule = weighted_ai_behavior
 				add = 75
