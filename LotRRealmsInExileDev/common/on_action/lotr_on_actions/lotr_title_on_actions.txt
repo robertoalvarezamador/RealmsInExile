@@ -1951,7 +1951,10 @@ lotr_on_title_gain = {
                 scope:title = title:d_balan_lai_leader
                 character:lineofagathohin173 = {
 					this = title:d_balan_lai_leader.holder
-					has_character_flag = accepted_stormhost
+					OR = {
+						has_character_flag = accepted_stormhost
+						has_character_flag = end_of_gifts
+					}
 				}
             }
             character:lineofagathohin173 = {
