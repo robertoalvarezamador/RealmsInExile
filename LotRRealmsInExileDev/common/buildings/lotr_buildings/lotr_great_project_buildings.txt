@@ -1742,6 +1742,202 @@ lotr_great_fleet_03 = {
 	flag = lotr_great_fleet_03
 }
 
+### Great Citadel ###
+lotr_great_citadel_01 = {
+	type_icon = "icon_building_range.dds"
+
+	can_construct_potential = {
+		always = no # This building is the result of a great project
+	}
+	#cost_gold = expensive_building_tier_2_cost
+
+	show_disabled = yes
+
+	rebuild_cost = {
+		gold = {
+			if = {
+				limit = { is_ai = yes }
+				value = ai_rebuild_value
+			}
+			else = { 
+				value = {
+					add = standard_rebuild_value
+					multiply = 2
+				}
+			}
+		}
+		piety = {
+			if = {
+				limit = { is_ai = yes }
+				value = ai_rebuild_value
+			}
+			else = { 
+				value = {
+					add = standard_rebuild_value
+					multiply = 2
+				}
+			}
+		}
+	}
+	
+	max_garrison = 2000
+	
+	province_modifier = {
+		fort_level = 15
+		defender_holding_advantage = 10
+		monthly_income = -1
+	}
+	county_modifier = {
+		defender_holding_advantage = 2
+		hostile_raid_time = 1
+		supply_limit = 1500
+		monthly_county_control_growth_add = 0.5
+	}
+	character_modifier = {
+		monthly_dynasty_prestige = 0.5
+		vassal_opinion = 5
+		monthly_prestige = 1
+	}
+	character_culture_modifier = {
+		parameter = castle_grant_prestige
+		monthly_dynasty_prestige = 0.5
+	}
+
+	type = great_building
+	great_project_type = construct_great_citadel_01
+	next_building = lotr_great_citadel_02
+	flag = lotr_great_citadel_01
+}
+lotr_great_citadel_02 = {
+	type_icon = "icon_building_range.dds"
+	
+	# This building is the result of a great project
+	can_construct_potential = {
+		has_building = lotr_great_citadel_01
+	}
+
+	show_disabled = yes
+
+	rebuild_cost = {
+		gold = {
+			if = {
+				limit = { is_ai = yes }
+				value = ai_rebuild_value
+			}
+			else = { 
+				value = {
+					add = standard_rebuild_value
+					multiply = 2
+				}
+			}
+		}
+		piety = {
+			if = {
+				limit = { is_ai = yes }
+				value = ai_rebuild_value
+			}
+			else = { 
+				value = {
+					add = standard_rebuild_value
+					multiply = 2
+				}
+			}
+		}
+	}
+
+	max_garrison = 5000
+	
+	province_modifier = {
+		fort_level = 30
+		defender_holding_advantage = 20
+		monthly_income = -2.5
+	}
+	county_modifier = {
+		defender_holding_advantage = 4
+		hostile_raid_time = 2
+		supply_limit = 3000
+		monthly_county_control_growth_add = 1
+	}
+	character_modifier = {
+		monthly_dynasty_prestige = 1
+		vassal_opinion = 10
+		monthly_prestige = 2.5
+	}
+	character_culture_modifier = {
+		parameter = castle_grant_prestige
+		monthly_dynasty_prestige = 1
+	}
+	
+	type = great_building
+	great_project_type = construct_great_citadel_02
+	next_building = lotr_great_citadel_03
+	flag = lotr_great_citadel_02
+}
+lotr_great_citadel_03 = {
+	type_icon = "icon_building_range.dds"
+	
+	# This building is the result of a great project
+	can_construct_potential = {
+		has_building = lotr_great_fleet_02
+	}
+
+	show_disabled = yes
+
+	rebuild_cost = {
+		gold = {
+			if = {
+				limit = { is_ai = yes }
+				value = ai_rebuild_value
+			}
+			else = { 
+				value = {
+					add = standard_rebuild_value
+					multiply = 2
+				}
+			}
+		}
+		piety = {
+			if = {
+				limit = { is_ai = yes }
+				value = ai_rebuild_value
+			}
+			else = { 
+				value = {
+					add = standard_rebuild_value
+					multiply = 2
+				}
+			}
+		}
+	}
+	
+	max_garrison = 10000
+	
+	province_modifier = {
+		fort_level = 45
+		defender_holding_advantage = 30
+		monthly_income = -5
+	}
+	county_modifier = {
+		defender_holding_advantage = 6
+		hostile_raid_time = 3
+		supply_limit = 5000
+		monthly_county_control_growth_add = 2
+	}
+	character_modifier = {
+		monthly_dynasty_prestige = 2
+		vassal_opinion = 20
+		monthly_prestige = 5
+	}
+	character_culture_modifier = {
+		parameter = castle_grant_prestige
+		monthly_dynasty_prestige = 2
+	}
+
+	type = great_building
+	great_project_type = construct_great_citadel_03
+	flag = lotr_great_citadel_03
+}
+
 ### Kinn-lai Reunification Building ###
 kinnlai_spire_of_unity_01 = {
 	type_icon = "icon_wonder_numenorean_tower.dds"
