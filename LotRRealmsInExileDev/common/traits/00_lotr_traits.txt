@@ -24,13 +24,26 @@ valar = {
 	physical = yes
 	birth = 0
 	random_creation = 0
+	prowess = 25 # Being a Vala does not guarentee great skill in combat - better represented by high initial stats
+	health = 50
+	negate_health_penalty_add = 50
+	dread_baseline_add = 50
+	dread_gain_mult = 0.5
+	stress_gain_mult = -0.9
 
-	# LotR: There shall be no baby Saruman. Or Mrs Gandalf.
-	fertility = -1
 	flag = can_not_marry
 	can_have_children = no
 	immortal = yes
+	life_expectancy = 30000
+
+	same_faith_opinion = 40
+
+	ruler_designer_cost = 1000
+
 	shown_in_ruler_designer = no
+
+	scheme_discovery_chance_mult = 2.0
+	enemy_personal_scheme_success_chance_add = -500
 }
 
 maiar = {
@@ -41,9 +54,9 @@ maiar = {
 
 	genetic = yes
 	physical = yes
-	birth=0
+	birth= 0
 	random_creation = 0
-	prowess = 20 # Being a Maiar does not guarentee great skill in combat - better represented by high initial stats
+	prowess = 20 # Being a Maia does not guarentee great skill in combat - better represented by high initial stats
 	health = 50
 	negate_health_penalty_add = 50
 	dread_baseline_add = 50
