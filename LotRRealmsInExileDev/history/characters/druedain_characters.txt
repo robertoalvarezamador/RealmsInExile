@@ -11837,8 +11837,6 @@ lineofantigan20 = {
     }
 }
 
-
-
 #############################						
 ##### House of Zunûghi #####						
 #############################
@@ -12699,6 +12697,164 @@ lineofzunughi30 = {
     7051.6.6 = {
         death = { death_reason = death_natural_causes }
     }
+}
+
+### Dynasty Lhanaghû
+linelhanaghu1 = { 						
+	name = Madri_i_n					
+						
+	dynasty = dynasty_lhanaghu			
+	religion = faith_chaialla					
+	culture = chaialla					
+
+	trait = content					
+	trait = just					
+	trait = patient					
+	trait = education_stewardship_3				
+
+    diplomacy = 4
+    martial = 3
+    stewardship = 8
+    intrigue = 8
+    learning = 4
+    prowess = 4
+
+	5338.6.8 = {					
+		birth = yes				
+	}
+	5354.9.12 = {
+        add_spouse = linelhanaghu2
+	}
+	5382.1.1 = {
+		effect = {
+			if = {
+				limit = { character:lineofagathohin3 ?= { is_alive = yes } }
+				start_tributary = {
+					contract_group = tributary_protectorate
+					suzerain = character:lineofagathohin3
+				}
+			}
+		}
+	}	
+		
+	5385.3.29 = {					
+		death = {				
+			death_reason = death_ill	
+		}				
+	}					
+}
+linelhanaghu2 = { 						
+	name = Ari_i_gha
+	female = yes	
+											
+	religion = faith_chaialla					
+	culture = chaialla					
+						
+	trait = gregarious				
+	trait = honest	
+	trait = chaste					
+	trait = education_learning_3
+	trait = intellect_good_3
+
+    diplomacy = 4
+    martial = 3
+    stewardship = 8
+    intrigue = 8
+    learning = 8
+    prowess = 4	
+						
+	5337.7.18 = {					
+		birth = yes	
+			}
+		
+	5385.4.17 = {					
+		death = {				
+			death_reason = death_vanished	
+		}				
+	}					
+}
+linelhanaghu3 = { 						
+	name = Ra_a_mi					
+						
+	dynasty = dynasty_lhanaghu					
+	religion = faith_chaialla					
+	culture = chaialla	
+
+	father = linelhanaghu1
+	mother = linelhanaghu2
+
+	trait = just					
+	trait = eccentric					
+	trait = brave					
+	trait = education_martial_4		
+	
+	trait = lifestyle_hunter
+	trait = intellect_good_2
+
+	5361.11.17 = {					
+		birth = yes				
+	}		
+		
+	5407.4.12 = {					
+		death = {				
+			death_reason = death_leper
+		}				
+	}					
+}
+linelhanaghu4 = { 						
+	name = Ga_a_zu					
+
+	dynasty = dynasty_lhanaghu					
+	religion = faith_chaialla					
+	culture = chaialla	
+
+	father = linelhanaghu1
+	mother = linelhanaghu2
+
+	trait = brave					
+	trait = honest					
+	trait = arbitrary					
+	trait = education_diplomacy_3				
+	trait = intellect_good_2
+	trait = lifestyle_gardener
+						
+	5362.9.19 = {					
+		birth = yes				
+	}		
+		
+	5407.4.6 = {					
+		death = {				
+			death_reason = death_natural_causes		
+		}				
+	}					
+}
+linelhanaghu5 = { 						
+	name = Abri_i_na
+	female = yes
+						
+	dynasty = dynasty_lhanaghu					
+	religion = faith_chaialla					
+	culture = chaialla	
+
+	father = linelhanaghu1
+	mother = linelhanaghu2
+						
+	trait = brave					
+	trait = gregarious					
+	trait = cynical	
+	trait = education_stewardship_5				
+	trait = intellect_good_2
+	trait = beauty_good_3	
+						
+	5363.10.5 = {					
+		birth = yes				
+	}		
+		
+	5414.4.10 = {					
+		death = {				
+			death_reason = death_natural_causes	
+		}				
+	}					
 }
 
 ### House of Buri Lhôs ###

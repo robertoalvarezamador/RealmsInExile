@@ -7823,8 +7823,8 @@ c_mokuba = {
 	3770.1.1 = {
 		change_development_level = 6
 	}
-    6542.12.26 = {
-        holder = lineofemibiLW1 #Ze_e_na
+    5217.9.4 = {
+        holder = linemokubi1 #Liyadikir
 		liege = k_pel
 		effect = {
 			if = {
@@ -7838,6 +7838,25 @@ c_mokuba = {
 				}
 			}
 		}
+    }
+    5295.12.22 = {
+        holder = linemokubi3 #Ha_a_ramo_o_r
+    }
+    5318.11.15 = {
+        holder = linemokubi5 #GayinHa_a_rath
+    }
+    5361.5.1 = {
+        holder = linemokubi7 #Mu_u_la_a_no
+    }
+    5378.8.18 = { # RoA ruler
+        holder = linemokubi9 #Lavoraz
+    }
+    5428.10.8 = {
+        holder = linemokubi11 #O_O_lata_a_r
+    }
+
+    6542.12.26 = {
+        holder = lineofemibiLW1 #Ze_e_na
     }
     6607.8.27 = {
         holder = lineofemibiLW3 #Yehudith
@@ -7881,6 +7900,38 @@ c_igiza = {
 	3770.1.1 = {
 		change_development_level = 8
 	}
+    5217.9.4 = {
+        holder = linemokubi1 #Liyadikir
+		liege = k_pel
+		effect = {
+			if = {
+				limit = {
+					exists = holder
+					holder.top_liege != holder
+				}
+				holder = {
+					vassal_contract_set_obligation_level = { type = jizya_special_rights level = 1 } 
+					vassal_contract_set_obligation_level = { type = special_contract level = 4 }
+				}
+			}
+		}
+    }
+    5295.12.22 = {
+        holder = linemokubi3 #Ha_a_ramo_o_r
+    }
+    5318.11.15 = {
+        holder = linemokubi5 #GayinHa_a_rath
+    }
+    5361.5.1 = {
+        holder = linemokubi7 #Mu_u_la_a_no
+    }
+    5378.8.18 = { # RoA ruler
+        holder = linemokubi9 #Lavoraz
+    }
+    5428.10.8 = {
+        holder = linemokubi11 #O_O_lata_a_r
+    }
+	
     6542.12.26 = {
         holder = lineofemibiLW1 #Ze_e_na
     }
@@ -7919,6 +7970,7 @@ c_igiza = {
     }
 	7018.9.9 = {
         holder = lineofemibi9
+		liege = 0
     }
 }
 
@@ -7927,15 +7979,31 @@ c_kwazuru = {
 	3770.1.1 = {
 		change_development_level = 13
 	}
-    6682.6.8 = {
-        holder = lineofojasowoLW1 #Kyetika_a_nd
-		liege = k_pel	
+    5214.11.7 = {
+        holder = linedayogo1 #To_o_mo
+		liege = k_pel
 		effect = {
 			holder = {
                 vassal_contract_set_obligation_level = { type = jizya_special_rights level = 1 } 
 				vassal_contract_set_obligation_level = { type = special_contract level = 4 }
 			}
-		}	
+		}
+    }
+    5278.10.9 = {
+        holder = linedayogo3 #Boya_a_n
+    }
+    5305.6.8 = {
+        holder = linedayogo5 #Mu_u_la_a_no
+    }
+    5350.10.6 = { # RoA ruler
+        holder = linedayogo7 #Veyas
+    }
+    5386.6.27 = {
+        holder = linedayogo9 #GayinHa_a_rath
+    }
+	
+    6682.6.8 = {
+        holder = lineofojasowoLW1 #Kyetika_a_nd	
     }
     6745.10.18 = {
         holder = lineofojasowo1
@@ -7969,8 +8037,8 @@ c_ojua = {
 	3770.1.1 = {
 		change_development_level = 10
 	}
-    6611.7.16 = {
-        holder = lineofarogweLW1 #Krouko
+    5214.11.7 = {
+        holder = linedayogo1 #To_o_mo
 		liege = k_pel
 		effect = {
 			holder = {
@@ -7978,6 +8046,22 @@ c_ojua = {
 				vassal_contract_set_obligation_level = { type = special_contract level = 4 }
 			}
 		}
+    }
+    5278.10.9 = {
+        holder = linedayogo3 #Boya_a_n
+    }
+    5305.6.8 = {
+        holder = linedayogo5 #Mu_u_la_a_no
+    }
+    5350.10.6 = { # RoA ruler
+        holder = linedayogo7 #Veyas
+    }
+    5386.6.27 = {
+        holder = linedayogo9 #GayinHa_a_rath
+    }
+	
+    6611.7.16 = {
+        holder = lineofarogweLW1 #Krouko
     }
     6675.11.27 = {
         holder = lineofarogweLW3 #Da_a_riyko
@@ -8017,8 +8101,8 @@ c_bwakuta = {
 	3770.1.1 = {
 		change_development_level = 9
 	}
-    6602.9.28 = {
-        holder = lineofjinibiLW1 #Qe_e_nath
+    5214.11.7 = {
+        holder = linedayogo1 #To_o_mo
 		liege = k_pel
 		effect = {
 			holder = {
@@ -8026,6 +8110,22 @@ c_bwakuta = {
 				vassal_contract_set_obligation_level = { type = special_contract level = 4 }
 			}
 		}
+    }
+    5278.10.9 = {
+        holder = linedayogo3 #Boya_a_n
+    }
+    5305.6.8 = {
+        holder = linedayogo5 #Mu_u_la_a_no
+    }
+    5350.10.6 = { # RoA ruler
+        holder = linedayogo7 #Veyas
+    }
+    5386.6.27 = {
+        holder = linedayogo9 #GayinHa_a_rath
+    }
+	
+    6602.9.28 = {
+        holder = lineofjinibiLW1 #Qe_e_nath
     }
     6652.8.6 = {
         holder = lineofjinibiLW3 #Qa_a_rne_e_n
@@ -8265,6 +8365,10 @@ c_arokwanza = {
 	3770.1.1 = {
 		change_development_level = 5
 	}
+	5338.6.8 = {
+		holder = linelhanaghu1
+	}
+	
     6612.10.14 = {
         holder = lineofantigan1 #Bagha_a_d
     }
@@ -8306,6 +8410,10 @@ c_sukukita = {
 	3770.1.1 = {
 		change_development_level = 5
 	}
+	5338.6.8 = {
+		holder = linelhanaghu1
+	}
+		
     6612.10.14 = {
         holder = lineofantigan1 #Bagha_a_d
     }
@@ -8351,6 +8459,36 @@ c_igwanja = {
 	3770.1.1 = {
 		change_development_level = 6
 	}
+    5209.7.24 = {
+        holder = lineshanwani1 #Sha_a_li_i_n
+		liege = k_pel
+		effect = { #Lotr Tribal Contract
+			if = {
+				limit = {
+					exists = holder
+					holder.top_liege != holder
+				}
+				holder = {
+					vassal_contract_set_obligation_level = { type = jizya_special_rights level = 1 } 
+				}
+			}
+		}
+	}
+    5280.10.12 = {
+        holder = lineshanwani3 #Misrak
+    }
+    5315.12.27 = {
+        holder = lineshanwani5 #Rato
+    }
+    5348.7.26 = {
+        holder = lineshanwani7 #Yerek
+    }
+    5378.10.3 = { # RoA Ruler
+        holder = lineshanwani9 #Qeto
+    }
+	5444.4.6 = {
+		liege = 0
+	}
 	6738.1.13 = {
         holder = lineofmajidodobandit2
     }
@@ -8362,8 +8500,28 @@ c_majidodo = {
 	3770.1.1 = {
 		change_development_level = 7
 	}
+    5215.5.4 = {
+        holder = lineomeli1 #Misrak
+    }
+    5279.8.11 = {
+        holder = lineomeli3 #Gayin
+    }
+    5313.6.25 = {
+        holder = lineomeli5 #Namo_o_r
+    }
+    5364.11.8 = {
+        holder = lineomeli7 #Liyadikir
+    }
+    5380.10.3 = { # RoA ruler
+        holder = lineomeli9 #Yu_u_ma
+    }
+    5433.6.1 = {
+        holder = lineomeli11 #Qeto
+    }
+	
 	6620.12.1 = {
         holder = lineofobimaji1 # Obibmaje
+		government = tribal_government
 		liege = k_pel
 		effect = { #Lotr Tribal Contract
 			if = {
@@ -8398,6 +8556,34 @@ c_obishamba = {
 	3770.1.1 = {
 		change_development_level = 7
 	}
+    5209.7.24 = {
+        holder = lineshanwani1 #Sha_a_li_i_n
+		liege = k_pel
+		effect = { #Lotr Tribal Contract
+			if = {
+				limit = {
+					exists = holder
+					holder.top_liege != holder
+				}
+				holder = {
+					vassal_contract_set_obligation_level = { type = jizya_special_rights level = 1 } 
+				}
+			}
+		}
+    }
+    5280.10.12 = {
+        holder = lineshanwani3 #Misrak
+    }
+    5315.12.27 = {
+        holder = lineshanwani5 #Rato
+    }
+    5348.7.26 = {
+        holder = lineshanwani7 #Yerek
+    }
+    5378.10.3 = { # RoA Ruler
+        holder = lineshanwani9 #Qeto
+    }
+	
 	6620.12.1 = {
         holder = lineofobimaji1 # Obibmaje
 		liege = k_pel
@@ -8430,8 +8616,6 @@ c_obishamba = {
 		liege = 0
     }
 }
-
-## Kingdom of Gimilthani
 
 ## Kingdom of Gimilthani
 
