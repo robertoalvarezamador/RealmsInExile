@@ -9521,15 +9521,20 @@ mpo_offer_submission_or_ruin = {
 		
 		# LOTR - Clyans are more resilient to admin
 		modifier = {
-			culture = {
-				OR = {
-					this = culture:clyan
-					any_parent_culture_or_above = {
+			scope:actor = {
+				government_has_flag = government_is_administrative
+			}
+			scope:recipient = {
+				culture = {
+					OR = {
 						this = culture:clyan
+						any_parent_culture_or_above = {
+							this = culture:clyan
+						}
 					}
 				}
+				primary_title ?= title:k_cly
 			}
-			primary_title ?= title:k_cly
 			add = -500
 			desc = ADMIN_ACCEPTANCE_CLYAN_REASON
 		}
@@ -9551,10 +9556,14 @@ mpo_offer_submission_or_ruin = {
 						# any_parent_culture_or_above = {
 						# 	this = culture:han
 						# }
-						this = culture:khyan
-						#any_parent_culture_or_above = { #Not Clyans etc
-						#	this = culture:khyan
-						#}
+						this = culture:khyan #LotR
+						any_parent_culture_or_above = {
+							this = culture:khyan
+						}
+						this = culture:gondorian #LOTR
+						any_parent_culture_or_above = {
+							this = culture:gondorian
+						}
 					}
 				}
 			}

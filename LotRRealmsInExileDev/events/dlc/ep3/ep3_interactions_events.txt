@@ -425,6 +425,10 @@ ep3_interactions_events.0005 = {
 				}
 				primary_title ?= title:k_cly
 			}
+			modifier = { # LOTR -If you've got a contract preventing it, don't
+				add = 1000
+				vassal_contract_has_flag = vassal_contract_cannot_change_governement
+			}
 		}
 	}
 }

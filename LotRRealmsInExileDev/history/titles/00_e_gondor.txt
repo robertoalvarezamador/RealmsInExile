@@ -10331,6 +10331,20 @@ k_belfalas = { # Principality of Dol Amroth
 		}
 		effect = {
 			lotr_set_court_language_effect = { LANGUAGE = language_sindarin }
+			holder ?= {
+				vassal_contract_set_obligation_level = { type = feudal_government_taxes level = 1 }
+				vassal_contract_set_obligation_level = { type = feudal_government_levies level = 1 }
+				vassal_contract_set_obligation_level = { type = council_rights level = 1 }
+				if = {
+					limit = {
+						liege = { government_has_flag = governement_is_administrative }
+					}
+					vassal_contract_set_obligation_level = { type = government_change_rights level = 1 }
+				}
+				else = {
+					vassal_contract_set_obligation_level = { type = title_revocation_rights level = 1 }
+				}
+			}
 		}
 	}
 	4050.6.15 = {
