@@ -20520,6 +20520,45 @@
 			}
 		}
 	}
+
+	ovazha_portrait = { 
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = f_hair_sp4_mena_01
+				type = female
+			}
+			accessory = {
+				mode = add
+				gene = clothes
+				template = variag_war_clothes
+				accessory = f_clothes_sec_fp3_iranian_war_nob_01
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = variag_war_headgear
+				accessory = f_headgear_sec_fp3_iranian_war_nob_01
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = all_beards
+				value = 0.0
+			}
+		}   
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				exists = this
+				exists = character:lineofovatha_hero_maiden
+				this = character:lineofovatha_hero_maiden
+			}
+		}
+	}
 	
 	### HARADRIM ###
 	suladan_portrait = { 

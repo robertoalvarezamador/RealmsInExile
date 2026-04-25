@@ -83,9 +83,10 @@ lineofovatha1 = { # Son of Ovatha
         death = { death_reason = death_natural_causes }
     }
 }
-lineofovatha1sister = {
+lineofovatha_hero_maiden = {
     name = Ovazha
     female = yes
+    dna = lineofovatha_hero_maiden_dna
 
     dynasty = dynasty_uvatha
     religion = faith_khandish_sauronic
@@ -4907,7 +4908,7 @@ usrivenofkhand = { # Usriven, high priestess of Tumrakhi at T.A. 1349. She is in
 	trait = shrewd
 	trait = lifestyle_mystic
 	
-	5334.3.3 = {						
+	5339.3.3 = {						
 		birth = yes					
 	}
 
@@ -12541,7 +12542,7 @@ line_khalid3brother1 = {
     }
 
     5375.4.26 = {
-        add_spouse = linevikh6
+        add_spouse = linevikh7
     }
 
     5406.7.4 = {
@@ -12643,11 +12644,15 @@ line_khalid4 = {
     religion = faith_khandish_sauronic
     culture = variag
 
+    mother = linevikh6
+
     trait = craven
     trait = callous
     trait = forgiving
 
-    5345.7.20 = {
+    trait = depressed_1
+
+    5348.7.20 = {
         birth = yes
     }
 
@@ -12949,7 +12954,7 @@ linevikh5 = {
 }
 
 linevikh6 = {
-    name = Khionan
+    name = Vra_a_ngi
     female = yes 
 
     #dynasty = dynasty_vikhid
@@ -12962,11 +12967,34 @@ linevikh6 = {
 
     trait = shieldmaiden
 
-    5347.2.23 = {
+    5320.2.23 = {
         birth = yes
     }
 
-    5400.9.1 = {
+    5352.9.2 = {
+        death = { death_reason = death_battle }
+    }
+}
+
+linevikh7 = {
+    name = Hargrai
+    female = yes 
+
+    #dynasty = dynasty_vikhid
+    religion = faith_khandish_sauronic
+    culture = variag
+
+    mother = linevikh6
+
+    sexuality = bisexual
+
+    trait = shieldmaiden
+
+    5346.2.23 = {
+        birth = yes
+    }
+
+    5400.9.2 = {
         death = { death_reason = death_battle }
     }
 }
