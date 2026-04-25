@@ -1856,6 +1856,141 @@ seregul.0103 = { # How to tackle the Mag?
 	}
 }
 
+seregul.0104 = { # Conquering the Mag
+	content_source = realms_dlc
+	type = character_event
+	theme = war
+	title = seregul.0104.t
+	desc = seregul.0104.desc
+	left_portrait = {
+		character = root
+		animation = eyeroll
+	}
+	right_portrait = {
+		character = scope:defender
+		animation = worry
+	}
+	immediate = {
+		if = { 
+			limit = { exists = title:d_bukumagen }
+			destroy_title = title:d_bukumagen
+		}
+		if = {
+			limit = { 
+				scope:defender = {
+					this = character:lineofbukumagen1 
+					is_imprisoned = no
+				}
+			}
+			imprison = {
+				target = character:lineofbukumagen1
+				type = dungeon
+			}
+		}
+		scope:defender = {
+			every_held_title = {
+				limit = { target_is_de_jure_liege_or_above = title:k_pel }
+				title_tier = county
+				add_to_list = revoke_titles
+			}
+		}
+	}
+	option = { # Take it all
+		name = seregul.0104.a
+		create_title_and_vassal_change = {
+			type = conquest
+			save_scope_as = change
+			add_claim_on_loss = yes
+		}
+		every_in_list = {
+			list = revoke_titles
+			change_title_holder_include_vassals ?= {
+				holder = root
+				change = scope:change
+				take_baronies = yes
+			}
+		}
+		resolve_title_and_vassal_change = scope:change
+		every_vassal_or_below = {
+			limit = {
+				OR = {
+					culture != root.culture
+					faith != root.faith
+				}
+				highest_held_title_tier > tier_barony
+			}
+			add_opinion = { modifier = insult_opinion target = root opinion = -30 }
+		}
+		add_dread = 15
+
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 25
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 50
+			}
+		}
+	}
+	option = { # Sell it to the Bandit King
+		trigger = { 
+			character:lineofbandit1 = title:c_obishamba.holder
+			any_in_list = {
+				list = revoke_titles
+				target_is_de_jure_liege_or_above = title:d_shanwo 
+			}
+		}
+		name = seregul.0104.b
+		add_short_term_gold = 200
+		create_title_and_vassal_change = {
+			type = granted
+			save_scope_as = change
+			add_claim_on_loss = yes
+		}
+		every_in_list = {
+			list = revoke_titles
+			change_title_holder_include_vassals ?= {
+				holder = character:lineofbandit1
+				change = scope:change
+				take_baronies = yes
+			}
+		}
+		resolve_title_and_vassal_change = scope:change
+
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 100
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 75
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 50
+			}
+		}
+	}
+	after = {
+		if = { 
+			limit = { character:lineofbukumagen1 = { is_imprisoned_by = character:lineofagathohin173 } }
+			execute_prisoner_effect = {
+				VICTIM = character:lineofbukumagen1
+				EXECUTIONER = character:lineofagathohin173
+			}
+		}
+	}
+}
+
 # Focus West
 seregul.0201 = { #Focus West
 	content_source = realms_dlc

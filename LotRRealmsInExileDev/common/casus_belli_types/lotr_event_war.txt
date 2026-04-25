@@ -16177,13 +16177,29 @@ stabilize_pel_cb = {
 			}
 			resolve_title_and_vassal_change = scope:change
 		}
-		hidden_effect = {
-			scope:defender = {
-				vassal_contract_set_obligation_level = { type = jizya_special_rights level = 1 } 
-				vassal_contract_set_obligation_level = { type = special_contract level = 4 }
+		if = {
+			limit = {
+				scope:defender = {
+					culture != culture:kharadunaim
+					culture != culture:pel
+					culture != culture:chaialla
+				}
+			}
+			scope:attacker = {
+				trigger_event = {
+					id = seregul.0104
+					days = 1
+				}
 			}
 		}
-		
+		else = {
+			hidden_effect = {
+				scope:defender = {
+					vassal_contract_set_obligation_level = { type = jizya_special_rights level = 1 } 
+					vassal_contract_set_obligation_level = { type = special_contract level = 4 }
+				}
+			}
+		}
 		# Prestige level progress for the attacker
 		scope:attacker = {
 			add_prestige_experience = {
