@@ -2164,10 +2164,22 @@ seregul.0251 = { # Five years to stabilize Pél!
 		}
 	}
 	immediate = {
-		title:d_shanwo = {
+		title:d_barasi = {
 			every_de_jure_county_holder = {
 				limit = { is_independent_ruler = yes }
 				add_to_list = target_character
+			}
+		}
+		title:d_shanwo = {
+			every_de_jure_county_holder = {
+				limit = { is_independent_ruler = yes }
+				add_to_list = target_character_2
+			}
+		}
+		title:d_pel = {
+			every_de_jure_county_holder = {
+				limit = { is_independent_ruler = yes }
+				add_to_list = target_character_3
 			}
 		}
 	}
@@ -2188,17 +2200,23 @@ seregul.0251 = { # Five years to stabilize Pél!
 	}
 	option = { # I have unfinished business in Barasi
 		name = seregul.0251.b
-		trigger = { NOT = { completely_controls = title:c_shalala } }
-		start_war = {
-			casus_belli = stabilize_pel_cb
-			target = title:c_shalala.holder
+		trigger = { 
+			NOT = { 
+				completely_controls = title:d_barasi
+				title:d_barasi = { 
+					any_de_jure_county_holder = { 
+						is_independent_ruler = yes
+						NOT = { is_at_war_with = character:lineofagathohin173 } 
+					} 
+				}
+			} 
 		}
-	}
-	option = { # I have unfinished business in the East
-		name = seregul.0252.c
-		trigger = { NOT = { completely_controls = title:d_shanwo } }
 		every_in_list = {
 			list = target_character
+			limit = { 
+				NOT = { is_at_war_with = character:lineofagathohin173 }
+				is_independent_ruler = yes
+			}
 			character:lineofagathohin173 = {
 				start_war ?= {
 					casus_belli = stabilize_pel_cb
@@ -2206,13 +2224,89 @@ seregul.0251 = { # Five years to stabilize Pél!
 				}
 			}
 		}
+		every_vassal_or_below = {
+			limit = {
+				OR = {
+					culture != root.culture
+					faith != root.faith
+				}
+				highest_held_title_tier > tier_barony
+			}
+			add_opinion = { modifier = angry_opinion target = root opinion = -30 }
+		}
+	}
+	option = { # I have unfinished business in the East
+		name = seregul.0252.c
+		trigger = { 
+			NOT = { 
+				completely_controls = title:d_shanwo
+				title:d_shanwo = { 
+					any_de_jure_county_holder = {
+						is_independent_ruler = yes
+						NOT = { is_at_war_with = character:lineofagathohin173 } 
+					} 
+				}
+			} 
+		}
+		every_in_list = {
+			list = target_character_2
+			limit = { 
+				NOT = { is_at_war_with = character:lineofagathohin173 }
+				is_independent_ruler = yes
+			}
+			character:lineofagathohin173 = {
+				start_war ?= {
+					casus_belli = stabilize_pel_cb
+					target ?= prev
+				}
+			}
+		}
+		every_vassal_or_below = {
+			limit = {
+				OR = {
+					culture != root.culture
+					faith != root.faith
+				}
+				highest_held_title_tier > tier_barony
+			}
+			add_opinion = { modifier = angry_opinion target = root opinion = -30 }
+		}
 	}
 	option = { # I have unfinished business in the West
 		name = seregul.0252.d
-		trigger = { NOT = { completely_controls = title:c_mokuba } }
-		start_war = {
-			casus_belli = stabilize_pel_cb
-			target = title:c_mokuba.holder
+		trigger = { 
+			NOT = { 
+				completely_controls = title:d_pel
+				title:d_pel = {
+					any_de_jure_county_holder = { 
+						is_independent_ruler = yes
+						NOT = { is_at_war_with = character:lineofagathohin173 } 
+					}
+				}
+			} 
+		}
+		every_in_list = {
+			list = target_character_3
+			limit = { 
+				NOT = { is_at_war_with = character:lineofagathohin173 }
+				is_independent_ruler = yes
+			}
+			character:lineofagathohin173 = {
+				start_war ?= {
+					casus_belli = stabilize_pel_cb
+					target ?= prev
+				}
+			}
+		}
+		every_vassal_or_below = {
+			limit = {
+				OR = {
+					culture != root.culture
+					faith != root.faith
+				}
+				highest_held_title_tier > tier_barony
+			}
+			add_opinion = { modifier = angry_opinion target = root opinion = -30 }
 		}
 	}
 }
