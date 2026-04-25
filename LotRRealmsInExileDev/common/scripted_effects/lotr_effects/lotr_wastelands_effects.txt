@@ -208,11 +208,62 @@ ai_colonisation_effect = {
 							is_maiar_fallen = yes
 							is_nazgul = yes
 						}
-						capital_county = title:c_amon_lanc
+						capital_county = {
+							title_province = {
+								geographical_region = middleearth_west_rhovanion_mirkwood
+							}
+						}
 					}
 				}
 			}
 			set_county_culture = culture:kazgumhoth
+		}
+		else_if = { # If Southern Nazgul settles
+			limit = {
+				scope:new_holder = {
+					AND = {
+						OR = {
+							is_maiar_fallen = yes
+							is_nazgul = yes
+						}
+						capital_county = {
+							title_province = {
+								OR = {
+									geographical_region = middleearth_harad_far
+									geographical_region = middleearth_uttersouth
+									geographical_region = middleearth_harad_bayoformal
+									geographical_region = middleearth_mountains_yellow
+								}
+							}
+						}
+					}
+				}
+			}
+			set_county_culture = culture:rukhashai
+		}
+		else_if = { # If Angmar Nazgul settles
+			limit = {
+				scope:new_holder = {
+					AND = {
+						OR = {
+							is_maiar_fallen = yes
+							is_nazgul = yes
+						}
+						capital_county = {
+							title_province = {
+								OR = {
+									geographical_region = middleearth_forodwaith
+									geographical_region = middleearth_west_arnor
+									geographical_region = middleearth_west_eregion
+									geographical_region = middleearth_mountains_blue
+									geographical_region = middleearth_west_beleriand
+								}
+							}
+						}
+					}
+				}
+			}
+			set_county_culture = culture:uruk_ongmair
 		}
 		else_if = { # If nazgul settles
 			limit = {

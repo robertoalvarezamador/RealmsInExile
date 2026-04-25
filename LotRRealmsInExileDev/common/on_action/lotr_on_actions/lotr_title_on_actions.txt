@@ -1264,7 +1264,34 @@ lotr_on_title_gain = {
 							}
 						}
 						scope:title ?= {
-							set_county_culture = culture:kazgumhoth
+							if = {
+								limit = {
+									title_province = {
+										OR = {
+											geographical_region = middleearth_harad_far
+											geographical_region = middleearth_uttersouth
+											geographical_region = middleearth_harad_bayoformal
+											geographical_region = middleearth_mountains_yellow
+										}
+									}
+								}
+								set_county_culture = culture:rukhashai
+							}
+							else_if = {
+								limit = {
+									title_province = {
+										OR = {
+											geographical_region = middleearth_forodwaith
+											geographical_region = middleearth_west_arnor
+											geographical_region = middleearth_west_eregion
+											geographical_region = middleearth_mountains_blue
+											geographical_region = middleearth_west_beleriand
+										}										
+									}
+								}
+								set_county_culture = culture:uruk_ongmair
+							}
+							else = { set_county_culture = culture:kazgumhoth }
 							set_county_faith = root.faith
 							if = {
 								limit = { county.development_level >= medium_development_level }

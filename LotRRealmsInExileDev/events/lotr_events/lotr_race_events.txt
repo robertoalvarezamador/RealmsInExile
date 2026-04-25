@@ -184,6 +184,56 @@ race.0001 = {
 			if = {
 				limit = {
 					not_nazgul = yes
+					root.location = {
+						OR = {
+							geographical_region = middleearth_harad_far
+							geographical_region = middleearth_uttersouth
+							geographical_region = middleearth_harad_bayoformal
+							geographical_region = middleearth_mountains_yellow
+						}						
+					}
+#					liege.capital_county = {
+#						title_province = {
+#							OR = {
+#								geographical_region = middleearth_harad_far
+#								geographical_region = middleearth_uttersouth
+#								geographical_region = middleearth_harad_bayoformal
+#								geographical_region = middleearth_mountains_yellow
+#							}
+#						}
+#					}					
+				}
+				full_character_ethnicity_change = { CULTURE = culture:rukhashai }
+			}
+			else_if = {
+				limit = {
+					not_nazgul = yes
+					root.location = {
+						OR = {
+							geographical_region = middleearth_forodwaith
+							geographical_region = middleearth_west_arnor
+							geographical_region = middleearth_west_eregion
+							geographical_region = middleearth_mountains_blue
+							geographical_region = middleearth_west_beleriand
+						}						
+					}
+#					liege.capital_county = {
+#						title_province = {
+#							OR = {
+#								geographical_region = middleearth_forodwaith
+#								geographical_region = middleearth_west_arnor
+#								geographical_region = middleearth_west_eregion
+#								geographical_region = middleearth_mountains_blue
+#								geographical_region = middleearth_west_beleriand
+#							}
+#						}
+#					}					
+				}
+				full_character_ethnicity_change = { CULTURE = culture:uruk_ongmair }
+			}			
+			else_if = {
+				limit = {
+					not_nazgul = yes
 				}
 				full_character_ethnicity_change = { CULTURE = culture:ungurhai }
 			}
