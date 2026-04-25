@@ -45,8 +45,11 @@ k_harshandatt = {
     5403.11.27 = {
         holder = lineof27thdynasty26 #Hanhuher
     }
-    5409.6.6 = { #Dynasty 28
+    5409.6.6 = { #Dynasty 28 begun
         holder = lineof28thdynasty9 #Aransiros
+        effect = {
+			lotr_move_dejure_capital_effect = { COUNTY = c_murghyr }
+		}
     }
     5430.3.15 = {
         holder = lineof28thdynasty11 #Ptoras
@@ -68,6 +71,9 @@ k_harshandatt = {
     }
     5567.1.1 = { #Dynasty 29
         holder = lineofhaxamanish49 #Xshayârshan IV
+        effect = {
+			lotr_move_dejure_capital_effect = { COUNTY = c_naerphys }
+		}
     }
 	5610.10.2 = {
         holder = lineofhaxamanish53 #Ariyamna III
@@ -161,17 +167,16 @@ d_elaenar = {
     5403.11.27 = {
         holder = lineof27thdynasty26 #Hanhuher
     }
-    5409.6.6 = { #Dynasty 28
+    5409.6.6 = { #Dynasty 28 begun
         holder = 0 #Dynasty 28 move the capital to Murghyr
     }
 }
 
 c_naerphys = {
-		5000.1.1 = {
-				change_development_level = 19
-	      government = feudal_government
-		}
-
+	5000.1.1 = {
+		change_development_level = 19
+	    government = feudal_government
+	}
     5148.10.6 = { #Dynasty 27
         holder = lineof27thdynasty1 #Sanakht
     }
@@ -208,8 +213,25 @@ c_naerphys = {
     5403.11.27 = {
         holder = lineof27thdynasty26 #Hanhuher
     }
+    5409.6.6 = { #Dynasty 28 begun and capital moved in Murghyr
+		change_development_level = 17
+        holder = lineofanathalyunsroa9 #Anju_u_n
+        liege = k_harshandatt
+	}
+    5411.3.3 = {
+        holder = lineofanathalyunsroa11 #Heruor
+    }
+    5438.4.16 = {
+        holder = lineofanathalyunsroa13 #Nedrudh
+    }
+    5475.12.4 = {
+        holder = lineofanathalyunsroa15 #Eladhmes
+    }
+    5506.10.6 = {
+        liege = 0
+    }
 	6000.1.1 = {
-			change_development_level = 12
+		change_development_level = 12
 	}
     6620.01.03 = {
         holder = lineofazhanakny1
@@ -646,6 +668,7 @@ c_yalathun = {
 c_sharuneth = {
     5000.1.1 = {
 		change_development_level = 9
+        government = feudal_government
 	}
     5251.6.23 = {
         holder = lineof28thdynasty1 #Huenodh
@@ -660,7 +683,10 @@ c_sharuneth = {
     5352.4.28 = {
         holder = lineof28thdynasty7 #Lhodar
     }
-    5392.1.16 = { #Dynasty 28 begun
+    5389.12.20 = { # punishment of support Nemer's rebellion
+        holder = lineof27thdynasty25 #Answar
+    }
+    5403.11.27 = { # Aransiros became the regent
         holder = lineof28thdynasty9 #Aransiros
     }
     5430.3.15 = {
@@ -1058,6 +1084,9 @@ d_darazir = {
         holder = lineofanathalyunsroa1 #Meryijen
         government = feudal_government
         liege = k_harshandatt
+        effect = {
+			lotr_move_dejure_capital_effect = { COUNTY = c_esyarath }
+		}
     }
     5265.1.6 = {
         holder = lineofanathalyunsroa23 #Jarian
@@ -1074,9 +1103,6 @@ d_darazir = {
     }
 	6600.02.20 = {
         holder = lineofhenuhd1
-        effect = {
-			lotr_move_dejure_capital_effect = { COUNTY = c_esyarath }
-		}
     }
     6680.09.22 = {
         holder = lineofhenuhd3
@@ -1929,40 +1955,7 @@ c_thokresh = {
 
 #Duchy of Ahanim
 d_ahanim = {
-    5148.10.6 = { #Dynasty 27
-        holder = lineof27thdynasty1 #Sanakht
-    }
-    5167.11.11 = {
-        holder = lineof27thdynasty3 #Seljhan
-    }
-    5195.6.17 = {
-        holder = lineof27thdynasty5 #Meryre
-    }
-    5221.5.28 = {
-        holder = lineof27thdynasty7 #Answar
-    }
-    5225.9.15 = {
-        holder = lineof27thdynasty7brother #Mendahor
-    }
-    5253.6.24 = {
-        holder = lineof27thdynasty9 #Sanakht II
-    }
-    5291.1.26 = {
-        holder = lineof27thdynasty9brother #Nemer
-    }
-    5300.5.12 = {
-        holder = lineof27thdynasty11 #Answar II
-    }
-    5311.12.25 = {
-        holder = lineof27thdynasty13 #Psounaath
-    }
-    5356.12.1 = {
-        holder = lineof27thdynasty15 #Sanakht III
-    }
-    5384.10.28 = {
-        holder = lineof27thdynasty17 #Teleardhat
-    }
-    5403.11.27 = { #Dynasty 28
+    5409.6.6 = { #Dynasty 28 begun
         holder = lineof28thdynasty9 #Aransiros
     }
     5430.3.15 = {
@@ -2036,9 +2029,12 @@ c_murghyr = {
     5384.10.28 = {
         holder = lineof27thdynasty17 #Teleardhat
     }
-    5403.11.27 = { #Dynasty 28
+    5403.11.27 = { # Aransiros became the regent
         holder = lineof28thdynasty9 #Aransiros
     }
+	5409.6.6 = { #Dynasty 28 begun and capital moved in Murghyr
+		change_development_level = 18
+	}
     5430.3.15 = {
         holder = lineof28thdynasty11 #Ptoras
     }
@@ -2096,9 +2092,37 @@ c_murghyr = {
     }
 }
 c_phostham = {
+	5000.1.1 = {
+		change_development_level = 7
+        government = feudal_government
+	}
+    5380.5.31 = {
+        holder = lineof27thdynasty25 #Answar
+        liege = k_harshandatt
+    }
+    5389.12.20 = {
+        holder = lineof27thdynasty17 #Teleardhat
+    }
+    5403.11.27 = {
+        holder = lineofmyrridunroa7 #Shendabar
+    }
+    5404.11.5 = {
+        holder = lineofmyrridunroa9 #Jeldho_o_r
+    }
+    5441.3.23 = {
+        holder = lineofmyrridunroa11 #Jelhad
+    }
+    5466.1.26 = {
+        holder = lineofmyrridunroa13 #Ahraser
+    }
+    5485.2.9 = {
+        holder = lineofmyrridunroa15 #Saeth
+    }
+    5507.11.3 = {
+        liege = 0
+    }
 	6000.1.1 = {
 		change_development_level = 8
-        government = feudal_government
 	}
     6610.09.10 = {
         holder = lineofmyrridos1
@@ -2145,9 +2169,82 @@ c_phostham = {
     }
 }
 c_xyrenath = {
+    4000.1.1 = {
+		change_development_level = 6
+        government = feudal_government
+	}
+    4888.6.3 = {
+        holder = lineofxyrenathroa1 #Hanhuher
+        liege = k_harshandatt
+    }
+    4907.10.12 = {
+        holder = lineofxyrenathroa3 #Akhnameh
+    }
+    4955.11.12 = {
+        holder = lineofxyrenathroa5 #Sanakht
+    }
+    4992.11.10 = {
+        holder = lineofxyrenathroa7 #Khenu_u_r
+    }
+    5020.8.25 = {
+        holder = lineofxyrenathroa8 #Emeanoros
+    }
+    5043.9.27 = {
+        holder = lineofxyrenathroa9 #Raelach
+    }
+    5062.2.1 = {
+        holder = lineofxyrenathroa11 #Loken
+    }
+    5087.3.20 = {
+        holder = lineofxyrenathroa13 #Ashurmantse_r
+    }
+    5128.9.10 = {
+        holder = lineofxyrenathroa15 #Lyghtos
+    }
+    5158.3.26 = {
+        holder = lineofxyrenathroa17 #Haykor
+    }
+    5212.12.4 = {
+        holder = lineofxyrenathroa19 #Seljhan
+    }
+    5232.12.18 = {
+        holder = lineofxyrenathroa21 #Nemerath
+    }
+    5270.12.13 = {
+        holder = lineofxyrenathroa25 #Penejem
+    }
+    5319.11.17 = {
+        holder = lineofxyrenathroa27 #Answar
+    }
+    5335.5.8 = {
+        holder = lineofxyrenathroa29 #Anthra_a_ak
+    }
+    5390.4.10 = {
+        holder = lineofxyrenathroa31 #Penejem
+    }
+    5419.5.23 = {
+        holder = lineofxyrenathroa33 #Jelhad
+    }
+    5442.12.9 = {
+        holder = lineofxyrenathroa35 #Nemer
+    }
+    5478.9.6 = {
+        holder = lineofxyrenathroa37 #Amesis
+    }
+    5516.10.25 = {
+        holder = lineofxyrenathroa39 #Shendabar
+    }
+    5535.1.24 = {
+        holder = lineofxyrenathroa41 #Meryamen
+    }
+    5553.9.20 = {
+        holder = lineofxyrenathroa43 #Anazaher
+    }
+    5595.6.19 = {
+        liege = 0
+    }
 	6000.1.1 = {
 		change_development_level = 8
-        government = feudal_government
 	}
     6670.6.19 = {
         holder = lineaelenhi1 #Khenu_u_r
@@ -2181,9 +2278,88 @@ c_xyrenath = {
     }
 }
 c_thaljamar = {
+    4000.1.1 = {
+		change_development_level = 7
+        government = feudal_government
+	}
+    4888.6.3 = {
+        holder = lineofxyrenathroa1 #Hanhuher
+        liege = k_harshandatt
+    }
+    4907.10.12 = {
+        holder = lineofxyrenathroa3 #Akhnameh
+    }
+    4955.11.12 = {
+        holder = lineofxyrenathroa5 #Sanakht
+    }
+    4992.11.10 = {
+        holder = lineofxyrenathroa7 #Khenu_u_r
+    }
+    5020.8.25 = {
+        holder = lineofxyrenathroa8 #Emeanoros
+    }
+    5043.9.27 = {
+        holder = lineofxyrenathroa9 #Raelach
+    }
+    5062.2.1 = {
+        holder = lineofxyrenathroa11 #Loken
+    }
+    5087.3.20 = {
+        holder = lineofxyrenathroa13 #Ashurmantse_r
+    }
+    5128.9.10 = {
+        holder = lineofxyrenathroa15 #Lyghtos
+    }
+    5158.3.26 = {
+        holder = lineofxyrenathroa17 #Haykor
+    }
+    5212.12.4 = {
+        holder = lineofxyrenathroa19 #Seljhan
+    }
+    5232.12.18 = {
+        holder = lineofxyrenathroa21 #Nemerath
+    }
+    5270.12.13 = {
+        holder = lineofxyrenathroa25 #Penejem
+    }
+    5319.11.17 = {
+        holder = lineofxyrenathroa27 #Answar
+    }
+    5335.5.8 = {
+        holder = lineofxyrenathroa29 #Anthra_a_ak
+    }
+    5390.4.10 = {
+        holder = lineofxyrenathroa31 #Penejem
+    }
+    5419.5.23 = {
+        holder = lineofxyrenathroa33 #Jelhad
+    }
+    5438.10.10 = {
+        holder = lineofmyrridunroa11 #Jelhad
+    }
+    5466.1.26 = {
+        holder = lineofmyrridunroa13 #Ahraser
+    }
+    5485.2.9 = {
+        holder = lineofmyrridunroa15 #Saeth
+    }
+    5507.11.3 = {
+        holder = lineofxyrenathroa37 #Amesis
+    }
+    5516.10.25 = {
+        holder = lineofxyrenathroa39 #Shendabar
+    }
+    5535.1.24 = {
+        holder = lineofxyrenathroa41 #Meryamen
+    }
+    5553.9.20 = {
+        holder = lineofxyrenathroa43 #Anazaher
+    }
+    5595.6.19 = {
+        liege = 0
+    }
 	6000.1.1 = {
 		change_development_level = 9
-        government = feudal_government
 	}
     6610.09.10 = {
         holder = lineofmyrridos1
@@ -2232,6 +2408,86 @@ c_thaljamar = {
     }
 }
 c_myrridun = {
+	4000.1.1 = {
+		change_development_level = 8
+        government = feudal_government
+	}
+    4888.6.3 = {
+        holder = lineofxyrenathroa1 #Hanhuher
+        liege = k_harshandatt
+    }
+    4907.10.12 = {
+        holder = lineofxyrenathroa3 #Akhnameh
+    }
+    4955.11.12 = {
+        holder = lineofxyrenathroa5 #Sanakht
+    }
+    4992.11.10 = {
+        holder = lineofxyrenathroa7 #Khenu_u_r
+    }
+    5020.8.25 = {
+        holder = lineofxyrenathroa8 #Emeanoros
+    }
+    5043.9.27 = {
+        holder = lineofxyrenathroa9 #Raelach
+    }
+    5062.2.1 = {
+        holder = lineofxyrenathroa11 #Loken
+    }
+    5087.3.20 = {
+        holder = lineofxyrenathroa13 #Ashurmantse_r
+    }
+    5128.9.10 = {
+        holder = lineofxyrenathroa15 #Lyghtos
+    }
+    5158.3.26 = {
+        holder = lineofxyrenathroa17 #Haykor
+    }
+    5212.12.4 = {
+        holder = lineofxyrenathroa19 #Seljhan
+    }
+    5232.12.18 = {
+        holder = lineofxyrenathroa21 #Nemerath
+    }
+    5270.12.13 = {
+        holder = lineofmyrridunroa1 #Phaal
+    }
+    5299.5.11 = {
+        holder = lineofmyrridunroa3 #Saeth
+    }
+    5343.10.28 = {
+        holder = lineofmyrridunroa5 #Kobadan
+    }
+    5363.5.3 = {
+        holder = lineofmyrridunroa7 #Shendabar
+    }
+    5404.11.5 = {
+        holder = lineofmyrridunroa9 #Jeldho_o_r
+    }
+    5441.3.23 = {
+        holder = lineofmyrridunroa11 #Jelhad
+    }
+    5466.1.26 = {
+        holder = lineofmyrridunroa13 #Ahraser
+    }
+    5485.2.9 = {
+        holder = lineofmyrridunroa15 #Saeth
+    }
+    5507.11.3 = {
+        holder = lineofxyrenathroa37 #Amesis
+    }
+    5516.10.25 = {
+        holder = lineofxyrenathroa39 #Shendabar
+    }
+    5535.1.24 = {
+        holder = lineofxyrenathroa41 #Meryamen
+    }
+    5553.9.20 = {
+        holder = lineofxyrenathroa43 #Anazaher
+    }
+    5595.6.19 = {
+        liege = 0
+    }
 	6000.1.1 = {
 		change_development_level = 12
         government = feudal_government
@@ -2285,7 +2541,7 @@ c_myrridun = {
 d_kalathun = {
 	5240.10.20 = {
 		holder = lineofajmishente2 #Tabbu
-		liege = k_harshandatt
+		de_jure_liege = k_harshandatt
 	}
 	5308.11.28 = {
 		holder = lineofajmishente4 #Wa_a_la
@@ -2298,10 +2554,10 @@ d_kalathun = {
 	}
 	5399.2.18 = {
 		holder = lineofajmishente10
-		liege = 0
 	}
 	6000.1.1  = {
 		holder = 0
+        de_jure_liege = k_kirmlesra
 	}
 	6985.1.1 = {
 		holder = lineofkshandi3
@@ -2585,42 +2841,6 @@ c_xhazadun = {
 
 #Duchy of Fazralim
 d_fazralim = {
-    5251.6.23 = {
-        holder = lineof28thdynasty1 #Huenodh
-        government = feudal_government
-        liege = k_harshandatt
-    }
-    5301.3.6 = {
-        holder = lineof28thdynasty3 #Eladhmantse_r
-    }
-    5328.2.11 = {
-        holder = lineof28thdynasty5 #Eladhmes
-    }
-    5352.4.28 = {
-        holder = lineof28thdynasty7 #Lhodar
-    }
-    5392.1.16 = { #Dynasty 28 begun
-        holder = lineof28thdynasty9 #Aransiros
-    }
-    5430.3.15 = {
-        holder = lineof28thdynasty11 #Ptoras
-    }
-    5438.8.28 = {
-        holder = lineof28thdynasty13 #Eladhny
-    }
-    5505.6.3 = {
-        holder = lineof28thdynasty23 #Anju_u_n
-    }
-    5513.4.7 = {
-        holder = lineof28thdynasty17 #Emeanoros
-    }
-    5550.3.19 = {
-        holder = lineof28thdynasty19 #Eladhmes
-    }
-    5567.1.1 = { #28 Dynasty end
-        holder = 0
-        liege = 0
-    }
     6682.12.19 = {
         holder = linemedeyun1 #Raesaeth
         government = clan_government
@@ -2657,12 +2877,9 @@ c_myrhazar = {
     5000.1.1 = {
 		change_development_level = 10
 	}
-    5251.6.23 = {
-        holder = lineof28thdynasty1 #Huenodh
-        liege = k_harshandatt
-    }
-    5301.3.6 = {
+    5291.1.11 = {
         holder = lineof28thdynasty3 #Eladhmantse_r
+        liege = k_harshandatt
     }
     5328.2.11 = {
         holder = lineof28thdynasty5 #Eladhmes
@@ -2670,7 +2887,7 @@ c_myrhazar = {
     5352.4.28 = {
         holder = lineof28thdynasty7 #Lhodar
     }
-    5392.1.16 = { #Dynasty 28 begun
+    5392.1.16 = {
         holder = lineof28thdynasty9 #Aransiros
     }
     5430.3.15 = {
@@ -2741,8 +2958,9 @@ c_rynarath = {
         holder = lineof28thdynasty1 #Huenodh
         liege = k_harshandatt
     }
-    5301.3.6 = {
+    5291.1.11 = {
         holder = lineof28thdynasty3 #Eladhmantse_r
+        liege = k_harshandatt
     }
     5328.2.11 = {
         holder = lineof28thdynasty5 #Eladhmes
@@ -2750,7 +2968,7 @@ c_rynarath = {
     5352.4.28 = {
         holder = lineof28thdynasty7 #Lhodar
     }
-    5392.1.16 = { #Dynasty 28 begun
+    5392.1.16 = {
         holder = lineof28thdynasty9 #Aransiros
     }
     5430.3.15 = {
@@ -2811,8 +3029,41 @@ c_rynarath = {
     } 
 }
 c_lonzamar = { 
+	5000.1.1 = {
+		change_development_level = 8
+        government = feudal_government
+	}
+    5289.11.28 = {
+        holder = lineoflonzamarroa1 #Phaal
+        liege = k_harshandatt
+    }
+    5322.2.8 = {
+        holder = lineoflonzamarroa2 #Asharam
+    }
+    5353.9.5 = {
+        holder = lineoflonzamarroa3 #Nh_elos
+    }
+    5359.3.8 = {
+        holder = lineoflonzamarroa5 #Sharlar
+    }
+    5408.7.19 = {
+        holder = lineoflonzamarroa7 #Telearudh
+    }
+    5436.7.19 = {
+        holder = lineoflonzamarroa9 #Eladhny
+    }
+    5460.5.12 = {
+        holder = lineoflonzamarroa12 #Nh_elos
+    }
+    5473.7.1 = {
+        holder = lineoflonzamarroa11 #Anushnekhet, be appointed to rule the realm after his younger brother vanished
+    }
+    5497.3.9 = {
+        liege = 0
+    }
 	6000.1.1 = {
 		change_development_level = 9
+        government = clan_government
 	}
     6682.12.19 = {
         holder = linemedeyun1 #Raesaeth
@@ -2846,9 +3097,22 @@ c_lonzamar = {
     }
 }
 c_harsholim = {
+	5000.1.1 = {
+		change_development_level = 5
+        government = feudal_government
+	}
+    5352.2.27 = {
+        holder = lineofnahpharoa3 #Horastis
+        liege = k_harshandatt
+    }
+    5385.10.21 = {
+        holder = lineofnahpharoa5 #Ardoka_a_n
+    }
+    5408.12.5 = {
+        liege = 0
+    }
 	6000.1.1 = {
 		change_development_level = 7
-        government = feudal_government
 	}
     6605.05.03 = {
         holder = lineofnahphis1
@@ -2907,9 +3171,37 @@ c_harsholim = {
     }
 }
 c_nahphathir = {
+	5000.1.1 = {
+		change_development_level = 6
+        government = feudal_government
+	}
+    5352.2.27 = {
+        holder = lineofnahpharoa3 #Horastis
+        liege = k_harshandatt
+    }
+    5385.10.21 = {
+        holder = lineofnahpharoa5 #Ardoka_a_n
+    }
+    5408.12.5 = {
+        holder = lineoflonzamarroa5 #Sharlar
+    }
+    5408.7.19 = {
+        holder = lineoflonzamarroa7 #Telearudh
+    }
+    5436.7.19 = {
+        holder = lineoflonzamarroa9 #Eladhny
+    }
+    5460.5.12 = {
+        holder = lineoflonzamarroa12 #Nh_elos
+    }
+    5473.7.1 = {
+        holder = lineoflonzamarroa11 #Anushnekhet, be appointed to rule the realm after his younger brother vanished
+    }
+    5497.3.9 = {
+        liege = 0
+    }
 	6000.1.1 = {
 		change_development_level = 8
-        government = feudal_government
 	}
     6605.05.03 = {
         holder = lineofnahphis1
@@ -2961,8 +3253,19 @@ c_nahphathir = {
 
 #Duchy of Yelzhat Harj
 d_yelzhat_harj = {
+    5330.1.4 = {
+        holder = lineofathyrmorroa1 #Haykor
+        government = feudal_government
+    }
+    5361.7.30 = {
+        holder = lineofkamradaroa1 #Ka_a_mrada_a_
+    }
+    5364.5.15 = {
+        holder = 0
+    }
     6810.7.22 = { # Horimeer of Jhonarath conquer Athyrmor and found the duchy
         holder = linehorimeer5 #Hamshi
+        government = clan_government
     }
     6834.10.5 = {
         holder = linehorimeer7 #Jehurak
@@ -2990,8 +3293,46 @@ d_yelzhat_harj = {
     }
 }
 c_athyrmor = {
-	6000.1.1 = {
+	5000.1.1 = {
 		change_development_level = 11
+	}
+    5330.1.4 = {
+        holder = lineofathyrmorroa1 #Haykor
+        liege = k_harshandatt
+    }
+    5361.7.30 = {
+        holder = lineofkamradaroa1 #Ka_a_mrada_a_
+    }
+    5364.5.15 = { 
+        holder = lineof28thdynasty7 #Lhodar
+    }
+    5392.1.16 = {
+        holder = lineof28thdynasty9 #Aransiros
+    }
+    5430.3.15 = {
+        holder = lineof28thdynasty11 #Ptoras
+    }
+    5438.8.28 = {
+        holder = lineof28thdynasty13 #Eladhny
+    }
+    5505.6.3 = {
+        holder = lineof28thdynasty23 #Anju_u_n
+    }
+    5509.4.7 = {
+        holder = lineof28thdynasty17 #Emeanoros
+    }
+    5510.1.1 = { #submit to khyan
+        liege = e_khy
+    }
+    5550.3.19 = {
+        holder = lineof28thdynasty19 #Eladhmes
+    }
+    5567.1.1 = { #Dynasty 29
+        holder = lineofhaxamanish49 #Xshayârshan IV
+    }
+	6000.1.1 = {
+		change_development_level = 12
+        liege = 0
 	}
     6682.12.19 = {
         holder = linemedeyun1 #Raesaeth
@@ -3031,8 +3372,23 @@ c_athyrmor = {
     }
 }
 c_velkarim = {
+	5000.1.1 = {
+		change_development_level = 7
+        government = feudal_government
+	}
+    5330.1.4 = {
+        holder = lineofathyrmorroa1 #Haykor
+    }
+    5361.7.30 = {
+        holder = lineofkamradaroa1 #Ka_a_mrada_a_
+    }
+    5364.5.15 = {
+        holder = lineofathyrmorroa2
+        liege = k_harshandatt
+    }
 	6000.1.1 = {
 		change_development_level = 9
+        liege = 0
 	}
     6682.11.9 = {
         holder = lineaemeer1 #Nh_elos
@@ -3072,8 +3428,41 @@ c_velkarim = {
     }
 }
 c_jhonarath = {
+    5000.1.1 = {
+		change_development_level = 8
+        government = feudal_government
+	}
+    5330.1.4 = {
+        holder = lineofathyrmorroa1 #Haykor
+    }
+    5361.7.30 = {
+        holder = lineofkamradaroa1 #Ka_a_mrada_a_
+    }
+    5364.5.15 = {
+        holder = lineofzirkharoa5 #Jehuhor
+        liege = k_harshandatt
+    }
+    5368.7.14 = {
+        holder = lineofzirkharoa7 #Annutak
+    }
+    5394.8.9 = {
+        holder = lineofzirkharoa9 #Anhu_u_rnehat
+    }
+    5433.4.8 = {
+        holder = lineofzirkharoa11 #Kherju_u_d
+    }
+    5465.3.19 = {
+        holder = lineofzirkharoa13 #Sharlar
+    }
+    5505.11.21 = {
+        holder = lineofzirkharoa17 #Sharlar
+    }
+    5518.2.20 = {
+        liege = 0
+    }
 	6000.1.1 = {
 		change_development_level = 9
+        government = clan_government
 	}
     6686.11.20 = {
         holder = linehorimeer1 #Raelach
@@ -3110,6 +3499,38 @@ c_jhonarath = {
     }
 }
 c_kaljarin = {
+	5000.1.1 = {
+		change_development_level = 6
+        government = feudal_government
+	}
+    5289.11.28 = {
+        holder = lineoflonzamarroa1 #Phaal
+        liege = k_harshandatt
+    }
+    5322.2.8 = {
+        holder = lineoflonzamarroa2 #Asharam
+    }
+    5353.9.5 = {
+        holder = lineoflonzamarroa3 #Nh_elos
+    }
+    5359.3.8 = {
+        holder = lineoflonzamarroa5 #Sharlar
+    }
+    5408.7.19 = {
+        holder = lineoflonzamarroa7 #Telearudh
+    }
+    5436.7.19 = {
+        holder = lineoflonzamarroa9 #Eladhny
+    }
+    5460.5.12 = {
+        holder = lineoflonzamarroa12 #Nh_elos
+    }
+    5473.7.1 = {
+        holder = lineoflonzamarroa11 #Anushnekhet, be appointed to rule the realm after his younger brother vanished
+    }
+    5497.3.9 = {
+        liege = 0
+    }
 	6000.1.1 = {
 		change_development_level = 7
 	}
@@ -3149,8 +3570,22 @@ c_kaljarin = {
     }
 }
 c_veyladar = {
-	6000.1.1 = {
+	5000.1.1 = {
 		change_development_level = 7
+        government = feudal_government
+	}
+    5330.1.4 = {
+        holder = lineofathyrmorroa1 #Haykor
+    }
+    5361.7.30 = {
+        holder = lineofkamradaroa1 #Ka_a_mrada_a_
+    }
+    5364.5.15 = {
+        holder = lineofkamradaroa2 #Phaalnarva
+    }
+	6000.1.1 = {
+        change_development_level = 8
+		government = clan_government
 	}
     6686.11.20 = {
         holder = linehorimeer1 #Raelach
@@ -3189,6 +3624,38 @@ c_veyladar = {
     }
 }
 c_zirkha = {
+    5000.1.1 = {
+		change_development_level = 4
+        government = feudal_government
+	}
+    5286.11.20 = {
+        holder = lineofzirkharoa1 #Sharlar
+        liege = k_harshandatt
+    }
+    5307.3.26 = {
+        holder = lineofzirkharoa3 #Thefkerud
+    }
+    5348.10.8 = {
+        holder = lineofzirkharoa5 #Jehuhor
+    }
+    5368.7.14 = {
+        holder = lineofzirkharoa7 #Annutak
+    }
+    5394.8.9 = {
+        holder = lineofzirkharoa9 #Anhu_u_rnehat
+    }
+    5433.4.8 = {
+        holder = lineofzirkharoa11 #Kherju_u_d
+    }
+    5465.3.19 = {
+        holder = lineofzirkharoa13 #Sharlar
+    }
+    5505.11.21 = {
+        holder = lineofzirkharoa17 #Sharlar
+    }
+    5518.2.20 = {
+        liege = 0
+    }
 	6000.1.1 = {
 		change_development_level = 6
         government = tribal_government

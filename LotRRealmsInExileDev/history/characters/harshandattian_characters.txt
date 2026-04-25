@@ -44,6 +44,13 @@
 # Line of Eladhmes, Lord of Darnaphys in RoA ##
 # Line of Meryijen, Lord of Anathalyu in RoA ##
 # Line of Kheti, High Lord of Jelhat Kurj in RoA ##
+# Line of Anazaher, Oldest Lord of Xyrenath in RoA ##
+# Line of Phaal, Branch of Xyrenath House and Lord of Myrridon in RoA ##
+# Line of Ninejener, Kinsmen of 28th dynasty and Lord of Lonzamar in RoA ##
+# Line of Nemerath, origined from craftsmen and became Lord of Nahphathîr in RoA ##
+# Line of Sharlar, Stormbound Lord of Zirkha in RoA ##
+# Line of Haykor, former lord of Athyrmor in RoA ##
+# Line of Kâmradâ, Nuari rebels of Yelzhat Harj in RoA ##
 
 ## Line of Yotedros ##
 lineyotedros1 = {
@@ -47600,7 +47607,11 @@ lineof27thdynasty19 = {
         trait = callous
     }
 
-    5438.12.28 = {
+    5403.11.27 = {
+        religion = faith_nhazadh
+    }
+
+    5448.12.28 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -47633,6 +47644,10 @@ lineof27thdynasty20 = {
 
     5388.11.23 = {
         birth = yes
+    }
+
+    5403.11.27 = {
+        religion = faith_nhazadh
     }
 
     5461.8.25 = {
@@ -47694,6 +47709,7 @@ lineof27thdynasty22 = {
     trait = trusting
     trait = zealous
     trait = gluttonous
+    trait = fornicator
 
     diplomacy = 7
     martial = 3
@@ -47811,7 +47827,7 @@ lineof27thdynasty25 = {
     father = lineof27thdynasty15
     mother = lineof27thdynasty16
 
-    religion = faith_nhazadh
+    religion = faith_saath
     culture = muranian
 
     sexuality = heterosexual
@@ -47832,6 +47848,23 @@ lineof27thdynasty25 = {
     5360.5.31 = {
         birth = yes
     }
+
+    5380.5.31 = {
+		effect = {
+		vassal_contract_set_obligation_level = {
+			    type = special_contract
+			    level = 3
+		}
+        vassal_contract_set_obligation_level = { 
+				type = feudal_government_taxes 
+				level = 1
+			}
+        vassal_contract_set_obligation_level = { 
+				type = feudal_government_levies 
+				level = 3
+			}
+        }
+	}
 
     5379.1.1 = {
         add_spouse = lineofdarnaphysroa12
@@ -48106,11 +48139,11 @@ lineof28thdynasty7 = {
     diplomacy = 3
     martial = 2
     stewardship = 3
-    intrigue = 9
+    intrigue = 8
     learning = 5
     prowess = 5
 
-    trait = education_intrigue_4
+    trait = education_intrigue_3
     trait = intellect_good_1
 
     5331.10.26 = {
@@ -48201,7 +48234,7 @@ lineof28thdynasty9 = {
         birth = yes
     }
 
-    5394.2.1 = {
+    5382.2.1 = {
         add_spouse = lineofgalatajroa5
     }
 
@@ -48360,6 +48393,24 @@ lineof28thdynasty13 = {
 		}
 	}
 
+	5438.10.10 = { # Jelhad support elder Nameh to the throne, he failed and be in prison
+        effect = {
+			if = {
+				limit = {
+					character:lineofxyrenathroa33 ?= { is_alive = yes }
+				}
+				imprison = {
+					target = character:lineofxyrenathroa33
+					type = dungeon
+				}
+			}
+		}
+    }
+
+    5443.1.2 = {
+        add_spouse = lineoflonzamarroa11
+    }
+
     5449.1.2 = {
         add_spouse = lineof28thdynasty14
     }
@@ -48421,10 +48472,9 @@ lineof28thdynasty15 = {
 
     sexuality = heterosexual
 
-    trait = generous
-    trait = patient
+    disallow_random_traits = yes
     trait = content
-    trait = lifestyle_hunter
+    trait = rowdy
 
     diplomacy = 4
     martial = 7
@@ -48437,6 +48487,12 @@ lineof28thdynasty15 = {
 
     5453.11.24 = {
         birth = yes
+    }
+
+    5469.11.24 = {
+        trait = generous
+        trait = patient
+        trait = lifestyle_hunter
     }
 
     5481.3.2 = {
@@ -48697,25 +48753,32 @@ lineof28thdynasty23 = {
     culture = muranian
 
     father = lineof28thdynasty13
-    mother = lineof28thdynasty14
+    mother = lineoflonzamarroa11
 
     sexuality = heterosexual
 
+    disallow_random_traits = yes
+
     trait = cynical
-    trait = diligent
-    trait = arrogant
+    trait = bossy
 
-    diplomacy = 1
-    martial = 3
-    stewardship = 4
+    diplomacy = 5
+    martial = 9
+    stewardship = 8
     intrigue = 5
-    learning = 6
-    prowess = 3
+    learning = 7
+    prowess = 5
 
-    trait = education_intrigue_2
+    trait = education_martial_4
 
-    5460.5.30 = {
+    5456.5.30 = {
         birth = yes
+    }
+
+    5476.5.30 = {
+        trait = diligent
+        trait = arrogant
+        trait = shrewd
     }
 
     5484.3.2 = {
@@ -48724,6 +48787,7 @@ lineof28thdynasty23 = {
 
     5499.10.12 = {
         trait = sadistic
+        trait = torturer
         religion = faith_sened
     }
 
@@ -49737,10 +49801,10 @@ lineofgalatajroa10 = {
 
     sexuality = heterosexual
 
+    disallow_random_traits = yes
+
     trait = deceitful
-    trait = stubborn
-    trait = humble
-    trait = torturer
+    trait = charming
 
     diplomacy = 6
     martial = 5
@@ -49753,6 +49817,12 @@ lineofgalatajroa10 = {
 
     5436.2.19 = {
         birth = yes
+    }
+
+    5452.2.19 = {
+        trait = stubborn
+        trait = humble
+        trait = torturer
     }
 
     5460.11.28 = {
@@ -49806,7 +49876,7 @@ lineofirashalroa1 = {
 		effect = {
 		vassal_contract_set_obligation_level = {
 			    type = special_contract
-			    level = 1
+			    level = 3
 		}
         vassal_contract_set_obligation_level = {
                 type = religious_rights
@@ -50002,7 +50072,7 @@ lineofirashalroa6 = {
 		effect = {
 		vassal_contract_set_obligation_level = {
 			    type = special_contract
-			    level = 1
+			    level = 3
 		}
         vassal_contract_set_obligation_level = {
                 type = religious_rights
@@ -50092,7 +50162,7 @@ lineofirashalroa8 = {
 		effect = {
 		vassal_contract_set_obligation_level = {
 			    type = special_contract
-			    level = 1
+			    level = 3
 		}
         vassal_contract_set_obligation_level = {
                 type = religious_rights
@@ -50157,9 +50227,7 @@ lineofirashalroa10 = {
 
     sexuality = heterosexual
 
-    trait = brave
-    trait = arbitrary
-    trait = stubborn
+    disallow_random_traits = yes
 
     diplomacy = 4
     martial = 7
@@ -50170,8 +50238,16 @@ lineofirashalroa10 = {
 
     trait = education_martial_3
 
+    trait = rowdy
+
     5458.11.1 = {
         birth = yes
+    }
+
+    5474.11.1 = {
+        trait = brave
+        trait = arbitrary
+        trait = stubborn
     }
 
     5509.4.7 = {
@@ -51346,7 +51422,7 @@ lineofanathalyunsroa17 = {
 		effect = {
         vassal_contract_set_obligation_level = {
                 type = special_contract
-                level = 1
+                level = 3
             }
         vassal_contract_set_obligation_level = {
                 type = succession_rights
@@ -51407,7 +51483,7 @@ lineofanathalyunsroa19 = {
 
     sexuality = heterosexual
 
-    trait = rowdy
+    trait = bossy
     trait = greedy
     trait = forgiving
     trait = brave
@@ -52025,6 +52101,8 @@ lineofjelhatroa11 = {
     trait = impatient
     trait = compassionate
 
+    trait = rowdy
+
     diplomacy = 5
     martial = 6
     stewardship = 4
@@ -52040,5 +52118,4031 @@ lineofjelhatroa11 = {
 
     5406.6.14 = {
         death = { death_reason = death_execution killer = lineof28thdynasty9 }
+    }
+}
+
+# Line of Anazaher, Oldest Lord of Xyrenath in RoA ##
+
+lineofxyrenathroa1 = {
+    name = Anazaher
+
+    dynasty = dynasty_xyrenathroa
+    religion = faith_nhazadh
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = humble
+    trait = brave
+    trait = zealous
+
+    trait = peasant_leader
+    trait = loyal
+
+    diplomacy = 6
+    martial = 7
+    stewardship = 5
+    intrigue = 2
+    learning = 4
+    prowess = 8
+
+    trait = education_martial_3
+
+    4845.6.3 = {
+        birth = yes
+    }
+
+    4870.9.26 = {
+        add_spouse = lineofxyrenathroa2
+    }
+
+    4907.10.12 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofxyrenathroa2 = {
+    name = Asenjehuhor
+    female = yes
+
+    religion = faith_nhazadh
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = brave
+    trait = callous
+    trait = forgiving
+
+    diplomacy = 4
+    martial = 6
+    stewardship = 1
+    intrigue = 6
+    learning = 4
+    prowess = 7
+
+    trait = education_martial_3
+
+    4853.8.9 = {
+        birth = yes
+    }
+
+    4933.4.8 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofxyrenathroa3 = {
+    name = Akhnameh
+
+    dynasty = dynasty_xyrenathroa
+    religion = faith_nhazadh
+    culture = muranian
+
+    father = lineofxyrenathroa1
+    mother = lineofxyrenathroa2
+
+    sexuality = heterosexual
+
+    trait = paranoid
+    trait = humble
+    trait = just
+
+    diplomacy = 3
+    martial = 6
+    stewardship = 9
+    intrigue = 4
+    learning = 4
+    prowess = 3
+
+    trait = education_stewardship_4
+
+    4884.11.4 = {
+        birth = yes
+    }
+
+    4915.9.28 = {
+        add_spouse = lineofxyrenathroa4
+    }
+
+    4955.11.12 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofxyrenathroa4 = {
+    name = Karnarun
+    female = yes
+
+    religion = faith_nhazadh
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = wrathful
+    trait = gluttonous
+    trait = lazy
+
+    diplomacy = 1
+    martial = 4
+    stewardship = 4
+    intrigue = 4
+    learning = 8
+    prowess = 9
+
+    trait = education_learning_2
+
+    4881.8.21 = {
+        birth = yes
+    }
+
+    4951.11.27 = {
+        death = { death_reason = death_cancer }
+    }
+}
+
+lineofxyrenathroa5 = {
+    name = Sanakht
+
+    dynasty = dynasty_xyrenathroa
+    religion = faith_nhazadh
+    culture = muranian
+
+    father = lineofxyrenathroa3
+    mother = lineofxyrenathroa4
+
+    sexuality = heterosexual
+
+    trait = generous
+    trait = patient
+    trait = stubborn
+
+    diplomacy = 3
+    martial = 3
+    stewardship = 5
+    intrigue = 2
+    learning = 4
+    prowess = 6
+
+    trait = education_stewardship_2
+
+    4921.4.2 = {
+        birth = yes
+    }
+
+    4944.9.25 = {
+        add_spouse = lineofxyrenathroa6
+    }
+
+    4992.11.10 = {
+        death = { death_reason = death_smallpox }
+    }
+}
+
+lineofxyrenathroa6 = {
+    name = Saathnotra
+    female = yes
+
+    religion = faith_nhazadh
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = compassionate
+    trait = just
+    trait = arrogant
+
+    diplomacy = 4
+    martial = 3
+    stewardship = 4
+    intrigue = 6
+    learning = 7
+    prowess = 7
+
+    trait = education_learning_1
+
+    4920.8.25 = {
+        birth = yes
+    }
+
+    4997.11.14 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofxyrenathroa7 = {
+    name = Khenu_u_r
+
+    dynasty = dynasty_xyrenathroa
+    religion = faith_nhazadh
+    culture = muranian
+
+    father = lineofxyrenathroa5
+    mother = lineofxyrenathroa6
+
+    sexuality = heterosexual
+
+    trait = arbitrary
+    trait = shy
+    trait = forgiving
+
+    diplomacy = 3
+    martial = 2
+    stewardship = 3
+    intrigue = 9
+    learning = 1
+    prowess = 5
+
+    trait = education_intrigue_2
+
+    4956.2.4 = {
+        birth = yes
+    }
+
+    4977.1.22 = {
+        add_spouse = lineofxyrenathroa7wife
+    }
+
+    5020.8.25 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofxyrenathroa7wife = {
+    name = Answir
+    female = yes
+
+    religion = faith_nhazadh
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = lazy
+    trait = just
+    trait = honest
+
+    diplomacy = 2
+    martial = 8
+    stewardship = 5
+    intrigue = 5
+    learning = 4
+    prowess = 3
+
+    trait = education_martial_3
+
+    4954.1.18 = {
+        birth = yes
+    }
+
+    5037.8.19 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofxyrenathroa8 = {
+    name = Emeanoros
+
+    dynasty = dynasty_xyrenathroa
+    religion = faith_nhazadh
+    culture = muranian
+
+    father = lineofxyrenathroa7
+    mother = lineofxyrenathroa7wife
+
+    sexuality = heterosexual
+
+    trait = shy
+    trait = craven
+    trait = patient
+
+    diplomacy = 2
+    martial = 4
+    stewardship = 2
+    intrigue = 1
+    learning = 7
+    prowess = 6
+
+    trait = education_learning_3
+
+    4983.1.20 = {
+        birth = yes
+    }
+
+    5043.9.27 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofxyrenathroa9 = {
+    name = Raelach
+
+    dynasty = dynasty_xyrenathroa
+    religion = faith_nhazadh
+    culture = muranian
+
+    father = lineofxyrenathroa7
+    mother = lineofxyrenathroa7wife
+
+    sexuality = heterosexual
+
+    trait = just
+    trait = stubborn
+    trait = lazy
+
+    diplomacy = 2
+    martial = 4
+    stewardship = 2
+    intrigue = 1
+    learning = 4
+    prowess = 6
+
+    trait = education_martial_2
+
+    4990.5.24 = {
+        birth = yes
+    }
+
+    5014.1.14 = {
+        add_spouse = lineofxyrenathroa10
+    }
+
+    5062.2.1 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofxyrenathroa10 = {
+    name = Enerat
+    female = yes
+
+    religion = faith_nhazadh
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = greedy
+    trait = forgiving
+    trait = lustful
+
+    diplomacy = 5
+    martial = 8
+    stewardship = 4
+    intrigue = 2
+    learning = 5
+    prowess = 5
+
+    trait = education_martial_2
+
+    4992.12.17 = {
+        birth = yes
+    }
+
+    5051.8.24 = {
+        death = { death_reason = death_smallpox }
+    }
+}
+
+lineofxyrenathroa11 = {
+    name = Loken
+
+    dynasty = dynasty_xyrenathroa
+    religion = faith_nhazadh
+    culture = muranian
+
+    father = lineofxyrenathroa9
+    mother = lineofxyrenathroa10
+
+    sexuality = heterosexual
+
+    trait = humble
+    trait = lustful
+    trait = compassionate
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 6
+    intrigue = 6
+    learning = 3
+    prowess = 6
+
+    trait = education_stewardship_2
+
+    5021.3.8 = {
+        birth = yes
+    }
+
+    5055.5.15 = {
+        add_spouse = lineofxyrenathroa12
+    }
+
+    5087.3.20 = {
+        death = { death_reason = death_murder  }
+    }
+}
+
+lineofxyrenathroa12 = {
+    name = Sezhana
+    female = yes
+
+    religion = faith_nhazadh
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = fickle
+    trait = diligent
+    trait = gregarious
+
+    diplomacy = 3
+    martial = 4
+    stewardship = 1
+    intrigue = 5
+    learning = 3
+    prowess = 7
+
+    trait = education_intrigue_3
+
+    5022.9.18 = {
+        birth = yes
+    }
+
+    5065.7.1 = {
+        death = { death_reason = death_typhus }
+    }
+}
+
+lineofxyrenathroa13 = {
+    name = Ashurmantse_r
+
+    dynasty = dynasty_xyrenathroa
+    religion = faith_nhazadh
+    culture = muranian
+
+    father = lineofxyrenathroa11
+    mother = lineofxyrenathroa12
+
+    sexuality = heterosexual
+
+    trait = deceitful
+    trait = calm
+    trait = just
+
+    diplomacy = 8
+    martial = 3
+    stewardship = 7
+    intrigue = 6
+    learning = 3
+    prowess = 3
+
+    trait = education_diplomacy_2
+
+    5060.11.2 = {
+        birth = yes
+    }
+
+    5083.11.18 = {
+        add_spouse = lineofxyrenathroa14
+    }
+
+    5128.9.10 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofxyrenathroa14 = {
+    name = Neheser
+    female = yes
+
+    religion = faith_nhazadh
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = craven
+    trait = forgiving
+    trait = deceitful
+
+    diplomacy = 7
+    martial = 5
+    stewardship = 4
+    intrigue = 7
+    learning = 6
+    prowess = 6
+
+    trait = education_diplomacy_3
+
+    5057.8.16 = {
+        birth = yes
+    }
+
+    5123.5.3 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofxyrenathroa15 = {
+    name = Lyghtos
+
+    dynasty = dynasty_xyrenathroa
+    religion = faith_nhazadh
+    culture = muranian
+
+    father = lineofxyrenathroa13
+    mother = lineofxyrenathroa14
+
+    sexuality = heterosexual
+
+    trait = generous
+    trait = patient
+    trait = content
+
+    diplomacy = 4
+    martial = 7
+    stewardship = 4
+    intrigue = 5
+    learning = 4
+    prowess = 4
+
+    trait = education_martial_3
+
+    5096.11.14 = {
+        birth = yes
+    }
+
+    5121.5.24 = {
+        add_spouse = lineofxyrenathroa16
+    }
+
+    5158.3.26 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofxyrenathroa16 = {
+    name = Nefermaram
+    female = yes
+
+    religion = faith_nhazadh
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = forgiving
+    trait = fickle
+    trait = lustful
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 5
+    intrigue = 4
+    learning = 6
+    prowess = 5
+
+    trait = education_learning_2
+
+    5095.10.9 = {
+        birth = yes
+    }
+
+    5172.4.18 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofxyrenathroa17 = {
+    name = Haykor
+
+    dynasty = dynasty_xyrenathroa
+    religion = faith_nhazadh
+    culture = muranian
+
+    father = lineofxyrenathroa15
+    mother = lineofxyrenathroa16
+
+    sexuality = heterosexual
+
+    trait = gluttonous
+    trait = lustful
+    trait = trusting
+
+    diplomacy = 8
+    martial = 2
+    stewardship = 1
+    intrigue = 7
+    learning = 4
+    prowess = 5
+
+    trait = education_diplomacy_1
+
+    5134.11.14 = {
+        birth = yes
+    }
+
+    5158.10.5 = {
+        add_spouse = lineofxyrenathroa18
+    }
+
+    5212.12.4 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofxyrenathroa18 = {
+    name = Jaridet
+    female = yes
+
+    religion = faith_nhazadh
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = impatient
+    trait = honest
+    trait = ambitious
+
+    diplomacy = 4
+    martial = 6
+    stewardship = 5
+    intrigue = 5
+    learning = 7
+    prowess = 6
+
+    trait = education_learning_1
+
+    5135.10.5 = {
+        birth = yes
+    }
+
+    5218.10.8 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofxyrenathroa19 = {
+    name = Seljhan
+
+    dynasty = dynasty_xyrenathroa
+    religion = faith_nhazadh
+    culture = muranian
+
+    father = lineofxyrenathroa17
+    mother = lineofxyrenathroa18
+
+    sexuality = heterosexual
+
+    trait = greedy
+    trait = lazy
+    trait = sadistic
+
+    diplomacy = 5
+    martial = 5
+    stewardship = 5
+    intrigue = 4
+    learning = 3
+    prowess = 5
+
+    trait = education_diplomacy_4
+
+    5159.8.21 = {
+        birth = yes
+    }
+
+    5181.8.13 = {
+        add_spouse = lineofxyrenathroa20
+    }
+
+    5232.12.18 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofxyrenathroa20 = {
+    name = Nemerati
+    female = yes
+
+    religion = faith_nhazadh
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = wrathful
+    trait = content
+    trait = greedy
+
+    diplomacy = 8
+    martial = 5
+    stewardship = 4
+    intrigue = 9
+    learning = 3
+    prowess = 4
+
+    trait = education_intrigue_2
+
+    5156.5.2 = {
+        birth = yes
+    }
+
+    5224.2.21 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofxyrenathroa21 = {
+    name = Nemerath
+
+    dynasty = dynasty_xyrenathroa
+    religion = faith_nhazadh
+    culture = muranian
+
+    father = lineofxyrenathroa19
+    mother = lineofxyrenathroa20
+
+    sexuality = heterosexual
+
+    trait = honest
+    trait = callous
+    trait = cynical
+    trait = incapable
+
+    diplomacy = 4
+    martial = 6
+    stewardship = 2
+    intrigue = 6
+    learning = 5
+    prowess = 5
+
+    trait = education_martial_1
+
+    5190.8.2 = {
+        birth = yes
+    }
+
+    5212.3.20 = {
+        add_spouse = lineofxyrenathroa22
+    }
+
+    5270.12.13 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofxyrenathroa22 = {
+    name = Yohmatre
+    female = yes
+
+    religion = faith_nhazadh
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = craven
+    trait = honest
+    trait = temperate
+
+    diplomacy = 6
+    martial = 4
+    stewardship = 8
+    intrigue = 7
+    learning = 5
+    prowess = 8
+
+    trait = education_stewardship_4
+
+    5192.5.3 = {
+        birth = yes
+    }
+
+    5270.2.1 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofxyrenathroa23 = {
+    name = Raekaten
+
+    dynasty = dynasty_xyrenathroa
+    religion = faith_nhazadh
+    culture = muranian
+
+    father = lineofxyrenathroa21
+    mother = lineofxyrenathroa22
+
+    sexuality = heterosexual
+
+    trait = patient
+    trait = generous
+    trait = brave
+
+    diplomacy = 2
+    martial = 5
+    stewardship = 4
+    intrigue = 3
+    learning = 3
+    prowess = 6
+
+    trait = education_martial_4
+
+    5219.4.27 = {
+        birth = yes
+    }
+
+    5235.6.6 = {
+        add_spouse = lineofxyrenathroa24
+    }
+
+    5253.4.17 = {
+        death = { death_reason = death_treatment }
+    }
+}
+
+lineofxyrenathroa24 = {
+    name = Ontnarun
+    female = yes
+
+    religion = faith_nhazadh
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = vengeful
+    trait = stubborn
+    trait = temperate
+
+    diplomacy = 3
+    martial = 5
+    stewardship = 3
+    intrigue = 7
+    learning = 5
+    prowess = 4
+
+    trait = education_intrigue_2
+
+    5218.5.14 = {
+        birth = yes
+    }
+
+    5299.6.2 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofxyrenathroa25 = {
+    name = Penejem
+
+    dynasty = dynasty_xyrenathroa
+    religion = faith_nhazadh
+    culture = muranian
+
+    father = lineofxyrenathroa23
+    mother = lineofxyrenathroa24
+
+    sexuality = homosexual
+
+    trait = honest
+    trait = stubborn
+    trait = zealous
+
+    diplomacy = 3
+    martial = 3
+    stewardship = 3
+    intrigue = 1
+    learning = 5
+    prowess = 7
+
+    trait = education_learning_2
+
+    5243.10.26 = {
+        birth = yes
+    }
+
+    5273.6.23 = {
+        add_spouse = lineofxyrenathroa26
+    }
+
+    5319.11.17 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofxyrenathroa26 = {
+    name = Ilthana
+    female = yes
+
+    religion = faith_nhazadh
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = impatient
+    trait = greedy
+    trait = calm
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 5
+    intrigue = 4
+    learning = 6
+    prowess = 3
+
+    trait = education_learning_3
+
+    5240.12.4 = {
+        birth = yes
+    }
+
+    5315.10.21 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofxyrenathroa27 = {
+    name = Answar
+
+    dynasty = dynasty_xyrenathroa
+    religion = faith_nhazadh
+    culture = muranian
+
+    father = lineofxyrenathroa25
+    mother = lineofxyrenathroa26
+
+    sexuality = heterosexual
+
+    trait = sadistic
+    trait = just
+    trait = humble
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 6
+    intrigue = 2
+    learning = 4
+    prowess = 6
+
+    trait = education_stewardship_2
+
+    5280.3.9 = {
+        birth = yes
+    }
+
+    5304.11.22 = {
+        add_spouse = lineofxyrenathroa28
+    }
+
+    5335.5.8 = {
+        death = { death_reason = death_fall  }
+    }
+}
+
+lineofxyrenathroa28 = {
+    name = Thraadet
+    female = yes
+
+    religion = faith_nhazadh
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = lazy
+    trait = humble
+    trait = ambitious
+
+    diplomacy = 2
+    martial = 8
+    stewardship = 2
+    intrigue = 6
+    learning = 7
+    prowess = 4
+
+    trait = education_martial_4
+
+    5282.6.28 = {
+        birth = yes
+    }
+
+    5347.5.22 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofxyrenathroa29 = {
+    name = Anthra_a_ak
+
+    dynasty = dynasty_xyrenathroa
+    religion = faith_nhazadh
+    culture = muranian
+
+    father = lineofxyrenathroa27
+    mother = lineofxyrenathroa28
+
+    sexuality = heterosexual
+
+    trait = temperate
+    trait = paranoid
+    trait = just
+
+    diplomacy = 3
+    martial = 5
+    stewardship = 6
+    intrigue = 6
+    learning = 2
+    prowess = 3
+
+    trait = education_stewardship_2
+
+    5308.9.3 = {
+        birth = yes
+    }
+
+    5328.9.1 = {
+        add_spouse = lineofxyrenathroa30
+    }
+
+    5335.5.8 = {
+		effect = {
+		vassal_contract_set_obligation_level = {
+			    type = religious_rights
+			    level = 1
+            }
+        }
+	}
+
+    5390.4.10 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofxyrenathroa30 = {
+    name = Onshan
+    female = yes
+
+    religion = faith_nhazadh
+    culture = muranian
+
+    sexuality = asexual
+
+    trait = gregarious
+    trait = brave
+    trait = generous
+
+    diplomacy = 3
+    martial = 6
+    stewardship = 7
+    intrigue = 7
+    learning = 2
+    prowess = 3
+
+    trait = education_stewardship_1
+
+    5305.1.4 = {
+        birth = yes
+    }
+
+    5375.5.2 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofxyrenathroa31 = {
+    name = Penejem
+
+    dynasty = dynasty_xyrenathroa
+    religion = faith_nhazadh
+    culture = muranian
+
+    father = lineofxyrenathroa29
+    mother = lineofxyrenathroa30
+
+    sexuality = heterosexual
+
+    trait = sadistic
+    trait = zealous
+    trait = humble
+
+    diplomacy = 2
+    martial = 4
+    stewardship = 1
+    intrigue = 7
+    learning = 6
+    prowess = 7
+
+    trait = education_intrigue_2
+
+    5339.11.24 = {
+        birth = yes
+    }
+
+    5374.7.14 = {
+        add_spouse = lineofxyrenathroa32
+    }
+
+    5419.5.23 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofxyrenathroa32 = {
+    name = Bepiset
+    female = yes
+
+    religion = faith_nhazadh
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = deceitful
+    trait = ambitious
+    trait = forgiving
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 4
+    intrigue = 5
+    learning = 4
+    prowess = 2
+
+    trait = education_intrigue_3
+
+    5340.4.23 = {
+        birth = yes
+    }
+
+    5419.10.19 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofxyrenathroa33 = {
+    name = Jelhad
+
+    dynasty = dynasty_xyrenathroa
+    religion = faith_nhazadh
+    culture = muranian
+
+    father = lineofxyrenathroa31
+    mother = lineofxyrenathroa32
+
+    sexuality = homosexual
+
+    trait = sadistic
+    trait = fickle
+    trait = generous
+
+    diplomacy = 9
+    martial = 4
+    stewardship = 2
+    intrigue = 6
+    learning = 1
+    prowess = 4
+
+    trait = education_diplomacy_3
+
+    5377.8.13 = {
+        birth = yes
+    }
+
+    5400.6.7 = {
+        add_spouse = lineofxyrenathroa34
+    }
+
+    5442.12.9 = {
+        death = { death_reason = death_dungeon } # failed support elder Nameh to the throne and be in prison 
+    }
+}
+
+lineofxyrenathroa34 = {
+    name = Asenkheti
+    female = yes
+
+    religion = faith_nhazadh
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = deceitful
+    trait = fickle
+    trait = trusting
+
+    diplomacy = 3
+    martial = 4
+    stewardship = 4
+    intrigue = 7
+    learning = 4
+    prowess = 6
+
+    trait = education_intrigue_3
+
+    5374.1.14 = {
+        birth = yes
+    }
+
+    5450.8.12 = {
+        death = { death_reason = death_natural_causes } 
+    }
+}
+
+lineofxyrenathroa35 = {
+    name = Nemer
+
+    dynasty = dynasty_xyrenathroa
+    religion = faith_nhazadh
+    culture = muranian
+
+    father = lineofxyrenathroa33
+    mother = lineofxyrenathroa34
+
+    sexuality = heterosexual
+
+    trait = honest
+    trait = ambitious
+    trait = humble
+
+    diplomacy = 4
+    martial = 8
+    stewardship = 3
+    intrigue = 6
+    learning = 7
+    prowess = 4
+
+    trait = education_martial_2
+
+    5403.5.23 = {
+        birth = yes
+    }
+
+    5424.1.7 = {
+        add_spouse = lineofxyrenathroa36
+    }
+
+    5478.9.6 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofxyrenathroa36 = {
+    name = Raelachnarva
+    female = yes
+
+    religion = faith_nhazadh
+    culture = muranian
+
+    sexuality = asexual
+
+    trait = temperate
+    trait = humble
+    trait = lazy
+
+    diplomacy = 4
+    martial = 7
+    stewardship = 6
+    intrigue = 3
+    learning = 4
+    prowess = 5
+
+    trait = education_martial_1
+
+    5402.10.8 = {
+        birth = yes
+    }
+
+    5483.1.6 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofxyrenathroa37 = {
+    name = Amesis
+
+    dynasty = dynasty_xyrenathroa
+    religion = faith_nhazadh
+    culture = muranian
+
+    father = lineofxyrenathroa35
+    mother = lineofxyrenathroa36
+
+    sexuality = heterosexual
+
+    trait = pensive
+
+    diplomacy = 5
+    martial = 2
+    stewardship = 2
+    intrigue = 4
+    learning = 1
+    prowess = 3
+
+    trait = education_diplomacy_2
+
+    5434.10.16 = {
+        birth = yes
+    }
+
+    5450.10.16 = {
+        trait = generous
+        trait = callous
+        trait = humble
+    }
+
+    5456.7.11 = {
+        add_spouse = lineofxyrenathroa38
+    }
+
+    5516.10.25 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofxyrenathroa38 = {
+    name = Ezthal
+    female = yes
+
+    religion = faith_nhazadh
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = craven
+    trait = generous
+    trait = calm
+
+    diplomacy = 3
+    martial = 6
+    stewardship = 4
+    intrigue = 6
+    learning = 3
+    prowess = 8
+
+    trait = education_martial_3
+
+    5437.8.2 = {
+        birth = yes
+    }
+
+    5505.3.14 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofxyrenathroa39 = {
+    name = Shendabar
+
+    dynasty = dynasty_xyrenathroa
+    religion = faith_nhazadh
+    culture = muranian
+
+    father = lineofxyrenathroa37
+    mother = lineofxyrenathroa38
+
+    sexuality = heterosexual
+
+    disallow_random_traits = yes
+
+    diplomacy = 8
+    martial = 4
+    stewardship = 5
+    intrigue = 7
+    learning = 1
+    prowess = 7
+
+    trait = charming
+
+    trait = education_diplomacy_3
+
+    5457.4.24 = {
+        birth = yes
+    }
+
+    5473.4.24 = {
+        trait = lustful
+        trait = calm
+        trait = diligent
+    }
+
+    5487.9.15 = {
+        add_spouse = lineofxyrenathroa40
+    }
+
+    5535.1.24 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofxyrenathroa40 = {
+    name = Jehudet
+    female = yes
+
+    religion = faith_nhazadh
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = callous
+    trait = just
+    trait = brave
+
+    diplomacy = 5
+    martial = 9
+    stewardship = 1
+    intrigue = 9
+    learning = 2
+    prowess = 4
+
+    trait = education_martial_3
+
+    5458.7.3 = {
+        birth = yes
+    }
+
+    5542.9.1 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofxyrenathroa41 = {
+    name = Meryamen
+
+    dynasty = dynasty_xyrenathroa
+    religion = faith_nhazadh
+    culture = muranian
+
+    father = lineofxyrenathroa39
+    mother = lineofxyrenathroa40
+
+    sexuality = heterosexual
+
+    trait = trusting
+    trait = content
+    trait = brave
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 5
+    intrigue = 5
+    learning = 4
+    prowess = 6
+
+    trait = education_stewardship_2
+
+    5490.8.19 = {
+        birth = yes
+    }
+
+    5530.8.6 = {
+        add_spouse = lineofxyrenathroa42
+    }
+
+    5553.9.20 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofxyrenathroa42 = {
+    name = Isetnotra
+    female = yes
+
+    religion = faith_nhazadh
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = stubborn
+    trait = patient
+    trait = ambitious
+
+    diplomacy = 6
+    martial = 2
+    stewardship = 3
+    intrigue = 9
+    learning = 6
+    prowess = 4
+
+    trait = education_intrigue_2
+
+    5507.6.3 = {
+        birth = yes
+    }
+
+    5559.2.6 = {
+        death = { death_reason = death_ill }
+    }
+}
+
+lineofxyrenathroa43 = {
+    name = Anazaher
+
+    dynasty = dynasty_xyrenathroa
+    religion = faith_nhazadh
+    culture = muranian
+
+    father = lineofxyrenathroa41
+    mother = lineofxyrenathroa42
+
+    sexuality = heterosexual
+
+    trait = stubborn
+    trait = just
+    trait = brave
+
+    trait = strong
+    trait = populist_leader
+
+    diplomacy = 6
+    martial = 8
+    stewardship = 6
+    intrigue = 5
+    learning = 4
+    prowess = 8
+
+    trait = education_martial_3
+
+    5542.10.25 = {
+        birth = yes
+    }
+
+    5595.6.19 = {
+        death = { death_reason = death_battle killer = lineofhaxamanish52 }
+    }
+}
+
+# Line of Phaal, Branch of Xyrenath House and Lord of Myrridon in RoA ##
+
+lineofmyrridunroa1 = {
+    name = Phaal
+
+    dynasty = dynasty_myrridunroa
+    religion = faith_nhazadh
+    culture = muranian
+
+    father = lineofxyrenathroa21
+    mother = lineofxyrenathroa22
+
+    sexuality = bisexual
+
+    trait = temperate
+    trait = vengeful
+    trait = deceitful
+
+    diplomacy = 5
+    martial = 2
+    stewardship = 5
+    intrigue = 8
+    learning = 3
+    prowess = 3
+
+    trait = education_intrigue_3
+
+    5228.9.26 = {
+        birth = yes
+    }
+
+    5250.4.8 = {
+        add_spouse = lineofmyrridunroa2
+    }
+
+    5299.5.11 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmyrridunroa2 = {
+    name = Atyohma
+    female = yes
+
+    religion = faith_nhazadh
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = temperate
+    trait = greedy
+    trait = impatient
+
+    diplomacy = 4
+    martial = 3
+    stewardship = 3
+    intrigue = 2
+    learning = 8
+    prowess = 4
+
+    trait = education_learning_3
+
+    5233.1.24 = {
+        birth = yes
+    }
+
+    5298.9.6 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmyrridunroa3 = {
+    name = Saeth
+
+    dynasty = dynasty_myrridunroa
+    religion = faith_nhazadh
+    culture = muranian
+
+    father = lineofmyrridunroa1
+    mother = lineofmyrridunroa2
+
+    sexuality = heterosexual
+
+    trait = gluttonous
+    trait = content
+    trait = fickle
+
+    diplomacy = 4
+    martial = 5
+    stewardship = 5
+    intrigue = 2
+    learning = 3
+    prowess = 3
+
+    trait = education_martial_2
+
+    5261.3.11 = {
+        birth = yes
+    }
+
+    5290.10.2 = {
+        add_spouse = lineofmyrridunroa4
+    }
+
+    5343.10.28 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmyrridunroa4 = {
+    name = Raekat
+    female = yes
+
+    religion = faith_nhazadh
+    culture = muranian
+
+    sexuality = bisexual
+
+    trait = trusting
+    trait = deceitful
+    trait = arrogant
+
+    diplomacy = 3
+    martial = 8
+    stewardship = 3
+    intrigue = 6
+    learning = 5
+    prowess = 6
+
+    trait = education_martial_3
+
+    5260.11.13 = {
+        birth = yes
+    }
+
+    5325.9.28 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmyrridunroa5 = {
+    name = Kobadan
+
+    dynasty = dynasty_myrridunroa
+    religion = faith_nhazadh
+    culture = muranian
+
+    father = lineofmyrridunroa3
+    mother = lineofmyrridunroa4
+
+    sexuality = heterosexual
+
+    trait = deceitful
+    trait = shy
+    trait = lazy
+
+    diplomacy = 3
+    martial = 9
+    stewardship = 4
+    intrigue = 5
+    learning = 4
+    prowess = 2
+
+    trait = education_martial_2
+
+    5297.10.14 = {
+        birth = yes
+    }
+
+    5332.12.28 = {
+        add_spouse = lineofmyrridunroa6
+    }
+
+    5363.5.3 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmyrridunroa6 = {
+    name = Yohmamaram
+    female = yes
+
+    religion = faith_nhazadh
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = content
+    trait = vengeful
+    trait = wrathful
+
+    diplomacy = 5
+    martial = 6
+    stewardship = 4
+    intrigue = 5
+    learning = 3
+    prowess = 6
+
+    trait = education_martial_2
+
+    5300.11.23 = {
+        birth = yes
+    }
+
+    5367.2.16 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmyrridunroa7 = {
+    name = Shendabar
+
+    dynasty = dynasty_myrridunroa
+    religion = faith_nhazadh
+    culture = muranian
+
+    father = lineofmyrridunroa5
+    mother = lineofmyrridunroa6
+
+    sexuality = heterosexual
+
+    trait = gregarious
+    trait = impatient
+    trait = temperate
+
+    diplomacy = 3
+    martial = 5
+    stewardship = 6
+    intrigue = 7
+    learning = 4
+    prowess = 5
+
+    trait = education_intrigue_2
+
+    5338.3.26 = {
+        birth = yes
+    }
+
+    5368.11.5 = {
+        add_spouse = lineof28thdynasty8
+    }
+
+    5363.5.3 = {
+		effect = {
+		vassal_contract_set_obligation_level = {
+			    type = religious_rights
+			    level = 1
+            }
+        }
+	}
+
+    5404.11.5 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmyrridunroa8 = {
+    name = Asenyohma
+    female = yes
+
+    dynasty = dynasty_myrridunroa
+    religion = faith_nhazadh
+    culture = muranian
+
+    father = lineofmyrridunroa3
+    mother = lineofmyrridunroa4
+
+    sexuality = heterosexual
+
+    trait = honest
+    trait = arrogant
+    trait = wrathful
+
+    diplomacy = 5
+    martial = 4
+    stewardship = 1
+    intrigue = 4
+    learning = 8
+    prowess = 4
+
+    trait = education_learning_3
+
+    5292.9.13 = {
+        birth = yes
+    }
+
+    5356.2.4 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmyrridunroa9 = {
+    name = Jeldho_o_r
+
+    dynasty = dynasty_myrridunroa
+    religion = faith_nhazadh
+    culture = muranian
+
+    father = lineofmyrridunroa7
+    mother = lineof28thdynasty8
+
+    sexuality = heterosexual
+
+    trait = ambitious
+    trait = generous
+    trait = arrogant
+
+    diplomacy = 5
+    martial = 5
+    stewardship = 5
+    intrigue = 2
+    learning = 1
+    prowess = 3
+
+    trait = education_diplomacy_2
+
+    5373.8.25 = {
+        birth = yes
+    }
+
+    5393.4.1 = {
+        add_spouse = lineofmyrridunroa10
+    }
+
+    5441.3.23 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmyrridunroa10 = {
+    name = Saaleah
+    female = yes
+
+    religion = faith_nhazadh
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = paranoid
+    trait = cynical
+    trait = honest
+
+    diplomacy = 4
+    martial = 1
+    stewardship = 3
+    intrigue = 3
+    learning = 5
+    prowess = 10
+
+    trait = education_learning_2
+
+    5373.3.1 = {
+        birth = yes
+    }
+
+    5456.6.25 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmyrridunroa11 = {
+    name = Jelhad
+
+    dynasty = dynasty_myrridunroa
+    religion = faith_nhazadh
+    culture = muranian
+
+    father = lineofmyrridunroa9
+    mother = lineofmyrridunroa10
+
+    sexuality = heterosexual
+
+    trait = deceitful
+    trait = arrogant
+    trait = patient
+
+    diplomacy = 2
+    martial = 5
+    stewardship = 6
+    intrigue = 4
+    learning = 5
+    prowess = 5
+
+    trait = education_stewardship_4
+
+    5404.3.3 = {
+        birth = yes
+    }
+
+    5422.9.22 = {
+        add_spouse = lineofmyrridunroa12
+    }
+
+    5466.1.26 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmyrridunroa12 = {
+    name = Asenkheti
+    female = yes
+
+    religion = faith_nhazadh
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = impatient
+    trait = cynical
+    trait = ambitious
+
+    diplomacy = 9
+    martial = 9
+    stewardship = 6
+    intrigue = 5
+    learning = 5
+    prowess = 5
+
+    trait = education_diplomacy_1
+
+    5401.2.5 = {
+        birth = yes
+    }
+
+    5479.3.28 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmyrridunroa13 = {
+    name = Ahraser
+
+    dynasty = dynasty_myrridunroa
+    religion = faith_nhazadh
+    culture = muranian
+
+    father = lineofmyrridunroa11
+    mother = lineofmyrridunroa12
+
+    sexuality = heterosexual
+
+    trait = pensive
+
+    diplomacy = 5
+    martial = 5
+    stewardship = 4
+    intrigue = 3
+    learning = 8
+    prowess = 3
+
+    trait = education_learning_3
+
+    5427.1.14 = {
+        birth = yes
+    }
+
+    5443.1.14 = {
+        trait = forgiving
+        trait = craven
+        trait = shy
+    }
+
+    5461.3.3 = {
+        add_spouse = lineofmyrridunroa14
+    }
+
+    5485.2.9 = {
+        death = { death_reason = death_ill }
+    }
+}
+
+lineofmyrridunroa14 = {
+    name = Emeanad
+    female = yes
+
+    religion = faith_nhazadh
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = sadistic
+    trait = fickle
+    trait = forgiving
+
+    diplomacy = 3
+    martial = 4
+    stewardship = 3
+    intrigue = 6
+    learning = 5
+    prowess = 4
+
+    trait = education_intrigue_3
+
+    5427.9.10 = {
+        birth = yes
+    }
+
+    5471.7.3 = {
+        death = { death_reason = death_pneumonic }
+    }
+}
+
+lineofmyrridunroa15 = {
+    name = Saeth
+
+    dynasty = dynasty_myrridunroa
+    religion = faith_nhazadh
+    culture = muranian
+
+    father = lineofmyrridunroa11
+    mother = lineofmyrridunroa12
+
+    sexuality = homosexual
+
+    trait = rowdy
+
+    diplomacy = 4
+    martial = 5
+    stewardship = 3
+    intrigue = 9
+    learning = 1
+    prowess = 6
+
+    trait = education_intrigue_3
+
+    5436.1.22 = {
+        birth = yes
+    }
+
+    5452.1.22 = {
+        trait = zealous
+        trait = stubborn
+        trait = ambitious
+    }
+
+    5452.4.18 = {
+        add_spouse = lineofmyrridunroa16
+    }
+
+    5507.11.3 = {
+        death = { death_reason = death_torture killer = lineof28thdynasty23 }
+    }
+}
+
+lineofmyrridunroa16 = {
+    name = Ptorasnarva
+    female = yes
+
+    religion = faith_nhazadh
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = gluttonous
+    trait = greedy
+    trait = calm
+
+    diplomacy = 4
+    martial = 5
+    stewardship = 1
+    intrigue = 5
+    learning = 2
+    prowess = 3
+
+    trait = education_martial_2
+
+    5429.10.13 = {
+        birth = yes
+    }
+
+    5485.8.17 = {
+        death = { death_reason = death_accident }
+    }
+}
+
+lineofmyrridunroa17 = {
+    name = Nameh
+
+    dynasty = dynasty_myrridunroa
+    religion = faith_nhazadh
+    culture = muranian
+
+    father = lineofmyrridunroa13
+    mother = lineofmyrridunroa14
+
+    sexuality = homosexual
+
+    trait = just
+    trait = deceitful
+    trait = arrogant
+
+    diplomacy = 6
+    martial = 5
+    stewardship = 5
+    intrigue = 4
+    learning = 5
+    prowess = 6
+
+    trait = education_diplomacy_2
+
+    5464.8.13 = {
+        birth = yes
+    }
+
+    5507.11.3 = {
+        death = { death_reason = death_torture killer = lineof28thdynasty23 }
+    }
+}
+
+# Line of Ninejener, Kinsmen of 28th dynasty and Lord of Lonzamar in RoA ##
+
+lineoflonzamarroa1 = {
+    name = Ninejener
+
+    dynasty = dynasty_lonzamarroa
+    religion = faith_sadeh
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = humble
+    trait = fickle
+    trait = gluttonous
+
+    diplomacy = 5
+    martial = 7
+    stewardship = 5
+    intrigue = 2
+    learning = 4
+    prowess = 7
+
+    trait = education_martial_3
+
+    5252.9.6 = {
+        birth = yes
+    }
+
+    5289.11.28 = {
+        add_spouse = lineof28thdynasty4
+    }
+
+    5322.2.8 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoflonzamarroa2 = {
+    name = Asharam
+
+    dynasty = dynasty_lonzamarroa
+    religion = faith_sadeh
+    culture = muranian
+
+    father = lineoflonzamarroa1
+    mother = lineof28thdynasty4
+
+    sexuality = heterosexual
+
+    trait = callous
+    trait = diligent
+    trait = sadistic
+
+    diplomacy = 3
+    martial = 6
+    stewardship = 9
+    intrigue = 4
+    learning = 4
+    prowess = 3
+
+    trait = education_stewardship_4
+
+    5291.4.1 = {
+        birth = yes
+    }
+
+    5323.8.13 = {
+        add_spouse = lineoflonzamarroa4
+    }
+
+    5353.9.5 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoflonzamarroa3 = {
+    name = Nh_elos
+
+    dynasty = dynasty_lonzamarroa
+    religion = faith_sadeh
+    culture = muranian
+
+    father = lineoflonzamarroa1
+    mother = lineof28thdynasty4
+
+    sexuality = heterosexual
+
+    trait = craven
+    trait = callous
+    trait = forgiving
+
+    diplomacy = 4
+    martial = 3
+    stewardship = 1
+    intrigue = 5
+    learning = 6
+    prowess = 4
+
+    trait = education_learning_3
+
+    5296.2.3 = {
+        birth = yes
+    }
+
+    5325.8.13 = {
+        add_spouse = lineofmyrridunroa8
+    }
+
+    5359.3.8 = {
+        death = { death_reason = death_mysterious }
+    }
+}
+
+lineoflonzamarroa4 = {
+    name = Nefernotra
+    female = yes
+
+    religion = faith_sadeh
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = wrathful
+    trait = gluttonous
+    trait = sadistic
+
+    diplomacy = 1
+    martial = 4
+    stewardship = 6
+    intrigue = 6
+    learning = 5
+    prowess = 3
+
+    trait = education_stewardship_2
+
+    5305.9.18 = {
+        birth = yes
+    }
+
+    5377.8.25 = {
+        death = { death_reason = death_cancer }
+    }
+}
+
+lineoflonzamarroa5 = {
+    name = Sharlar
+
+    dynasty = dynasty_lonzamarroa
+    religion = faith_sadeh
+    culture = muranian
+
+    father = lineoflonzamarroa2
+    mother = lineoflonzamarroa4
+
+    sexuality = heterosexual
+
+    trait = generous
+    trait = brave
+    trait = stubborn
+
+    diplomacy = 3
+    martial = 7
+    stewardship = 5
+    intrigue = 2
+    learning = 4
+    prowess = 8
+
+    trait = education_martial_2
+
+    5334.5.16 = {
+        birth = yes
+    }
+
+	5359.3.8 = {
+		effect = {
+			vassal_contract_set_obligation_level = {
+                type = religious_rights 
+                level = 1
+            }
+        }
+	}
+
+    5365.5.28 = {
+        add_spouse = lineoflonzamarroa6
+    }
+
+    5408.7.19 = {
+        death = { death_reason = death_smallpox }
+    }
+}
+
+lineoflonzamarroa6 = {
+    name = Astnefrad
+    female = yes
+
+    religion = faith_sadeh
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = compassionate
+    trait = just
+    trait = arrogant
+
+    diplomacy = 4
+    martial = 3
+    stewardship = 4
+    intrigue = 6
+    learning = 7
+    prowess = 7
+
+    trait = education_learning_1
+
+    5348.11.18 = {
+        birth = yes
+    }
+
+    5407.4.3 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoflonzamarroa7 = {
+    name = Telearudh
+
+    dynasty = dynasty_lonzamarroa
+    religion = faith_sadeh
+    culture = muranian
+
+    father = lineoflonzamarroa5
+    mother = lineoflonzamarroa6
+
+    sexuality = heterosexual
+
+    trait = arbitrary
+    trait = shy
+    trait = vengeful
+
+    diplomacy = 3
+    martial = 2
+    stewardship = 3
+    intrigue = 9
+    learning = 1
+    prowess = 5
+
+    trait = education_intrigue_2
+
+    5366.1.21 = {
+        birth = yes
+    }
+
+    5392.12.24 = {
+        add_spouse = lineoflonzamarroa8
+    }
+
+    5436.7.19 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoflonzamarroa8 = {
+    name = Narbepi
+    female = yes
+
+    religion = faith_sadeh
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = lazy
+    trait = just
+    trait = honest
+
+    diplomacy = 2
+    martial = 8
+    stewardship = 5
+    intrigue = 5
+    learning = 4
+    prowess = 3
+
+    trait = education_martial_3
+
+    5367.3.7 = {
+        birth = yes
+    }
+
+    5432.11.20 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoflonzamarroa9 = {
+    name = Eladhny
+
+    dynasty = dynasty_lonzamarroa
+    religion = faith_sadeh
+    culture = muranian
+
+    father = lineoflonzamarroa7
+    mother = lineoflonzamarroa8
+
+    sexuality = heterosexual
+
+    trait = paranoid
+    trait = brave
+    trait = ambitious
+
+    diplomacy = 2
+    martial = 5
+    stewardship = 2
+    intrigue = 1
+    learning = 4
+    prowess = 6
+
+    trait = education_martial_2
+
+    5397.4.17 = {
+        birth = yes
+    }
+
+    5419.9.24 = {
+        add_spouse = lineoflonzamarroa10
+    }
+
+    5436.7.19 = {
+		effect = {
+        vassal_contract_set_obligation_level = {
+                type = religious_rights
+                level = 1
+            }
+        }
+	}
+
+    5460.5.12 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoflonzamarroa10 = {
+    name = Merkhet
+    female = yes
+
+    religion = faith_sadeh
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = greedy
+    trait = forgiving
+    trait = lustful
+
+    diplomacy = 5
+    martial = 8
+    stewardship = 4
+    intrigue = 2
+    learning = 5
+    prowess = 5
+
+    trait = education_martial_2
+
+    5394.3.1 = {
+        birth = yes
+    }
+
+    5427.12.23 = {
+        death = { death_reason = death_smallpox }
+    }
+}
+
+lineoflonzamarroa11 = {
+    name = Anu_u_shnekhet
+    female = yes
+
+    religion = faith_sadeh
+    culture = muranian
+
+    father = lineoflonzamarroa9
+    mother = lineoflonzamarroa10
+
+    sexuality = heterosexual
+
+    trait = ambitious
+    trait = diligent
+    trait = just
+
+    trait = shrewd
+
+    diplomacy = 8
+    martial = 6
+    stewardship = 8
+    intrigue = 5
+    learning = 7
+    prowess = 5
+
+    trait = education_stewardship_4
+
+    5420.9.16 = {
+        birth = yes
+    }
+
+    5497.3.9 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoflonzamarroa12 = {
+    name = Nh_elos
+
+    dynasty = dynasty_lonzamarroa
+    religion = faith_sadeh
+    culture = muranian
+
+    father = lineoflonzamarroa9
+    mother = lineoflonzamarroa10
+
+    sexuality = heterosexual
+
+    trait = impatient
+    trait = stubborn
+    trait = shy
+
+    trait = lifestyle_mystic
+
+    diplomacy = 3
+    martial = 5
+    stewardship = 3
+    intrigue = 4
+    learning = 7
+    prowess = 5
+
+    trait = education_learning_3
+
+    5425.1.22 = {
+        birth = yes
+    }
+
+    5455.8.14 = {
+        add_spouse = lineoflonzamarroa13
+    }
+
+    5460.5.12 = {
+		effect = {
+        vassal_contract_set_obligation_level = {
+                type = religious_rights
+                level = 1
+            }
+        }
+	}
+
+    5473.7.1 = {
+        death = { death_reason = death_vanished }
+    }
+}
+
+lineoflonzamarroa13 = {
+    name = Merytijen
+    female = yes
+
+    religion = faith_sadeh
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = compassionate
+    trait = stubborn
+    trait = deceitful
+
+    diplomacy = 2
+    martial = 6
+    stewardship = 4
+    intrigue = 9
+    learning = 2
+    prowess = 8
+
+    trait = education_intrigue_3
+
+    5422.3.11 = {
+        birth = yes
+    }
+
+    5487.1.10 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoflonzamarroa14 = {
+    name = Asenyohma
+    female = yes
+
+    dynasty = dynasty_lonzamarroa
+    religion = faith_sadeh
+    culture = muranian
+
+    father = lineoflonzamarroa3
+    mother = lineofmyrridunroa8
+
+    sexuality = heterosexual
+
+    trait = sadistic
+    trait = lustful
+    trait = brave
+    trait = fornicator
+
+    diplomacy = 3
+    martial = 5
+    stewardship = 7
+    intrigue = 5
+    learning = 4
+    prowess = 7
+
+    trait = education_stewardship_3
+
+    5333.7.8 = {
+        birth = yes
+    }
+
+    5404.9.7 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+# Line of Nemerath, Lord of Nahphathîr in RoA ##
+
+lineofnahpharoa1 = {
+    name = Nemerath # A famous craftsmen who lived in Murghyr, regarded as the grandmaster of his time
+
+    dynasty = dynasty_nahpharoa
+    religion = faith_yashar
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = diligent
+    trait = stubborn
+    trait = patient
+
+    diplomacy = 6
+    martial = 4
+    stewardship = 9
+    intrigue = 5
+    learning = 8
+    prowess = 5
+
+    trait = education_stewardship_4
+    trait = intellect_good_1
+    trait = strong
+
+    trait = lifestyle_artifact_crafting
+    trait = artificer
+    trait = clouded_eyes # in old age
+
+    5282.8.7 = {
+        birth = yes
+    }
+
+    5317.5.27 = {
+        add_spouse = lineofnahpharoa2
+    }
+
+    5364.2.27 = {
+        death = { death_reason = death_old_age }
+    }
+}
+
+lineofnahpharoa2 = {
+    name = Nefermaram
+    female = yes
+
+    religion = faith_nhazadh
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = greedy
+    trait = forgiving
+    trait = just
+
+    diplomacy = 3
+    martial = 4
+    stewardship = 7
+    intrigue = 6
+    learning = 5
+    prowess = 4
+
+    trait = education_stewardship_3
+
+    5290.12.26 = {
+        birth = yes
+    }
+
+    5357.12.22 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofnahpharoa3 = {
+    name = Horastis # Was awarded as a lord for his father's outstanding work
+
+    dynasty = dynasty_nahpharoa
+    religion = faith_nhazadh
+    culture = muranian
+
+    father = lineofnahpharoa1
+    mother = lineofnahpharoa2
+
+    sexuality = heterosexual
+
+    trait = just
+    trait = arbitrary
+    trait = temperate
+    trait = adulterer
+
+    diplomacy = 6
+    martial = 3
+    stewardship = 7
+    intrigue = 3
+    learning = 8
+    prowess = 2
+
+    trait = education_stewardship_3
+
+    5320.3.20 = {
+        birth = yes
+    }
+
+    5341.9.19 = {
+        add_spouse = lineofnahpharoa4
+    }
+
+    5385.10.21 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofnahpharoa4 = {
+    name = Taisi
+    female = yes
+
+    religion = faith_nhazadh
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = compassionate
+    trait = content
+    trait = craven
+
+    diplomacy = 7
+    martial = 5
+    stewardship = 4
+    intrigue = 4
+    learning = 4
+    prowess = 5
+
+    trait = education_diplomacy_3
+
+    5318.1.27 = {
+        birth = yes
+    }
+
+    5377.10.22 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofnahpharoa5 = {
+    name = Ardoka_a_n
+
+    dynasty = dynasty_nahpharoa
+    religion = faith_nhazadh
+    culture = muranian
+
+    father = lineofnahpharoa3
+    mother = lineofnahpharoa4
+
+    sexuality = heterosexual
+
+    trait = wrathful
+    trait = just
+    trait = stubborn
+    trait = loyal
+
+    diplomacy = 4
+    martial = 5
+    stewardship = 6
+    intrigue = 5
+    learning = 7
+    prowess = 6
+
+    trait = education_learning_2
+
+    5349.11.27 = {
+        birth = yes
+    }
+
+    5370.8.2 = {
+        add_spouse = lineofnahpharoa6
+    }
+
+    5408.12.2 = {
+        death = { death_reason = death_coup_failed killer = lineof28thdynasty9 } # Attempt to return power to the 27th dynasty king, failed and executed
+    }
+}
+
+lineofnahpharoa6 = {
+    name = Yohmanotra
+    female = yes
+
+    religion = faith_nhazadh
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = greedy
+    trait = callous
+    trait = chaste
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 7
+    intrigue = 6
+    learning = 2
+    prowess = 5
+
+    trait = education_stewardship_3
+
+    5351.7.2 = {
+        birth = yes
+    }
+
+    5408.12.7 = {
+        death = { death_reason = death_suicide }
+    }
+}
+
+lineofnahpharoa7 = {
+    name = Mendahor
+
+    dynasty = dynasty_nahpharoa
+    religion = faith_nhazadh
+    culture = muranian
+
+    father = lineofnahpharoa5
+    mother = lineofnahpharoa6
+
+    sexuality = bisexual
+
+    disallow_random_traits = yes
+
+    trait = bossy
+
+    diplomacy = 2
+    martial = 6
+    stewardship = 5
+    intrigue = 5
+    learning = 4
+    prowess = 7
+
+    trait = education_martial_2
+
+    5374.4.25 = {
+        birth = yes
+    }
+
+    5390.4.25 = {
+        trait = ambitious
+        trait = brave
+        trait = wrathful
+    }
+
+    5408.12.5 = {
+        death = { death_reason = death_torture killer = lineof28thdynasty9 }
+    }
+}
+
+lineofnahpharoa8 = {
+    name = Sozan
+    female = yes
+
+    dynasty = dynasty_nahpharoa
+    religion = faith_nhazadh
+    culture = muranian
+
+    father = lineofnahpharoa5
+    mother = lineofnahpharoa6
+
+    sexuality = heterosexual
+
+    disallow_random_traits = yes
+
+    trait = charming
+
+    diplomacy = 6
+    martial = 4
+    stewardship = 2
+    intrigue = 7
+    learning = 5
+    prowess = 4
+
+    trait = education_intrigue_3
+
+    5371.10.4 = {
+        birth = yes
+    }
+
+    5390.4.25 = {
+        trait = gregarious
+        trait = lustful
+        trait = ambitious
+        trait = lifestyle_poet
+    }
+
+    5423.12.14 = {
+        death = { death_reason = death_leper }
+    }
+}
+
+lineofnahpharoa9 = {
+    name = Azhanak # scheduled laamp, choose the path of his grandfather
+
+    dynasty = dynasty_nahpharoa
+    religion = faith_nhazadh
+    culture = muranian
+
+    father = lineofnahpharoa3
+    mother = lineoflonzamarroa14
+
+    sexuality = heterosexual
+
+    trait = cynical
+    trait = stubborn
+    trait = diligent
+
+    trait = bastard
+    trait = shrewd
+    trait = lifestyle_artifact_crafting
+
+    diplomacy = 6
+    martial = 6
+    stewardship = 8
+    intrigue = 4
+    learning = 7
+    prowess = 3
+
+    trait = education_stewardship_4
+
+    5351.9.7 = {
+        birth = yes
+        effect = {
+            add_trait_xp = {
+				trait = lifestyle_artifact_crafting
+				track = jewel_smith
+				value = 30
+			}
+        }
+    }
+
+    5426.8.24 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofnahpharoa10 = {
+    name = Sozan
+    female = yes
+
+    dynasty = dynasty_nahpharoa
+    religion = faith_nhazadh
+    culture = muranian
+
+    father = lineofnahpharoa3
+    mother = lineofnahpharoa4
+
+    sexuality = heterosexual
+
+    trait = shy
+    trait = just
+    trait = brave
+
+    diplomacy = 5
+    martial = 5
+    stewardship = 4
+    intrigue = 3
+    learning = 4
+    prowess = 4
+
+    trait = education_stewardship_1
+
+    5353.4.27 = {
+        birth = yes
+    }
+
+    5408.12.10 = {
+        death = { death_reason = death_execution killer = lineof28thdynasty9 }
+    }
+}
+
+# Line of Sharlar, Stormbound Lord of Zirkha in RoA ##
+
+lineofzirkharoa1 = {
+    name = Sharlar
+
+    dynasty = dynasty_zirkharoa
+    religion = faith_sadeh
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = ambitious
+    trait = brave
+    trait = arrogant
+
+    diplomacy = 5
+    martial = 7
+    stewardship = 5
+    intrigue = 2
+    learning = 4
+    prowess = 8
+
+    trait = education_martial_3
+
+    5242.11.20 = {
+        birth = yes
+    }
+
+    5269.12.9 = {
+        add_spouse = lineofzirkharoa2
+    }
+
+    5307.3.26 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzirkharoa2 = {
+    name = Jehunarva
+    female = yes
+
+    religion = faith_sadeh
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = craven
+    trait = callous
+    trait = forgiving
+
+    diplomacy = 4
+    martial = 6
+    stewardship = 1
+    intrigue = 6
+    learning = 4
+    prowess = 4
+
+    trait = education_martial_3
+
+    5252.7.15 = {
+        birth = yes
+    }
+
+    5318.8.4 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzirkharoa3 = {
+    name = Thefkerud
+
+    dynasty = dynasty_zirkharoa
+    religion = faith_sened
+    culture = muranian
+
+    father = lineofzirkharoa1
+    mother = lineofzirkharoa2
+
+    sexuality = heterosexual
+
+    trait = paranoid
+    trait = diligent
+    trait = wrathful
+
+    diplomacy = 3
+    martial = 6
+    stewardship = 9
+    intrigue = 4
+    learning = 4
+    prowess = 3
+
+    trait = education_stewardship_4
+
+    5274.7.20 = {
+        birth = yes
+    }
+
+    5294.7.14 = {
+        add_spouse = lineofzirkharoa4
+    }
+
+    5348.10.8 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzirkharoa4 = {
+    name = Ethyris
+    female = yes
+
+    religion = faith_sadeh
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = wrathful
+    trait = gluttonous
+    trait = lazy
+
+    diplomacy = 1
+    martial = 4
+    stewardship = 4
+    intrigue = 4
+    learning = 8
+    prowess = 9
+
+    trait = education_learning_2
+
+    5275.10.18 = {
+        birth = yes
+    }
+
+    5306.7.23 = {
+        death = { death_reason = death_vanished }
+    }
+}
+
+lineofzirkharoa5 = {
+    name = Jehuhor
+
+    dynasty = dynasty_zirkharoa
+    religion = faith_sened
+    culture = muranian
+
+    father = lineofzirkharoa3
+    mother = lineofzirkharoa4
+
+    sexuality = heterosexual
+
+    trait = callous
+    trait = deceitful
+    trait = stubborn
+
+    diplomacy = 3
+    martial = 7
+    stewardship = 5
+    intrigue = 6
+    learning = 4
+    prowess = 8
+
+    trait = education_martial_3
+
+    5299.5.10 = {
+        birth = yes
+    }
+
+    5318.8.1 = {
+        add_spouse = lineofzirkharoa6
+    }
+
+    5368.7.14 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzirkharoa6 = {
+    name = Asenjehuhor
+    female = yes
+
+    religion = faith_sened
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = callous
+    trait = just
+    trait = arrogant
+
+    diplomacy = 4
+    martial = 3
+    stewardship = 4
+    intrigue = 6
+    learning = 7
+    prowess = 7
+
+    trait = education_learning_1
+
+    5296.12.16 = {
+        birth = yes
+    }
+
+    5358.2.23 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzirkharoa7 = {
+    name = Annutak
+
+    dynasty = dynasty_zirkharoa
+    religion = faith_sened
+    culture = muranian
+
+    father = lineofzirkharoa5
+    mother = lineofzirkharoa6
+
+    sexuality = heterosexual
+
+    trait = arbitrary
+    trait = deceitful
+    trait = fickle
+
+    diplomacy = 4
+    martial = 2
+    stewardship = 3
+    intrigue = 9
+    learning = 1
+    prowess = 5
+
+    trait = education_intrigue_2
+
+    5326.5.5 = {
+        birth = yes
+    }
+
+    5356.6.28 = {
+        add_spouse = lineofzirkharoa8
+    }
+
+	5368.7.14 = {
+		effect = {
+            vassal_contract_set_obligation_level = {
+			    type = special_contract
+			    level = 3
+		    }
+			vassal_contract_set_obligation_level = {
+                type = religious_rights 
+                level = 1
+            }
+        }
+	}
+
+    5394.8.9 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzirkharoa8 = {
+    name = Yohmatre
+    female = yes
+
+    religion = faith_nhazadh
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = lazy
+    trait = just
+    trait = compassionate
+
+    diplomacy = 7
+    martial = 4
+    stewardship = 5
+    intrigue = 5
+    learning = 4
+    prowess = 3
+
+    trait = education_diplomacy_3
+
+    5329.5.22 = {
+        birth = yes
+    }
+
+    5400.6.11 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzirkharoa9 = {
+    name = Anhu_u_rnehat
+
+    dynasty = dynasty_zirkharoa
+    religion = faith_sened
+    culture = muranian
+
+    father = lineofzirkharoa7
+    mother = lineofzirkharoa8
+
+    sexuality = heterosexual
+
+    trait = just
+    trait = brave
+    trait = ambitious
+
+    diplomacy = 4
+    martial = 6
+    stewardship = 7
+    intrigue = 4
+    learning = 5
+    prowess = 6
+
+    trait = education_stewardship_3
+
+    5361.5.10 = {
+        birth = yes
+    }
+
+	5394.8.9 = {
+		effect = {
+            vassal_contract_set_obligation_level = {
+			    type = special_contract
+			    level = 3
+		    }
+			vassal_contract_set_obligation_level = {
+                type = religious_rights 
+                level = 1
+            }
+        }
+	}
+
+    5396.3.2 = {
+        add_spouse = lineofzirkharoa10
+    }
+
+    5433.4.8 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzirkharoa10 = {
+    name = Eladhkare
+    female = yes
+
+    religion = faith_sened
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = greedy
+    trait = forgiving
+    trait = lustful
+
+    diplomacy = 5
+    martial = 5
+    stewardship = 6
+    intrigue = 2
+    learning = 5
+    prowess = 5
+
+    trait = education_stewardship_2
+
+    5360.5.27 = {
+        birth = yes
+    }
+
+    5406.4.18 = {
+        death = { death_reason = death_ill }
+    }
+}
+
+lineofzirkharoa11 = {
+    name = Kherju_u_d
+
+    dynasty = dynasty_zirkharoa
+    religion = faith_sened
+    culture = muranian
+
+    father = lineofzirkharoa9
+    mother = lineofzirkharoa10
+
+    sexuality = heterosexual
+
+    trait = ambitious
+    trait = lustful
+    trait = compassionate
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 6
+    intrigue = 6
+    learning = 3
+    prowess = 6
+
+    trait = education_stewardship_2
+
+    5398.12.28 = {
+        birth = yes
+    }
+
+    5425.12.28 = {
+        add_spouse = lineofzirkharoa12
+    }
+
+	5433.4.8 = {
+		effect = {
+            vassal_contract_set_obligation_level = {
+			    type = special_contract
+			    level = 3
+		    }
+			vassal_contract_set_obligation_level = {
+                type = religious_rights 
+                level = 1
+            }
+        }
+	}
+
+    5465.3.19 = {
+        death = { death_reason = death_murder }
+    }
+}
+
+lineofzirkharoa12 = {
+    name = Racha_a_lya_a_chi
+    female = yes
+
+    religion = faith_nuar
+    culture = nuari
+
+    sexuality = heterosexual
+
+    trait = fickle
+    trait = diligent
+    trait = gregarious
+
+    trait = beauty_good_2
+
+    diplomacy = 3
+    martial = 4
+    stewardship = 1
+    intrigue = 5
+    learning = 3
+    prowess = 7
+
+    trait = education_intrigue_3
+
+    5400.6.14 = {
+        birth = yes
+    }
+
+    5455.11.21 = {
+        death = { death_reason = death_typhus }
+    }
+}
+
+lineofzirkharoa13 = {
+    name = Sharlar
+
+    dynasty = dynasty_zirkharoa
+    religion = faith_sened
+    culture = muranian
+
+    father = lineofzirkharoa11
+    mother = lineofzirkharoa12
+
+    sexuality = heterosexual
+
+    trait = deceitful
+    trait = calm
+    trait = just
+
+    trait = beauty_good_1
+
+    diplomacy = 9
+    martial = 3
+    stewardship = 7
+    intrigue = 6
+    learning = 3
+    prowess = 3
+
+    trait = education_diplomacy_4
+
+    5431.2.19 = {
+        birth = yes
+    }
+
+    5449.5.13 = {
+        add_spouse = lineofzirkharoa14
+    }
+
+    5505.11.21 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzirkharoa14 = {
+    name = Jaridet
+    female = yes
+
+    religion = faith_sened
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = craven
+    trait = forgiving
+    trait = deceitful
+
+    diplomacy = 7
+    martial = 5
+    stewardship = 4
+    intrigue = 7
+    learning = 6
+    prowess = 6
+
+    trait = education_diplomacy_3
+
+    5427.2.8 = {
+        birth = yes
+    }
+
+    5501.10.28 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzirkharoa15 = {
+    name = Telearudh
+
+    dynasty = dynasty_zirkharoa
+    religion = faith_nhazadh
+    culture = muranian
+
+    father = lineofzirkharoa11
+    mother = lineofzirkharoa12
+
+    sexuality = heterosexual
+
+    trait = generous
+    trait = patient
+    trait = content
+
+    diplomacy = 4
+    martial = 7
+    stewardship = 4
+    intrigue = 5
+    learning = 4
+    prowess = 4
+
+    trait = education_martial_3
+
+    5430.6.5 = {
+        birth = yes
+    }
+
+    5460.3.25 = {
+        add_spouse = lineofzirkharoa16
+    }
+
+    5463.7.15 = {
+        death = { death_reason = death_mysterious }
+    }
+}
+
+lineofzirkharoa16 = {
+    name = Thraadet
+    female = yes
+
+    religion = faith_sened
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = forgiving
+    trait = fickle
+    trait = lustful
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 5
+    intrigue = 4
+    learning = 6
+    prowess = 5
+
+    trait = education_learning_2
+
+    5432.4.10 = {
+        birth = yes
+    }
+
+    5498.3.19 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzirkharoa17 = {
+    name = Sayfen
+
+    dynasty = dynasty_zirkharoa
+    religion = faith_sened
+    culture = muranian
+
+    disallow_random_traits = yes
+
+    father = lineofzirkharoa13
+    mother = lineofzirkharoa14
+
+    sexuality = heterosexual
+
+    trait = charming
+
+    trait = beauty_good_1
+
+    diplomacy = 8
+    martial = 3
+    stewardship = 1
+    intrigue = 4
+    learning = 4
+    prowess = 5
+
+    trait = education_diplomacy_2
+
+    5462.8.1 = {
+        birth = yes
+    }
+
+    5478.8.1 = {
+        trait = gluttonous
+        trait = lustful
+        trait = trusting
+    }
+
+    5487.2.2 = {
+        add_spouse = lineofzirkharoa18
+    }
+
+    5509.4.7 = {
+        religion = faith_nhazadh
+    }
+
+    5518.2.20 = {
+        death = { death_reason = death_poison }
+    }
+}
+
+lineofzirkharoa18 = {
+    name = Phaalnarva
+    female = yes
+
+    religion = faith_sened
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = impatient
+    trait = honest
+    trait = ambitious
+
+    diplomacy = 4
+    martial = 6
+    stewardship = 5
+    intrigue = 5
+    learning = 7
+    prowess = 6
+
+    trait = education_learning_1
+
+    5467.8.16 = {
+        birth = yes
+    }
+
+    5509.4.7 = {
+        religion = faith_nhazadh
+    }
+
+    5518.2.20 = {
+        death = { death_reason = death_poison }
+    }
+}
+
+# Line of Haykor, former lord of Athyrmor in RoA ##
+
+lineofathyrmorroa1 = {
+    name = Haykor
+
+    dynasty = dynasty_athyrmorroa
+    religion = faith_nhazadh
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = greedy
+    trait = arbitrary
+    trait = trusting
+
+    trait = avaricious
+
+    diplomacy = 2
+    martial = 6
+    stewardship = 8
+    intrigue = 3
+    learning = 5
+    prowess = 5
+
+    trait = education_stewardship_3
+
+    5304.11.9 = {
+        birth = yes
+    }
+
+    5335.1.1 = {
+        add_spouse = lineofathyrmorroa1wife
+    }
+
+    5361.7.30 = {
+        death = { death_reason = death_beaten killer = lineofkamradaroa1 }
+    }
+}
+
+lineofathyrmorroa1wife = {
+    name = Jehudet
+    female = yes
+
+    religion = faith_nhazadh
+    culture = muranian
+
+    sexuality = heterosexual
+
+    trait = lazy
+    trait = compassionate
+    trait = fickle
+
+    diplomacy = 6
+    martial = 2
+    stewardship = 3
+    intrigue = 3
+    learning = 4
+    prowess = 4
+
+    trait = education_diplomacy_2
+
+    5310.3.20 = {
+        birth = yes
+    }
+
+    5361.7.30 = {
+        death = { death_reason = death_murder killer = lineofkamradaroa1 }
+    }
+}
+
+lineofathyrmorroa2 = {
+    name = Azhanmes
+
+    dynasty = dynasty_athyrmorroa
+    religion = faith_sened
+    culture = muranian
+
+    father = lineofathyrmorroa1
+    mother = lineofathyrmorroa1wife
+
+    sexuality = heterosexual
+
+    trait = vengeful
+    trait = cynical
+    trait = brave
+
+    trait = scarred
+
+    diplomacy = 3
+    martial = 9
+    stewardship = 6
+    intrigue = 5
+    learning = 4
+    prowess = 9
+
+    trait = education_martial_4
+
+    5342.11.9 = {
+        birth = yes
+    }
+
+    5364.5.15 = {
+        effect = {
+            vassal_contract_set_obligation_level = {
+                    type = religious_rights
+                    level = 1
+                }
+            }
+    }
+
+    5370.1.1 = {
+        add_spouse = lineofnahpharoa10
+    }
+
+    5408.12.2 = {
+        death = { death_reason = death_coup_failed killer = lineof28thdynasty9 } # fail attempt to overthrown regent Aransiros
+    }
+}
+
+lineofathyrmorroa3 = {
+    name = Haykor
+
+    dynasty = dynasty_athyrmorroa
+    religion = faith_nhazadh
+    culture = muranian
+
+    father = lineofathyrmorroa2
+    mother = lineofnahpharoa10
+
+    sexuality = heterosexual
+
+    disallow_random_traits = yes
+
+    trait = zealous
+    trait = charming
+
+    diplomacy = 6
+    martial = 5
+    stewardship = 4
+    intrigue = 3
+    learning = 5
+    prowess = 7
+
+    trait = education_diplomacy_2
+
+    5373.11.9 = {
+        birth = yes
+    }
+
+    5389.11.9 = {
+        trait = honest
+        trait = generous
+    }
+
+    5408.12.10 = {
+        death = { death_reason = death_execution killer = lineof28thdynasty9 }
+    }
+}
+
+# Line of Kâmradâ, Nuari rebels of Yelzhat Harj in RoA ##
+
+lineofkamradaroa1 = {
+    name = Ka_a_mrada_a_
+
+    dynasty = dynasty_kamradaroa
+    religion = faith_anhur
+    culture = nuari
+
+    sexuality = heterosexual
+
+    trait = zealous
+    trait = just
+    trait = wrathful
+
+    trait = peasant_leader
+    trait = physique_good_2
+
+    diplomacy = 7
+    martial = 10
+    stewardship = 6
+    intrigue = 6
+    learning = 3
+    prowess = 7
+
+    trait = education_martial_4
+
+    5318.9.8 = {
+        birth = yes
+    }
+
+    5340.1.1 = {
+        add_spouse = lineofkamradaroa1wife
+    }
+
+    5364.5.15 = {
+        death = { death_reason = death_viciously_dismembered killer = lineofzirkharoa5 }
+    }
+}
+
+lineofkamradaroa1wife = {
+    name = Sa_a_lamratti
+
+    female = yes
+
+    religion = faith_anhur
+    culture = nuari
+
+    sexuality = heterosexual
+
+    trait = compassionate
+    trait = diligent
+    trait = humble
+
+    diplomacy = 5
+    martial = 4
+    stewardship = 5
+    intrigue = 4
+    learning = 3
+    prowess = 4
+
+    trait = education_stewardship_1
+
+    5321.7.3 = {
+        birth = yes
+    }
+
+    5364.5.18 = {
+        death = { death_reason = death_hanged }
+    }
+}
+
+lineofkamradaroa2 = {
+    name = Taba_a_yaka_a_shya
+
+    dynasty = dynasty_kamradaroa
+    religion = faith_anhur
+    culture = nuari
+
+    father = lineofkamradaroa1
+    mother = lineofkamradaroa1wife
+
+    sexuality = heterosexual
+
+    trait = brave
+    trait = just
+    trait = deceitful
+
+    trait = gallowsbait
+    trait = peasant_leader
+    trait = physique_good_1
+
+    diplomacy = 6
+    martial = 7
+    stewardship = 5
+    intrigue = 7
+    learning = 2
+    prowess = 7
+
+    trait = education_martial_3
+
+    5345.9.8 = {
+        birth = yes
+        add_trait_xp = {
+            trait = gallowsbait
+            track = bandit
+            value = 25
+        }
+        add_trait_xp = {
+            trait = gallowsbait
+            track = poacher
+            value = 25
+        }
+    }
+
+    5364.5.15 = {
+        effect = {
+        	spawn_army = {
+        	    name = peasant_faction_event_troops
+        	    uses_supply = yes
+        	    inheritable = no
+				levies = 700
+        	    men_at_arms = {	
+                    type = light_footmen
+                    stacks = 2
+        	    }
+        	    men_at_arms = {	
+                    type = bowmen
+                    stacks = 2
+        	    }
+        	    location = capital_province	
+            }
+        }
+    }
+
+    5389.9.12 = {
+        death = { death_reason = death_battle }
     }
 }
