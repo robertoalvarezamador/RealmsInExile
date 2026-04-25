@@ -5888,11 +5888,28 @@ lotr_thani_hazad.4002 = { # 3 options Arrival in Zadan An Adun, continue to Korl
 		ai_chance = { base = 25 }
 	}
 }
+lotr_thani_hazad.4003 = {
+	type = character_event
+	hidden = yes
+	
+	immediate = {
+		domicile = {
+			add_domicile_building = camp_main_02
+			add_domicile_building = baggage_train_01
+			add_domicile_building = barber_tent_01
+			add_domicile_building = baggage_train_02
+			add_domicile_building = barber_tent_02			
+			add_domicile_building = barber_tent_reference_corpus			
+			add_domicile_building = baggage_train_scribes				
+		}		
+	}	
+}
 
 ### Location: Pel ##
 
 lotr_thani_hazad.4010 = { # Within the Walls of Arpel - first day in the city
 	content_source = realms_dlc
+	window = visit_settlement_window	
 	type = character_event
 	title = lotr_thani_hazad.4010.t
 	desc = lotr_thani_hazad.4010.desc
@@ -6267,7 +6284,7 @@ lotr_thani_hazad.4013 = { # A Letter Pressed into My Hand - don't-investigate pa
 		custom_tooltip = lotr_thani_hazad.4013.a.tt
 		hidden_effect = {
 			scope:seregul = {
-				trigger_event = { id = lotr_thani_hazad.4015 days = 1 }
+				trigger_event = { id = lotr_thani_hazad.4014 days = 1 }
 			}
 		}
 		ai_chance = { base = 100 }
