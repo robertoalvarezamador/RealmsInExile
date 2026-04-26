@@ -5898,9 +5898,7 @@ lotr_thani_hazad.4003 = {
 			add_domicile_building = baggage_train_01
 			add_domicile_building = barber_tent_01
 			add_domicile_building = baggage_train_02
-			add_domicile_building = barber_tent_02			
-			add_domicile_building = barber_tent_reference_corpus			
-			add_domicile_building = baggage_train_scribes				
+			add_domicile_building = barber_tent_02						
 		}		
 	}	
 }
@@ -5968,21 +5966,6 @@ lotr_thani_hazad.4010 = { # Within the Walls of Arpel - first day in the city
 		}
 		ai_chance = {
 			base = 25
-			modifier = {
-				add = 25
-				OR = {
-					has_trait = ambitious
-					has_trait = greedy
-					has_trait = brave
-				}
-			}
-			modifier = {
-				add = -25
-				OR = {
-					has_trait = craven
-					has_trait = content
-				}
-			}
 		}
 	}
 
@@ -5995,14 +5978,6 @@ lotr_thani_hazad.4010 = { # Within the Walls of Arpel - first day in the city
 		}
 		ai_chance = {
 			base = 40
-			modifier = {
-				add = 20
-				OR = {
-					has_trait = lazy
-					has_trait = lifestyle_traveler
-					has_trait = gregarious
-				}
-			}
 		}
 	}
 }
@@ -6073,6 +6048,7 @@ lotr_thani_hazad.4011 = { # A Cry from the Painted House - the arrest in the ric
 			culture = scope:seregul.culture
 			faith = scope:seregul.faith
 			# location = title:c_arpel.title_province
+			add_character_flag = wear_armor
 			employer = scope:seregul
 			dynasty = none
 			random_traits = no
@@ -6177,6 +6153,7 @@ lotr_thani_hazad.4012 = { # An Unlooked-for Invitation - investigate path
 				trait = brave
 				trait = callous
 				trait = deceitful
+				add_character_flag = wear_armor
 				martial = {
 					min_template_high_skill
 					max_template_high_skill
@@ -6311,7 +6288,7 @@ lotr_thani_hazad.4014 = { # A Foppish Visitor - Seregul's perspective
 
 	immediate = {
 		save_scope_as = seregul
-		character:lineofzaradancadet22 = { save_scope_as = azulzir }
+		character:mispirtraveler = { save_scope_as = azulzir }
 		# Loc references [phorakon...] and [imrazor...]
 		character:linealsariastwo37 = { save_scope_as = imrazor }
 		character:lineofgimilthani48 = { save_scope_as = phorakon }
@@ -6406,9 +6383,9 @@ lotr_thani_hazad.4016 = { # The Prince's Real Question
 
 	immediate = {
 		save_scope_as = azulzir
-		character:lineofagathohin173 = { save_scope_as = seregul }
-		character:linealsariastwo37 = { save_scope_as = imrazor }
-		character:lineofgimilthani48 = { save_scope_as = phorakon }
+		title:k_pel.holder = { save_scope_as = seregul }
+		title:c_ayahopa.holder = { save_scope_as = tamska }
+		title:k_gimilthani.holder = { save_scope_as = phorakon }
 	}
 
 	option = { # Agree - tell whatever tale he wishes told

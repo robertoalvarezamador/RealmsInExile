@@ -54468,18 +54468,18 @@ lineofagathohin1 = {
 
     trait = blood_of_numenor_4
 
-    trait = deceitful
-    trait = vengeful
-    trait = wrathful
+    trait = just
+    trait = ambitious
+    trait = gregarious
 
-    diplomacy = 5
+    diplomacy = 9
     martial = 4
     stewardship = 3
     intrigue = 9
     learning = 2
     prowess = 7
 
-    trait = education_intrigue_4
+    trait = education_diplomacy_4
 
     5152.9.9 = {
         birth = yes
@@ -54493,6 +54493,7 @@ lineofagathohin1 = {
         death = { death_reason = death_natural_causes }
     }
 }
+
 
 lineofagathohin2 = {
     name = Bawabe_e_th
@@ -54527,7 +54528,7 @@ lineofagathohin2 = {
     }
 }
 
-lineofagathohin3 = {
+lineofagathohin2b = {
     name = A_A_rukhu_u_ra_a_n
 
     dynasty = dynasty_agathohin
@@ -54541,20 +54542,60 @@ lineofagathohin3 = {
 
     trait = blood_of_numenor_4
 
-    trait = greedy
-    trait = craven
-    trait = wrathful
+    trait = just
+    trait = arrogant
+    trait = diligent
 
-    diplomacy = 6
-    martial = 6
-    stewardship = 6
-    intrigue = 1
-    learning = 6
+    diplomacy = 7
+    martial = 3
+    stewardship = 8
+    intrigue = 3
+    learning = 5
     prowess = 4
 
-    trait = education_diplomacy_1
+    trait = education_stewardship_3
 
-    5229.11.13 = {
+    5201.11.13 = {
+        birth = yes
+    }
+
+    5243.11.9 = {
+        add_spouse = lineofagathohin2bwife
+    }
+
+    5363.1.3 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofagathohin2bwife = {
+    name = Inziladu_u_n
+    female = yes
+    
+    religion = faith_thani_hazad
+    culture = kharadunaim
+
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_4
+
+    trait = greedy
+    trait = paranoid
+    trait = vengeful
+
+    trait = seducer
+
+    diplomacy = 3
+    martial = 5
+    stewardship = 6
+    intrigue = 9
+    learning = 3
+    prowess = 3
+
+    trait = education_intrigue_4
+
+    5200.11.13 = {
         birth = yes
     }
 
@@ -54562,7 +54603,47 @@ lineofagathohin3 = {
         add_spouse = lineofagathohin4
     }
 
-    5393.1.3 = {
+    5363.1.3 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofagathohin3 = { # He tries to arrest the native council after they veto his stupid laws for the 5th time
+    name = Arkha_a_d
+
+    dynasty = dynasty_agathohin
+    religion = faith_thani_hazad
+    culture = kharadunaim
+
+    father = lineofagathohin2b
+    mother = lineofagathohin2bwife
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_4
+
+    trait = arrogant
+    trait = paranoid
+    trait = wrathful
+
+    diplomacy = 5
+    martial = 4
+    stewardship = 4
+    intrigue = 5
+    learning = 6
+    prowess = 4
+
+    trait = education_intrigue_1
+
+    5259.11.13 = {
+        birth = yes
+    }
+
+    5293.11.9 = {
+        add_spouse = lineofagathohin4
+    }
+
+    5423.1.3 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -61862,7 +61943,7 @@ linealsariastwo38 = {
 		birth = yes
 	}
  	7032.8.21 = {
-		add_spouse = lineofzaradancadet30
+		add_spouse = lineofazulzirioninew30
 	}   
 	7086.1.16 = {
 		death = { death_reason = death_natural_causes }
@@ -67168,7 +67249,6 @@ lineofzaradan121 = {
 lineofzaradan122 = {
     name = Azu_u_lzi_i_r
 
-    dynasty_house = house_zaradancadet
     religion = faith_thani_hazad
     culture = kharadunaim
 
@@ -68388,16 +68468,55 @@ lineofzaradan159 = {
 
 
 
-### cadet branch to be added as Mispir great house ###
-lineofzaradancadet1 = {
-    name = Imrakho_o_r
+### the first house of mispir ###
 
-    dynasty_house = house_zaradancadet
+mispirtraveler = {
+    name = Azulzi_i_r
+
+    dna = mispir_traveler
+
+    dynasty = dynasty_azulzirioni
     religion = faith_thani_hazad
     culture = kharadunaim
 
-    father = lineofzaradan122
-    mother = lineofzaradan123
+    sexuality = bisexual
+
+    trait = blood_of_numenor_1
+    trait = intellect_good_2
+
+    trait = trusting
+    trait = ambitious
+    trait = diligent
+
+    diplomacy = 5
+    martial = 5
+    stewardship = 7
+    intrigue = 4
+    learning = 7
+    prowess = 3
+
+    trait = education_stewardship_3
+
+    7008.2.3 = {
+        birth = yes
+    }
+
+    7010.1.1 = { #sets up relationships
+        effect = {		
+			set_relation_friend = character:lineofazulzirioninew30
+        }
+    }
+    7118.11.8 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofazulzirioninew1 = {
+    name = Imrakho_o_r
+
+    dynasty = dynasty_azulzirioni
+    religion = faith_thani_hazad
+    culture = kharadunaim
 
     sexuality = heterosexual
 
@@ -68421,7 +68540,7 @@ lineofzaradancadet1 = {
     }
 
     6639.2.15 = {
-        add_spouse = lineofzaradancadet2
+        add_spouse = lineofazulzirioninew2
     }
 
     6649.11.17 = {
@@ -68429,7 +68548,7 @@ lineofzaradancadet1 = {
     }
 }
 
-lineofzaradancadet2 = {
+lineofazulzirioninew2 = {
     name = Mibanihil
     female = yes
 
@@ -68462,15 +68581,15 @@ lineofzaradancadet2 = {
     }
 }
 
-lineofzaradancadet3 = {
+lineofazulzirioninew3 = {
     name = Minlube_e_n
 
-    dynasty_house = house_zaradancadet
+    dynasty = dynasty_azulzirioni
     religion = faith_thani_hazad
     culture = kharadunaim
 
-    father = lineofzaradancadet1
-    mother = lineofzaradancadet2
+    father = lineofazulzirioninew1
+    mother = lineofazulzirioninew2
 
     sexuality = homosexual
 
@@ -68494,7 +68613,7 @@ lineofzaradancadet3 = {
     }
 
     6678.11.24 = {
-        add_spouse = lineofzaradancadet4
+        add_spouse = lineofazulzirioninew4
     }
 
     6731.4.3 = {
@@ -68502,7 +68621,7 @@ lineofzaradancadet3 = {
     }
 }
 
-lineofzaradancadet4 = {
+lineofazulzirioninew4 = {
     name = Imra_a_beth
     female = yes
 
@@ -68535,16 +68654,16 @@ lineofzaradancadet4 = {
     }
 }
 
-lineofzaradancadet5 = {
+lineofazulzirioninew5 = {
     name = Abatta_a_rik
 
-    dynasty_house = house_zaradancadet
+    dynasty = dynasty_azulzirioni
     religion = faith_thani_hazad
     culture = kharadunaim
-    dna = lineofzaradancadet5_dna
+    dna = lineofazulzirioninew5_dna
 
-    father = lineofzaradancadet3
-    mother = lineofzaradancadet4
+    father = lineofazulzirioninew3
+    mother = lineofazulzirioninew4
 
     sexuality = heterosexual
 
@@ -68568,7 +68687,7 @@ lineofzaradancadet5 = {
     }
 
     6707.7.24 = {
-        add_spouse = lineofzaradancadet6
+        add_spouse = lineofazulzirioninew6
     }
 
     6730.1.20 = {
@@ -68576,13 +68695,13 @@ lineofzaradancadet5 = {
     }
 }
 
-lineofzaradancadet6 = {
+lineofazulzirioninew6 = {
     name = Izindubeth
     female = yes
 
     religion = faith_thani_hazad
     culture = kharadunaim
-    dna = lineofzaradancadet6_dna
+    dna = lineofazulzirioninew6_dna
 
     sexuality = heterosexual
 
@@ -68610,16 +68729,16 @@ lineofzaradancadet6 = {
     }
 }
 
-lineofzaradancadet7 = {
+lineofazulzirioninew7 = {
     name = Ni_i_lozu_u_r
 
-    dynasty_house = house_zaradancadet
+    dynasty = dynasty_azulzirioni
     religion = faith_thani_hazad
     culture = kharadunaim
-    dna = lineofzaradancadet7_dna
+    dna = lineofazulzirioninew7_dna
 
-    father = lineofzaradancadet5
-    mother = lineofzaradancadet6
+    father = lineofazulzirioninew5
+    mother = lineofazulzirioninew6
 
     sexuality = heterosexual
 
@@ -68650,13 +68769,13 @@ lineofzaradancadet7 = {
     }
 
     6767.1.16 = {
-        add_spouse = lineofzaradancadet8
-        set_relation_soulmate = character:lineofzaradancadet8
-        set_relation_friend = character:lineofzaradancadet8
+        add_spouse = lineofazulzirioninew8
+        set_relation_soulmate = character:lineofazulzirioninew8
+        set_relation_friend = character:lineofazulzirioninew8
         create_character_memory = {
             type = became_lovers
             participants = {
-                new_relation = character:lineofzaradancadet8
+                new_relation = character:lineofazulzirioninew8
             }
         }
         give_nickname = nick_the_radiant
@@ -68688,14 +68807,14 @@ lineofzaradancadet7 = {
     }
 }
 
-lineofzaradancadet8 = {
+lineofazulzirioninew8 = {
     name = Gimilkkalea
     female = yes
 
 	dynasty = dynasty_gimilthabastard
 	religion = faith_thani_hazad
 	culture = kharadunaim
-    dna = lineofzaradancadet8_dna
+    dna = lineofazulzirioninew8_dna
 	
 	father = lineofgimilthani44
 
@@ -68730,7 +68849,7 @@ lineofzaradancadet8 = {
     }
 }
 
-lineofzaradancadet8c = {
+lineofazulzirioninew8c = {
     name = Zimrubel
     female = yes
 
@@ -68767,16 +68886,16 @@ lineofzaradancadet8c = {
     }
 }
 
-lineofzaradancadet9 = {
+lineofazulzirioninew9 = {
     name = Abata_a_ryk
 
-    dynasty_house = house_zaradancadet
+    dynasty = dynasty_azulzirioni
     religion = faith_thani_hazad
     culture = kharadunaim
-    dna = lineofzaradancadet9_dna
+    dna = lineofazulzirioninew9_dna
 
-    father = lineofzaradancadet5
-    mother = lineofzaradancadet6
+    father = lineofazulzirioninew5
+    mother = lineofazulzirioninew6
 
     sexuality = heterosexual
 
@@ -68810,7 +68929,7 @@ lineofzaradancadet9 = {
         }        
     }
     6765.12.28 = {
-        add_spouse = lineofzaradancadet10
+        add_spouse = lineofazulzirioninew10
         effect = {
 			add_trait_xp = {
 				trait = lifestyle_physician
@@ -68824,7 +68943,7 @@ lineofzaradancadet9 = {
     }
 }
 
-lineofzaradancadet10 = {
+lineofazulzirioninew10 = {
     name = Atta_a_be_e_th
     female = yes
 
@@ -68853,7 +68972,7 @@ lineofzaradancadet10 = {
     }
 
     6765.12.28 = {
-        employer = lineofzaradancadet7
+        employer = lineofazulzirioninew7
     }
 
     6830.5.23 = {
@@ -68861,16 +68980,16 @@ lineofzaradancadet10 = {
     }
 }
 
-lineofzaradancadet11 = {
+lineofazulzirioninew11 = {
     name = Imruzi_i_r
 
-    dynasty_house = house_zaradancadet
+    dynasty = dynasty_azulzirioni
     religion = faith_thani_hazad
     culture = kharadunaim
-    dna = lineofzaradancadet11_dna
+    dna = lineofazulzirioninew11_dna
 
-    father = lineofzaradancadet5
-    mother = lineofzaradancadet6
+    father = lineofazulzirioninew5
+    mother = lineofazulzirioninew6
 
     sexuality = heterosexual
 
@@ -68896,7 +69015,7 @@ lineofzaradancadet11 = {
     }
 
     6731.4.3 = {
-        employer = lineofzaradancadet7 #Ni_i_lozu_u_r
+        employer = lineofazulzirioninew7 #Ni_i_lozu_u_r
 			add_trait_xp = {
 				trait = logistician
 				value = 75
@@ -68904,7 +69023,7 @@ lineofzaradancadet11 = {
     }
 
     6764.2.17 = {
-        add_spouse = lineofzaradancadet12
+        add_spouse = lineofazulzirioninew12
     }
 
     6824.9.7 = {
@@ -68912,7 +69031,7 @@ lineofzaradancadet11 = {
     }
 }
 
-lineofzaradancadet12 = {
+lineofazulzirioninew12 = {
     name = Sarasileya
     female = yes
 
@@ -68941,22 +69060,22 @@ lineofzaradancadet12 = {
     }
 
     6764.2.17 = {
-        employer = lineofzaradancadet7 #Ni_i_lozu_u_r
+        employer = lineofazulzirioninew7 #Ni_i_lozu_u_r
     }
 
     6847.8.21 = {
         death = { death_reason = death_natural_causes }
     }
 }
-lineofzaradancadet13 = {
+lineofazulzirioninew13 = {
     name = Abrasimi
 
-    dynasty_house = house_zaradancadet
+    dynasty = dynasty_azulzirioni
     religion = faith_thani_hazad
     culture = kharadunaim
 
-    father = lineofzaradancadet7
-    mother = lineofzaradancadet8
+    father = lineofazulzirioninew7
+    mother = lineofazulzirioninew8
 
     sexuality = heterosexual
 
@@ -68990,7 +69109,7 @@ lineofzaradancadet13 = {
     }
 
     6834.6.12 = {
-        add_spouse = lineofzaradancadet14
+        add_spouse = lineofazulzirioninew14
     }
 
     6859.11.6 = {
@@ -68998,7 +69117,7 @@ lineofzaradancadet13 = {
     }
 }
 
-lineofzaradancadet14 = {
+lineofazulzirioninew14 = {
     name = Zimrubel
     female = yes
 
@@ -69031,15 +69150,15 @@ lineofzaradancadet14 = {
     }
 }
 
-lineofzaradancadet15 = {
+lineofazulzirioninew15 = {
     name = Nilluhin
 
-    dynasty_house = house_zaradancadet
+    dynasty = dynasty_azulzirioni
     religion = faith_thani_hazad
     culture = kharadunaim
 
-    father = lineofzaradancadet13
-    mother = lineofzaradancadet14
+    father = lineofazulzirioninew13
+    mother = lineofazulzirioninew14
 
     sexuality = heterosexual
 
@@ -69073,7 +69192,7 @@ lineofzaradancadet15 = {
     }
 
     6875.8.15 = {
-        add_spouse = lineofzaradancadet16
+        add_spouse = lineofazulzirioninew16
     }
 
     6926.3.20 = {
@@ -69081,7 +69200,7 @@ lineofzaradancadet15 = {
     }
 }
 
-lineofzaradancadet16 = {
+lineofazulzirioninew16 = {
     name = Lo_o_miphe_e_l
     female = yes
 
@@ -69112,15 +69231,15 @@ lineofzaradancadet16 = {
     }
 }
 
-lineofzaradancadet17 = {
+lineofazulzirioninew17 = {
     name = Zigu_u_rkuzi_i_r
 
-    dynasty_house = house_zaradancadet
+    dynasty = dynasty_azulzirioni
     religion = faith_thani_hazad
     culture = kharadunaim
 
-    father = lineofzaradancadet15
-    mother = lineofzaradancadet16
+    father = lineofazulzirioninew15
+    mother = lineofazulzirioninew16
 
     sexuality = heterosexual
 
@@ -69144,7 +69263,7 @@ lineofzaradancadet17 = {
     }
 
     6941.7.18 = {
-        add_spouse = lineofzaradancadet18
+        add_spouse = lineofazulzirioninew18
     }
 
     6985.7.6 = {
@@ -69152,7 +69271,7 @@ lineofzaradancadet17 = {
     }
 }
 
-lineofzaradancadet18 = {
+lineofazulzirioninew18 = {
     name = Banathe
     female = yes
 
@@ -69185,15 +69304,15 @@ lineofzaradancadet18 = {
     }
 }
 
-lineofzaradancadet20 = {
+lineofazulzirioninew20 = {
     name = Minsilbel
 
-    dynasty_house = house_zaradancadet
+    dynasty = dynasty_azulzirioni
     religion = faith_thani_hazad
     culture = kharadunaim
 
-    father = lineofzaradancadet17
-    mother = lineofzaradancadet18
+    father = lineofazulzirioninew17
+    mother = lineofazulzirioninew18
 
     sexuality = heterosexual
 
@@ -69217,7 +69336,7 @@ lineofzaradancadet20 = {
     }
 
     6967.4.17 = {
-        add_spouse = lineofzaradancadet23
+        add_spouse = lineofazulzirioninew23
     }
 
     7032.12.15 = {
@@ -69225,7 +69344,7 @@ lineofzaradancadet20 = {
     }
 }
 
-lineofzaradancadet21 = {
+lineofazulzirioninew21 = {
     name = Farajafel
     female = yes
 
@@ -69263,35 +69382,32 @@ lineofzaradancadet21 = {
     }
 }
 
-lineofzaradancadet22 = {
+lineofazulzirioninew22 = {
     name = Azulzi_i_r
 
-    dna = mispir_traveler
-
-    dynasty_house = house_zaradancadet
+    dynasty = dynasty_azulzirioni
     religion = faith_thani_hazad
     culture = kharadunaim
 
-    father = lineofzaradancadet20
-    mother = lineofzaradancadet23
+    father = lineofazulzirioninew20
+    mother = lineofazulzirioninew23
 
     sexuality = bisexual
 
     trait = blood_of_numenor_1
-    trait = intellect_good_1
 
     trait = stubborn
     trait = content
     trait = diligent
 
     diplomacy = 5
-    martial = 5
+    martial = 3
     stewardship = 7
-    intrigue = 4
-    learning = 7
-    prowess = 3
+    intrigue = 2
+    learning = 5
+    prowess = 1
 
-    trait = education_stewardship_2
+    trait = education_stewardship_3
 
     7008.2.3 = {
         birth = yes
@@ -69299,7 +69415,7 @@ lineofzaradancadet22 = {
 
     7010.1.1 = { #sets up relationships
         effect = {		
-			set_relation_friend = character:lineofzaradancadet30
+			set_relation_friend = character:lineofazulzirioninew30
         }
     }
     7118.11.8 = {
@@ -69307,7 +69423,7 @@ lineofzaradancadet22 = {
     }
 }
 
-lineofzaradancadet23 = {
+lineofazulzirioninew23 = {
     name = Zi_i_ra_a_ne_e_th
     female = yes
 
@@ -69344,15 +69460,15 @@ lineofzaradancadet23 = {
     }
 }
 
-# lineofzaradancadet24 = {
+# lineofazulzirioninew24 = {
 #     name = Azulzi_i_r
 
-#     dynasty_house = house_zaradancadet
+#     dynasty = dynasty_azulzirioni
 #     religion = faith_thani_hazad
 #     culture = kharadunaim
 
-#     father = lineofzaradancadet22
-#     mother = lineofzaradancadet23
+#     father = mispirtraveler
+#     mother = lineofazulzirioninew23
 
 #     sexuality = bisexual
 
@@ -69386,7 +69502,7 @@ lineofzaradancadet23 = {
 #     }
 
 #     7055.2.10 = {
-#         add_spouse = lineofzaradancadet25
+#         add_spouse = lineofazulzirioninew25
 #     }
 
 #     7086.11.25 = {
@@ -69394,7 +69510,7 @@ lineofzaradancadet23 = {
 #     }
 # }
 
-lineofzaradancadet25 = {
+lineofazulzirioninew25 = {
     name = Tamrafel
     female = yes
 
@@ -69427,15 +69543,15 @@ lineofzaradancadet25 = {
     }
 }
 
-lineofzaradancadet26 = {
+lineofazulzirioninew26 = {
     name = Minrago
 
     dynasty = dynasty_zaradan
     religion = faith_thani_hazad
     culture = kharadunaim
 
-    father = lineofzaradancadet31
-    mother = lineofzaradancadet32
+    father = lineofazulzirioninew31
+    mother = lineofazulzirioninew32
 
     sexuality = homosexual
 
@@ -69457,7 +69573,7 @@ lineofzaradancadet26 = {
     }
 
     7057.8.12 = {
-        add_spouse = lineofzaradancadet27
+        add_spouse = lineofazulzirioninew27
     }
 
     7067.10.3 = {
@@ -69465,7 +69581,7 @@ lineofzaradancadet26 = {
     }
 }
 
-lineofzaradancadet27 = {
+lineofazulzirioninew27 = {
     name = Mo_o_rbare_e_th
     female = yes
 
@@ -69485,16 +69601,16 @@ lineofzaradancadet27 = {
     }
 }
 
-# lineofzaradancadet28 = {
+# lineofazulzirioninew28 = {
 #     name = Misindahil
 #     female = yes
 
-#     dynasty_house = house_zaradancadet    
+#     dynasty = dynasty_azulzirioni    
 #     religion = faith_thani_hazad
 #     culture = kharadunaim
 
-#     father = lineofzaradancadet22
-#     mother = lineofzaradancadet23
+#     father = mispirtraveler
+#     mother = lineofazulzirioninew23
 
 #     sexuality = heterosexual
 
@@ -69515,7 +69631,7 @@ lineofzaradancadet27 = {
 #     }
 # }
 
-lineofzaradancadet29 = {
+lineofazulzirioninew29 = {
     name = Farajafel
     female = yes
 
@@ -69523,8 +69639,8 @@ lineofzaradancadet29 = {
     religion = faith_thani_hazad
     culture = kharadunaim
 
-    father = lineofzaradancadet31
-    mother = lineofzaradancadet32
+    father = lineofazulzirioninew31
+    mother = lineofazulzirioninew32
 
     sexuality = heterosexual
 
@@ -69539,19 +69655,19 @@ lineofzaradancadet29 = {
     }
 }
 
-lineofzaradancadet30 = {
+lineofazulzirioninew30 = {
     name = Atta_a_be_e_th
     female = yes
 
     dna = mispir_traveler_sister
 
-    dynasty_house = house_zaradancadet    
+    dynasty = dynasty_azulzirioni    
 
     religion = faith_thani_hazad
     culture = kharadunaim
 
-    father = lineofzaradancadet20
-    mother = lineofzaradancadet23
+    father = lineofazulzirioninew20
+    mother = lineofazulzirioninew23
 
     sexuality = heterosexual
 
@@ -69583,15 +69699,15 @@ lineofzaradancadet30 = {
     }
 }
 
-lineofzaradancadet31 = {
+lineofazulzirioninew31 = {
     name = Ni_i_lozi_i_r
 
     dynasty = dynasty_zaradan
     religion = faith_thani_hazad
     culture = kharadunaim
 
-    father = lineofzaradancadet36
-    mother = lineofzaradancadet37
+    father = lineofazulzirioninew36
+    mother = lineofazulzirioninew37
 
     sexuality = homosexual
 
@@ -69616,8 +69732,8 @@ lineofzaradancadet31 = {
     }
 
     7002.1.13 = {
-        add_spouse = lineofzaradancadet32
-        employer = lineofzaradancadet20
+        add_spouse = lineofazulzirioninew32
+        employer = lineofazulzirioninew20
     }
 
     7072.11.25 = {
@@ -69625,7 +69741,7 @@ lineofzaradancadet31 = {
     }
 }
 
-lineofzaradancadet32 = {
+lineofazulzirioninew32 = {
     name = Bavabet
     female = yes
 
@@ -69658,15 +69774,15 @@ lineofzaradancadet32 = {
     }
 }
 
-lineofzaradancadet33 = {
+lineofazulzirioninew33 = {
     name = Sagahlto
 
-    dynasty_house = house_zaradancadet
+    dynasty = dynasty_azulzirioni
     religion = faith_thani_hazad
     culture = kharadunaim
 
-    father = lineofzaradancadet31
-    mother = lineofzaradancadet32
+    father = lineofazulzirioninew31
+    mother = lineofazulzirioninew32
 
     sexuality = heterosexual
 
@@ -69677,7 +69793,7 @@ lineofzaradancadet33 = {
     }
 
     7081.7.4 = {
-        add_spouse = lineofzaradancadet34
+        add_spouse = lineofazulzirioninew34
     }
 
     7140.5.23 = {
@@ -69685,7 +69801,7 @@ lineofzaradancadet33 = {
     }
 }
 
-lineofzaradancadet34 = {
+lineofazulzirioninew34 = {
     name = Mu_u_raphel
     female = yes
 
@@ -69705,15 +69821,15 @@ lineofzaradancadet34 = {
     }
 }
 
-# lineofzaradancadet35 = {
+# lineofazulzirioninew35 = {
 #     name = Sinrubel
 #     female = yes
 
 #     religion = faith_thani_hazad
 #     culture = kharadunaim
 
-#     father = lineofzaradancadet20
-#     mother = lineofzaradancadet21
+#     father = lineofazulzirioninew20
+#     mother = lineofazulzirioninew21
 
 #     sexuality = heterosexual
 
@@ -69741,7 +69857,7 @@ lineofzaradancadet34 = {
 #     }
 # }
 
-lineofzaradancadet36 = {
+lineofazulzirioninew36 = {
     name = Ajarnaru
 
     dynasty = dynasty_zaradan
@@ -69771,7 +69887,7 @@ lineofzaradancadet36 = {
     }
 
     6984.1.17 = {
-        add_spouse = lineofzaradancadet37
+        add_spouse = lineofazulzirioninew37
     }
 
     7033.1.1 = {
@@ -69784,7 +69900,7 @@ lineofzaradancadet36 = {
     }
 }
 
-lineofzaradancadet37 = {
+lineofazulzirioninew37 = {
     name = Dolguphel
     female = yes
 
@@ -69817,7 +69933,7 @@ lineofzaradancadet37 = {
     }
 }
 
-lineofzaradancadet38 = {
+lineofazulzirioninew38 = {
     name = Nimrufel
     female = yes
 
@@ -69826,8 +69942,8 @@ lineofzaradancadet38 = {
 
     dynasty = dynasty_zaradan
 
-    father = lineofzaradancadet36
-    mother = lineofzaradancadet37
+    father = lineofazulzirioninew36
+    mother = lineofazulzirioninew37
 
     sexuality = homosexual
 
@@ -69855,15 +69971,15 @@ lineofzaradancadet38 = {
     }
 }
 
-lineofzaradancadet39 = {
+lineofazulzirioninew39 = {
     name = Aba_a_ruzo_o_r
 
     dynasty = dynasty_zaradan
     religion = faith_thani_hazad
     culture = kharadunaim
 
-    father = lineofzaradancadet36
-    mother = lineofzaradancadet37
+    father = lineofazulzirioninew36
+    mother = lineofazulzirioninew37
 
     sexuality = heterosexual
 
@@ -69887,7 +70003,7 @@ lineofzaradancadet39 = {
     }
 
     7023.7.15 = {
-        add_spouse = lineofzaradancadet40
+        add_spouse = lineofazulzirioninew40
     }
 
     7033.1.1 = {
@@ -69900,7 +70016,7 @@ lineofzaradancadet39 = {
     }
 }
 
-lineofzaradancadet40 = {
+lineofazulzirioninew40 = {
     name = Khibile_e_th
     female = yes
 
@@ -69933,15 +70049,15 @@ lineofzaradancadet40 = {
     }
 }
 
-lineofzaradancadet41 = {
+lineofazulzirioninew41 = {
     name = Argad
 
     dynasty = dynasty_zaradan
     religion = faith_thani_hazad
     culture = kharadunaim
 
-    father = lineofzaradancadet39
-    mother = lineofzaradancadet40
+    father = lineofazulzirioninew39
+    mother = lineofazulzirioninew40
 
     sexuality = heterosexual
 
@@ -69953,7 +70069,7 @@ lineofzaradancadet41 = {
     }
 
     7059.2.7 = {
-        add_spouse = lineofzaradancadet42
+        add_spouse = lineofazulzirioninew42
     }
 
     7117.6.16 = {
@@ -69961,7 +70077,7 @@ lineofzaradancadet41 = {
     }
 }
 
-lineofzaradancadet42 = {
+lineofazulzirioninew42 = {
     name = Misindahil
     female = yes
 
@@ -69981,15 +70097,15 @@ lineofzaradancadet42 = {
     }
 }
 
-lineofzaradancadet43 = {
+lineofazulzirioninew43 = {
     name = Nimruphe_e_l
     female = yes
 
     religion = faith_thani_hazad
     culture = kharadunaim
 
-    father = lineofzaradancadet39
-    mother = lineofzaradancadet40
+    father = lineofazulzirioninew39
+    mother = lineofazulzirioninew40
 
     sexuality = heterosexual
 
@@ -70004,15 +70120,15 @@ lineofzaradancadet43 = {
     }
 }
 
-lineofzaradancadet44 = {
+lineofazulzirioninew44 = {
     name = Suarifel
     female = yes
 
     religion = faith_thani_hazad
     culture = kharadunaim
 
-    father = lineofzaradancadet39
-    mother = lineofzaradancadet40
+    father = lineofazulzirioninew39
+    mother = lineofazulzirioninew40
 
     sexuality = heterosexual
 
@@ -70027,15 +70143,15 @@ lineofzaradancadet44 = {
     }
 }
 
-# lineofzaradancadet45 = {
+# lineofazulzirioninew45 = {
 #     name = Belphaza_a_n
 
-#     dynasty_house = house_zaradancadet
+#     dynasty = dynasty_azulzirioni
 #     religion = faith_thani_hazad
 #     culture = kharadunaim
 
-#     father = lineofzaradancadet39
-#     mother = lineofzaradancadet40
+#     father = lineofazulzirioninew39
+#     mother = lineofazulzirioninew40
 
 #     sexuality = bisexual
 
@@ -70046,7 +70162,7 @@ lineofzaradancadet44 = {
 #     }
 
 #     7074.7.13 = {
-#         add_spouse = lineofzaradancadet46
+#         add_spouse = lineofazulzirioninew46
 #     }
 
 #     7118.9.2 = {
@@ -70054,7 +70170,7 @@ lineofzaradancadet44 = {
 #     }
 # }
 
-lineofzaradancadet46 = {
+lineofazulzirioninew46 = {
     name = Bana_a_the_e_
     female = yes
 
@@ -70074,7 +70190,7 @@ lineofzaradancadet46 = {
     }
 }
 
-lineofzaradancadet47 = {
+lineofazulzirioninew47 = {
     name = Gimle_e_th
     female = yes
 
@@ -70083,8 +70199,8 @@ lineofzaradancadet47 = {
     religion = faith_thani_hazad
     culture = kharadunaim
 
-    father = lineofzaradancadet36
-    mother = lineofzaradancadet37
+    father = lineofazulzirioninew36
+    mother = lineofazulzirioninew37
 
     sexuality = heterosexual
 
@@ -70112,15 +70228,15 @@ lineofzaradancadet47 = {
     }
 }
 
-lineofzaradancadet48 = {
+lineofazulzirioninew48 = {
     name = Naldu_u_reth
     female = yes
 
     religion = faith_thani_hazad
     culture = kharadunaim
 
-    father = lineofzaradancadet17
-    mother = lineofzaradancadet18
+    father = lineofazulzirioninew17
+    mother = lineofazulzirioninew18
 
     sexuality = heterosexual
 
