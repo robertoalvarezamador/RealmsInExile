@@ -51,6 +51,9 @@ kheyan_ethnicity = { #Chey-sart
 	skin_color = {
 		10 = { 0.75 0.38 0.95 0.5 }		
 	}
+	skin_color = {
+        10 = { 0.75 0.20 0.98 0.40 }
+	}	
 	eye_color = {
 		# Brown
 		20 = { 0.05 0.7 0.35 1.0 }
@@ -317,7 +320,7 @@ khyan_ethnicity = {
 		75 = { 0.01 0.9 0.5 0.99 }
 	}
 	skin_color = {
-        10 = { 0.45 0.35 0.95 0.55 }
+        10 = { 0.35 0.35 0.75 0.55 }
 	}
 	eye_color = {
 		# Brown
@@ -429,12 +432,27 @@ khyan_ethnicity = {
     }
     gene_bs_eye_upper_lid_size = {
         0 = { name = eye_upper_lid_size_neg    range = { 0.8 0.95 }    }
-        5 = { name = eye_upper_lid_size_neg    range = { 0.6 0.8 }    }
+        5 = { name = eye_upper_lid_size_neg    range = { 0.2 0.4 }    }
         15 = { name = eye_upper_lid_size_neg    range = { @blend1min @blend1max }    }
         10 = { name = eye_upper_lid_size_pos    range = { @blend1min @blend1max }    }
         5 = { name = eye_upper_lid_size_pos    range = { @blend2min @blend2max }    }
         0 = { name = eye_upper_lid_size_pos    range = { @blend3min @blend3max }    }
-    }	
+    }
+    gene_bs_eye_fold_shape = {
+        0 = { name = eye_fold_shape_neg    range = { @blend3min @blend3max }    }
+        5 = { name = eye_fold_shape_neg    range = { @blend2min @blend2max }    }
+        20 = { name = eye_fold_shape_neg    range = { @blend1min @blend1max }    }
+        0 = { name = eye_fold_shape_02_neg    range = { @blend3min @blend3max }    }
+        5 = { name = eye_fold_shape_02_neg    range = { @blend2min @blend2max }    }
+        20 = { name = eye_fold_shape_02_neg    range = { @blend1min @blend1max }    }
+
+        20 = { name = eye_fold_shape_pos    range = { @blend1min @blend1max }    }
+        10 = { name = eye_fold_shape_pos    range = { @blend2min @blend2max }    }
+        5 = { name = eye_fold_shape_pos    range = { @blend3min @blend3max }    }
+        20 = { name = eye_fold_shape_02_pos    range = { @blend1min @blend1max }    }
+        10 = { name = eye_fold_shape_02_pos    range = { @blend2min @blend2max }    }
+        5 = { name = eye_fold_shape_02_pos    range = { @blend3min @blend3max }    }		
+    }		
     gene_bs_forehead_brow_curve = {
         10 = { name = forehead_brow_curve_neg    range = { @blend3min @blend3max }    }
         20 = { name = forehead_brow_curve_neg    range = { @blend2min @blend2max }    }
@@ -600,8 +618,8 @@ bulchyadean_ethnicity = {
 		5 = { 0.25 0.2 0.6 0.55 }
 	}
 	skin_color = {
-        10 = { 0.45 0.35 0.95 0.55 }
-	}
+        10 = { 0.35 0.25 0.75 0.55 }
+	}	
 	eye_color = {
 		# Brown
 		20 = { 0.05 0.7 0.35 1.0 }
