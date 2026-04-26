@@ -658,9 +658,21 @@
 ##    Mitharin (c_mitharin)
 
 5380 = {    #Kharas Mitharin (b_kharas_mitharin)
-    culture = drel
-    religion = faith_drel
-    holding = tribal_holding
+    culture = wastelands
+    religion = faith_wastelands_pagan
+    holding = wastelands_holding
+	buildings = {
+		pirate_remnants
+	}
+	6555.5.5 = {
+		culture = drel
+		religion = faith_drel
+		holding = tribal_holding
+        buildings = {		
+            tribe_02
+            market_villages_02
+        }
+	}
     7000.1.1 = {
 		religion = faith_nlkum_kadir
         holding = castle_holding
@@ -721,7 +733,16 @@
     culture = drel
     religion = faith_drel
     holding = tribal_holding
-    5000.1.1 = {			
+	5377.7.7 = { # 8th princedom is being set up
+		holding = castle_holding
+		buildings = {
+			castle_02
+			common_tradeport_02
+			ramparts_02
+		}
+	}
+    5444.1.1 = { # goes back to being tribal	
+		holding = tribal_holding
         buildings = {		
             tribe_02
             market_villages_02
@@ -741,7 +762,16 @@
     culture = drel
     religion = faith_drel
     holding = tribal_holding
-    5000.1.1 = {			
+	5377.7.7 = { # 8th princedom is being set up
+		holding = castle_holding
+		buildings = {
+			castle_03
+			common_tradeport_03
+			barracks_03
+		}
+	}
+    5444.1.1 = { # goes back to being tribal	
+		holding = tribal_holding
         buildings = {		
             tribe_02
             market_villages_02
@@ -759,13 +789,23 @@
     culture = drel
     religion = faith_drel
     holding = none
+	5377.7.7 = { # Mining outpost
+		holding = city_holding
+		buildings = {
+			city_01
+			amethyst_mines_01
+		}
+	}
+	5444.4.4 = {
+		holding = none
+	}
 }
 
 ##    Lumgira (c_lumgira)
 
 5390 = {    #Lumgira (b_lumgira)
     culture = drel
-    religion = faith_drel
+    religion = faith_good_pel
     holding = tribal_holding
     5000.1.1 = {			
         buildings = {		
@@ -773,6 +813,9 @@
             market_villages_02
         }
     }
+	6444.4.4 = {
+		religion = faith_drel
+	}
 }
 
 5391 = {    #Mabaro (b_mabaro)

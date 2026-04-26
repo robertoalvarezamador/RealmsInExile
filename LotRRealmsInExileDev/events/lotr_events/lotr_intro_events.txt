@@ -4857,6 +4857,24 @@ lotr_intro_events.7518 = { # Introduction to Azulzir's Travels Laamp
 	}
 }
 
+lotr_intro_events.7519 = { #Introduction to Lômizîr of the Eight Princedom, T.A. 1349
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.7519.t
+	desc = lotr_intro_events.7519.desc
+	theme = migration
+	override_background = { reference = throne_room }
+
+	left_portrait = {
+		character = root
+		animation = personality_greedy
+	}
+	option = {
+		name = lotr_intro_events.7519.a 
+		province:5389 = { add_province_modifier = mining_amethyst_province_modifier }
+	}
+}
+
 ########################
 #    Mumakan & Shayn   #
 ########################

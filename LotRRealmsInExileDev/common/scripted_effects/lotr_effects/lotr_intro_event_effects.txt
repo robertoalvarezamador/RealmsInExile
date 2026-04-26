@@ -647,7 +647,6 @@ fire_intro_events_1349 = {
 	}
 
 	## THANI HAZAD ##
-
 	character:mispirtraveler = {
 		if = {
 			limit = {
@@ -661,9 +660,21 @@ fire_intro_events_1349 = {
 		lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = story_content }	
 		add_trait = blood_of_numenor_5				
 	}
+	character:lineofazrathani3 = {
+		if = {
+			limit = {
+				is_alive = yes
+			}		
+			set_realm_capital = title:c_gidwama
+			trigger_event = {
+				id = lotr_intro_events.7519
+				days = 1
+			}
+		}		
+		lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = story_content }
+	}
 
-
-	## Elves ##
+	## ELVES ##
 	character:lineofamdir3 = { # Amroth of Lorien
 		if = {
 			limit = {
