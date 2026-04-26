@@ -4445,123 +4445,71 @@ seregul.0415 = { # War over - Seregul defeated!
 	desc = {
 		first_valid = {
 			triggered_desc = { # Imrazor desc
-				trigger = {
-					OR = {
-						AND = {
-							root = scope:defender
-							scope:attacker = { has_character_flag = seregul_has_declared_war }
-						}
-						AND = {
-							root = scope:attacker
-							exists = global_var:seregul_exposed
-						}
-					}
-				}
+				trigger = { root = scope:imrazor }
 				desc = seregul.0415.desc.a
 			}
 			triggered_desc = { # Seregul desc
-				trigger = { 
-					OR = {
-						AND = {
-							root = scope:defender
-							exists = global_var:seregul_exposed
-						}
-						AND = {
-							root = scope:attacker
-							has_character_flag = seregul_has_declared_war
-						}
-					}
-				}
+				trigger = { root = scope:seregul }
 				desc = seregul.0415.desc.b
 			}
 		}
 	}
 	
 	left_portrait = {
-		character = scope:defender
+		character = scope:imrazor
 		animation = celebrate_sword
 	}
 	right_portrait = {
-		character = scope:attacker
+		character = scope:seregul
 		animation = prisondungeon
 	}
 	immediate = {
-		character:lineofagathohin173 = {
-			remove_trait = balan_lai_member
-		}
-	}
-
-	option = { # Imrazor version
-		trigger = { 
-			OR = {
+		if = {
+			limit = {
 				AND = {
 					root = scope:defender
-					scope:attacker = { has_character_flag = seregul_has_declared_war }
-				}
-				AND = {
-					root = scope:attacker
 					exists = global_var:seregul_exposed
-				}	
-			}
-		}
-		name = seregul.0415.a
-		if = { 
-			limit = { root = scope:attacker }
-			root = {
-				execute_prisoner_effect = {
-					VICTIM = scope:defender
-					EXECUTIONER = this
 				}
 			}
+			scope:defender = { save_scope_as = seregul }
+			scope:attacker = { save_scope_as = imrazor }
 		}
 		else_if = {
-			limit = { root = scope:defender }
-			root = {
-				execute_prisoner_effect = {
-					VICTIM = scope:attacker
-					EXECUTIONER = this
-				}
-			}
-		}
-		add_prestige = massive_prestige_gain
-	}
-	option = { # Seregul version of the event
-		trigger = { 
-			OR = {
-				AND = {
-					root = scope:defender
-					exists = global_var:seregul_exposed
-				}
+			limit = {
 				AND = {
 					root = scope:attacker
 					has_character_flag = seregul_has_declared_war
 				}
 			}
+			scope:attacker = { save_scope_as = seregul }
+			scope:defender = { save_scope_as = imrazor }
 		}
+		character:lineofagathohin173 = { remove_trait = balan_lai_member }
+	}
+
+	option = { # Imrazor version
+		trigger = { root = scope:imrazor }
+		name = seregul.0415.a
+		scope:imrazor = {
+			execute_prisoner_effect = {
+				VICTIM = scope:seregul
+				EXECUTIONER = scope:imrazor
+			}
+		}
+		add_prestige = massive_prestige_gain
+	}
+	option = { # Seregul version of the event
+		trigger = { root = scope:seregul }
 		name = seregul.0415.b
 		root.dynasty = {
 			add_dynasty_prestige = -500
 			add_dynasty_prestige_level = -1
 		}
-		if = {
-			limit = { root = scope:defender }
-			show_as_tooltip = {
-				scope:attacker = {
-					execute_prisoner_effect = {
-						VICTIM = scope:defender
-						EXECUTIONER = scope:attacker
-					}
-				}
-			}
-		}
-		else_if = {
-			limit = { root = scope:attacker }
-			show_as_tooltip = {
-				scope:defender = {
-					execute_prisoner_effect = {
-						VICTIM = scope:attacker
-						EXECUTIONER = scope:defender 
-					}
+		show_as_tooltip = {
+			scope:imrazor = {
+				execute_prisoner_effect = {
+					VICTIM = scope:seregul
+					EXECUTIONER = scope:imrazor
 				}
 			}
 		}
@@ -4570,7 +4518,7 @@ seregul.0415 = { # War over - Seregul defeated!
 		title:d_balan_lai_leader.holder.confederation = {
 			every_confederation_member = {
 				add_opinion = {
-					target = title:k_pel.holder
+					target = scope:seregul
 					opinion = -200
 					modifier = outraged_opinion
 				}
