@@ -5921,7 +5921,7 @@ lotr_thani_hazad.4010 = { # Within the Walls of Arpel - first day in the city
 
 	immediate = {
 		save_scope_as = azulzir
-		character:lineofagathohin173 = { save_scope_as = seregul }
+		title:c_arpel.holder = { save_scope_as = seregul }
 		# Initialise the relationship tracker if this is the first event in the chain
 		if = {
 			limit = { NOT = { has_global_variable = azulzir_seregul_relation } }
@@ -5938,19 +5938,8 @@ lotr_thani_hazad.4010 = { # Within the Walls of Arpel - first day in the city
 		domicile ?= { change_provisions = 900 }
 		remove_short_term_gold = 105
 		add_prestige = minor_prestige_gain
-		hidden_effect = {
-			trigger_event = { id = lotr_thani_hazad.4011 days = { 2 4 } }
-		}
 		ai_chance = {
 			base = 35
-			modifier = {
-				add = 20
-				OR = {
-					has_trait = lifestyle_traveler
-					has_trait = education_stewardship_3
-					has_trait = education_stewardship_4
-				}
-			}
 		}
 	}
 
@@ -5960,10 +5949,6 @@ lotr_thani_hazad.4010 = { # Within the Walls of Arpel - first day in the city
 		remove_short_term_gold = 210
 		add_prestige = medium_prestige_gain
 		# add_character_flag = { flag = arpel_ship_venture }
-
-		hidden_effect = {
-			trigger_event = { id = lotr_thani_hazad.4011 days = { 2 4 } }
-		}
 		ai_chance = {
 			base = 25
 		}
@@ -5973,12 +5958,27 @@ lotr_thani_hazad.4010 = { # Within the Walls of Arpel - first day in the city
 		name = lotr_thani_hazad.4010.c
 		custom_tooltip = lotr_thani_hazad.4010.c.tt
 		add_prestige = minor_prestige_gain
-		hidden_effect = {
-			trigger_event = { id = lotr_thani_hazad.4011 days = { 2 4 } }
-		}
 		ai_chance = {
 			base = 40
 		}
+	}
+	after = {
+		if = {
+			limit = {
+				scope:seregul = {
+					OR  = {
+						has_trait = vengeful
+						has_trait = paranoid
+						has_trait = wrathful
+						has_trait = schemer
+					}
+				}
+			}
+			trigger_event = { id = lotr_thani_hazad.4011 days = { 2 4 } }
+		}
+		else = {
+			trigger_event = { id = lotr_thani_hazad.4021 days = { 2 4 } }
+		}		
 	}
 }
 
@@ -6007,7 +6007,7 @@ lotr_thani_hazad.4011 = { # A Cry from the Painted House - the arrest in the ric
 
 	immediate = {
 		save_scope_as = azulzir
-		character:lineofagathohin173 = { save_scope_as = seregul }
+		title:c_arpel.holder = { save_scope_as = seregul }
 		if = {
 			limit = { NOT = { has_global_variable = azulzir_seregul_relation } }
 			set_global_variable = {
@@ -6084,7 +6084,7 @@ lotr_thani_hazad.4011 = { # A Cry from the Painted House - the arrest in the ric
 			compassionate = minor_stress_impact_loss
 		}
 		hidden_effect = {
-			trigger_event = { id = lotr_thani_hazad.4012 days = { 0 1 } }
+			trigger_event = { id = lotr_thani_hazad.4012 days = 0 }
 		}
 		ai_chance = {
 			base = 50
@@ -6108,7 +6108,7 @@ lotr_thani_hazad.4011 = { # A Cry from the Painted House - the arrest in the ric
 			callous = minor_stress_impact_loss
 		}
 		hidden_effect = {
-			trigger_event = { id = lotr_thani_hazad.4013 days = { 0 1 } }
+			trigger_event = { id = lotr_thani_hazad.4013 days = 0 }
 		}
 		ai_chance = {
 			base = 50
@@ -6137,7 +6137,7 @@ lotr_thani_hazad.4012 = { # An Unlooked-for Invitation - investigate path
 
 	immediate = {
 		save_scope_as = azulzir
-		character:lineofagathohin173 = { save_scope_as = seregul }
+		title:c_arpel.holder = { save_scope_as = seregul }
 		# Recreate the guard captain if the previous scope was lost between events
 		if = {
 			limit = { NOT = { exists = scope:arpel_guard } }
@@ -6204,7 +6204,7 @@ lotr_thani_hazad.4013 = { # A Letter Pressed into My Hand - don't-investigate pa
 
 	immediate = {
 		save_scope_as = azulzir
-		character:lineofagathohin173 = { save_scope_as = seregul }
+		title:c_arpel.holder = { save_scope_as = seregul }
 		# The packet is on you whether you like it or not
 		#add_character_flag = has_spy_letter
 
@@ -6325,7 +6325,7 @@ lotr_thani_hazad.4015 = { # At the Prince's Table - first conversation
 
 	immediate = {
 		save_scope_as = azulzir
-		character:lineofagathohin173 = { save_scope_as = seregul }
+		title:c_arpel.holder = { save_scope_as = seregul }
 	}
 
 	option = { # Honest - "I am only a traveller"
@@ -6503,7 +6503,7 @@ lotr_thani_hazad.4017 = { # The Prince's Earnest - agreement outcome
 
 	immediate = {
 		save_scope_as = azulzir
-		character:lineofagathohin173 = { save_scope_as = seregul }
+		title:c_arpel.holder = { save_scope_as = seregul }
 	}
 
 	option = { # A patron, or a debtor - time will tell
@@ -6548,7 +6548,7 @@ lotr_thani_hazad.4018 = { # A Cold Cup - refusal outcome
 
 	immediate = {
 		save_scope_as = azulzir
-		character:lineofagathohin173 = { save_scope_as = seregul }
+		title:c_arpel.holder = { save_scope_as = seregul }
 	}
 
 	option = { # Free from the leash, but at a cost
@@ -6592,7 +6592,7 @@ lotr_thani_hazad.4019 = { # A Question Too Many - haggle failure
 
 	immediate = {
 		save_scope_as = azulzir
-		character:lineofagathohin173 = { save_scope_as = seregul }
+		title:c_arpel.holder = { save_scope_as = seregul }
 	}
 
 	option = { # Insulted him - and he is not a man who forgets
@@ -6637,7 +6637,7 @@ lotr_thani_hazad.4020 = { # Quid pro Quo - haggle success
 
 	immediate = {
 		save_scope_as = azulzir
-		character:lineofagathohin173 = { save_scope_as = seregul }
+		title:c_arpel.holder = { save_scope_as = seregul }
 	}
 
 	option = { # Agreed - and earned his respect besides

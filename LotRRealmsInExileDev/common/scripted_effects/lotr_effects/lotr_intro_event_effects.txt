@@ -657,7 +657,10 @@ fire_intro_events_1349 = {
 				id = lotr_intro_events.7518
 				days = 1
 			}
-		}				
+		}		
+		lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = story_content }	
+		remove_trait = blood_of_numenor_1
+		add_trait = blood_of_numenor_5				
 	}
 
 
@@ -2665,11 +2668,16 @@ fire_intro_events_3000 = {
 		if = {
 			limit = {
 				is_alive = yes
-			}	
+			}
 			trigger_event = {
 				id = lotr_intro_events.7518
 				days = 1
 			}
+			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = story_content }	
+			set_age = 24
+			set_father = character:lineazulzirioninew20
+			set_mother = character:lineazulzirioninew21
+			add_trait = blood_of_numenor_1
 		}				
 	}
 
