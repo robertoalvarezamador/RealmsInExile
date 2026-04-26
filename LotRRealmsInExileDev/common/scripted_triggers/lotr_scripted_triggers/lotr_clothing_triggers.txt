@@ -2056,6 +2056,8 @@ lotr_should_be_knight_idle_trigger = { # from AGOT
 		AND = {
 			portrait_wear_armor_trigger = yes
 			is_at_war = no
+			prowess >= 15
+			NOT = { culture = {has_cultural_pillar = heritage_periannath } }
 		}
 		is_at_war = yes
 		AND = {
