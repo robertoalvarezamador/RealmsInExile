@@ -2286,27 +2286,30 @@ elven_racial.0320 = { # Attempt to convert evil neighbors to a good faith
 									name = convert_capital
 									value = yes
 								}
+								scope:conversion_target.capital_county ?= { set_county_faith = scope:conversion_faith }
 							}
 						}
-
-						# Grab additional converters, and present them in the tooltip.
-						grab_spouses_and_family_to_convert_effect = yes
-						show_as_tooltip = {
-							convert_family_to_faith_effect = {
-								FALSE_CONVERSION = no
-								FORCED = yes
-							}
-						}
-						every_in_list = {
-							list = spouses_and_family_to_convert
-							# Don't say that people can convert when you know they can't
-							if = {
-								limit = {
-									faith = scope:conversion_target.faith
-									NOT = { has_crypto_religionist_secret_known_by_character_trigger = { CHARACTER = root } }
-									NOT =  { exists = secret_faith }
+						custom_tooltip = {
+							text = elven_racial.0320.a.success.tt
+							# Grab additional converters, and present them in the tooltip.
+							grab_spouses_and_family_to_convert_effect = yes
+							show_as_tooltip = {
+								convert_family_to_faith_effect = {
+									FALSE_CONVERSION = no
+									FORCED = yes
 								}
-								custom_tooltip = ask_for_conversion_interaction_accept_tooltip
+							}
+							every_in_list = {
+								list = spouses_and_family_to_convert
+								# Don't say that people can convert when you know they can't
+								if = {
+									limit = {
+										faith = scope:conversion_target.faith
+										NOT = { has_crypto_religionist_secret_known_by_character_trigger = { CHARACTER = root } }
+										NOT =  { exists = secret_faith }
+									}
+									custom_tooltip = ask_for_conversion_interaction_accept_tooltip
+								}
 							}
 						}
 						# Fire event that handles actual conversion.
@@ -2399,26 +2402,30 @@ elven_racial.0320 = { # Attempt to convert evil neighbors to a good faith
 									value = yes
 								}
 							}
+							scope:conversion_target.capital_county ?= { set_county_faith = scope:conversion_faith }
 						}
 
-						# Grab additional converters, and present them in the tooltip.
-						grab_spouses_and_family_to_convert_effect = yes
-						show_as_tooltip = {
-							convert_family_to_faith_effect = {
-								FALSE_CONVERSION = no
-								FORCED = yes
-							}
-						}
-						every_in_list = {
-							list = spouses_and_family_to_convert
-							# Don't say that people can convert when you know they can't
-							if = {
-								limit = {
-									faith = scope:conversion_target.faith
-									NOT = { has_crypto_religionist_secret_known_by_character_trigger = { CHARACTER = root } }
-									NOT =  { exists = secret_faith }
+						custom_tooltip = {
+							text = elven_racial.0320.a.success.tt
+							# Grab additional converters, and present them in the tooltip.
+							grab_spouses_and_family_to_convert_effect = yes
+							show_as_tooltip = {
+								convert_family_to_faith_effect = {
+									FALSE_CONVERSION = no
+									FORCED = yes
 								}
-								custom_tooltip = ask_for_conversion_interaction_accept_tooltip
+							}
+							every_in_list = {
+								list = spouses_and_family_to_convert
+								# Don't say that people can convert when you know they can't
+								if = {
+									limit = {
+										faith = scope:conversion_target.faith
+										NOT = { has_crypto_religionist_secret_known_by_character_trigger = { CHARACTER = root } }
+										NOT =  { exists = secret_faith }
+									}
+									custom_tooltip = ask_for_conversion_interaction_accept_tooltip
+								}
 							}
 						}
 						# Fire event that handles actual conversion.
@@ -2511,26 +2518,30 @@ elven_racial.0320 = { # Attempt to convert evil neighbors to a good faith
 									value = yes
 								}
 							}
+							scope:conversion_target.capital_county ?= { set_county_faith = scope:conversion_faith }
 						}
-
-						# Grab additional converters, and present them in the tooltip.
-						grab_spouses_and_family_to_convert_effect = yes
-						show_as_tooltip = {
-							convert_family_to_faith_effect = {
-								FALSE_CONVERSION = no
-								FORCED = yes
-							}
-						}
-						every_in_list = {
-							list = spouses_and_family_to_convert
-							# Don't say that people can convert when you know they can't
-							if = {
-								limit = {
-									faith = scope:conversion_target.faith
-									NOT = { has_crypto_religionist_secret_known_by_character_trigger = { CHARACTER = root } }
-									NOT =  { exists = secret_faith }
+						
+						custom_tooltip = {
+							text = elven_racial.0320.a.success.tt
+							# Grab additional converters, and present them in the tooltip.
+							grab_spouses_and_family_to_convert_effect = yes
+							show_as_tooltip = {
+								convert_family_to_faith_effect = {
+									FALSE_CONVERSION = no
+									FORCED = yes
 								}
-								custom_tooltip = ask_for_conversion_interaction_accept_tooltip
+							}
+							every_in_list = {
+								list = spouses_and_family_to_convert
+								# Don't say that people can convert when you know they can't
+								if = {
+									limit = {
+										faith = scope:conversion_target.faith
+										NOT = { has_crypto_religionist_secret_known_by_character_trigger = { CHARACTER = root } }
+										NOT =  { exists = secret_faith }
+									}
+									custom_tooltip = ask_for_conversion_interaction_accept_tooltip
+								}
 							}
 						}
 						# Fire event that handles actual conversion.
