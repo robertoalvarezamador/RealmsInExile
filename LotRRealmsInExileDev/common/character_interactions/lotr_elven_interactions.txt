@@ -1238,7 +1238,7 @@ reclaim_homeland_interaction = {
 
 demand_good_faith_conversion = {
 	category = interaction_category_religion
-	icon = elven_conversion_interaction
+	icon = attempt_elven_conversion
 	notification_text = LIEGE_DEMAND_CONVERSION
 
 	ai_maybe = yes
@@ -1838,10 +1838,7 @@ convince_evil_neighbor_interaction = {
 			text = convince_evil_neighbor_interaction_neighbor
 			scope:recipient = {
 				any_realm_county = { 
-					OR = {
-						is_neighbor_to_realm = scope:actor 
-						this = scope:actor.domicile.domicile_location.county
-					}
+					is_neighbor_to_realm = scope:actor 
 				}
 			}
 		}
