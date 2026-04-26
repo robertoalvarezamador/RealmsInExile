@@ -4444,10 +4444,13 @@ seregul.0415 = { # War over - Seregul defeated!
 	title = seregul.0415.t
 	desc = {
 		first_valid = {
-			triggered_desc = {
+			triggered_desc = { # Imrazor desc
 				trigger = {
 					OR = {
-						root != scope:attacker
+						AND = {
+							root = scope:defender
+							scope:attacker = { has_character_flag = seregul_has_declared_war }
+						}
 						AND = {
 							root = scope:attacker
 							exists = global_var:seregul_exposed
@@ -4456,10 +4459,18 @@ seregul.0415 = { # War over - Seregul defeated!
 				}
 				desc = seregul.0415.desc.a
 			}
-			triggered_desc = {
+			triggered_desc = { # Seregul desc
 				trigger = { 
-					root = scope:attacker
-					NOT = { exists = global_var:seregul_exposed } 
+					OR = {
+						AND = {
+							root = scope:defender
+							exists = global_var:seregul_exposed
+						}
+						AND = {
+							root = scope:attacker
+							has_character_flag = seregul_has_declared_war
+						}
+					}
 				}
 				desc = seregul.0415.desc.b
 			}
@@ -4480,29 +4491,40 @@ seregul.0415 = { # War over - Seregul defeated!
 		}
 	}
 
-	option = {
+	option = { # Imrazor version
 		trigger = { 
 			OR = {
-				root != scope:attacker
+				AND = {
+					root = scope:defender
+					scope:attacker = { has_character_flag = seregul_has_declared_war }
+				}
 				AND = {
 					root = scope:attacker
 					exists = global_var:seregul_exposed
-				}
+				}	
 			}
 		}
 		name = seregul.0415.a
 		root = {
 			execute_prisoner_effect = {
-				VICTIM = scope:attacker
+				VICTIM = scope:defender
 				EXECUTIONER = this
 			}
 		}
 		add_prestige = massive_prestige_gain
 	}
-	option = {
+	option = { # Seregul version of the event
 		trigger = { 
-			root = scope:attacker 
-			NOT = { exists = global_var:seregul_exposed }
+			OR = {
+				AND = {
+					root = scope:defender
+					exists = global_var:seregul_exposed
+				}
+				AND = {
+					root = scope:attacker
+					has_character_flag = seregul_has_declared_war
+				}
+			}
 		}
 		name = seregul.0415.b
 		root.dynasty = {
@@ -4512,7 +4534,7 @@ seregul.0415 = { # War over - Seregul defeated!
 		show_as_tooltip = {
 			title:d_balan_lai_leader.holder = {
 				execute_prisoner_effect = {
-					VICTIM =scope:attacker
+					VICTIM = scope:defender
 					EXECUTIONER = title:d_balan_lai_leader.holder
 				}
 			}
