@@ -2347,6 +2347,10 @@ elven_racial.0320 = { # Attempt to convert evil neighbors to a good faith
 						right_icon = scope:conversion_target
 						add_stress = 20
 						add_elven_hope_effect = { VALUE = minor_elven_hope_loss HOPE_EFFECT = effect_elven_hope_negative_event_choice }
+						if = {
+							limit = { has_government = landless_adventurer_government }
+							add_character_flag = laamp_conversion_failed
+						}
 						scope:conversion_target ={
 							add_opinion = {
 								modifier = demanded_my_conversion_opinion
@@ -2463,6 +2467,10 @@ elven_racial.0320 = { # Attempt to convert evil neighbors to a good faith
 						right_icon = scope:conversion_target
 						add_stress = 20
 						add_elven_hope_effect = { VALUE = minor_elven_hope_loss HOPE_EFFECT = effect_elven_hope_negative_event_choice }
+						if = {
+							limit = { has_government = landless_adventurer_government }
+							add_character_flag = laamp_conversion_failed
+						}
 						scope:conversion_target ={
 							add_opinion = {
 								modifier = demanded_my_conversion_opinion
@@ -2579,6 +2587,10 @@ elven_racial.0320 = { # Attempt to convert evil neighbors to a good faith
 						right_icon = scope:conversion_target
 						add_stress = 20
 						add_elven_hope_effect = { VALUE = minor_elven_hope_loss HOPE_EFFECT = effect_elven_hope_negative_event_choice }
+						if = {
+							limit = { has_government = landless_adventurer_government }
+							add_character_flag = laamp_conversion_failed
+						}
 						scope:conversion_target ={
 							add_opinion = {
 								modifier = demanded_my_conversion_opinion
@@ -2591,6 +2603,31 @@ elven_racial.0320 = { # Attempt to convert evil neighbors to a good faith
 							id = religious_interaction.2003
 						}
 					}
+				}
+			}
+		}
+	}
+	after = {
+		hidden_effect = {
+			if = {
+				limit = {
+					any_character_active_contract = {
+						has_task_contract_type = lotr_laamp_0001
+					}
+				}
+				random_character_active_contract = {
+					limit = { has_task_contract_type = lotr_laamp_0001 }
+					this.task_contract_location = { save_scope_as = conversion_return_point }
+				}
+			}
+			if = {
+				limit = { has_government = landless_adventurer_government }
+				current_travel_plan ?= { abort_travel_plan = yes }
+				start_travel_plan = { #Travel to the contract giver's capital
+					destination = scope:conversion_return_point
+					players_use_planner = no
+					on_arrival_event = lotr_laamp_contract_schemes.0004
+					#return_trip = no # One way
 				}
 			}
 		}
