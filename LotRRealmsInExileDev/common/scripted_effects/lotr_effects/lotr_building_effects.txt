@@ -1055,25 +1055,25 @@ destroy_random_building_underground = {
 destroy_legendary_special_building_effect = {
 	switch = {
 		trigger = has_building
-		legendary_shrine = { 
+		legendary_shrine = {
 			remove_building = legendary_shrine
 			remove_travel_point_of_interest = poi_special_buildings_religious
 		}
-		legendary_palace = { 
+		legendary_palace = {
 			remove_building = legendary_palace
 			remove_travel_point_of_interest = poi_special_buildings_diplomatic
 		}
-		legendary_statue = { 
+		legendary_statue = {
 			remove_building = legendary_statue
 			remove_travel_point_of_interest = poi_special_buildings_martial
 		}
-		legendary_watchtower = { 
+		legendary_watchtower = {
 			remove_building = legendary_watchtower
-			remove_travel_point_of_interest = poi_special_buildings_martial 
+			remove_travel_point_of_interest = poi_special_buildings_martial
 		}
-		legendary_hunting_lodge = { 
+		legendary_hunting_lodge = {
 			remove_building = legendary_hunting_lodge
-			remove_travel_point_of_interest = poi_special_buildings_martial 
+			remove_travel_point_of_interest = poi_special_buildings_martial
 		}
 	}
 }
@@ -1084,20 +1084,21 @@ destroy_legendary_special_building_effect = {
 
 add_buildings_to_historical_provinces = {
 	### Barad-Dur ###
-	if = { 
+	if = {
 		limit = { # After T.A. 2951
-			game_start_date >= 6981.1.1 
+			game_start_date >= 6981.1.1
 			NOT = { game_start_date >= 7174.1.1 } # FoA
 		}
 		province:620 = {
 			add_building_if_possible = { BUILDING = warg_pits_08 }
 			add_building_if_possible = { BUILDING = uruk_pits_08 }
 			add_building_if_possible = { BUILDING = furnaces_08 }
+			add_building_if_possible = { BUILDING = curtain_walls_08 }
 		}
 	}
 	### Imladris ###
-	if = { 
-		limit = { 
+	if = {
+		limit = {
 			game_start_date >= 2289.1.1
 			NOT = { game_start_date >= 7174.1.1 } # FoA
 		}
@@ -1106,8 +1107,8 @@ add_buildings_to_historical_provinces = {
 			add_building_if_possible = { BUILDING = elven_guild_03 }
 		}
 	}
-	if = { 
-		limit = { 
+	if = {
+		limit = {
 			game_start_date >= 2289.1.1
 			NOT = { game_start_date >= 7174.1.1 } # FoA
 		}
@@ -1116,8 +1117,8 @@ add_buildings_to_historical_provinces = {
 			add_building_if_possible = { BUILDING = elven_mustering_grounds_02 }
 		}
 	}
-	if = { 
-		limit = { 
+	if = {
+		limit = {
 			game_start_date >= 2289.1.1
 			NOT = { game_start_date >= 7174.1.1 } # FoA
 		}
@@ -1127,7 +1128,7 @@ add_buildings_to_historical_provinces = {
 		}
 	}
 	### Gimilthani ###
-	province:5462 = { #Tôl Turgul 
+	province:5462 = { #Tôl Turgul
 		add_building_if_possible = { BUILDING = garrison_tower_04 }
 	}
 	province:5458 = {	#Ûrulôni
@@ -1152,6 +1153,9 @@ add_buildings_to_historical_provinces = {
 		add_building_if_possible = { BUILDING = farm_estates_04 }
 	}
 	### Gondor ###
+	province:199 = { #Minas Tirith
+		add_building_if_possible = { BUILDING = hill_forts_04 }
+	}
 	province:201 = { #Pelennor
 		add_building_if_possible = { BUILDING = orchards_04 }
 		add_building_if_possible = { BUILDING = cereal_fields_04 }
@@ -1176,10 +1180,10 @@ add_buildings_to_historical_provinces = {
 			game_start_date <= 6035.1.1 # Fall of Minas Ithil
 		}
 		title:b_minas_tirith = {
-			set_title_name = MINASANOR 
+			set_title_name = MINASANOR
 		}
 	}
-	
+
 	if = {
 		limit = { game_start_date >= 7054.6.1 } # Fourth Age Begins
 		province:202 = { #Osgiliath
@@ -1224,13 +1228,13 @@ add_buildings_to_historical_provinces = {
 				target = this
 			}
 		}
-	}	
+	}
 	province:230 = { #Cirith Negen
 		add_building_if_possible = { BUILDING = garrison_tower_01 }
 	}
 	if = { # Minas Morgul
 		limit = { # After T.A. 2951
-			game_start_date >= 6981.1.1 
+			game_start_date >= 6981.1.1
 			NOT = { game_start_date >= 7174.1.1 } # FoA
 		}
 		province:226 = {
@@ -1359,9 +1363,9 @@ add_buildings_to_historical_provinces = {
 		add_building_if_possible = { BUILDING = stables_01 }
 	}
 	# Thrór's Halls
-	if = { 
+	if = {
 		limit = { #Fall of Arnor
-			game_start_date >= 6243.5.5 
+			game_start_date >= 6243.5.5
 		}
 		province:126 = {
 			remove_building = wonder_dunland_shrine
@@ -1674,7 +1678,7 @@ add_buildings_to_historical_provinces = {
 	province:845 = { #Tol Glingal
 		add_building_if_possible = { BUILDING = logging_camps_03 }
 	}
-	province:821 = { #Azgarurîd 
+	province:821 = { #Azgarurîd
 		add_building_if_possible = { BUILDING = hunting_grounds_04 }
 	}
 	province:818 = { #Zabthân
@@ -1969,8 +1973,8 @@ add_buildings_to_historical_provinces = {
 		add_building_if_possible = { BUILDING = dwarven_grand_library_01 }
 	}
 	if = {
-		limit = { 
-			game_start_date >= 6833.1.1 
+		limit = {
+			game_start_date >= 6833.1.1
 		}
 		province:4908 = { #Thorin's Hall
 			add_building_if_possible = { BUILDING = dwarven_terrace_farm_02 }
@@ -1998,9 +2002,9 @@ add_buildings_to_historical_provinces = {
 	}
 	### Erebor ###
 	# Throne of Erebor
-	if = { 
+	if = {
 		limit = { # Long Winter
-			game_start_date = 6787.1.1 
+			game_start_date = 6787.1.1
 		}
 		province:4408 = {
 			add_building_if_possible = { BUILDING = dwarven_roads_06 }
@@ -2013,9 +2017,9 @@ add_buildings_to_historical_provinces = {
 			add_building_if_possible = { BUILDING = dwarven_hi_barracks_05 }
 		}
 	}
-	if = { 
+	if = {
 		limit = { # Long Winter
-			game_start_date >= 6975.1.1 
+			game_start_date >= 6975.1.1
 		}
 		province:4408 = {
 			add_building_if_possible = { BUILDING = dwarven_toolmaker_guild_05 }
@@ -2027,9 +2031,9 @@ add_buildings_to_historical_provinces = {
 		}
 	}
 	# Golden Halls
-	if = { 
+	if = {
 		limit = { # Long Winter
-			game_start_date = 6787.1.1 
+			game_start_date = 6787.1.1
 		}
 		province:4414 = {
 			add_building_if_possible = { BUILDING = dwarven_roads_04 }
@@ -2038,9 +2042,9 @@ add_buildings_to_historical_provinces = {
 			add_building_if_possible = { BUILDING = dwarven_armory_04 }
 		}
 	}
-	if = { 
+	if = {
 		limit = { # Long Winter
-			game_start_date >= 6975.1.1 
+			game_start_date >= 6975.1.1
 		}
 		province:4414 = {
 			add_building_if_possible = { BUILDING = dwarven_roads_03 }
@@ -2050,9 +2054,9 @@ add_buildings_to_historical_provinces = {
 		}
 	}
 	# Great Foundries
-	if = { 
+	if = {
 		limit = { # Long Winter
-			game_start_date = 6787.1.1 
+			game_start_date = 6787.1.1
 		}
 		province:4413 = {
 			add_building_if_possible = { BUILDING = dwarven_roads_04 }
@@ -2062,9 +2066,9 @@ add_buildings_to_historical_provinces = {
 			add_building_if_possible = { BUILDING = dwarven_pike_barracks_05 }
 		}
 	}
-	if = { 
+	if = {
 		limit = { # Long Winter
-			game_start_date >= 6975.1.1 
+			game_start_date >= 6975.1.1
 		}
 		province:4413 = {
 			add_building_if_possible = { BUILDING = dwarven_roads_03 }
@@ -2074,9 +2078,9 @@ add_buildings_to_historical_provinces = {
 		}
 	}
 	# Arkenhalls
-	if = { 
+	if = {
 		limit = { # Long Winter
-			game_start_date = 6787.1.1 
+			game_start_date = 6787.1.1
 		}
 		province:4412 = {
 			add_building_if_possible = { BUILDING = dwarven_roads_04 }
@@ -2085,9 +2089,9 @@ add_buildings_to_historical_provinces = {
 			add_building_if_possible = { BUILDING = dwarven_archer_barracks_04 }
 		}
 	}
-	if = { 
+	if = {
 		limit = { # Long Winter
-			game_start_date >= 6975.1.1 
+			game_start_date >= 6975.1.1
 		}
 		province:4412 = {
 			add_building_if_possible = { BUILDING = dwarven_roads_03 }
@@ -2097,9 +2101,9 @@ add_buildings_to_historical_provinces = {
 		}
 	}
 	# Halls of Steel
-	if = { 
+	if = {
 		limit = { # Long Winter
-			game_start_date = 6787.1.1 
+			game_start_date = 6787.1.1
 		}
 		province:4411 = {
 			add_building_if_possible = { BUILDING = dwarven_roads_04 }
@@ -2108,9 +2112,9 @@ add_buildings_to_historical_provinces = {
 			add_building_if_possible = { BUILDING = dwarven_toolmaker_guild_04 }
 		}
 	}
-	if = { 
+	if = {
 		limit = { # Long Winter
-			game_start_date >= 6975.1.1 
+			game_start_date >= 6975.1.1
 		}
 		province:4411 = {
 			add_building_if_possible = { BUILDING = dwarven_roads_03 }
@@ -2120,9 +2124,9 @@ add_buildings_to_historical_provinces = {
 		}
 	}
 	# Gold Deeps
-	if = { 
+	if = {
 		limit = { # Long Winter
-			game_start_date = 6787.1.1 
+			game_start_date = 6787.1.1
 		}
 		province:4410 = {
 			add_building_if_possible = { BUILDING = dwarven_roads_04 }
@@ -2131,9 +2135,9 @@ add_buildings_to_historical_provinces = {
 			add_building_if_possible = { BUILDING = dwarven_armory_04 }
 		}
 	}
-	if = { 
+	if = {
 		limit = { # Long Winter
-			game_start_date >= 6975.1.1 
+			game_start_date >= 6975.1.1
 		}
 		province:4410 = {
 			add_building_if_possible = { BUILDING = dwarven_roads_03 }
@@ -2142,9 +2146,9 @@ add_buildings_to_historical_provinces = {
 		}
 	}
 	# Raven Hill
-	if = { 
+	if = {
 		limit = { # Long Winter
-			game_start_date = 6787.1.1 
+			game_start_date = 6787.1.1
 		}
 		province:4409 = {
 			add_building_if_possible = { BUILDING = dwarven_roads_04 }
@@ -2153,9 +2157,9 @@ add_buildings_to_historical_provinces = {
 			add_building_if_possible = { BUILDING = dwarven_crafts_04 }
 		}
 	}
-	if = { 
+	if = {
 		limit = { # Long Winter
-			game_start_date >= 6975.1.1 
+			game_start_date >= 6975.1.1
 		}
 		province:4409 = {
 			add_building_if_possible = { BUILDING = dwarven_roads_03 }
@@ -2166,9 +2170,9 @@ add_buildings_to_historical_provinces = {
 	}
 	### Iron Hills ###
 	# Azanulinbar-dûm
-	if = { 
+	if = {
 		limit = { # Long Winter
-			game_start_date >= 6787.1.1 
+			game_start_date >= 6787.1.1
 		}
 		province:5041 = {
 			add_building_if_possible = { BUILDING = iron_mines_05 }
@@ -2178,9 +2182,9 @@ add_buildings_to_historical_provinces = {
 		}
 	}
 	# Nartok
-	if = { 
+	if = {
 		limit = { # Long Winter
-			game_start_date >= 6787.1.1 
+			game_start_date >= 6787.1.1
 		}
 		province:5042 = {
 			add_building_if_possible = { BUILDING = iron_mines_02 }
@@ -2188,18 +2192,18 @@ add_buildings_to_historical_provinces = {
 		}
 	}
 	# Amrâg Demel
-	if = { 
+	if = {
 		limit = { # Long Winter
-			game_start_date >= 6787.1.1 
+			game_start_date >= 6787.1.1
 		}
 		province:5043 = {
 			add_building_if_possible = { BUILDING = dwarven_fungal_farm_01 }
 		}
 	}
 	# Barukkizdîn
-	if = { 
+	if = {
 		limit = { # Long Winter
-			game_start_date >= 6787.1.1 
+			game_start_date >= 6787.1.1
 		}
 		province:5044 = {
 			add_building_if_possible = { BUILDING = dwarven_terrace_farm_02 }
@@ -2208,9 +2212,9 @@ add_buildings_to_historical_provinces = {
 		}
 	}
 	# Zirîn 'ashmur
-	if = { 
+	if = {
 		limit = { # Long Winter
-			game_start_date >= 6804.1.1 
+			game_start_date >= 6804.1.1
 		}
 		province:5045 = {
 			add_building_if_possible = { BUILDING = dwarven_toolmaker_guild_02 }
@@ -2218,27 +2222,27 @@ add_buildings_to_historical_provinces = {
 		}
 	}
 	# Barak-Shatur
-	if = { 
+	if = {
 		limit = { # Long Winter
-			game_start_date >= 6787.1.1 
+			game_start_date >= 6787.1.1
 		}
 		province:5046 = {
 			add_building_if_possible = { BUILDING = goat_pastures_01 }
 		}
 	}
 	# Gârul 'idbân
-	if = { 
+	if = {
 		limit = { # Long Winter
-			game_start_date >= 6787.1.1 
+			game_start_date >= 6787.1.1
 		}
 		province:5055 = {
 			add_building_if_possible = { BUILDING = goat_pastures_02 }
 		}
 	}
 	# Ibriz Idzab
-	if = { 
+	if = {
 		limit = { # Long Winter
-			game_start_date >= 6787.1.1 
+			game_start_date >= 6787.1.1
 		}
 		province:5057 = {
 			add_building_if_possible = { BUILDING = lead_mines_05 }
@@ -2248,9 +2252,9 @@ add_buildings_to_historical_provinces = {
 		}
 	}
 	# Abkhuz Buzrâ
-	if = { 
+	if = {
 		limit = { # Long Winter
-			game_start_date >= 6787.1.1 
+			game_start_date >= 6787.1.1
 		}
 		province:5058 = {
 			add_building_if_possible = { BUILDING = silver_mines_03 }
@@ -2260,18 +2264,18 @@ add_buildings_to_historical_provinces = {
 		}
 	}
 	# Nargâ Idzab
-	if = { 
+	if = {
 		limit = { # Long Winter
-			game_start_date >= 6804.1.1 
+			game_start_date >= 6804.1.1
 		}
 		province:5059 = {
 			add_building_if_possible = { BUILDING = dwarven_fungal_farm_01 }
 		}
 	}
 	# Nulâ Mabedkhmâ
-	if = { 
+	if = {
 		limit = { # Long Winter
-			game_start_date >= 6787.1.1 
+			game_start_date >= 6787.1.1
 		}
 		province:5069 = {
 			add_building_if_possible = { BUILDING = lead_mines_02 }
@@ -2280,9 +2284,9 @@ add_buildings_to_historical_provinces = {
 	}
 	### Grey Mountains ###
 	# Nordinbad
-	if = { 
+	if = {
 		limit = { # Long Winter
-			game_start_date >= 6787.1.1 
+			game_start_date >= 6787.1.1
 		}
 		province:5024 = {
 			add_building_if_possible = { BUILDING = dwarven_armory_02 }
@@ -2290,7 +2294,7 @@ add_buildings_to_historical_provinces = {
 		}
 	}
 	### Yellow Mountains ###
-	province:7884 = { 
+	province:7884 = {
 		if = {
 			limit = {
 				game_start_date < 5037.6.21 #Volcanic explosion
@@ -2308,27 +2312,27 @@ add_buildings_to_historical_provinces = {
 	}
 	### Khy ###
 	# Gashtaham
-	if = { 
+	if = {
 		limit = { # Long Winter
-			game_start_date >= 6787.1.1 
+			game_start_date >= 6787.1.1
 		}
 		province:6350 = {
 			add_building_if_possible = { BUILDING = march_02}
 		}
 	}
 	# Pelepelplu
-	if = { 
+	if = {
 		limit = { # Long Winter
-			game_start_date >= 6787.1.1 
+			game_start_date >= 6787.1.1
 		}
 		province:6271 = {
 			add_building_if_possible = { BUILDING = leisure_palace_02 }
 		}
 	}
 	# Chajapûn
-	if = { 
+	if = {
 		limit = { # Long Winter
-			game_start_date >= 6787.1.1 
+			game_start_date >= 6787.1.1
 		}
 		province:6307 = {
 			add_building_if_possible = { BUILDING = common_tradeport_06}
@@ -2336,27 +2340,27 @@ add_buildings_to_historical_provinces = {
 		}
 	}
 	# Narikhar
-	if = { 
+	if = {
 		limit = { # Long Winter
-			game_start_date >= 6787.1.1 
+			game_start_date >= 6787.1.1
 		}
 		province:6609 = {
 			add_building_if_possible = { BUILDING = tax_assessor_02}
 		}
 	}
 	# Narvazir
-	if = { 
+	if = {
 		limit = { # Long Winter
-			game_start_date >= 6787.1.1 
+			game_start_date >= 6787.1.1
 		}
 		province:6631 = {
 			add_building_if_possible = { BUILDING = march_02}
 		}
 	}
 	# Valzakhor
-	if = { 
+	if = {
 		limit = { # Long Winter
-			game_start_date >= 6787.1.1 
+			game_start_date >= 6787.1.1
 		}
 		province:2895 = {
 			add_building_if_possible = { BUILDING = march_02}
@@ -2364,17 +2368,17 @@ add_buildings_to_historical_provinces = {
 	}
 	### Yellow Mountains ###
 	# Narâgathol
-	if = { 
+	if = {
 		limit = {
-			game_start_date >= 5300.1.1 
+			game_start_date >= 5300.1.1
 		}
 		province:5249 = {
 			add_building_if_possible = { BUILDING = dwarven_fungal_farm_05 }
 		}
 	}
-	if = { 
+	if = {
 		limit = { # Long Winter
-			game_start_date >= 5700.1.1 
+			game_start_date >= 5700.1.1
 		}
 		province:5249 = {
 			add_building_if_possible = { BUILDING = dwarven_toolmaker_guild_05 }
@@ -2385,17 +2389,17 @@ add_buildings_to_historical_provinces = {
 		}
 	}
 	# Barazârum
-	if = { 
+	if = {
 		limit = {
-			game_start_date >= 5300.1.1 
+			game_start_date >= 5300.1.1
 		}
 		province:5250 = {
 			add_building_if_possible = { BUILDING = dwarven_fungal_farm_03 }
 		}
 	}
-	if = { 
+	if = {
 		limit = { # Long Winter
-			game_start_date >= 5700.1.1 
+			game_start_date >= 5700.1.1
 		}
 		province:5250 = {
 			add_building_if_possible = { BUILDING = dwarven_toolmaker_guild_03 }
@@ -2403,17 +2407,17 @@ add_buildings_to_historical_provinces = {
 		}
 	}
 	# Kurdaban
-	if = { 
+	if = {
 		limit = {
-			game_start_date >= 5300.1.1 
+			game_start_date >= 5300.1.1
 		}
 		province:5251 = {
 			add_building_if_possible = { BUILDING = dwarven_fungal_farm_03 }
 		}
 	}
-	if = { 
+	if = {
 		limit = { # Long Winter
-			game_start_date >= 5700.1.1 
+			game_start_date >= 5700.1.1
 		}
 		province:5251 = {
 			add_building_if_possible = { BUILDING = dwarven_toolmaker_guild_03 }
@@ -2421,17 +2425,17 @@ add_buildings_to_historical_provinces = {
 		}
 	}
 	# Ukrati-dûm
-	if = { 
+	if = {
 		limit = {
-			game_start_date >= 5300.1.1 
+			game_start_date >= 5300.1.1
 		}
 		province:5283 = {
 			add_building_if_possible = { BUILDING = dwarven_fungal_farm_02 }
 		}
 	}
-	if = { 
+	if = {
 		limit = { # Long Winter
-			game_start_date >= 5700.1.1 
+			game_start_date >= 5700.1.1
 		}
 		province:5283 = {
 			add_building_if_possible = { BUILDING = dwarven_toolmaker_guild_02 }
@@ -2439,7 +2443,7 @@ add_buildings_to_historical_provinces = {
 		}
 	}
 	# Tuktaznân
-	if = { 
+	if = {
 		limit = { # Long Winter
 			game_start_date >= 1836.9.16
 		}
@@ -2455,7 +2459,7 @@ add_buildings_to_historical_provinces = {
 	}
 	### Anduin Vale ###
 	# Beornsele
-	if = { 
+	if = {
 		limit = {
 			game_start_date >= 7000.1.1
 		}
@@ -2464,7 +2468,7 @@ add_buildings_to_historical_provinces = {
 		}
 	}
 	# Aldford
-	if = { 
+	if = {
 		limit = {
 			game_start_date >= 7000.1.1
 		}
@@ -2474,7 +2478,7 @@ add_buildings_to_historical_provinces = {
 	}
 	### Misty Mountains ###
 	# Gundabad
-	if = { 
+	if = {
 		limit = {
 			game_start_date >= 5330.1.1
 		}
