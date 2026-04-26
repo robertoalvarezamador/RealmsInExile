@@ -4505,10 +4505,22 @@ seregul.0415 = { # War over - Seregul defeated!
 			}
 		}
 		name = seregul.0415.a
-		root = {
-			execute_prisoner_effect = {
-				VICTIM = scope:defender
-				EXECUTIONER = this
+		if = { 
+			limit = { root = scope:attacker }
+			root = {
+				execute_prisoner_effect = {
+					VICTIM = scope:defender
+					EXECUTIONER = this
+				}
+			}
+		}
+		else_if = {
+			limit = { root = scope:defender }
+			root = {
+				execute_prisoner_effect = {
+					VICTIM = scope:attacker
+					EXECUTIONER = this
+				}
 			}
 		}
 		add_prestige = massive_prestige_gain
@@ -4531,11 +4543,25 @@ seregul.0415 = { # War over - Seregul defeated!
 			add_dynasty_prestige = -500
 			add_dynasty_prestige_level = -1
 		}
-		show_as_tooltip = {
-			title:d_balan_lai_leader.holder = {
-				execute_prisoner_effect = {
-					VICTIM = scope:defender
-					EXECUTIONER = title:d_balan_lai_leader.holder
+		if = {
+			limit = { root = scope:defender }
+			show_as_tooltip = {
+				scope:attacker = {
+					execute_prisoner_effect = {
+						VICTIM = scope:defender
+						EXECUTIONER = scope:attacker
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = { root = scope:attacker }
+			show_as_tooltip = {
+				scope:defender = {
+					execute_prisoner_effect = {
+						VICTIM = scope:attacker
+						EXECUTIONER = scope:defender 
+					}
 				}
 			}
 		}
