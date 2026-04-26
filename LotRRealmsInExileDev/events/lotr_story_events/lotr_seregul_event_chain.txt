@@ -2290,14 +2290,7 @@ seregul.0251 = { # Five years to stabilize Pél!
 		character = root
 		animation = worry
 	}
-	trigger = {
-		NOT = {
-			is_target_in_global_variable_list = {
-				name = unavailable_unique_decisions
-				target = flag:decision_stabilize_pel
-			}
-		}
-	}
+	trigger = { global_var:pel_destabilized = yes }
 	immediate = {
 		title:d_barasi = {
 			every_de_jure_county_holder = {
@@ -2460,14 +2453,7 @@ seregul.0252 = { # Time's up, the heartlands of Pél revolt!
 		character = scope:rebel_leader
 		animation = aggressive_sword
 	}
-	trigger = {
-		NOT = {
-			is_target_in_global_variable_list = {
-				name = unavailable_unique_decisions
-				target = flag:decision_stabilize_pel
-			}
-		}
-	}
+	trigger = { global_var:pel_destabilized = yes }
 	immediate = {
 		title:k_pel = {
 			ordered_dejure_vassal_title_holder = {

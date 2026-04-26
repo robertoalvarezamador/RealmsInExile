@@ -506,11 +506,6 @@ lotr_on_death = {
 			save_scope_as = killed_character
 			scope:killer = { trigger_event = { id = elven_racial.0009 days = 1 } }
 		}
-
-		if = { # Seregul dying doesn't make Pel stabilized
-			limit = { has_character_modifier = pel_destabilized_modifier }
-			player_heir = { add_character_modifier = pel_destabilized_modifier }
-		}
 	}
 
     events = {

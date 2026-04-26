@@ -1960,7 +1960,7 @@ lotr_on_title_gain = {
 			}
 			else = { add_character_modifier = elven_child_legitimacy_boost_modifier }
 		}
-		if = {
+		if = { # Seregul does not like other people getting elected
             limit = { 
                 scope:title = title:d_balan_lai_leader
                 title:d_balan_lai_leader.holder != character:lineofagathohin173
@@ -1973,7 +1973,7 @@ lotr_on_title_gain = {
                 }
             }
         }
-		if = {
+		if = { # Seregul inherits the Balan Lai on the canon path
             limit = { 
                 scope:title = title:d_balan_lai_leader
                 character:lineofagathohin173 = {
@@ -1991,6 +1991,13 @@ lotr_on_title_gain = {
 				}
             }
         }
+		if = { # Pel has to be stabilized
+			limit = {
+				scope:title = title:k_pel
+				global_var:pel_destabilized = no
+			}
+			title:k_pel.holder = { add_character_modifier = pel_destabilized_modifier }
+		}
 		if = { 
 			limit = { is_gondor =yes }
 			gondor_strength_gamerule_buffs = yes

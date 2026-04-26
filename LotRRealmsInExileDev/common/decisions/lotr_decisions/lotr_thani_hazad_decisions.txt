@@ -562,9 +562,9 @@ decision_beat_barasi = {
 	}
 
 	is_shown = {
-		current_year >= 7000 # Pel has shattered
 		is_independent_ruler = yes
 		has_title = title:k_pel
+		global_var:pel_destabilized = yes
 		NOT = {
 			is_target_in_global_variable_list = {
 				name = unavailable_unique_decisions
@@ -646,15 +646,16 @@ decision_beat_bandits = {
 	}
 
 	is_shown = {
-		current_year >= 7000 # Pel has shattered 
 		is_independent_ruler = yes
 		has_title = title:k_pel
+		global_var:pel_destabilized = yes
 		title:c_obishamba.holder = { is_independent_ruler = yes }
 		NOT = {
 			is_target_in_global_variable_list = {
 				name = unavailable_unique_decisions
 				target = flag:decision_beat_bandits
 			}
+			completely_controls = title:d_shanwo
 		}
 	}
 
@@ -728,9 +729,9 @@ decision_beat_mag = {
 	}
 
 	is_shown = {
-		current_year >= 7000 # Pel has shattered 
 		is_independent_ruler = yes
 		has_title = title:k_pel
+		global_var:pel_destabilized = yes
 		title:k_pel ?= {
 			any_de_jure_county_holder = {
 				is_independent_ruler = yes
@@ -747,6 +748,7 @@ decision_beat_mag = {
 				name = unavailable_unique_decisions
 				target = flag:decision_beat_mag
 			}
+			completely_controls = title:d_shanwo
 		}
 	}
 
@@ -795,14 +797,15 @@ decision_beat_elves = {
 	}
 
 	is_shown = {
-		current_year >= 7000 # Pel has shattered 
 		is_independent_ruler = yes
 		has_title = title:k_pel
+		global_var:pel_destabilized = yes
 		NOT = {
 			is_target_in_global_variable_list = {
 				name = unavailable_unique_decisions
 				target = flag:decision_beat_elves
 			}
+			completely_controls = title:d_pel
 		}
 	}
 
@@ -878,15 +881,9 @@ decision_stabilize_pel = {	# Make your vassals like you
 	}
 
 	is_shown = {
-		current_year >= 7000 # Pel has shattered 
 		is_independent_ruler = yes
 		has_title = title:k_pel
-		NOT = {
-			is_target_in_global_variable_list = {
-				name = unavailable_unique_decisions
-				target = flag:decision_stabilize_pel
-			}
-		}
+		global_var:pel_destabilized = yes
 	}
 
 	is_valid = {
@@ -946,9 +943,9 @@ decision_stabilize_pel = {	# Make your vassals like you
 			title:k_pel = { add_title_law = single_heir_succession_law }
 		}
 		trigger_event = seregul.0250
-		add_to_global_variable_list = {
-			name = unavailable_unique_decisions
-			target = flag:decision_stabilize_pel
+		set_global_variable = {
+			name = pel_destabilized
+			value = no
 		}
 		remove_character_modifier = pel_destabilized_modifier
 		remove_character_flag = seregul_focusing_south
@@ -1015,10 +1012,7 @@ decision_invade_balan_lai = {	# Seregul's folly
 		}
 		custom_tooltip = {
 			text = invade_balan_lai.tt.b
-			is_target_in_global_variable_list = {
-				name = unavailable_unique_decisions
-				target = flag:decision_stabilize_pel
-			}
+			global_var:pel_destabilized = no
 		}
 		prestige_level >= high_prestige_level
 	}
