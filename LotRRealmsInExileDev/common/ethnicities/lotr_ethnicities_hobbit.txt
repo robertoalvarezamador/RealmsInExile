@@ -291,6 +291,14 @@ hobbit_ethnicity = {
         0 = { name = cheek_width_pos    range = { @blend2min @blend2max }    }
         0 = { name = cheek_width_pos    range = { @blend3min @blend3max }    }
     }
+    gene_bs_ear_angle = {
+        0 = { name = ear_angle_neg    range = { @blend3min @blend3max }    }
+        0 = { name = ear_angle_neg    range = { @blend2min @blend2max }    }
+        0 = { name = ear_angle_neg    range = { @blend1min @blend1max }    }
+        0 = { name = ear_angle_pos    range = { @blend1min @blend1max }    }
+        15 = { name = ear_angle_pos    range = { @blend2min @blend2max }    }
+        30 = { name = ear_angle_pos    range = { @blend3min 1.0 }    }
+    }	
     gene_bs_ear_outward = {
         0 = { name = ear_outward_neg    range = { @blend3min @blend3max }    }
         1 = { name = ear_outward_neg    range = { @blend2min @blend2max }    }
@@ -563,56 +571,62 @@ hobbit_ethnicity = {
         1 = {  name = temple_def             range = { 0.8 1.0 }     }
     }
 	complexion = {
-        1 = {  name = complexion_1             range = { 0.1 1.0 }     }
-        1 = {  name = complexion_2             range = { 0.1 1.0 }     }
-        1 = {  name = complexion_3             range = { 0.1 1.0 }     }
-        1 = {  name = complexion_4             range = { 0.1 1.0 }     }
-        1 = {  name = complexion_5             range = { 0.1 1.0 }     }
-        1 = {  name = complexion_6             range = { 0.1 1.0 }     }
-        1 = {  name = complexion_7             range = { 0.1 1.0 }     }
+        3 = {  name = complexion_1             range = { 0.1 1.0 }     } #slight freckles
+        5 = {  name = complexion_2             range = { 0.1 1.0 }     } #rosy cheeks
+        2 = {  name = complexion_3             range = { 0.1 1.0 }     } #plain one mole
+        0 = {  name = complexion_4             range = { 0.1 1.0 }     } #moles
+        4 = {  name = complexion_5             range = { 0.1 1.0 }     } #red cheeks and nose
+        0 = {  name = complexion_6             range = { 0.1 1.0 }     } #very large freckles many
+        0 = {  name = complexion_7             range = { 0.1 1.0 }     } #large freckles
 
-		1 = {  name = complexion_8             range = { 0.1 1.0 }     }
-		1 = {  name = complexion_9             range = { 0.1 1.0 }     }
-		1 = {  name = complexion_10             range = { 0.1 1.0 }     }
-		1 = {  name = complexion_11             range = { 0.1 1.0 }     }
-		1 = {  name = complexion_12             range = { 0.1 1.0 }     }
-		1 = {  name = complexion_13             range = { 0.1 1.0 }     }
-		1 = {  name = complexion_14             range = { 0.1 1.0 }     }
-		1 = {  name = complexion_15             range = { 0.1 1.0 }     }
-		1 = {  name = complexion_16             range = { 0.1 1.0 }     }
-		1 = {  name = complexion_17             range = { 0.1 1.0 }     }
+		0 = {  name = complexion_8             range = { 0.1 1.0 }     } #large freckles nose and cheeks
+		2 = {  name = complexion_9             range = { 0.1 1.0 }     } #fairly plain, a few moles/freckles
+		2 = {  name = complexion_10             range = { 0.1 1.0 }     } #mostly plain, some cheek color
+		2 = {  name = complexion_11             range = { 0.1 1.0 }     } #mostly plain, some cheek color
+		2 = {  name = complexion_12             range = { 0.1 1.0 }     } #mostly plain, some cheek color
+		2 = {  name = complexion_13             range = { 0.1 1.0 }     } #mostly plain, some cheek color
+		2 = {  name = complexion_14             range = { 0.1 1.0 }     } #mostly plain, cheek and nose color
+		1 = {  name = complexion_15             range = { 0.1 1.0 }     } #cheek and nose color with moles
+		1 = {  name = complexion_16             range = { 0.1 1.0 }     } #plain, a little cheek color tiny moles
+		5 = {  name = complexion_17             range = { 0.1 1.0 }     } #tiny freckles
 
-		1 = {  name = complexion_18             range = { 0.1 1.0 }     }
-		1 = {  name = complexion_19             range = { 0.1 1.0 }     }
-		1 = {  name = complexion_20             range = { 0.1 1.0 }     }
-		1 = {  name = complexion_21             range = { 0.1 1.0 }     }
-		1 = {  name = complexion_22             range = { 0.1 1.0 }     }
-		1 = {  name = complexion_23             range = { 0.1 1.0 }     }
-		1 = {  name = complexion_24             range = { 0.1 1.0 }     }
-		1 = {  name = complexion_25             range = { 0.1 1.0 }     }
-		1 = {  name = complexion_26             range = { 0.1 1.0 }     }
-		1 = {  name = complexion_27             range = { 0.1 1.0 }     }
-		1 = {  name = complexion_28             range = { 0.1 1.0 }     }
+		5 = {  name = complexion_18             range = { 0.1 1.0 }     } #very sparse freckles, mostly nose and cheek
+		4 = {  name = complexion_19             range = { 0.1 1.0 }     } #small freckles and moles, mostly nose
+		4 = {  name = complexion_20             range = { 0.1 1.0 }     } #modest cheek freckles
+		3 = {  name = complexion_21             range = { 0.1 1.0 }     } #small freckles nose and cheek
+		3 = {  name = complexion_22             range = { 0.1 1.0 }     } #small freckles nose and cheek
+		0 = {  name = complexion_23             range = { 0.1 1.0 }     } #many medium freckles
+		3 = {  name = complexion_24             range = { 0.1 1.0 }     } #sparse light freckles
+		3 = {  name = complexion_25             range = { 0.1 1.0 }     } #sparse freckles and moles, cheeks
+		2 = {  name = complexion_26             range = { 0.1 1.0 }     } #fairly plain some color areas
+		2 = {  name = complexion_27             range = { 0.1 1.0 }     } #fairly plain, cheek color
+		2 = {  name = complexion_28             range = { 0.1 1.0 }     } #fairly plain, cheek color
 		
-		1 = {  name = complexion_29             range = { 0.1 1.0 }     }
-		1 = {  name = complexion_30             range = { 0.1 1.0 }     }
-		1 = {  name = complexion_31             range = { 0.1 1.0 }     }
-		1 = {  name = complexion_32             range = { 0.1 1.0 }     }
-		1 = {  name = complexion_33             range = { 0.1 1.0 }     }
-		1 = {  name = complexion_34             range = { 0.1 1.0 }     }
-		1 = {  name = complexion_35             range = { 0.1 1.0 }     }
-		1 = {  name = complexion_36             range = { 0.1 1.0 }     }
-		1 = {  name = complexion_37             range = { 0.1 1.0 }     }
+		2 = {  name = complexion_29             range = { 0.1 1.0 }     } #fairly plain, cheek color
+		2 = {  name = complexion_30             range = { 0.1 1.0 }     } #fairly plain, cheek color
+		2 = {  name = complexion_31             range = { 0.1 1.0 }     } #fairly plain, one obvious mole
+		2 = {  name = complexion_32             range = { 0.1 1.0 }     } #very light, sparse freckles and moles
+		2 = {  name = complexion_33             range = { 0.1 1.0 }     } #very light, sparse freckles and moles
+		1 = {  name = complexion_34             range = { 0.1 1.0 }     } #mostly plain a little color
+		1 = {  name = complexion_35             range = { 0.1 1.0 }     } #mostly plain a little color
+		1 = {  name = complexion_36             range = { 0.1 1.0 }     } #mostly plain a little color, mole
+		1 = {  name = complexion_37             range = { 0.1 1.0 }     } #mostly plain
 		
-		1 = {  name = complexion_38             range = { 0.1 1.0 }     }
-		1 = {  name = complexion_39             range = { 0.1 1.0 }     }
-		1 = {  name = complexion_40             range = { 0.1 1.0 }     }
-		1 = {  name = complexion_41             range = { 0.1 1.0 }     }
-		1 = {  name = complexion_42             range = { 0.1 1.0 }     }
-		1 = {  name = complexion_43             range = { 0.1 1.0 }     }
-		1 = {  name = complexion_44             range = { 0.1 1.0 }     }
-		1 = {  name = complexion_45             range = { 0.1 1.0 }     }
-		1 = {  name = complexion_46             range = { 0.1 1.0 }     }
+		1 = {  name = complexion_38             range = { 0.1 1.0 }     } #plain, palish, light cheek color
+		1 = {  name = complexion_39             range = { 0.1 1.0 }     } #plain, palish, light cheek color
+		1 = {  name = complexion_40             range = { 0.1 1.0 }     } #plain, palish, light cheek color
+		1 = {  name = complexion_41             range = { 0.1 1.0 }     } #plain, palish, light cheek color
+		1 = {  name = complexion_42             range = { 0.1 1.0 }     } #plain, palish, light cheek color
+		4 = {  name = complexion_43             range = { 0.1 1.0 }     } #very small freckles
+		0 = {  name = complexion_44             range = { 0.1 1.0 }     } #very pale plain
+		0 = {  name = complexion_45             range = { 0.1 1.0 }     } #plain but some color
+		0 = {  name = complexion_46             range = { 0.1 1.0 }     } #elf like
+		0 = {  name = complexion_47             range = { 0.1 1.0 }     } #elf like
+		0 = {  name = complexion_48             range = { 0.1 1.0 }     } #elf like
+		4 = {  name = complexion_49             range = { 0.1 1.0 }     } #moderate freckles		
+		0 = {  name = complexion_50             range = { 0.1 1.0 }     } #elf like		
+
+		3 = {  name = complexion_beauty_1             range = { 0.1 1.0 }     } #slight color to cheeks
 	}
     gene_height = {
 		5 = { name = normal_height    range = { 0.01 0.04 }    }
@@ -699,6 +713,9 @@ hobbit_ethnicity = {
         0 = {  name = hair_afro             range = { 0.35 0.75 }     }
         0 = {  name = hair_straight_thin_beard             range = { 0.35 0.75 }     }
     }
+    gene_ear_point = {
+        10 = { name = ear_point_pos      range = { 0.40 0.55 } }
+    }	
     # EPE
     gene_bs_nose_septum_height = {
         10 = { name = vanilla_nose_septum_height  range = {0.01 1.0} }	
