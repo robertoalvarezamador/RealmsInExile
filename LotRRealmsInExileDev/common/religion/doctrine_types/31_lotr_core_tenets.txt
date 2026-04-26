@@ -2136,6 +2136,77 @@ tenet_communal_celebrations = {
 	}
 }
 
+tenet_tumrakhis_chosen = {
+	icon = core_tenet_unrelenting_faith
+
+	is_shown = {
+		religion = religion:talataerim_religion
+	}
+
+	can_pick = {
+		doctrine:doctrine_pluralism_fundamentalist = { is_in_list = selected_doctrines }
+		custom_description = {
+			text = incompatible_tenet_pacifism_trigger
+			NOT = { doctrine:tenet_pacifism = { is_in_list = selected_doctrines } }
+		}
+		custom_description = {
+			text = incompatible_with_influence_trigger
+			NOR = {
+				doctrine:doctrine_echoes_of_the_ainur = { is_in_list = selected_doctrines }
+				doctrine:doctrine_a_people_apart = { is_in_list = selected_doctrines }
+			}
+		}
+	}
+
+	piety_cost = {
+		if = {
+			limit = {
+				OR = {
+					#rhas_doctrine = pagan_hostility_doctrine
+					#religion_tag = hinduism_religion
+					#religion_tag = islam_religion
+				}
+			}
+			value = faith_tenet_cost_mid
+		}
+		else_if = {
+			limit = {
+				#religion_tag = judaism_religion
+
+			}
+			value = faith_tenet_cost_high
+		}
+		else = {
+			value = faith_tenet_cost_massive
+		}
+
+		# Multiplier for keeping same tenet
+		if = {
+			limit = { has_doctrine = tenet_pursuit_of_power }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+	}
+
+	parameters = {
+		warmonger = yes
+		successful_sieges_give_piety = yes
+		faith_can_raid = yes
+		piety_from_long_peace = -0.5
+	}
+
+	character_modifier = {
+		ai_war_chance = 0.5
+		ai_war_cooldown = -0.25
+		prowess = 4
+		tolerance_advantage_mod = 2
+	}
+
+	traits = {
+		virtues = { zealous }
+		sins = { craven }
+	}
+}
+
 ### FORCES OF EVIL TENETS ###
 
 tenet_dark_tower_subjugation = { #For Lidless Eye (Sauron Faith) only
