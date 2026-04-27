@@ -1911,17 +1911,6 @@ seregul.0104 = { # Conquering the Mag
 			}
 		}
 		resolve_title_and_vassal_change = scope:change
-		every_vassal_or_below = {
-			limit = {
-				OR = {
-					culture != root.culture
-					faith != root.faith
-				}
-				highest_held_title_tier > tier_barony
-			}
-			add_opinion = { modifier = insult_opinion target = root opinion = -30 }
-		}
-		add_dread = 15
 
 		ai_chance = {
 			base = 0 # LotR: This should be tied to WotR mode.
@@ -4627,6 +4616,107 @@ seregul.0416 = { # Stormhost's demands
 				has_game_rule = random_ai_behavior
 				add = 50
 			}
+		}
+	}
+}
+
+seregul.0417 = { # A new Prince of Pél, probably a placeholder event until we can make this a vote in the Balan-Lai
+	content_source = realms_dlc
+	type = character_event
+	theme = crown
+	title = seregul.0417.t
+	override_background = { reference = docks_adunai }
+	desc = seregul.0417.desc
+
+	left_portrait = {
+		character = scope:winner
+		animation = interested
+	}
+	right_portrait = {
+		character = scope:potential_prince_1
+		animation = thinking
+	}
+	lower_left_portrait = scope:potential_prince_2
+	lower_center_portrait = scope:potential_prince_3
+	lower_right_portrait = scope:potential_prince_4
+
+	immediate = { 
+		lotr_balan_lai_scope_four_potential_princes_effect = yes
+		create_title_and_vassal_change = {
+			type = granted
+			save_scope_as = change
+			add_claim_on_loss = no
+		}
+		ordered_courtier = {
+			limit = {
+                any_close_family_member = { is_landed = no }
+                culture = culture:kharadunaim
+                is_male = yes
+			}
+			order_by = {
+            	value = 0
+                add = diplomacy
+                add = intrigue
+            }
+			position = 1
+			save_scope_as = fallback_prince
+		}
+	}
+
+	option = {
+		trigger = { exists = scope:potential_prince_1 }
+		name = seregul.0417.a
+		title:k_pel = {
+			change_title_holder_include_vassals = {
+				holder = scope:potential_prince_1
+				change = scope:change
+			}
+		}
+	}
+	option = {
+		trigger = { exists = scope:potential_prince_2 }
+		name = seregul.0417.b
+		title:k_pel = {
+			change_title_holder_include_vassals = {
+				holder = scope:potential_prince_2
+				change = scope:change
+			}
+		}
+	}
+	option = {
+		trigger = { exists = scope:potential_prince_3 }
+		name = seregul.0417.c
+		title:k_pel = {
+			change_title_holder_include_vassals = {
+				holder = scope:potential_prince_3
+				change = scope:change
+			}
+		}
+	}
+	option = {
+		trigger = { exists = scope:potential_prince_4 }
+		name = seregul.0417.d
+		title:k_pel = {
+			change_title_holder_include_vassals = {
+				holder = scope:potential_prince_4
+				change = scope:change
+			}
+		}
+	}
+	option = { # Fall back, just look for a courtier
+		trigger = { NOT = { exists = scope:potential_prince_1 } }
+		name = seregul.0417.e
+		title:k_pel = {
+			change_title_holder_include_vassals = {
+				holder = scope:fallback_prince
+				change = scope:change
+			}
+		}
+	}
+	after = {
+		title:k_pel = {
+			remove_title_law = single_heir_succession_law
+			add_title_law = vassal_conclave_dynastic_elective_succession_law
 		}
 	}
 }
