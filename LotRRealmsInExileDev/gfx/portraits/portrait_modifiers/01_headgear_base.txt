@@ -915,34 +915,41 @@ headgear = {
 		}
 	}
 
-	# dwarf_khazad_dum_royalty = { # Change after Dwarven crowns are in
-	# 	dna_modifiers = {
-	# 		accessory = {
-	# 			mode = add
-	# 			gene = headgear
-	# 			template = dwarf_royalty_headgear
-	# 			range = { 0.96 0.99 } # For the randomness to work correctly
-	# 		}
-	# 	}	
-	# 	weight = {
-	# 		base = 0
-	# 		modifier = {
-	# 			add = 300		
-	#			has_title = title:k_khazad_dum
-	# 			culture = {
-	# 				has_cultural_pillar = heritage_longbeard
-	# 			}
-	# 			OR = {
-    #             	portrait_royalty_trigger = {
-    #                 	CULTURE_INPUT = dwarf
-    #             	}
-    #             	portrait_imperial_trigger = {
-    #                		CULTURE_INPUT = dwarf
-    #             	}
-	# 			}
-	# 		}
-	# 	}
-	# }
+	dwarf_khazad_dum_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = dwarf_royalty_headgear
+				range = { 0.16 0.19 } # For the randomness to work correctly
+			}
+		}	
+		weight = {
+			base = 0
+			modifier = {
+				add = 300
+				OR = {
+					has_title = title:k_khazad_dum
+					any_spouse = { has_title = title:k_khazad_dum }
+				}
+				culture = {
+					has_cultural_pillar = heritage_longbeard
+				}
+				OR = {
+                	portrait_royalty_trigger = {
+                    	CULTURE_INPUT = dwarf
+                	}
+                	portrait_imperial_trigger = {
+                   		CULTURE_INPUT = dwarf
+                	}
+				}
+			}
+			modifier = {
+				add = 300
+				has_inactive_trait = equipped_longbeard_crown
+			}
+		}
+	}
 
 	dwarf_erebor_royalty = {
 		dna_modifiers = {
@@ -950,7 +957,7 @@ headgear = {
 				mode = add
 				gene = headgear
 				template = dwarf_royalty_headgear
-				range = { 0.16 0.24 } # For the randomness to work correctly
+				range = { 0.21 0.24 } # For the randomness to work correctly
 			}
 		}	
 		weight = {
