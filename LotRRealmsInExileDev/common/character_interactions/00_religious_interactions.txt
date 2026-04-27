@@ -2378,7 +2378,8 @@ seek_indulgences_interaction = {
 		scope:recipient != scope:actor
 		scope:actor.faith = {
 			religious_head = scope:recipient
-			has_doctrine = tenet_communion
+			#has_doctrine = tenet_communion
+			has_doctrine_parameter = seek_indulgences_active #Lotr
 		}
 	}
 
@@ -2605,7 +2606,8 @@ declaration_of_repentance_interaction = {
 			has_trait = excommunicated
 			faith = {
 				religious_head = scope:recipient
-				has_doctrine = tenet_communion
+				#has_doctrine = tenet_communion
+				has_doctrine_parameter = seek_indulgences_active #Lotr
 			}
 		}
 	}
@@ -2818,8 +2820,8 @@ excommunicate_interaction = {
 		scope:actor = scope:actor.faith.religious_head
 		scope:actor.faith = {
 			this = scope:recipient.faith
-			has_doctrine = tenet_communion
-			has_doctrine = doctrine_spiritual_head
+			#has_doctrine = tenet_communion
+			has_doctrine_parameter = seek_indulgences_active #Lotr
 		}
 
 		NOT = {
@@ -3101,8 +3103,8 @@ request_excommunication_interaction = {
 		scope:actor.faith = {
 			exists = religious_head
 			this = scope:secondary_recipient.faith
-			has_doctrine = tenet_communion
-			has_doctrine = doctrine_spiritual_head
+			#has_doctrine = tenet_communion
+			has_doctrine_parameter = seek_indulgences_active #Lotr
 		}
 	}
 
