@@ -2577,8 +2577,8 @@ seregul.0254 = { # Seregul has lost Pél!
 				save_scope_as = change
 			}
 			becomes_independent ?= { change = scope:change }
-			resolve_title_and_vassal_change ?= scope:change
 		}
+		resolve_title_and_vassal_change ?= scope:change
 	}
 }
 
@@ -4641,12 +4641,7 @@ seregul.0417 = { # A new Prince of Pél, probably a placeholder event until we c
 	lower_right_portrait = scope:potential_prince_4
 
 	immediate = { 
-		lotr_balan_lai_scope_four_potential_princes_effect = yes
-		create_title_and_vassal_change = {
-			type = granted
-			save_scope_as = change
-			add_claim_on_loss = no
-		}
+		lotr_balan_lai_list_potential_princes_effect = yes
 		ordered_courtier = {
 			limit = {
                 any_close_family_member = { is_landed = no }
@@ -4666,17 +4661,100 @@ seregul.0417 = { # A new Prince of Pél, probably a placeholder event until we c
 			position = 1
 			save_scope_as = fallback_prince
 		}
+		hidden_effect = {
+			if = {
+				limit = { root != title:c_arpel.holder }
+				create_title_and_vassal_change = {
+					type = usurped
+					save_scope_as = change2
+					add_claim_on_loss = no
+				}
+				title:c_arpel = {
+					change_title_holder = {
+						holder = root
+						change = scope:change2
+					}
+				}
+				resolve_title_and_vassal_change = scope:change2
+			}
+		}
+		ordered_in_list = {
+			list = potential_prince
+			order_by = {
+				value = 0
+				add = diplomacy
+				add = intrigue
+			}
+			position = 1
+			check_range_bounds = no
+			save_scope_as ?= potential_prince_1
+		}
+		if = {
+			limit = { exists = scope:potential_prince_1 }
+			ordered_in_list = {
+				list = potential_prince
+				order_by = {
+					value = 0
+					add = diplomacy
+					add = intrigue
+				}
+				position = 2
+				check_range_bounds = no
+				save_scope_as ?= potential_prince_2
+			}
+		}
+		if = {
+			limit = { exists = scope:potential_prince_2 }
+			ordered_in_list = {
+				list = potential_prince
+				order_by = {
+					value = 0
+					add = diplomacy
+					add = intrigue
+				}
+				position = 3
+				check_range_bounds = no
+				save_scope_as ?= potential_prince_3
+			}
+		}
+		if = {
+			limit = { exists = scope:potential_prince_3 }
+			ordered_in_list = {
+				list = potential_prince
+				order_by = {
+					value = 0
+					add = diplomacy
+					add = intrigue
+				}
+				position = 4
+				check_range_bounds = no
+				save_scope_as ?= potential_prince_4
+			}
+		}
 	}
 
 	option = {
 		trigger = { exists = scope:potential_prince_1 }
 		name = seregul.0417.a
+		hidden_effect = { scope:potential_prince_1 = { set_employer = root } }
+		create_title_and_vassal_change = {
+			type = granted
+			save_scope_as = change
+			add_claim_on_loss = no
+		}
 		title:k_pel = {
 			change_title_holder_include_vassals = {
 				holder = scope:potential_prince_1
 				change = scope:change
 			}
 		}
+		title:c_arpel = {
+			change_title_holder_include_vassals = {
+				holder = scope:potential_prince_1
+				change = scope:change
+			}
+		}
+		resolve_title_and_vassal_change = scope:change
 		scope:potential_prince_1 = { add_trait = balan_lai_member }
 		ai_chance = {
 			base = 0 # LotR: This should be tied to WotR mode.
@@ -4697,12 +4775,25 @@ seregul.0417 = { # A new Prince of Pél, probably a placeholder event until we c
 	option = {
 		trigger = { exists = scope:potential_prince_2 }
 		name = seregul.0417.b
+		hidden_effect = { scope:potential_prince_2 = { set_employer = root } }
+		create_title_and_vassal_change = {
+			type = granted
+			save_scope_as = change
+			add_claim_on_loss = no
+		}
 		title:k_pel = {
 			change_title_holder_include_vassals = {
 				holder = scope:potential_prince_2
 				change = scope:change
 			}
 		}
+		title:c_arpel = {
+			change_title_holder_include_vassals = {
+				holder = scope:potential_prince_2
+				change = scope:change
+			}
+		}
+		resolve_title_and_vassal_change = scope:change
 		scope:potential_prince_2 = { add_trait = balan_lai_member }
 		ai_chance = {
 			base = 0 # LotR: This should be tied to WotR mode.
@@ -4723,12 +4814,25 @@ seregul.0417 = { # A new Prince of Pél, probably a placeholder event until we c
 	option = {
 		trigger = { exists = scope:potential_prince_3 }
 		name = seregul.0417.c
+		hidden_effect = { scope:potential_prince_3 = { set_employer = root } }
+		create_title_and_vassal_change = {
+			type = granted
+			save_scope_as = change
+			add_claim_on_loss = no
+		}
 		title:k_pel = {
 			change_title_holder_include_vassals = {
 				holder = scope:potential_prince_3
 				change = scope:change
 			}
 		}
+		title:c_arpel = {
+			change_title_holder_include_vassals = {
+				holder = scope:potential_prince_3
+				change = scope:change
+			}
+		}
+		resolve_title_and_vassal_change = scope:change
 		scope:potential_prince_3 = { add_trait = balan_lai_member }
 		ai_chance = {
 			base = 0 # LotR: This should be tied to WotR mode.
@@ -4749,12 +4853,25 @@ seregul.0417 = { # A new Prince of Pél, probably a placeholder event until we c
 	option = {
 		trigger = { exists = scope:potential_prince_4 }
 		name = seregul.0417.d
+		hidden_effect = { scope:potential_prince_4 = { set_employer = root } }
+		create_title_and_vassal_change = {
+			type = granted
+			save_scope_as = change
+			add_claim_on_loss = no
+		}
 		title:k_pel = {
 			change_title_holder_include_vassals = {
 				holder = scope:potential_prince_4
 				change = scope:change
 			}
 		}
+		title:c_arpel = {
+			change_title_holder_include_vassals = {
+				holder = scope:potential_prince_4
+				change = scope:change
+			}
+		}
+		resolve_title_and_vassal_change = scope:change
 		scope:potential_prince_4 = { add_trait = balan_lai_member }
 		ai_chance = {
 			base = 0 # LotR: This should be tied to WotR mode.
@@ -4775,12 +4892,24 @@ seregul.0417 = { # A new Prince of Pél, probably a placeholder event until we c
 	option = { # Fall back, just look for a courtier
 		trigger = { NOT = { exists = scope:potential_prince_1 } }
 		name = seregul.0417.e
+		create_title_and_vassal_change = {
+			type = granted
+			save_scope_as = change
+			add_claim_on_loss = no
+		}
 		title:k_pel = {
 			change_title_holder_include_vassals = {
 				holder = scope:fallback_prince
 				change = scope:change
 			}
 		}
+		title:c_arpel = {
+			change_title_holder_include_vassals = {
+				holder = scope:fallback_prince
+				change = scope:change
+			}
+		}
+		resolve_title_and_vassal_change = scope:change
 		scope:fallback_prince = { add_trait = balan_lai_member }
 	}
 	after = {
