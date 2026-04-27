@@ -2207,6 +2207,60 @@ tenet_tumrakhis_chosen = {
 	}
 }
 
+tenet_children_of_khand = {
+	icon = core_tenet_reincarnation
+
+	is_shown = {
+		religion = religion:talataerim_religion
+	}
+
+	piety_cost = {
+		if = {
+			limit = {
+				always = no #LOTR
+				OR = {
+					#religion_tag = christianity_religion
+					#religion_tag = judaism_religion
+				}
+			}
+			value = faith_tenet_cost_low
+		}
+		else_if = {
+			limit = {
+				has_doctrine = freepeoples_hostility_doctrine
+				# has_doctrine = pagan_hostility_doctrine
+			}
+			value = faith_tenet_cost_high
+		}
+		else = {
+			value = faith_tenet_cost_mid
+		}
+
+	}
+	can_pick = {
+		custom_description = {
+			text = doctrine_requires_head_of_faith_trigger
+			NOT = {
+				doctrine:doctrine_no_head = { is_in_list = selected_doctrines }
+			}
+		}
+		custom_description = {
+			text = incompatible_tenet_sacred_shadows_trigger
+			NOT = {
+				doctrine:tenet_sacred_shadows = { is_in_list = selected_doctrines }
+			}
+		}
+	}
+
+	parameters = {
+		seek_indulgences_active = yes
+		seek_indulgences_active_2 = yes
+		excommunication_active = yes
+		reincarnation_resistance_to_conversion = yes
+		reincarnation_events_active = yes
+	}
+}
+
 ### FORCES OF EVIL TENETS ###
 
 tenet_dark_tower_subjugation = { #For Lidless Eye (Sauron Faith) only
