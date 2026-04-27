@@ -4629,7 +4629,7 @@ seregul.0417 = { # A new Prince of Pél, probably a placeholder event until we c
 	desc = seregul.0417.desc
 
 	left_portrait = {
-		character = scope:winner
+		character = root
 		animation = interested
 	}
 	right_portrait = {
@@ -4672,6 +4672,21 @@ seregul.0417 = { # A new Prince of Pél, probably a placeholder event until we c
 				change = scope:change
 			}
 		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 100
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 70
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 25
+			}
+		}
 	}
 	option = {
 		trigger = { exists = scope:potential_prince_2 }
@@ -4680,6 +4695,21 @@ seregul.0417 = { # A new Prince of Pél, probably a placeholder event until we c
 			change_title_holder_include_vassals = {
 				holder = scope:potential_prince_2
 				change = scope:change
+			}
+		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 10
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 25
 			}
 		}
 	}
@@ -4692,6 +4722,21 @@ seregul.0417 = { # A new Prince of Pél, probably a placeholder event until we c
 				change = scope:change
 			}
 		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 10
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 25
+			}
+		}
 	}
 	option = {
 		trigger = { exists = scope:potential_prince_4 }
@@ -4700,6 +4745,21 @@ seregul.0417 = { # A new Prince of Pél, probably a placeholder event until we c
 			change_title_holder_include_vassals = {
 				holder = scope:potential_prince_4
 				change = scope:change
+			}
+		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 5
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 25
 			}
 		}
 	}
