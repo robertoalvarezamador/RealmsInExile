@@ -319205,9 +319205,10 @@ lineofkoronanderulerTEMP = {
     }
 }
 
-lineofhathorrulerTEMP = {
-    name = durak
+lineofmaborakimTEMP = {
+    name = babor
 
+	dynasty = dynasty_maborakim
     religion = faith_hathor
     culture = hathorim
 
@@ -319448,64 +319449,1048 @@ lineofdaruumanailTEMP = {
     }
 }
 
-lineofmpeloarugailTEMP = {
-    name = talacal
+### Line of Mpeloarugail ###
+lineofmpeloarugail1 = {
+    name = mace
 
-	dynasty = dynasty_mpeloarugail
+    dynasty = dynasty_mpeloarugail
+    religion = faith_amav
     culture = inkamakil
-	religion = faith_amav
 
     sexuality = heterosexual
 
-    trait = greedy
-    trait = patient
-    trait = forgiving
+    trait = callous
+    trait = stubborn
+    trait = zealous
 
-    diplomacy = 5
-    martial = 4
-    stewardship = 2
-    intrigue = 5
+    diplomacy = 3
+    martial = 5
+    stewardship = 8
+    intrigue = 6
     learning = 5
-    prowess = 5
+    prowess = 4
 
-    trait = education_diplomacy_3
+    trait = education_stewardship_2
 
-    5363.10.19 = {
+    5221.12.6 = {
         birth = yes
     }
 
-    5441.2.24 = {
+    5244.9.18 = {
+        add_spouse = lineofmpeloarugail2
+    }
+
+    5290.2.28 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-lineofnsaankuuilTEMP = {
-    name = talacal
+lineofmpeloarugail2 = {
+    name = kiuvak
+    female = yes
 
-	dynasty = dynasty_nsaankuuil
+    religion = faith_amav
     culture = inkamakil
-	religion = faith_amav
+
+    sexuality = heterosexual
+
+    trait = arbitrary
+    trait = paranoid
+    trait = gregarious
+
+    diplomacy = 1
+    martial = 4
+    stewardship = 4
+    intrigue = 4
+    learning = 10
+    prowess = 5
+
+    trait = education_learning_4
+
+    5227.8.11 = {
+        birth = yes
+    }
+
+    5310.10.7 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmpeloarugail3 = {
+    name = luvat
+
+    dynasty = dynasty_mpeloarugail
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineofmpeloarugail1
+    mother = lineofmpeloarugail2
+
+    sexuality = heterosexual
+
+    trait = stubborn
+    trait = calm
+    trait = cynical
+
+    diplomacy = 7
+    martial = 5
+    stewardship = 5
+    intrigue = 5
+    learning = 5
+    prowess = 4
+
+    trait = education_diplomacy_3
+
+    5248.8.13 = {
+        birth = yes
+    }
+
+    5270.6.25 = {
+        add_spouse = lineofmpeloarugail4
+    }
+
+    5313.3.14 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmpeloarugail4 = {
+    name = kimana
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    trait = forgiving
+    trait = callous
+    trait = just
+
+    diplomacy = 6
+    martial = 4
+    stewardship = 3
+    intrigue = 6
+    learning = 4
+    prowess = 3
+
+    trait = education_diplomacy_2
+
+    5247.11.15 = {
+        birth = yes
+    }
+
+    5303.7.6 = {
+        death = { death_reason = death_typhus }
+    }
+}
+
+lineofmpeloarugail5 = {
+    name = kingeny
+
+    dynasty = dynasty_mpeloarugail
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineofmpeloarugail3
+    mother = lineofmpeloarugail4
+
+    sexuality = heterosexual
+
+    trait = humble
+    trait = vengeful
+    trait = sadistic
+
+    diplomacy = 6
+    martial = 4
+    stewardship = 7
+    intrigue = 6
+    learning = 2
+    prowess = 3
+
+    trait = education_stewardship_3
+
+    5280.8.9 = {
+        birth = yes
+    }
+
+    5303.6.10 = {
+        add_spouse = lineofmpeloarugail6
+    }
+
+    5349.3.2 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmpeloarugail6 = {
+    name = gumidul
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    trait = brave
+    trait = stubborn
+    trait = humble
+
+    diplomacy = 5
+    martial = 4
+    stewardship = 3
+    intrigue = 9
+    learning = 6
+    prowess = 8
+
+    trait = education_intrigue_3
+
+    5277.9.1 = {
+        birth = yes
+    }
+
+    5361.2.5 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmpeloarugail7 = {
+    name = dukuvak
+
+    dynasty = dynasty_mpeloarugail
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineofmpeloarugail5
+    mother = lineofmpeloarugail6
+
+    sexuality = bisexual
+
+    trait = patient
+    trait = content
+    trait = paranoid
+
+    diplomacy = 1
+    martial = 6
+    stewardship = 3
+    intrigue = 4
+    learning = 6
+    prowess = 7
+
+    trait = education_martial_3
+
+    5308.4.10 = {
+        birth = yes
+    }
+
+    5338.4.19 = {
+        add_spouse = lineofmpeloarugail8
+    }
+
+    5387.5.22 = {
+        death = { death_reason = death_battle }
+    }
+}
+
+lineofmpeloarugail8 = {
+    name = aamed
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    trait = patient
+    trait = craven
+    trait = vengeful
+
+    diplomacy = 10
+    martial = 4
+    stewardship = 3
+    intrigue = 8
+    learning = 4
+    prowess = 4
+
+    trait = education_diplomacy_1
+
+    5305.2.28 = {
+        birth = yes
+    }
+
+    5390.4.4 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmpeloarugail9 = {
+    name = alugav
+
+    dynasty = dynasty_mpeloarugail
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineofmpeloarugail7
+    mother = lineofmpeloarugail8
+
+    sexuality = heterosexual
+
+    trait = ambitious
+    trait = forgiving
+    trait = honest
+
+    diplomacy = 3
+    martial = 4
+    stewardship = 6
+    intrigue = 8
+    learning = 3
+    prowess = 8
+
+    trait = education_intrigue_2
+
+    5343.5.9 = {
+        birth = yes
+    }
+
+    5371.3.17 = {
+        add_spouse = lineofmpeloarugail10
+    }
+
+    5431.6.23 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmpeloarugail10 = {
+    name = kilog
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    trait = trusting
+    trait = compassionate
+    trait = generous
+
+    diplomacy = 2
+    martial = 4
+    stewardship = 4
+    intrigue = 5
+    learning = 3
+    prowess = 3
+
+    trait = education_intrigue_4
+
+    5343.10.28 = {
+        birth = yes
+    }
+
+    5427.6.26 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmpeloarugail11 = {
+    name = likimak
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineofmpeloarugail9
+    mother = lineofmpeloarugail10
+
+    sexuality = heterosexual
+
+    diplomacy = 3
+    martial = 1
+    stewardship = 2
+    intrigue = 5
+    learning = 3
+    prowess = 6
+
+    trait = education_intrigue_2
+
+	trait = rowdy
+
+    5375.2.12 = {
+        birth = yes
+    }
+
+	5391.2.12 = {
+        trait = ambitious
+    	trait = callous
+    	trait = calm
+    }
+
+    5455.12.16 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmpeloarugail12 = {
+    name = avol
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineofmpeloarugail9
+    mother = lineofmpeloarugail10
+
+    sexuality = heterosexual
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 1
+    intrigue = 5
+    learning = 6
+    prowess = 10
+
+	trait = charming
+
+    trait = education_learning_3
+
+    5377.12.20 = {
+        birth = yes
+    }
+
+	5393.12.20 = {
+        trait = sadistic
+    	trait = compassionate
+    	trait = deceitful
+    }
+
+    5441.12.8 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmpeloarugail13 = {
+    name = gumivat
+
+    dynasty = dynasty_mpeloarugail
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineofmpeloarugail9
+    mother = lineofmpeloarugail10
+
+    sexuality = heterosexual
+
+    diplomacy = 5
+    martial = 6
+    stewardship = 3
+    intrigue = 1
+    learning = 1
+    prowess = 7
+
+    trait = education_martial_2
+
+	trait = bossy
+
+    5378.3.18 = {
+        birth = yes
+    }
+
+	5394.3.18 = {
+        trait = greedy
+    	trait = stubborn
+    	trait = compassionate
+    }
+
+    5404.2.15 = {
+        add_spouse = lineofmpeloarugail14
+    }
+
+    5445.5.8 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmpeloarugail14 = {
+    name = luumana
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    trait = humble
+    trait = lazy
+    trait = trusting
+
+    diplomacy = 4
+    martial = 6
+    stewardship = 4
+    intrigue = 2
+    learning = 3
+    prowess = 4
+
+    trait = education_martial_3
+
+    5381.1.11 = {
+        birth = yes
+    }
+
+    5445.8.1 = {
+        death = { death_reason = death_typhus }
+    }
+}
+
+lineofmpeloarugail15 = {
+    name = caluuv
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineofmpeloarugail13
+    mother = lineofmpeloarugail14
+
+    sexuality = heterosexual
+
+    trait = ambitious
+    trait = fickle
+    trait = zealous
+
+    diplomacy = 1
+    martial = 6
+    stewardship = 1
+    intrigue = 3
+    learning = 3
+    prowess = 5
+
+    trait = education_martial_3
+
+    5409.6.27 = {
+        birth = yes
+    }
+
+    5469.11.1 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmpeloarugail16 = {
+    name = gumimal
+
+    dynasty = dynasty_mpeloarugail
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineofmpeloarugail13
+    mother = lineofmpeloarugail14
+
+    sexuality = heterosexual
+
+    trait = callous
+    trait = shy
+    trait = cynical
+
+    diplomacy = 4
+    martial = 3
+    stewardship = 2
+    intrigue = 5
+    learning = 7
+    prowess = 4
+
+    trait = education_learning_2
+
+    5414.1.15 = {
+        birth = yes
+    }
+
+    5440.4.28 = {
+        add_spouse = lineofmpeloarugail17
+    }
+
+    5500.12.25 = {
+        death = { death_reason = death_smallpox }
+    }
+}
+
+lineofmpeloarugail17 = {
+    name = kaim
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    trait = lazy
+    trait = cynical
+    trait = ambitious
+
+    diplomacy = 7
+    martial = 4
+    stewardship = 4
+    intrigue = 1
+    learning = 2
+    prowess = 3
+
+    trait = education_diplomacy_4
+
+    5416.11.9 = {
+        birth = yes
+    }
+
+    5499.1.18 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmpeloarugail18 = {
+    name = ciilinip
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineofmpeloarugail7
+    mother = lineofmpeloarugail8
+
+    sexuality = heterosexual
+
+    trait = humble
+    trait = just
+    trait = forgiving
+
+    diplomacy = 2
+    martial = 8
+    stewardship = 4
+    intrigue = 2
+    learning = 3
+    prowess = 8
+
+    trait = education_martial_2
+
+    5345.5.9 = {
+        birth = yes
+    }
+
+    5416.9.8 = {
+        death = { death_reason = death_training_accident  }
+    }
+}
+
+### Line of Nsaankuuil ###
+lineofnsaankuuil1 = {
+    name = olidul
+
+    dynasty = dynasty_nsaankuuil
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    trait = fickle
+    trait = impatient
+    trait = trusting
+
+    diplomacy = 1
+    martial = 5
+    stewardship = 4
+    intrigue = 4
+    learning = 4
+    prowess = 6
+
+    trait = education_martial_2
+
+    5310.10.5 = {
+        birth = yes
+    }
+
+    5334.8.4 = {
+        add_spouse = lineofnsaankuuil2
+    }
+
+    5389.8.27 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofnsaankuuil2 = {
+    name = mavol
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    trait = gluttonous
+    trait = chaste
+    trait = honest
+
+    diplomacy = 10
+    martial = 8
+    stewardship = 5
+    intrigue = 7
+    learning = 4
+    prowess = 4
+
+    trait = education_diplomacy_3
+
+    5317.11.24 = {
+        birth = yes
+    }
+
+    5393.6.22 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofnsaankuuil3 = {
+    name = ulogice
+
+    dynasty = dynasty_nsaankuuil
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineofnsaankuuil1
+    mother = lineofnsaankuuil2
 
     sexuality = heterosexual
 
     trait = greedy
-    trait = patient
-    trait = forgiving
+    trait = vengeful
+    trait = trusting
 
-    diplomacy = 5
-    martial = 4
-    stewardship = 2
-    intrigue = 5
-    learning = 5
-    prowess = 5
+    diplomacy = 3
+    martial = 6
+    stewardship = 5
+    intrigue = 2
+    learning = 2
+    prowess = 6
 
-    trait = education_diplomacy_3
+    trait = education_martial_3
 
-    5363.10.19 = {
+    5339.10.19 = {
         birth = yes
     }
 
-    5441.2.24 = {
+    5369.10.4 = {
+        add_spouse = lineofnsaankuuil4
+    }
+
+    5418.9.28 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofnsaankuuil4 = {
+    name = aciil
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    trait = calm
+    trait = lustful
+    trait = just
+
+    diplomacy = 3
+    martial = 7
+    stewardship = 4
+    intrigue = 5
+    learning = 3
+    prowess = 7
+
+    trait = education_martial_1
+
+    5336.5.17 = {
+        birth = yes
+    }
+
+    5413.7.23 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofnsaankuuil5 = {
+    name = maluuv
+
+    dynasty = dynasty_nsaankuuil
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineofnsaankuuil3
+    mother = lineofnsaankuuil4
+
+    sexuality = heterosexual
+
+    diplomacy = 2
+    martial = 3
+    stewardship = 7
+    intrigue = 4
+    learning = 5
+    prowess = 4
+
+    trait = education_stewardship_1
+
+	disallow_random_traits = yes
+
+    5380.9.25 = {
+        birth = yes
+    }
+
+	5396.9.25 = {
+        trait = paranoid
+    trait = craven
+    trait = humble
+    }
+
+    5408.5.6 = {
+        add_spouse = lineofnsaankuuil6
+    }
+
+    5455.10.15 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofnsaankuuil6 = {
+    name = mapil
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    trait = forgiving
+    trait = impatient
+    trait = lazy
+
+    diplomacy = 4
+    martial = 3
+    stewardship = 4
+    intrigue = 8
+    learning = 6
+    prowess = 7
+
+    trait = education_intrigue_4
+
+    5380.4.20 = {
+        birth = yes
+    }
+
+    5447.7.6 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofnsaankuuil7 = {
+    name = ndupajek
+
+    dynasty = dynasty_nsaankuuil
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineofnsaankuuil5
+    mother = lineofnsaankuuil6
+
+    sexuality = heterosexual
+
+    trait = vengeful
+    trait = sadistic
+    trait = compassionate
+
+    diplomacy = 7
+    martial = 8
+    stewardship = 1
+    intrigue = 7
+    learning = 3
+    prowess = 5
+
+    trait = education_martial_3
+
+    5414.10.10 = {
+        birth = yes
+    }
+
+    5437.11.18 = {
+        add_spouse = lineofnsaankuuil8
+    }
+
+    5484.8.13 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofnsaankuuil8 = {
+    name = maialu
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    trait = arbitrary
+    trait = sadistic
+    trait = gregarious
+
+    diplomacy = 2
+    martial = 4
+    stewardship = 3
+    intrigue = 4
+    learning = 6
+    prowess = 7
+
+    trait = education_learning_3
+
+    5414.5.5 = {
+        birth = yes
+    }
+
+    5502.3.1 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofnsaankuuil9 = {
+    name = kilik
+
+    dynasty = dynasty_nsaankuuil
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineofnsaankuuil7
+    mother = lineofnsaankuuil8
+
+    sexuality = heterosexual
+
+    trait = paranoid
+    trait = craven
+    trait = shy
+
+    diplomacy = 4
+    martial = 7
+    stewardship = 3
+    intrigue = 5
+    learning = 2
+    prowess = 10
+
+    trait = education_martial_1
+
+    5447.5.25 = {
+        birth = yes
+    }
+
+    5467.4.25 = {
+        add_spouse = lineofnsaankuuil10
+    }
+
+    5498.11.5 = {
+        death = { death_reason = death_battle }
+    }
+}
+
+lineofnsaankuuil10 = {
+    name = gavijek
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    trait = craven
+    trait = gluttonous
+    trait = content
+
+    diplomacy = 4
+    martial = 6
+    stewardship = 7
+    intrigue = 8
+    learning = 6
+    prowess = 5
+
+    trait = education_intrigue_2
+
+    5448.8.25 = {
+        birth = yes
+    }
+
+    5513.7.9 = {
+        death = { death_reason = death_fall  }
+    }
+}
+
+lineofnsaankuuil11 = {
+    name = agen
+    female = yes
+
+	dynasty = dynasty_nsaankuuil
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineofnsaankuuil7
+    mother = lineofnsaankuuil8
+
+    sexuality = heterosexual
+
+    trait = vengeful
+    trait = arbitrary
+    trait = temperate
+
+    diplomacy = 4
+    martial = 5
+    stewardship = 4
+    intrigue = 7
+    learning = 4
+    prowess = 6
+
+    trait = education_intrigue_1
+
+    5453.2.14 = {
+        birth = yes
+    }
+
+    5524.11.7 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofnsaankuuil12 = {
+    name = kingeny
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+	dynasty = dynasty_nsaankuuil
+    father = lineofnsaankuuil5
+    mother = lineofnsaankuuil6
+
+    sexuality = heterosexual
+
+    trait = wrathful
+    trait = brave
+    trait = arbitrary
+
+    diplomacy = 4
+    martial = 5
+    stewardship = 4
+    intrigue = 3
+    learning = 4
+    prowess = 6
+
+    trait = education_martial_3
+
+    5418.12.12 = {
+        birth = yes
+    }
+
+    5503.6.18 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -319541,95 +320526,1603 @@ lineofmburagabilTEMP = {
     }
 }
 
-lineofumurakailTEMP = {
-    name = talacal
+### Line of Umurakail ###
+lineofumurakail1 = {
+    name = luudulak
 
-	dynasty = dynasty_umurakail
+    dynasty = dynasty_umurakail
+    religion = faith_amav
     culture = inkamakil
-	religion = faith_amav
 
     sexuality = heterosexual
 
-    trait = greedy
-    trait = patient
-    trait = forgiving
+    trait = generous
+    trait = sadistic
+    trait = deceitful
 
     diplomacy = 5
-    martial = 4
-    stewardship = 2
-    intrigue = 5
-    learning = 5
-    prowess = 5
+    martial = 7
+    stewardship = 7
+    intrigue = 4
+    learning = 7
+    prowess = 7
 
-    trait = education_diplomacy_3
+    trait = education_martial_3
 
-    5363.10.19 = {
+    5285.11.6 = {
         birth = yes
     }
 
-    5441.2.24 = {
+    5308.9.18 = {
+        add_spouse = lineofumurakail2
+    }
+
+    5346.4.24 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-lineoftarabacirilTEMP = {
-    name = talacal
+lineofumurakail2 = {
+    name = maluuv
+    female = yes
 
-	dynasty = dynasty_tarabaciril
+    religion = faith_amav
     culture = inkamakil
-	religion = faith_amav
 
     sexuality = heterosexual
 
-    trait = greedy
-    trait = patient
-    trait = forgiving
+    trait = brave
+    trait = arrogant
+    trait = sadistic
 
-    diplomacy = 5
-    martial = 4
-    stewardship = 2
-    intrigue = 5
+    diplomacy = 2
+    martial = 2
+    stewardship = 4
+    intrigue = 6
     learning = 5
-    prowess = 5
+    prowess = 3
 
-    trait = education_diplomacy_3
+    trait = education_intrigue_3
 
-    5363.10.19 = {
+    5291.7.3 = {
         birth = yes
     }
 
-    5441.2.24 = {
+    5376.9.27 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-lineofnkuumanaailTEMP = {
-    name = talacal
+lineofumurakail3 = {
+    name = dulak
 
-	dynasty = dynasty_nkuumanaail
+    dynasty = dynasty_umurakail
+    religion = faith_amav
     culture = inkamakil
-	religion = faith_amav
+
+    father = lineofumurakail1
+    mother = lineofumurakail2
 
     sexuality = heterosexual
 
+    trait = craven
+    trait = just
     trait = greedy
-    trait = patient
-    trait = forgiving
 
     diplomacy = 5
-    martial = 4
+    martial = 7
     stewardship = 2
-    intrigue = 5
-    learning = 5
-    prowess = 5
+    intrigue = 1
+    learning = 1
+    prowess = 6
 
-    trait = education_diplomacy_3
+    trait = education_martial_4
 
-    5363.10.19 = {
+    5317.1.5 = {
         birth = yes
     }
 
-    5441.2.24 = {
+    5338.2.5 = {
+        add_spouse = lineofumurakail4
+    }
+
+    5394.6.16 = {
+        death = { death_reason = death_beaten }
+    }
+}
+
+lineofumurakail4 = {
+    name = luvat
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    trait = ambitious
+    trait = chaste
+    trait = calm
+
+    diplomacy = 6
+    martial = 7
+    stewardship = 2
+    intrigue = 6
+    learning = 5
+    prowess = 3
+
+    trait = education_martial_1
+
+    5320.12.22 = {
+        birth = yes
+    }
+
+    5384.3.17 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofumurakail5 = {
+    name = luungeny
+
+    dynasty = dynasty_umurakail
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineofumurakail3
+    mother = lineofumurakail4
+
+    sexuality = heterosexual
+
+    trait = arrogant
+    trait = chaste
+    trait = craven
+
+    diplomacy = 2
+    martial = 6
+    stewardship = 4
+    intrigue = 4
+    learning = 5
+    prowess = 5
+
+    trait = education_martial_3
+
+    5359.4.8 = {
+        birth = yes
+    }
+
+    5379.9.11 = {
+        add_spouse = lineofumurakail6
+    }
+
+    5439.2.25 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofumurakail6 = {
+    name = kilik
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    trait = chaste
+    trait = humble
+    trait = fickle
+
+    diplomacy = 3
+    martial = 5
+    stewardship = 6
+    intrigue = 5
+    learning = 2
+    prowess = 7
+
+    trait = education_stewardship_3
+
+    5356.7.14 = {
+        birth = yes
+    }
+
+    5421.8.14 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofumurakail7 = {
+    name = majojok
+
+    dynasty = dynasty_umurakail
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineofumurakail5
+    mother = lineofumurakail6
+
+    sexuality = heterosexual
+
+    diplomacy = 4
+    martial = 7
+    stewardship = 5
+    intrigue = 6
+    learning = 5
+    prowess = 6
+
+	trait = education_martial_3
+
+	disallow_random_traits = yes
+
+    5381.3.20 = {
+        birth = yes
+    }
+
+	5397.3.20 = {
+        trait = gregarious
+    	trait = greedy
+   	 	trait = stubborn
+    }
+
+    5401.1.18 = {
+        add_spouse = lineofumurakail8
+    }
+
+    5462.3.14 = {
+        death = { death_reason = death_typhus }
+    }
+}
+
+lineofumurakail8 = {
+    name = pilak
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    trait = stubborn
+    trait = compassionate
+    trait = calm
+
+    diplomacy = 1
+    martial = 5
+    stewardship = 5
+    intrigue = 4
+    learning = 5
+    prowess = 6
+
+    trait = education_martial_3
+
+    5379.7.16 = {
+        birth = yes
+    }
+
+    5467.2.15 = {
+        death = { death_reason = death_crushed  }
+    }
+}
+
+lineofumurakail9 = {
+    name = kaim
+
+    dynasty = dynasty_umurakail
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineofumurakail7
+    mother = lineofumurakail8
+
+    sexuality = heterosexual
+
+    trait = zealous
+    trait = shy
+    trait = patient
+
+    diplomacy = 2
+    martial = 5
+    stewardship = 3
+    intrigue = 5
+    learning = 3
+    prowess = 3
+
+    trait = education_martial_2
+
+    5410.6.25 = {
+        birth = yes
+    }
+
+    5434.2.21 = {
+        add_spouse = lineofumurakail10
+    }
+
+    5492.9.1 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofumurakail10 = {
+    name = majoc
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    trait = paranoid
+    trait = honest
+    trait = calm
+
+    diplomacy = 3
+    martial = 3
+    stewardship = 10
+    intrigue = 4
+    learning = 2
+    prowess = 5
+
+    trait = education_stewardship_2
+
+    5408.11.18 = {
+        birth = yes
+    }
+
+    5485.12.6 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+### Line of Tarabadiril ###
+lineoftarabadiril1 = {
+    name = avol
+
+    dynasty = dynasty_tarabadiril
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    trait = honest
+    trait = trusting
+    trait = content
+
+    diplomacy = 5
+    martial = 3
+    stewardship = 4
+    intrigue = 9
+    learning = 5
+    prowess = 5
+
+    trait = education_intrigue_4
+
+    5217.7.25 = {
+        birth = yes
+    }
+
+    5237.4.3 = {
+        add_spouse = lineoftarabadiril2
+    }
+
+    5307.9.23 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftarabadiril2 = {
+    name = itilog
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    trait = lustful
+    trait = vengeful
+    trait = sadistic
+
+    diplomacy = 4
+    martial = 7
+    stewardship = 4
+    intrigue = 6
+    learning = 4
+    prowess = 3
+
+    trait = education_martial_1
+
+    5220.2.3 = {
+        birth = yes
+    }
+
+    5308.4.10 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftarabadiril3 = {
+    name = luvat
+
+    dynasty = dynasty_tarabadiril
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineoftarabadiril1
+    mother = lineoftarabadiril2
+
+    sexuality = heterosexual
+
+    trait = ambitious
+    trait = wrathful
+    trait = sadistic
+
+    diplomacy = 5
+    martial = 5
+    stewardship = 1
+    intrigue = 7
+    learning = 4
+    prowess = 4
+
+    trait = education_intrigue_2
+
+    5260.8.22 = {
+        birth = yes
+    }
+
+    5280.6.28 = {
+        add_spouse = lineoftarabadiril4
+    }
+
+    5337.2.24 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftarabadiril4 = {
+    name = pilagav
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    trait = lazy
+    trait = brave
+    trait = zealous
+
+    diplomacy = 4
+    martial = 10
+    stewardship = 3
+    intrigue = 6
+    learning = 7
+    prowess = 4
+
+    trait = education_martial_1
+
+    5261.4.23 = {
+        birth = yes
+    }
+
+    5338.3.7 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftarabadiril5 = {
+    name = ndogopil
+
+    dynasty = dynasty_tarabadiril
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineoftarabadiril3
+    mother = lineoftarabadiril4
+
+    sexuality = heterosexual
+
+    trait = sadistic
+    trait = stubborn
+    trait = arbitrary
+
+    diplomacy = 9
+    martial = 4
+    stewardship = 2
+    intrigue = 1
+    learning = 3
+    prowess = 4
+
+    trait = education_diplomacy_1
+
+    5284.1.16 = {
+        birth = yes
+    }
+
+    5304.9.14 = {
+        add_spouse = lineoftarabadiril6
+    }
+
+    5355.4.18 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftarabadiril6 = {
+    name = lulik
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    trait = just
+    trait = ambitious
+    trait = callous
+
+    diplomacy = 4
+    martial = 3
+    stewardship = 6
+    intrigue = 5
+    learning = 5
+    prowess = 4
+
+    trait = education_stewardship_4
+
+    5285.9.20 = {
+        birth = yes
+    }
+
+    5371.8.21 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftarabadiril7 = {
+    name = kulamal
+
+    dynasty = dynasty_tarabadiril
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineoftarabadiril5
+    mother = lineoftarabadiril6
+
+    sexuality = heterosexual
+
+    trait = forgiving
+    trait = craven
+    trait = ambitious
+
+    diplomacy = 5
+    martial = 3
+    stewardship = 4
+    intrigue = 1
+    learning = 6
+    prowess = 5
+
+    trait = education_learning_1
+
+    5314.10.8 = {
+        birth = yes
+    }
+
+    5343.3.6 = {
+        add_spouse = lineoftarabadiril8
+    }
+
+    5402.3.15 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftarabadiril8 = {
+    name = andaapli
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    trait = callous
+    trait = ambitious
+    trait = brave
+
+    diplomacy = 5
+    martial = 1
+    stewardship = 5
+    intrigue = 5
+    learning = 2
+    prowess = 4
+
+    trait = education_diplomacy_1
+
+    5317.1.4 = {
+        birth = yes
+    }
+
+    5402.7.4 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftarabadiril9 = {
+    name = suuvak
+
+    dynasty = dynasty_tarabadiril
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineoftarabadiril7
+    mother = lineoftarabadiril8
+
+    sexuality = bisexual
+
+    trait = ambitious
+    trait = gluttonous
+    trait = patient
+
+    diplomacy = 3
+    martial = 6
+    stewardship = 3
+    intrigue = 4
+    learning = 2
+    prowess = 8
+
+    trait = education_martial_1
+
+    5361.3.24 = {
+        birth = yes
+    }
+
+    5382.5.21 = {
+        add_spouse = lineoftarabadiril10
+    }
+
+    5447.5.10 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftarabadiril10 = {
+    name = andaapli
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = homosexual
+
+    trait = generous
+    trait = lazy
+    trait = gluttonous
+
+    diplomacy = 3
+    martial = 6
+    stewardship = 3
+    intrigue = 5
+    learning = 4
+    prowess = 5
+
+    trait = education_martial_2
+
+    5364.10.25 = {
+        birth = yes
+    }
+
+    5454.8.2 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftarabadiril11 = {
+    name = ceemak
+
+    dynasty = dynasty_tarabadiril
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineoftarabadiril9
+    mother = lineoftarabadiril10
+
+    sexuality = bisexual
+
+    trait = diligent
+    trait = temperate
+    trait = gregarious
+
+    diplomacy = 5
+    martial = 1
+    stewardship = 1
+    intrigue = 5
+    learning = 3
+    prowess = 1
+
+    trait = education_diplomacy_3
+
+    5389.7.11 = {
+        birth = yes
+    }
+
+    5410.11.6 = {
+        add_spouse = lineoftarabadiril12
+    }
+
+    5465.11.23 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftarabadiril12 = {
+    name = angeny
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    trait = just
+    trait = chaste
+    trait = greedy
+
+    diplomacy = 1
+    martial = 6
+    stewardship = 5
+    intrigue = 5
+    learning = 4
+    prowess = 7
+
+    trait = education_martial_2
+
+    5392.1.4 = {
+        birth = yes
+    }
+
+    5420.2.28 = {
+        death = { death_reason = death_vanished  }
+    }
+}
+
+lineoftarabadiril13 = {
+    name = avol
+
+    dynasty = dynasty_tarabadiril
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineoftarabadiril11
+    mother = lineoftarabadiril12
+
+    sexuality = heterosexual
+
+    trait = lazy
+    trait = lustful
+    trait = greedy
+
+    diplomacy = 2
+    martial = 6
+    stewardship = 5
+    intrigue = 2
+    learning = 6
+    prowess = 5
+
+    trait = education_martial_2
+
+    5418.3.25 = {
+        birth = yes
+    }
+
+    5447.8.11 = {
+        add_spouse = lineoftarabadiril14
+    }
+
+    5501.5.13 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftarabadiril14 = {
+    name = avol
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    trait = compassionate
+    trait = content
+    trait = chaste
+
+    diplomacy = 4
+    martial = 6
+    stewardship = 6
+    intrigue = 6
+    learning = 5
+    prowess = 8
+
+    trait = education_martial_4
+
+    5420.1.5 = {
+        birth = yes
+    }
+
+    5503.12.8 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+### Line of Nkuumanaail ###
+lineofnkuumanaail1 = {
+    name = kimal
+
+    dynasty = dynasty_nkuumanaail
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    trait = deceitful
+    trait = humble
+    trait = sadistic
+
+    diplomacy = 3
+    martial = 4
+    stewardship = 1
+    intrigue = 3
+    learning = 2
+    prowess = 9
+
+    trait = education_martial_4
+
+    5267.9.17 = {
+        birth = yes
+    }
+
+    5293.4.7 = {
+        add_spouse = lineofnkuumanaail2
+    }
+
+    5321.8.4 = {
+        death = { death_reason = death_duel }
+    }
+}
+
+lineofnkuumanaail2 = {
+    name = gavijek
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    trait = craven
+    trait = deceitful
+    trait = arbitrary
+
+    diplomacy = 5
+    martial = 4
+    stewardship = 3
+    intrigue = 8
+    learning = 1
+    prowess = 5
+
+    trait = education_intrigue_2
+
+    5276.10.5 = {
+        birth = yes
+    }
+
+    5349.8.9 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofnkuumanaail3 = {
+    name = maluuv
+
+    dynasty = dynasty_nkuumanaail
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineofnkuumanaail1
+    mother = lineofnkuumanaail2
+
+    sexuality = heterosexual
+
+    trait = fickle
+    trait = impatient
+    trait = shy
+
+    diplomacy = 1
+    martial = 2
+    stewardship = 10
+    intrigue = 7
+    learning = 3
+    prowess = 3
+
+    trait = education_stewardship_4
+
+    5297.3.7 = {
+        birth = yes
+    }
+
+    5320.2.20 = {
+        add_spouse = lineofnkuumanaail4
+    }
+
+    5378.7.4 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofnkuumanaail4 = {
+    name = gaavuvol
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    trait = lazy
+    trait = patient
+    trait = content
+
+    diplomacy = 4
+    martial = 8
+    stewardship = 2
+    intrigue = 7
+    learning = 6
+    prowess = 4
+
+    trait = education_martial_2
+
+    5300.7.8 = {
+        birth = yes
+    }
+
+    5385.10.9 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofnkuumanaail5 = {
+    name = talacal
+
+    dynasty = dynasty_nkuumanaail
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineofnkuumanaail3
+    mother = lineofnkuumanaail4
+
+    sexuality = heterosexual
+
+    trait = chaste
+    trait = vengeful
+    trait = fickle
+
+    diplomacy = 3
+    martial = 6
+    stewardship = 3
+    intrigue = 9
+    learning = 9
+    prowess = 6
+
+    trait = education_intrigue_3
+
+    5330.12.13 = {
+        birth = yes
+    }
+
+    5359.8.18 = {
+        add_spouse = lineofnkuumanaail6
+    }
+
+    5393.5.19 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofnkuumanaail6 = {
+    name = gumimal
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    trait = cynical
+    trait = sadistic
+    trait = brave
+
+    diplomacy = 5
+    martial = 3
+    stewardship = 3
+    intrigue = 10
+    learning = 4
+    prowess = 7
+
+    trait = education_intrigue_1
+
+    5328.7.6 = {
+        birth = yes
+    }
+
+    5395.7.21 = {
+        death = { death_reason = death_cancer }
+    }
+}
+
+lineofnkuumanaail7 = {
+    name = gamalu
+
+    dynasty = dynasty_nkuumanaail
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineofnkuumanaail5
+    mother = lineofnkuumanaail6
+
+    sexuality = heterosexual
+
+	trait = lazy
+
+    diplomacy = 3
+    martial = 4
+    stewardship = 3
+    intrigue = 3
+    learning = 4
+    prowess = 2
+
+    trait = education_martial_4
+
+	trait = bossy
+
+	disallow_random_traits = yes
+
+    5372.8.22 = {
+        birth = yes
+    }
+
+	5388.8.22 = {
+    	trait = forgiving
+    	trait = craven
+    }
+
+    5394.4.5 = {
+        add_spouse = lineofnkuumanaail8
+    }
+
+    5441.5.15 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofnkuumanaail8 = {
+    name = ndupambul
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    trait = content
+    trait = cynical
+    trait = callous
+
+    diplomacy = 1
+    martial = 7
+    stewardship = 5
+    intrigue = 6
+    learning = 5
+    prowess = 6
+
+    trait = education_martial_2
+
+    5375.7.26 = {
+        birth = yes
+    }
+
+    5464.9.8 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofnkuumanaail9 = {
+    name = jumamul
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineofnkuumanaail7
+    mother = lineofnkuumanaail8
+
+    sexuality = heterosexual
+
+    trait = brave
+    trait = shy
+    trait = stubborn
+
+    diplomacy = 6
+    martial = 6
+    stewardship = 5
+    intrigue = 5
+    learning = 4
+    prowess = 4
+
+    trait = education_diplomacy_2
+
+    5395.8.25 = {
+        birth = yes
+    }
+
+    5479.9.17 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofnkuumanaail10 = {
+    name = talacal
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineofnkuumanaail7
+    mother = lineofnkuumanaail8
+
+    sexuality = heterosexual
+
+    trait = forgiving
+    trait = zealous
+    trait = gregarious
+
+    diplomacy = 3
+    martial = 6
+    stewardship = 2
+    intrigue = 2
+    learning = 6
+    prowess = 7
+
+    trait = education_martial_3
+
+    5397.12.16 = {
+        birth = yes
+    }
+
+    5480.11.16 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofnkuumanaail11 = {
+    name = ndupajek
+
+    dynasty = dynasty_nkuumanaail
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineofnkuumanaail7
+    mother = lineofnkuumanaail8
+
+    sexuality = heterosexual
+
+    trait = brave
+    trait = calm
+    trait = stubborn
+
+    diplomacy = 6
+    martial = 3
+    stewardship = 5
+    intrigue = 6
+    learning = 4
+    prowess = 7
+
+    trait = education_diplomacy_3
+
+    5398.3.3 = {
+        birth = yes
+    }
+
+    5419.1.15 = {
+        add_spouse = lineofnkuumanaail12
+    }
+
+    5482.12.4 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofnkuumanaail12 = {
+    name = alugav
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    trait = impatient
+    trait = arrogant
+    trait = zealous
+
+    diplomacy = 2
+    martial = 5
+    stewardship = 4
+    intrigue = 4
+    learning = 5
+    prowess = 7
+
+    trait = education_martial_2
+
+    5399.10.5 = {
+        birth = yes
+    }
+
+    5479.11.20 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofnkuumanaail13 = {
+    name = luunip
+
+    dynasty = dynasty_nkuumanaail
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineofnkuumanaail3
+    mother = lineofnkuumanaail4
+
+    sexuality = heterosexual
+
+    trait = wrathful
+    trait = gregarious
+    trait = arrogant
+
+    diplomacy = 7
+    martial = 6
+    stewardship = 5
+    intrigue = 8
+    learning = 4
+    prowess = 4
+
+    trait = education_intrigue_2
+
+    5335.9.24 = {
+        birth = yes
+    }
+
+    5365.10.22 = {
+        add_spouse = lineofnkuumanaail14
+    }
+
+    5392.8.16 = {
+        death = { death_reason = death_torture  }
+    }
+}
+
+lineofnkuumanaail14 = {
+    name = talanal
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    trait = gluttonous
+    trait = forgiving
+    trait = lustful
+
+    diplomacy = 5
+    martial = 9
+    stewardship = 3
+    intrigue = 9
+    learning = 4
+    prowess = 6
+
+    trait = education_martial_2
+
+    5338.4.11 = {
+        birth = yes
+    }
+
+    5422.6.16 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofnkuumanaail15 = {
+    name = kinip
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineofnkuumanaail13
+    mother = lineofnkuumanaail14
+
+    sexuality = heterosexual
+
+    trait = just
+
+    diplomacy = 3
+    martial = 4
+    stewardship = 2
+    intrigue = 7
+    learning = 1
+    prowess = 5
+
+    trait = education_intrigue_4
+
+	trait = charming
+
+	disallow_random_traits = yes
+
+    5373.2.8 = {
+        birth = yes
+    }
+
+	5389.2.8 = {
+        trait = compassionate
+    	trait = lazy
+    }
+
+    5436.5.19 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofnkuumanaail16 = {
+    name = mamut
+
+    dynasty = dynasty_nkuumanaail
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineofnkuumanaail13
+    mother = lineofnkuumanaail14
+
+    sexuality = heterosexual
+
+    diplomacy = 3
+    martial = 4
+    stewardship = 4
+    intrigue = 6
+    learning = 5
+    prowess = 9
+
+    trait = education_intrigue_3
+
+	trait = pensive
+
+	disallow_random_traits = yes
+
+    5375.1.1 = {
+        birth = yes
+    }
+
+	5391.1.1 = {
+        trait = zealous
+    	trait = paranoid
+    	trait = lustful
+    }
+
+    5401.4.23 = {
+        add_spouse = lineofnkuumanaail17
+    }
+
+    5460.12.22 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofnkuumanaail17 = {
+    name = luumana
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    trait = wrathful
+    trait = zealous
+    trait = gregarious
+
+    diplomacy = 3
+    martial = 6
+    stewardship = 4
+    intrigue = 4
+    learning = 8
+    prowess = 5
+
+    trait = education_learning_1
+
+    5372.4.4 = {
+        birth = yes
+    }
+
+    5440.5.12 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofnkuumanaail18 = {
+    name = dukudul
+
+    dynasty = dynasty_nkuumanaail
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineofnkuumanaail16
+    mother = lineofnkuumanaail17
+
+    sexuality = heterosexual
+
+    trait = diligent
+    trait = greedy
+    trait = paranoid
+
+    diplomacy = 5
+    martial = 5
+    stewardship = 4
+    intrigue = 6
+    learning = 2
+    prowess = 3
+
+    trait = education_intrigue_4
+
+    5403.12.6 = {
+        birth = yes
+    }
+
+    5427.4.5 = {
+        add_spouse = lineofnkuumanaail19
+    }
+
+    5491.4.22 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofnkuumanaail19 = {
+    name = maluuv
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    trait = ambitious
+    trait = diligent
+    trait = forgiving
+
+    diplomacy = 3
+    martial = 7
+    stewardship = 4
+    intrigue = 2
+    learning = 5
+    prowess = 3
+
+    trait = education_martial_1
+
+    5406.9.5 = {
+        birth = yes
+    }
+
+    5480.9.15 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofnkuumanaail20 = {
+    name = ngenyak
+
+    dynasty = dynasty_nkuumanaail
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineofnkuumanaail16
+    mother = lineofnkuumanaail17
+
+    sexuality = heterosexual
+
+    trait = lustful
+    trait = impatient
+    trait = shy
+
+    diplomacy = 3
+    martial = 5
+    stewardship = 4
+    intrigue = 5
+    learning = 7
+    prowess = 9
+
+    trait = education_learning_3
+
+    5407.7.28 = {
+        birth = yes
+    }
+
+    5435.1.2 = {
+        add_spouse = lineofnkuumanaail21
+    }
+
+    5475.3.6 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofnkuumanaail21 = {
+    name = felopil
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    trait = forgiving
+    trait = patient
+    trait = gregarious
+
+    diplomacy = 1
+    martial = 4
+    stewardship = 3
+    intrigue = 2
+    learning = 1
+    prowess = 5
+
+    trait = education_martial_1
+
+    5407.9.11 = {
+        birth = yes
+    }
+
+    5469.3.20 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofnkuumanaail22 = {
+    name = kiuvak
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineofnkuumanaail16
+    mother = lineofnkuumanaail17
+
+    sexuality = heterosexual
+
+    trait = callous
+    trait = humble
+    trait = impatient
+
+    diplomacy = 6
+    martial = 6
+    stewardship = 5
+    intrigue = 3
+    learning = 6
+    prowess = 5
+
+    trait = education_diplomacy_4
+
+    5409.11.21 = {
+        birth = yes
+    }
+
+    5486.11.2 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -319662,6 +322155,834 @@ lineofrudimanailTEMP = {
 
     5441.2.24 = {
         death = { death_reason = death_natural_causes }
+    }
+}
+
+### Line of Magarozaril ###
+
+lineofmagarozaril1 = {
+    name = maavol
+
+    dynasty = dynasty_magarozaril
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    trait = patient
+    trait = paranoid
+    trait = deceitful
+
+    diplomacy = 3
+    martial = 3
+    stewardship = 6
+    intrigue = 2
+    learning = 3
+    prowess = 2
+
+    trait = education_stewardship_1
+
+    5187.7.26 = {
+        birth = yes
+    }
+
+    5215.12.19 = {
+        add_spouse = lineofmagarozaril2
+    }
+
+    5233.7.26 = {
+        death = { death_reason = death_mysterious  }
+    }
+}
+
+lineofmagarozaril2 = {
+    name = dukuvak
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    trait = arrogant
+    trait = deceitful
+    trait = just
+
+    diplomacy = 5
+    martial = 2
+    stewardship = 9
+    intrigue = 3
+    learning = 4
+    prowess = 5
+
+    trait = education_stewardship_4
+
+    5198.3.13 = {
+        birth = yes
+    }
+
+    5268.3.15 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmagarozaril3 = {
+    name = avol
+
+    dynasty = dynasty_magarozaril
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineofmagarozaril1
+    mother = lineofmagarozaril2
+
+    sexuality = heterosexual
+
+    trait = gluttonous
+    trait = fickle
+    trait = vengeful
+
+    diplomacy = 5
+    martial = 5
+    stewardship = 6
+    intrigue = 3
+    learning = 3
+    prowess = 4
+
+    trait = education_stewardship_1
+
+    5233.1.7 = {
+        birth = yes
+    }
+
+    5255.4.2 = {
+        add_spouse = lineofmagarozaril4
+    }
+
+    5315.6.24 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmagarozaril4 = {
+    name = likimak
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    trait = brave
+    trait = cynical
+    trait = just
+
+    diplomacy = 5
+    martial = 4
+    stewardship = 4
+    intrigue = 6
+    learning = 3
+    prowess = 9
+
+    trait = education_intrigue_2
+
+    5234.12.24 = {
+        birth = yes
+    }
+
+    5322.10.28 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmagarozaril5 = {
+    name = kingeny
+
+    dynasty = dynasty_magarozaril
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineofmagarozaril3
+    mother = lineofmagarozaril4
+
+    sexuality = heterosexual
+
+    trait = greedy
+    trait = arrogant
+    trait = craven
+
+    diplomacy = 2
+    martial = 7
+    stewardship = 4
+    intrigue = 4
+    learning = 1
+    prowess = 4
+
+    trait = education_martial_4
+
+    5267.11.22 = {
+        birth = yes
+    }
+
+    5294.2.18 = {
+        add_spouse = lineofmagarozaril6
+    }
+
+    5329.1.10 = {
+        death = { death_reason = death_smallpox }
+    }
+}
+
+lineofmagarozaril6 = {
+    name = uvakujek
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    trait = content
+    trait = honest
+    trait = fickle
+
+    diplomacy = 3
+    martial = 10
+    stewardship = 2
+    intrigue = 6
+    learning = 5
+    prowess = 4
+
+    trait = education_martial_4
+
+    5270.10.12 = {
+        birth = yes
+    }
+
+    5342.9.5 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmagarozaril7 = {
+    name = palikum
+
+    dynasty = dynasty_magarozaril
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineofmagarozaril5
+    mother = lineofmagarozaril6
+
+    sexuality = heterosexual
+
+    trait = patient
+    trait = wrathful
+    trait = zealous
+
+    diplomacy = 2
+    martial = 2
+    stewardship = 2
+    intrigue = 6
+    learning = 6
+    prowess = 1
+
+    trait = education_intrigue_2
+
+    5296.11.8 = {
+        birth = yes
+    }
+
+    5326.5.28 = {
+        add_spouse = lineofmagarozaril8
+    }
+
+    5374.8.27 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmagarozaril8 = {
+    name = gumimal
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    trait = gregarious
+    trait = greedy
+    trait = honest
+
+    diplomacy = 4
+    martial = 7
+    stewardship = 2
+    intrigue = 6
+    learning = 2
+    prowess = 5
+
+    trait = education_martial_1
+
+    5295.7.2 = {
+        birth = yes
+    }
+
+    5362.11.27 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmagarozaril9 = {
+    name = lumul
+    female = yes
+
+	dynasty = dynasty_magarozaril
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineofmagarozaril7
+    mother = lineofmagarozaril8
+
+    sexuality = heterosexual
+
+    trait = impatient
+    trait = ambitious
+    trait = vengeful
+
+    diplomacy = 4
+    martial = 9
+    stewardship = 10
+    intrigue = 7
+    learning = 8
+    prowess = 3
+
+    trait = education_stewardship_4
+
+    5326.9.1 = {
+        birth = yes
+    }
+
+    5413.5.26 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmagarozaril10 = {
+    name = kamul
+
+    dynasty = dynasty_magarozaril
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineofmagarozaril7
+    mother = lineofmagarozaril8
+
+    sexuality = heterosexual
+
+    trait = vengeful
+    trait = fickle
+    trait = just
+
+    diplomacy = 4
+    martial = 3
+    stewardship = 5
+    intrigue = 6
+    learning = 5
+    prowess = 4
+
+    trait = education_intrigue_4
+
+    5327.8.19 = {
+        birth = yes
+    }
+
+    5350.11.25 = {
+        add_spouse = lineofmagarozaril11
+    }
+
+    5394.4.28 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmagarozaril11 = {
+    name = gumigam
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    trait = calm
+    trait = arrogant
+    trait = content
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 4
+    intrigue = 2
+    learning = 4
+    prowess = 6
+
+    trait = education_diplomacy_3
+
+    5327.12.7 = {
+        birth = yes
+    }
+
+    5411.11.21 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmagarozaril12 = {
+    name = gik
+
+    dynasty = dynasty_magarozaril
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineofmagarozaril10
+    mother = lineofmagarozaril11
+
+    sexuality = heterosexual
+
+    trait = gluttonous
+    trait = fickle
+    trait = content
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 1
+    intrigue = 3
+    learning = 8
+    prowess = 5
+
+    trait = education_learning_4
+
+    5355.10.15 = {
+        birth = yes
+    }
+
+    5379.6.17 = {
+        add_spouse = lineofmagarozaril13
+    }
+
+    5438.4.17 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmagarozaril13 = {
+    name = likum
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    trait = paranoid
+    trait = lazy
+    trait = deceitful
+
+    diplomacy = 2
+    martial = 7
+    stewardship = 4
+    intrigue = 6
+    learning = 6
+    prowess = 6
+
+    trait = education_martial_4
+
+    5353.7.6 = {
+        birth = yes
+    }
+
+    5418.8.24 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmagarozaril14 = {
+    name = genace
+
+    dynasty = dynasty_magarozaril
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineofmagarozaril12
+    mother = lineofmagarozaril13
+
+    sexuality = heterosexual
+
+    trait = craven
+    trait = content
+    trait = gregarious
+
+    diplomacy = 2
+    martial = 8
+    stewardship = 3
+    intrigue = 4
+    learning = 3
+    prowess = 6
+
+    trait = education_martial_3
+
+    5391.8.1 = {
+        birth = yes
+    }
+
+    5411.5.21 = {
+        add_spouse = lineofmagarozaril15
+    }
+
+    5460.9.13 = {
+        death = { death_reason = death_piteously_cut_down }
+    }
+}
+
+lineofmagarozaril15 = {
+    name = aluduk
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    trait = impatient
+    trait = lustful
+    trait = callous
+
+    diplomacy = 3
+    martial = 6
+    stewardship = 4
+    intrigue = 3
+    learning = 6
+    prowess = 6
+
+    trait = education_martial_3
+
+    5392.9.20 = {
+        birth = yes
+    }
+
+    5479.10.10 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmagarozaril16 = {
+    name = mbulacal
+
+    dynasty = dynasty_magarozaril
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineofmagarozaril7
+    mother = lineofmagarozaril8
+
+    sexuality = heterosexual
+
+    trait = compassionate
+    trait = patient
+    trait = humble
+
+    diplomacy = 6
+    martial = 6
+    stewardship = 6
+    intrigue = 6
+    learning = 2
+    prowess = 7
+
+    trait = education_diplomacy_3
+
+    5328.2.15 = {
+        birth = yes
+    }
+
+    5358.5.6 = {
+        add_spouse = lineofmagarozaril17
+    }
+
+    5403.1.11 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmagarozaril17 = {
+    name = gavijek
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = asexual
+
+    trait = sadistic
+    trait = craven
+    trait = zealous
+
+    diplomacy = 7
+    martial = 8
+    stewardship = 4
+    intrigue = 7
+    learning = 8
+    prowess = 8
+
+    trait = education_martial_2
+
+    5329.6.19 = {
+        birth = yes
+    }
+
+    5400.1.7 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmagarozaril18 = {
+    name = gumivat
+
+    dynasty = dynasty_magarozaril
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineofmagarozaril16
+    mother = lineofmagarozaril17
+
+    sexuality = heterosexual
+
+    trait = cynical
+    trait = arrogant
+    trait = gregarious
+
+    diplomacy = 4
+    martial = 6
+    stewardship = 5
+    intrigue = 8
+    learning = 3
+    prowess = 7
+
+    trait = education_intrigue_4
+
+    5361.12.16 = {
+        birth = yes
+    }
+
+    5387.6.10 = {
+        add_spouse = lineofmagarozaril19
+    }
+
+    5441.10.10 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmagarozaril19 = {
+    name = manaakum
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    trait = cynical
+    trait = humble
+    trait = gregarious
+
+    diplomacy = 6
+    martial = 3
+    stewardship = 5
+    intrigue = 1
+    learning = 5
+    prowess = 6
+
+    trait = education_diplomacy_4
+
+    5360.8.2 = {
+        birth = yes
+    }
+
+    5428.4.20 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmagarozaril20 = {
+    name = agen
+
+    dynasty = dynasty_magarozaril
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineofmagarozaril18
+    mother = lineofmagarozaril19
+
+    sexuality = heterosexual
+
+    trait = wrathful
+    trait = compassionate
+    trait = ambitious
+
+    diplomacy = 3
+    martial = 4
+    stewardship = 3
+    intrigue = 4
+    learning = 7
+    prowess = 5
+
+    trait = education_learning_2
+
+    5392.11.23 = {
+        birth = yes
+    }
+
+    5413.6.19 = {
+        add_spouse = lineofmagarozaril21
+    }
+
+    5460.7.25 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmagarozaril21 = {
+    name = genajek
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    trait = content
+    trait = stubborn
+    trait = chaste
+
+    diplomacy = 6
+    martial = 5
+    stewardship = 4
+    intrigue = 6
+    learning = 4
+    prowess = 4
+
+    trait = education_diplomacy_3
+
+    5394.5.6 = {
+        birth = yes
+    }
+
+    5454.11.2 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmagarozaril22 = {
+    name = majojokum
+    female = yes
+
+	dynasty = dynasty_magarozaril
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineofmagarozaril18
+    mother = lineofmagarozaril19
+
+    sexuality = heterosexual
+
+    trait = honest
+    trait = craven
+    trait = lustful
+
+    diplomacy = 6
+    martial = 7
+    stewardship = 2
+    intrigue = 8
+    learning = 7
+    prowess = 2
+
+    trait = education_intrigue_3
+
+    5397.3.7 = {
+        birth = yes
+    }
+
+    5463.1.4 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmagarozaril23 = {
+    name = alugav
+    female = yes
+
+	dynasty = dynasty_magarozaril
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineofmagarozaril18
+    mother = lineofmagarozaril19
+
+    sexuality = heterosexual
+
+    trait = cynical
+    trait = vengeful
+    trait = just
+
+    diplomacy = 7
+    martial = 4
+    stewardship = 2
+    intrigue = 7
+    learning = 2
+    prowess = 6
+
+    trait = education_diplomacy_2
+
+    5398.7.20 = {
+        birth = yes
+    }
+
+    5481.9.15 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmagarozaril24 = {
+    name = mapira
+
+    dynasty = dynasty_magarozaril
+    religion = faith_amav
+    culture = inkamakil
+
+    father = lineofmagarozaril14
+    mother = lineofmagarozaril15
+
+    sexuality = heterosexual
+
+    trait = brave
+    trait = ambitious
+    trait = sadistic
+
+    diplomacy = 2
+    martial = 5
+    stewardship = 3
+    intrigue = 4
+    learning = 3
+    prowess = 6
+
+    trait = education_intrigue_3
+
+    5421.9.10 = {
+        birth = yes
+    }
+
+    5483.8.3 = {
+        death = { death_reason = death_battle }
     }
 }
 
