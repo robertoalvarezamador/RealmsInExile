@@ -4650,11 +4650,9 @@ seregul.0417 = { # A new Prince of Pél, probably a placeholder event until we c
 		ordered_courtier = {
 			limit = {
                 any_close_family_member = { is_landed = no }
-                culture = { 
-					OR = {
-						this = culture:kharadunaim
-						any_parent_culture_or_above = culture:kharadunaim 
-					}
+				OR = {
+					this = culture:kharadunaim
+					any_parent_culture_or_above = { this = culture:kharadunaim }
 				}
                 is_male = yes
 			}
