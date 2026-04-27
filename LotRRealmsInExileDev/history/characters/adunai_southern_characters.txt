@@ -32342,6 +32342,7 @@ lineofinzilloni16 = {
 }
 lineofinzilloni17 = {
 	name = U_U_ri_i_zi_i_r
+	
 	dynasty_house = house_kastaphel
 	religion = faith_thani_hazad
 	culture = kharadunaim
@@ -32349,11 +32350,52 @@ lineofinzilloni17 = {
 	father = lineofinzilloni16
 	
     trait = blood_of_numenor_5
+	trait = calm
+	trait = deceitful
+	trait = cynical
+	trait = education_intrigue_3
 	
-	5262.1.1 = {
+	diplomacy = 8
+	martial = 7
+	stewardship = 6
+	intrigue = 9
+	learning = 5
+	prowess = 4 
+	
+	5262.2.22 = {
 		birth = yes
 	}
-	5425.1.1 = {
+	5425.4.14 = {
+		death = { death_reason = death_natural_causes }
+	}
+}
+lineofinzilloni17sister = {
+	name = U_U_ri_i_phe_e_l
+	female = yes
+	
+	dynasty_house = house_kastaphel
+	religion = faith_thani_hazad
+	culture = kharadunaim
+	
+	father = lineofinzilloni16
+	
+    trait = blood_of_numenor_5
+	trait = calm
+	trait = deceitful
+	trait = cynical
+	trait = education_intrigue_3
+	
+	diplomacy = 8
+	martial = 7
+	stewardship = 6
+	intrigue = 9
+	learning = 5
+	prowess = 4 
+	
+	5249.5.2 = {
+		birth = yes
+	}
+	5425.4.7 = {
 		death = { death_reason = death_natural_causes }
 	}
 }
@@ -38702,6 +38744,9 @@ lineofadunazir58 = {
 	5199.1.2 = {
 		birth = yes
 	}
+	5230.3.4 = {
+		add_spouse = lineofgimilthani20sister
+	}
 	5346.1.1 = {
 		death = { death_reason = death_natural_causes }
 	}
@@ -38709,17 +38754,34 @@ lineofadunazir58 = {
 
 lineofadunazir59 = {
 	name = Inziladu_u_n
+	
 	dynasty = dynasty_adunazirid
 	religion = faith_thani_hazad
 	culture = kharadunaim
 
     father = lineofadunazir58
+	mother = lineofgimilthani20sister
 
     trait = blood_of_numenor_4
+	trait = ambitious
+	trait = stubborn
+	trait = gregarious
+	trait = education_martial_2
+	
+	diplomacy = 3
+	martial = 8
+	stewardship = 6
+	intrigue = 5
+	learning = 4
+	prowess = 7
 	
 	5239.1.2 = {
 		birth = yes
 	}
+	5274.7.14 = {
+		add_spouse = lineofinzilloni17sister
+	}
+
 	5388.1.1 = {
 		death = { death_reason = death_natural_causes }
 	}
@@ -38732,11 +38794,19 @@ lineofadunazir60 = {
 	culture = kharadunaim
 
     father = lineofadunazir59
+	mother = lineofinzilloni17sister
 
     trait = blood_of_numenor_4
+	trait = eccentric
+	trait = calm
+	trait = honest
+	trait = education_learning_4
 	
 	5277.1.2 = {
 		birth = yes
+	}
+	5306.3.12 = {
+		add_spouse = lineazariroth21sister
 	}
 	5423.1.1 = {
 		death = { death_reason = death_natural_causes }
@@ -38745,16 +38815,32 @@ lineofadunazir60 = {
 
 lineofadunazir61 = {
 	name = Izindabe_e_n
+	
 	dynasty = dynasty_adunazirid
 	religion = faith_thani_hazad
 	culture = kharadunaim
 
     father = lineofadunazir60
+	mother = lineazariroth21sister
 
     trait = blood_of_numenor_4
+	trait = wrathful
+	trait = zealous
+	trait = honest
+	trait = education_martial_2
+	
+	diplomacy = 1
+	martial = 8
+	stewardship = 6
+	intrigue = 3
+	learning = 5
+	prowess = 12
 	
 	5307.1.2 = {
 		birth = yes
+	}
+	5338.3.8 = {
+		add_spouse = lineofkrassabarohin31sister
 	}
 	5456.1.1 = {
 		death = { death_reason = death_natural_causes }
@@ -38768,25 +38854,42 @@ lineofadunazir62 = {
 	culture = kharadunaim
 
     father = lineofadunazir61
+	mother = lineofkrassabarohin31sister
 
     trait = blood_of_numenor_4
+	trait = gregarious
+	trait = compassionate
+	trait = honest
+	trait = education_diplomacy_4
+	trait = lifestyle_blademaster
+	
+	diplomacy = 7
+	martial = 7
+	stewardship = 3
+	intrigue = 3 
+	learning = 6 
+	prowess = 12
 	
 	5339.1.2 = {
 		birth = yes
+	}
+	5370.5.2 = {
+		add_spouse = linegimilurush36sister
 	}
 	5489.1.1 = {
 		death = { death_reason = death_natural_causes }
 	}
 }
 
-
 lineofadunazir63 = {
 	name = Gimilzagar
+	
 	dynasty = dynasty_adunazirid
 	religion = faith_thani_hazad
 	culture = kharadunaim
 
     father = lineofadunazir62
+	mother = linegimilurush36sister
 
     trait = blood_of_numenor_4
 	
@@ -44679,6 +44782,37 @@ lineazariroth21 = {
 		death = { death_reason = death_natural_causes }
 	}
 }
+lineazariroth21sister = {
+	name = Ga_a_lare_e_th
+	female = yes 
+	
+	dynasty_house = house_dairukhorazar
+	religion = faith_thani_hazad
+	culture = kharadunaim
+	
+	father = lineazariroth20
+	
+    trait = blood_of_numenor_5
+	trait = trusting
+	trait = compassionate
+	trait = shy
+	trait = education_learning_4
+	trait = intellect_good_2
+	
+	diplomacy = 2
+	martial = 2
+	stewardship = 8
+	intrigue = 7
+	learning = 11
+	prowess = 4
+	
+	5290.6.9 = {
+		birth = yes
+	}
+	5455.5.15 = {
+		death = { death_reason = death_natural_causes }
+	}
+}
 lineazariroth22 = {
 	name = Murartadur
 	dynasty_house = house_cadetrotharana
@@ -46543,6 +46677,25 @@ lineofgimilthani20 = {
 		death = { death_reason = death_natural_causes }
 	}
 }
+lineofgimilthani20sister = {
+	name = Ni_i_llu_u_phe_e_l
+	female = yes 
+	
+	dynasty = dynasty_erimrazor
+	religion = faith_thani_hazad
+	culture = kharadunaim
+	
+	father = lineofgimilthani19
+	
+    trait = blood_of_numenor_5
+	
+	5211.11.11 = {
+		birth = yes
+	}
+	5376.2.22 = {
+		death = { death_reason = death_natural_causes }
+	}
+}
 lineofgimilthani21 = {
 	name = Pharazba_a_r
 	dynasty = dynasty_erimrazor
@@ -46557,6 +46710,38 @@ lineofgimilthani21 = {
 		birth = yes
 	}
 	5470.1.1 = {
+		death = { death_reason = death_natural_causes }
+	}
+}
+lineofgimilthani21sister = {
+	name = Azruphe_e_l
+	female = yes
+	
+	dynasty = dynasty_erimrazor
+	religion = faith_thani_hazad
+	culture = kharadunaim
+	
+	father = lineofgimilthani20
+	
+    trait = blood_of_numenor_5
+	trait = lustful
+	trait = honest
+	trait = gregarious
+	trait = education_stewardship_3
+	trait = lifestyle_reveler
+	trait = physique_good_1
+	
+	diplomacy = 7
+	martial = 2 
+	stewardship = 9
+	intrigue = 7
+	learning = 3
+	prowess = 1
+	
+	5321.4.15 = {
+		birth = yes
+	}
+	5490.8.8 = {
 		death = { death_reason = death_natural_causes }
 	}
 }
@@ -51513,6 +51698,43 @@ lineofkrassabarohin31 = {
     }
 }
 
+lineofkrassabarohin31sister = {
+    name = Adu_u_naphe_e_l
+	female = yes
+
+    dynasty = dynasty_krassabarohin
+    religion = faith_thani_hazad
+    culture = kharadunaim
+
+    father = lineofkrassabarohin29
+    mother = lineofkrassabarohin30
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_4
+
+    trait = just
+    trait = honest
+    trait = brave
+
+    diplomacy = 7
+    martial = 1
+    stewardship = 9
+    intrigue = 6
+    learning = 6
+    prowess = 2
+
+    trait = education_stewardship_4
+
+    5238.6.22 = {
+        birth = yes
+    }
+
+    5400.11.19 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
 lineofkrassabarohin32 = {
     name = Amme_e_th
     female = yes
@@ -54640,6 +54862,42 @@ lineofagathohin3 = { # He tries to arrest the native council after they veto his
     }
 
     5423.1.3 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+lineofagathohin3sister = {
+    name = Lo_o_minzil
+	female = yes
+
+    dynasty = dynasty_agathohin
+    religion = faith_thani_hazad
+    culture = kharadunaim
+
+    father = lineofagathohin2b
+    mother = lineofagathohin2bwife
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_4
+
+    trait = just
+    trait = honest
+    trait = calm
+
+    diplomacy = 5
+    martial = 4
+    stewardship = 6
+    intrigue = 5
+    learning = 7
+    prowess = 2
+
+    trait = education_learning_3
+
+    5262.2.16 = {
+        birth = yes
+    }
+
+    5444.4.3 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -61297,24 +61555,77 @@ linealsariastwo8 = {
 	5215.8.29 = {
 		birth = yes
 	}
+	5306.4.3 = {
+		add_spouse = lineofagathohin3sister
+	}
 	5362.6.3 = {
 		death = { death_reason = death_natural_causes }
 	}
 }
-linealsariastwo9 = {
+linealsariastwo9 = { # RoA ruler
 	name = Ta_a_rykmaga_a_n
+	
 	dynasty = dynasty_alsariastwo
 	religion = faith_thani_hazad
 	culture = kharadunaim
 	
 	father = linealsariastwo8
+	mother = lineofagathohin3sister
 	
     trait = blood_of_numenor_4
+	trait = gregarious
+	trait = content
+	trait = calm
+	trait = education_diplomacy_4
+	trait = lifestyle_mariner
+	
+	diplomacy = 10
+	martial = 7
+	stewardship = 7
+	intrigue = 2
+	learning = 4
+	prowess = 8
 	
 	5308.9.7 = {
 		birth = yes
 	}
+	5369.6.19 = {
+		add_spouse = lineofgimilthani21sister
+	}
 	5453.4.26 = {
+		death = { death_reason = death_natural_causes }
+	}
+}
+linealsariastwo9sister = { # RoA vassal of her brother
+	name = Tamraphe_e_l
+	female = yes
+	
+	dynasty = dynasty_alsariastwo
+	religion = faith_thani_hazad
+	culture = kharadunaim
+	
+	father = linealsariastwo8
+	mother = lineofagathohin3sister
+	
+    trait = blood_of_numenor_4
+	trait = gregarious
+	trait = compassionate
+	trait = just
+	trait = education_stewardship_3
+	trait = lifestyle_gardener
+	
+	diplomacy = 7
+	martial = 3
+	stewardship = 9
+	intrigue = 6
+	learning = 4
+	prowess = 2
+	
+	5333.3.7 = {
+		birth = yes
+	}
+
+	5488.8.28 = {
 		death = { death_reason = death_natural_causes }
 	}
 }
@@ -61325,12 +61636,27 @@ linealsariastwo10 = {
 	culture = kharadunaim
 	
 	father = linealsariastwo9
+	mother = lineofgimilthani21sister
 	
     trait = blood_of_numenor_4
+	trait = content
+	trait = calm
+	trait = honest
+	trait = education_stewardship_4
+	
+	diplomacy = 6
+	martial = 5 
+	stewardship = 9
+	learning = 7
+	intrigue = 5 
+	prowess = 6
 	
 	5346.12.11 = {
 		birth = yes
 	}
+	# 5400.4.1 = {
+		# add_spouse = ???
+	# }
 	5488.2.23 = {
 		death = { death_reason = death_natural_causes }
 	}
@@ -61345,7 +61671,7 @@ linealsariastwo11 = {
 	
     trait = blood_of_numenor_4
 	
-	5376.7.30 = {
+	5385.7.30 = {
 		birth = yes
 	}
 	5517.4.8 = {
@@ -70889,6 +71215,36 @@ linegimilurush36 = {
 		birth = yes
 	}
 	5481.5.27 = {
+		death = { death_reason = death_natural_causes }
+	}
+}
+linegimilurush36sister = {
+	name = Izinduphe_e_l
+	female = yes
+	
+	dynasty_house = house_gimilurushonecadet
+	religion = faith_thani_hazad
+	culture = kharadunaim
+
+	father = linegimilurush35
+	
+	trait = blood_of_numenor_2
+	trait = compassionate
+	trait = just
+	trait = shy
+	trait = education_stewardship_3
+	
+	diplomacy = 3
+	martial = 2 
+	stewardship = 9 
+	intrigue = 5 
+	learning = 8
+	prowess = 4
+	
+	5347.11.29 = {
+		birth = yes
+	}
+	5487.7.27 = {
 		death = { death_reason = death_natural_causes }
 	}
 }
