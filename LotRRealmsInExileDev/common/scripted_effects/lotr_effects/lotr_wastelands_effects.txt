@@ -1361,10 +1361,9 @@ lotr_WAC_create_settings_story_cycle = {
 				any_owned_story = { story_type = story_cycle_automated_colonisation_settings }
 			}
 		}
-		create_story = story_cycle_automated_colonisation_settings
-		random_owned_story = {
-			limit = { story_type = story_cycle_automated_colonisation_settings }
-			save_scope_as = story_as_var
+		create_story = {
+			type = story_cycle_automated_colonisation_settings
+			save_temporary_scope_as = story_as_var
 		}
 		set_variable = {
 			name = WAC_setttings
@@ -1375,7 +1374,7 @@ lotr_WAC_create_settings_story_cycle = {
 		limit = { any_owned_story = { story_type = story_cycle_automated_colonisation_settings } }
 		random_owned_story = {
 			limit = { story_type = story_cycle_automated_colonisation_settings }
-			save_scope_as = story_as_var
+			save_temporary_scope_as = story_as_var
 		}
 		set_variable = {
 			name = WAC_setttings
@@ -1386,20 +1385,23 @@ lotr_WAC_create_settings_story_cycle = {
 
 lotr_WAC_adjust_settings_effect = {
 	if = {
-		limit = {
-			NOT = {
-				var:WAC_setttings = {
-					has_variable = $VAR$
+		limit = { has_variable = WAC_setttings }
+		if = {
+			limit = {
+				NOT = {
+					var:WAC_setttings = {
+						has_variable = $VAR$
+					}
 				}
 			}
+			var:WAC_setttings = {
+				set_variable = $VAR$
+			}
 		}
-		var:WAC_setttings = {
-			set_variable = $VAR$
-		}
-	}
-	else = {
-		var:WAC_setttings = {
-			remove_variable = $VAR$
+		else = {
+			var:WAC_setttings = {
+				remove_variable = $VAR$
+			}
 		}
 	}
 }
