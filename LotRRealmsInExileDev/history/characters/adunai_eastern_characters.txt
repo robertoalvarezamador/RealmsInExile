@@ -73,7 +73,7 @@ linelordadmiral1wife = {
 }
 
 
-linelordadmiralroa1 = { # Bâr ’nAphana, his reign has been very very long, and one of peace and serenity, no crisis seems to stay for long under his wisened eyes "I have lived a long and gracious life, one of loss and love and of peace, but now in the sunset days of my life, I know, that if die tomorow I shall die gladdened." 
+lineofanarike1 = { # Bâr ’nAphana, his reign has been very very long, and one of peace and serenity, no crisis seems to stay for long under his wisened eyes "I have lived a long and gracious life, one of loss and love and of peace, but now in the sunset days of my life, I know, that if die tomorow I shall die gladdened." 
 	name = Abrazimi_i_r
 	dna = abrazimir_dna
 
@@ -109,16 +109,16 @@ linelordadmiralroa1 = { # Bâr ’nAphana, his reign has been very very long, an
         }
 	}
 	5301.7.1 = {
-		add_spouse = linelordadmiralroa1wife
+		add_spouse = lineofanarike1wife
 	}
 	5340.1.1 = {
-		add_spouse = linelordadmiralroa1wife1
+		add_spouse = lineofanarike1wife1
 	}
 	5382.7.24 = { 
 		death = { death_reason = death_natural_causes }	
 	}			
 }
-linelordadmiralroa1wife = {
+lineofanarike1wife = {
 	name = Imrabe_e_			
 	female = yes	
 
@@ -137,16 +137,17 @@ linelordadmiralroa1wife = {
 	trait = honest
 	trait = compassionate
 	trait = education_stewardship_2
+	trait = blood_of_numenor_1
 
 	5280.10.18 = { 
 		birth = yes
 	}
-	5316.1.1 = {
+	5326.5.3 = {
 		death = { death_reason = death_childbirth }	
 	}			
 }
 
-linelordadmiralroa1wife1 = {
+lineofanarike1wife1 = {
 	name = Inzilbel			
 	female = yes	
 
@@ -164,24 +165,25 @@ linelordadmiralroa1wife1 = {
 	trait = impatient
 	trait = brave
 	trait = zealous
+	trait = blood_of_numenor_1
 
 	trait = education_martial_4
 	trait = physqiue_good_2
 	
-	5310.10.18 = { 
+	5322.10.18 = { 
 		birth = yes
 	}
-	5370.7.4 = { 
+	5420.7.4 = { 
 		death = { death_reason = death_natural_causes }	
 	}			
 }
 
-linelordadmiralroa2 = { #Pro-Codyan traditionalist son anarike heritage "We preserve the ways of the fathers"
+lineofanarike2 = { #Pro-Codyan traditionalist son anarike heritage "We preserve the ways of the fathers"
 	name = Isilitho_o_r
 	dynasty = dynasty_balukhorin
 
-	father = linelordadmiralroa1
-	mother = linelordadmiralroa1wife1
+	father = lineofanarike1
+	mother = lineofanarike1wife1
 
 	religion = faith_iarandel	
 	culture = anarikean
@@ -214,12 +216,12 @@ linelordadmiralroa2 = { #Pro-Codyan traditionalist son anarike heritage "We pres
 	}			
 }
 
-linelordadmiralroa3 = { # Pro-Khyan Reformist son anarike future "We must not let the past dictate our future!"
+lineofanarike3 = { # Pro-Khyan Reformist son anarike future "We must not let the past dictate our future!"
 	name = Azadmard
 	dynasty = dynasty_balukhorin
 
-	father = linelordadmiralroa1
-	mother = linelordadmiralroa1wife1
+	father = lineofanarike1
+	mother = lineofanarike1wife1
 
 	religion = faith_arienism	
 	culture = anarikean
@@ -245,7 +247,9 @@ linelordadmiralroa3 = { # Pro-Khyan Reformist son anarike future "We must not le
 	5352.2.29 = { 
 		birth = yes
 	}
-
+	5403.1.5 = { 
+		religion = faith_iarandel # converted due to pressure from the lords
+	}
 	5440.8.11 = { 
 		death = { death_reason = death_natural_causes }	
 	}			
