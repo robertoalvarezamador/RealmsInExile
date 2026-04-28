@@ -247,11 +247,12 @@ suitable_shieldmaiden_gaoler_trigger = {
 # Interaction Triggers
 
 basic_can_have_trial_by_combat_trigger = {
-	always = yes # LotR
-#	OR = {
-#		culture_group = culture_group:north_germanic_group
-#		culture = culture:norman
-#	}
+	OR = {
+		# culture_group = culture_group:north_germanic_group
+		# culture = culture:norman
+		#LotR
+		culture = { has_cultural_parameter = has_access_to_trials_by_combat }
+	}
 }
 
 can_have_trial_by_combat_trigger = {
