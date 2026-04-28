@@ -1397,6 +1397,26 @@ types LotRWindowCountyViewTypes
 			}
 		}
 	}
+
+	type LotROpenAutomatedColonisationWindow = widget {
+		size = { 30 30 }
+		visible = "[HoldingView.HasHolder]"
+		parentanchor = left
+		button_standard = {
+			size = { 30 30 }
+			parentanchor = center
+
+			onclick = "[OpenGameViewData( 'title_view_window', HoldingView.GetCountyTitle.GetDeJureLiegeOfTier('duchy').Self )]"
+			tooltip = "WASTELANDS_AUTOMATION_OPEN_DUCHY_WINDOW"
+			using = tooltip_sw
+
+			button_army_automation = {
+				parentanchor = center
+				alwaystransparent = yes
+				size = { 28 28 }
+			}
+		}
+	}
 }
 
 types LotRHudTypes
