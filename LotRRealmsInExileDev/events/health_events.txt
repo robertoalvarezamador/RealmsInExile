@@ -12399,6 +12399,11 @@ health.7000 = {
 			#LotR
 			is_elf = yes
 			cannot_be_killed = yes
+			lotr_canon_safe_from_harm_trigger = yes
+			AND = { #Dwarves only suffer from physical aging very late in life
+				is_dwarf = yes
+				health_age_equivalent < 65
+			}
 		}
 		OR = {
 			# age >= 45
@@ -12628,6 +12633,11 @@ health.7200 = {
 			#LotR
 			is_elf = yes
 			cannot_be_killed = yes
+			lotr_canon_safe_from_harm_trigger = yes
+			AND = { #Dwarves can only suffer from mental withering relatively late
+				is_dwarf = yes
+				health_age_equivalent < 50 
+			}
 		}
 		OR = {
 			# age >= 50
@@ -12863,6 +12873,11 @@ health.7300 = {
 			#LotR
 			is_elf = yes
 			cannot_be_killed = yes
+			lotr_canon_safe_from_harm_trigger = yes
+			AND = { #Dwarves only suffer from physical aging very late in life
+				is_dwarf = yes
+				health_age_equivalent < 65
+			}
 		}
 	}
 
@@ -13006,6 +13021,11 @@ health.7400 = {
 			#LotR
 			is_elf = yes
 			cannot_be_killed = yes
+			lotr_canon_safe_from_harm_trigger = yes
+			AND = { #Dwarves only suffer from physical aging very late in life
+				is_dwarf = yes
+				health_age_equivalent < 65
+			}
 		}
 		OR = {
 			# age >= 45
@@ -13223,6 +13243,11 @@ health.7500 = {
 			#LotR
 			is_elf = yes
 			cannot_be_killed = yes
+			lotr_canon_safe_from_harm_trigger = yes
+			AND = { #Dwarves only suffer from physical aging very late in life
+				is_dwarf = yes
+				health_age_equivalent < 65
+			}
 		}
 	}
 

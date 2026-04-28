@@ -195,14 +195,33 @@ initiate_consolamentum_decision = {
 		OR = {
 			custom_tooltip = { #LOTR
 				text = age_equivalent_advanced_eighty
-				health_age_equivalent >= 80
+				age >= total_life_expectancy
 			}
 			custom_description = {
 				text = decision_consolamentum_health
 				health <= 1
 			}
 			has_trait = incapable
-			has_trait = infirm
+			has_trait_xp = {
+				trait = infirm
+				value >= 25
+			}
+			has_trait_xp = {
+				trait = withering_mind
+				value >= 25
+			}
+			has_trait_xp = {
+				trait = clouded_eyes
+				value >= 25
+			}
+			has_trait_xp = {
+				trait = faltering_heart
+				value >= 25
+			}
+			has_trait_xp = {
+				trait = fragile_bones
+				value >= 25
+			}
 		}
 	}
 	
