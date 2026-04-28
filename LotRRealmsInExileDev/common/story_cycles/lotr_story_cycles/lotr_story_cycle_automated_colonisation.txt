@@ -543,6 +543,7 @@
 	
 	effect_group = { #Upgrade into proper holding + hand-out to vassal/ruler- WIP
 		years = 5
+		# months = 1
 		trigger = {
 			trigger_if = {
 				limit = { 
@@ -563,7 +564,14 @@
 			trigger_if = { limit = { story_owner = { save_temporary_scope_as = actor } } }
 			story_owner = {
 				gold >= lotr_WAC_gold_limit_value
-				gold >= feudalize_tribal_holding_interaction_cost
+				trigger_if = {
+					limit = { is_elf = yes }
+					gold >= settle_settlement_holding_interaction_cost
+					piety >= settle_settlement_holding_interaction_cost
+				}
+				trigger_else = {
+					gold >= feudalize_tribal_holding_interaction_cost
+				}
 			}
 			
 			trigger_if = {
@@ -663,7 +671,11 @@
 				else_if = {
 					limit = {
 						story_owner = {
-							government_has_flag = government_is_tribal
+							OR = {
+								government_has_flag = government_is_tribal
+								government_has_flag = government_is_wanua
+								government_has_flag = government_is_orcish
+							}
 							any_owned_story = {
 								story_type = story_cycle_automated_colonisation_settings
 								has_variable = lotr_WAC_holding_tribe_settings
@@ -685,6 +697,7 @@
 								government_has_flag = government_is_orcish
 								government_has_flag = government_is_clan
 								government_has_flag = government_is_celestial
+								government_has_flag = government_is_administrative
 							}
 						}
 					}
@@ -702,7 +715,10 @@
 						}
 					}
 					scope:target.title_province = { set_holding_type = elven_holding }
-					story_owner = { remove_short_term_gold = feudalize_tribal_holding_interaction_cost }
+					story_owner = {
+						remove_short_term_gold = settle_settlement_holding_interaction_cost
+						add_prestige = settle_settlement_holding_interaction_cost.neg
+					}
 				}
 				else_if = {
 					limit = {
@@ -845,13 +861,13 @@
 								}
 							}
 							resolve_title_and_vassal_change = scope:change
-								
+							scope:vassal_ruler = { save_scope_as = generated_ruler }
 							story_owner = {
 								send_interface_message = {
 									type = send_interface_message_good
 									title = INTERFACE_TOAST_COUNTY_HANDED_OUT
 									left_icon = scope:target
-									right_icon = scope:vassal_ruler
+									right_icon = scope:generated_ruler
 									show_as_tooltip = {
 										create_title_and_vassal_change = {
 											type = granted
@@ -860,7 +876,7 @@
 										}
 										scope:target = {
 											change_title_holder = {
-												holder = scope:vassal_ruler
+												holder = scope:generated_ruler
 												change = scope:change
 												take_baronies = yes
 											}
