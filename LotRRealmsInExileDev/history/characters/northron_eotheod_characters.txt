@@ -434,6 +434,10 @@ lineofeorl11 = { # Helm Hammerhand
         #        value = 100
         #    }
         #}
+		random_owned_story = {
+			limit = { story_type = story_cycle_martial_lifestyle_warhorse }
+			assign_horse_gender_effect = { GENDER = male }
+		}
 	}
 	6767.1.31 = {
         effect = {
@@ -569,6 +573,10 @@ lineofeorl14 = {
 		give_nickname = nick_warrior_poet
 		effect = {
 			add_character_flag = had_nickname_event
+		}
+		random_owned_story = {
+			limit = { story_type = story_cycle_martial_lifestyle_warhorse }
+			assign_horse_gender_effect = { GENDER = female }
 		}
 	}
 	6792.1.2 = {
@@ -1062,11 +1070,6 @@ lineofeorl28 = { # Théoden Thengling
 			add_character_flag = theoden_king
 			learn_language = language_westron
 			learn_language = language_sindarin
-			start_warhorse_story_cycle_effect = yes
-			random_owned_story = {
-				limit = { story_type = story_cycle_martial_lifestyle_warhorse }
-				assign_horse_gender_effect = { GENDER = male }
-			}
 		}
 	}
     6986.3.7 = {
@@ -1089,11 +1092,16 @@ lineofeorl28 = { # Théoden Thengling
 			add_trait_xp = {
 				trait = lifestyle_blademaster
 				value = 100
-		   }
+			}
 			add_trait_xp = {
 				trait = cavalry_leader
 				value = 100
-		   }
+			}
+		}
+		start_warhorse_story_cycle_effect = yes
+		random_owned_story = {
+			limit = { story_type = story_cycle_martial_lifestyle_warhorse }
+			assign_horse_gender_effect = { GENDER = male }
 		}
 	}
     7011.1.1 = {

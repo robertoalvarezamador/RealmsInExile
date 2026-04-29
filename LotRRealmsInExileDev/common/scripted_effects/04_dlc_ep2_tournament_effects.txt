@@ -5266,32 +5266,33 @@ tournament_horse_race_fetch_horse_effect = {
 				#			}
 				#		}
 				#	}
-				#	# BRYTHONIC
-				#	300 = {
-				#		trigger = {
-				#			culture = {
-				#				any_parent_culture_or_above = { has_cultural_pillar = heritage_brythonic }
-				#			}
-				#		}
-				#		random_list = {
-				#			5 = { # Gringolet - Sir Gawain's
-				#				set_variable = { name = contest_horse_race_name value = flag:gringolet }
-				#				set_variable = { name = contest_horse_race_gender value = flag:male }
-				#			}
-				#			5 = { # Hengroen - King Arthur's
-				#				set_variable = { name = contest_horse_race_name value = flag:hengroen }
-				#				set_variable = { name = contest_horse_race_gender value = flag:male }
-				#			}
-				#			5 = { # Llamrei  - King Arthur's
-				#				set_variable = { name = contest_horse_race_name value = flag:llamrei }
-				#				set_variable = { name = contest_horse_race_gender value = flag:female }
-				#			}
-				#			5 = { # Morvarc’h - Breton
-				#				set_variable = { name = contest_horse_race_name value = flag:morvarch }
-				#				set_variable = { name = contest_horse_race_gender value = flag:male }
-				#			}
-				#		}
-				#	}
+					# BRYTHONIC
+					300 = {
+						trigger = {
+							culture = {
+								# any_parent_culture_or_above = { has_cultural_pillar = heritage_brythonic }
+								any_parent_culture_or_above = { has_cultural_pillar = heritage_old_daen } #LotR
+							}
+						}
+						random_list = {
+							5 = { # Gringolet - Sir Gawain's
+								set_variable = { name = contest_horse_race_name value = flag:gringolet }
+								set_variable = { name = contest_horse_race_gender value = flag:male }
+							}
+							5 = { # Hengroen - King Arthur's
+								set_variable = { name = contest_horse_race_name value = flag:hengroen }
+								set_variable = { name = contest_horse_race_gender value = flag:male }
+							}
+							5 = { # Llamrei  - King Arthur's
+								set_variable = { name = contest_horse_race_name value = flag:llamrei }
+								set_variable = { name = contest_horse_race_gender value = flag:female }
+							}
+							5 = { # Morvarc’h - Breton
+								set_variable = { name = contest_horse_race_name value = flag:morvarch }
+								set_variable = { name = contest_horse_race_gender value = flag:male }
+							}
+						}
+					}
 				#	# CHINESE
 				#	300 = {
 				#		trigger = {
@@ -5413,32 +5414,33 @@ tournament_horse_race_fetch_horse_effect = {
 				#			5 = { set_variable = { name = contest_horse_race_name value = flag:zephryus } } # Zephyrus - West Wind
 				#		}
 				#	}
-				#	# GOIDELIC
-				#	300 = {
-				#		trigger = {
-				#			culture = {
-				#				any_parent_culture_or_above = { has_cultural_pillar = heritage_goidelic }
-				#			}
-				#		}
-				#		random_list = {
-				#			5 = { # Dub Sainglend - Cúchulainn's
-				#				set_variable = { name = contest_horse_race_name value = flag:dub_sainglend }
-				#				set_variable = { name = contest_horse_race_gender value = flag:male }
-				#			}
-				#			5 = { # Embarr - Lugh Lamh-fada's
-				#				set_variable = { name = contest_horse_race_name value = flag:enbarr }
-				#				set_variable = { name = contest_horse_race_gender value = flag:female }
-				#			}
-				#			5 = { # Kelpie - mythological
-				#				set_variable = { name = contest_horse_race_name value = flag:kelpie }
-				#				set_variable = { name = contest_horse_race_gender value = flag:female }
-				#			}
-				#			5 = { # Liath Macha - Cúchulainn's
-				#				set_variable = { name = contest_horse_race_name value = flag:liath_macha }
-				#				set_variable = { name = contest_horse_race_gender value = flag:male }
-				#			}
-				#		}
-				#	}
+					# GOIDELIC
+					300 = {
+						trigger = {
+							culture = {
+								# any_parent_culture_or_above = { has_cultural_pillar = heritage_goidelic }
+								any_parent_culture_or_above = { has_cultural_pillar = heritage_old_daen } #LotR
+							}
+						}
+						random_list = {
+							5 = { # Dub Sainglend - Cúchulainn's
+								set_variable = { name = contest_horse_race_name value = flag:dub_sainglend }
+								set_variable = { name = contest_horse_race_gender value = flag:male }
+							}
+							5 = { # Embarr - Lugh Lamh-fada's
+								set_variable = { name = contest_horse_race_name value = flag:enbarr }
+								set_variable = { name = contest_horse_race_gender value = flag:female }
+							}
+							5 = { # Kelpie - mythological
+								set_variable = { name = contest_horse_race_name value = flag:kelpie }
+								set_variable = { name = contest_horse_race_gender value = flag:female }
+							}
+							5 = { # Liath Macha - Cúchulainn's
+								set_variable = { name = contest_horse_race_name value = flag:liath_macha }
+								set_variable = { name = contest_horse_race_gender value = flag:male }
+							}
+						}
+					}
 				#	# IBERIAN
 				#	300 = {
 				#		trigger = {
@@ -5499,24 +5501,25 @@ tournament_horse_race_fetch_horse_effect = {
 				#			5 = { set_variable = { name = contest_horse_race_name value = flag:tolin_khul } } # Tolin Khul - folk song
 				#		}
 				#	}
-				#	# PERSIAN
-				#	300 = {
-				#		trigger = {
-				#			culture = {
-				#				any_parent_culture_or_above = { has_cultural_pillar = heritage_iranian }
-				#			}
-				#		}
-				#		random_list = {
-				#			5 = { # Rahbar (Leader) - Akbar's
-				#				set_variable = { name = contest_horse_race_name value = flag:rahbar }
-				#				set_variable = { name = contest_horse_race_gender value = flag:male }
-				#			}
-				#			5 = { # Rakhsh - Rostam's
-				#				set_variable = { name = contest_horse_race_name value = flag:rakhsh }
-				#				set_variable = { name = contest_horse_race_gender value = flag:male }
-				#			}
-				#		}
-				#	}
+					# PERSIAN
+					300 = {
+						trigger = {
+							culture = {
+								# any_parent_culture_or_above = { has_cultural_pillar = heritage_iranian }
+								any_parent_culture_or_above = { has_cultural_pillar = heritage_north_khailuza } #LotR
+							}
+						}
+						random_list = {
+							5 = { # Rahbar (Leader) - Akbar's
+								set_variable = { name = contest_horse_race_name value = flag:rahbar }
+								set_variable = { name = contest_horse_race_gender value = flag:male }
+							}
+							5 = { # Rakhsh - Rostam's
+								set_variable = { name = contest_horse_race_name value = flag:rakhsh }
+								set_variable = { name = contest_horse_race_gender value = flag:male }
+							}
+						}
+					}
 				#	# SCANDINAVIAN
 				#	300 = {
 				#		trigger = {
