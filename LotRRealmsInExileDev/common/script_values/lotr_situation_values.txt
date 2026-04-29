@@ -252,12 +252,7 @@ elven_thriving_limit = 1000
 hope_level = {
 	value = 0
 	trigger_if = {
-		limit = {
-			OR = {
-				is_elf = yes
-				is_istari = yes
-			}
-		}
+		limit = { is_good_undying = yes }
 		save_temporary_scope_as = character_scope
 	}
 	scope:character_scope ?= {
@@ -275,12 +270,7 @@ hope_level = {
 			else_if = { #Rangers with an Elven liege
 				limit = {
 					is_landless_adventurer = yes
-					suzerain ?= { 
-						OR = {
-							is_elf = yes
-							is_istari = yes
-						}
-					}
+					suzerain ?= { is_good_undying = yes }
 				}
 				suzerain.capital_county = { save_temporary_scope_as = county_scope }
 			}
@@ -351,23 +341,13 @@ hope_level = {
 		}
 		else_if = { #Courtiers
 			limit = {
-				employer ?= {
-					OR = {
-						is_elf = yes
-						is_istari = yes
-					}
-				}
+				employer ?= { is_good_undying = yes }
 			}
 			add = employer.hope_level
 		}
 		else_if = { #Guests
 			limit = {
-				host ?= {
-					OR = {
-						is_elf = yes
-						is_istari = yes
-					}
-				}
+				host ?= { is_good_undying = yes }
 			}
 			add = host.hope_level
 		}
