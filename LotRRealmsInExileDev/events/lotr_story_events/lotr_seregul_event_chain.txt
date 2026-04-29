@@ -2284,9 +2284,8 @@ seregul.0250 = { # Pél is stabilized
 		}
 		add_legitimacy = 1000
 		root.dynasty = { add_dynasty_prestige = 250 }
-		title:k_pel = { add_title_law = single_heir_succession_law }
 	}
-	after = { hidden_effect = { remove_title_law = vassal_conclave_dynastic_elective_succession_law } }
+	after = { hidden_effect = { title:k_pel = { remove_title_law = vassal_conclave_dynastic_elective_succession_law } } }
 }
 
 seregul.0251 = { # Five years to stabilize Pél!
@@ -2680,7 +2679,7 @@ seregul.0300 = { # Think to the future
 			}
 		}
 		add_dread = 10
-		add_unpressed_claim = title:d_balan_lai_leader
+		add_prestige = medium_prestige_gain
 		ai_chance = {
 			base = 0 # LotR: This should be tied to WotR mode.
 			modifier = { # Game Rule
@@ -2720,7 +2719,7 @@ seregul.0300 = { # Think to the future
 				limit = { this != root }
 				add_opinion = {
 					modifier = grateful_opinion
-					opinion = 10
+					opinion = 15
 					target = root
 				}
 			}
@@ -3876,7 +3875,7 @@ seregul.0402 = { # The First Gift
 			limit = { character:lineofagathohin173 != title:d_balan_lai_leader.holder }
 			trigger_event = {
 				id = seregul.0403
-				days = {300 400}
+				days = { 300 400 }
 			}
 		}
 	}
@@ -3959,7 +3958,7 @@ seregul.0404 = { # The Final Gift
 		add_character_flag = end_of_gifts
 		trigger_event = {
 			id = seregul.0405
-			years = 4
+			years = 7
 		}
 	}
 }

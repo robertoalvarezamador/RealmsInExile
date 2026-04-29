@@ -660,33 +660,40 @@ decision_beat_bandits = {
 	}
 
 	is_valid = {
-		OR = {
-			AND = {
-				custom_tooltip = {
-					text = focused_south
-					has_character_flag = seregul_focusing_south
+		trigger_if = {
+			limit = { root = character:lineofagathohin173 }
+			OR = {
+				AND = {
+					custom_tooltip = {
+						text = focused_south
+						has_character_flag = seregul_focusing_south
+					}
+					completely_controls = title:d_barasi
 				}
-				completely_controls = title:d_barasi
-			}
-			AND = {
-				custom_tooltip = {
-					text = focused_west
-					has_character_flag = seregul_focusing_west
+				AND = {
+					custom_tooltip = {
+						text = focused_west
+						has_character_flag = seregul_focusing_west
+					}
+					completely_controls = title:d_pel
 				}
-				completely_controls = title:d_pel
+				custom_tooltip = {
+					text = focused_east
+					has_character_flag = seregul_focusing_east
+					has_character_flag = east_event
+				}
+				custom_tooltip = {
+					text = focused_everywhere
+					has_character_flag = seregul_focusing_everywhere
+					has_character_flag = east_event
+				}
 			}
-			custom_tooltip = {
-				text = focused_east
-				has_character_flag = seregul_focusing_east
-				has_character_flag = east_event
-			}
-			custom_tooltip = {
-				text = focused_everywhere
-				has_character_flag = seregul_focusing_everywhere
-				has_character_flag = east_event
-			}
+			NOT = { has_truce = title:c_obishamba.holder }
 		}
-		NOT = { has_truce = title:c_obishamba.holder }
+		trigger_if = {
+			limit = `{ root != character:lineofagathohin173 }
+			NOT = { has_truce = title:c_obishamba.holder }
+		}
 	}
 	
 	is_valid_showing_failures_only = {
@@ -810,33 +817,40 @@ decision_beat_elves = {
 	}
 
 	is_valid = {
-		OR = {
-			AND = {
-				custom_tooltip = {
-					text = focused_south
-					has_character_flag = seregul_focusing_south
+		trigger_if = {
+			limit = { root = character:lineofagathohin173 }
+			OR = {
+				AND = {
+					custom_tooltip = {
+						text = focused_south
+						has_character_flag = seregul_focusing_south
+					}
+					completely_controls = title:d_barasi
 				}
-				completely_controls = title:d_barasi
-			}
-			AND = {
-				custom_tooltip = {
-					text = focused_east
-					has_character_flag = seregul_focusing_east
+				AND = {
+					custom_tooltip = {
+						text = focused_east
+						has_character_flag = seregul_focusing_east
+					}
+					completely_controls = title:d_shanwo
 				}
-				completely_controls = title:d_shanwo
+				custom_tooltip = {
+					text = focused_west
+					has_character_flag = seregul_focusing_west
+					has_character_flag = west_event
+				}
+				custom_tooltip = {
+					text = focused_everywhere
+					has_character_flag = seregul_focusing_everywhere
+					has_character_flag = west_event
+				}
 			}
-			custom_tooltip = {
-				text = focused_west
-				has_character_flag = seregul_focusing_west
-				has_character_flag = west_event
-			}
-			custom_tooltip = {
-				text = focused_everywhere
-				has_character_flag = seregul_focusing_everywhere
-				has_character_flag = west_event
-			}
+			NOT = { has_truce = title:c_mokuba.holder }
 		}
-		NOT = { has_truce = title:c_mokuba.holder }
+		trigger_if = {
+			limit = { root != character:lineofagathohin173 }
+			NOT = { has_truce = title:c_mokuba.holder }
+		}
 	}
 
 	is_valid_showing_failures_only = {
@@ -872,7 +886,14 @@ decision_stabilize_pel = {	# Make your vassals like you
 	confirm_text = decision_stabilize_pel_confirm
 	decision_group_type = realms_in_exile_major
 
-	ai_goal = yes
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 12
+		empire = 12
+		hegemony = 12
+	}
 	ai_potential = {
 		always = yes
 	}
@@ -940,7 +961,6 @@ decision_stabilize_pel = {	# Make your vassals like you
 			}
 			add_legitimacy = 1000
 			root.dynasty = { add_dynasty_prestige = 250 }
-			title:k_pel = { add_title_law = single_heir_succession_law }
 		}
 		trigger_event = seregul.0250
 		set_global_variable = {
@@ -1002,6 +1022,7 @@ decision_invade_balan_lai = {	# Seregul's folly
 				name = unavailable_unique_decisions
 				target = flag:decision_invade_balan_lai
 			}
+			exists = global_var:seregul_exposed
 			has_title = title:d_balan_lai_leader
 		}
 	}
