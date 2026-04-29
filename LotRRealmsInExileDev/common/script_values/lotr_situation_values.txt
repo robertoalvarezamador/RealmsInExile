@@ -262,7 +262,10 @@ hope_level = {
 	}
 	scope:character_scope ?= {
 		if = { #Rulers
-			limit = { is_ruler = yes }
+			limit = { 
+				is_ruler = yes
+				highest_held_title_tier >= tier_county
+			}
 
 			#Defining county_scope
 			if = { #Landed rulers
@@ -336,6 +339,10 @@ hope_level = {
 				}
 				add = 5
 			}
+		}
+		else_if = { #Barons
+			limit = { is_ruler = yes }
+			add = liege.hope_level
 		}
 		else_if = { #Courtiers
 			limit = {
