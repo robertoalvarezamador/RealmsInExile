@@ -8213,6 +8213,44 @@ character_view_bg = {
 		}
 	}
 
+	texture = {
+	 	reference = "event_scenes/ep3_byzantine_throne_room.dds"
+	 	trigger = {
+	 		OR = {
+	 			primary_title = title:e_bellakar
+	 			AND = {
+	 				primary_spouse.primary_title = title:e_bellakar
+	 				is_landed = no
+	 			}
+				AND = {
+					exists = host
+					host = {
+						primary_title = title:e_bellakar
+					}
+				}
+	 		}
+	 	}
+	}
+
+	environment = { #LotR
+	 	reference = "environment_ep3_byzantine_throne_room"
+	 	trigger = {
+	 		OR = {
+	 			primary_title = title:e_bellakar
+	 			AND = {
+	 				primary_spouse.primary_title = title:e_bellakar
+	 				is_landed = no
+	 			}
+				AND = {
+					exists = host
+					host = {
+						primary_title = title:e_bellakar
+					}
+				}
+	 		}
+	 	}
+	}
+
 
 	# Utter South Natives, tribal
 	texture = {
