@@ -1976,7 +1976,7 @@ lotr_on_title_gain = {
 		if = { # Seregul inherits the Balan Lai on the canon path
             limit = { 
                 scope:title = title:d_balan_lai_leader
-                character:lineofagathohin173 = {
+                character:lineofagathohin173 ?= {
 					this = title:d_balan_lai_leader.holder
 					OR = {
 						has_character_flag = accepted_stormhost
@@ -1994,7 +1994,7 @@ lotr_on_title_gain = {
 		if = { # Pel has to be stabilized
 			limit = {
 				scope:title = title:k_pel
-				global_var:pel_destabilized = no
+				global_var:pel_destabilized = yes
 			}
 			title:k_pel.holder = { add_character_modifier = pel_destabilized_modifier }
 		}

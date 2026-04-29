@@ -1104,6 +1104,7 @@ seregul.0005 = { #What to do with the defeated?
 			}
 		}
 		resolve_title_and_vassal_change = scope:change
+		title:c_shalala.holder = { change_government = oligarchy_government }
 		every_vassal_or_below = {
 			limit = {
 				OR = {
@@ -1154,6 +1155,7 @@ seregul.0005 = { #What to do with the defeated?
 			}
 		}
 		resolve_title_and_vassal_change = scope:change
+		title:c_shalala.holder = { change_government = oligarchy_government }
 		every_vassal_or_below = {
 			limit = {
 				OR = {
@@ -1190,9 +1192,11 @@ seregul.0005 = { #What to do with the defeated?
 		if = {
 			limit = { exists = scope:granted_vassal }
 			hidden_effect = {
-				scope:granted_vassal = {
-					vassal_contract_set_obligation_level = { type = jizya_special_rights level = 1 } 
-					vassal_contract_set_obligation_level = { type = special_contract level = 4 }
+				scope:granted_vassal = { 
+					trigger_event = seregul.0007
+				}
+				title:c_shalala.previous_holder = {
+					trigger_event = seregul.0007
 				}
 			}
 		}
@@ -1346,12 +1350,34 @@ seregul.0006 = { #What about the Druedain?
 	after = {
 		if = {
 			limit = { scope:chaialla_ruler = { has_character_flag = chaialla_vassalized } }
-			vassal_contract_set_obligation_level = { type = jizya_special_rights level = 1 } 
-			vassal_contract_set_obligation_level = { type = special_contract level = 4 }
-			remove_character_flag = chaialla_vassalized
+			scope:chaialla_ruler = { 
+				trigger_event = seregul.0007
+			}
 		}
 	}
 }
+
+seregul.0007 = { # Hidden event to give everyone Seregul vassalizes their contracts
+	hidden = yes
+	immediate = {
+		if = {
+			limit = { scope:vassal = { has_government = feudal_government } }
+			hidden_effect = {
+				root = {
+					vassal_contract_set_obligation_level = { type = jizya_special_rights level = 1 } 
+					vassal_contract_set_obligation_level = { type = special_contract level = 4 }
+				}
+			}
+		}
+		else = {
+			hidden_effect = {
+				root = {
+					vassal_contract_set_obligation_level = { type = jizya_special_rights level = 1 }
+				}
+			}
+		}
+	}
+} 
 
 ## Focus East
 
@@ -1692,8 +1718,7 @@ seregul.0102 = { # How to Pacify the Bandits?
 	after = {
 		if = {
 			limit = { scope:bandit_king = { has_variable = bandit_king_vassalized } }
-			vassal_contract_set_obligation_level = { type = jizya_special_rights level = 1 } 
-			vassal_contract_set_obligation_level = { type = special_contract level = 4 }
+			scope:bandit_king = { trigger_event = seregul.0007 }
 			remove_variable = bandit_king_vassalized
 		}
 	}
@@ -1847,11 +1872,8 @@ seregul.0103 = { # How to tackle the Mag?
 	after = {
 		if = { 
 			limit = { scope:mag_ruler = { has_character_flag = mag_vassalized } }
-			scope:mag_ruler = {
-				vassal_contract_set_obligation_level = { type = jizya_special_rights level = 1 } 
-				vassal_contract_set_obligation_level = { type = special_contract level = 4 }
-				remove_character_flag = mag_vassalized 
-			}
+			scope:mag_ruler = { trigger_event = seregul.0007 }
+			remove_character_flag = mag_vassalized
 		}
 	}
 }
@@ -2118,8 +2140,7 @@ seregul.0201 = { #Focus West
 		if = {
 			limit = { scope:toya = { has_character_flag = toya_vassalized } }
 			scope:toya = {
-				vassal_contract_set_obligation_level = { type = jizya_special_rights level = 1 } 
-				vassal_contract_set_obligation_level = { type = special_contract level = 4 }
+				trigger_event = seregul.0007
 				remove_character_flag = toya_vassalized
 			}
 		}
@@ -2227,8 +2248,7 @@ seregul.0202 = { #Negotiate with Terilaen
 		if = {
 			limit = { scope:toya = { has_character_flag = toya_vassalized } }
 			scope:toya = {
-				vassal_contract_set_obligation_level = { type = jizya_special_rights level = 1 } 
-				vassal_contract_set_obligation_level = { type = special_contract level = 4 }
+				trigger_event = seregul.0007
 				remove_character_flag = toya_vassalized
 			}
 		}
@@ -2309,10 +2329,6 @@ seregul.0251 = { # Five years to stabilize Pél!
 				chance = 10
 				add_trait = paranoid
 			}
-		}
-		trigger_event = {
-			id = seregul.0252
-			years = 5
 		}
 	}
 	option = { # I have unfinished business in Barasi
@@ -2424,6 +2440,12 @@ seregul.0251 = { # Five years to stabilize Pél!
 				highest_held_title_tier > tier_barony
 			}
 			add_opinion = { modifier = angry_opinion target = root opinion = -30 }
+		}
+	}
+	after = {
+		trigger_event = {
+			id = seregul.0252
+			years = 5
 		}
 	}
 }
@@ -2579,6 +2601,12 @@ seregul.0254 = { # Seregul has lost Pél!
 			becomes_independent ?= { change = scope:change }
 		}
 		resolve_title_and_vassal_change ?= scope:change
+	}
+	after = {
+		set_global_variable = {
+			name = pel_destabilized
+			value = no
+		}
 	}
 }
 
@@ -4094,6 +4122,7 @@ seregul.0410 = { # Time's up
 				}
 				add_to_list ?= betrayed_by_seregul
 			}
+			remove_confederation_member = root
 		}
 		title:d_balan_lai_leader.holder = {
 			start_war = {
@@ -4117,11 +4146,7 @@ seregul.0410 = { # Time's up
 	option = { # @&#$?&! 
 		name = seregul.0410.a
 		add_stress = major_stress_impact_gain
-		title:d_balan_lai_leader.holder.confederation = {
-			every_confederation_member = {
-				trigger_event = seregul.0411
-			}
-		}
+		title:d_balan_lai_leader.holder = { trigger_event = seregul.0411 }
 		every_in_list = {
 			list = betrayed_by_seregul
 			scope:join_war = {
@@ -4161,6 +4186,16 @@ seregul.0411 = { # Seregul has betrayed us!
 	option = { # @&#$?&! 
 		name = seregul.0411.a
 		custom_tooltip = seregul.0411.a.tt
+		confederation = {
+			every_confederation_member = {
+				limit = { this != root }
+				send_interface_toast = {
+					title = seregul.0411.tt
+					left_icon = character:lineofagathohin173
+					right_icon = title:d_balan_lai_leader.holder 
+				}
+			}
+		}
 		## Set up event to DOW via council vote: see Jamie
 	}
 }
@@ -4439,26 +4474,8 @@ seregul.0415 = { # War over - Seregul defeated!
 		animation = prisondungeon
 	}
 	immediate = {
-		if = {
-			limit = {
-				AND = {
-					root = scope:defender
-					exists = global_var:seregul_exposed
-				}
-			}
-			scope:defender = { save_scope_as = seregul }
-			scope:attacker = { save_scope_as = imrazor }
-		}
-		else_if = {
-			limit = {
-				AND = {
-					root = scope:attacker
-					has_character_flag = seregul_has_declared_war
-				}
-			}
-			scope:attacker = { save_scope_as = seregul }
-			scope:defender = { save_scope_as = imrazor }
-		}
+		scope:loser = { save_scope_as = seregul }
+		scope:winner = { save_scope_as = imrazor }
 		character:lineofagathohin173 = { remove_trait = balan_lai_member }
 	}
 
@@ -4731,6 +4748,7 @@ seregul.0417 = { # A new Prince of Pél, probably a placeholder event until we c
 				save_scope_as ?= potential_prince_4
 			}
 		}
+		title:k_pel = { add_title_law = vassal_conclave_dynastic_elective_succession_law }
 	}
 
 	option = {
@@ -4911,11 +4929,5 @@ seregul.0417 = { # A new Prince of Pél, probably a placeholder event until we c
 		}
 		resolve_title_and_vassal_change = scope:change
 		scope:fallback_prince = { add_trait = balan_lai_member }
-	}
-	after = {
-		title:k_pel = {
-			remove_title_law = single_heir_succession_law
-			add_title_law = vassal_conclave_dynastic_elective_succession_law
-		}
 	}
 }
