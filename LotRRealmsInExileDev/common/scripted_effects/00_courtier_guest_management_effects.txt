@@ -590,7 +590,8 @@ pool_character_development_effect = {
 		# GET MARRIED
 		15 = {
 			trigger = {
-				age <= 40
+				#age <= 40
+				age <= bride_oldest_age #LOTR
 				is_married = no
 				is_concubine = no
 				#The triggers below are here to avoid low fertility marriages (in most cases)
@@ -616,10 +617,12 @@ pool_character_development_effect = {
 						province = scope:pool_character.location
 						allowed_to_marry_character_gender_trigger = { CHARACTER = scope:pool_character }
 						is_physically_able_adult = yes
-						age <= 40
+						#age <= 40
+						age <= bride_oldest_age #LOTR
 						is_married = no
 						can_marry_trigger = yes
 						is_concubine = no
+						can_marry_character_trigger = { CHARACTER = scope:pool_character } #LOTR
 					}
 				}
 				random_pool_character = {
@@ -627,10 +630,12 @@ pool_character_development_effect = {
 					limit = {
 						allowed_to_marry_character_gender_trigger = { CHARACTER = scope:pool_character }
 						is_physically_able_adult = yes
-						age <= 40
+						#age <= 40
+						age <= bride_oldest_age #LOTR
 						is_married = no
 						can_marry_trigger = yes
 						is_concubine = no
+						can_marry_character_trigger = { CHARACTER = scope:pool_character } #LOTR
 					}
 					save_temporary_scope_as = spouse
 				}
@@ -769,6 +774,10 @@ pool_character_development_effect = {
 						}
 						factor = 5
 					}
+					modifier = { # LOTR
+						location.county ?= { is_underground_county = yes }
+						factor = 0.3
+					}
 					if = {
 						limit = { has_trait = lifestyle_hunter }
 						random_list = {
@@ -798,8 +807,124 @@ pool_character_development_effect = {
 					}
 					else = { add_trait = lifestyle_hunter }
 				}
+				100 = { #MARINER - LOTR
+					trigger = {
+						lotr_can_sail = yes
+						location ?= {
+							OR = {
+								is_coastal = yes
+								is_riverside_province = yes
+								has_building_or_higher = wonder_tradeport_of_kheledul
+								has_building_or_higher = wonder_caras_celairnen_01
+							}
+						}
+						NAND = {
+							has_trait = lifestyle_mariner
+							has_trait_xp = {
+								trait = lifestyle_mariner
+								value >= 100
+							}
+						}
+						ai_boldness >= medium_positive_ai_value
+						ai_energy >= low_positive_ai_value
+					}
+					modifier = {
+						has_trait = lifestyle_mariner
+						factor = 5
+					}
+					modifier = {
+						OR = {
+							culture = {
+								has_cultural_parameter = sailing_traits_more_common
+							}
+							faith = {
+								has_doctrine_parameter = sailing_traits_more_common_faith
+							}
+						}
+						factor = 5
+					}
+					
+					if = {
+						limit = { has_trait = lifestyle_mariner }
+						add_trait_xp = {
+							trait = lifestyle_mariner
+							value = 10
+						}
+					}
+					else = { add_trait = lifestyle_mariner }
+				}
+				50 = { #ARCHIVIST - LOTR
+					trigger = {
+						OR = {
+							has_trait = lifestyle_archivist
+							lotr_can_explore_histories = yes
+						}
+						trigger_if = {
+							limit = { has_trait = lifestyle_archivist }
+							NOR = {
+								has_trait_xp = {
+									trait = lifestyle_archivist
+									track = historian
+									value >= 100
+								}
+								has_trait_xp = {
+									trait = lifestyle_archivist
+									track = propagandist
+									value >= 100
+								}
+							}
+						}
+						learning >= medium_skill_rating
+						ai_energy >= low_positive_ai_value
+					}
+					modifier = {
+						has_trait = lifestyle_archivist
+						factor = 5
+					}
+					modifier = {
+						OR = {
+							has_trait = lifestyle_archivist
+							has_trait = scholar
+							has_trait = theologian
+							has_education_learning_trigger = yes
+						}
+						factor = 2
+					}
+					if = {
+						limit = { has_trait = lifestyle_miner }
+						random_list = {
+							10 = {
+								modifier = {
+									culture = { has_cultural_parameter = mining_traits_more_common }
+									add = 20
+								}
+								add_trait_xp = {
+									trait = lifestyle_miner
+									track = hewer
+									value = 10
+								}
+							}
+							10 = {
+								modifier = {
+									culture = { has_cultural_parameter = mining_traits_more_common }
+									add = 20
+								}
+								add_trait_xp = {
+									trait = lifestyle_miner
+									track = prospector
+									value = 10
+								}
+							}
+						}
+					}
+					else = { add_trait = lifestyle_miner }
+				}
 				100 = { #MINER - LOTR
 					trigger = {
+						OR = {
+							has_trait = lifestyle_miner
+							culture = { has_cultural_parameter = can_use_mining_activity }
+						}
 						NOT = {
 							miner_lifestyle_track_greater_equal_trigger = { TRACK = hewer GREATER_EQUAL = 100 }
 						}
@@ -816,6 +941,10 @@ pool_character_development_effect = {
 							}
 						}
 						factor = 5
+					}
+					modifier = {
+						dynasty ?= { has_dynasty_perk = lotr_crafting_legacy_3 }
+						factor = 2
 					}
 					if = {
 						limit = { has_trait = lifestyle_miner }
@@ -864,6 +993,10 @@ pool_character_development_effect = {
 							}
 						}
 						factor = 5
+					}
+					modifier = {
+						dynasty ?= { has_dynasty_perk = lotr_crafting_legacy_2 }
+						factor = 2
 					}
 					if = {
 						limit = { has_trait = lifestyle_artifact_crafting }
@@ -915,6 +1048,61 @@ pool_character_development_effect = {
 						}
 					}
 					else = { add_trait = lifestyle_artifact_crafting }
+				}
+				100 = { #TRANS-HARADRIC MERCHANT - LOTR
+					trigger = {
+						NAND = {
+							has_trait = lifestyle_trans_haradric_merchant
+							has_trait_xp = {
+								trait = lifestyle_trans_haradric_merchant
+								value >= 100
+							}
+						}
+						location ?= { geographical_region = middleearth_harad }
+						stewardship >= medium_skill_rating
+						ai_boldness >= low_positive_ai_value
+						ai_energy >= low_positive_ai_value
+					}
+					modifier = {
+						has_trait = lifestyle_trans_haradric_merchant
+						factor = 5
+					}
+					modifier = {
+						OR = {
+							culture = { has_cultural_parameter = unlock_trans_haradric_travel_option }
+							dynasty ?= { has_dynasty_perk = lotr_haradrim_legacy_2 }
+						}
+						factor = 5
+					}
+					modifier = {
+						dynasty ?= { has_dynasty_perk = lotr_haradrim_legacy_5 }
+						factor = 2
+					}
+
+					if = {
+						limit = { has_trait = lifestyle_trans_haradric_merchant }
+						add_trait_xp = {
+							trait = lifestyle_trans_haradric_merchant
+							value = 10
+						}
+					}
+					else = { add_trait = lifestyle_trans_haradric_merchant }
+					# Set trade var
+					if = {
+						limit = {
+							NOT = { exists = var:trans_haradric_merchant_success_count }
+						}
+						set_variable = {
+							name = trans_haradric_merchant_success_count
+							value = 3
+						}
+					}
+					else = {
+						change_variable = {
+							name = trans_haradric_merchant_success_count
+							add = { 2 5 }
+						}		
+					}
 				}
 				100 = { #PHYSICIAN
 					trigger = {
@@ -1060,6 +1248,45 @@ pool_character_development_effect = {
 				1 = {
 					trigger = { NOT = { has_trait = open_terrain_expert } }
 					add_trait = open_terrain_expert
+				}
+				1 = {
+					trigger = {
+						is_orc = yes
+						NOT = { has_trait = banner_orc }
+					}
+					add_trait = banner_orc
+				}
+				1 = {
+					trigger = {
+						is_orc = yes
+						NOT = { has_trait = whip_master }
+					}
+					add_trait = whip_master
+				}
+				1 = {
+					trigger = {
+						is_orc = yes
+						NOT = { has_trait = explosive_engineer }
+					}
+					add_trait = explosive_engineer
+				}
+				1 = {
+					trigger = {
+						is_underground_race = yes
+						NOT = { has_trait = cavern_commander }
+					}
+					add_trait = cavern_commander
+				}
+				1 = {
+					trigger = {
+						OR = {
+							is_human = yes 
+							is_orc = yes 
+							is_elf = yes
+						}
+						NOT = { has_trait = cavalry_leader }
+					}
+					add_trait = cavalry_leader
 				}
 			}
 		}
@@ -1722,6 +1949,45 @@ wanderer_give_random_commander_trait_effect = {
 		100 = {
 			trigger = { NOT = { has_trait = holy_warrior } }
 			add_trait = holy_warrior
+		}
+		100 = {
+			trigger = {
+				is_orc = yes
+				NOT = { has_trait = banner_orc }
+			}
+			add_trait = banner_orc
+		}
+		100 = {
+			trigger = {
+				is_orc = yes
+				NOT = { has_trait = whip_master }
+			}
+			add_trait = whip_master
+		}
+		100 = {
+			trigger = {
+				is_orc = yes
+				NOT = { has_trait = explosive_engineer }
+			}
+			add_trait = explosive_engineer
+		}
+		100 = {
+			trigger = {
+				is_underground_race = yes
+				NOT = { has_trait = cavern_commander }
+			}
+			add_trait = cavern_commander
+		}
+		100 = {
+			trigger = {
+				OR = {
+					is_human = yes 
+					is_orc = yes 
+					is_elf = yes
+				}
+				NOT = { has_trait = cavalry_leader }
+			}
+			add_trait = cavalry_leader
 		}
 	}
 }
