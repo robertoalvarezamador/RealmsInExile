@@ -4431,51 +4431,34 @@ decision_try_for_elven_child = {
 
 	is_shown = {
 		is_elf = yes
-		is_in_valinor = no
+		primary_spouse ?= { is_elf = yes }
+		sex_opposite_of = primary_spouse
+		NOR = {
+			has_character_flag = elf_childbirth_ongoing
+			has_character_modifier = elf_child_limit_modifier
+			primary_spouse = { has_character_modifier = elf_child_limit_modifier }
+		}
+		trigger_if = { #Don't steal the decision from the player
+			limit = { is_ai = yes }
+			primary_spouse = { is_ai = yes }
+		}
+		#Make sure both spouses are on the same side of the Sundering Seas
 		trigger_if = {
-			limit = { is_married = no }
-			always = no
+			limit = { is_in_valinor = yes }
+			primary_spouse = { is_in_valinor = yes }
 		}
-		trigger_else_if = {
-			limit = { is_married = yes }
-			primary_spouse = { is_elf = yes }
-			sex_opposite_of = primary_spouse
-			NOR = {
-				has_character_flag = elf_childbirth_ongoing
-				has_character_modifier = elf_child_limit_modifier
-				primary_spouse = { has_character_modifier = elf_child_limit_modifier }
-			}
-			OR = {
-				is_ai = no
-				AND = {
-					is_ai = yes
-					primary_spouse = { is_ai = yes }
-				}
-			}
-		}
-		trigger_else = {
-			always = no
+		trigger_else = { 
+			primary_spouse = { is_in_valinor = no }
 		}
 	}
 
 	is_valid = {
-		trigger_if = {
-			limit = { is_married = no }
-			always = no
-		}
-		trigger_else_if = {
-			limit = { is_married = yes }
-			has_relation_soulmate = primary_spouse
-			stress_level < 1
-			has_medium_hope_or_higher = yes
-			is_at_war = no
-			NOR = {
-				has_character_modifier = elf_childraising_modifier
-				primary_spouse = { has_character_modifier = elf_childraising_modifier }
-			}
-		}
-		trigger_else = {
-			always = no
+		stress_level < 1
+		has_medium_hope_or_higher = yes
+		is_at_war = no
+		NOR = {
+			has_character_modifier = elf_childraising_modifier
+			primary_spouse = { has_character_modifier = elf_childraising_modifier }
 		}
 	}
 
