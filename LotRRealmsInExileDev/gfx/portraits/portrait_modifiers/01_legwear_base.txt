@@ -743,6 +743,35 @@
 		}
 	}
 
+	religious_legwear_greybeards = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = legwear
+	            template = religious_legwear
+	            range = { 0 0.49 }
+			}
+		}	
+		weight = {
+			base = 0
+			modifier = {
+                add = 300
+                is_dwarf = yes
+				is_male = yes
+				portrait_dwarf_clothing_trigger = yes
+				exists = liege
+				liege = { primary_title = title:d_mount_dolmed }				
+            }
+			modifier = {
+                add = 300
+                is_dwarf = yes
+				is_male = yes
+				is_alive = no
+				dynasty = dynasty:dynasty_eldran			
+            }
+		}
+	}
+
 	numenorean_common_legwear = {
 
 		dna_modifiers = {
@@ -957,8 +986,8 @@
 			accessory = {
 				mode = add
 				gene = legwear
-				template = caledhrim_war_legwear
-				range = { 0 1 } # For the randomness to work correctly
+				template = generic_boots_legwear
+				range = { 0.67 1 } # For the randomness to work correctly
 			}
 		}	
 		weight = {

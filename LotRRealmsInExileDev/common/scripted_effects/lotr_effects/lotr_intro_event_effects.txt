@@ -645,8 +645,51 @@ fire_intro_events_1349 = {
 			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
 		}
 	}
+	
+	## Anarike ##
+	character:lineofbalakhorin1 = { # Introduction to King Zimrikhâr of Anarikê
+		if = {
+			limit = {
+				is_alive = yes
+				is_landed = yes
+			}
+			trigger_event = {
+				id = lotr_intro_events.7917
+				days = 1
+			}
+			# lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = story_content } # Already bookmarked character
+		}
+	}
 
-	## Elves ##
+	## THANI HAZAD ##
+	character:mispirtraveler = {
+		if = {
+			limit = {
+				is_alive = yes
+			}	
+			trigger_event = {
+				id = lotr_intro_events.7518
+				days = 1
+			}
+		}		
+		lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = story_content }	
+		add_trait = blood_of_numenor_5				
+	}
+	character:lineofazrathani3 = {
+		if = {
+			limit = {
+				is_alive = yes
+			}		
+			set_realm_capital = title:c_gidwama
+			trigger_event = {
+				id = lotr_intro_events.7519
+				days = 1
+			}
+		}		
+		lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = story_content }
+	}
+
+	## ELVES ##
 	character:lineofamdir3 = { # Amroth of Lorien
 		if = {
 			limit = {
@@ -2646,15 +2689,21 @@ fire_intro_events_3000 = {
 		}
 	}
 	
-	character:lineofzaradancadet22 = {
+	character:mispirtraveler = {
 		if = {
 			limit = {
 				is_alive = yes
-			}	
+			}
 			trigger_event = {
 				id = lotr_intro_events.7518
 				days = 1
-			}				
+			}
+			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = story_content }	
+			set_age = 24
+			set_father = character:lineofazulzirioninew20
+			set_mother = character:lineofazulzirioninew21
+			add_trait = blood_of_numenor_1
+		}				
 	}
 
 	#############################
@@ -3551,6 +3600,7 @@ fire_intro_events_3000 = {
 			# lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = story_content } # Already bookmarked character
 		}
 	}
+	
 	
 	
 	# Sirayn (7050+)

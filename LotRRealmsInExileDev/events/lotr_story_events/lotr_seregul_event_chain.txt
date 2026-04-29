@@ -1104,6 +1104,7 @@ seregul.0005 = { #What to do with the defeated?
 			}
 		}
 		resolve_title_and_vassal_change = scope:change
+		title:c_shalala.holder = { change_government = oligarchy_government }
 		every_vassal_or_below = {
 			limit = {
 				OR = {
@@ -1154,6 +1155,7 @@ seregul.0005 = { #What to do with the defeated?
 			}
 		}
 		resolve_title_and_vassal_change = scope:change
+		title:c_shalala.holder = { change_government = oligarchy_government }
 		every_vassal_or_below = {
 			limit = {
 				OR = {
@@ -1190,9 +1192,11 @@ seregul.0005 = { #What to do with the defeated?
 		if = {
 			limit = { exists = scope:granted_vassal }
 			hidden_effect = {
-				scope:granted_vassal = {
-					vassal_contract_set_obligation_level = { type = jizya_special_rights level = 1 } 
-					vassal_contract_set_obligation_level = { type = special_contract level = 4 }
+				scope:granted_vassal = { 
+					trigger_event = seregul.0007
+				}
+				title:c_shalala.previous_holder = {
+					trigger_event = seregul.0007
 				}
 			}
 		}
@@ -1346,12 +1350,34 @@ seregul.0006 = { #What about the Druedain?
 	after = {
 		if = {
 			limit = { scope:chaialla_ruler = { has_character_flag = chaialla_vassalized } }
-			vassal_contract_set_obligation_level = { type = jizya_special_rights level = 1 } 
-			vassal_contract_set_obligation_level = { type = special_contract level = 4 }
-			remove_character_flag = chaialla_vassalized
+			scope:chaialla_ruler = { 
+				trigger_event = seregul.0007
+			}
 		}
 	}
 }
+
+seregul.0007 = { # Hidden event to give everyone Seregul vassalizes their contracts
+	hidden = yes
+	immediate = {
+		if = {
+			limit = { scope:vassal = { has_government = feudal_government } }
+			hidden_effect = {
+				root = {
+					vassal_contract_set_obligation_level = { type = jizya_special_rights level = 1 } 
+					vassal_contract_set_obligation_level = { type = special_contract level = 4 }
+				}
+			}
+		}
+		else = {
+			hidden_effect = {
+				root = {
+					vassal_contract_set_obligation_level = { type = jizya_special_rights level = 1 }
+				}
+			}
+		}
+	}
+} 
 
 ## Focus East
 
@@ -1692,8 +1718,7 @@ seregul.0102 = { # How to Pacify the Bandits?
 	after = {
 		if = {
 			limit = { scope:bandit_king = { has_variable = bandit_king_vassalized } }
-			vassal_contract_set_obligation_level = { type = jizya_special_rights level = 1 } 
-			vassal_contract_set_obligation_level = { type = special_contract level = 4 }
+			scope:bandit_king = { trigger_event = seregul.0007 }
 			remove_variable = bandit_king_vassalized
 		}
 	}
@@ -1847,10 +1872,131 @@ seregul.0103 = { # How to tackle the Mag?
 	after = {
 		if = { 
 			limit = { scope:mag_ruler = { has_character_flag = mag_vassalized } }
-			scope:mag_ruler = {
-				vassal_contract_set_obligation_level = { type = jizya_special_rights level = 1 } 
-				vassal_contract_set_obligation_level = { type = special_contract level = 4 }
-				remove_character_flag = mag_vassalized 
+			scope:mag_ruler = { trigger_event = seregul.0007 }
+			remove_character_flag = mag_vassalized
+		}
+	}
+}
+
+seregul.0104 = { # Conquering the Mag
+	content_source = realms_dlc
+	type = character_event
+	theme = war
+	title = seregul.0104.t
+	desc = seregul.0104.desc
+	left_portrait = {
+		character = root
+		animation = eyeroll
+	}
+	right_portrait = {
+		character = scope:defender
+		animation = worry
+	}
+	immediate = {
+		if = { 
+			limit = { exists = title:d_bukumagen }
+			destroy_title = title:d_bukumagen
+		}
+		if = {
+			limit = { 
+				scope:defender = {
+					this = character:lineofbukumagen1 
+					is_imprisoned = no
+				}
+			}
+			imprison = {
+				target = character:lineofbukumagen1
+				type = dungeon
+			}
+		}
+		scope:defender = {
+			every_held_title = {
+				limit = { target_is_de_jure_liege_or_above = title:k_pel }
+				title_tier = county
+				add_to_list = revoke_titles
+			}
+		}
+	}
+	option = { # Take it all
+		name = seregul.0104.a
+		create_title_and_vassal_change = {
+			type = conquest
+			save_scope_as = change
+			add_claim_on_loss = yes
+		}
+		every_in_list = {
+			list = revoke_titles
+			change_title_holder_include_vassals ?= {
+				holder = root
+				change = scope:change
+				take_baronies = yes
+			}
+		}
+		resolve_title_and_vassal_change = scope:change
+
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 25
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 50
+			}
+		}
+	}
+	option = { # Sell it to the Bandit King
+		trigger = { 
+			character:lineofbandit1 = title:c_obishamba.holder
+			any_in_list = {
+				list = revoke_titles
+				target_is_de_jure_liege_or_above = title:d_shanwo 
+			}
+		}
+		name = seregul.0104.b
+		add_short_term_gold = 200
+		create_title_and_vassal_change = {
+			type = granted
+			save_scope_as = change
+			add_claim_on_loss = yes
+		}
+		every_in_list = {
+			list = revoke_titles
+			change_title_holder_include_vassals ?= {
+				holder = character:lineofbandit1
+				change = scope:change
+				take_baronies = yes
+			}
+		}
+		resolve_title_and_vassal_change = scope:change
+
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 100
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 75
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 50
+			}
+		}
+	}
+	after = {
+		if = { 
+			limit = { character:lineofbukumagen1 = { is_imprisoned_by = character:lineofagathohin173 } }
+			execute_prisoner_effect = {
+				VICTIM = character:lineofbukumagen1
+				EXECUTIONER = character:lineofagathohin173
 			}
 		}
 	}
@@ -1994,8 +2140,7 @@ seregul.0201 = { #Focus West
 		if = {
 			limit = { scope:toya = { has_character_flag = toya_vassalized } }
 			scope:toya = {
-				vassal_contract_set_obligation_level = { type = jizya_special_rights level = 1 } 
-				vassal_contract_set_obligation_level = { type = special_contract level = 4 }
+				trigger_event = seregul.0007
 				remove_character_flag = toya_vassalized
 			}
 		}
@@ -2103,8 +2248,7 @@ seregul.0202 = { #Negotiate with Terilaen
 		if = {
 			limit = { scope:toya = { has_character_flag = toya_vassalized } }
 			scope:toya = {
-				vassal_contract_set_obligation_level = { type = jizya_special_rights level = 1 } 
-				vassal_contract_set_obligation_level = { type = special_contract level = 4 }
+				trigger_event = seregul.0007
 				remove_character_flag = toya_vassalized
 			}
 		}
@@ -2140,9 +2284,8 @@ seregul.0250 = { # Pél is stabilized
 		}
 		add_legitimacy = 1000
 		root.dynasty = { add_dynasty_prestige = 250 }
-		title:k_pel = { add_title_law = single_heir_succession_law }
 	}
-	after = { hidden_effect = { remove_title_law = vassal_conclave_dynastic_elective_succession_law } }
+	after = { hidden_effect = { title:k_pel = { remove_title_law = vassal_conclave_dynastic_elective_succession_law } } }
 }
 
 seregul.0251 = { # Five years to stabilize Pél!
@@ -2155,19 +2298,24 @@ seregul.0251 = { # Five years to stabilize Pél!
 		character = root
 		animation = worry
 	}
-	trigger = {
-		NOT = {
-			is_target_in_global_variable_list = {
-				name = unavailable_unique_decisions
-				target = flag:decision_stabilize_pel
-			}
-		}
-	}
+	trigger = { global_var:pel_destabilized = yes }
 	immediate = {
-		title:d_shanwo = {
+		title:d_barasi = {
 			every_de_jure_county_holder = {
 				limit = { is_independent_ruler = yes }
 				add_to_list = target_character
+			}
+		}
+		title:d_shanwo = {
+			every_de_jure_county_holder = {
+				limit = { is_independent_ruler = yes }
+				add_to_list = target_character_2
+			}
+		}
+		title:d_pel = {
+			every_de_jure_county_holder = {
+				limit = { is_independent_ruler = yes }
+				add_to_list = target_character_3
 			}
 		}
 	}
@@ -2181,24 +2329,26 @@ seregul.0251 = { # Five years to stabilize Pél!
 				add_trait = paranoid
 			}
 		}
-		trigger_event = {
-			id = seregul.0252
-			years = 5
-		}
 	}
 	option = { # I have unfinished business in Barasi
 		name = seregul.0251.b
-		trigger = { NOT = { completely_controls = title:c_shalala } }
-		start_war = {
-			casus_belli = stabilize_pel_cb
-			target = title:c_shalala.holder
+		trigger = { 
+			NOT = { 
+				completely_controls = title:d_barasi
+				title:d_barasi = { 
+					any_de_jure_county_holder = { 
+						is_independent_ruler = yes
+						NOT = { is_at_war_with = character:lineofagathohin173 } 
+					} 
+				}
+			} 
 		}
-	}
-	option = { # I have unfinished business in the East
-		name = seregul.0252.c
-		trigger = { NOT = { completely_controls = title:d_shanwo } }
 		every_in_list = {
 			list = target_character
+			limit = { 
+				NOT = { is_at_war_with = character:lineofagathohin173 }
+				is_independent_ruler = yes
+			}
 			character:lineofagathohin173 = {
 				start_war ?= {
 					casus_belli = stabilize_pel_cb
@@ -2206,13 +2356,95 @@ seregul.0251 = { # Five years to stabilize Pél!
 				}
 			}
 		}
+		every_vassal_or_below = {
+			limit = {
+				OR = {
+					culture != root.culture
+					faith != root.faith
+				}
+				highest_held_title_tier > tier_barony
+			}
+			add_opinion = { modifier = angry_opinion target = root opinion = -30 }
+		}
+	}
+	option = { # I have unfinished business in the East
+		name = seregul.0252.c
+		trigger = { 
+			NOT = { 
+				completely_controls = title:d_shanwo
+				title:d_shanwo = { 
+					any_de_jure_county_holder = {
+						is_independent_ruler = yes
+						NOT = { is_at_war_with = character:lineofagathohin173 } 
+					} 
+				}
+			} 
+		}
+		every_in_list = {
+			list = target_character_2
+			limit = { 
+				NOT = { is_at_war_with = character:lineofagathohin173 }
+				is_independent_ruler = yes
+			}
+			character:lineofagathohin173 = {
+				start_war ?= {
+					casus_belli = stabilize_pel_cb
+					target ?= prev
+				}
+			}
+		}
+		every_vassal_or_below = {
+			limit = {
+				OR = {
+					culture != root.culture
+					faith != root.faith
+				}
+				highest_held_title_tier > tier_barony
+			}
+			add_opinion = { modifier = angry_opinion target = root opinion = -30 }
+		}
 	}
 	option = { # I have unfinished business in the West
 		name = seregul.0252.d
-		trigger = { NOT = { completely_controls = title:c_mokuba } }
-		start_war = {
-			casus_belli = stabilize_pel_cb
-			target = title:c_mokuba.holder
+		trigger = { 
+			NOT = { 
+				completely_controls = title:d_pel
+				title:d_pel = {
+					any_de_jure_county_holder = { 
+						is_independent_ruler = yes
+						NOT = { is_at_war_with = character:lineofagathohin173 } 
+					}
+				}
+			} 
+		}
+		every_in_list = {
+			list = target_character_3
+			limit = { 
+				NOT = { is_at_war_with = character:lineofagathohin173 }
+				is_independent_ruler = yes
+			}
+			character:lineofagathohin173 = {
+				start_war ?= {
+					casus_belli = stabilize_pel_cb
+					target ?= prev
+				}
+			}
+		}
+		every_vassal_or_below = {
+			limit = {
+				OR = {
+					culture != root.culture
+					faith != root.faith
+				}
+				highest_held_title_tier > tier_barony
+			}
+			add_opinion = { modifier = angry_opinion target = root opinion = -30 }
+		}
+	}
+	after = {
+		trigger_event = {
+			id = seregul.0252
+			years = 5
 		}
 	}
 }
@@ -2231,14 +2463,7 @@ seregul.0252 = { # Time's up, the heartlands of Pél revolt!
 		character = scope:rebel_leader
 		animation = aggressive_sword
 	}
-	trigger = {
-		NOT = {
-			is_target_in_global_variable_list = {
-				name = unavailable_unique_decisions
-				target = flag:decision_stabilize_pel
-			}
-		}
-	}
+	trigger = { global_var:pel_destabilized = yes }
 	immediate = {
 		title:k_pel = {
 			ordered_dejure_vassal_title_holder = {
@@ -2373,7 +2598,13 @@ seregul.0254 = { # Seregul has lost Pél!
 				save_scope_as = change
 			}
 			becomes_independent ?= { change = scope:change }
-			resolve_title_and_vassal_change ?= scope:change
+		}
+		resolve_title_and_vassal_change ?= scope:change
+	}
+	after = {
+		set_global_variable = {
+			name = pel_destabilized
+			value = no
 		}
 	}
 }
@@ -2448,7 +2679,7 @@ seregul.0300 = { # Think to the future
 			}
 		}
 		add_dread = 10
-		add_unpressed_claim = title:d_balan_lai_leader
+		add_prestige = medium_prestige_gain
 		ai_chance = {
 			base = 0 # LotR: This should be tied to WotR mode.
 			modifier = { # Game Rule
@@ -2488,7 +2719,7 @@ seregul.0300 = { # Think to the future
 				limit = { this != root }
 				add_opinion = {
 					modifier = grateful_opinion
-					opinion = 10
+					opinion = 15
 					target = root
 				}
 			}
@@ -3644,7 +3875,7 @@ seregul.0402 = { # The First Gift
 			limit = { character:lineofagathohin173 != title:d_balan_lai_leader.holder }
 			trigger_event = {
 				id = seregul.0403
-				days = {300 400}
+				days = { 300 400 }
 			}
 		}
 	}
@@ -3727,7 +3958,7 @@ seregul.0404 = { # The Final Gift
 		add_character_flag = end_of_gifts
 		trigger_event = {
 			id = seregul.0405
-			years = 4
+			years = 7
 		}
 	}
 }
@@ -3890,6 +4121,7 @@ seregul.0410 = { # Time's up
 				}
 				add_to_list ?= betrayed_by_seregul
 			}
+			remove_confederation_member = root
 		}
 		title:d_balan_lai_leader.holder = {
 			start_war = {
@@ -3913,11 +4145,7 @@ seregul.0410 = { # Time's up
 	option = { # @&#$?&! 
 		name = seregul.0410.a
 		add_stress = major_stress_impact_gain
-		title:d_balan_lai_leader.holder.confederation = {
-			every_confederation_member = {
-				trigger_event = seregul.0411
-			}
-		}
+		title:d_balan_lai_leader.holder = { trigger_event = seregul.0411 }
 		every_in_list = {
 			list = betrayed_by_seregul
 			scope:join_war = {
@@ -3957,6 +4185,16 @@ seregul.0411 = { # Seregul has betrayed us!
 	option = { # @&#$?&! 
 		name = seregul.0411.a
 		custom_tooltip = seregul.0411.a.tt
+		confederation = {
+			every_confederation_member = {
+				limit = { this != root }
+				send_interface_toast = {
+					title = seregul.0411.tt
+					left_icon = character:lineofagathohin173
+					right_icon = title:d_balan_lai_leader.holder 
+				}
+			}
+		}
 		## Set up event to DOW via council vote: see Jamie
 	}
 }
@@ -4215,76 +4453,54 @@ seregul.0415 = { # War over - Seregul defeated!
 	title = seregul.0415.t
 	desc = {
 		first_valid = {
-			triggered_desc = {
-				trigger = {
-					OR = {
-						root != scope:attacker
-						AND = {
-							root = scope:attacker
-							exists = global_var:seregul_exposed
-						}
-					}
-				}
+			triggered_desc = { # Imrazor desc
+				trigger = { root = scope:imrazor }
 				desc = seregul.0415.desc.a
 			}
-			triggered_desc = {
-				trigger = { 
-					root = scope:attacker
-					NOT = { exists = global_var:seregul_exposed } 
-				}
+			triggered_desc = { # Seregul desc
+				trigger = { root = scope:seregul }
 				desc = seregul.0415.desc.b
 			}
 		}
 	}
 	
 	left_portrait = {
-		character = scope:defender
+		character = scope:imrazor
 		animation = celebrate_sword
 	}
 	right_portrait = {
-		character = scope:attacker
+		character = scope:seregul
 		animation = prisondungeon
 	}
 	immediate = {
-		character:lineofagathohin173 = {
-			remove_trait = balan_lai_member
-		}
+		scope:loser = { save_scope_as = seregul }
+		scope:winner = { save_scope_as = imrazor }
+		character:lineofagathohin173 = { remove_trait = balan_lai_member }
 	}
 
-	option = {
-		trigger = { 
-			OR = {
-				root != scope:attacker
-				AND = {
-					root = scope:attacker
-					exists = global_var:seregul_exposed
-				}
-			}
-		}
+	option = { # Imrazor version
+		trigger = { root = scope:imrazor }
 		name = seregul.0415.a
-		root = {
+		scope:imrazor = {
 			execute_prisoner_effect = {
-				VICTIM = scope:attacker
-				EXECUTIONER = this
+				VICTIM = scope:seregul
+				EXECUTIONER = scope:imrazor
 			}
 		}
 		add_prestige = massive_prestige_gain
 	}
-	option = {
-		trigger = { 
-			root = scope:attacker 
-			NOT = { exists = global_var:seregul_exposed }
-		}
+	option = { # Seregul version of the event
+		trigger = { root = scope:seregul }
 		name = seregul.0415.b
 		root.dynasty = {
 			add_dynasty_prestige = -500
 			add_dynasty_prestige_level = -1
 		}
 		show_as_tooltip = {
-			title:d_balan_lai_leader.holder = {
+			scope:imrazor = {
 				execute_prisoner_effect = {
-					VICTIM =scope:attacker
-					EXECUTIONER = title:d_balan_lai_leader.holder
+					VICTIM = scope:seregul
+					EXECUTIONER = scope:imrazor
 				}
 			}
 		}
@@ -4293,7 +4509,7 @@ seregul.0415 = { # War over - Seregul defeated!
 		title:d_balan_lai_leader.holder.confederation = {
 			every_confederation_member = {
 				add_opinion = {
-					target = title:k_pel.holder
+					target = scope:seregul
 					opinion = -200
 					modifier = outraged_opinion
 				}
@@ -4417,5 +4633,300 @@ seregul.0416 = { # Stormhost's demands
 				add = 50
 			}
 		}
+	}
+}
+
+seregul.0417 = { # A new Prince of Pél, probably a placeholder event until we can make this a vote in the Balan-Lai
+	content_source = realms_dlc
+	type = character_event
+	theme = crown
+	title = seregul.0417.t
+	override_background = { reference = docks_adunai }
+	desc = seregul.0417.desc
+
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	right_portrait = {
+		character = scope:potential_prince_1
+		animation = thinking
+	}
+	lower_left_portrait = scope:potential_prince_2
+	lower_center_portrait = scope:potential_prince_3
+	lower_right_portrait = scope:potential_prince_4
+
+	immediate = { 
+		lotr_balan_lai_list_potential_princes_effect = yes
+		ordered_courtier = {
+			limit = {
+                any_close_family_member = { is_landed = no }
+				culture = { 
+					OR = {
+						this = culture:kharadunaim
+						any_parent_culture_or_above = { this = culture:kharadunaim }
+					}
+				}
+                is_male = yes
+			}
+			order_by = {
+            	value = 0
+                add = diplomacy
+                add = intrigue
+            }
+			position = 1
+			save_scope_as = fallback_prince
+		}
+		hidden_effect = {
+			if = {
+				limit = { root != title:c_arpel.holder }
+				create_title_and_vassal_change = {
+					type = usurped
+					save_scope_as = change2
+					add_claim_on_loss = no
+				}
+				title:c_arpel = {
+					change_title_holder = {
+						holder = root
+						change = scope:change2
+					}
+				}
+				resolve_title_and_vassal_change = scope:change2
+			}
+		}
+		ordered_in_list = {
+			list = potential_prince
+			order_by = {
+				value = 0
+				add = diplomacy
+				add = intrigue
+			}
+			position = 1
+			check_range_bounds = no
+			save_scope_as ?= potential_prince_1
+		}
+		if = {
+			limit = { exists = scope:potential_prince_1 }
+			ordered_in_list = {
+				list = potential_prince
+				order_by = {
+					value = 0
+					add = diplomacy
+					add = intrigue
+				}
+				position = 2
+				check_range_bounds = no
+				save_scope_as ?= potential_prince_2
+			}
+		}
+		if = {
+			limit = { exists = scope:potential_prince_2 }
+			ordered_in_list = {
+				list = potential_prince
+				order_by = {
+					value = 0
+					add = diplomacy
+					add = intrigue
+				}
+				position = 3
+				check_range_bounds = no
+				save_scope_as ?= potential_prince_3
+			}
+		}
+		if = {
+			limit = { exists = scope:potential_prince_3 }
+			ordered_in_list = {
+				list = potential_prince
+				order_by = {
+					value = 0
+					add = diplomacy
+					add = intrigue
+				}
+				position = 4
+				check_range_bounds = no
+				save_scope_as ?= potential_prince_4
+			}
+		}
+		title:k_pel = { add_title_law = vassal_conclave_dynastic_elective_succession_law }
+	}
+
+	option = {
+		trigger = { exists = scope:potential_prince_1 }
+		name = seregul.0417.a
+		hidden_effect = { scope:potential_prince_1 = { set_employer = root } }
+		create_title_and_vassal_change = {
+			type = granted
+			save_scope_as = change
+			add_claim_on_loss = no
+		}
+		title:k_pel = {
+			change_title_holder_include_vassals = {
+				holder = scope:potential_prince_1
+				change = scope:change
+			}
+		}
+		title:c_arpel = {
+			change_title_holder_include_vassals = {
+				holder = scope:potential_prince_1
+				change = scope:change
+			}
+		}
+		resolve_title_and_vassal_change = scope:change
+		scope:potential_prince_1 = { add_trait = balan_lai_member }
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 100
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 70
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 25
+			}
+		}
+	}
+	option = {
+		trigger = { exists = scope:potential_prince_2 }
+		name = seregul.0417.b
+		hidden_effect = { scope:potential_prince_2 = { set_employer = root } }
+		create_title_and_vassal_change = {
+			type = granted
+			save_scope_as = change
+			add_claim_on_loss = no
+		}
+		title:k_pel = {
+			change_title_holder_include_vassals = {
+				holder = scope:potential_prince_2
+				change = scope:change
+			}
+		}
+		title:c_arpel = {
+			change_title_holder_include_vassals = {
+				holder = scope:potential_prince_2
+				change = scope:change
+			}
+		}
+		resolve_title_and_vassal_change = scope:change
+		scope:potential_prince_2 = { add_trait = balan_lai_member }
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 10
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 25
+			}
+		}
+	}
+	option = {
+		trigger = { exists = scope:potential_prince_3 }
+		name = seregul.0417.c
+		hidden_effect = { scope:potential_prince_3 = { set_employer = root } }
+		create_title_and_vassal_change = {
+			type = granted
+			save_scope_as = change
+			add_claim_on_loss = no
+		}
+		title:k_pel = {
+			change_title_holder_include_vassals = {
+				holder = scope:potential_prince_3
+				change = scope:change
+			}
+		}
+		title:c_arpel = {
+			change_title_holder_include_vassals = {
+				holder = scope:potential_prince_3
+				change = scope:change
+			}
+		}
+		resolve_title_and_vassal_change = scope:change
+		scope:potential_prince_3 = { add_trait = balan_lai_member }
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 10
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 25
+			}
+		}
+	}
+	option = {
+		trigger = { exists = scope:potential_prince_4 }
+		name = seregul.0417.d
+		hidden_effect = { scope:potential_prince_4 = { set_employer = root } }
+		create_title_and_vassal_change = {
+			type = granted
+			save_scope_as = change
+			add_claim_on_loss = no
+		}
+		title:k_pel = {
+			change_title_holder_include_vassals = {
+				holder = scope:potential_prince_4
+				change = scope:change
+			}
+		}
+		title:c_arpel = {
+			change_title_holder_include_vassals = {
+				holder = scope:potential_prince_4
+				change = scope:change
+			}
+		}
+		resolve_title_and_vassal_change = scope:change
+		scope:potential_prince_4 = { add_trait = balan_lai_member }
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 5
+			}
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 25
+			}
+		}
+	}
+	option = { # Fall back, just look for a courtier
+		trigger = { NOT = { exists = scope:potential_prince_1 } }
+		name = seregul.0417.e
+		create_title_and_vassal_change = {
+			type = granted
+			save_scope_as = change
+			add_claim_on_loss = no
+		}
+		title:k_pel = {
+			change_title_holder_include_vassals = {
+				holder = scope:fallback_prince
+				change = scope:change
+			}
+		}
+		title:c_arpel = {
+			change_title_holder_include_vassals = {
+				holder = scope:fallback_prince
+				change = scope:change
+			}
+		}
+		resolve_title_and_vassal_change = scope:change
+		scope:fallback_prince = { add_trait = balan_lai_member }
 	}
 }

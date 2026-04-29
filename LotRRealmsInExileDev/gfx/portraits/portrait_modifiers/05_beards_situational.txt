@@ -1,0 +1,32 @@
+﻿
+beards_situational = { #LotR
+	usage = game
+	priority = 10
+	selection_behavior = max
+
+	no_beard = { 
+		dna_modifiers = {
+            accessory = {
+                mode = add
+                gene = beards
+                template = no_beard
+                range = { 0 1 } # For the randomness to work correctly
+            }
+        }   
+		outfit_tags = { beardless beardles_plague }
+		weight = {
+			base = 0
+			modifier = { # LotR: Beardless characters do not have beards... :)
+                add = 2000
+                exists = this
+                has_trait = beardless
+            }
+            modifier = { # LotR: Beardrot makes your beard fall out
+                add = 2000
+                exists = this
+                has_trait = beardless_plague
+            }
+		}
+	}
+	
+}

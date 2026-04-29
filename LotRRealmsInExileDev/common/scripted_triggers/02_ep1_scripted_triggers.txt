@@ -74,8 +74,8 @@ ep1_is_sponsor_valid_inspiration_basic = {
 ep1_character_had_or_has_inspiration_type_trigger = {
 	OR = {
 		AND = {
-			exists = var:created_artifact_slot_type
-			var:created_artifact_slot_type = flag:$TYPE$
+			exists = var:created_artifact_type
+			var:created_artifact_type = flag:$TYPE$
 		}
 		inspiration ?= { has_inspiration_type = $TYPE$_inspiration }
 	}

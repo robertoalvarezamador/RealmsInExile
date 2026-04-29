@@ -427,20 +427,29 @@ portrait_wear_no_crown_trigger = { # Rulers should be coronated to wear a crown 
 		trigger_if = { # No crowns for uncoronated characters
 			limit = { has_ach_dlc_trigger = yes }
 			has_realm_law = uncrowned
-			NOT = { coronation_proper_artifact_regalia_trigger = yes } #don't take off your fancy hat if you care about regalia. But do take it off if you care about crowns AND regalia
+			NOR = { #don't take off your fancy hat if you care about regalia. But do take it off if you care about crowns AND regalia
+				coronation_proper_artifact_regalia_trigger = yes 
+				coronation_proper_artifact_throne_trigger = yes
+			} 
 		}
 
 		trigger_if = { # Unlanded spouses of uncoronated ruler's shouldn't have crowns
 			limit = {
 				is_married = yes
 				has_ach_dlc_trigger = yes
-				NOT = { coronation_proper_artifact_regalia_trigger = yes }
+				NOR = {
+					coronation_proper_artifact_regalia_trigger = yes 
+					coronation_proper_artifact_throne_trigger = yes
+				}
 			}
 			is_landed = no
 			primary_spouse ?= {
 				is_landed = yes
 				has_realm_law = uncrowned
-				NOT = { coronation_proper_artifact_regalia_trigger = yes }
+				NOR = {
+					coronation_proper_artifact_regalia_trigger = yes 
+					coronation_proper_artifact_throne_trigger = yes
+				}
 			}
 		}
 

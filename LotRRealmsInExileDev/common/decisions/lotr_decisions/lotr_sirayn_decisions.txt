@@ -2851,6 +2851,14 @@ decision_khorahil_infiltrate_yellow_mountains = { #For RoA Khorahil and Indur - 
 			prestige_level >= 2
 		}
 		intrigue >= 15
+		custom_tooltip = {
+			text = decision_khorahil_infiltrate_yellow_mountains.tt4
+			any_realm_county = {
+				any_neighboring_county = {
+					empire = title:e_yellow_mountains
+				}
+			}
+		}
 	}
 	cost = {
 		prestige = 250

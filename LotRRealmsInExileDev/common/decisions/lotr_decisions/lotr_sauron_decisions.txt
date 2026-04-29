@@ -257,7 +257,11 @@ decision_dark_lord_hegemony_sauron = {
 				# 	}
 
 				# }
-				title:c_minas_tirith.holder.top_overlord = root
+				
+				custom_tooltip = {
+					text = you_or_subject_hold_minas_tirith
+					title:c_minas_tirith.holder.top_overlord = root
+				}
 				custom_tooltip = {
 					text = tooltip_gondor_has_fallen
 					OR = {
@@ -298,6 +302,9 @@ decision_dark_lord_hegemony_sauron = {
 		}
 		resolve_title_and_vassal_change = scope:title_change
 		set_primary_title_to = title:h_dark_lord
+		title:e_mordor = { 
+			set_de_jure_liege_title = title:h_dark_lord
+		}
 
 		every_tributary = {
 			add_to_list = tributaries

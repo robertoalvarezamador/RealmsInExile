@@ -7350,9 +7350,18 @@ d_pelargir = { # Pelargir
 		holder = lineofelured1
 		liege = e_gondor
 	}
+	5667.4.1 = {
+        holder = lineofelured3 #Gelmir
+    }
 	5700.1.1 = {
 		government = feudal_government
 	}
+    5731.3.15 = {
+        holder = lineofelured5 #Glorfindel
+    }
+    5814.10.24 = {
+        holder = lineofelured7 #Pelethanor
+    }
 	6431.1.1 = {
 		holder = lebennin1 # Earnur
 		liege = e_gondor_steward
@@ -7530,6 +7539,18 @@ c_pelargir = { #Pelargir
 	5525.12.6 = { # Elured is given the title of Pelargir 40 years after Kinstrife
 		holder = lineofelured1
 	}
+	5667.4.1 = {
+        holder = lineofelured3 #Gelmir
+    }
+	5700.1.1 = {
+		government = feudal_government
+	}
+    5731.3.15 = {
+        holder = lineofelured5 #Glorfindel
+    }
+    5814.10.24 = {
+        holder = lineofelured7 #Pelethanor
+    }
 	6431.1.1 = {
 		holder = lebennin1 # Earnur			
 		liege = d_pelargir 
@@ -7959,6 +7980,21 @@ c_calimir = { #Calimir
 	5481.1.1 = {
 		holder = lineofanarion27
 	}
+	5525.12.6 = { # Elured is given the title of Pelargir 40 years after Kinstrife
+		holder = lineofelured1
+	}
+	5667.4.1 = {
+        holder = lineofelured3 #Gelmir
+    }
+	5700.1.1 = {
+		government = feudal_government
+	}
+    5731.3.15 = {
+        holder = lineofelured5 #Glorfindel
+    }
+    5814.10.24 = {
+        holder = lineofelured7 #Pelethanor
+    }
 	6431.1.1 = {
 		holder = lebennin1 # Earnur			
 		liege = d_pelargir 
@@ -10331,6 +10367,20 @@ k_belfalas = { # Principality of Dol Amroth
 		}
 		effect = {
 			lotr_set_court_language_effect = { LANGUAGE = language_sindarin }
+			holder ?= {
+				vassal_contract_set_obligation_level = { type = feudal_government_taxes level = 1 }
+				vassal_contract_set_obligation_level = { type = feudal_government_levies level = 1 }
+				vassal_contract_set_obligation_level = { type = council_rights level = 1 }
+				if = {
+					limit = {
+						liege = { government_has_flag = governement_is_administrative }
+					}
+					vassal_contract_set_obligation_level = { type = government_change_rights level = 1 }
+				}
+				else = {
+					vassal_contract_set_obligation_level = { type = title_revocation_rights level = 1 }
+				}
+			}
 		}
 	}
 	4050.6.15 = {

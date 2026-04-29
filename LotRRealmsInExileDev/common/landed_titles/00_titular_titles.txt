@@ -364,6 +364,14 @@ e_arthedain = {
 	always_follows_primary_heir = yes
 	ignore_titularity_for_title_weighting = yes
 	capital = c_fornost
+	ai_primary_priority = {
+		if = {
+			limit = {
+				NOT = { has_title = title:e_arnor }
+			}
+			add = @always_primary_score
+		}
+	}
 }
 
 k_arne = {

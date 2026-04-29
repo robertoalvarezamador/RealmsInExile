@@ -1264,7 +1264,34 @@ lotr_on_title_gain = {
 							}
 						}
 						scope:title ?= {
-							set_county_culture = culture:kazgumhoth
+							if = {
+								limit = {
+									title_province = {
+										OR = {
+											geographical_region = middleearth_harad_far
+											geographical_region = middleearth_uttersouth
+											geographical_region = middleearth_harad_bayoformal
+											geographical_region = middleearth_mountains_yellow
+										}
+									}
+								}
+								set_county_culture = culture:rukhashai
+							}
+							else_if = {
+								limit = {
+									title_province = {
+										OR = {
+											geographical_region = middleearth_forodwaith
+											geographical_region = middleearth_west_arnor
+											geographical_region = middleearth_west_eregion
+											geographical_region = middleearth_mountains_blue
+											geographical_region = middleearth_west_beleriand
+										}										
+									}
+								}
+								set_county_culture = culture:uruk_ongmair
+							}
+							else = { set_county_culture = culture:kazgumhoth }
 							set_county_faith = root.faith
 							if = {
 								limit = { county.development_level >= medium_development_level }
@@ -1933,7 +1960,7 @@ lotr_on_title_gain = {
 			}
 			else = { add_character_modifier = elven_child_legitimacy_boost_modifier }
 		}
-		if = {
+		if = { # Seregul does not like other people getting elected
             limit = { 
                 scope:title = title:d_balan_lai_leader
                 title:d_balan_lai_leader.holder != character:lineofagathohin173
@@ -1946,10 +1973,10 @@ lotr_on_title_gain = {
                 }
             }
         }
-		if = {
+		if = { # Seregul inherits the Balan Lai on the canon path
             limit = { 
                 scope:title = title:d_balan_lai_leader
-                character:lineofagathohin173 = {
+                character:lineofagathohin173 ?= {
 					this = title:d_balan_lai_leader.holder
 					OR = {
 						has_character_flag = accepted_stormhost
@@ -1964,6 +1991,13 @@ lotr_on_title_gain = {
 				}
             }
         }
+		if = { # Pel has to be stabilized
+			limit = {
+				scope:title = title:k_pel
+				global_var:pel_destabilized = yes
+			}
+			title:k_pel.holder = { add_character_modifier = pel_destabilized_modifier }
+		}
 		if = { 
 			limit = { is_gondor =yes }
 			gondor_strength_gamerule_buffs = yes

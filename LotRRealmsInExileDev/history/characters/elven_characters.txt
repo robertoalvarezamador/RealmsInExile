@@ -9565,7 +9565,6 @@ lineoforopher3 = { # Thranduil the Elvenking
 			recipient = character:lineofgalion
 			court_position = butler_court_position
 		}
-		add_character_modifier = elf_child_limit_modifier
 	}
 
 	5612.9.12 = {
@@ -9576,6 +9575,7 @@ lineoforopher3 = { # Thranduil the Elvenking
 				dead_relation = character:lineoforopher4
 			}
 		}
+		add_character_modifier = elf_child_limit_modifier
 	}
 }
 
@@ -12900,6 +12900,11 @@ lineofthandronen1 = { # Thandronen of Lorien (LOTR TCG, 2002)
 		birth = yes
 	}
 
+	3893.12.4 = {
+		add_spouse = lineofthandronen2
+		set_relation_soulmate = character:lineofthandronen2
+	}
+
 	6014.7.9 = {
 		employer = lineoffinarfin5
 		add_trait_xp = {
@@ -12909,13 +12914,51 @@ lineofthandronen1 = { # Thandronen of Lorien (LOTR TCG, 2002)
 	}
 }
 
-lineofthandronen2 = { # Fereveldir of Lorien (LOTR TCG, 2002)
+lineofthandronen2 = {
+	name = Amgaladh
+	female = yes
+
+	religion = faith_eldar
+	culture = galadhrim
+
+	sexuality = heterosexual
+
+	trait = calm
+	trait = shy
+	trait = humble
+
+	# diplomacy = 
+	# martial = 
+	# stewardship = 
+	# intrigue = 
+	# learning = 
+	# prowess = 
+
+	trait = education_stewardship_3
+	trait = lifestyle_herbalist
+	trait = lifestyle_physician
+
+	3105.4.20 = {
+		birth = yes
+	}
+
+	6014.7.9 = {
+		employer = lineoffinarfin5
+		add_trait_xp = {
+			trait = lifestyle_blademaster
+			value = 66
+		}
+	}
+}
+
+lineofthandronen3 = { # Fereveldir of Lorien (LOTR TCG, 2002)
 	name = Fereveldir
 
 	religion = faith_eldar
 	culture = galadhrim
 
 	father = lineofthandronen1
+	mother = lineofthandronen2
 
 	sexuality = heterosexual
 
@@ -12947,13 +12990,14 @@ lineofthandronen2 = { # Fereveldir of Lorien (LOTR TCG, 2002)
 	}
 }
 
-lineofthandronen3 = { # Ferevellon of Lorien (LOTR TCG, 2002)
+lineofthandronen4 = { # Ferevellon of Lorien (LOTR TCG, 2002)
 	name = Ferevellon
 
 	religion = faith_eldar
 	culture = galadhrim
 
 	father = lineofthandronen1
+	mother = lineofthandronen2
 
 	sexuality = heterosexual
 
@@ -13101,7 +13145,7 @@ lineofcalaglin = { # Calaglin of Lorien (LOTR TCG, 2002)
 	}
 
 	6014.7.9 = {
-		employer = lineofeltariel
+		employer = lineoftirneldor3
 	}
 }
 

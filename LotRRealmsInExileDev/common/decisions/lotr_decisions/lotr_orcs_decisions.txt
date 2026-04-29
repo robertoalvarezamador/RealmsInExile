@@ -3084,7 +3084,10 @@ decision_azog_claim_final_victory = { # Azog reaches his peak
 
 	is_valid = {
 		is_independent_ruler = yes
-		has_title = title:k_gundabad
+		OR = {
+			has_title = title:k_gundabad
+			any_vassal_or_below = { has_title = title:k_gundabad }
+		}
 		has_title = title:e_misty_mountains
 		prestige_level >= 4
 	}

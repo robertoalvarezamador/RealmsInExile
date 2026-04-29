@@ -198,7 +198,7 @@ linekagrikk1wife = {
 	name = Nuik
 	
 	religion = orc_spider_cult
-    	culture = echomaker_goblin
+    culture = echomaker_goblin
 	
 	female = yes
 	
@@ -221,7 +221,7 @@ linekagrikk2 = {
 	
 	dynasty = dynasty_kagrikk
 	religion = orc_spider_cult
-    	culture = echomaker_goblin
+    culture = echomaker_goblin
 	
 	father = linekagrikk1
 	mother = linekagrikk1wife
@@ -241,10 +241,92 @@ linekagrikk2 = {
 	}				
 }
 
-
 lineukkri1 = {
-	name = Rucka
+	name = Tucka
+	dynasty = dynasty_ukkri
+	religion = orc_spider_cult
+    culture = echomaker_goblin
 	
+	diplomacy = 4
+    martial = 6
+    stewardship = 7
+    intrigue = 4
+    learning = 6
+    prowess = 7
+	
+	
+	6715.11.21 = {
+		birth = yes
+	}
+	6775.04.16 = {
+		add_spouse = lineukkri2
+	}
+
+	6784.7.15 = {				
+		death = { death_reason = death_fallen_from_a_mountain }		
+	}				
+}
+
+lineukkri2 = {
+	name = Mucka
+	female = yes
+	religion = orc_spider_cult
+    culture = echomaker_goblin
+	
+	diplomacy = 4
+    martial = 6
+    stewardship = 7
+    intrigue = 4
+    learning = 6
+    prowess = 7
+	
+	
+	
+	6735.11.21 = {
+		birth = yes
+	}
+	6780.11.21 = {				
+		death = { death_reason = death_childbirth }		
+	}				
+}
+
+lineukkri3 = {
+	name = Bucka
+	father = lineukkri1
+	mother = lineukkri2
+	dynasty = dynasty_ukkri
+	religion = orc_spider_cult
+    culture = echomaker_goblin
+	
+	diplomacy = 4
+    martial = 6
+    stewardship = 7
+    intrigue = 4
+    learning = 6
+    prowess = 7
+	
+	trait = rowdy
+	
+	trait = physique_good_1
+	trait = giant
+	trait = intellect_bad_2
+	6775.11.21 = {
+		birth = yes
+        give_nickname = nick_the_big_ym
+        effect = {
+            add_character_flag = {
+                flag = had_nickname_event
+            }
+        }
+	}
+	6785.9.15 = {				
+		death = { death_reason = death_beaten killer = lineukkri4 }		
+	}				
+}
+lineukkri4 = {
+	name = Rucka
+	father = lineukkri1
+	mother = lineukkri2
 	dynasty = dynasty_ukkri
 	religion = orc_spider_cult
     culture = echomaker_goblin
@@ -275,7 +357,6 @@ lineukkri1 = {
 		death = { death_reason = death_vanished }		
 	}				
 }
-
 # Rise of Angmar Yellow Mountains
 lineilkrum1 = {
 	name = Klalg
@@ -1646,6 +1727,12 @@ lineofrakhas1 = {	#RoA Ruler
 			add_character_flag = had_nickname_event
 		}
 	}
+	5380.1.1 = {	#Khorahil's Shadow Grows
+		add_character_modifier = {
+			modifier = orcs_settling_mablad_dum
+			years = 52
+		}
+	}
 	5431.11.04 = {	#Dies at age 91
 		death = { death_reason = death_manhunted_eaten }	#Hunted down in retribution for slaying Klalug
 	}
@@ -1674,6 +1761,12 @@ lineofklakk1 = {	#RoA Ruler
 		give_nickname = nick_the_vain
 		effect = {
 			add_character_flag = had_nickname_event
+		}
+	}
+	5380.1.1 = {	#Khorahil's Shadow Grows
+		add_character_modifier = {
+			modifier = orcs_settling_mablad_dum
+			years = 52
 		}
 	}
 	5431.9.02 = {

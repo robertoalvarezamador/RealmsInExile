@@ -1238,7 +1238,7 @@ reclaim_homeland_interaction = {
 
 demand_good_faith_conversion = {
 	category = interaction_category_religion
-	icon = elven_conversion_interaction
+	icon = attempt_elven_conversion
 	notification_text = LIEGE_DEMAND_CONVERSION
 
 	ai_maybe = yes
@@ -1803,5 +1803,246 @@ demand_good_faith_conversion = {
 			desc = might_ask_for_something_in_return_warning_line_break
 			add = 0
 		}
+	}
+}
+
+convince_evil_neighbor_interaction = {
+	category = interaction_category_religion
+	icon = attempt_elven_conversion
+	desc = convince_evil_neighbor_interaction_desc
+	
+	auto_accept = yes
+
+	is_shown = {
+		scope:actor = {
+			is_good_undying = yes
+			is_ruler = yes
+		}
+		scope:recipient = {
+			is_ai = yes
+			OR = {
+				is_human = yes
+				is_hobbit = yes
+				is_druedain = yes 
+			}
+			faith_is_good = no
+			is_landed = yes
+		}
+	}
+	is_valid_showing_failures_only = {
+		scope:actor = { is_available_adult = yes }
+		scope:recipient ?= { is_available_adult = yes }
+		scope:actor = { is_at_war = no }
+		scope:recipient ?= { is_at_war = no }
+		custom_tooltip = {
+			text = convince_evil_neighbor_interaction_neighbor
+			scope:recipient = {
+				any_realm_county = { 
+					is_neighbor_to_realm = scope:actor 
+				}
+			}
+		}
+	}
+
+	on_accept = {
+		custom_tooltip = {
+			text = convince_evil_neighbor_interaction_travel
+			scope:actor = {
+				start_travel_plan = {
+					destination = scope:recipient.capital_province
+					on_start_on_action = petition_liege_start
+					on_travel_planner_cancel_on_action = petition_liege_travel_planner_exit 
+					on_arrival_event = elven_racial.0320
+					on_arrival_destinations = all_but_last
+				}
+			}
+		}
+	}
+
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 12
+		duchy = 12
+		kingdom = 12
+		empire = 12
+		hegemony = 12
+	}
+	
+	ai_targets = {
+		ai_recipients = neighboring_rulers_including_tributary_borders
+		max = 5
+	}
+
+	ai_targets = {
+		ai_recipients = neighboring_top_overlords_connected_by_land
+	}
+
+	force_notification = yes
+
+	ai_will_do = {
+		base = 5
+		#MINOR MODIFIERS
+		ai_military_threat_modifier_with_cbs = {
+			SENDER = scope:actor
+			RECEIVER = scope:recipient
+			MULTIPLIER = 1
+		}
+		#Zealous
+		modifier = {
+			scope:actor = { has_trait = zealous }
+			add = 100
+		}
+		# Rivalry modifier
+		modifier = {
+			desc = offer_vassalization_interaction_aibehavior_rival_tt
+			trigger = {
+				scope:actor = {
+					has_relation_rival = scope:recipient
+					NOT = { has_relation_nemesis = scope:recipient }
+				}
+			}
+			add = -10
+		}
+		# Nemesis modifier
+		modifier = {
+			desc = offer_vassalization_interaction_aibehavior_nemesis_tt
+			trigger = {
+				scope:actor = {
+					has_relation_nemesis = scope:recipient
+				}
+			}
+			add = -100
+		}
+
+		# Cultural Acceptance
+		modifier = { 
+			scope:actor = {
+				NOT = { # cultural condition below doesn't have to apply if both actor and recipient have nomadic_philosophy
+					has_trait = nomadic_philosophy
+					scope:recipient = { has_trait = nomadic_philosophy }
+				}
+				NOT = { has_same_culture_as = scope:recipient }
+				culture = {
+					cultural_acceptance = { target = scope:recipient.culture value < 50 }
+				}
+			}
+			add = {
+				add = -10
+				if = {
+					limit = { scope:actor.culture = { has_cultural_pillar = ethos_bellicose } }
+					add = -10
+				}
+			}
+			desc = cultural_acceptance_interaction_reason
+		}
+		# Same language
+		modifier = { 
+			add = 10
+			desc = speaks_same_language_interaction_reason
+			trigger = {
+				scope:actor = {
+					knows_language_of_culture = scope:recipient.culture
+				}
+			}
+		}
+
+		# I am higher rank than you
+		modifier = { 
+			desc = tributary_interaction_aibehavior_recipient_tier_tt
+			trigger = {
+				scope:actor = {
+					highest_held_title_tier > scope:recipient.highest_held_title_tier
+				}
+			}
+			add = {
+				value = scope:actor.highest_held_title_tier
+				subtract = scope:recipient.highest_held_title_tier 
+				multiply = 50
+				multiply = -1
+			}
+		}
+
+		#Far away
+		modifier = { 
+			desc = offer_vassalization_interaction_aibehavior_remoterealm_tt
+			trigger = {
+				scope:recipient = {
+					NOT = {
+						any_land_neighboring_realm_with_tributaries_owner = {
+							this = scope:actor
+						}
+					}
+				}
+				trigger_if = { #Islands we can get farther away
+					limit = {
+						scope:actor.capital_county = { is_coastal_county = yes }
+						any_sub_realm_county = { is_coastal_county = yes }
+					}
+					scope:actor.capital_province = { squared_distance = { target = scope:recipient.capital_province value >= squared_distance_huge } }
+				}
+				trigger_else = { #Inland is harder
+					scope:actor.capital_province = { squared_distance = { target = scope:recipient.capital_province value >= squared_distance_major } }
+				}
+			}
+			add = -50
+		}
+		#Legitimacy
+			modifier = {
+				desc = "LOW_LEGITIMACY_REASON"
+				add = -15
+				scope:recipient = {
+					has_legitimacy_flag = slightly_reduced_tributarization_acceptance
+				}
+			}
+			modifier = {
+				desc = "LOW_LEGITIMACY_REASON"
+				add = -25
+				scope:recipient = {
+					has_legitimacy_flag = reduced_tributarization_acceptance
+				}
+			}
+			modifier = {
+				desc = "LOW_LEGITIMACY_REASON"
+				add = -50
+				scope:recipient = {
+					has_legitimacy_flag = very_reduced_tributarization_acceptance
+				}
+			}
+			modifier = {
+				desc = "LOW_LEGITIMACY_REASON"
+				add = -75
+				scope:recipient = {
+					has_legitimacy_flag = massively_reduced_tributarization_acceptance
+				}
+			}
+		# HIGH LEGITIMACY
+			modifier = {
+				desc = "HIGH_LEGITIMACY_REASON"
+				add = 25
+				scope:recipient = {
+					has_legitimacy_flag = increased_tributarization_acceptance
+				}
+			}
+			modifier = {
+				desc = "HIGH_LEGITIMACY_REASON"
+				add = 50
+				scope:recipient = {
+					has_legitimacy_flag = very_increased_tributarization_acceptance
+				}
+			}
+			modifier = {
+				desc = "HIGH_LEGITIMACY_REASON"
+				add = 75
+				scope:recipient = {
+					has_legitimacy_flag = extra_increased_tributarization_acceptance
+				}
+			}
+		# OPINION INFLUENCE
+		opinion_modifier = { # Compare Opinion modifier.
+			who = scope:actor
+			opinion_target = scope:recipient
+			multiplier = 1
+		}
+	
 	}
 }

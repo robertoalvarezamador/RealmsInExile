@@ -2229,6 +2229,411 @@ elven_racial.0300 = { # Reject non-elf romance and seduce attempts where chance 
 	}
 }
 
+elven_racial.0320 = { # Attempt to convert evil neighbors to a good faith
+	content_source = realms_dlc
+	type = character_event
+	title = elven_racial.0320.t
+	desc = elven_racial.0320.desc
+	theme = elven
+
+	left_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+	right_portrait = {
+		character = scope:conversion_target
+		animation = dismissal
+	}
+	
+	immediate = {
+		root.location.county.holder = { save_scope_as = conversion_target }
+		add_piety = minor_piety_loss
+	}
+	option = { # Appeal to their sense of honor
+		name = elven_racial.0320.a
+		skill = martial
+		custom_tooltip = {
+			text = elven_racial.0320.a.tt
+			duel = {
+				skills = { martial prowess }
+				target = scope:conversion_target
+				50 = { # Succeed
+					desc = elven_racial.0320.a.success
+					compare_modifier = {
+						value = scope:duel_value
+						multiplier = 3.5
+						min = -49
+					}
+					send_interface_toast = {
+						title = elven_racial.0320.a.success
+						type = event_toast_effect_good
+						left_icon = root
+						right_icon = scope:conversion_target
+						add_stress = -20
+						add_elven_hope_effect = { VALUE = minor_elven_hope_gain HOPE_EFFECT = effect_elven_hope_positive_event_choice }
+						root = { save_scope_as = actor }
+						scope:conversion_target = { save_scope_as = recipient }
+						trigger_event = religious_interaction.2002
+						scope:conversion_target.capital_county = { generate_new_good_faith = yes }
+						scope:new_faith ?= { save_scope_as = conversion_faith }
+						hidden_effect = {
+							if = {
+								limit = {
+									exists = scope:conversion_target.capital_county
+									scope:conversion_target.capital_county.faith = scope:conversion_target.faith
+								}
+								save_scope_value_as = {
+									name = convert_capital
+									value = yes
+								}
+								scope:conversion_target.capital_county ?= { set_county_faith = scope:conversion_faith }
+							}
+						}
+						custom_tooltip = {
+							text = elven_racial.0320.a.success.tt
+							# Grab additional converters, and present them in the tooltip.
+							grab_spouses_and_family_to_convert_effect = yes
+							show_as_tooltip = {
+								convert_family_to_faith_effect = {
+									FALSE_CONVERSION = no
+									FORCED = yes
+								}
+							}
+							every_in_list = {
+								list = spouses_and_family_to_convert
+								# Don't say that people can convert when you know they can't
+								if = {
+									limit = {
+										faith = scope:conversion_target.faith
+										NOT = { has_crypto_religionist_secret_known_by_character_trigger = { CHARACTER = root } }
+										NOT =  { exists = secret_faith }
+									}
+									custom_tooltip = ask_for_conversion_interaction_accept_tooltip
+								}
+							}
+						}
+						# Fire event that handles actual conversion.
+						scope:conversion_target = {
+							trigger_event = false_conversion.0900
+						}
+
+						root = {
+							if = {
+								limit = {
+									any_character_struggle = {
+										involvement = involved
+										has_struggle_phase_parameter = piety_from_converting_involved_rulers
+										is_secondary_character_involvement_involved_trigger = {
+											CHAR = scope:recipient
+										}
+									}
+								}
+								add_piety = medium_piety_gain
+							}
+						}
+					}
+				}
+				50 = { # Failure
+					desc = elven_racial.0320.a.failure
+					compare_modifier = {
+						value = scope:duel_value
+						multiplier = -3.5
+						min = -49
+					}
+					send_interface_toast = {
+						title = elven_racial.0320.a.failure
+						type = event_toast_effect_bad
+						left_icon = root
+						right_icon = scope:conversion_target
+						add_stress = 20
+						add_elven_hope_effect = { VALUE = minor_elven_hope_loss HOPE_EFFECT = effect_elven_hope_negative_event_choice }
+						if = {
+							limit = { has_government = landless_adventurer_government }
+							add_character_flag = laamp_conversion_failed
+						}
+						scope:conversion_target ={
+							add_opinion = {
+								modifier = demanded_my_conversion_opinion
+								target = root
+							}
+						}
+						root = { save_scope_as = actor }
+						scope:conversion_target = { save_scope_as = recipient }
+						trigger_event = {
+							id = religious_interaction.2003
+						}
+					}
+				}
+			}
+		}
+	}
+
+	option = { # Inspire a change of heart in them
+		name = elven_racial.0320.b
+		skill = diplomacy
+		custom_tooltip = {
+			text = elven_racial.0320.b.tt
+			duel = {
+				skills = { intrigue diplomacy }
+				target = scope:conversion_target
+				50 = { # Succeed
+					desc = elven_racial.0320.a.success
+					compare_modifier = {
+						value = scope:duel_value
+						multiplier = 3.5
+						min = -49
+					}
+					send_interface_toast = {
+						title = elven_racial.0320.a.success
+						type = event_toast_effect_good
+						left_icon = root
+						right_icon = scope:conversion_target
+						add_stress = -20
+						add_elven_hope_effect = { VALUE = minor_elven_hope_gain HOPE_EFFECT = effect_elven_hope_positive_event_choice }
+						root = { save_scope_as = actor }
+						scope:conversion_target = { save_scope_as = recipient }
+						trigger_event = religious_interaction.2002
+						scope:conversion_target.capital_county = { generate_new_good_faith = yes }
+						scope:new_faith ?= { save_scope_as = conversion_faith }
+						hidden_effect = {
+							if = {
+								limit = {
+									exists = scope:conversion_target.capital_county
+									scope:conversion_target.capital_county.faith = scope:conversion_target.faith
+								}
+								save_scope_value_as = {
+									name = convert_capital
+									value = yes
+								}
+							}
+							scope:conversion_target.capital_county ?= { set_county_faith = scope:conversion_faith }
+						}
+
+						custom_tooltip = {
+							text = elven_racial.0320.a.success.tt
+							# Grab additional converters, and present them in the tooltip.
+							grab_spouses_and_family_to_convert_effect = yes
+							show_as_tooltip = {
+								convert_family_to_faith_effect = {
+									FALSE_CONVERSION = no
+									FORCED = yes
+								}
+							}
+							every_in_list = {
+								list = spouses_and_family_to_convert
+								# Don't say that people can convert when you know they can't
+								if = {
+									limit = {
+										faith = scope:conversion_target.faith
+										NOT = { has_crypto_religionist_secret_known_by_character_trigger = { CHARACTER = root } }
+										NOT =  { exists = secret_faith }
+									}
+									custom_tooltip = ask_for_conversion_interaction_accept_tooltip
+								}
+							}
+						}
+						# Fire event that handles actual conversion.
+						scope:conversion_target = {
+							trigger_event = false_conversion.0900
+						}
+
+						root = {
+							if = {
+								limit = {
+									any_character_struggle = {
+										involvement = involved
+										has_struggle_phase_parameter = piety_from_converting_involved_rulers
+										is_secondary_character_involvement_involved_trigger = {
+											CHAR = scope:recipient
+										}
+									}
+								}
+								add_piety = medium_piety_gain
+							}
+						}
+					}
+				}
+				50 = { # Failure
+					desc = elven_racial.0320.a.failure
+					compare_modifier = {
+						value = scope:duel_value
+						multiplier = -3.5
+						min = -49
+					}
+					send_interface_toast = {
+						title = elven_racial.0320.a.failure
+						type = event_toast_effect_bad
+						left_icon = root
+						right_icon = scope:conversion_target
+						add_stress = 20
+						add_elven_hope_effect = { VALUE = minor_elven_hope_loss HOPE_EFFECT = effect_elven_hope_negative_event_choice }
+						if = {
+							limit = { has_government = landless_adventurer_government }
+							add_character_flag = laamp_conversion_failed
+						}
+						scope:conversion_target ={
+							add_opinion = {
+								modifier = demanded_my_conversion_opinion
+								target = root
+							}
+						}
+						root = { save_scope_as = actor }
+						scope:conversion_target = { save_scope_as = recipient }
+						trigger_event = {
+							id = religious_interaction.2003
+						}
+					}
+				}
+			}
+		}
+	}
+	
+	option = { # Impress them with your splendor
+		name = elven_racial.0320.c
+		skill = learning
+		custom_tooltip = {
+			text = elven_racial.0320.c.tt
+			duel = {
+				skills = { learning stewardship }
+				target = scope:conversion_target
+				50 = { # Succeed
+					desc = elven_racial.0320.a.success
+					compare_modifier = {
+						value = scope:duel_value
+						multiplier = 3.5
+						min = -49
+					}
+					send_interface_toast = {
+						title = elven_racial.0320.a.success
+						type = event_toast_effect_good
+						left_icon = root
+						right_icon = scope:conversion_target
+						add_stress = -20
+						add_elven_hope_effect = { VALUE = minor_elven_hope_gain HOPE_EFFECT = effect_elven_hope_positive_event_choice }
+						root = { save_scope_as = actor }
+						scope:conversion_target = { save_scope_as = recipient }
+						trigger_event = religious_interaction.2002
+						scope:conversion_target.capital_county = { generate_new_good_faith = yes }
+						scope:new_faith ?= { save_scope_as = conversion_faith }
+						hidden_effect = {
+							if = {
+								limit = {
+									exists = scope:conversion_target.capital_county
+									scope:conversion_target.capital_county.faith = scope:conversion_target.faith
+								}
+								save_scope_value_as = {
+									name = convert_capital
+									value = yes
+								}
+							}
+							scope:conversion_target.capital_county ?= { set_county_faith = scope:conversion_faith }
+						}
+						
+						custom_tooltip = {
+							text = elven_racial.0320.a.success.tt
+							# Grab additional converters, and present them in the tooltip.
+							grab_spouses_and_family_to_convert_effect = yes
+							show_as_tooltip = {
+								convert_family_to_faith_effect = {
+									FALSE_CONVERSION = no
+									FORCED = yes
+								}
+							}
+							every_in_list = {
+								list = spouses_and_family_to_convert
+								# Don't say that people can convert when you know they can't
+								if = {
+									limit = {
+										faith = scope:conversion_target.faith
+										NOT = { has_crypto_religionist_secret_known_by_character_trigger = { CHARACTER = root } }
+										NOT =  { exists = secret_faith }
+									}
+									custom_tooltip = ask_for_conversion_interaction_accept_tooltip
+								}
+							}
+						}
+						# Fire event that handles actual conversion.
+						scope:conversion_target = {
+							trigger_event = false_conversion.0900
+						}
+
+						root = {
+							if = {
+								limit = {
+									any_character_struggle = {
+										involvement = involved
+										has_struggle_phase_parameter = piety_from_converting_involved_rulers
+										is_secondary_character_involvement_involved_trigger = {
+											CHAR = scope:recipient
+										}
+									}
+								}
+								add_piety = medium_piety_gain
+							}
+						}
+					}
+				}
+				50 = { # Failure
+					desc = elven_racial.0320.a.failure
+					compare_modifier = {
+						value = scope:duel_value
+						multiplier = -3.5
+						min = -49
+					}
+					send_interface_toast = {
+						title = elven_racial.0320.a.failure
+						type = event_toast_effect_bad
+						left_icon = root
+						right_icon = scope:conversion_target
+						add_stress = 20
+						add_elven_hope_effect = { VALUE = minor_elven_hope_loss HOPE_EFFECT = effect_elven_hope_negative_event_choice }
+						if = {
+							limit = { has_government = landless_adventurer_government }
+							add_character_flag = laamp_conversion_failed
+						}
+						scope:conversion_target ={
+							add_opinion = {
+								modifier = demanded_my_conversion_opinion
+								target = root
+							}
+						}
+						root = { save_scope_as = actor }
+						scope:conversion_target = { save_scope_as = recipient }
+						trigger_event = {
+							id = religious_interaction.2003
+						}
+					}
+				}
+			}
+		}
+	}
+	after = {
+		hidden_effect = {
+			if = {
+				limit = {
+					any_character_active_contract = {
+						has_task_contract_type = lotr_laamp_0001
+					}
+				}
+				random_character_active_contract = {
+					limit = { has_task_contract_type = lotr_laamp_0001 }
+					this.task_contract_location = { save_scope_as = conversion_return_point }
+				}
+			}
+			if = {
+				limit = { has_government = landless_adventurer_government }
+				current_travel_plan ?= { abort_travel_plan = yes }
+				start_travel_plan = { #Travel to the contract giver's capital
+					destination = scope:conversion_return_point
+					players_use_planner = no
+					on_arrival_event = lotr_laamp_contract_schemes.0004
+					#return_trip = no # One way
+				}
+			}
+		}
+	}
+}
+
 ## Elven General events
 
 elven_racial.0400 = { #Elven guest management
@@ -3201,6 +3606,10 @@ elven_racial.1213 = { # A glimpse of rare plumage
 			}
 			else = { add_trait = lifestyle_poet }
 		}
+	}
+	option = { # A hopeful sight indeed 
+		name = elven_racial.1213.c
+		add_elven_hope_effect = { VALUE = minor_elven_hope_gain HOPE_EFFECT = effect_elven_hope_wandered_the_forests }
 	}
 	after = {
 		trigger_event = elven_racial.1299
@@ -6503,6 +6912,7 @@ elven_racial.1417 = { # Baby Mûmak (this one's for you Ani)
 	theme = friendly
 	trigger = {
 		scope:border_patrol_province = { geographical_region = middleearth_uttersouth }
+		NOT = { has_character_modifier = pet_mumak }
 	}
 	override_background = {
 		reference = wilderness_activity

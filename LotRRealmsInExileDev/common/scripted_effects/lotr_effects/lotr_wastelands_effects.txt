@@ -208,11 +208,62 @@ ai_colonisation_effect = {
 							is_maiar_fallen = yes
 							is_nazgul = yes
 						}
-						capital_county = title:c_amon_lanc
+						capital_county = {
+							title_province = {
+								geographical_region = middleearth_west_rhovanion_mirkwood
+							}
+						}
 					}
 				}
 			}
 			set_county_culture = culture:kazgumhoth
+		}
+		else_if = { # If Southern Nazgul settles
+			limit = {
+				scope:new_holder = {
+					AND = {
+						OR = {
+							is_maiar_fallen = yes
+							is_nazgul = yes
+						}
+						capital_county = {
+							title_province = {
+								OR = {
+									geographical_region = middleearth_harad_far
+									geographical_region = middleearth_uttersouth
+									geographical_region = middleearth_harad_bayoformal
+									geographical_region = middleearth_mountains_yellow
+								}
+							}
+						}
+					}
+				}
+			}
+			set_county_culture = culture:rukhashai
+		}
+		else_if = { # If Angmar Nazgul settles
+			limit = {
+				scope:new_holder = {
+					AND = {
+						OR = {
+							is_maiar_fallen = yes
+							is_nazgul = yes
+						}
+						capital_county = {
+							title_province = {
+								OR = {
+									geographical_region = middleearth_forodwaith
+									geographical_region = middleearth_west_arnor
+									geographical_region = middleearth_west_eregion
+									geographical_region = middleearth_mountains_blue
+									geographical_region = middleearth_west_beleriand
+								}
+							}
+						}
+					}
+				}
+			}
+			set_county_culture = culture:uruk_ongmair
 		}
 		else_if = { # If nazgul settles
 			limit = {
@@ -1310,10 +1361,9 @@ lotr_WAC_create_settings_story_cycle = {
 				any_owned_story = { story_type = story_cycle_automated_colonisation_settings }
 			}
 		}
-		create_story = story_cycle_automated_colonisation_settings
-		random_owned_story = {
-			limit = { story_type = story_cycle_automated_colonisation_settings }
-			save_scope_as = story_as_var
+		create_story = {
+			type = story_cycle_automated_colonisation_settings
+			save_temporary_scope_as = story_as_var
 		}
 		set_variable = {
 			name = WAC_setttings
@@ -1324,7 +1374,7 @@ lotr_WAC_create_settings_story_cycle = {
 		limit = { any_owned_story = { story_type = story_cycle_automated_colonisation_settings } }
 		random_owned_story = {
 			limit = { story_type = story_cycle_automated_colonisation_settings }
-			save_scope_as = story_as_var
+			save_temporary_scope_as = story_as_var
 		}
 		set_variable = {
 			name = WAC_setttings
@@ -1335,20 +1385,23 @@ lotr_WAC_create_settings_story_cycle = {
 
 lotr_WAC_adjust_settings_effect = {
 	if = {
-		limit = {
-			NOT = {
-				var:WAC_setttings = {
-					has_variable = $VAR$
+		limit = { has_variable = WAC_setttings }
+		if = {
+			limit = {
+				NOT = {
+					var:WAC_setttings = {
+						has_variable = $VAR$
+					}
 				}
 			}
+			var:WAC_setttings = {
+				set_variable = $VAR$
+			}
 		}
-		var:WAC_setttings = {
-			set_variable = $VAR$
-		}
-	}
-	else = {
-		var:WAC_setttings = {
-			remove_variable = $VAR$
+		else = {
+			var:WAC_setttings = {
+				remove_variable = $VAR$
+			}
 		}
 	}
 }

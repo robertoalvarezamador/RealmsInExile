@@ -4473,19 +4473,19 @@ lotr_intro_events.7506 = { # Introduction to Seregul
 			add_legitimacy = -5000
 			add_prestige_level = -1
 		}
-		trigger_event = {
+		trigger_event = { # Choose a focus
 			id = seregul.9999
 			days = 3
 		}
-		trigger_event = {
+		trigger_event = { # Deal with your wife's lover
 			id = seregul.0001
 			days = 7
 		}
-		trigger_event = {
+		trigger_event = { # The Stormhost letter
 			id = seregul.0300
-		   days = { 300 400 }
+		   days = { 1000 1200 }
 		}
-		trigger_event = {
+		trigger_event = { # Pél might revolt
 			id = seregul.0251
 			years = 5
 		}
@@ -4790,17 +4790,13 @@ lotr_intro_events.7518 = { # Introduction to Azulzir's Travels Laamp
 		has_dlc_feature = landless_playable # Don't trigger if not acutally a laamp
 	}
 
-	immediate = {
-		domicile = {
-			add_domicile_building = camp_main_02
-			add_domicile_building = baggage_train_02
-			add_domicile_building = barber_tent_01
-			add_domicile_building = barber_tent_reference_corpus			
-			add_domicile_building = baggage_train_scribes
-		}	
-		add_character_modifier = {	#Makes first trip possible
+	immediate = {	
+		hidden_effect = {
+			trigger_event = { id = lotr_thani_hazad.4003 }
+		}
+		add_character_modifier = {	#Makes first trips possible
 			modifier = azulzir_prepared_travel
-			years = 1
+			years = 5
 		}					
 		add_gold = 750 # inhereted Fortune from father
 	}
@@ -4809,10 +4805,11 @@ lotr_intro_events.7518 = { # Introduction to Azulzir's Travels Laamp
 	option = {# I hope to see the utter south, with all its trade and vibrancy, and return to share what I have discovered!
 		name = lotr_intro_events.7518.a
 		custom_tooltip = lotr_intro_events.7518.a.tt
+		add_realm_law_skip_effects = camp_purpose_explorers
 		domicile ?= { change_provisions = medium_provisions_gain }
-		domicile = { 
-			add_domicile_building = supply_tent_02			
-			add_domicile_building = supply_tent_sutler
+		domicile = { 		
+			add_domicile_building = supply_tent_01			
+			add_domicile_building = supply_tent_sutler			
 		}
 		add_prestige = minor_prestige_gain		
         start_travel_plan = { #Travel to the caravan
@@ -4830,9 +4827,10 @@ lotr_intro_events.7518 = { # Introduction to Azulzir's Travels Laamp
 		name = lotr_intro_events.7518.b
 		custom_tooltip = lotr_intro_events.7518.b.tt
 		domicile ?= { change_provisions = medium_provisions_gain }
+		add_realm_law_skip_effects = camp_purpose_explorers
 		domicile = { 
-			add_domicile_building = camp_fire_02			
-			add_domicile_building = camp_fire_local_hangers_on
+			add_domicile_building = camp_fire_01			
+			add_domicile_building = camp_fire_local_hangers_on				
 		}	
         add_prestige = minor_prestige_gain
         start_travel_plan = { #Travel to the caravan
@@ -4849,11 +4847,31 @@ lotr_intro_events.7518 = { # Introduction to Azulzir's Travels Laamp
 	option = { # I Hope to explore the world, find a new home, and get away from the city life!
 		name = lotr_intro_events.7518.c
 		custom_tooltip = lotr_intro_events.7518.c.tt
+		add_realm_law_skip_effects = camp_purpose_explorers
 		domicile ?= { change_provisions = medium_provisions_gain }
 		domicile = {
+			add_domicile_building = settlement_supplies_01
 			add_domicile_building = settlement_supplies_02
 		}		
 		ai_chance = { base = 0 } #player only so we don't random adunai somewhere
+	}
+}
+
+lotr_intro_events.7519 = { #Introduction to Lômizîr of the Eight Princedom, T.A. 1349
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.7519.t
+	desc = lotr_intro_events.7519.desc
+	theme = migration
+	override_background = { reference = throne_room }
+
+	left_portrait = {
+		character = root
+		animation = personality_greedy
+	}
+	option = {
+		name = lotr_intro_events.7519.a 
+		province:5389 = { add_province_modifier = mining_amethyst_province_modifier }
 	}
 }
 
@@ -5640,6 +5658,16 @@ lotr_intro_events.7916 = { # Introduction to King Zimrikhâr of Anarike
 	}
 }
 
+lotr_intro_events.7917 = { #introduction to Abrazamir the Utmost serene of Anarike
+	hidden = yes
+	immediate = {
+		trigger_event = {
+			id = anarike.1001
+			days = 0
+		}
+	}
+}
+
 # Sirayn 7950-7990
 
 lotr_intro_events.7951 = { # Introduction to Mâkha Khamrattyn, the Last Bulgan
@@ -5951,6 +5979,10 @@ lotr_intro_events.7958 = { # Introduction to Aykafaak of Ambason
 		name = lotr_intro_events.7958.a
 	}
 }
+
+
+### KHY Rise of Angmar ###
+
 
 # Codya - 7990-7999
 

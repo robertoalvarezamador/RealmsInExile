@@ -132,6 +132,7 @@ tenet_primacy_of_ulmo = {
 	}
 
 	parameters = {
+		sailing_traits_more_common_faith = yes
 	}
 
 	character_modifier = {
@@ -1790,6 +1791,7 @@ tenet_corsairs = { # corsair tenet - lets you raid better
 		faith_can_raid_overseas = yes
 		lotr_extra_raid_loot = yes
 		lotr_harder_to_convert = yes
+		sailing_traits_more_common_faith = yes
 	}
 }
 
@@ -2133,6 +2135,131 @@ tenet_communal_celebrations = {
 	traits = {
 		virtues = { generous comfort_eater }
 		sins = { arrogant inappetetic greedy }
+	}
+}
+
+tenet_tumrakhis_chosen = {
+	icon = core_tenet_unrelenting_faith
+
+	is_shown = {
+		religion = religion:talataerim_religion
+	}
+
+	can_pick = {
+		doctrine:doctrine_pluralism_fundamentalist = { is_in_list = selected_doctrines }
+		custom_description = {
+			text = incompatible_tenet_pacifism_trigger
+			NOT = { doctrine:tenet_pacifism = { is_in_list = selected_doctrines } }
+		}
+		custom_description = {
+			text = incompatible_with_influence_trigger
+			NOR = {
+				doctrine:doctrine_echoes_of_the_ainur = { is_in_list = selected_doctrines }
+				doctrine:doctrine_a_people_apart = { is_in_list = selected_doctrines }
+			}
+		}
+	}
+
+	piety_cost = {
+		if = {
+			limit = {
+				OR = {
+					#rhas_doctrine = pagan_hostility_doctrine
+					#religion_tag = hinduism_religion
+					#religion_tag = islam_religion
+				}
+			}
+			value = faith_tenet_cost_mid
+		}
+		else_if = {
+			limit = {
+				#religion_tag = judaism_religion
+
+			}
+			value = faith_tenet_cost_high
+		}
+		else = {
+			value = faith_tenet_cost_massive
+		}
+
+		# Multiplier for keeping same tenet
+		if = {
+			limit = { has_doctrine = tenet_pursuit_of_power }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+	}
+
+	parameters = {
+		warmonger = yes
+		successful_sieges_give_piety = yes
+		faith_can_raid = yes
+		piety_from_long_peace = -0.5
+	}
+
+	character_modifier = {
+		ai_war_chance = 0.5
+		ai_war_cooldown = -0.25
+		prowess = 4
+		tolerance_advantage_mod = 2
+	}
+
+	traits = {
+		virtues = { zealous }
+		sins = { craven }
+	}
+}
+
+tenet_children_of_khand = {
+	icon = core_tenet_reincarnation
+
+	is_shown = {
+		religion = religion:talataerim_religion
+	}
+
+	piety_cost = {
+		if = {
+			limit = {
+				always = no #LOTR
+				OR = {
+					#religion_tag = christianity_religion
+					#religion_tag = judaism_religion
+				}
+			}
+			value = faith_tenet_cost_low
+		}
+		else_if = {
+			limit = {
+				has_doctrine = freepeoples_hostility_doctrine
+				# has_doctrine = pagan_hostility_doctrine
+			}
+			value = faith_tenet_cost_high
+		}
+		else = {
+			value = faith_tenet_cost_mid
+		}
+
+	}
+	can_pick = {
+		custom_description = {
+			text = doctrine_requires_head_of_faith_trigger
+			NOT = {
+				doctrine:doctrine_no_head = { is_in_list = selected_doctrines }
+			}
+		}
+		custom_description = {
+			text = incompatible_tenet_sacred_shadows_trigger
+			NOT = {
+				doctrine:tenet_sacred_shadows = { is_in_list = selected_doctrines }
+			}
+		}
+	}
+
+	parameters = {
+		seek_indulgences_active = yes
+		seek_indulgences_active_2 = yes
+		excommunication_active = yes
+		reincarnation_resistance_to_conversion = yes
+		reincarnation_events_active = yes
 	}
 }
 

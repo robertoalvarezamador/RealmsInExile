@@ -78,8 +78,8 @@ tamer_attribute = {
 	portrait_pose = "throne_room_one_handed_passive_2"
 	accolade_categories = { men_at_arms army_bonus militant forceful leader aggressive defensive cavalry heavy_fighter }
 
-	
-	potential = { 
+	#founding and successor requirements
+	squire_perfect_fit = {
 		prowess >= 22
      	has_trait = lifestyle_hunter
 		OR = {
@@ -89,12 +89,15 @@ tamer_attribute = {
 			has_trait = shrewd
 		}
 	}
-	#founding and successor requirements
-	squire_perfect_fit = {
-		marauder_attribute_trigger = yes
-	}
 	squire_acceptable_fit = {
-		marauder_attribute_acceptable_trigger = yes
+		OR = {
+			prowess >= 22
+			has_trait = lifestyle_hunter
+			has_trait = lifestyle_blademaster
+			has_trait = strong
+			has_trait = physique_good
+			has_trait = shrewd
+		}
 	}
 
 	weight = {

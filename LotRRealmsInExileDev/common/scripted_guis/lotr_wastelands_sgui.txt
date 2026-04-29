@@ -365,6 +365,19 @@ lotr_WAC_building_construction_guilds_settings = {
 ### Holdings ###
 
 lotr_WAC_holding_castle_settings = {
+	is_valid = {
+		custom_tooltip = {
+			text = WASTELANDS_AUTOMATION_SETTINGS_BUILDINGS_CASTLE_VALID_TT
+			is_landed = yes
+			OR = {
+				government_has_flag = government_is_feudal
+				government_has_flag = government_is_mandala
+				government_has_flag = government_is_clan
+				government_has_flag = government_is_orcish
+				government_has_flag = government_is_administrative
+			}
+		}
+	}
 	effect = {
 		lotr_WAC_create_settings_story_cycle = yes
 		lotr_WAC_adjust_settings_effect = { VAR = lotr_WAC_holding_castle_settings }
@@ -372,6 +385,18 @@ lotr_WAC_holding_castle_settings = {
 }
 
 lotr_WAC_holding_city_settings = {
+	is_valid = {
+		custom_tooltip = {
+			text = WASTELANDS_AUTOMATION_SETTINGS_BUILDINGS_CITY_VALID_TT
+			is_landed = yes
+			OR = {
+				government_has_flag = government_is_hobbit
+				government_has_flag = government_is_republic
+				government_has_flag = government_is_oligarchy
+				government_has_flag = government_is_administrative
+			}
+		}
+	}
 	effect = {
 		lotr_WAC_create_settings_story_cycle = yes
 		lotr_WAC_adjust_settings_effect = { VAR = lotr_WAC_holding_city_settings }
@@ -379,6 +404,16 @@ lotr_WAC_holding_city_settings = {
 }
 
 lotr_WAC_holding_temple_settings = {
+	is_valid = {
+		custom_tooltip = {
+			text = WASTELANDS_AUTOMATION_SETTINGS_BUILDINGS_TEMPLE_VALID_TT
+			is_landed = yes
+			OR = {
+				government_has_flag = government_is_theocracy
+				government_has_flag = government_is_mandala
+			}
+		}
+	}
 	effect = {
 		lotr_WAC_create_settings_story_cycle = yes
 		lotr_WAC_adjust_settings_effect = { VAR = lotr_WAC_holding_temple_settings }
@@ -386,6 +421,17 @@ lotr_WAC_holding_temple_settings = {
 }
 
 lotr_WAC_holding_tribe_settings = {
+	is_valid = {
+		custom_tooltip = {
+			text = WASTELANDS_AUTOMATION_SETTINGS_BUILDINGS_TRIBE_VALID_TT
+			is_landed = yes
+			OR = {
+				government_has_flag = government_is_orcish
+				government_has_flag = government_is_tribal
+				government_has_flag = government_is_wanua
+			}
+		}
+	}
 	effect = {
 		lotr_WAC_create_settings_story_cycle = yes
 		lotr_WAC_adjust_settings_effect = { VAR = lotr_WAC_holding_tribe_settings }
@@ -393,6 +439,16 @@ lotr_WAC_holding_tribe_settings = {
 }
 
 lotr_WAC_holding_delving_settings = {
+	is_valid = {
+		custom_tooltip = {
+			text = WASTELANDS_AUTOMATION_SETTINGS_BUILDINGS_DELVING_VALID_TT
+			is_landed = yes
+			OR = {
+				is_orc = yes
+				is_dwarf = yes
+			}
+		}
+	}
 	effect = {
 		lotr_WAC_create_settings_story_cycle = yes
 		lotr_WAC_adjust_settings_effect = { VAR = lotr_WAC_holding_delving_settings }
@@ -400,6 +456,13 @@ lotr_WAC_holding_delving_settings = {
 }
 
 lotr_WAC_holding_refuge_settings = {
+	is_valid = {
+		custom_tooltip = {
+			text = WASTELANDS_AUTOMATION_SETTINGS_BUILDINGS_REFUGE_VALID_TT
+			is_landed = yes
+			is_elf = yes
+		}
+	}
 	effect = {
 		lotr_WAC_create_settings_story_cycle = yes
 		lotr_WAC_adjust_settings_effect = { VAR = lotr_WAC_holding_refuge_settings }

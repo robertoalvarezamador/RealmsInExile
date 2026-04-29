@@ -4,26 +4,7 @@ activity_explore_history = {
 
 	is_shown = {
 		is_playable_character = yes
-		OR = {
-			AND = {
-				OR = { #Freep Eldar, Istari and Numenorean-descendants have access to Histories/Propaganda
-					lotr_has_numenorean_culture_trigger = yes
-					is_eldar = yes
-					is_istari = yes
-				}
-				religion = { is_in_family = rf_eruhini }
-			}
-			AND = {
-				lotr_has_numenorean_culture_trigger = yes
-				faith = {
-					OR = { #Faiths with Adunaic tenets have access to Histories/Propaganda
-						has_doctrine = tenet_adunaic_birthright
-						has_doctrine = tenet_adunaic_mandate
-						has_doctrine = tenet_memory_of_akallabeth
-					}
-				}
-			}
-		}
+		lotr_can_explore_histories = yes
 		lotr_is_shown_basic_activity_trigger = yes # LOTR
 		#Every other activity must be blocked until an uncrowned AI crowns themselves
 		trigger_if = {

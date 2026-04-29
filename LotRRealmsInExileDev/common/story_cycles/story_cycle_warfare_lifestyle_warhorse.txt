@@ -2,21 +2,21 @@
 	visible = yes
 	
 	icon = {
-		trigger = {
-			# always = yes
-			is_elf = no
-			dynasty != dynasty:dynasty_eorl
-		}
-		reference = "gfx/interface/icons/regimenttypes/nomad_lancers.dds"
+		trigger = { story_owner = { is_elf = yes } }
+		reference = "gfx/interface/icons/regimenttypes/grey_elven_heavy_cavalry.dds"
 	}
 	icon = {
-		trigger = { dynasty = dynasty:dynasty_eorl }
+		trigger = { story_owner.dynasty = dynasty:dynasty_eorl }
 		reference = "gfx/interface/icons/regimenttypes/eorlingas_warriors.dds"
 	}
 	icon = {
-		trigger = { is_elf = yes }
-		reference = "gfx/interface/icons/regimenttypes/grey_elven_heavy_cavalry.dds"
+		trigger = {
+			always = yes
+		}
+		reference = "gfx/interface/icons/regimenttypes/nomad_lancers.dds"
 	}
+	
+	
 	background = {
 		reference = "gfx/interface/illustrations/event_scenes/courtyard.dds"
 	}
@@ -41,19 +41,23 @@
 			horse_fierceness_fierceness_modifier
 			horse_practice_modifier
 			cursed_horse_modifier
+			#LotR
+			meara_story_modifier
+			elf_horse_story_modifier
+			bonded_with_steed_modifier
 		}
 	}
 
 	on_setup = {
 		assign_horse_gender_effect = { GENDER = random }
 		story_owner = {
-			if = {
+			if = { #LotR
 				limit = { dynasty = dynasty:dynasty_eorl }
 				add_character_modifier = {
 					modifier = meara_story_modifier
 				}
 			}
-			else_if = {
+			else_if = { #LotR
 				limit = { is_elf = yes }
 				add_character_modifier = {
 					modifier = elf_horse_story_modifier
@@ -65,10 +69,11 @@
 				name = warhorse_modifier_level
 				value = 0
 			}
+			#LotR - Naming historical horses
 			if = { #Snowmane - Théoden's horse
-				limit = { has_character_flag = theoden_king }
+				limit = { this = character:lineofeorl28 }
 				scope:story = {
-					set_variable = {#Snowmane
+					set_variable = { #Snowmane
 						name = story_cycle_horse_name
 						value = flag:snowmane
 					}
@@ -77,7 +82,7 @@
 			if = { #Ashere - Héra's horse
 				limit = { this = character:lineofeorl15 }
 				scope:story = {
-					set_variable = {#Ashere
+					set_variable = { #Ashere
 						name = story_cycle_horse_name
 						value = flag:ashere
 					}
@@ -86,7 +91,7 @@
 			if = { #Thunar - Helm's horse
 				limit = { this = character:lineofeorl11 }
 				scope:story = {
-					set_variable = {#Thunar
+					set_variable = { #Thunar
 						name = story_cycle_horse_name
 						value = flag:thunar
 					}
@@ -95,10 +100,10 @@
 			if = { #Asfaloth - Glorfindel's horse
 				limit = { this = character:lineofglorfindel }
 				scope:story = {
-					set_variable = {#Asfaloth
-							name = story_cycle_horse_name
-							value = flag:bucephalus #Reflavoured to Asfaloth
-						}
+					set_variable = { #Asfaloth
+						name = story_cycle_horse_name
+						value = flag:bucephalus #Reflavoured to Asfaloth
+					}
 				}
 			}
 		}

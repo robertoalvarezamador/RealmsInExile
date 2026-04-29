@@ -5888,14 +5888,792 @@ lotr_thani_hazad.4002 = { # 3 options Arrival in Zadan An Adun, continue to Korl
 		ai_chance = { base = 25 }
 	}
 }
+lotr_thani_hazad.4003 = {
+	type = character_event
+	hidden = yes
+	
+	immediate = {
+		domicile = {
+			add_domicile_building = camp_main_02
+			add_domicile_building = baggage_train_01
+			add_domicile_building = barber_tent_01
+			add_domicile_building = baggage_train_02
+			add_domicile_building = barber_tent_02						
+		}		
+	}	
+}
 
-lotr_thani_hazad.4010 = { # 3 options Arrival at Arpel, continue to Mag and Tumag, as far east as we can go or stay
+### Location: Pel ##
+
+lotr_thani_hazad.4010 = { # Within the Walls of Arpel - first day in the city
 	content_source = realms_dlc
+	window = visit_settlement_window	
 	type = character_event
 	title = lotr_thani_hazad.4010.t
 	desc = lotr_thani_hazad.4010.desc
 	theme = travel_learning
+	override_background = { reference = ep3_city_gate }
+
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+
+	immediate = {
+		save_scope_as = azulzir
+		title:c_arpel.holder = { save_scope_as = seregul }
+		# Initialise the relationship tracker if this is the first event in the chain
+		if = {
+			limit = { NOT = { has_global_variable = azulzir_seregul_relation } }
+			set_global_variable = {
+				name = azulzir_seregul_relation
+				value = 1
+			}
+		}
+	}
+
+	option = { # Lay in proper provision
+		name = lotr_thani_hazad.4010.a
+		custom_tooltip = lotr_thani_hazad.4010.a.tt
+		domicile ?= { change_provisions = 900 }
+		remove_short_term_gold = 105
+		add_prestige = minor_prestige_gain
+		ai_chance = {
+			base = 35
+		}
+	}
+
+	option = { # Wager a portion of the inheritance on a trading venture
+		name = lotr_thani_hazad.4010.b
+		custom_tooltip = lotr_thani_hazad.4010.b.tt
+		remove_short_term_gold = 210
+		add_prestige = medium_prestige_gain
+		# add_character_flag = { flag = arpel_ship_venture }
+		ai_chance = {
+			base = 25
+		}
+	}
+
+	option = { # Walk her streets and rest a while
+		name = lotr_thani_hazad.4010.c
+		custom_tooltip = lotr_thani_hazad.4010.c.tt
+		add_prestige = minor_prestige_gain
+		ai_chance = {
+			base = 40
+		}
+	}
+	after = {
+		if = {
+			limit = {
+				scope:seregul = {
+					OR  = {
+						has_trait = vengeful
+						has_trait = paranoid
+						has_trait = wrathful
+						has_trait = schemer
+					}
+				}
+			}
+			trigger_event = { id = lotr_thani_hazad.4011 days = { 2 4 } }
+		}
+		else = {
+			trigger_event = { id = lotr_thani_hazad.4021 days = { 2 4 } }
+		}		
+	}
+}
+
+
+lotr_thani_hazad.4011 = { # A Cry from the Painted House - the arrest in the rich quarter
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_thani_hazad.4011.t
+	desc = lotr_thani_hazad.4011.desc
+	theme = intrigue
+	override_background = { reference = ep3_city_gate }
+
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	right_portrait = {
+		character = scope:arrested_gentleman
+		animation = anger
+	}
+	lower_left_portrait = {
+		character = scope:arpel_guard
+		animation = aggressive_sword
+		
+	}
+
+	immediate = {
+		save_scope_as = azulzir
+		title:c_arpel.holder = { save_scope_as = seregul }
+		if = {
+			limit = { NOT = { has_global_variable = azulzir_seregul_relation } }
+			set_global_variable = {
+				name = azulzir_seregul_relation
+				value = 1
+			}
+		}
+
+		# Older Pel gentleman, dressed for council, dragged from the painted house
+		# Pel native -> use the province's culture and faith, NOT Seregul's (Seregul is Adunaic)
+		create_character = {
+			age = { 55 65 }
+			gender = male
+			culture = title:c_arpel.title_province.culture
+			faith = title:c_arpel.title_province.faith
+			location = title:c_arpel.title_province
+			dynasty = none
+			random_traits = no
+			trait = education_stewardship_2
+			trait = honest
+			trait = just
+			trait = brave
+			diplomacy = {
+				min_template_high_skill
+				max_template_high_skill
+			}
+			learning = {
+				min_template_high_skill
+				max_template_high_skill
+			}
+			save_scope_as = arrested_gentleman
+		}
+
+		# The captain of Seregul's guard - in dark mail, has a Pel mother
+		create_character = {
+			age = { 28 38 }
+			gender = male
+			culture = scope:seregul.culture
+			faith = scope:seregul.faith
+			# location = title:c_arpel.title_province
+			employer = scope:seregul
+			dynasty = none
+			random_traits = no
+			trait = education_martial_4
+			trait = brave
+			trait = callous
+			trait = deceitful
+			martial = {
+				min_template_high_skill
+				max_template_high_skill
+			}
+			prowess = {
+				min_template_high_skill
+				max_template_high_skill
+			}
+			save_scope_as = arpel_guard
+			after_creation = {
+				add_character_flag = wear_armor
+			}
+		}
+	}
+
+	option = { # Approach - "I will go nearer"
+		name = lotr_thani_hazad.4011.a
+		custom_tooltip = lotr_thani_hazad.4011.a.tt
+		# Going where you aren't wanted: relation 1 -> 0
+		change_global_variable = {
+			name = azulzir_seregul_relation
+			add = -1
+		}
+		stress_impact = {
+			craven = minor_stress_impact_gain
+			paranoid = minor_stress_impact_gain
+			brave = minor_stress_impact_loss
+			just = minor_stress_impact_loss
+			compassionate = minor_stress_impact_loss
+		}
+		hidden_effect = {
+			trigger_event = { id = lotr_thani_hazad.4012 days = 0 }
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = { # Walk on - "This is not my country, nor my quarrel"
+		name = lotr_thani_hazad.4011.b
+		custom_tooltip = lotr_thani_hazad.4011.b.tt
+		# Seregul appreciates the discretion: relation 1 -> 2
+		change_global_variable = {
+			name = azulzir_seregul_relation
+			add = 1
+		}
+		stress_impact = {
+			brave = minor_stress_impact_gain
+			just = medium_stress_impact_gain
+			compassionate = medium_stress_impact_gain
+			honest = minor_stress_impact_gain
+			craven = minor_stress_impact_loss
+			callous = minor_stress_impact_loss
+		}
+		hidden_effect = {
+			trigger_event = { id = lotr_thani_hazad.4013 days = 0 }
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+
+lotr_thani_hazad.4012 = { # An Unlooked-for Invitation - investigate path
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_thani_hazad.4012.t
+	desc = lotr_thani_hazad.4012.desc
+	theme = intrigue
+	override_background = { reference = ep3_city_gate }
+
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:arpel_guard
+		animation = personality_dishonorable
+		
+	}
+
+	immediate = {
+		save_scope_as = azulzir
+		title:c_arpel.holder = { save_scope_as = seregul }
+		# Recreate the guard captain if the previous scope was lost between events
+		if = {
+			limit = { NOT = { exists = scope:arpel_guard } }
+			create_character = {
+				age = { 28 38 }
+				gender = male
+				culture = scope:seregul.culture
+				faith = scope:seregul.faith
+				# location = title:c_arpel.title_province
+				employer = scope:seregul
+				dynasty = none
+				#random_traits = no
+				trait = brave
+				trait = callous
+				trait = deceitful
+				martial = {
+					min_template_high_skill
+					max_template_high_skill
+				}
+				prowess = {
+					min_template_high_skill
+					max_template_high_skill
+				}
+				save_scope_as = arpel_guard
+				after_creation = {
+					add_character_flag = wear_armor
+				}
+			}
+		}
+	}
+
+	option = { # Bow and accept what cannot be refused
+		name = lotr_thani_hazad.4012.a
+		custom_tooltip = lotr_thani_hazad.4012.a.tt
+		hidden_effect = {
+			scope:seregul = {
+				trigger_event = { id = lotr_thani_hazad.4014 days = 1 }
+			}
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+
+lotr_thani_hazad.4013 = { # A Letter Pressed into My Hand - don't-investigate path
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_thani_hazad.4013.t
+	desc = lotr_thani_hazad.4013.desc
+	theme = intrigue
+	override_background = { reference = ep3_city_gate }
+
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:burgher
+		animation = stress
+	}
+	lower_right_portrait = {
+		character = scope:arpel_guard
+		animation = personality_dishonorable
+		
+	}
+
+	immediate = {
+		save_scope_as = azulzir
+		title:c_arpel.holder = { save_scope_as = seregul }
+		# The packet is on you whether you like it or not
+		#add_character_flag = has_spy_letter
+
+		# The desperate Pel burgher who pressed the letter into your hand
+		# Pel native -> use the province's culture and faith
+		create_character = {
+			age = { 35 50 }
+			gender = male
+			culture = title:c_arpel.title_province.culture
+			faith = title:c_arpel.title_province.faith
+			location = title:c_arpel.title_province
+			dynasty = none
+			#random_traits = no
+			trait = honest
+			trait = brave
+			trait = stubborn
+			intrigue = {
+				min_template_high_skill
+				max_template_high_skill
+			}
+			save_scope_as = burgher
+		}
+
+		# Recreate the guard captain if the previous scope was lost between events
+		if = {
+			limit = { NOT = { exists = scope:arpel_guard } }
+			create_character = {
+				age = { 28 38 }
+				gender = male
+				culture = scope:seregul.culture
+				faith = scope:seregul.faith
+				# location = title:c_arpel.title_province
+				employer = scope:seregul
+				dynasty = none
+				#random_traits = no
+				trait = brave
+				trait = callous
+				trait = deceitful
+				martial = {
+					min_template_high_skill
+					max_template_high_skill
+				}
+				prowess = {
+					min_template_high_skill
+					max_template_high_skill
+				}
+				save_scope_as = arpel_guard
+			}
+		}
+	}
+
+	option = { # No choice - I will be dining with the prince
+		name = lotr_thani_hazad.4013.a
+		custom_tooltip = lotr_thani_hazad.4013.a.tt
+		hidden_effect = {
+			scope:seregul = {
+				trigger_event = { id = lotr_thani_hazad.4014 days = 1 }
+			}
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+
+lotr_thani_hazad.4014 = { # A Foppish Visitor - Seregul's perspective
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_thani_hazad.4014.t
+	desc = lotr_thani_hazad.4014.desc
+	theme = intrigue
 	override_background = { reference = docks_adunai }
+
+	left_portrait = {
+		character = root
+		animation = personality_dishonorable
+	}
+	right_portrait = {
+		character = scope:azulzir
+		animation = personality_rational
+	}
+
+	immediate = {
+		save_scope_as = seregul
+		character:mispirtraveler = { save_scope_as = azulzir }
+		# Loc references [phorakon...] and [imrazor...]
+		character:linealsariastwo37 = { save_scope_as = imrazor }
+		character:lineofgimilthani48 = { save_scope_as = phorakon }
+	}
+
+	option = { # Bring him in
+		name = lotr_thani_hazad.4014.a
+		hidden_effect = {
+			scope:azulzir = {
+				trigger_event = { id = lotr_thani_hazad.4015 days = 0 }
+			}
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+
+lotr_thani_hazad.4015 = { # At the Prince's Table - first conversation
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_thani_hazad.4015.t
+	desc = lotr_thani_hazad.4015.desc
+	theme = intrigue
+	override_background = { reference = bp1_indian_corridor_day }
+
+	left_portrait = {
+		character = scope:seregul
+		animation = personality_cynical
+	}
+	right_portrait = {
+		character = root
+		animation = personality_rational
+	}
+
+	immediate = {
+		save_scope_as = azulzir
+		title:c_arpel.holder = { save_scope_as = seregul }
+	}
+
+	option = { # Honest - "I am only a traveller"
+		name = lotr_thani_hazad.4015.a
+		# Honesty earns him a point of respect
+		change_global_variable = {
+			name = azulzir_seregul_relation
+			add = 1
+		}
+		stress_impact = {
+			honest = minor_stress_impact_loss
+			deceitful = minor_stress_impact_gain
+		}
+		hidden_effect = {
+			trigger_event = { id = lotr_thani_hazad.4016 days = 0 }
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = { # Flatter - "I have come to learn at the feet of the Prince"
+		name = lotr_thani_hazad.4015.b
+		# He was expecting flattery: no change to relation
+		stress_impact = {
+			honest = minor_stress_impact_gain
+			deceitful = minor_stress_impact_loss
+		}
+		hidden_effect = {
+			trigger_event = { id = lotr_thani_hazad.4016 days = 0 }
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+
+lotr_thani_hazad.4016 = { # The Prince's Real Question
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_thani_hazad.4016.t
+	desc = lotr_thani_hazad.4016.desc
+	theme = intrigue
+	override_background = { reference = bp1_indian_corridor_day }
+
+	left_portrait = {
+		character = scope:seregul
+		animation = personality_cynical
+	}
+	right_portrait = {
+		character = root
+		animation = worry
+	}
+
+	immediate = {
+		save_scope_as = azulzir
+		title:k_pel.holder = { save_scope_as = seregul }
+		title:c_ayahopa.holder = { save_scope_as = tamska }
+		title:k_gimilthani.holder = { save_scope_as = phorakon }
+	}
+
+	option = { # Agree - tell whatever tale he wishes told
+		name = lotr_thani_hazad.4016.a
+		stress_impact = {
+			honest = medium_stress_impact_gain
+			just = minor_stress_impact_gain
+			compassionate = minor_stress_impact_gain
+			deceitful = minor_stress_impact_loss
+		}
+		hidden_effect = {
+			trigger_event = { id = lotr_thani_hazad.4017 days = 0 }
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = { # Refuse - "I see only what my eyes show me"
+		name = lotr_thani_hazad.4016.b
+		stress_impact = {
+			honest = minor_stress_impact_loss
+			just = minor_stress_impact_loss
+			brave = minor_stress_impact_loss
+			craven = medium_stress_impact_gain
+		}
+		hidden_effect = {
+			trigger_event = { id = lotr_thani_hazad.4018 days = 0 }
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = { # Haggle - "What would such a service be worth to you?"
+		name = lotr_thani_hazad.4016.c
+		duel = {
+			skill = diplomacy
+			target = scope:seregul
+
+			50 = { # Success branch - base 50, scaled by relation
+				modifier = {
+					add = 25
+					global_var:azulzir_seregul_relation >= 3
+				}
+				modifier = {
+					add = 15
+					global_var:azulzir_seregul_relation = 2
+				}
+				modifier = {
+					add = -25
+					global_var:azulzir_seregul_relation = 0
+				}
+				modifier = {
+					add = -40
+					global_var:azulzir_seregul_relation <= -1
+				}
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 3.5
+					min = -49
+				}
+				add_diplomacy_lifestyle_xp = medium_lifestyle_xp
+				trigger_event = { id = lotr_thani_hazad.4020 days = 0 }
+			}
+
+			50 = { # Failure branch - base 50, mirrors the success modifiers
+				modifier = {
+					add = -25
+					global_var:azulzir_seregul_relation >= 3
+				}
+				modifier = {
+					add = -15
+					global_var:azulzir_seregul_relation = 2
+				}
+				modifier = {
+					add = 25
+					global_var:azulzir_seregul_relation = 0
+				}
+				modifier = {
+					add = 40
+					global_var:azulzir_seregul_relation <= -1
+				}
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -3.5
+					min = -49
+				}
+				trigger_event = { id = lotr_thani_hazad.4019 days = 0 }
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+
+lotr_thani_hazad.4017 = { # The Prince's Earnest - agreement outcome
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_thani_hazad.4017.t
+	desc = lotr_thani_hazad.4017.desc
+	theme = friendly
+	override_background = { reference = bp1_indian_corridor_day }
+
+	left_portrait = {
+		character = scope:seregul
+		animation = approve
+	}
+	right_portrait = {
+		character = root
+		animation = personality_rational
+	}
+
+	immediate = {
+		save_scope_as = azulzir
+		title:c_arpel.holder = { save_scope_as = seregul }
+	}
+
+	option = { # A patron, or a debtor - time will tell
+		name = lotr_thani_hazad.4017.a
+		custom_tooltip = lotr_thani_hazad.4017.a.tt
+		add_gold = 200
+		add_prestige = medium_prestige_gain
+		scope:seregul = {
+			add_opinion = {
+				modifier = pleased_opinion
+				opinion = 30
+				target = root
+			}
+		}
+		# add_character_flag = {
+		# 	flag = beholden_to_seregul
+		# 	years = 10
+		# }
+		hidden_effect = {
+			trigger_event = { id = lotr_thani_hazad.4021 days = { 1 3 } }
+		}
+	}
+}
+
+
+lotr_thani_hazad.4018 = { # A Cold Cup - refusal outcome
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_thani_hazad.4018.t
+	desc = lotr_thani_hazad.4018.desc
+	theme = intrigue
+	override_background = { reference = bp1_indian_corridor_day }
+
+	left_portrait = {
+		character = scope:seregul
+		animation = disapproval
+	}
+	right_portrait = {
+		character = root
+		animation = personality_honorable
+	}
+
+	immediate = {
+		save_scope_as = azulzir
+		title:c_arpel.holder = { save_scope_as = seregul }
+	}
+
+	option = { # Free from the leash, but at a cost
+		name = lotr_thani_hazad.4018.a
+		custom_tooltip = lotr_thani_hazad.4018.a.tt
+		add_prestige = minor_prestige_gain
+		scope:seregul = {
+			add_opinion = {
+				modifier = angry_opinion
+				opinion = -50
+				target = root
+			}
+		}
+		stress_impact = {
+			honest = minor_stress_impact_loss
+			brave = minor_stress_impact_loss
+		}
+		hidden_effect = {
+			trigger_event = { id = lotr_thani_hazad.4021 days = { 1 3 } }
+		}
+	}
+}
+
+
+lotr_thani_hazad.4019 = { # A Question Too Many - haggle failure
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_thani_hazad.4019.t
+	desc = lotr_thani_hazad.4019.desc
+	theme = intrigue
+	override_background = { reference = bp1_indian_corridor_day }
+
+	left_portrait = {
+		character = scope:seregul
+		animation = anger
+	}
+	right_portrait = {
+		character = root
+		animation = stress
+	}
+
+	immediate = {
+		save_scope_as = azulzir
+		title:c_arpel.holder = { save_scope_as = seregul }
+	}
+
+	option = { # Insulted him - and he is not a man who forgets
+		name = lotr_thani_hazad.4019.a
+		custom_tooltip = lotr_thani_hazad.4019.a.tt
+		add_prestige = -50
+		scope:seregul = {
+			add_opinion = {
+				modifier = angry_opinion
+				opinion = -100
+				target = root
+			}
+		}
+		# Bitter enemy
+		set_relation_rival = scope:seregul
+		stress_impact = {
+			base = minor_stress_impact_gain
+		}
+		hidden_effect = {
+			trigger_event = { id = lotr_thani_hazad.4021 days = { 7 14 } }
+		}
+	}
+}
+
+
+lotr_thani_hazad.4020 = { # Quid pro Quo - haggle success
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_thani_hazad.4020.t
+	desc = lotr_thani_hazad.4020.desc
+	theme = friendly
+	override_background = { reference = bp1_indian_corridor_day }
+
+	left_portrait = {
+		character = scope:seregul
+		animation = ecstasy
+	}
+	right_portrait = {
+		character = root
+		animation = personality_bold
+	}
+
+	immediate = {
+		save_scope_as = azulzir
+		title:c_arpel.holder = { save_scope_as = seregul }
+	}
+
+	option = { # Agreed - and earned his respect besides
+		name = lotr_thani_hazad.4020.a
+		custom_tooltip = lotr_thani_hazad.4020.a.tt
+		add_gold = 400
+		add_prestige = major_prestige_gain
+		add_diplomacy_lifestyle_xp = major_lifestyle_xp
+		scope:seregul = {
+			add_opinion = {
+				modifier = pleased_opinion
+				opinion = 50
+				target = root
+			}
+		}
+		add_hook = {
+			target = scope:seregul
+			type = favor_hook
+		}
+		hidden_effect = {
+			trigger_event = { id = lotr_thani_hazad.4021 days = { 7 14 } }
+		}
+	}
+}
+
+lotr_thani_hazad.4021 = { # 3 options Arrival at Arpel, continue to Mag and Tumag, as far east as we can go or stay
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_thani_hazad.4021.t
+	desc = lotr_thani_hazad.4021.desc
+	theme = travel_learning
+	override_background = { reference = alley_night }
 
 	left_portrait = {
 		character = root
@@ -5903,13 +6681,13 @@ lotr_thani_hazad.4010 = { # 3 options Arrival at Arpel, continue to Mag and Tuma
 	}
 
 	option = { # Continue on to Mag
-		name = lotr_thani_hazad.4010.a
-		custom_tooltip = lotr_thani_hazad.4010.a.tt
-		domicile ?= { change_provisions = 2600 }
+		name = lotr_thani_hazad.4021.a
+		custom_tooltip = lotr_thani_hazad.4021.a.tt
+		domicile ?= { change_provisions = 1000 }
 		add_prestige = minor_prestige_gain
 		start_travel_plan = {
 			destination = title:c_ayahopa.title_province
-            #on_arrival_event = lotr_thani_hazad.4010
+            #on_arrival_event = lotr_thani_hazad.4021
             return_trip = no
             players_use_planner = no
 			travel_with_domicile = yes
@@ -5919,9 +6697,9 @@ lotr_thani_hazad.4010 = { # 3 options Arrival at Arpel, continue to Mag and Tuma
 	}
 
 	option = { # Press on as far as you can
-		name = lotr_thani_hazad.4010.b
-		custom_tooltip = lotr_thani_hazad.4010.b.tt
-		domicile ?= { change_provisions = 2600 }
+		name = lotr_thani_hazad.4021.b
+		custom_tooltip = lotr_thani_hazad.4021.b.tt
+		domicile ?= { change_provisions = 1500 }
 		add_prestige = medium_prestige_gain
 		start_travel_plan = { #spin the wheel eventualy 
 			destination = title:c_ardinak.title_province # specifically landing here can and will allow you to turn evil and do sorcery maybe perhapse 
@@ -5935,8 +6713,8 @@ lotr_thani_hazad.4010 = { # 3 options Arrival at Arpel, continue to Mag and Tuma
 	}
 
 	option = { # Stay in Arpel
-		name = lotr_thani_hazad.4010.c
-		custom_tooltip = lotr_thani_hazad.4010.c.tt
+		name = lotr_thani_hazad.4021.c
+		custom_tooltip = lotr_thani_hazad.4021.c.tt
 		add_gold = 50
 		add_prestige = minor_prestige_gain
 		ai_chance = { base = 25 }

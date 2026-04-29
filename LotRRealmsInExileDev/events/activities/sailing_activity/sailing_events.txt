@@ -32,6 +32,17 @@ namespace = sailing
 
 ###############################
 
+scripted_trigger has_trait_xp_between_50_100 = {
+	has_trait_xp = {
+		trait = $TRAIT$
+		value >= 50
+	}
+	has_trait_xp = {
+		trait = $TRAIT$
+		value < 100
+	}
+}
+
 # Arrive at the Docks / Setup
 sailing.0800 = {
 	type = activity_event
@@ -1428,11 +1439,7 @@ sailing.1013 = {
 				}
 				modifier = {
 					add = 20
-					has_trait_xp = {
-						trait = lifestyle_mariner
-						value >= 50
-						value < 100
-					}
+					has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 				}
 				modifier = {
 					add = 30
@@ -1505,11 +1512,7 @@ sailing.1013 = {
 		else_if = {
 			limit = {
 				scope:recruit = {
-					has_trait_xp = {
-						trait = lifestyle_mariner
-						value >= 50
-						value < 100
-					}
+					has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 				}
 			}
 			remove_short_term_gold = 100
@@ -6190,11 +6193,7 @@ sailing.3200 = {
 				}
 				modifier = {
 					add = -40
-					has_trait_xp = {
-						trait = lifestyle_mariner
-						value >= 50
-						value < 100
-					}
+					has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 				}
 				modifier = {
 					add = -60
@@ -6217,11 +6216,7 @@ sailing.3200 = {
 				}
 				modifier = {
 					add = 40
-					has_trait_xp = {
-						trait = lifestyle_mariner
-						value >= 50
-						value < 100
-					}
+					has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 				}
 				modifier = {
 					add = 60
@@ -6308,11 +6303,7 @@ sailing.3202 = {
 				}
 				modifier = {
 					add = 40
-					has_trait_xp = {
-						trait = lifestyle_mariner
-						value >= 50
-						value < 100
-					}
+					has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 				}
 				modifier = {
 					add = 60
@@ -6339,11 +6330,7 @@ sailing.3202 = {
 				}
 				modifier = {
 					add = -40
-					has_trait_xp = {
-						trait = lifestyle_mariner
-						value >= 50
-						value < 100
-					}
+					has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 				}
 				modifier = {
 					add = -60
@@ -6372,11 +6359,7 @@ sailing.3202 = {
 				}
 				modifier = {
 					add = 20
-					has_trait_xp = {
-						trait = lifestyle_mariner
-						value >= 50
-						value < 100
-					}
+					has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 				}
 				modifier = {
 					add = 30
@@ -6403,11 +6386,7 @@ sailing.3202 = {
 				}
 				modifier = {
 					add = -20
-					has_trait_xp = {
-						trait = lifestyle_mariner
-						value >= 50
-						value < 100
-					}
+					has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 				}
 				modifier = {
 					add = -30
@@ -6538,11 +6517,7 @@ sailing.3300 = {
 				}
 				modifier = {
 					add = 10
-					has_trait_xp = {
-						trait = lifestyle_mariner
-						value >= 50
-						value < 100
-					}
+					has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 				}
 				modifier = {
 					add = 20
@@ -6994,11 +6969,7 @@ sailing.3500 = {
 				}
 				modifier = {
 					add = 30
-					has_trait_xp = {
-						trait = lifestyle_mariner
-						value >= 50
-						value < 100
-					}
+					has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 				}
 				modifier = {
 					add = 50
@@ -7057,11 +7028,7 @@ sailing.3500 = {
 				}
 				modifier = {
 					add = -30
-					has_trait_xp = {
-						trait = lifestyle_mariner
-						value >= 50
-						value < 100
-					}
+					has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 				}
 				modifier = {
 					add = -50
@@ -9298,12 +9265,7 @@ sailing.5502 = { # Try to catch the turtle
 					}
 				}
 				modifier = {
-					add = 20
-					has_trait_xp = {
-						trait = lifestyle_mariner
-						value >= 50
-						value < 100
-					}
+					has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 				}
 				modifier = {
 					add = 25
@@ -9338,11 +9300,7 @@ sailing.5502 = { # Try to catch the turtle
 				}
 				modifier = {
 					add = -20
-					has_trait_xp = {
-						trait = lifestyle_mariner
-						value >= 50
-						value < 100
-					}
+					has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 				}
 				modifier = {
 					add = -25
@@ -9393,11 +9351,7 @@ sailing.5503 = { # Try to catch the seal
 				}
 				modifier = {
 					add = 20
-					has_trait_xp = {
-						trait = lifestyle_mariner
-						value >= 50
-						value < 100
-					}
+					has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 				}
 				modifier = {
 					add = 30
@@ -9432,11 +9386,7 @@ sailing.5503 = { # Try to catch the seal
 				}
 				modifier = {
 					add = -20
-					has_trait_xp = {
-						trait = lifestyle_mariner
-						value >= 50
-						value < 100
-					}
+					has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 				}
 				modifier = {
 					add = -30
@@ -9487,11 +9437,7 @@ sailing.5504 = { # Try to catch the dolphin
 				}
 				modifier = {
 					add = 20
-					has_trait_xp = {
-						trait = lifestyle_mariner
-						value >= 50
-						value < 100
-					}
+					has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 				}
 				modifier = {
 					add = 30
@@ -9526,11 +9472,7 @@ sailing.5504 = { # Try to catch the dolphin
 				}
 				modifier = {
 					add = -20
-					has_trait_xp = {
-						trait = lifestyle_mariner
-						value >= 50
-						value < 100
-					}
+					has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 				}
 				modifier = {
 					add = -30
@@ -9581,11 +9523,7 @@ sailing.5505 = { # Try to catch the walrus
 				}
 				modifier = {
 					add = 20
-					has_trait_xp = {
-						trait = lifestyle_mariner
-						value >= 50
-						value < 100
-					}
+					has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 				}
 				modifier = {
 					add = 30
@@ -9620,11 +9558,7 @@ sailing.5505 = { # Try to catch the walrus
 				}
 				modifier = {
 					add = -20
-					has_trait_xp = {
-						trait = lifestyle_mariner
-						value >= 50
-						value < 100
-					}
+					has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 				}
 				modifier = {
 					add = -30
@@ -9679,11 +9613,7 @@ sailing.5506 = { # Try to catch the orca
 				}
 				modifier = {
 					add = 20
-					has_trait_xp = {
-						trait = lifestyle_mariner
-						value >= 50
-						value < 100
-					}
+					has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 				}
 				modifier = {
 					add = 30
@@ -9718,11 +9648,7 @@ sailing.5506 = { # Try to catch the orca
 				}
 				modifier = {
 					add = -20
-					has_trait_xp = {
-						trait = lifestyle_mariner
-						value >= 50
-						value < 100
-					}
+					has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 				}
 				modifier = {
 					add = -30
@@ -9777,11 +9703,7 @@ sailing.5507 = { # Try to catch the humpback whale
 				}
 				modifier = {
 					add = 20
-					has_trait_xp = {
-						trait = lifestyle_mariner
-						value >= 50
-						value < 100
-					}
+					has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 				}
 				modifier = {
 					add = 30
@@ -9816,11 +9738,7 @@ sailing.5507 = { # Try to catch the humpback whale
 				}
 				modifier = {
 					add = -20
-					has_trait_xp = {
-						trait = lifestyle_mariner
-						value >= 50
-						value < 100
-					}
+					has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 				}
 				modifier = {
 					add = -30
@@ -9875,11 +9793,7 @@ sailing.5508 = { # Try to catch the sperm whale
 				}
 				modifier = {
 					add = 20
-					has_trait_xp = {
-						trait = lifestyle_mariner
-						value >= 50
-						value < 100
-					}
+					has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 				}
 				modifier = {
 					add = 30
@@ -9914,11 +9828,7 @@ sailing.5508 = { # Try to catch the sperm whale
 				}
 				modifier = {
 					add = -20
-					has_trait_xp = {
-						trait = lifestyle_mariner
-						value >= 50
-						value < 100
-					}
+					has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 				}
 				modifier = {
 					add = -30
@@ -9973,11 +9883,7 @@ sailing.5509 = { # Try to catch the blue whale
 				}
 				modifier = {
 					add = 20
-					has_trait_xp = {
-						trait = lifestyle_mariner
-						value >= 50
-						value < 100
-					}
+					has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 				}
 				modifier = {
 					add = 30
@@ -10013,11 +9919,7 @@ sailing.5509 = { # Try to catch the blue whale
 				}
 				modifier = {
 					add = -20
-					has_trait_xp = {
-						trait = lifestyle_mariner
-						value >= 50
-						value < 100
-					}
+					has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 				}
 				modifier = {
 					add = -30
@@ -10075,11 +9977,7 @@ sailing.5510 = { # Try to catch the sea drake
 				}
 				modifier = {
 					add = 20
-					has_trait_xp = {
-						trait = lifestyle_mariner
-						value >= 50
-						value < 100
-					}
+					has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 				}
 				modifier = {
 					add = 30
@@ -10115,11 +10013,7 @@ sailing.5510 = { # Try to catch the sea drake
 				}
 				modifier = {
 					add = -20
-					has_trait_xp = {
-						trait = lifestyle_mariner
-						value >= 50
-						value < 100
-					}
+					has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 				}
 				modifier = {
 					add = -30
@@ -10200,11 +10094,7 @@ sailing.5511 = { # Try to catch the legendary White Dread
 				}
 				modifier = {
 					add = 20
-					has_trait_xp = {
-						trait = lifestyle_mariner
-						value >= 50
-						value < 100
-					}
+					has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 				}
 				modifier = {
 					add = 35
@@ -10256,11 +10146,7 @@ sailing.5511 = { # Try to catch the legendary White Dread
 				}
 				modifier = {
 					add = -20
-					has_trait_xp = {
-						trait = lifestyle_mariner
-						value >= 50
-						value < 100
-					}
+					has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 				}
 				modifier = {
 					add = -35
@@ -13314,11 +13200,7 @@ sailing.8001 = { # Mouths of Anduin and The Fisher-folk of Ethir http://tolkieng
 		}
 		else_if = {
 			limit = {
-				has_trait_xp = {
-					trait = lifestyle_mariner
-					value >= 50
-					value < 100
-				}
+				has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 			}
 			remove_short_term_gold = 50
 		}
@@ -14630,11 +14512,7 @@ sailing.8100 = { # Approaching the Delta
 				}
 				modifier = {
 					add = 40
-					has_trait_xp = {
-						trait = lifestyle_mariner
-						value >= 50
-						value < 100
-					}
+					has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 				}
 				modifier = {
 					add = 60
@@ -14696,11 +14574,7 @@ sailing.8100 = { # Approaching the Delta
 				}
 				modifier = {
 					add = -40
-					has_trait_xp = {
-						trait = lifestyle_mariner
-						value >= 50
-						value < 100
-					}
+					has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 				}
 				modifier = {
 					add = -60
@@ -14737,11 +14611,7 @@ sailing.8100 = { # Approaching the Delta
 				}
 				modifier = {
 					add = 40
-					has_trait_xp = {
-						trait = lifestyle_mariner
-						value >= 50
-						value < 100
-					}
+					has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 				}
 				modifier = {
 					add = 60
@@ -14774,11 +14644,7 @@ sailing.8100 = { # Approaching the Delta
 				}
 				modifier = {
 					add = -40
-					has_trait_xp = {
-						trait = lifestyle_mariner
-						value >= 50
-						value < 100
-					}
+					has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 				}
 				modifier = {
 					add = -60
@@ -16378,11 +16244,7 @@ sailing.8251 = { # The Angle
 				}
 				modifier = {
 					add = 30
-					has_trait_xp = {
-						trait = lifestyle_mariner
-						value >= 50
-						value < 100
-					}
+					has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 				}
 				modifier = {
 					add = 45
@@ -16412,11 +16274,7 @@ sailing.8251 = { # The Angle
 				}
 				modifier = {
 					add = -30
-					has_trait_xp = {
-						trait = lifestyle_mariner
-						value >= 50
-						value < 100
-					}
+					has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 				}
 				modifier = {
 					add = -45
@@ -19732,11 +19590,7 @@ sailing.9111 = {
 						}
 						if = {
 							limit = {
-								has_trait_xp = {
-									trait = lifestyle_mariner
-									value >= 50
-									value < 100
-								}
+								has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 							}
 							add = 40
 						}
@@ -19781,11 +19635,7 @@ sailing.9111 = {
 						}
 						if = {
 							limit = {
-								has_trait_xp = {
-									trait = lifestyle_mariner
-									value >= 50
-									value < 100
-								}
+								has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 							}
 							add = -40
 						}
@@ -19831,11 +19681,7 @@ sailing.9111 = {
 				}
 				modifier = {
 					add = 40
-					has_trait_xp = {
-						trait = lifestyle_mariner
-						value >= 50
-						value < 100
-					}
+					has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 				}
 				modifier = {
 					add = 60
@@ -19865,11 +19711,7 @@ sailing.9111 = {
 				}
 				modifier = {
 					add = -40
-					has_trait_xp = {
-						trait = lifestyle_mariner
-						value >= 50
-						value < 100
-					}
+					has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 				}
 				modifier = {
 					add = -60
@@ -20188,11 +20030,7 @@ sailing.9120 = {
 						}
 						if = {
 							limit = {
-								has_trait_xp = {
-									trait = lifestyle_mariner
-									value >= 50
-									value < 100
-								}
+								has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 							}
 							add = 40
 						}
@@ -20269,11 +20107,7 @@ sailing.9120 = {
 						}
 						if = {
 							limit = {
-								has_trait_xp = {
-									trait = lifestyle_mariner
-									value >= 50
-									value < 100
-								}
+								has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 							}
 							add = -40
 						}
@@ -20326,11 +20160,7 @@ sailing.9120 = {
 						}
 						if = {
 							limit = {
-								has_trait_xp = {
-									trait = lifestyle_mariner
-									value >= 50
-									value < 100
-								}
+								has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 							}
 							add = 40
 						}
@@ -20412,11 +20242,7 @@ sailing.9120 = {
 						}
 						if = {
 							limit = {
-								has_trait_xp = {
-									trait = lifestyle_mariner
-									value >= 50
-									value < 100
-								}
+								has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 							}
 							add = -40
 						}
@@ -20536,11 +20362,7 @@ sailing.9130 = {
 						}
 						if = {
 							limit = {
-								has_trait_xp = {
-									trait = lifestyle_mariner
-									value >= 50
-									value < 100
-								}
+								has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 							}
 							add = 40
 						}
@@ -20619,11 +20441,7 @@ sailing.9130 = {
 						}
 						if = {
 							limit = {
-								has_trait_xp = {
-									trait = lifestyle_mariner
-									value >= 50
-									value < 100
-								}
+								has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
 							}
 							add = -40
 						}

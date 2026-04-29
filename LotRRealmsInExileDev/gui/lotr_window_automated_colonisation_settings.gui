@@ -257,6 +257,11 @@ types AutomatedColonisationSettingsTypes {
 			spacer = { size = { 15 1 } }
 
 			AutomatedColonisationCheckbox = {
+				enabled = "[GetScriptedGui('lotr_WAC_holding_castle_settings').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				blockoverride "tooltip_block" {
+					tooltip = "[GetScriptedGui('lotr_WAC_holding_castle_settings').BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					using = tooltip_sw
+				}
 				blockoverride "CheckboxOnClick" {
 					onclick = "[GetScriptedGui('lotr_WAC_holding_castle_settings').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 				}
@@ -282,6 +287,11 @@ types AutomatedColonisationSettingsTypes {
 			spacer = { size = { 15 1 } }
 
 			AutomatedColonisationCheckbox = {
+				enabled = "[GetScriptedGui('lotr_WAC_holding_city_settings').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				blockoverride "tooltip_block" {
+					tooltip = "[GetScriptedGui('lotr_WAC_holding_city_settings').BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					using = tooltip_sw
+				}
 				blockoverride "CheckboxOnClick" {
 					onclick = "[GetScriptedGui('lotr_WAC_holding_city_settings').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 				}
@@ -307,6 +317,11 @@ types AutomatedColonisationSettingsTypes {
 			spacer = { size = { 15 1 } }
 
 			AutomatedColonisationCheckbox = {
+				enabled = "[GetScriptedGui('lotr_WAC_holding_temple_settings').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				blockoverride "tooltip_block" {
+					tooltip = "[GetScriptedGui('lotr_WAC_holding_temple_settings').BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					using = tooltip_sw
+				}
 				blockoverride "CheckboxOnClick" {
 					onclick = "[GetScriptedGui('lotr_WAC_holding_temple_settings').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 				}
@@ -332,6 +347,11 @@ types AutomatedColonisationSettingsTypes {
 			spacer = { size = { 15 1 } }
 
 			AutomatedColonisationCheckbox = {
+				enabled = "[GetScriptedGui('lotr_WAC_holding_tribe_settings').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				blockoverride "tooltip_block" {
+					tooltip = "[GetScriptedGui('lotr_WAC_holding_tribe_settings').BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					using = tooltip_sw
+				}
 				blockoverride "CheckboxOnClick" {
 					onclick = "[GetScriptedGui('lotr_WAC_holding_tribe_settings').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 				}
@@ -357,6 +377,11 @@ types AutomatedColonisationSettingsTypes {
 			spacer = { size = { 15 1 } }
 
 			AutomatedColonisationCheckbox = {
+				enabled = "[GetScriptedGui('lotr_WAC_holding_delving_settings').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				blockoverride "tooltip_block" {
+					tooltip = "[GetScriptedGui('lotr_WAC_holding_delving_settings').BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					using = tooltip_sw
+				}
 				blockoverride "CheckboxOnClick" {
 					onclick = "[GetScriptedGui('lotr_WAC_holding_delving_settings').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 				}
@@ -382,6 +407,11 @@ types AutomatedColonisationSettingsTypes {
 			spacer = { size = { 15 1 } }
 
 			AutomatedColonisationCheckbox = {
+				enabled = "[GetScriptedGui('lotr_WAC_holding_refuge_settings').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				blockoverride "tooltip_block" {
+					tooltip = "[GetScriptedGui('lotr_WAC_holding_refuge_settings').BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					using = tooltip_sw
+				}
 				blockoverride "CheckboxOnClick" {
 					onclick = "[GetScriptedGui('lotr_WAC_holding_refuge_settings').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 				}
