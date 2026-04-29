@@ -275,7 +275,12 @@ hope_level = {
 			else_if = { #Rangers with an Elven liege
 				limit = {
 					is_landless_adventurer = yes
-					suzerain ?= { is_elf = yes }
+					suzerain ?= { 
+						OR = {
+							is_elf = yes
+							is_istari = yes
+						}
+					}
 				}
 				suzerain.capital_county = { save_temporary_scope_as = county_scope }
 			}
@@ -346,13 +351,23 @@ hope_level = {
 		}
 		else_if = { #Courtiers
 			limit = {
-				employer ?= { is_elf = yes }
+				employer ?= {
+					OR = {
+						is_elf = yes
+						is_istari = yes
+					}
+				}
 			}
 			add = employer.hope_level
 		}
 		else_if = { #Guests
 			limit = {
-				host ?= { is_elf = yes }
+				host ?= {
+					OR = {
+						is_elf = yes
+						is_istari = yes
+					}
+				}
 			}
 			add = host.hope_level
 		}
