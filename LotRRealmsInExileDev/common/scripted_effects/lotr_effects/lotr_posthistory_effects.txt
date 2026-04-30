@@ -2804,18 +2804,118 @@ lotr_laamp_setup_effect = {
 lotr_confederation_setup_effect = {
 	
 	lotr_balan_lai_setup_effect = yes 
+
+	### Lynerian League & League of Lyneria opposing factions # ROA #
 	
+	if = {
+		limit = {
+			OR = {
+				AND = {
+					game_start_date >= 5000
+					game_start_date <= 6000
+				}
+			}
+		}
+		title:c_lyneria.holder = {
+			create_confederation = {
+				name = CONFEDERATION_NAME_LYNERIA
+			}
+			scope:new_confederation = {
+				set_variable = {
+					name = confederation_culture
+					value = culture:lynerian
+				}
+				set_variable = {
+					name = lotr_can_not_elevate_confederation
+					value = yes
+				}
+				set_variable = {
+					name = lynerian_league_confederation
+					value = yes
+				}
+			}
+			every_independent_ruler = {
+				limit = {
+					is_landed = yes
+					highest_held_title_tier > tier_barony
+					highest_held_title_tier < tier_kingdom
+					culture = culture:lynerian
+					is_confederation_member = no
+					any_held_title = {
+						tier = tier_county
+						OR = {
+							duchy = title:d_meloria
+							any_neighboring_county = {
+								duchy = title:d_meloria
+							}
+						}
+					}
+				}
+				scope:new_confederation = {
+					add_confederation_member = prev
+				}
+				trigger_event = {
+					id = lyneria.0001
+					days = 1
+				}
+			}
+		}
+		title:c_lyneria.holder = {
+			create_confederation = {
+				name = CONFEDERATION_NAME_LEAGUE_OF_LYNERIA
+			}
+			scope:new_confederation = {
+				set_variable = {
+					name = confederation_culture
+					value = culture:lynerian
+				}
+				set_variable = {
+					name = lotr_can_not_elevate_confederation
+					value = yes
+				}
+				set_variable = {
+					name = lynerian_league_confederation
+					value = yes
+				}
+			}
+			every_independent_ruler = {
+				limit = {
+					is_landed = yes
+					highest_held_title_tier > tier_barony
+					highest_held_title_tier < tier_kingdom
+					culture = culture:lynerian
+					is_confederation_member = no
+					any_held_title = {
+						tier = tier_county
+						OR = {
+							duchy = title:d_sylara
+							any_neighboring_county = {
+								duchy = title:d_sylara
+							}
+						}
+					}
+				}
+				scope:new_confederation = {
+					add_confederation_member = prev
+				}
+				trigger_event = {
+					id = lyneria.0001
+					days = 1
+				}
+			}
+		}
+	}
+
 	### Lynerian League ###
 	if = {
 		limit = {
 			OR = {
 				AND = {
-					game_start_date >= 3000
+					game_start_date >= 6000
 					game_start_date <= 6730 # Codyan puppet duchy
 				}
 				game_start_date >= 6824
 			}
-
 		}
 		title:c_lyneria.holder = {
 			create_confederation = {
