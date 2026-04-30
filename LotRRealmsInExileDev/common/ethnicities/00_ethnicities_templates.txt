@@ -38,7 +38,7 @@
 @blend3min = 0.5
 @blend3max = 0.8
 
-ethnicity_template = {
+ethnicity_template = {#LOTR - this template has been fully edited to narrow undesireable extremes
     visible = no
 
 	hair_color = {
@@ -177,10 +177,10 @@ ethnicity_template = {
     }
     gene_head_width = {
         0 = { name = head_width_neg    range = { @neg3_min @neg3_max }    }
-        10 = { name = head_width_neg    range = { @neg2_min @neg2_max }    }
+        10 = { name = head_width_neg    range = { 0.36 @neg2_max }    }
         40 = { name = head_width_neg    range = { @neg1_min @neg1_max }    }
         40 = { name = head_width_pos    range = { @pos1_min @pos1_max }    }
-        10 = { name = head_width_pos    range = { @pos2_min @pos2_max }    }
+        10 = { name = head_width_pos    range = { @pos2_min 0.67 }    }
         0 = { name = head_width_pos    range = { @pos3_min @pos3_max }    }
     }
     gene_head_profile = {
@@ -198,14 +198,6 @@ ethnicity_template = {
         25 = { name = head_top_height_pos    range = { 0.5 0.55  }    }
         0 = { name = head_top_height_pos    range = {0.55 0.65  }    }
         0 = { name = head_top_height_pos    range = { 0.65 0.75 }    }
-    }
-    gene_head_top_width = {
-        0 = { name = head_top_width_neg    range = { @neg3_min @neg3_max }    }
-        2 = { name = head_top_width_neg    range = { 0.35 @neg2_max }    }
-        10 = { name = head_top_width_neg    range = { @neg1_min @neg1_max }    }
-        25 = { name = head_top_width_pos    range = { @pos1_min @pos1_max }    }
-        15 = { name = head_top_width_pos    range = { @pos2_min @pos2_max }    }
-        0 = { name = head_top_width_pos    range = { @pos3_min @pos3_max }    }
     }
     gene_jaw_angle = {
         1 = { name = jaw_angle_neg    range = { @neg3_min @neg3_max }    }
@@ -296,9 +288,9 @@ ethnicity_template = {
         1 = { name = mouth_lower_lip_size_pos    range = { 0.65 0.75}    }        
     }
     gene_mouth_open = {
-        70 = { name = mouth_open_neg    range = { 0.0 0.5  }    }
-        25 = { name = mouth_open_pos    range = { 0.5 0.7  }    }
-        5 = { name = mouth_open_pos    range = { 0.7 1.0 }    }
+        60 = { name = mouth_open_neg    range = { 0.0 0.5  }    }
+        5 = { name = mouth_open_pos    range = { 0.5 0.7  }    }
+        1 = { name = mouth_open_pos    range = { 0.7 1.0 }    }
         0 = { name = mouth_open_pos    range = { 0.8 0.9 }    }
     }
     gene_neck_length = {
@@ -342,12 +334,12 @@ ethnicity_template = {
         1 = { name = cheek_width_pos    range = { @blend3min @blend3max }    }
     }
     gene_bs_ear_angle = {
-        1 = { name = ear_angle_neg    range = { @blend3min @blend3max }    }
-        15 = { name = ear_angle_neg    range = { @blend2min @blend2max }    }
-        40 = { name = ear_angle_neg    range = { @blend1min @blend1max }    }
+        0 = { name = ear_angle_neg    range = { @blend3min @blend3max }    }
+        1 = { name = ear_angle_neg    range = { @blend2min 0.3 }    }
+        15 = { name = ear_angle_neg    range = { @blend1min @blend1max }    }
         40 = { name = ear_angle_pos    range = { @blend1min @blend1max }    }
         15 = { name = ear_angle_pos    range = { @blend2min @blend2max }    }
-        1 = { name = ear_angle_pos    range = { @blend3min @blend3max }    }
+        1 = { name = ear_angle_pos    range = { @blend3min 0.75 }    }
     }
     gene_bs_ear_inner_shape = {
         40 = { name = ear_inner_shape_pos    range = { @blend1min @blend1max }    }
@@ -468,8 +460,8 @@ ethnicity_template = {
         40 = { name = jaw_def_neg    range = { @blend2min @blend2max }    }
         40 = { name = jaw_def_neg    range = { @blend1min @blend1max }    }
         25 = { name = jaw_def_pos    range = { @blend1min @blend1max }    }
-        5 = { name = jaw_def_pos    range = { @blend2min @blend2max }    }
-        2 = { name = jaw_def_pos    range = { @blend3min @blend3max }    }
+        10 = { name = jaw_def_pos    range = { @blend2min @blend2max }    }
+        0 = { name = jaw_def_pos    range = { @blend3min @blend3max }    }
     }
     gene_bs_mouth_lower_lip_def = {
         40 = { name = mouth_lower_lip_def_pos    range = { @blend1min @blend1max }    }
@@ -1109,13 +1101,13 @@ ethnicity_template = {
     # EPE
     gene_bs_eye_height_inside = {
         10 = { name = vanilla_eye_height_inside    range = { 0.0 1.0 }    }
-        1 = { name = eye_height_inside_neg    range = { 0.0 0.25 }    }
-        1 = { name = eye_height_inside_pos    range = { 0.0 0.25 }    }
+        2 = { name = eye_height_inside_neg    range = { 0.0 0.25 }    }
+        2 = { name = eye_height_inside_pos    range = { 0.0 0.25 }    }
     }
 	gene_bs_eye_height_outisde = {
         10 = { name = vanilla_eye_height_outisde    range = { 0.0 1.0 }    }
-        1 = { name = eye_height_outisde_neg    range = { 0.0 0.25 }    }
-        1 = { name = eye_height_outisde_pos    range = { 0.0 0.25 }    }
+        2 = { name = eye_height_outisde_neg    range = { 0.0 0.25 }    }
+        2 = { name = eye_height_outisde_pos    range = { 0.0 0.25 }    }
     }
     gene_bs_ear_lobe = {
         10 = { name = vanilla_ear_lobe   range = { 0.01 1.0 }    }
@@ -1138,7 +1130,7 @@ ethnicity_template = {
     }
     gene_bs_eye_outer_width = {
         10 = { name = vanilla_eye_outer_width   range = { 0.0 1.0 }    }
-        1 = { name = eye_outer_width   range = { 0.01 0.75 }    }		
+        1 = { name = eye_outer_width   range = { 0.01 0.5 }    }		
     }
     gene_bs_head_asymmetry_1 = {
         50 = { name = vanilla_head_asymmetry_1   range = { 0.0 1.0 }    }
@@ -1164,17 +1156,17 @@ ethnicity_template = {
     }
     gene_bs_head_shape = {
         50 = { name = vanilla_head_round_shape   range = { 0.01 0.99 }    }
-        1 = { name = head_round_shape   range = { 0.01 0.99 }    }
-        1 = { name = head_archetype_shape_01   range = { 0.01 0.99 }    }
-        1 = { name = head_archetype_shape_02   range = { 0.01 0.99 }    }
-        1 = { name = head_archetype_shape_03   range = { 0.01 0.99 }    }
-        1 = { name = head_archetype_shape_04   range = { 0.01 0.99 }    }
-        1 = { name = head_archetype_shape_05   range = { 0.01 0.99 }    }
-        1 = { name = head_archetype_shape_06   range = { 0.01 0.99 }    }
-        1 = { name = head_archetype_shape_07   range = { 0.01 0.99 }    }
-        1 = { name = head_archetype_shape_08   range = { 0.01 0.99 }    }
-        1 = { name = head_archetype_shape_09   range = { 0.01 0.99 }    }
-        1 = { name = head_archetype_shape_10   range = { 0.01 0.99 }    }
+        0 = { name = head_round_shape   range = { 0.01 0.99 }    }
+        0 = { name = head_archetype_shape_01   range = { 0.01 0.99 }    }
+        0 = { name = head_archetype_shape_02   range = { 0.01 0.99 }    }
+        0 = { name = head_archetype_shape_03   range = { 0.01 0.99 }    }
+        0 = { name = head_archetype_shape_04   range = { 0.01 0.99 }    }
+        0 = { name = head_archetype_shape_05   range = { 0.01 0.99 }    }
+        0 = { name = head_archetype_shape_06   range = { 0.01 0.99 }    }
+        0 = { name = head_archetype_shape_07   range = { 0.01 0.99 }    }
+        0 = { name = head_archetype_shape_08   range = { 0.01 0.99 }    }
+        0 = { name = head_archetype_shape_09   range = { 0.01 0.99 }    }
+        0 = { name = head_archetype_shape_10   range = { 0.01 0.99 }    }
     }
     gene_bs_nose_septum_height = {
         10 = { name = vanilla_nose_septum_height  range = {0.01 1.0} }	
@@ -1212,17 +1204,17 @@ ethnicity_template = {
         1 = { name = mouth_glamour_lips range = {0.0 1.0} } # weight 
     }
     face_detail_eye_upper_lid_def = { # Alrain suggestion: I would make upper_lid_def_2 the default
-        10 = { name = vanilla_upper_lid_def range = { 0.0 1.0 } }
+        5 = { name = vanilla_upper_lid_def range = { 0.0 1.0 } }
         1 = { name = upper_lid_def range = { 0.0 1.0 } }
         1 = { name = upper_lid_def_2 range = { 0.0 1.0 } }		
     }
     gene_eyebrow_inner_width = {
-        10 = { name = vanilla_eyebrow_inner_width   range = { 0.01 1.0 }    }
+        5 = { name = vanilla_eyebrow_inner_width   range = { 0.01 1.0 }    }
         1 = { name = eyebrow_inner_width_min  range = { 0.0 1.0 } }		
         1 = { name = eyebrow_inner_width_max  range = { 0.0 1.0 } }
     }
     gene_bs_eye_lower_lid_size = {
-        10 = { name = vanilla_eye_lower_lid_size   range = { 0.0 1.0 }    }	
+        5 = { name = vanilla_eye_lower_lid_size   range = { 0.0 1.0 }    }	
         1 = { name = eye_lower_lid_size    range = { 0.0 1.0 }    }
     }	
     gene_bs_eye_shape = {

@@ -72,18 +72,12 @@ akanali_ethnicity = {
         5 = { name = chin_height_pos    range = { 0.55 0.65 }    }
     }
     gene_chin_width = {
-        1 = { name = chin_width_neg    range = { 0.25 0.35 }    }
+        0 = { name = chin_width_neg    range = { 0.25 0.35 }    }
         5 = { name = chin_width_neg    range = { 0.35 0.45 }    }
-        40 = { name = chin_width_neg    range = { 0.45 0.5  }    }
+        20 = { name = chin_width_neg    range = { 0.45 0.5  }    }
         40 = { name = chin_width_pos    range = { 0.5 0.55  }    }
         5 = { name = chin_width_pos    range = { 0.55 0.65 }    }
         1 = { name = chin_width_pos    range = { 0.65 0.75 }    }
-    }
-    gene_eye_angle = {
-        5 = { name = eye_angle_neg    range = { 0.35 0.45 }    }
-        40 = { name = eye_angle_neg    range = { 0.45 0.5  }    }
-        40 = { name = eye_angle_pos    range = { 0.5 0.55  }    }
-        5 = { name = eye_angle_pos    range = { 0.55 0.65 }    }
     }
     gene_eye_depth = {
         5 = { name = eye_depth_neg    range = { 0.35 0.45 }    }
@@ -98,20 +92,12 @@ akanali_ethnicity = {
         5 = { name = eye_height_pos    range = { 0.55 0.65}    }
     }
     gene_eye_distance = {
-        1 = { name = eye_distance_neg    range = { 0.25 0.35 }    }
-        5 = { name = eye_distance_neg    range = { 0.35 0.45 }    }
-        40 = { name = eye_distance_neg    range = { 0.45 0.5 }    }
+        0 = { name = eye_distance_neg    range = { 0.25 0.35 }    }
+        1 = { name = eye_distance_neg    range = { 0.35 0.45 }    }
+        10 = { name = eye_distance_neg    range = { 0.45 0.5 }    }
         40 = { name = eye_distance_pos    range = { 0.5 0.55 }    }
-        5 = { name = eye_distance_pos    range = { 0.55 0.65 }    }
+        15 = { name = eye_distance_pos    range = { 0.55 0.65 }    }
         1 = { name = eye_distance_pos    range = { 0.65 0.75 }    }
-    }
-    gene_eye_shut = {
-        0 = { name = eye_shut_neg    range = { @neg3_min @neg3_max }    }
-        0 = { name = eye_shut_neg    range = { @neg2_min @neg2_max }    }
-        40 = { name = eye_shut_neg    range = { @neg1_min @neg1_max }    }
-        40 = { name = eye_shut_pos    range = { 0.5 0.55 }    }
-        25 = { name = eye_shut_pos    range = { 0.55 0.58 }    }
-        5 = { name = eye_shut_pos    range = { @pos3_min @pos3_max }    }
     }
     gene_forehead_angle = {
 	    20 = { name = forehead_angle_neg    range = { @neg3_min @neg3_max }    }
@@ -129,7 +115,6 @@ akanali_ethnicity = {
 	    30 = { name = forehead_brow_height_pos    range = { @pos2_min @pos2_max }    }
 	    20 = { name = forehead_brow_height_pos    range = { @pos3_min @pos3_max }    }
     }
-
     gene_forehead_roundness = {
         # 5 = { name = forehead_roundness_neg    range = { @neg3_min @neg3_max }    }
         5 = { name = forehead_roundness_neg    range = { @neg2_min @neg2_max }    }
@@ -137,14 +122,6 @@ akanali_ethnicity = {
         40 = { name = forehead_roundness_pos    range = { @pos1_min @pos1_max }    }
         40 = { name = forehead_roundness_pos    range = { @pos2_min @pos2_max }    }
         25 = { name = forehead_roundness_pos    range = { @pos3_min @pos3_max }    }
-    }
-    gene_forehead_width = {
-        1 = { name = forehead_width_neg    range = { @neg3_min @neg3_max }    }
-        5 = { name = forehead_width_neg    range = { @neg2_min @neg2_max }    }
-        40 = { name = forehead_width_neg    range = { @neg1_min @neg1_max }    }
-        40 = { name = forehead_width_pos    range = { @pos1_min @pos1_max }    }
-        5 = { name = forehead_width_pos    range = { @pos2_min @pos2_max }    }
-        1 = { name = forehead_width_pos    range = { @pos3_min @pos3_max }    }
     }
     gene_forehead_height = {
         1 = { name = forehead_height_neg    range = { @neg3_min @neg3_max }    }
@@ -156,10 +133,10 @@ akanali_ethnicity = {
     }
     gene_head_height = {
 	    0 = { name = head_height_neg    range = { @neg3_min @neg3_max }    }
-	    10 = { name = head_height_neg    range = { @neg2_min @neg2_max }    }
+	    5 = { name = head_height_neg    range = { @neg2_min @neg2_max }    }
 	    25 = { name = head_height_neg    range = { @neg1_min @neg1_max }    }
 	    25 = { name = head_height_pos    range = { @pos1_min @pos1_max }    }
-	    10 = { name = head_height_pos    range = { @pos2_min @pos2_max }    }
+	    5 = { name = head_height_pos    range = { @pos2_min 0.65 }    }
 	    0 = { name = head_height_pos    range = { 0.7 0.7 }    }
     }
     gene_head_width = {
@@ -177,8 +154,8 @@ akanali_ethnicity = {
     gene_head_top_height = {
         5 = { name = head_top_height_neg    range = {0.35 0.45  }    }
         25 = { name = head_top_height_neg    range = { 0.45 0.5  }    }
-        15 = { name = head_top_height_pos    range = { 0.5 0.55  }    }
-        5 = { name = head_top_height_pos    range = {0.55 0.65  }    }
+        5 = { name = head_top_height_pos    range = { 0.5 0.55  }    }
+        0 = { name = head_top_height_pos    range = {0.55 0.65  }    }
     }
     gene_head_top_width = {
         0 = { name = head_top_width_neg    range = { @neg3_min @neg3_max }    }
@@ -206,30 +183,6 @@ akanali_ethnicity = {
         40 = { name = jaw_height_pos    range = { 0.5 0.55  }    }
         5 = { name = jaw_height_pos    range = { 0.55 0.65 }    }
     }
-    gene_jaw_width = {
-        2 = { name = jaw_width_neg    range = { @neg3_min @neg3_max }    }
-        15 = { name = jaw_width_neg    range = { @neg2_min @neg2_max }    }
-        25 = { name = jaw_width_neg    range = { @neg1_min @neg1_max }    }
-        25 = { name = jaw_width_pos    range = { @pos1_min @pos1_max }    }
-        15 = { name = jaw_width_pos    range = { @pos2_min @pos2_max }    }
-        2 = { name = jaw_width_pos    range = { @pos3_min @pos3_max }    }
-    }
-    gene_mouth_corner_depth = {
-        1 = { name = mouth_corner_depth_neg    range = { 0.25 0.35 }    }
-        5 = { name = mouth_corner_depth_neg    range = { 0.35 0.45 }    }
-        40 = { name = mouth_corner_depth_neg    range = { 0.45 0.5  }    }
-        40 = { name = mouth_corner_depth_pos    range = { 0.5 0.55  }    }
-        5 = { name = mouth_corner_depth_pos    range = { 0.55 0.65 }    }
-        1 = { name = mouth_corner_depth_pos    range = { 0.65 0.75 }    }
-    }
-    gene_mouth_corner_height = {
-        0 = { name = mouth_corner_height_neg    range = { 0.25 0.35 }    }
-        5 = { name = mouth_corner_height_neg    range = { 0.35 0.45 }    }
-        40 = { name = mouth_corner_height_neg    range = { 0.45 0.5  }    }
-        40 = { name = mouth_corner_height_pos    range = { 0.5 0.55  }    }
-        5 = { name = mouth_corner_height_pos    range = { 0.55 0.65 }    }
-        0 = { name = mouth_corner_height_pos    range = { 0.65 0.75 }    }
-    }
     gene_mouth_forward = {
 	    0 = { name = mouth_forward_neg    range = { 0.25 0.35 }    }
 	    5 = { name = mouth_forward_neg    range = { 0.35 0.45 }    }
@@ -238,18 +191,10 @@ akanali_ethnicity = {
 	    40 = { name = mouth_forward_pos    range = { 0.55 0.65 }    }
 	    30 = { name = mouth_forward_pos    range = { 0.65 0.75 }    }
     }
-    gene_mouth_height = {
-        1 = { name = mouth_height_neg    range = { 0.25 0.35 }    }
-        5 = { name = mouth_height_neg    range = { 0.35 0.45 }    }
-        25 = { name = mouth_height_neg    range = { 0.45 0.5  }    }
-        40 = { name = mouth_height_pos    range = { 0.5 0.55  }    }
-        25 = { name = mouth_height_pos    range = { 0.55 0.65 }    }
-        5 = { name = mouth_height_pos    range = { 0.65 0.75 }    }
-    }
     gene_mouth_width = {
-	    1 = { name = mouth_width_neg    range = { 0.1 0.25 }    }
+	    0 = { name = mouth_width_neg    range = { 0.1 0.25 }    }
 	    5 = { name = mouth_width_neg    range = { 0.25 0.45 }    }
-	    40 = { name = mouth_width_neg    range = { 0.45 0.5  }    }
+	    20 = { name = mouth_width_neg    range = { 0.45 0.5  }    }
 	    40 = { name = mouth_width_pos    range = { 0.5 0.55  }    }
 	    15 = { name = mouth_width_pos    range = { 0.55 0.65 }    }
 	    5 = { name = mouth_width_pos    range = { 0.65 0.75 }    }
@@ -270,12 +215,6 @@ akanali_ethnicity = {
 	    25 = { name = mouth_lower_lip_size_pos    range = { @pos2_min 0.75 }    }
 	    5 = { name = mouth_lower_lip_size_pos    range = { 0.75 0.9 }    }
     }
-    gene_mouth_open = {
-        70 = { name = mouth_open_neg    range = { 0.0 0.5  }    }
-        10 = { name = mouth_open_pos    range = { 0.5 0.7  }    }
-        1 = { name = mouth_open_pos    range = { 0.7 1.0 }    }
-        0 = { name = mouth_open_pos    range = { 0.8 0.9 }    }
-    }
     gene_neck_length = {
         1 = { name = neck_length_neg    range = { @neg3_min @neg3_max }    }
         5 = { name = neck_length_neg    range = { @neg2_min @neg2_max }    }
@@ -285,12 +224,12 @@ akanali_ethnicity = {
         1 = { name = neck_length_pos    range = { @pos3_min @pos3_max }    }
     }
     gene_neck_width = {
-        1 = { name = neck_width_neg    range = { @neg3_min @neg3_max }    }
-        15 = { name = neck_width_neg    range = { @neg2_min @neg2_max }    }
-        30 = { name = neck_width_neg    range = { @neg1_min @neg1_max }    }
-        20 = { name = neck_width_pos    range = { @pos1_min @pos1_max }    }
-        2 = { name = neck_width_pos    range = { @pos2_min @pos2_max }    }
-        1 = { name = neck_width_pos    range = { @pos3_min @pos3_max }    }
+        0 = { name = neck_width_neg    range = { @neg3_min @neg3_max }    }
+        10 = { name = neck_width_neg    range = { @neg2_min @neg2_max }    }
+        40 = { name = neck_width_neg    range = { @neg1_min @neg1_max }    }
+        25 = { name = neck_width_pos    range = { @pos1_min @pos1_max }    }
+        5 = { name = neck_width_pos    range = { @pos2_min @pos2_max }    }
+        0 = { name = neck_width_pos    range = { @pos3_min @pos3_max }    }
     }
     gene_bs_cheek_forward = {
         25 = { name = cheek_forward_neg    range = { 0.0 0.15 }    }
@@ -304,77 +243,28 @@ akanali_ethnicity = {
         10 = { name = cheek_height_neg    range = { @blend2min @blend2max }    }
         40 = { name = cheek_height_neg    range = { @blend1min @blend1max }    }
         20 = { name = cheek_height_pos    range = { @blend1min @blend1max }    }
-        2 = { name = cheek_height_pos    range = { @blend2min @blend2max }    }
-        1 = { name = cheek_height_pos    range = { @blend3min @blend3max }    }
+        5 = { name = cheek_height_pos    range = { @blend2min @blend2max }    }
+        0 = { name = cheek_height_pos    range = { @blend3min @blend3max }    }
     }
     gene_bs_cheek_width = {
-		5 = { name = cheek_width_neg    range = { 0.0 0.2 }    }
-        15 = { name = cheek_width_neg    range = { 0.2 0.5 }    }
-        30 = { name = cheek_width_pos    range = { 0.0 0.35 }    }
-        40 = { name = cheek_width_pos    range = { 0.35 0.55 }    }
-        5 = { name = cheek_width_pos    range = { 0.55 0.75 }    }
-    }
-    gene_bs_ear_angle = {
-        1 = { name = ear_angle_neg    range = { @blend3min @blend3max }    }
-        15 = { name = ear_angle_neg    range = { @blend2min @blend2max }    }
-        40 = { name = ear_angle_neg    range = { @blend1min @blend1max }    }
-        40 = { name = ear_angle_pos    range = { @blend1min @blend1max }    }
-        15 = { name = ear_angle_pos    range = { @blend2min @blend2max }    }
-        1 = { name = ear_angle_pos    range = { @blend3min @blend3max }    }
-    }
-    gene_bs_ear_inner_shape = {
-        40 = { name = ear_inner_shape_pos    range = { @blend1min @blend1max }    }
-        25 = { name = ear_inner_shape_pos    range = { @blend2min @blend2max }    }
-        15 = { name = ear_inner_shape_pos    range = { @blend3min @blend3max }    }
-    }
-    gene_bs_ear_bend = {        
-        40 = { name = ear_lower_bend_pos    range = { @blend1min @blend1max }    }
-        25 = { name = ear_lower_bend_pos    range = { @blend2min @blend2max }    }
-        15 = { name = ear_lower_bend_pos    range = { @blend3min @blend3max }    }
-
-        40 = { name = ear_upper_bend_pos    range = { @blend1min @blend1max }    }
-        25 = { name = ear_upper_bend_pos    range = { @blend2min @blend2max }    }
-        15 = { name = ear_upper_bend_pos    range = { @blend3min @blend3max }    }
-
-        40 = { name = ear_both_bend_pos    range = { @blend1min @blend1max }    }
-        25 = { name = ear_both_bend_pos    range = { @blend2min @blend2max }    }
-        15 = { name = ear_both_bend_pos    range = { @blend3min @blend3max }    }
-    }
-    gene_bs_ear_outward = {
-        0 = { name = ear_outward_neg    range = { @blend3min @blend3max }    }
-        5 = { name = ear_outward_neg    range = { @blend2min @blend2max }    }
-        15 = { name = ear_outward_neg    range = { @blend1min @blend1max }    }
-        40 = { name = ear_outward_pos    range = { @blend1min @blend1max }    }
-        15 = { name = ear_outward_pos    range = { @blend2min @blend2max }    }
-        1 = { name = ear_outward_pos    range = { @blend3min @blend3max }    }
+        5 = { name = cheek_width_neg    range = { @blend3min @blend3max }    }
+        10 = { name = cheek_width_neg    range = { @blend2min @blend2max }    }
+        40 = { name = cheek_width_neg    range = { @blend1min @blend1max }    }
+        10 = { name = cheek_width_pos    range = { @blend1min @blend1max }    }
+        1 = { name = cheek_width_pos    range = { @blend2min @blend2max }    }
+        0 = { name = cheek_width_pos    range = { @blend3min @blend3max }    }
     }
     gene_bs_ear_size = {
-        1 = { name = ear_size_neg    range = { @blend3min @blend3max }    }
-        15 = { name = ear_size_neg    range = { @blend2min @blend2max }    }
+        5 = { name = ear_size_neg    range = { @blend3min @blend3max }    }
+        25 = { name = ear_size_neg    range = { @blend2min @blend2max }    }
         40 = { name = ear_size_neg    range = { @blend1min @blend1max }    }
-        40 = { name = ear_size_pos    range = { @blend1min @blend1max }    }
-        15 = { name = ear_size_pos    range = { @blend2min @blend2max }    }
-        1 = { name = ear_size_pos    range = { @blend3min @blend3max }    }
-    }
-    gene_bs_eye_corner_depth = {
-        0 = { name = eye_corner_depth_neg    range = { @blend3min @blend3max }    }
-        1 = { name = eye_corner_depth_neg    range = { @blend2min @blend2max }    }
-        10 = { name = eye_corner_depth_neg    range = { @blend1min @blend1max }    }
-        50 = { name = eye_corner_depth_pos    range = { @blend1min @blend1max }    }
-        25 = { name = eye_corner_depth_pos    range = { @blend2min @blend2max }    }
-		2 = { name = eye_corner_depth_pos    range = { 0.6 0.7 }    }
+        5 = { name = ear_size_pos    range = { @blend1min @blend1max }    }
+        0 = { name = ear_size_pos    range = { @blend2min @blend2max }    }
+        0 = { name = ear_size_pos    range = { @blend3min @blend3max }    }
     }
     gene_bs_eye_fold_shape = {
         45 = { name = eye_fold_shape_neg    range = { 0.0 0.35 }    }
         55 = { name = eye_fold_shape_pos    range = { 0.0 0.45 }    }
-    }
-    gene_bs_eye_size = {
-        1 = { name = eye_size_neg    range = { @blend3min @blend3max }    }
-        5 = { name = eye_size_neg    range = { @blend2min @blend2max }    }
-        30 = { name = eye_size_neg    range = { @blend1min @blend1max }    }
-        50 = { name = eye_size_pos    range = { @blend1min @blend1max }    }
-        20 = { name = eye_size_pos    range = { @blend2min @blend2max }    }
-        5 = { name = eye_size_pos    range = { @blend3min @blend3max }    }
     }
     gene_bs_eye_upper_lid_size = {
         1 = { name = eye_upper_lid_size_neg    range = { @blend3min @blend3max }    }
@@ -385,57 +275,36 @@ akanali_ethnicity = {
         5 = { name = eye_upper_lid_size_pos    range = { @blend3min @blend3max }    }
     }
     gene_bs_forehead_brow_curve = {
-        25 = { name = forehead_brow_curve_neg    range = { @blend3min @blend3max }    }
-        40 = { name = forehead_brow_curve_neg    range = { @blend2min @blend2max }    }
-        40 = { name = forehead_brow_curve_neg    range = { @blend1min @blend1max }    }
-        25 = { name = forehead_brow_curve_pos    range = { @blend1min @blend1max }    }
-        5 = { name = forehead_brow_curve_pos    range = { @blend2min @blend2max }    }
-        1 = { name = forehead_brow_curve_pos    range = { @blend3min @blend3max }    }
+        5 = { name = forehead_brow_curve_neg    range = { @blend3min @blend3max }    }
+        10 = { name = forehead_brow_curve_neg    range = { @blend2min @blend2max }    }
+        15 = { name = forehead_brow_curve_neg    range = { @blend1min @blend1max }    }
+        30 = { name = forehead_brow_curve_pos    range = { @blend1min @blend1max }    }
+        20 = { name = forehead_brow_curve_pos    range = { @blend2min @blend2max }    }
+        5 = { name = forehead_brow_curve_pos    range = { @blend3min @blend3max }    }
     }
     gene_bs_forehead_brow_forward = {
-        1 = { name = forehead_brow_forward_neg    range = { @blend3min @blend3max }    }
+        0 = { name = forehead_brow_forward_neg    range = { @blend3min @blend3max }    }
         5 = { name = forehead_brow_forward_neg    range = { @blend2min @blend2max }    }
-        5 = { name = forehead_brow_forward_neg    range = { @blend1min @blend1max }    }
-        15 = { name = forehead_brow_forward_pos    range = { @blend1min @blend1max }    }
-        30 = { name = forehead_brow_forward_pos    range = { @blend2min @blend2max }    }
-        15 = { name = forehead_brow_forward_pos    range = { @blend3min @blend3max }    }
-    }
-    gene_bs_forehead_brow_inner_height = {
-        0 = { name = forehead_brow_inner_height_neg    range = { @blend3min @blend3max }    }
-        25 = { name = forehead_brow_inner_height_neg    range = { @blend2min @blend2max }    }
-        40 = { name = forehead_brow_inner_height_neg    range = { @blend1min @blend1max }    }
-        40 = { name = forehead_brow_inner_height_pos    range = { @blend1min @blend1max }    }
-        25 = { name = forehead_brow_inner_height_pos    range = { @blend2min @blend2max }    }
-        0 = { name = forehead_brow_inner_height_pos    range = { @blend3min @blend3max }    }
-    }
-    gene_bs_forehead_brow_outer_height = {
-        0 = { name = forehead_brow_outer_height_neg    range = { @blend3min @blend3max }    }
-        25 = { name = forehead_brow_outer_height_neg    range = { @blend2min @blend2max }    }
-        40 = { name = forehead_brow_outer_height_neg    range = { @blend1min @blend1max }    }
-        40 = { name = forehead_brow_outer_height_pos    range = { @blend1min @blend1max }    }
-        25 = { name = forehead_brow_outer_height_pos    range = { @blend2min @blend2max }    }
-        0 = { name = forehead_brow_outer_height_pos    range = { @blend3min @blend3max }    }
+        40 = { name = forehead_brow_forward_neg    range = { @blend1min @blend1max }    }
+        40 = { name = forehead_brow_forward_pos    range = { @blend1min @blend1max }    }
+        5 = { name = forehead_brow_forward_pos    range = { @blend2min @blend2max }    }
+        0 = { name = forehead_brow_forward_pos    range = { @blend3min @blend3max }    }
     }
     gene_bs_forehead_brow_width = {
         1 = { name = forehead_brow_width_neg    range = { @blend3min @blend3max }    }
         5 = { name = forehead_brow_width_neg    range = { @blend2min @blend2max }    }
         40 = { name = forehead_brow_width_neg    range = { @blend1min @blend1max }    }
         40 = { name = forehead_brow_width_pos    range = { @blend1min @blend1max }    }
-        25 = { name = forehead_brow_width_pos    range = { @blend2min @blend2max }    }
+        5 = { name = forehead_brow_width_pos    range = { @blend2min @blend2max }    }
         1 = { name = forehead_brow_width_pos    range = { @blend3min @blend3max }    }
     }
     gene_bs_jaw_def = {
         25 = { name = jaw_def_neg    range = { @blend3min @blend3max }    }
         40 = { name = jaw_def_neg    range = { @blend2min @blend2max }    }
         40 = { name = jaw_def_neg    range = { @blend1min @blend1max }    }
-        25 = { name = jaw_def_pos    range = { @blend1min @blend1max }    }
-        5 = { name = jaw_def_pos    range = { @blend2min @blend2max }    }
-		2 = { name = jaw_def_pos    range = { @blend3min @blend3max }    }
-    }
-    gene_bs_mouth_lower_lip_def = {
-        40 = { name = mouth_lower_lip_def_pos    range = { @blend1min @blend1max }    }
-        25 = { name = mouth_lower_lip_def_pos    range = { @blend2min @blend2max }    }
-        10 = { name = mouth_lower_lip_def_pos    range = { @blend3min @blend3max }    }
+        10 = { name = jaw_def_pos    range = { @blend1min @blend1max }    }
+        1 = { name = jaw_def_pos    range = { @blend2min @blend2max }    }
+		0 = { name = jaw_def_pos    range = { @blend3min @blend3max }    }
     }
     gene_bs_mouth_lower_lip_full = {
         1 = { name = mouth_lower_lip_full_neg    range = { 0.4 0.5 }    }
@@ -446,47 +315,26 @@ akanali_ethnicity = {
         10 = { name = mouth_lower_lip_full_pos    range = { 0.4 0.5 }    }
         15 = { name = mouth_lower_lip_full_pos    range = { 0.5 0.8 }    }		
     }
-    gene_bs_mouth_lower_lip_pad = {
-        5 = { name = mouth_lower_lip_pad_neg    range = { @blend3min @blend3max  }    }
-        15 = { name = mouth_lower_lip_pad_neg    range = { @blend2min @blend2max }    }
-        25 = { name = mouth_lower_lip_pad_neg    range = { @blend1min @blend1max }    }
-        25 = { name = mouth_lower_lip_pad_pos    range = { @blend1min @blend1max }    }
-        15 = { name = mouth_lower_lip_pad_pos    range = { @blend2min @blend2max }    }
-        5 = { name = mouth_lower_lip_pad_pos    range = { @blend3min @blend3max  }    }
-    }
     gene_bs_mouth_lower_lip_width = {
-        10 = { name = mouth_lower_lip_width_neg    range = { 0.4 0.5  }    }
-        15 = { name = mouth_lower_lip_width_neg    range = { 0.15 0.4 }    }
-        25 = { name = mouth_lower_lip_width_neg    range = { 0.0 0.15 }    }
+        1 = { name = mouth_lower_lip_width_neg    range = { 0.4 0.5  }    }
+        5 = { name = mouth_lower_lip_width_neg    range = { 0.15 0.4 }    }
+        15 = { name = mouth_lower_lip_width_neg    range = { 0.0 0.15 }    }
         25 = { name = mouth_lower_lip_width_pos    range = { 0.0 0.15 }    }
-        15 = { name = mouth_lower_lip_width_pos    range = { 0.15 0.4 }    }
-        10 = { name = mouth_lower_lip_width_pos    range = { 0.4 0.5  }    }
+        25 = { name = mouth_lower_lip_width_pos    range = { 0.15 0.4 }    }
+        20 = { name = mouth_lower_lip_width_pos    range = { 0.4 0.5  }    }
     }
     gene_bs_mouth_philtrum_def = {
-        40 = { name = mouth_philtrum_def_pos    range = { @blend1min @blend1max }    }
-        5 = { name = mouth_philtrum_def_pos    range = { @blend2min @blend2max }    }
+        30 = { name = mouth_philtrum_def_pos    range = { @blend1min @blend1max }    }
+        10 = { name = mouth_philtrum_def_pos    range = { @blend2min @blend2max }    }
         1 = { name = mouth_philtrum_def_pos    range = { @blend3min @blend3max }    }
     }
-    gene_bs_mouth_philtrum_shape = {
-        1 = { name = mouth_philtrum_shape_neg    range = { @blend3min @blend3max }    }
-        5 = { name = mouth_philtrum_shape_neg    range = { @blend2min @blend2max }    }
-        40 = { name = mouth_philtrum_shape_neg    range = { @blend1min @blend1max }     }
-        40 = { name = mouth_philtrum_shape_pos    range = { @blend1min @blend1max }    }
-        15 = { name = mouth_philtrum_shape_pos    range = { @blend2min @blend2max }    }
-        1 = { name = mouth_philtrum_shape_pos    range = { @blend3min @blend3max }    }
-    }
     gene_bs_mouth_philtrum_width = {
-        1 = { name = mouth_philtrum_width_neg    range = { @blend3min @blend3max }    }
-        15 = { name = mouth_philtrum_width_neg    range = { @blend2min @blend2max }    }
-        40 = { name = mouth_philtrum_width_neg    range = { @blend1min @blend1max }     }
+        0 = { name = mouth_philtrum_width_neg    range = { @blend3min @blend3max }    }
+        2 = { name = mouth_philtrum_width_neg    range = { @blend2min @blend2max }    }
+        10 = { name = mouth_philtrum_width_neg    range = { @blend1min @blend1max }     }
         40 = { name = mouth_philtrum_width_pos    range = { @blend1min @blend1max }    }
-        15 = { name = mouth_philtrum_width_pos    range = { @blend2min @blend2max }    }
-        0 = { name = mouth_philtrum_width_pos    range = { @blend3min @blend3max }    }
-    }
-    gene_bs_mouth_upper_lip_def = {
-        40 = { name = mouth_upper_lip_def_pos    range = { @blend1min @blend1max }    }
-        5 = { name = mouth_upper_lip_def_pos    range = { @blend2min @blend2max }    }
-        1 = { name = mouth_upper_lip_def_pos    range = { @blend3min @blend3max }    }
+        25 = { name = mouth_philtrum_width_pos    range = { @blend2min @blend2max }    }
+        5 = { name = mouth_philtrum_width_pos    range = { @blend3min @blend3max }    }
     }
 	gene_bs_mouth_upper_lip_full = {
 	    0 = { name = mouth_upper_lip_full_neg    range = { 0.4 0.8 }    }
@@ -505,20 +353,20 @@ akanali_ethnicity = {
 	    40 = { name = mouth_upper_lip_profile_pos    range = { 0.4 0.95  }    }
     }
     gene_bs_mouth_upper_lip_width = {
-        10 = { name = mouth_upper_lip_width_neg    range = { 0.4 0.5   }    }
-        15 = { name = mouth_upper_lip_width_neg    range = { 0.15 0.4  }    }
-        25 = { name = mouth_upper_lip_width_neg    range = { 0.0 0.15  }    }
+        1 = { name = mouth_upper_lip_width_neg    range = { 0.4 0.5   }    }
+        5 = { name = mouth_upper_lip_width_neg    range = { 0.15 0.4  }    }
+        15 = { name = mouth_upper_lip_width_neg    range = { 0.0 0.15  }    }
         25 = { name = mouth_upper_lip_width_pos    range = { 0.0 0.15  }    }
-        15 = { name = mouth_upper_lip_width_pos    range = { 0.15 0.4  }    }
-        10 = { name = mouth_upper_lip_width_pos    range = { 0.4 0.5   }    }
+        25 = { name = mouth_upper_lip_width_pos    range = { 0.15 0.4  }    }
+        15 = { name = mouth_upper_lip_width_pos    range = { 0.4 0.5   }    }
     }
     gene_bs_nose_forward = {
 	    5 = { name = nose_forward_neg    range = { 0.4 0.5   }    }
-	    10 = { name = nose_forward_neg    range = { 0.15 0.4  }    }
-	    20 = { name = nose_forward_neg    range = { 0.0 0.15 }    }
-	    20 = { name = nose_forward_pos    range = { 0.0 0.15 }    }
-	    5 = { name = nose_forward_pos    range = { 0.15 0.4  }    }
-	    # 1 = { name = nose_forward_pos    range = { 0.4 0.5   }    }
+	    15 = { name = nose_forward_neg    range = { 0.15 0.4  }    }
+	    25 = { name = nose_forward_neg    range = { 0.0 0.15 }    }
+	    5 = { name = nose_forward_pos    range = { 0.0 0.15 }    }
+	    1 = { name = nose_forward_pos    range = { 0.15 0.4  }    }
+	    0 = { name = nose_forward_pos    range = { 0.4 0.5   }    }
     }
     gene_bs_nose_height = {
         1 = { name = nose_height_neg    range = { @blend3min @blend3max }    }
@@ -533,8 +381,8 @@ akanali_ethnicity = {
         40 = { name = nose_length_neg    range = { @blend2min @blend2max }    }
         20 = { name = nose_length_neg    range = { @blend1min @blend1max }    }
         5 = { name = nose_length_pos    range = { @blend1min @blend1max }    }
-        # 15 = { name = nose_length_pos    range = { @blend2min @blend2max }    }
-        # 1 = { name = nose_length_pos    range = { @blend3min @blend3max }    }
+        0 = { name = nose_length_pos    range = { @blend2min @blend2max }    }
+        0 = { name = nose_length_pos    range = { @blend3min @blend3max }    }
     }
     gene_bs_nose_nostril_height = {
         5 = { name = nose_nostril_height_neg    range = { 0.4 0.5   }    }
@@ -547,52 +395,52 @@ akanali_ethnicity = {
     gene_bs_nose_nostril_width = {
 	    0 = { name = nose_nostril_width_neg    range = { @blend3min @blend3max }    }
 	    0 = { name = nose_nostril_width_neg    range = { @blend2min @blend2max }    }
-	    0 = { name = nose_nostril_width_neg    range = { @blend1min @blend1max }    }
-	    25 = { name = nose_nostril_width_pos    range = { @blend1min @blend1max }    }
-	    35 = { name = nose_nostril_width_pos    range = { @blend2min 0.75 }    }
-	    15 = { name = nose_nostril_width_pos    range = { 0.75 0.9 }    }
+	    5 = { name = nose_nostril_width_neg    range = { @blend1min @blend1max }    }
+	    35 = { name = nose_nostril_width_pos    range = { @blend1min @blend1max }    }
+	    15 = { name = nose_nostril_width_pos    range = { @blend2min 0.60 }    }
+	    0 = { name = nose_nostril_width_pos    range = { 0.75 0.9 }    }
     }
     gene_bs_nose_profile = {
 	    5 = { name = nose_profile_neg    range = { 0.4 0.5   }    }
 	    10 = { name = nose_profile_neg    range = { 0.15 0.4  }    }
-	    10 = { name = nose_profile_neg    range = { 0.0 0.15  }    }
-	    5 = { name = nose_profile_pos    range = { 0.0 0.15  }    }
-	    2 = { name = nose_profile_pos    range = { 0.15 0.4  }    }
-	    1 = { name = nose_profile_pos    range = { 0.4 0.5   }    }
-		1 = { name = nose_profile_hawk    range = { 0.4 0.6 } }
-        1 = { name = nose_profile_aquiline_01  range = { 0.4 0.6 } }
+	    20 = { name = nose_profile_neg    range = { 0.0 0.15  }    }
+	    10 = { name = nose_profile_pos    range = { 0.0 0.15  }    }
+	    1 = { name = nose_profile_pos    range = { 0.15 0.4  }    }
+	    0 = { name = nose_profile_pos    range = { 0.4 0.5   }    }
+		0 = { name = nose_profile_hawk    range = { 0.4 0.6 } }
+        0 = { name = nose_profile_aquiline_01  range = { 0.4 0.6 } }
     }
     gene_bs_nose_ridge_angle = {
-	    0 = { name = nose_ridge_angle_neg    range = { 0.4 0.5   }    }
-	    1 = { name = nose_ridge_angle_neg    range = { 0.15 0.4  }    }
-	    10 = { name = nose_ridge_angle_neg    range = { 0.0 0.15  }    }
-	    20 = { name = nose_ridge_angle_pos    range = { 0.0 0.15  }    }
-	    40 = { name = nose_ridge_angle_pos    range = { 0.15 0.4  }    }
-	    20 = { name = nose_ridge_angle_pos    range = { 0.4 0.5   }    }
+	    5 = { name = nose_ridge_angle_neg    range = { 0.4 0.5   }    }
+	    15 = { name = nose_ridge_angle_neg    range = { 0.15 0.4  }    }
+	    20 = { name = nose_ridge_angle_neg    range = { 0.0 0.15  }    }
+	    5 = { name = nose_ridge_angle_pos    range = { 0.0 0.15  }    }
+	    1 = { name = nose_ridge_angle_pos    range = { 0.15 0.4  }    }
+	    0 = { name = nose_ridge_angle_pos    range = { 0.4 0.5   }    }
     }
     gene_bs_nose_ridge_width = {
 	    0 = { name = nose_ridge_width_neg    range = { @blend3min @blend3max }    }
-	    1 = { name = nose_ridge_width_neg    range = { @blend2min @blend2max }    }
+	    0 = { name = nose_ridge_width_neg    range = { @blend2min @blend2max }    }
 	    10 = { name = nose_ridge_width_neg    range = { @blend1min @blend1max }    }
 	    20 = { name = nose_ridge_width_pos    range = { @blend1min @blend1max }    }
 	    40 = { name = nose_ridge_width_pos    range = { @blend2min @blend2max }    }
 	    10 = { name = nose_ridge_width_pos    range = { @blend3min @blend3max }    }
     }
     gene_bs_nose_size = {
-        # 1 = { name = nose_size_neg    range = { @blend3min @blend3max }    }
-        1 = { name = nose_size_neg    range = { @blend2min @blend2max }    }
+        0 = { name = nose_size_neg    range = { @blend3min @blend3max }    }
+        0 = { name = nose_size_neg    range = { @blend2min @blend2max }    }
         10 = { name = nose_size_neg    range = { @blend1min @blend1max }    }
-        20 = { name = nose_size_pos    range = { @blend1min @blend1max }    }
+        25 = { name = nose_size_pos    range = { @blend1min @blend1max }    }
         10 = { name = nose_size_pos    range = { 0.2 0.3 }    }
         1 = { name = nose_size_pos    range = { 0.3 0.4 }    }
     }
     gene_bs_nose_tip_angle = {
-	    1 = { name = nose_tip_angle_neg    range = { 0.4 0.5   }    }
-	    15 = { name = nose_tip_angle_neg    range = { 0.15 0.4  }    }
-	    20 = { name = nose_tip_angle_neg    range = { 0.0 0.15  }    }
+	    0 = { name = nose_tip_angle_neg    range = { 0.4 0.5   }    }
+	    1 = { name = nose_tip_angle_neg    range = { 0.15 0.4  }    }
+	    15 = { name = nose_tip_angle_neg    range = { 0.0 0.15  }    }
 	    40 = { name = nose_tip_angle_pos    range = { @blend1min @blend1max  }    }
-	    25 = { name = nose_tip_angle_pos    range = { @blend2min @blend2max  }    }
-	    # 10 = { name = nose_tip_angle_pos    range = { @blend3min @blend3max   }    }
+	    15 = { name = nose_tip_angle_pos    range = { @blend2min @blend2max  }    }
+	    0 = { name = nose_tip_angle_pos    range = { @blend3min @blend3max   }    }
     }
     gene_bs_nose_tip_forward = {
 	    20 = { name = nose_tip_forward_neg    range = { @blend3min @blend3max }    }
@@ -603,8 +451,8 @@ akanali_ethnicity = {
 	    0 = { name = nose_tip_forward_pos    range = { @blend3min @blend3max }    }
     }
     gene_bs_nose_tip_width = {
-	    # 5 = { name = nose_tip_width_neg    range = { @blend3min @blend3max }    }
-	    # 5 = { name = nose_tip_width_neg    range = { @blend2min @blend2max }    }
+	    0 = { name = nose_tip_width_neg    range = { @blend3min @blend3max }    }
+	    0 = { name = nose_tip_width_neg    range = { @blend2min @blend2max }    }
 	    20 = { name = nose_tip_width_neg    range = { @blend1min @blend1max }    }
 	    40 = { name = nose_tip_width_pos    range = { @blend1min @blend1max }    }
 	    25 = { name = nose_tip_width_pos    range = { @blend2min @blend2max }    }
@@ -620,24 +468,24 @@ akanali_ethnicity = {
     }
     face_detail_cheek_fat = {
         5 = {  name = cheek_fat_01_pos             range = { 0.0 0.1 }     }
-        5 = {  name = cheek_fat_01_pos             range = { 0.1 0.6 }     }
+        7 = {  name = cheek_fat_01_pos             range = { 0.1 0.6 }     }
         5 = {  name = cheek_fat_01_pos             range = { 0.6 1.0 }     }
 
         5 = {  name = cheek_fat_02_pos             range = { 0.0 0.1 }     }
-        5 = {  name = cheek_fat_02_pos             range = { 0.1 0.6 }     }
+        7 = {  name = cheek_fat_02_pos             range = { 0.1 0.6 }     }
         5 = {  name = cheek_fat_02_pos             range = { 0.6 1.0 }     }
 
         5 = {  name = cheek_fat_03_pos             range = { 0.0 0.1 }     }
-        5 = {  name = cheek_fat_03_pos             range = { 0.1 0.6 }     }
+        7 = {  name = cheek_fat_03_pos             range = { 0.1 0.6 }     }
         5 = {  name = cheek_fat_03_pos             range = { 0.6 1.0 }     }
 
         5 = {  name = cheek_fat_04_pos             range = { 0.0 0.1 }     }
-        5 = {  name = cheek_fat_04_pos             range = { 0.1 0.6 }     }
+        7 = {  name = cheek_fat_04_pos             range = { 0.1 0.6 }     }
         5 = {  name = cheek_fat_04_pos             range = { 0.6 1.0 }     }
 
-        10 = {  name = cheek_fat_01_neg             range = { 0.0 0.1 }     }
-        10 = {  name = cheek_fat_01_neg             range = { 0.1 0.6 }     }
-        8 = {  name = cheek_fat_01_neg             range = { 0.6 1.0 }     }
+        5 = {  name = cheek_fat_01_neg             range = { 0.0 0.1 }     }
+        5 = {  name = cheek_fat_01_neg             range = { 0.1 0.6 }     }
+        4 = {  name = cheek_fat_01_neg             range = { 0.6 1.0 }     }
     }
     face_detail_chin_cleft = {
         10 = {  name = chin_cleft             range = { 0.0 0.1 }     }
@@ -685,19 +533,19 @@ akanali_ethnicity = {
     }
     face_detail_nasolabial = {
         10 = {  name = nasolabial_01             range = { 0.0 0.1 }     }
-        3 = {  name = nasolabial_01             range = { 0.1 0.5 }     }
-        1 = {  name = nasolabial_01             range = { 0.5 0.75 }     }
+        10 = {  name = nasolabial_01             range = { 0.1 0.5 }     }
+        2 = {  name = nasolabial_01             range = { 0.5 0.75 }     }
         10 = {  name = nasolabial_02             range = { 0.0 0.1 }     }
-        3 = {  name = nasolabial_02             range = { 0.1 0.5 }     }
-        1 = {  name = nasolabial_02             range = { 0.5 0.75 }     }
+        10 = {  name = nasolabial_02             range = { 0.1 0.5 }     }
+        2 = {  name = nasolabial_02             range = { 0.5 0.75 }     }
         10 = {  name = nasolabial_03             range = { 0.0 0.1 }     }
-        3 = {  name = nasolabial_03             range = { 0.1 0.5 }     }
-        1 = {  name = nasolabial_03             range = { 0.5 0.75 }     }
+        10 = {  name = nasolabial_03             range = { 0.1 0.5 }     }
+        2 = {  name = nasolabial_03             range = { 0.5 0.75 }     }
     }
     face_detail_nose_ridge_def = {
-        # 12 = {  name = nose_ridge_def_pos             range = { 0.0 0.1 }     }
-        # 15 = {  name = nose_ridge_def_pos             range = { 0.1 0.8 }     }
-        # 15 = {  name = nose_ridge_def_pos             range = { 0.8 1.0 }     }
+        0 = {  name = nose_ridge_def_pos             range = { 0.0 0.1 }     }
+        0 = {  name = nose_ridge_def_pos             range = { 0.1 0.8 }     }
+        1 = {  name = nose_ridge_def_pos             range = { 0.8 1.0 }     }
         2 = {  name = nose_ridge_def_neg             range = { 0.0 0.1 }     }
         7 = {  name = nose_ridge_def_neg             range = { 0.1 0.8 }     }
         15 = {  name = nose_ridge_def_neg             range = { 0.8 1.0 }     }
@@ -705,47 +553,16 @@ akanali_ethnicity = {
     face_detail_nose_tip_def = {
         25 = {  name = nose_tip_def             range = { 0.0 0.1 }     }
         5 = {  name = nose_tip_def             range = { 0.1 0.8 }     }
-        # 25 = {  name = nose_tip_def             range = { 0.8 1.0 }     }
-    }
-    face_detail_temple_def = {
-        5 = {  name = temple_def             range = { 0.0 0.3 }     }
-        15 = {  name = temple_def             range = { 0.3 0.8 }     }
-        15 = {  name = temple_def             range = { 0.8 1.0 }     }
-    }
-    expression_brow_wrinkles = {
-        10 = {  name = brow_wrinkles_01             range = { 0.0 0.4 }     }
-        10 = {  name = brow_wrinkles_02             range = { 0.0 0.4 }     }
-        10 = {  name = brow_wrinkles_03             range = { 0.0 0.4 }     }
-        10 = {  name = brow_wrinkles_04             range = { 0.0 0.4 }     }
-        5 = {  name = brow_wrinkles_01             range = { 0.5 1.0 }     }
-        5 = {  name = brow_wrinkles_02             range = { 0.5 1.0 }     }
-        5 = {  name = brow_wrinkles_03             range = { 0.5 1.0 }     }
-        5 = {  name = brow_wrinkles_04             range = { 0.5 1.0 }     }
-    }
-    expression_eye_wrinkles = {
-        15 = {  name = eye_wrinkles_01             range = { 0.0 0.5 }     }
-        15 = {  name = eye_wrinkles_02             range = { 0.0 0.5 }     }
-        15 = {  name = eye_wrinkles_03             range = { 0.0 0.5 }     }		
-        5 = {  name = eye_wrinkles_01             range = { 0.5 0.8 }     }
-        5 = {  name = eye_wrinkles_02             range = { 0.5 0.8 }     }
-        5 = {  name = eye_wrinkles_03             range = { 0.5 0.8 }     }
-    }
-    expression_forehead_wrinkles = {
-        15 = {  name = forehead_wrinkles_01             range = { 0.0 0.5 }     }
-        15 = {  name = forehead_wrinkles_02             range = { 0.0 0.5 }     }
-        15 = {  name = forehead_wrinkles_03             range = { 0.0 0.5 }     }		
-        5 = {  name = forehead_wrinkles_01             range = { 0.5 0.9 }     }
-        5 = {  name = forehead_wrinkles_02             range = { 0.5 0.9 }     }
-        5 = {  name = forehead_wrinkles_03             range = { 0.5 0.9 }     }
+        0 = {  name = nose_tip_def             range = { 0.8 1.0 }     }
     }
     expression_other = {
         30 = {  name = cheek_wrinkles_both_01             range = { 0.0 0.0 }     }
-        5 = {  name = cheek_wrinkles_both_01             range = { 0.0 1.0 }     }		
+        10 = {  name = cheek_wrinkles_both_01             range = { 0.0 1.0 }     }		
     }
 	complexion = {
-        0 = {  name = complexion_1             range = { 0.1 1.0 }     } #slight freckles
+        1 = {  name = complexion_1             range = { 0.1 1.0 }     } #slight freckles
         0 = {  name = complexion_2             range = { 0.1 1.0 }     } #rosy cheeks
-        0 = {  name = complexion_3             range = { 0.1 1.0 }     } #plain one mole
+        1 = {  name = complexion_3             range = { 0.1 1.0 }     } #plain one mole
         0 = {  name = complexion_4             range = { 0.1 1.0 }     } #moles
         0 = {  name = complexion_5             range = { 0.1 1.0 }     } #red cheeks and nose
         0 = {  name = complexion_6             range = { 0.1 1.0 }     } #very large freckles many
@@ -754,10 +571,10 @@ akanali_ethnicity = {
 		0 = {  name = complexion_8             range = { 0.1 1.0 }     } #large freckles nose and cheeks
 		1 = {  name = complexion_9             range = { 0.1 1.0 }     } #fairly plain, a few moles/freckles
 		1 = {  name = complexion_10             range = { 0.1 1.0 }     } #mostly plain, some cheek color
-		1 = {  name = complexion_11             range = { 0.1 1.0 }     } #mostly plain, some cheek color
-		1 = {  name = complexion_12             range = { 0.1 1.0 }     } #mostly plain, some cheek color
-		1 = {  name = complexion_13             range = { 0.1 1.0 }     } #mostly plain, some cheek color
-		1 = {  name = complexion_14             range = { 0.1 1.0 }     } #mostly plain, cheek and nose color
+		0 = {  name = complexion_11             range = { 0.1 1.0 }     } #mostly plain, some cheek color
+		0 = {  name = complexion_12             range = { 0.1 1.0 }     } #mostly plain, some cheek color
+		0 = {  name = complexion_13             range = { 0.1 1.0 }     } #mostly plain, some cheek color
+		0 = {  name = complexion_14             range = { 0.1 1.0 }     } #mostly plain, cheek and nose color
 		1 = {  name = complexion_15             range = { 0.1 1.0 }     } #cheek and nose color with moles
 		1 = {  name = complexion_16             range = { 0.1 1.0 }     } #plain, a little cheek color tiny moles
 		1 = {  name = complexion_17             range = { 0.1 1.0 }     } #tiny freckles
@@ -767,20 +584,20 @@ akanali_ethnicity = {
 		0 = {  name = complexion_20             range = { 0.1 1.0 }     } #modest cheek freckles
 		1 = {  name = complexion_21             range = { 0.1 1.0 }     } #small freckles nose and cheek
 		1 = {  name = complexion_22             range = { 0.1 1.0 }     } #small freckles nose and cheek
-		0 = {  name = complexion_23             range = { 0.1 1.0 }     } #many medium freckles
+		1 = {  name = complexion_23             range = { 0.1 1.0 }     } #many medium freckles
 		1 = {  name = complexion_24             range = { 0.1 1.0 }     } #sparse light freckles
 		1 = {  name = complexion_25             range = { 0.1 1.0 }     } #sparse freckles and moles, cheeks
 		1 = {  name = complexion_26             range = { 0.1 1.0 }     } #fairly plain some color areas
-		1 = {  name = complexion_27             range = { 0.1 1.0 }     } #fairly plain, cheek color
-		1 = {  name = complexion_28             range = { 0.1 1.0 }     } #fairly plain, cheek color
+		0 = {  name = complexion_27             range = { 0.1 1.0 }     } #fairly plain, cheek color
+		0 = {  name = complexion_28             range = { 0.1 1.0 }     } #fairly plain, cheek color
 		
 		1 = {  name = complexion_29             range = { 0.1 1.0 }     } #fairly plain, cheek color
-		1 = {  name = complexion_30             range = { 0.1 1.0 }     } #fairly plain, cheek color
+		0 = {  name = complexion_30             range = { 0.1 1.0 }     } #fairly plain, cheek color
 		1 = {  name = complexion_31             range = { 0.1 1.0 }     } #fairly plain, one obvious mole
 		1 = {  name = complexion_32             range = { 0.1 1.0 }     } #very light, sparse freckles and moles
-		1 = {  name = complexion_33             range = { 0.1 1.0 }     } #very light, sparse freckles and moles
+		0 = {  name = complexion_33             range = { 0.1 1.0 }     } #very light, sparse freckles and moles
 		1 = {  name = complexion_34             range = { 0.1 1.0 }     } #mostly plain a little color
-		1 = {  name = complexion_35             range = { 0.1 1.0 }     } #mostly plain a little color
+		0 = {  name = complexion_35             range = { 0.1 1.0 }     } #mostly plain a little color
 		1 = {  name = complexion_36             range = { 0.1 1.0 }     } #mostly plain a little color, mole
 		1 = {  name = complexion_37             range = { 0.1 1.0 }     } #mostly plain
 		
@@ -1012,10 +829,10 @@ kirani_ethnicity = {
         5 = { name = eye_angle_pos    range = { 0.55 0.60 }    }
     }
     gene_eye_distance = {
-        5 = { name = eye_distance_neg    range = { 0.35 0.45 }    }
-        40 = { name = eye_distance_neg    range = { 0.45 0.5 }    }
+        1 = { name = eye_distance_neg    range = { 0.35 0.45 }    }
+        20 = { name = eye_distance_neg    range = { 0.45 0.5 }    }
         40 = { name = eye_distance_pos    range = { 0.5 0.55 }    }
-        5 = { name = eye_distance_pos    range = { 0.55 0.65 }    }
+        10 = { name = eye_distance_pos    range = { 0.55 0.65 }    }
      }
     gene_forehead_angle = {
 	    20 = { name = forehead_angle_neg    range = { @neg2_min @neg2_max }    }
@@ -1079,18 +896,18 @@ kirani_ethnicity = {
         2 = { name = cheek_forward_pos    range = { 0.2 0.3 }    }
     }
     gene_bs_cheek_height = {
-        1 = { name = cheek_height_neg    range = { @blend3min @blend3max }    }
+        0 = { name = cheek_height_neg    range = { @blend3min @blend3max }    }
         5 = { name = cheek_height_neg    range = { @blend2min @blend2max }    }
         20 = { name = cheek_height_neg    range = { @blend1min @blend1max }    }
-        40 = { name = cheek_height_pos    range = { @blend1min @blend1max }    }
+        20 = { name = cheek_height_pos    range = { @blend1min @blend1max }    }
         5 = { name = cheek_height_pos    range = { @blend2min @blend2max }    }
-        1 = { name = cheek_height_pos    range = { @blend3min @blend3max }    }
+        0 = { name = cheek_height_pos    range = { @blend3min @blend3max }    }
     }
     gene_bs_cheek_width = {
 		5 = { name = cheek_width_neg    range = { 0.0 0.2 }    }
         15 = { name = cheek_width_neg    range = { 0.2 0.5 }    }
         30 = { name = cheek_width_pos    range = { 0.0 0.35 }    }
-        30 = { name = cheek_width_pos    range = { 0.35 0.55 }    }
+        15 = { name = cheek_width_pos    range = { 0.35 0.55 }    }
         5 = { name = cheek_width_pos    range = { 0.55 0.75 }    }
     }
     gene_bs_forehead_brow_forward = {
@@ -1285,7 +1102,7 @@ nafarati_ethnicity = {
     }
     gene_mouth_open = {
         70 = { name = mouth_open_neg    range = { 0.0 0.5  }    }
-        10 = { name = mouth_open_pos    range = { 0.5 0.7  }    }
+        5 = { name = mouth_open_pos    range = { 0.5 0.7  }    }
         1 = { name = mouth_open_pos    range = { 0.7 1.0 }    }
         0 = { name = mouth_open_pos    range = { 0.8 0.9 }    }
     }
@@ -1357,18 +1174,18 @@ nafarati_ethnicity = {
     gene_bs_nose_forward = {
 	    5 = { name = nose_forward_neg    range = { 0.4 0.5   }    }
 	    10 = { name = nose_forward_neg    range = { 0.15 0.4  }    }
-	    10 = { name = nose_forward_neg    range = { 0.0 0.15 }    }
+	    25 = { name = nose_forward_neg    range = { 0.0 0.15 }    }
 	    25 = { name = nose_forward_pos    range = { 0.0 0.15 }    }
-	    10 = { name = nose_forward_pos    range = { 0.15 0.4  }    }
-	    10 = { name = nose_forward_pos    range = { 0.4 0.6   }    }
+	    5 = { name = nose_forward_pos    range = { 0.15 0.4  }    }
+	    1 = { name = nose_forward_pos    range = { 0.4 0.6   }    }
     }
     gene_bs_nose_length = {
         10 = { name = nose_length_neg    range = { @blend3min @blend3max }    }
         20 = { name = nose_length_neg    range = { @blend2min @blend2max }    }
         20 = { name = nose_length_neg    range = { @blend1min @blend1max }    }
         10 = { name = nose_length_pos    range = { @blend1min @blend1max }    }
-        10 = { name = nose_length_pos    range = { @blend2min @blend2max }    }
-        1 = { name = nose_length_pos    range = { @blend3min @blend3max }    }
+        5 = { name = nose_length_pos    range = { @blend2min @blend2max }    }
+        0 = { name = nose_length_pos    range = { @blend3min @blend3max }    }
     }
     gene_bs_nose_nostril_width = {
 	    0 = { name = nose_nostril_width_neg    range = { @blend3min @blend3max }    }
@@ -1384,8 +1201,8 @@ nafarati_ethnicity = {
 	    10 = { name = nose_profile_neg    range = { 0.0 0.15  }    }
 	    5 = { name = nose_profile_pos    range = { 0.0 0.15  }    }
 	    2 = { name = nose_profile_pos    range = { 0.15 0.4  }    }
-	    5 = { name = nose_profile_pos    range = { 0.4 0.5   }    }
-		10 = { name = nose_profile_hawk    range = { 0.4 0.6 } }
+	    1 = { name = nose_profile_pos    range = { 0.4 0.5   }    }
+		1 = { name = nose_profile_hawk    range = { 0.4 0.6 } }
         1 = { name = nose_profile_aquiline_01  range = { 0.4 0.6 } }
     }
     gene_bs_nose_ridge_angle = {
@@ -1398,8 +1215,8 @@ nafarati_ethnicity = {
     }
     gene_bs_nose_ridge_width = {
 	    0 = { name = nose_ridge_width_neg    range = { @blend3min @blend3max }    }
-	    5 = { name = nose_ridge_width_neg    range = { @blend2min @blend2max }    }
-	    20 = { name = nose_ridge_width_neg    range = { @blend1min @blend1max }    }
+	    1 = { name = nose_ridge_width_neg    range = { @blend2min @blend2max }    }
+	    10 = { name = nose_ridge_width_neg    range = { @blend1min @blend1max }    }
 	    25 = { name = nose_ridge_width_pos    range = { @blend1min @blend1max }    }
 	    30 = { name = nose_ridge_width_pos    range = { @blend2min @blend2max }    }
 	    5 = { name = nose_ridge_width_pos    range = { @blend3min @blend3max }    }
@@ -1740,14 +1557,6 @@ mumakanil_ethnicity = {
         30 = { name = cheek_width_pos    range = { 0.0 0.35 }    }
         30 = { name = cheek_width_pos    range = { 0.35 0.55 }    }
         1 = { name = cheek_width_pos    range = { 0.55 0.75 }    }
-    }
-    gene_bs_ear_outward = {
-        0 = { name = ear_outward_neg    range = { @blend3min @blend3max }    }
-        5 = { name = ear_outward_neg    range = { @blend2min @blend2max }    }
-        15 = { name = ear_outward_neg    range = { @blend1min @blend1max }    }
-        40 = { name = ear_outward_pos    range = { @blend1min @blend1max }    }
-        25 = { name = ear_outward_pos    range = { @blend2min @blend2max }    }
-        5 = { name = ear_outward_pos    range = { @blend3min @blend3max }    }
     }
     gene_bs_ear_size = {
         1 = { name = ear_size_neg    range = { @blend3min @blend3max }    }
@@ -2133,14 +1942,6 @@ lynerian_ethnicity = {
         10 = { name = cheek_forward_pos    range = { 0.1 0.2 }    }
         5 = { name = cheek_forward_pos    range = { 0.2 0.3 }    }
     }
-    gene_bs_ear_outward = {
-        0 = { name = ear_outward_neg    range = { @blend3min @blend3max }    }
-        5 = { name = ear_outward_neg    range = { @blend2min @blend2max }    }
-        25 = { name = ear_outward_neg    range = { @blend1min @blend1max }    }
-        25 = { name = ear_outward_pos    range = { @blend1min @blend1max }    }
-        10 = { name = ear_outward_pos    range = { @blend2min @blend2max }    }
-        1 = { name = ear_outward_pos    range = { @blend3min @blend3max }    }
-    }
     gene_bs_eye_fold_shape = {
         45 = { name = eye_fold_shape_neg    range = { 0.0 0.25 }    }
         55 = { name = eye_fold_shape_pos    range = { 0.0 0.15 }    }
@@ -2154,11 +1955,11 @@ lynerian_ethnicity = {
         10 = { name = eye_upper_lid_size_pos    range = { @blend3min @blend3max }    }
     }
     gene_bs_forehead_brow_curve = {
-        15 = { name = forehead_brow_curve_neg    range = { @blend3min @blend3max }    }
-        20 = { name = forehead_brow_curve_neg    range = { @blend2min @blend2max }    }
-        30 = { name = forehead_brow_curve_neg    range = { @blend1min @blend1max }    }
-        30 = { name = forehead_brow_curve_pos    range = { @blend1min @blend1max }    }
-        15 = { name = forehead_brow_curve_pos    range = { @blend2min @blend2max }    }
+        1 = { name = forehead_brow_curve_neg    range = { @blend3min @blend3max }    }
+        5 = { name = forehead_brow_curve_neg    range = { @blend2min @blend2max }    }
+        15 = { name = forehead_brow_curve_neg    range = { @blend1min @blend1max }    }
+        35 = { name = forehead_brow_curve_pos    range = { @blend1min @blend1max }    }
+        20 = { name = forehead_brow_curve_pos    range = { @blend2min @blend2max }    }
         5 = { name = forehead_brow_curve_pos    range = { @blend3min @blend3max }    }
     }
     gene_bs_forehead_brow_forward = {
@@ -2167,7 +1968,7 @@ lynerian_ethnicity = {
         15 = { name = forehead_brow_forward_neg    range = { @blend1min @blend1max }    }
         20 = { name = forehead_brow_forward_pos    range = { @blend1min @blend1max }    }
         15 = { name = forehead_brow_forward_pos    range = { @blend2min @blend2max }    }
-        5 = { name = forehead_brow_forward_pos    range = { @blend3min @blend3max }    }
+        0 = { name = forehead_brow_forward_pos    range = { @blend3min @blend3max }    }
     }
     gene_bs_forehead_brow_width = {
         1 = { name = forehead_brow_width_neg    range = { @blend3min @blend3max }    }
@@ -2208,11 +2009,11 @@ lynerian_ethnicity = {
     }
     gene_bs_nose_forward = {
 	    5 = { name = nose_forward_neg    range = { 0.4 0.5   }    }
-	    10 = { name = nose_forward_neg    range = { 0.15 0.4  }    }
-	    20 = { name = nose_forward_neg    range = { 0.0 0.15 }    }
-	    20 = { name = nose_forward_pos    range = { 0.0 0.15 }    }
-	    15 = { name = nose_forward_pos    range = { 0.15 0.4  }    }
-	    5 = { name = nose_forward_pos    range = { 0.4 0.5   }    }
+	    15 = { name = nose_forward_neg    range = { 0.15 0.4  }    }
+	    25 = { name = nose_forward_neg    range = { 0.0 0.15 }    }
+	    10 = { name = nose_forward_pos    range = { 0.0 0.15 }    }
+	    5 = { name = nose_forward_pos    range = { 0.15 0.4  }    }
+	    1 = { name = nose_forward_pos    range = { 0.4 0.5   }    }
     }
     gene_bs_nose_length = {
         10 = { name = nose_length_neg    range = { @blend3min @blend3max }    }
@@ -2225,12 +2026,12 @@ lynerian_ethnicity = {
     gene_bs_nose_profile = {
 	    5 = { name = nose_profile_neg    range = { 0.4 0.5   }    }
 	    10 = { name = nose_profile_neg    range = { 0.15 0.4  }    }
-	    10 = { name = nose_profile_neg    range = { 0.0 0.15  }    }
+	    15 = { name = nose_profile_neg    range = { 0.0 0.15  }    }
 	    5 = { name = nose_profile_pos    range = { 0.0 0.15  }    }
-	    5 = { name = nose_profile_pos    range = { 0.15 0.4  }    }
-	    4 = { name = nose_profile_pos    range = { 0.4 0.5   }    }
-		2 = { name = nose_profile_hawk    range = { 0.4 0.6 } }
-        1 = { name = nose_profile_aquiline_01  range = { 0.4 0.6 } }
+	    1 = { name = nose_profile_pos    range = { 0.15 0.4  }    }
+	    0 = { name = nose_profile_pos    range = { 0.4 0.5   }    }
+		0 = { name = nose_profile_hawk    range = { 0.4 0.6 } }
+        0 = { name = nose_profile_aquiline_01  range = { 0.4 0.6 } }
     }
     gene_bs_nose_ridge_angle = {
 	    0 = { name = nose_ridge_angle_neg    range = { 0.4 0.5   }    }
@@ -2722,14 +2523,6 @@ geshani_ethnicity = {
         25 = { name = ear_inner_shape_pos    range = { @blend2min @blend2max }    }
         25 = { name = ear_inner_shape_pos    range = { @blend3min @blend3max }    }
     }
-    gene_bs_ear_outward = {
-        0 = { name = ear_outward_neg    range = { @blend3min @blend3max }    }
-        5 = { name = ear_outward_neg    range = { @blend2min @blend2max }    }
-        15 = { name = ear_outward_neg    range = { @blend1min @blend1max }    }
-        40 = { name = ear_outward_pos    range = { @blend1min @blend1max }    }
-        25 = { name = ear_outward_pos    range = { @blend2min @blend2max }    }
-        5 = { name = ear_outward_pos    range = { @blend3min @blend3max }    }
-    }
     gene_bs_ear_size = {
         1 = { name = ear_size_neg    range = { @blend3min @blend3max }    }
         15 = { name = ear_size_neg    range = { @blend2min @blend2max }    }
@@ -2761,12 +2554,12 @@ geshani_ethnicity = {
         5 = { name = forehead_brow_width_pos    range = { @blend3min @blend3max }    }
     }
     gene_bs_jaw_def = {
-        5 = { name = jaw_def_neg    range = { @blend3min @blend3max }    }
-        15 = { name = jaw_def_neg    range = { @blend2min @blend2max }    }
-        25 = { name = jaw_def_neg    range = { @blend1min @blend1max }    }
-        25 = { name = jaw_def_pos    range = { @blend1min @blend1max }    }
-        15 = { name = jaw_def_pos    range = { @blend2min @blend2max }    }
-		5 = { name = jaw_def_pos    range = { @blend3min @blend3max }    }
+        25 = { name = jaw_def_neg    range = { @blend3min @blend3max }    }
+        40 = { name = jaw_def_neg    range = { @blend2min @blend2max }    }
+        20 = { name = jaw_def_neg    range = { @blend1min @blend1max }    }
+        15 = { name = jaw_def_pos    range = { @blend1min @blend1max }    }
+        5 = { name = jaw_def_pos    range = { @blend2min @blend2max }    }
+        0 = { name = jaw_def_pos    range = { @blend3min @blend3max }    }
     }
     gene_bs_mouth_philtrum_def = {
         30 = { name = mouth_philtrum_def_pos    range = { @blend1min @blend1max }    }
@@ -3043,19 +2836,21 @@ mag_ethnicity = {
         0 = { name = mouth_open_pos    range = { 0.8 0.9 }    }
     }
     gene_bs_cheek_forward = {
-        30 = { name = cheek_forward_neg    range = { 0.0 0.15 }    }
-		20 = { name = cheek_forward_neg    range = { 0.0 0.1 }    }
-        10 = { name = cheek_forward_pos    range = { 0.0 0.1 }    }
-        5 = { name = cheek_forward_pos    range = { 0.1 0.2 }    }
-        1 = { name = cheek_forward_pos    range = { 0.2 0.3 }    }
+        1 = { name = cheek_forward_neg    range = { @blend3min @blend3max }    }
+        10 = { name = cheek_forward_neg    range = { @blend2min @blend2max }    }
+        40 = { name = cheek_forward_neg    range = { @blend1min @blend1max }    }
+        10 = { name = cheek_forward_pos    range = { @blend1min @blend1max }    }
+        1 = { name = cheek_forward_pos    range = { @blend2min @blend2max }    }
+        0 = { name = cheek_forward_pos    range = { @blend3min @blend3max }    }
     }
     gene_bs_cheek_width = {
-		5 = { name = cheek_width_neg    range = { 0.0 0.2 }    }
-        25 = { name = cheek_width_neg    range = { 0.2 0.5 }    }
-        30 = { name = cheek_width_pos    range = { 0.0 0.35 }    }
-		25 = { name = cheek_width_pos    range = { 0.35 0.55 }    }
-        5 = { name = cheek_width_pos    range = { 0.55 0.75 }    }
-    }
+        1 = { name = cheek_width_neg    range = { @blend3min @blend3max }    }
+        15 = { name = cheek_width_neg    range = { @blend2min @blend2max }    }
+        40 = { name = cheek_width_neg    range = { @blend1min @blend1max }    }
+        10 = { name = cheek_width_pos    range = { @blend1min @blend1max }    }
+        1 = { name = cheek_width_pos    range = { @blend2min @blend2max }    }
+        0 = { name = cheek_width_pos    range = { @blend3min @blend3max }    }
+    }	
     gene_bs_forehead_brow_width = {
         1 = { name = forehead_brow_width_neg    range = { @blend3min @blend3max }    }
         5 = { name = forehead_brow_width_neg    range = { @blend2min @blend2max }    }
