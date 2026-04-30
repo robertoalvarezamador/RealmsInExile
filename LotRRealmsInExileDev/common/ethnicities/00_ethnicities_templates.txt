@@ -104,20 +104,20 @@ ethnicity_template = {#LOTR - this template has been fully edited to narrow unde
         1 = { name = eye_depth_pos    range = { 0.65 0.75 }    }
     }
     gene_eye_height = {
-        1 = { name = eye_height_neg    range = { 0.25 0.35}    }
-        5 = { name = eye_height_neg    range = { 0.35 0.45}    }
-        40 = { name = eye_height_neg    range = { 0.45 0.5 }    }
-        40 = { name = eye_height_pos    range = { 0.5 0.55 }    }
+        0 = { name = eye_height_neg    range = { 0.25 0.35}    }
+        5 = { name = eye_height_neg    range = { 0.40 0.45}    }
+        30 = { name = eye_height_neg    range = { 0.45 0.5 }    }
+        30 = { name = eye_height_pos    range = { 0.5 0.55 }    }
         5 = { name = eye_height_pos    range = { 0.55 0.65}    }
-        1 = { name = eye_height_pos    range = { 0.65 0.75}    }
+        0 = { name = eye_height_pos    range = { 0.65 0.75}    }
     }
     gene_eye_distance = {
-        1 = { name = eye_distance_neg    range = { 0.25 0.35 }    }
-        5 = { name = eye_distance_neg    range = { 0.35 0.45 }    }
+        1 = { name = eye_distance_neg    range = { 0.37 0.40 }    }
+        5 = { name = eye_distance_neg    range = { 0.40 0.45 }    }
         40 = { name = eye_distance_neg    range = { 0.45 0.5 }    }
         40 = { name = eye_distance_pos    range = { 0.5 0.55 }    }
         5 = { name = eye_distance_pos    range = { 0.55 0.65 }    }
-        1 = { name = eye_distance_pos    range = { 0.65 0.75 }    }
+        1 = { name = eye_distance_pos    range = { 0.65 0.70 }    }
     }
     gene_eye_shut = {
         0 = { name = eye_shut_neg    range = { @neg3_min @neg3_max }    }
@@ -128,12 +128,12 @@ ethnicity_template = {#LOTR - this template has been fully edited to narrow unde
         5 = { name = eye_shut_pos    range = { @pos3_min @pos3_max }    }
     }
     gene_forehead_angle = {
-        1 = { name = forehead_angle_neg    range = { @neg3_min @neg3_max }    }
-        5 = { name = forehead_angle_neg    range = { @neg2_min @neg2_max }    }
-        40 = { name = forehead_angle_neg    range = { @neg1_min @neg1_max }    }
-        40 = { name = forehead_angle_pos    range = { @pos1_min @pos1_max }    }
-        5 = { name = forehead_angle_pos    range = { @pos2_min @pos2_max }    }
-        1 = { name = forehead_angle_pos    range = { @pos3_min @pos3_max }    }
+        1 = { name = forehead_angle_neg    range = { 0.35 0.40 }    }
+        5 = { name = forehead_angle_neg    range = { 0.40 0.45 }    }
+        30 = { name = forehead_angle_neg    range = { 0.45 0.50 }    }
+        30 = { name = forehead_angle_pos    range = { 0.50 0.55 }    }
+        5 = { name = forehead_angle_pos    range = { 0.55 0.60 }    }
+        1 = { name = forehead_angle_pos    range = { 0.60 0.65 }    }
     }
     gene_forehead_brow_height = {
         0 = { name = forehead_brow_height_neg    range = { @neg3_min @neg3_max }    }
@@ -144,60 +144,68 @@ ethnicity_template = {#LOTR - this template has been fully edited to narrow unde
         0 = { name = forehead_brow_height_pos    range = { @pos3_min @pos3_max }    }	
     }
     gene_forehead_roundness = {
-        0 = { name = forehead_roundness_neg    range = { @neg3_min @neg3_max }    }
-        0 = { name = forehead_roundness_neg    range = { @neg2_min @neg2_max }    }
-        5 = { name = forehead_roundness_neg    range = { @neg1_min @neg1_max }    }
-        15 = { name = forehead_roundness_pos    range = { @pos1_min @pos1_max }    }
-        40 = { name = forehead_roundness_pos    range = { @pos2_min @pos2_max }    }
-        25 = { name = forehead_roundness_pos    range = { @pos3_min @pos3_max }    }
+        1 = { name = forehead_roundness_neg    range = { 0.40 0.42 }    }
+        10 = { name = forehead_roundness_neg    range = { 0.42 0.46 }    }
+        30 = { name = forehead_roundness_neg    range = { 0.46 0.5 }    }
+        30 = { name = forehead_roundness_pos    range = { 0.5 0.55 }    }
+        10 = { name = forehead_roundness_pos    range = { 0.55 0.60 }    }
+        1 = { name = forehead_roundness_pos    range = { 0.60 0.65 }    }
     }
     gene_forehead_width = {
-        1 = { name = forehead_width_neg    range = { @neg3_min @neg3_max }    }
+        1 = { name = forehead_width_neg    range = { 0.20 @neg3_max }    }
         5 = { name = forehead_width_neg    range = { @neg2_min @neg2_max }    }
         40 = { name = forehead_width_neg    range = { @neg1_min @neg1_max }    }
         40 = { name = forehead_width_pos    range = { @pos1_min @pos1_max }    }
         5 = { name = forehead_width_pos    range = { @pos2_min @pos2_max }    }
-        1 = { name = forehead_width_pos    range = { @pos3_min @pos3_max }    }
+        1 = { name = forehead_width_pos    range = { @pos3_min 0.80 }    }
     }
     gene_forehead_height = {
-        5 = { name = forehead_height_neg    range = { @neg3_min @neg3_max }    }
-        10 = { name = forehead_height_neg    range = { @neg2_min @neg2_max }    }
-        25 = { name = forehead_height_neg    range = { @neg1_min @neg1_max }    }
-        25 = { name = forehead_height_pos    range = { @pos1_min @pos1_max }    }
-        10 = { name = forehead_height_pos    range = { @pos2_min @pos2_max }    }
-        1 = { name = forehead_height_pos    range = { @pos3_min @pos3_max }    }
+        5 = { name = forehead_height_neg    range = { 0.35 0.40 }    }
+        10 = { name = forehead_height_neg    range = { 0.40 0.45 }    }
+        30 = { name = forehead_height_neg    range = { 0.45 0.50 }    }
+        30 = { name = forehead_height_pos    range = { 0.50 0.55 }    }
+        10 = { name = forehead_height_pos    range = { 0.55 0.60 }    }
+        5 = { name = forehead_height_pos    range = { 0.60 0.70 }    }
     }
     gene_head_height = {
-        0 = { name = head_height_neg    range = { @neg3_min @neg3_max }    }
-        10 = { name = head_height_neg    range = { 0.35 @neg2_max }    }
-        40 = { name = head_height_neg    range = { @neg1_min @neg1_max }    }
-        40 = { name = head_height_pos    range = { @pos1_min @pos1_max }    }
-        0 = { name = head_height_pos    range = { @pos2_min @pos2_max }    }
-        0 = { name = head_height_pos    range = { 0.7 0.7 }    }
+        1 = { name = head_height_neg    range = { 0.38 0.42 }    }
+        10 = { name = head_height_neg    range = { 0.42 0.46 }    }
+        40 = { name = head_height_neg    range = { 0.46 0.5 }    }
+        40 = { name = head_height_pos    range = { 0.5 0.55 }    }
+        10 = { name = head_height_pos    range = { 0.55 0.60 }    }
+        1 = { name = head_height_pos    range = { 0.60 0.65 }    }
     }
     gene_head_width = {
-        0 = { name = head_width_neg    range = { @neg3_min @neg3_max }    }
-        10 = { name = head_width_neg    range = { 0.36 @neg2_max }    }
-        40 = { name = head_width_neg    range = { @neg1_min @neg1_max }    }
-        40 = { name = head_width_pos    range = { @pos1_min @pos1_max }    }
-        10 = { name = head_width_pos    range = { @pos2_min 0.67 }    }
-        0 = { name = head_width_pos    range = { @pos3_min @pos3_max }    }
+        1 = { name = head_width_neg    range = { 0.38 0.42 }    }
+        10 = { name = head_width_neg    range = { 0.42 0.46 }    }
+        40 = { name = head_width_neg    range = { 0.46 0.5 }    }
+        40 = { name = head_width_pos    range = { 0.5 0.55 }    }
+        10 = { name = head_width_pos    range = { 0.55 0.60 }    }
+        1 = { name = head_width_pos    range = { 0.60 0.68 }    }
     }
     gene_head_profile = {
-        5 = { name = head_profile_neg    range = { @neg3_min @neg3_max }    }
-        15 = { name = head_profile_neg    range = { @neg2_min @neg2_max }    }
-        25 = { name = head_profile_neg    range = { @neg1_min @neg1_max }    }
-        25 = { name = head_profile_pos    range = { @pos1_min @pos1_max }    }
-        15 = { name = head_profile_pos    range = { @pos2_min @pos2_max }    }
-        5 = { name = head_profile_pos    range = { @pos3_min 0.75 }    }
+        1 = { name = head_profile_neg    range = { 0.30 0.40 }    }
+        10 = { name = head_profile_neg    range = { 0.40 0.45 }    }
+        25 = { name = head_profile_neg    range = { 0.45 0.50 }    }
+        25 = { name = head_profile_pos    range = { 0.50 0.55 }    }
+        10 = { name = head_profile_pos    range = { 0.55 0.60 }    }
+        1 = { name = head_profile_pos    range = { 0.60 0.65 }    }
     }
     gene_head_top_height = {
-        0 = { name = head_top_height_neg    range = { 0.25 0.35 }    }
-        15 = { name = head_top_height_neg    range = {0.35 0.45  }    }
-        25 = { name = head_top_height_neg    range = { 0.45 0.5  }    }
-        25 = { name = head_top_height_pos    range = { 0.5 0.55  }    }
-        0 = { name = head_top_height_pos    range = {0.55 0.65  }    }
-        0 = { name = head_top_height_pos    range = { 0.65 0.75 }    }
+        1 = { name = head_top_height_neg    range = { 0.35 0.40 }    }
+        10 = { name = head_top_height_neg    range = {0.40 0.45  }    }
+        30 = { name = head_top_height_neg    range = { 0.45 0.5  }    }
+        30 = { name = head_top_height_pos    range = { 0.5 0.55  }    }
+        5 = { name = head_top_height_pos    range = {0.55 0.57  }    }
+        1 = { name = head_top_height_pos    range = { 0.57 0.61 }    }
+    }
+    gene_head_top_width = {
+        5 = { name = head_top_width_neg    range = { 0.38 0.42 }    }
+        10 = { name = head_top_width_neg    range = { 0.42 0.46 }    }
+        30 = { name = head_top_width_neg    range = { 0.46 0.5 }    }
+        30 = { name = head_top_width_pos    range = { 0.5 0.55 }    }
+        10 = { name = head_top_width_pos    range = { 0.55 0.60 }    }
+        5 = { name = head_top_width_pos    range = { 0.60 0.68 }    }
     }
     gene_jaw_angle = {
         1 = { name = jaw_angle_neg    range = { @neg3_min @neg3_max }    }
@@ -221,7 +229,7 @@ ethnicity_template = {#LOTR - this template has been fully edited to narrow unde
         40 = { name = jaw_height_neg    range = { 0.45 0.5  }    }
         40 = { name = jaw_height_pos    range = { 0.5 0.55  }    }
         5 = { name = jaw_height_pos    range = { 0.55 0.65 }    }
-        1 = { name = jaw_height_pos    range = { 0.65 0.75 }    }
+        0 = { name = jaw_height_pos    range = { 0.65 0.75 }    }
     }
     gene_jaw_width = {
         0 = { name = jaw_width_neg    range = { 0.22 @neg3_max }    }
@@ -361,11 +369,11 @@ ethnicity_template = {#LOTR - this template has been fully edited to narrow unde
     }
     gene_bs_ear_outward = {
         0 = { name = ear_outward_neg    range = { @blend3min @blend3max }    }
-        5 = { name = ear_outward_neg    range = { @blend2min @blend2max }    }
-        15 = { name = ear_outward_neg    range = { @blend1min @blend1max }    }
+        1 = { name = ear_outward_neg    range = { @blend2min @blend2max }    }
+        10 = { name = ear_outward_neg    range = { @blend1min @blend1max }    }
         40 = { name = ear_outward_pos    range = { @blend1min @blend1max }    }
-        15 = { name = ear_outward_pos    range = { @blend2min @blend2max }    }
-        1 = { name = ear_outward_pos    range = { @blend3min @blend3max }    }
+        10 = { name = ear_outward_pos    range = { @blend2min @blend2max }    }
+        0 = { name = ear_outward_pos    range = { @blend3min @blend3max }    }
     }
     gene_bs_ear_size = {
         1 = { name = ear_size_neg    range = { @blend3min @blend3max }    }
