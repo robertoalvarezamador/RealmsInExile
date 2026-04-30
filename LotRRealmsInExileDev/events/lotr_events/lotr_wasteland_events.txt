@@ -205,7 +205,7 @@ wastelands.0006 = {
 		NOT = { this = character:linesteward38 }
 		trigger_if = {
 			limit = { is_elf = yes }
-			has_medium_hope_or_higher = yes
+			hope_level >= 3
 		}
 
 		###
@@ -300,7 +300,7 @@ wastelands.0006 = {
 
 			### ELF ###
 			else_if = { ## COUNTIES AVAILABLE FOR ELF AI ##
-				limit = { is_elf = yes has_medium_hope_or_higher = yes }
+				limit = { is_elf = yes hope_level >= 3 }
 				debug_log = "Wastelands.0006: Elves List Made"
 				every_sub_realm_county = {
 					every_title_to_title_neighboring_and_across_water_county = {
@@ -431,7 +431,7 @@ wastelands.0006 = {
 
 			### ELF ###
 			else_if = { ## COUNTIES AVAILABLE FOR ELF AI ##
-				limit = { is_elf = yes has_medium_hope_or_higher = yes }
+				limit = { is_elf = yes hope_level >= 3 }
 				### COUNTY COLONISATION PRIORITY ###
 				every_sub_realm_county = {
 					every_title_to_title_neighboring_and_across_water_county = {
@@ -539,7 +539,7 @@ wastelands.0006 = {
 			}
 			else = {
 				if = {
-					limit = { is_elf = yes has_medium_hope_or_higher = yes }
+					limit = { is_elf = yes hope_level >= 3 }
 					every_sub_realm_county = {
 						every_title_to_title_neighboring_and_across_water_county = {
 							limit = {
