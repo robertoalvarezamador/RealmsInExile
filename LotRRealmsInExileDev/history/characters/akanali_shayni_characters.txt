@@ -119624,7 +119624,7 @@ lineofganaseeyim1 = {
 }
 
 lineofganaseeyim2 = {
-    name = Chiinza
+    name = Shayag
     female = yes
 
     religion = faith_gan
@@ -119655,7 +119655,7 @@ lineofganaseeyim2 = {
 }
 
 lineofganaseeyim3 = {
-    name = Krifaarazand
+    name = Myraayaar
     female = yes
 
     religion = faith_gan
@@ -119689,7 +119689,7 @@ lineofganaseeyim3 = {
 }
 
 lineofganaseeyim4 = {
-    name = Enakyn
+    name = Elyaar
 
     dynasty = dynasty_ganaseeyim
     religion = faith_gan
@@ -119700,7 +119700,7 @@ lineofganaseeyim4 = {
 
     sexuality = heterosexual
 
-    trait = brave
+    trait = gregarious
     trait = gluttonous
     trait = ambitious
 
@@ -119713,21 +119713,97 @@ lineofganaseeyim4 = {
 
     trait = education_martial_4
 
+	trait = lifestyle_reveler
+	trait = lifestyle_blademaster
+	trait = jungle_stalker
+
     5347.10.15 = {
         birth = yes
     }
 
     5375.8.13 = {
         add_spouse = lineofganaseeyim5
+		effect = {
+			add_trait_xp = {
+				trait = lifestyle_blademaster
+				value = 50
+			}
+			add_trait_xp = {
+				trait = lifestyle_reveler
+				value = 75
+			}
+			add_trait_xp = {
+				trait = jungle_stalker
+				value = 33
+			}
+		}
     }
 
-    5441.2.28 = {
+	5412.4.5 = {
+        give_nickname = nick_uraaka
+		effect = {
+            add_character_flag = {
+                flag = had_nickname_event
+            }
+        }
+    }
+
+    5431.2.28 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
+lineofganaseeyim4a = {
+    name = Haayaar
+
+    dynasty = dynasty_ganaseeyim
+    religion = faith_gan
+    culture = ganim
+
+    father = lineofganaseeyim1
+    mother = lineofganaseeyim2
+
+    sexuality = heterosexual
+
+    trait = trusting
+    trait = impatient
+    trait = eccentric
+
+    diplomacy = 7
+    martial = 4
+    stewardship = 5
+    intrigue = 3
+    learning = 3
+    prowess = 7
+
+    trait = education_learning_2
+
+    5349.11.21 = {
+        birth = yes
+    }
+
+    5367.11.21 = {
+        give_nickname = nick_majari_deadeye
+		trait = one_eyed
+		effect = {
+            add_character_flag = no_eyepatch
+            add_character_flag = one_eyed_healed
+        }
+        effect = {
+            add_character_flag = {
+                flag = had_nickname_event
+            }
+        }
+    }
+
+    5387.7.17 = {
+		make_trait_inactive = no_eyepatch
+        death = { death_reason = death_battle }
+    }
+}
+
 lineofganaseeyim5 = {
-    name = Uyarazand
+    name = Mbaakaga
     female = yes
 
     religion = faith_gan
@@ -119761,6 +119837,7 @@ lineofganaseeyim6 = {
     name = Nakantika
     female = yes
 
+	dynasty = dynasty_ganaseeyim
     religion = faith_gan
     culture = ganim
 
@@ -119801,6 +119878,7 @@ lineofganaseeyim7 = {
     name = Lysiibakak
     female = yes
 
+	dynasty = dynasty_ganaseeyim
     religion = faith_gan
     culture = ganim
 
@@ -119838,7 +119916,7 @@ lineofganaseeyim7 = {
 }
 
 lineofganaseeyim8 = {
-    name = Pharambam
+    name = Shayag
 
     dynasty = dynasty_ganaseeyim
     religion = faith_gan
@@ -119868,7 +119946,13 @@ lineofganaseeyim8 = {
 
     5410.9.11 = {
         add_spouse = lineofganaseeyim9
-    }
+		give_nickname = nick_mad_eye
+        effect = {
+            add_character_flag = {
+                flag = had_nickname_event
+            }
+        }
+	}
 
     5458.1.6 = {
         death = { death_reason = death_natural_causes }
@@ -119907,7 +119991,7 @@ lineofganaseeyim9 = {
 }
 
 lineofganaseeyim10 = {
-    name = Aavoyr_mbam
+    name = Thayanag
 
     dynasty = dynasty_ganaseeyim
     religion = faith_gan
@@ -119937,6 +120021,12 @@ lineofganaseeyim10 = {
 
     5450.4.20 = {
         add_spouse = lineofganaseeyim11
+		give_nickname = nick_the_unclean
+        effect = {
+            add_character_flag = {
+                flag = had_nickname_event
+            }
+        }
     }
 
     5498.1.27 = {
