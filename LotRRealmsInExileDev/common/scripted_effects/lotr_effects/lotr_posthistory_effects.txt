@@ -2896,12 +2896,7 @@ lotr_confederation_setup_effect = {
 					is_confederation_member = no
 					any_held_title = {
 						tier = tier_county
-						OR = {
-							duchy = title:d_meloria
-							any_neighboring_county = {
-								duchy = title:d_meloria
-							}
-						}
+						duchy = title:d_meloria
 					}
 				}
 				scope:new_confederation = {
@@ -2913,7 +2908,7 @@ lotr_confederation_setup_effect = {
 				}
 			}
 		}
-		title:c_lyneria.holder = {
+		title:c_emelcyn.holder = {
 			create_confederation = {
 				name = CONFEDERATION_NAME_LEAGUE_OF_LYNERIA
 			}
@@ -2940,12 +2935,7 @@ lotr_confederation_setup_effect = {
 					is_confederation_member = no
 					any_held_title = {
 						tier = tier_county
-						OR = {
-							duchy = title:d_sylara
-							any_neighboring_county = {
-								duchy = title:d_sylara
-							}
-						}
+						duchy = title:d_sylara
 					}
 				}
 				scope:new_confederation = {
