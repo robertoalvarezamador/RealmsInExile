@@ -60,8 +60,12 @@ elven_settlement_01 = {
 	can_construct = {	
 		scope:holder = { is_elf = yes }
 		OR = {
-			scope:holder.hope_level >= 3
-			scope:holder.top_liege.hope_level >= 3
+			scope:holder = {
+				has_medium_hope_or_higher = yes
+			}
+			scope:holder.top_liege = {	
+				has_medium_hope_or_higher = yes 
+			}
 		}
 	}
 	
@@ -318,8 +322,10 @@ elven_settlement_03 = {
 	can_construct = {	
 		scope:holder = { is_elf = yes }
 		OR = {
-			scope:holder.hope_level >= 2
-			scope:holder.top_liege.hope_level >= 2
+			scope:holder = { has_low_hope_or_higher = yes }
+			scope:holder.top_liege = {
+				has_low_hope_or_higher = yes
+			}
 		}
 	}
 	
@@ -469,8 +475,10 @@ elven_settlement_04 = {
 	can_construct = {	
 		scope:holder = { is_elf = yes }
 		OR = {
-			scope:holder.hope_level >= 2
-			scope:holder.top_liege.hope_level >= 2
+			scope:holder = { has_low_hope_or_higher = yes }
+			scope:holder.top_liege = {
+				has_low_hope_or_higher = yes
+			}
 		}
 	}
 	
@@ -620,8 +628,10 @@ elven_settlement_05 = {
 	can_construct = {	
 		scope:holder = { is_elf = yes }
 		OR = {
-			scope:holder.hope_level >= 3
-			scope:holder.top_liege.hope_level >= 3
+			scope:holder = { has_medium_hope_or_higher = yes }
+			scope:holder.top_liege = {
+				has_medium_hope_or_higher = yes
+			}
 		}
 	}
 	
@@ -771,8 +781,10 @@ elven_settlement_06 = {
 	can_construct = {	
 		scope:holder = { is_elf = yes }
 		OR = {
-			scope:holder.hope_level >= 4
-			scope:holder.top_liege.hope_level >= 4
+			scope:holder = { has_high_hope_or_higher = yes }
+			scope:holder.top_liege = {
+				has_high_hope_or_higher = yes
+			}
 		}
 	}
 	
@@ -938,8 +950,10 @@ elven_settlement_07 = {
 	can_construct = {	
 		scope:holder = { is_elf = yes }
 		OR = {
-			scope:holder.hope_level >= 4
-			scope:holder.top_liege.hope_level >= 4
+			scope:holder = { has_high_hope_or_higher = yes }
+			scope:holder.top_liege = {
+				has_high_hope_or_higher = yes
+			}
 		}
 	}
 	

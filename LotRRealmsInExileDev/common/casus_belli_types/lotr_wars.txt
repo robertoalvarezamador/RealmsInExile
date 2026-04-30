@@ -4763,7 +4763,7 @@ vanquish_darkness_county_cb = {
 			if = {
 				limit = {
 					scope:attacker = { # At hope 2 and 3, new rulers become independent. At hope 4 and 5, they become tributary to the attacker
-						hope_level >= 4
+						has_high_hope_or_higher = yes
 					}
 				}
 				scope:new_holder ?= {
@@ -5038,7 +5038,7 @@ vanquish_darkness_duchy_cb = {
 		NOR = {
 			faith_is_evil = yes
 		}
-		scope:attacker.hope_level >= 3
+		scope:attacker = { has_medium_hope_or_higher = yes }
 		scope:attacker = { lotr_can_declare_war = yes } # LOTR
 	}
 
@@ -5443,7 +5443,7 @@ vanquish_darkness_duchy_cb = {
 			if = {
 				limit = {
 					scope:attacker = { # At hope 2 and 3, new rulers become independent. At hope 4 and 5, they become tributary to the attacker
-						hope_level >= 4
+						has_high_hope_or_higher = yes
 					}
 				}
 				scope:new_holder ?= {
@@ -5712,7 +5712,7 @@ vanquish_darkness_kingdom_cb = {
 			faith_is_evil = yes
 		}
 		scope:attacker = { # Unlocks at hope tier 5
-			hope_level = 5
+			has_highest_hope = yes
 		}
 		scope:attacker = { lotr_can_declare_war = yes } # LOTR
 	}
@@ -6118,7 +6118,7 @@ vanquish_darkness_kingdom_cb = {
 			if = {
 				limit = {
 					scope:attacker = { # At hope 2 and 3, new rulers become independent. At hope 4 and 5, they become tributary to the attacker
-						hope_level >= 4
+						has_high_hope_or_higher = yes
 					}
 				}
 				scope:new_holder ?= {
@@ -12237,7 +12237,7 @@ break_hope_war = { # War against Elves to reduce hope massively
 	allowed_against_character = {
 		is_elf = yes
 		is_independent_ruler = yes
-		hope_level >= 3 # Can only target elves in Hope 3 or higher
+		has_medium_hope_or_higher = yes # Can only target elves in Hope 3 or higher
 		scope:defender = { lotr_can_declare_war = yes } # LOTR
 	}
 

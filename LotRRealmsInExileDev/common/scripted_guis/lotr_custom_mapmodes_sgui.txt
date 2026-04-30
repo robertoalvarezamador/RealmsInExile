@@ -1222,7 +1222,7 @@ elven_hope_map = {
 			every_county = {
 				if = { # T5 - Thriving
 					limit = {
-						holder.hope_level = 5
+						holder = { has_highest_hope = yes }
 					}
 					every_county_province = { 
 						barony = { set_color_from_title = title:d_elven_hope_highest }
@@ -1234,7 +1234,7 @@ elven_hope_map = {
 				}
 				else_if = { # T4 - Renewing
 					limit = {
-						holder.hope_level = 4
+						holder = { has_high_hope = yes }
 					}
 					every_county_province = { 
 						barony = { set_color_from_title = title:d_elven_hope_high }
@@ -1246,7 +1246,7 @@ elven_hope_map = {
 				}
 				else_if = { # T3 - Enduring
 					limit = {
-						holder.hope_level = 3
+						holder = { has_medium_hope = yes }
 					}
 					every_county_province = { 
 						barony = { set_color_from_title = title:d_elven_hope_medium }
@@ -1258,7 +1258,7 @@ elven_hope_map = {
 				}
 				else_if = { # T2 - Waning
 					limit = {
-						holder.hope_level = 2
+						holder = { has_low_hope = yes }
 					}
 					every_county_province = { 
 						barony = { set_color_from_title = title:d_elven_hope_low }
@@ -1271,7 +1271,7 @@ elven_hope_map = {
 				}
 				else_if = { # T1 - Fading
 					limit = {
-						holder.hope_level = 1
+						holder = { has_lowest_hope = yes }
 					}
 					every_county_province = { 
 						barony = { set_color_from_title = title:d_elven_hope_lowest }

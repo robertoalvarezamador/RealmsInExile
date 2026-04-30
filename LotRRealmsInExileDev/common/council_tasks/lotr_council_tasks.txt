@@ -790,7 +790,9 @@ task_elven_settlement = {
 		# Hope Level Effects 
 		if = {
 			limit = {
-				scope:councillor_liege.hope_level = 1
+				scope:councillor_liege = {
+					has_lowest_hope = yes
+				}
 			}
 			multiply = {
 				value = 0.5
@@ -799,7 +801,9 @@ task_elven_settlement = {
 		}
 		else_if = {
 			limit = {
-				scope:councillor_liege.hope_level = 2
+				scope:councillor_liege = {
+					has_low_hope = yes
+				}
 			}
 			multiply = {
 				value = 0.75
@@ -808,7 +812,9 @@ task_elven_settlement = {
 		}
 		if = {
 			limit = {
-				scope:councillor_liege.hope_level = 3
+				scope:councillor_liege = {
+					has_medium_hope = yes
+				}
 			}
 			multiply = {
 				value = 1
@@ -817,7 +823,9 @@ task_elven_settlement = {
 		}
 		if = {
 			limit = {
-				scope:councillor_liege.hope_level = 4
+				scope:councillor_liege = {
+					has_high_hope = yes
+				}
 			}
 			multiply = {
 				value = 1.25
@@ -826,7 +834,9 @@ task_elven_settlement = {
 		}
 		if = {
 			limit = {
-				scope:councillor_liege.hope_level = 5
+				scope:councillor_liege = {
+					has_highest_hope = yes
+				}
 			}
 			multiply = {
 				value = 1.5
