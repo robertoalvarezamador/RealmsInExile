@@ -193,6 +193,10 @@
  trait_avatar_desc: "Ce personnage est considéré comme l'incarnation de sa divinité."
  trait_avatar_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] est considéré comme l'incarnation de [ROOT.Char.GetFaith.HighGodName]."
 
+ ### Historical Reincarnations ###
+
+ havril_desc_ancestor: "[ROOT.Char.GetSheHe|U] est la réincarnation de la légendaire héroïne, [GetScriptedCharacterByHistoryID( 'lineofovatha_hero_maiden' ).GetFirstNameNicknamed]."
+
  ### COMBAT TRAITS ###
  trait_track_cavalry_leader: "Maître de l'art équestre"
  trait_track_cavalry_leader_desc: "Pour ce personnage, le combat monté est devenu une seconde nature, une danse mortelle où cavalier et destrier ne font qu'un."
@@ -227,7 +231,7 @@
  trait_kidnapper_desc: "Ce personnage a réussi à enlever quelqu'un."
 
  ### LIFESTYLE TRAITS ###
- trait_widowed: "Veuf/Veuve"
+ trait_widowed: "Veu[CHARACTER.Custom('FR_FVe')]"
  trait_widowed_desc: "Ce personnage a subi la perte irrévocable de son époux et ne souhaite épouser personne d'autre, de peur de perdre le souvenir de son amour défunt."
  trait_cannot_marry: "Ne peut se marier"
  trait_cannot_marry_desc: "Que ce soit par choix ou par destin, ce personnage est interdit de mariage pour le moment."
@@ -310,9 +314,9 @@
  trait_doom_sundered: "Destin brisé"
  trait_doom_sundered_desc: "Le destin de ce personnage a été séparé de celui de ses semblables par décret d'[iluvatar|E] lui-même. Il possède désormais un sort à part, lié à celui des [eldar|E]."
  
- trait_black_breath: "Souffle Noir"
- trait_black_breath_desc: "Le Souffle Noir se répand dans le corps de ce personnage, drainant sa force vitale jusqu'à ce qu'il sombre dans un sommeil glaçant et sombre dont il ne se réveillera jamais."
- trait_black_breath_character_desc: "Le Souffle Noir se répand dans le corps de [ROOT.GetCharacter.GetFirstNamePossessiveNoTooltip], drainant sa force vitale jusqu'à ce qu'[ROOT.GetCharacter.Custom('FR_IlElle')] sombre dans un sommeil glaçant et sombre dont [ROOT.GetCharacter.Custom('FR_IlElle')] ne se réveillera jamais."
+ trait_black_breath: "Souffle noir"
+ trait_black_breath_desc: "Le Souffle noir se répand dans le corps de ce personnage, drainant sa force vitale jusqu'à ce qu'il sombre dans un sommeil glaçant et sombre dont il ne se réveillera jamais."
+ trait_black_breath_character_desc: "Le Souffle noir se répand dans le corps de [ROOT.GetCharacter.GetFirstNamePossessiveNoTooltip], drainant sa force vitale jusqu'à ce qu'[ROOT.GetCharacter.Custom('FR_IlElle')] sombre dans un sommeil glaçant et sombre dont [ROOT.GetCharacter.Custom('FR_IlElle')] ne se réveillera jamais."
 
  trait_balan_lai_leader: "Chef du Balân-Lâi"
  trait_balan_lai_member: "Membre du Balân-Lâi"
@@ -345,14 +349,14 @@
  trait_track_enchanting_smith: "Enchanteur"
  trait_track_enchanting_smith_desc: "Il existe des secrets cachés dans le métal que seul le feu peut révéler à ceux qui savent voir."
  
-  #Player customizer traits
+ #Player customizer traits
  trait_house_customizer: "Personnalisation de la Maison"
  trait_house_customizer_desc: "Vous pouvez utiliser ce trait pour permettre à votre personnage de prendre le nom et les armoiries de n'importe quelle maison existante, ou d'une sélection de maisons disparues."
  trait_house_customizer_character_desc: "Vous pouvez utiliser ce trait pour permettre à votre personnage de prendre le nom et les armoiries de n'importe quelle maison existante, ou d'une sélection de maisons disparues."
 
  trait_dwarf_father_killer: "Fléau des Pères des Nains"
  trait_dwarf_father_killer_desc: "Les actions de ce personnage ont conduit à la mort de l'un des [dwarffathers|E], lui valant le mépris éternel de tout le peuple nain."
- trait_dwarf_father_killer_desc_skorgrim: "Skorgrím Main-Sombre - le [dwarf|E] qui trahit les siens, son peuple et son [dwarffather|E] lorsqu'il tua [GetScriptedCharacterByHistoryID('lineofdwalinV').GetFirstNameRegnal] et remit l'[Concept('sevenringsofdwarves', 'Anneau des Larges-Poutres')|E] entre les mains de [GetScriptedCharacterByHistoryID('nazgul1').GetFirstNameNicknamed].\n\nSa trahison lui valut la haine éternelle du peuple [broadbeam|E] et entraîna l'exécution de chaque membre de la maison [GetScriptedCharacterByHistoryID('lineofdourhand17').GetDynasty.GetName]."
+ trait_dwarf_father_killer_desc_skorgrim: "Skorgrím Main-sombre, le [dwarf|E] qui trahit les siens, son peuple et son [dwarffather|E] lorsqu'il tua [GetScriptedCharacterByHistoryID('lineofdwalinV').GetFirstNameRegnal] et remit l'[Concept('sevenringsofdwarves', 'Anneau des Larges-Poutres')|E] entre les mains de [GetScriptedCharacterByHistoryID('nazgul1').GetFirstNameNicknamed].\n\nSa trahison lui valut la haine éternelle du peuple [broadbeam|E] et entraîna l'exécution de chaque membre de la maison [GetScriptedCharacterByHistoryID('lineofdourhand17').GetDynasty.GetName]."
 
  trait_hidden: ""
  trait_hidden_desc: ""
@@ -364,11 +368,9 @@
 
  #AGOT
  trait_burned: "Brûlé"
- trait_burned_2: "Gravement Brûlé"
- trait_burned_3: "Affreusement Brûlé"
-
+ trait_burned_2: "Gravement brûlé"
+ trait_burned_3: "Affreusement brûlé"
  trait_burned_desc: "Ce personnage a été marqué par les flammes et porte à jamais les cicatrices de sa chair consumée."
  trait_burned_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] a été marqué par les flammes et porte à jamais les cicatrices de sa chair consumée."
-
  trait_track_burned: "Brûlures"
  trait_track_burned_desc: "Les brûlures inspirent l’effroi à qui les contemple... mais une telle marque peut aussi servir des desseins inattendus."

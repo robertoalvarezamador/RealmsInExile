@@ -1,6 +1,6 @@
 ﻿l_french:
  balrog_struggle: "Lutte pour la Moria"
- balrog_struggle_desc:1 "La Lutte pour la Moria dépeint les relations entre le [balrog|E] de la [moria|E] et les habitants du grand royaume montagnard. Tous ceux qui tentent de contrôler ces montagnes doivent composer avec les humeurs changeantes du démon, à moins qu'il ne soit terrassé ou maîtrisé par d'autres moyens."
+ balrog_struggle_desc: "La Lutte pour la Moria dépeint les relations entre le [balrog|E] de la [moria|E] et les habitants du grand royaume montagnard. Tous ceux qui tentent de contrôler ces montagnes doivent composer avec les humeurs changeantes du démon, à moins qu'il ne soit terrassé ou maîtrisé par d'autres moyens."
  struggle_balrog_phase_slumbering: "Assoupi"
  struggle_balrog_phase_slumbering_desc: "Bien que les [longbeards|E] l'ignorent, dans les racines profondes de [khazaddum|E] sommeille un démon du monde ancien. Pour l'heure, ceux qui vivent au-dessus demeurent dans une béatitude innocente, mais s'ils creusent trop profondément, ils le regretteront amèrement..."
  struggle_balrog_phase_dormant: "Endormi"
@@ -21,11 +21,17 @@
  catalyst_upgraded_colony_in_moria_desc: "Améliorer une [settlement_holding|El] dans la [struggle_region|El]"
  catalyst_new_colony_in_moria: "[struggle_catalyst_catalyst|E] : Nouvelle [colony|El] fondée"
  catalyst_new_colony_in_moria_desc: "Fonder une nouvelle [colony|El] dans la [struggle_region|El]"
+ catalyst_delved_too_deep: "Une [delving|El] a été creusée trop profondément."
+ catalyst_delved_too_deep_desc: "Évolution annuelle : un [ruler|El] possède une [delving|El] de niveau 4 ou supérieur dans la [struggle_region|El]"
+ catalyst_controls_too_large_area_moria: "Un [ruler|El] [struggle_involved|El] ou [struggle_interloper|El] est devenu trop puissant"
+ catalyst_controls_too_large_area_moria_desc: "Évolution annuelle : un [ruler|El] [struggle_involved|El] ou [struggle_interloper|El] contrôle 50 % de la [Concept('situation_sub_region', 'région')|E]"
+ catalyst_hiding_realm: "Un [ruler|El] [struggle_involved|El] ou [struggle_interloper|El] est dissimulé"
+ catalyst_hiding_realm_desc: "Évolution annuelle : Royaumes dissimulés"
  catalyst_destroyed_colony_in_moria: "[struggle_catalyst_catalyst|E] : A abandonné une [colony|El]"
  catalyst_destroyed_colony_in_moria_desc: "Rendre une [colony|El] à l'état [Concept('wilderness','sauvage')|E] dans la [struggle_region|El]"
- catalyst_went_mining_in_moria: "A organisé une [GetActivityType('activity_mining').GetName] [struggle_catalyst_catalyst|El]"
+ catalyst_went_mining_in_moria: "[struggle_catalyst_catalyst|E] A organisé une [GetActivityType('activity_mining').GetName]"
  catalyst_went_mining_in_moria_desc: "Achever une [GetActivityType('activity_mining').GetName] dans la [struggle_region|El]"
- catalyst_held_a_feast_in_moria: "A organisé un [GetActivityType('activity_feast').GetName] [struggle_catalyst_catalyst|El]"
+ catalyst_held_a_feast_in_moria: "[struggle_catalyst_catalyst|E] A organisé un [GetActivityType('activity_feast').GetName]"
  catalyst_held_a_feast_in_moria_desc: "Organiser un [GetActivityType('activity_feast').GetName] dans la [struggle_region|El]"
  catalyst_declared_a_war: "[struggle_catalyst_catalyst|E] : A déclaré la [war|El] en tant qu'Attaquant"
  catalyst_declared_a_war_desc: "Déclarer la [war|El] en tant qu'Attaquant"
@@ -57,8 +63,8 @@
  catalyst_inherited_title_outside_of_realm_desc: "Un titre a été hérité par un [ruler|El] [struggle_involved|El] extérieur à son royaume"  
  catalyst_has_confederation_modifier: "Une [dynasty|El] possède le modificateur [GetModifier('old_order_triumphant_th_struggle_modifier').GetNameWithTooltip]"
  catalyst_has_confederation_modifier_desc: "Une [dynasty|El] [struggle_involved|El] possède le modificateur [GetModifier('old_order_triumphant_th_struggle_modifier').GetNameWithTooltip]"
- catalyst_stormhost_threatens: "L'Ost de la Tempête menace à nouveau notre frontière septentrionale"
- catalyst_stormhost_threatens_desc: "L'Ost de la Tempête a pris des mesures agressives contre les [balan_lai|E]"
+ catalyst_stormhost_threatens: "L'Ost-Tempête menace à nouveau notre frontière septentrionale"
+ catalyst_stormhost_threatens_desc: "L'Ost-Tempête a pris des mesures agressives contre les [balan_lai|E]"
 
 
  # Effects
@@ -68,7 +74,7 @@
  struggle_parameter_balrog_struggle_evil_events_minor: "Des événements négatifs mineurs du Balrog surviennent pour les personnages de [faith|El] [GetReligionFamily('rf_forcesofevil').GetName] dans la [struggle_region|El]"
  struggle_parameter_balrog_struggle_events_armageddon: "#n Des événements négatifs extrêmes du Balrog surviennent pour tous les personnages dans la [struggle_region|El]#!"
 
- struggle_parameter_involved_or_interloper_wars_in_struggle_region_higher_piety_costs:1 "Les [characters|El] [struggle_involved|El] et [struggle_interloper|El] paient davantage de [piety_i][piety|El] pour déclencher des [wars|El] dans la [struggle_region|El]"
+ struggle_parameter_involved_or_interloper_wars_in_struggle_region_higher_piety_costs: "Les [characters|El] [struggle_involved|El] et [struggle_interloper|El] paient davantage de [piety_i][piety|El] pour déclencher des [wars|El] dans la [struggle_region|El]"
  struggle_parameter_involved_or_interloper_wars_in_struggle_region_higher_costs: "Les [characters|El] [struggle_involved|El] et [struggle_interloper|El] paient davantage pour mener des [wars|El] contre des [characters|El] d'une [faith|El] différente"
 
  # Modifiers
@@ -120,6 +126,48 @@
  lotr_balrog_economic_shutdown_county_modifier: "Effondrement économique"
  lotr_balrog_economic_shutdown_county_modifier_desc: "L'économie locale de ce comté s'est pratiquement arrêtée en réponse aux attaques répétées du [balrog|E]."
 
+ lotr_balrog_explore_moria_supply_cache: "Réserves naines oubliées"
+ lotr_balrog_explore_moria_supply_cache_desc: "Ce personnage a découvert de modestes réserves oubliées dans les profondeurs de la [moria|E]."
+
+ lotr_balrog_explore_moria_supply_cache_large: "Riches réserves naines"
+ lotr_balrog_explore_moria_supply_cache_large_desc: "Ce personnage a mis au jour d'abondantes réserves dissimulées dans les profondeurs de la [moria|E]."
+
+ lotr_balrog_explore_moria_construction_supplies: "Matériaux de bâtisse nains"
+ lotr_balrog_explore_moria_construction_supplies_desc: "Ce personnage a découvert des matériaux de bâtisse dans les galeries de la [moria|E]."
+
+ lotr_balrog_explore_moria_construction_supplies_large: "Vastes matériaux de bâtisse nains"
+ lotr_balrog_explore_moria_construction_supplies_large_desc: "Ce personnage a découvert une profusion de matériaux de bâtisse dans les galeries de la [moria|E]."
+
+ lotr_balrog_explore_moria_blacksmithing_tools: "Outils de forge nains"
+ lotr_balrog_explore_moria_blacksmithing_tools_desc: "Ce personnage a découvert une réserve d'outils de forge dans les galeries de la [moria|E]."
+
+ lotr_balrog_explore_moria_blacksmithing_tools_large: "Outils de forge magistraux"
+ lotr_balrog_explore_moria_blacksmithing_tools_large_desc: "Ce personnage a mis au jour une réserve d'outils de forge d'une facture magistrale dans les galeries de la [moria|E]."
+
+ lotr_balrog_explore_moria_unique_location_thistlebeard: "Cavernes de Thrímur Barbe-de-chardon"
+ lotr_balrog_explore_moria_unique_location_thistlebeard_desc: "Les jardins souterrains légendaires de Thrímur Barbe-de-chardon dominent cette province, leurs cavernes baignées d'une verdeur vive et foisonnante."
+
+ lotr_balrog_explore_moria_unique_location_armouries: "Arsenaux du troisième gouffre"
+ lotr_balrog_explore_moria_unique_location_armouries_desc: "Cette province abrite l'arsenal légendaire des Nains de [khazaddum|E], où armes et armures furent entreposées en vastes quantités."
+
+ lotr_balrog_explore_moria_unique_location_first_hall: "Première salle"
+ lotr_balrog_explore_moria_unique_location_first_hall_desc: "Cette province abrite la Première Salle, antique origine de [khazaddum|E], creusée de la main même de [durindeathless|E]."
+
+ lotr_balrog_explore_moria_unique_location_west_cave: "Grande caverne occidentale"
+ lotr_balrog_explore_moria_unique_location_west_cave_desc: "Cette province abrite la Grande Caverne Occidentale, une cavité naturelle immense où s'étendent de riches filons de [metal_mithril|El]."
+
+ lotr_balrog_explore_moria_unique_location_ringsmith: "Citadelle des forgerons d'anneaux"
+ lotr_balrog_explore_moria_unique_location_ringsmith_desc: "Cette province abrite la citadelle perdue des forgerons d'anneaux, où œuvraient jadis les [elves|E] d'[eregion|E] aux côtés de leurs alliés [dwarven|E]."
+
+ lotr_balrog_explore_moria_unique_location_vaults: "Souterrains d’Uruktharbun"
+ lotr_balrog_explore_moria_unique_location_vaults_desc: "Cette province abrite les salles profondes d’Uruktharbun, trésor légendaire et jalousement gardé de [khazaddum|E]."
+
+ lotr_balrog_explore_moria_unique_location_kings_hall: "Salle du roi"
+ lotr_balrog_explore_moria_unique_location_kings_hall_desc: "Cette province abrite la Salle du Roi, salle du trône légendaire de [durin|E]."
+
+ lotr_balrog_hiding_realm: "Royaume dissimulé"
+ lotr_balrog_hiding_realm_desc: "Ce personnage a pris des mesures extrêmes afin de soustraire son [realm|El] au regard du [balrog|E]."
+
  # Events
 
  balrog_struggle.0001.t: "La $balrog_struggle$"
@@ -131,7 +179,7 @@
  balrog_struggle.0001.c: "Peut-être pourrions-nous en tirer profit..."
  balrog_struggle.0001.d: "Avant le Fléau de Durin" # Placeholder
 
- balrog_struggle.0002.t: "La Chute du Fléau de Durin"
+ balrog_struggle.0002.t: "La chute du Fléau de Durin"
  balrog_struggle.0002.desc: "Au grand choc et émerveillement de tous, le Fléau de Durin, le [balrog|e], est tombé sous les coups de [balrog_contender.GetName].\n\nLongtemps le Balrog avait jeté son ombre sur l'antique royaume nain de la [moria|E], et peu osaient braver ses profondeurs, permettant aux Gobelins et Orques de l'infester. Beaucoup considéraient comme insensé de tenter de reconquérir le royaume, jugeant que seul un pouvoir supérieur aux simples mortels pouvait accomplir cette tâche. Pourtant, [balrog_contender.GetFirstNameNoTooltip] a prouvé que de tels doutes étaient vains.\n\n"
  balrog_struggle.0002.desc.dead: "Hélas, comme rares sont ceux qui ont terrassé un Balrog avant [balrog_contender.Custom('FR_LuiElle')], [balrog_contender.GetFirstNameNoTooltip] n'a pas survécu à cette bataille fatidique. Car tandis que le Balrog s'effondrait, il saisit sa jambe et d'un dernier claquement de son fouet, les précipitant tous deux vers leur mort dans les entrailles de la Terre. Perdus. À jamais."
  balrog_struggle.0002.desc.alive: "[balrog_contender.GetFirstNameNoTooltip] s'est couronné Roi de Moria, et déjà les Nains du monde entier parlent du besoin de colons pour le royaume, et des richesses qui restent à reconquérir. Ceci pourrait marquer le début d'un âge d'or restauré des Nains."
@@ -140,17 +188,19 @@
  balrog_struggle.0002.b: "Un accomplissement véritablement exceptionnel !"
  balrog_struggle.0002.c: "Que ces Nains soient maudits !"
 
- balrog_struggle.0003.t: "Les Serviteurs de la Flamme Sombre"
+ balrog_struggle.0003.t: "Les serviteurs de la Flamme Sombre"
  balrog_struggle.0003.desc: "De Moria arrivent des nouvelles troublantes. Les infâmes Gobelins et Orques de la région semblent s'être organisés, brandissant une nouvelle bannière portant la marque d'un démon et des flammes. Les rumeurs disent que leur chef a été baptisé dans la flamme ténébreuse du [balrog|E], et fait son plus fidèle serviteur. Pourquoi il ferait soudain cela, nul ne sait, mais cette union entre les deux parties a donné naissance à un nouveau pouvoir dangereux.\n\nLe monde observera avec méfiance ce que les Serviteurs de la Flamme Sombre vont maintenant entreprendre..."
  balrog_struggle.0003.a: "Une nouvelle menace pour les Peuples Libres..."
  balrog_struggle.0003.b: "Tenez-vous bien à l'écart de ces montagnes !"
  balrog_struggle.0003.c: "Pas nécessairement bon pour nous... gardons l'œil dessus !"
 
- balrog_struggle.0004.t: "Le Fléau de Durin Entre en Fureur"
+ balrog_struggle.0004.t: "Le Fléau de Durin entre en fureur"
  balrog_struggle.0004.desc: "Personne ne sait vraiment quelle fut la goutte d'eau qui fit déborder le vase. Mais elle l'a fait. Le [balrog|E] est totalement embrasé de colère, et massacre maintenant tout être vivant qu'il peut trouver dans les profondeurs de la [moria|E].\n\nSeul le temps dira si certains parviendront à survivre à son déchaînement..."
  balrog_struggle.0004.a: "Pas bon."
  balrog_struggle.0004.b: "Pas bon."
  balrog_struggle.0004.c: "Intéressant..."
+
+ balrog_struggle.0100.toast: "Les orques reviennent en Moria..."
 
  balrog_struggle.1001.t: "Approcher le Balrog"
  balrog_struggle.1001.desc: "Coexister avec le grand Balrog est un équilibre délicat. Mais c'est quelque chose à quoi nous nous sommes adaptés. Mais tenter de l'approcher, trouver un accommodement avec lui ?\n\nVoilà quelque chose de bien plus radical, et encore plus difficile. Avant de franchir le précipice vers sa salle du trône improvisée, je dois décider d'une stratégie.\n\nJe vais..."
@@ -165,7 +215,7 @@
  balrog_struggle.1002.effect2: "Vous devenez le [temporal_head_of_faith|E]"
  balrog_struggle.1002.effect3: "Peut recruter des [GetMaA('chosen_of_the_flamesworn').GetName] comme [men_at_arms|El]"
 
- balrog_struggle.1003.t: "Jouer avec le Feu"
+ balrog_struggle.1003.t: "Jouer avec le feu"
  balrog_struggle.1003.desc: "Le Balrog semble se soucier peu de mes efforts. Se dressant de son trône improvisé, les ombres voilent la salle et la chaleur devient oppressante et redoutable. Malice et colère se déversent vers moi non moins terrifiantes que la chaleur.\n\nJe me précipite vers la sortie, mais n'ai guère d'espoir. Il y a un rugissement puissant et quelques grands pas lourds. Puis une agonie intense, et je ne sais plus rien."
  balrog_struggle.1003.a: "Gaaaaaaah !"
 
@@ -176,28 +226,87 @@
  refunded_decision_cost: "Le coût de votre décision vous sera remboursé"
  balrog_struggle.1011.tt.success: "Le Fléau de Durin est terrassé, et Moria est libérée à jamais de son ombre. La [balrog_struggle|E] prendra fin"
 
- balrog_struggle.1012.t: "Le Balrog est Réveillé !"
+ balrog_struggle.1012.t: "Le Balrog est réveillé !"
  balrog_struggle.1012.desc: "Après une tentative ratée du défunt [balrog_contender.GetName] de le tuer dans son sommeil, le Balrog a été réveillé ! Il est encore quelque peu désorienté par ce réveil soudain, mais commence rapidement à patrouiller son royaume autoproclamé. Il faudra du temps avant qu'il ne baisse à nouveau sa garde, considérant cette attaque..."
  balrog_struggle.1012.a: "Au diable [balrog_contender.GetTitledFirstName] !"
+ 
+ balrog_struggle.1021.t: "Explorer la Moria : Chasse aux trésors"
+ balrog_struggle.1021.desc: "Après une dernière descente, nous atteignons notre destination. Je scrute les lieux, prenant la mesure de ce qui m'entoure.\n\n[ROOT.Char.Custom('jind_RandomRoom_Type')] [ROOT.Char.Custom('jind_RandomRoom_Appearance')]\n\n[ROOT.Char.Custom('jind_RandomRoom_Condition')]\n\nAlors que je progresse avec précaution, quelque chose de brillant attire mon regard dans un recoin."
+ balrog_struggle.1021.a: "Les trésors des [dwarves|E] !"
+ balrog_struggle.1021.b: "Fouiller chaque recoin, il doit y en avoir davantage !"
+ balrog_struggle.1021.gold: "Vous trouvez un trésor."
+ balrog_struggle.1021.artifact: "Vous trouvez un artefact Nain."
+ balrog_struggle.1021.supplies: "Vous trouvez des vivres et du matériel."
+ balrog_struggle.1021.materials_metal: "Vous trouvez de précieux minerais."
+ balrog_struggle.1021.materials_gems: "Vous trouvez de précieuses gemmes."
+ 
+ balrog_struggle.1022.t: "Explorer la Moria : En quête d'artefacts"
+ balrog_struggle.1022.desc: "Après une dernière descente, nous atteignons notre destination. Je scrute les lieux, prenant la mesure de ce qui m'entoure.\n\n[ROOT.Char.Custom('jind_RandomRoom_Type')] [ROOT.Char.Custom('jind_RandomRoom_Appearance')]\n\n[ROOT.Char.Custom('jind_RandomRoom_Condition')]\n\nParmi les décombres et la poussière, je le vois : un [artifact|El] [dwarven|El]."
+ balrog_struggle.1022.a: "Impressionnant !"
+ balrog_struggle.1022.b: "Ça ? Ce n'est rien !"
+ balrog_struggle.1022.tt: "Vous trouvez un [artifact|El] [dwarven|El] ordinaire."
+ balrog_struggle.1022.tt2: "Chance de trouver un [artifact|El] [dwarven|El] plus rare."
+ 
+ balrog_struggle.1023.t: "Explorer la Moria : Dépôt de vivres"
+ balrog_struggle.1023.desc: "Après une dernière descente, nous atteignons notre destination. Je scrute les lieux, prenant la mesure de ce qui m'entoure.\n\n[ROOT.Char.Custom('jind_RandomRoom_Type')] [ROOT.Char.Custom('jind_RandomRoom_Appearance')]\n\n[ROOT.Char.Custom('jind_RandomRoom_Condition')]\n\nSi les trésors se font rares, nous parvenons tout de même à réunir un stock respectable d'outils et de matériel en tout genre."
+ balrog_struggle.1023.a: "Belle prise !"
+ balrog_struggle.1023.b: "Il doit y en avoir plus, par ici..."
 
- balrog_struggle.2001.t: "Les Ténèbres Observatrices"
+ balrog_struggle.1024.t: "Explorer la Moria : Richesses des profondeurs"
+ balrog_struggle.1024.desc: "Après une dernière descente, nous atteignons notre destination. Je scrute les lieux, prenant la mesure de ce qui m'entoure.\n\n[ROOT.Char.Custom('jind_RandomRoom_Type')] [ROOT.Char.Custom('jind_RandomRoom_Appearance')]\n\n[ROOT.Char.Custom('jind_RandomRoom_Condition')]\n\nUn petit coffre dans un recoin retient mon regard, un vieux pic rouillé appuyé contre lui."
+ balrog_struggle.1024.a: "Du minerai, peut-être ?"
+ balrog_struggle.1024.b: "Serait-ce du [metal_mithril|El] ?"
+ balrog_struggle.1024.tt: "Vous trouvez des [metal_lists|El] ou des [gem_list|El] ordinaires."
+ balrog_struggle.1024.tt2: "Chance de trouver des [metal_lists|El] ou des [gem_list|E] plus rares."
+ 
+ balrog_struggle.1030.t: "Explorer la Moria : Les cavernes de Thrímur Barbe-de-chardon"
+ balrog_struggle.1030.desc: "Après une dernière descente, nous atteignons notre destination. Ma mâchoire s'ouvre, tandis que la scène se déploie devant moi.\n\nUne vaste caverne naturelle, baignée de lumière par des puits soigneusement taillés dans le plafond, s'ouvre devant moi comme un gouffre bienveillant. Des ruisseaux de fonte dévalant des montagnes alimentent une forêt véritable qui s'étend à perte de vue au fond de la caverne. Des chants d'oiseaux me parviennent parmi les arbres enchevêtrés.\n\nCe doivent être les légendaires cavernes de [GetScriptedCharacterByHistoryID('lineofdurin14').GetFirstNameNicknamed]. L'un des plus anciens rois de [khazaddum|E], Thrímur était un ami proche des [elves|E] d'[eregion|E], et fit construire ce magnifique jardin en l'honneur de cette amitié.\n\nIl avait sombré dans l'oubli de tous, jusqu'à aujourd'hui."
+ balrog_struggle.1030.a: "Ce lieu pourrait nourrir une cité entière !"
+
+ balrog_struggle.1031.t: "Explorer la Moria : La première salle"
+ balrog_struggle.1031.desc: "Après une dernière descente, nous atteignons notre destination. Un frisson me parcourt tandis que je contemple la chambre qui s'ouvre devant moi.\n\nLa lumière du soleil se déverse par des puits dans le plafond, illuminant un ensemble de sanctuaires de granit dédiés à [mahalcharacter|E] et à [durindeathless|E]. L'ouvrage ici est ancien par-delà l'ancienneté, mais d'une facture magistrale. Des fresques courant sur les murs et le plafond content l'histoire de [GetScriptedCharacterByHistoryID('lineofdurinI').GetFirstName].\n\nCe doit être la légendaire Première Salle, là où Durin s'établit pour la première fois. Chaque creusée, chaque mine, chaque caverne de la [moria|E] qui se dresse encore aujourd'hui est née de cet endroit."
+ balrog_struggle.1031.a: "Ce lieu est sacré."
+ balrog_struggle.1031.b: "Nous en ferons un sanctuaire à leur folie !"
+
+ balrog_struggle.1032.t: "Explorer la Moria : La salle du roi"
+ balrog_struggle.1032.desc: "Après une dernière descente, nous atteignons notre destination. Mon cœur s'accélère tandis que je découvre la magnifique chambre qui se déploie devant moi.\n\nAu-dessus de ma tête s'élève un dôme de marbre noir serti d'étoiles dorées. Sous mes pieds, le sol est poli avec l'éclat d'une gemme, malgré toutes ces années écoulées. Le long des murs se dressent statues et fresques d'une facture stupéfiante, portant les traits de générations de rois [longbeard|E].\n\nCe doit être la légendaire Salle du Roi, où siégeaient les seigneurs de [khazaddum|E]. Même en ruines, elle est magnifique, un lieu d'une puissance antique et redoutable."
+ balrog_struggle.1032.a: "Roi il fut, sur son trône ciselé..."
+
+ balrog_struggle.1033.t: "Explorer la Moria : La grande caverne occidentale"
+ balrog_struggle.1033.desc: "Après une dernière descente, nous atteignons notre destination. Je contemple avec émerveillement la scène qui s'offre à moi.\n\nJe me tiens sur une étroite corniche face à une caverne d'une ampleur que je n'ai encore jamais vue. Ses canyons plongent profondément dans les entrailles de la terre, et sa voûte s'élève très haut au-dessus. Du [metal_mithril|E] scintille comme des étoiles en de minces veines sur toute l'étendue du plafond arqué.\n\nCe doit être la légendaire grande caverne occidentale. En son centre se dressent les piliers de Fáin, d'imposantes stalagmites qui atteignent le plafond. Entre eux, deux immenses monte-charges construits par les [dwarves|E], mus par des chaînes et des engrenages. Nan et Gilim, on les appelait en des temps anciens, et ils transportaient les ouvriers vers les mines des profondeurs et depuis celles-ci.\n\nLeurs engrenages sommeillent depuis bien longtemps."
+ balrog_struggle.1033.a: "Quelle démesure !"
+
+ balrog_struggle.1034.t: "Explorer la Moria : Les voûtes d'Uruktharbun"
+ balrog_struggle.1034.desc: "Après une dernière descente, nous atteignons notre destination. Un frisson me saisit à ce spectacle macabre.\n\nUne demi-douzaine d'[orcs|E] gisent morts sur le sol, écrasés et transpercés par d'ingénieux pièges dissimulés avec soin. Au-dessus de leurs restes mutilés, des graffitis en langue orque grossière mettent en garde les cambrioleurs qui auraient la même idée. Au-delà des corps se dresse une haute arche, entrée d'un labyrinthe immense.\n\nCe sont les légendaires Voûtes d'Uruktharbun, grand trésor de [khazaddum|E]. Pendant des siècles, des cambrioleurs [goblin|El] ont tenté de les dévaliser de leurs richesses, mais bien peu en sont revenus vivants. C'est à leur redoutable réputation que l'on doit les trésors miraculeux qui y demeurent encore."
+ balrog_struggle.1034.a: "Prenons quelques babioles aux niveaux supérieurs."
+ balrog_struggle.1034.b: "Ces trésors sont à moi seul !"
+
+ balrog_struggle.1035.t: "Explorer la Moria : La citadelle perdue des forgerons d'anneaux"
+ balrog_struggle.1035.desc: "Après une dernière descente, nous atteignons notre destination. Un long couloir m'accueille, froid, mais d'une beauté qui hante l'esprit.\n\nDevant moi s'étendent d'innombrables forges, disposées entre de hauts piliers sculptés à l'image d'arbres. L'architecture est résolument [elven|E] dans son style, évoquant le vieil [eregion|E]. Ce fut jadis un lieu de grand art et de grande sagesse.\n\nNul doute : c'est la citadelle perdue des forgerons d'anneaux. Il y a longtemps, au [secondage|E], [elves|E] et [dwarves|E] œuvrèrent ici de concert pour percer les secrets de l'art des anneaux. Si les [ringsofpower|E] eux-mêmes furent forgés à [GetTitleByKey('c_ost_in_edhil').GetNameNoTier] par [celebrimbor|E], on murmure que certains [lesserrings|E] passèrent par ces salles."
+ balrog_struggle.1035.a: "Magnifique..."
+
+ balrog_struggle.1036.t: "Explorer la Moria : Les armureries du troisième fond"
+ balrog_struggle.1036.desc: "Après une dernière descente, nous atteignons notre destination. Je contemple avec stupeur ce qui s'offre à mes yeux.\n\nJe me tiens au seuil d'un long couloir flanqué de statues monumentales de héros [dwarven|E]. De part et d'autre s'alignent des salles de stockage par dizaines, gorgées d'armes et d'armures, miraculeusement intactes depuis les jours de [khazaddum|E].\n\nCe doivent être les légendaires armureries du troisième fond, cœur de l'arsenal des Nains. Là étaient entreposées les armes et armures pour équiper une grande armée de Nains. Cottes de mailles et heaumes mis en réserve, haches, épées et lances en nombre incalculable."
+ balrog_struggle.1036.a: "De quoi équiper une grande armée, n'est-ce pas ?"
+
+ balrog_struggle.2001.t: "Les ténèbres observatrices"
  balrog_struggle.2001.desc: "Bien des choses tapissent dans l'obscurité des profondeurs du monde. Certaines innocentes, et tout autant qui ne le sont point.\n\nJe marche à travers un niveau inférieur de la forteresse, une petite lanterne comme seule lumière. Si profondément, peu s'aventurent ici de nos jours. Et pour de bonnes raisons. Les ombres elles-mêmes semblent agitées, et parfois ressenties comme malveillantes.\n\nJ'entends un bruit distant, mais ne peux en localiser la direction ! Un frisson parcourt mon échine, tandis que je pivote et bouge précipitamment ma tête de gauche à droite, désespéré de trouver la source du bruit.\n\nPourtant malgré toutes mes recherches, je ne trouve rien, et les ombres semblent encore plus profondes qu'auparavant."
  balrog_struggle.2001.a: "Qui va là ?!"
  balrog_struggle.2001.a.paranoid: "Votre Paranoïa Grandit"
  balrog_struggle.2001.a.craven: "Votre confiance est ébranlée"
  balrog_struggle.2001.a.lunatic: "Les ombres... elles viennent pour moi !"
  
- balrog_struggle.2011.t: "Une Fuite de Justesse"
+ balrog_struggle.2011.t: "Une évasion de justesse"
  balrog_struggle.2011.desc: "Tandis que je traverse des chambres et salles vides, perdant occasionnellement mes repères, je perçois un léger sifflement.\n\nPourtant soudain, l'air semble m'étouffer. Mon sifflement s'arrête, car mon cœur a semblé bondir dans ma gorge ! Plongeant derrière une embrasure, je ferme les yeux tandis que la malice dans l'air s'épaissit, la température grimpant en flèche.\n\nAprès un moment, elle semble se dissiper, et je me précipite dans la direction opposée. Pourtant dans ma panique, mes yeux ont porté peu d'attention au sol. Trébuchant sur un morceau de maçonnerie brisée, je frappe durement le sol, laissant échapper un gémissement de douleur. Je me relève avec difficulté, mais non sans blessure."
  balrog_struggle.2011.a: "Enfin, mieux que l'alternative j'imagine..."
- balrog_struggle.2011.a.wounds: "Vous Avez Fait une Mauvaise Chute"
+ balrog_struggle.2011.a.wounds: "Vous avez fait une mauvaise chute"
 
- balrog_struggle.2021.t: "Chemin de Destruction"
+ balrog_struggle.2021.t: "Chemin de destruction"
  balrog_struggle.2021.desc: "Le Balrog a choisi d'errer dans les profondeurs de [selected_county.GetNameNoTier] récemment.\n\nBien que mon peuple ait pu se cacher et éviter son regard, sa seule présence a apporté assez de calamités ! Plusieurs tunnels se sont effondrés tandis que la chaleur du Balrog affaiblissait la roche, et de nombreux bâtiments ont été détruits par négligence dans son sillage. Ce n'est rien dont nous ne puissions nous remettre, heureusement, mais c'est sans aucun doute un revers. C'est aussi un rappel puissant de qui est le véritable maître de ces salles..."
  balrog_struggle.2021.a: "Nous commencerons immédiatement les travaux de réparation !"
  balrog_struggle.2021.b: "Le peuple devra simplement vivre avec pour l'instant..."
 
- balrog_struggle.2031.t: "Une Nouvelle Vie"
+ balrog_struggle.2031.t: "Une nouvelle vie"
  balrog_struggle.2031.desc: "La présence persistante du Balrog est un fléau de plusieurs manières. Mais l'une des plus insidieuses est comment elle sape le courage de mon peuple.\n\nJe suis approché par [leaver.GetName] qui dit qu'[leaver.Custom('FR_IlElle')] aspire à quitter ce lieu maudit pour rejoindre la cour de [new_employer.GetName].\n\n\"Là au moins puis-je être en sécurité ! Nulle récompense ou gloire ne vaut la mort douloureuse à venir !\""
  balrog_struggle.2031.a: "\"Allons [leaver.GetName], vous ne pouvez céder à la peur !"
  balrog_struggle.2031.a.success: "Vous convainquez [leaver.GetFirstNameNoTooltip] de rester"
@@ -205,7 +314,7 @@
  balrog_struggle.2031.b: "Donnez-lui ma bénédiction pour partir."
  balrog_struggle.2031.b.compassionate: "Vous commencez à montrer votre côté compatissant"
 
- balrog_struggle.2041.t: "Crise de Foi"
+ balrog_struggle.2041.t: "Crise de foi"
  balrog_struggle.2041.desc: "Une nuit, après le repas du soir, [concerned_subject.GetName] m'attire à l'écart de la salle.\n\n\"[ROOT.Char.GetTitledFirstName], vous devez savoir. La présence constante de cette... chose, et les malheurs constants qui nous frappent, pensiez-vous que cela ne mènerait à rien ? Beaucoup de notre peuple perdent la foi, et pas seulement en vous, si vous me comprenez. Quelque chose doit être fait !\"\n\nJe saisis clairement son message. Je dois agir, ou risquer que quelque chose d'insidieux prenne racine dans le cœur même de mon peuple..."
  balrog_struggle.2041.a: "Je parlerai à mon peuple et guérirai leurs âmes lasses."
  balrog_struggle.2041.a.success: "Votre discours religieux rassure les masses"
@@ -214,43 +323,43 @@
  balrog_struggle.2041.c: "Donner des ordres à mes hommes pour faire taire ces agitateurs."
  balrog_struggle.2041.d: "Qu'ils s'inquiètent, j'ai des affaires plus pressantes à traiter."
 
- balrog_struggle.2051.t: "Mouvement dans l'Obscurité"
+ balrog_struggle.2051.t: "Mouvement dans l'obscurité"
  balrog_struggle.2051.desc: "Les profondeurs de [selected_county.GetNameNoTier] ont été troublées récemment. De subtils tremblements ont été ressentis grondant à travers la terre, et occasionnellement un rugissement distant résonne dans les cavernes. Bien qu'aucun n'ait encore vu le Balrog, peu parmi le peuple de [selected_county.GetNameNoTier] peuvent douter qu'il soit proche.\n\nIls rapportent également que les tremblements et bruits deviennent plus forts et furieux tandis que leur niveau d'activités augmente. Ils sont méfiants du risque d'activité supplémentaire, et demandent mes conseils."
  balrog_struggle.2051.a: "Qu'ils arrêtent temporairement le travail, de peur d'irriter la bête."
  balrog_struggle.2051.b: "Nul démon n'arrêtera la marche du progrès !"
 
- balrog_struggle.2061.t: "La Terre qui Tremble"
+ balrog_struggle.2061.t: "La terre qui tremble"
  balrog_struggle.2061.desc: "La terre gémit dans [selected_county.GetNameNoTier], des tremblements puissants et terrifiants ébranlent les fondations millénaires. À notre grand désarroi, ces secousses se sont révélées suffisamment violentes pour détruire des salles entières et réduire en poussière nos bâtiments les plus solides ! J'ai rassemblé en hâte les ingénieurs de [selected_county.GetNameNoTooltip], espérant débattre des moyens de prévenir de tels dégâts à l'avenir. Après une discussion acharnée entre architectes, ingénieurs et chantepierres, des plans furent finalement tracés pour reconstruire et renforcer les édifices de [selected_county.GetNameNoTooltip].\n\nPourtant, en contemplant ces plans, l'ampleur du labeur et de l'or requis pour consolider les structures existantes, sans même parler de rebâtir ce qui fut détruit, me fait vaciller ! Le trésor royal pourra-t-il supporter pareille dépense, si nécessaire soit-elle ?"
  balrog_struggle.2061.a: "Nous devons investir dans le renforcement de nos structures pour résister à de telles forces."
  balrog_struggle.2061.b: "Je suppose que ces bâtiments ne seront pas les derniers à s'effondrer..."
  balrog_struggle.2061.b.more_collapse: "D'autres bâtiments s'effondrent"
 
- balrog_struggle.2071.t: "Inscriptions Énigmatiques"
+ balrog_struggle.2071.t: "Inscriptions énigmatiques"
  balrog_struggle.2071.desc: "Nul ne sait pourquoi elles apparaissent, ni qui les a tracées. Pourtant elles existent, aussi nettes que la pierre sur laquelle elles se dressent. Elles semblent avoir surgi en une nuit.\n\nEn griffonnages déments, des messages mêlant louanges et prophéties funestes s'étalent sur les murs comme de la peinture sur toile. Entremêlées aux divagations se trouvent des images à peine plus cohérentes que les écrits. Pourtant, la longue expérience de la [moria|E] permet même aux plus obtus de deviner à quoi se réfèrent ces textes et images, le [balrog|E].\n\nÉtait-ce l'œuvre d'un de mes sujets, devenu fou ? D'un gobelin ? Ou s'agit-il d'un présage bien plus inquiétant de ce qui nous attend ?"
  balrog_struggle.2071.a: "Effacez ces sottises sur-le-champ !"
  balrog_struggle.2071.b: "Ce sont des avertissements, laissez-les en paix..."
 
- balrog_struggle.2081.t: "Refus de Travailler"
+ balrog_struggle.2081.t: "Refus de travailler"
  balrog_struggle.2081.desc: "Les ouvriers forment l'épine dorsale de notre société. Sans eux, peu de choses fonctionnent, et le royaume sombre en péril. Voilà pourquoi je suis particulièrement stupéfait d'apprendre les dernières nouvelles !\n\nDe nombreux maîtres de guilde dans [selected_county.GetNameNoTier] me rapportent que leurs ouvriers refusent de travailler dans les profondeurs. Ils ont entendu le Balrog dans les abysses et craignent pour leur sécurité s'ils osent s'aventurer alors qu'il rôde encore dans les parages. Quelques ouvriers prétendent avoir aperçu la bête et n'avoir échappé que de justesse à une mort certaine.\n\nLes maîtres de guilde répugnent manifestement à forcer la situation et partagent les inquiétudes de leurs hommes. Néanmoins, ils obéiront si je l'ordonne."
  balrog_struggle.2081.a: "Nous n'avons pas de temps à perdre avec cela. Au travail !"
  balrog_struggle.2081.b: "Je n'imposerai pas de tels risques à mon peuple."
 
- balrog_struggle.2091.t: "Rugissements Lointains"
+ balrog_struggle.2091.t: "Rugissements lointains"
  balrog_struggle.2091.desc: "Une délégation des dirigeants de [selected_county.GetNameNoTier] est venue me trouver. Ils rapportent que [selected_county.GetNameNoTooltip] a récemment résonné de rugissements lointains mais terrifiants, si bien qu'ils sont certains que le Balrog rôde dans les environs ! Redoutant son approche, ils exigent que je dépêche des gardes supplémentaires et des réserves d'armes."
  balrog_struggle.2091.a: "Vous aurez vos gardes et vos armes."
  balrog_struggle.2091.b: "À quoi serviront plus d'armes contre une force de la nature !"
 
- balrog_struggle.2101.t: "Disparitions Nocturnes"
+ balrog_struggle.2101.t: "Disparitions nocturnes"
  balrog_struggle.2101.desc: "Ces dernières semaines, une nouvelle histoire s'est répandue à travers [selected_county.GetNameNoTooltip]. On raconte que certains disparaissent durant la nuit, pour ne plus jamais être revus.\n\nPourtant, il semble y avoir un lien commun, affirme l'histoire. Ces rumeurs prétendent que le Balrog les a enlevés et tués, les traînant dans les profondeurs de la nuit. Le raisonnement étant que ces disparitions se seraient produites aux heures où l'on croit le Balrog le plus actif.\n\nIl n'y a finalement guère d'informations sur lesquelles s'appuyer, et le Balrog n'est pas le seul danger des profondeurs. Quelle qu'en soit la raison, les rumeurs ont pris une ampleur préjudiciable, et des mesures doivent être prises."
  balrog_struggle.2101.a: "Nous instaurerons un couvre-feu jusqu'à ce que les disparitions cessent !"
  balrog_struggle.2101.b: "Faites taire ces colporteurs de rumeurs !"
 
- balrog_struggle.2111.t: "Approvisionnement en Eau Compromis"
+ balrog_struggle.2111.t: "Approvisionnement en eau compromis"
  balrog_struggle.2111.desc: "La présence du Balrog perturbe l'approvisionnement en eau d'une partie cruciale de la Moria. La cour s'inquiète du besoin immédiat d'eau pure."
  balrog_struggle.2111.a: "Payez pour restaurer l'écoulement d'eau pure"
  balrog_struggle.2111.b: "Dites-leur de boire aux sources plus douteuses"
 
- balrog_struggle.2121.t: "Culte Clandestin"
+ balrog_struggle.2121.t: "Culte clandestin"
  balrog_struggle.2121.desc: "Des chuchotements ont commencé à se répandre dans ma cour. Ils prétendent que certains de mes sujets, jusque dans ma propre cour, se sont mis à vénérer le Balrog lui-même ! Ce culte soutient prétendument que le Balrog n'est point un démon, mais bien les flammes de la terre incarnées, un émissaire de Mahal ! Les rumeurs affirment que le jugement du Balrog fut causé par l'indolence et la paresse des anciens rois de [khazaddum|E]. Si les fidèles acceptent son jugement et se repentent, il nous épargnera et apportera à [khazaddum|E] une prospérité inouïe..."
  balrog_struggle.2121.a: "Quelle folie est-ce là ! Nous déracinerons ce culte !"
  balrog_struggle.2121.b: "Ne m'apportez pas ces rumeurs absurdes, qui croirait de telles sornettes !"
@@ -258,24 +367,24 @@
  balrog_struggle.2121.tt.lost: "Vous échouez à réprimer les cultistes"
  balrog_struggle.2121.tt: "Plusieurs de vos courtisans se convertissent à une foi mystérieuse"
 
- balrog_struggle.2131.t: "Artefacts Brisés"
+ balrog_struggle.2131.t: "Artefacts brisés"
  balrog_struggle.2131.desc: "Maints trésors gisent dans les profondeurs de la [moria|E], antiques œuvres des Nains d'antan.\n\nPourtant, tous n'ont pas survécu aux éons intacts, ou sont devenus fragiles dans leur grand âge. Ainsi, ces reliques sont mises à part pour une préservation soigneuse ou peut-être même une restauration future.\n\nÀ la consternation de tous dans [selected_county.GetNameNoTooltip], certains de ces artefacts ont été découverts arrachés à leurs semblables, brisés comme s'ils avaient été jetés au sol avec une force terrible ! Quelques artisans de mon royaume pensent pouvoir restaurer ces reliques, mais avertissent que cela coûtera temps et or, et que même en cas de succès, elles ne seront jamais ce qu'elles furent jadis."
  balrog_struggle.2131.a: "Nous ne pouvons perdre notre héritage ancestral !"
  balrog_struggle.2131.b: "Ce ne sont que des babioles de peu de valeur..."
  balrog_struggle.2131.tt: "Vous #V obtenez#! un artefact de cour nain"
 
- balrog_struggle.2141.t: "Statues Brisées"
+ balrog_struggle.2141.t: "Statues brisées"
  balrog_struggle.2141.desc: "D'innombrables héros nains et rois ont appelé [khazaddum|E] leur foyer. Leurs statues jalonnent les couloirs ou gardent les mausolées familiaux. Elles sont à la fois inspiration et réconfort pour mon peuple, rappels de la justesse de notre cause dans la reconquête des profondeurs.\n\nVoilà pourquoi c'est un coup terrible de découvrir une section de [selected_county.GetNameNoTooltip] où presque toutes les statues ont été renversées ou fissurées. La zone porte les signes révélateurs du passage insouciant du Balrog, renversant les statues de notre peuple !\n\nBien qu'elles puissent être reconstruites avec du temps et des efforts, certains soutiennent que cela nécessiterait un temps et des ressources que je ne peux me permettre de consacrer à la vanité. Ils prétendent que les statues devraient être laissées telles qu'elles sont, à la fois avertissement et mémorial pour tous ceux qui sont tombés sous l'insouciance du Balrog."
  balrog_struggle.2141.a: "Nous ne pouvons laisser nos ancêtres déshonorés !"
  balrog_struggle.2141.b: "Laissez-les comme elles sont."
  balrog_struggle.2141.tt.1: "Statues Brisées"
 
- balrog_struggle.2151.t: "Expédition Perdue"
+ balrog_struggle.2151.t: "Expédition perdue"
  balrog_struggle.2151.desc: "De nombreuses petites expéditions minières ont été récemment envoyées dans les profondeurs de [selected_county.GetNameNoTooltip], dans l'effort de cartographier les anciennes mines et découvrir s'il reste des filons de minerai importants que nous pourrions aisément faire revivre.\n\nCependant, une de ces expéditions a maintenant disparu, ayant échoué à revenir à l'heure prévue. Il s'est maintenant écoulé presque deux semaines depuis leur départ, et une semaine depuis qu'elles auraient dû revenir. Beaucoup à la cour murmurent que ce doit sûrement être le Balrog, ou peut-être des gobelins ? La cour craint que si j'envoie d'autres expéditions, elles ne subissent un sort similaire, et me conseille maintenant de suspendre toute expédition future."
  balrog_struggle.2151.a: "Nous suspendrons les expéditions d'exploration pour l'instant."
  balrog_struggle.2151.b: "Nous devons savoir ce qui se trouve dans les profondeurs, quel qu'en soit le coût !"
 
- balrog_struggle.2161.t: "Rêves Sinistres"
+ balrog_struggle.2161.t: "Rêves sinistres"
  balrog_struggle.2161.desc: "Un jour, [random_courtier_1.GetName] et [random_courtier_2.GetName] viennent m'approcher.\n\nIls me disent qu'ils ont récemment fait de terribles rêves calamiteux. Ils ne se souviennent pas des détails précis, juste l'ombre, et les flammes, et une terreur qui glace jusqu'aux os. Ils pensent que ce doit sûrement être l'influence du Balrog, s'étendant jusque dans leurs rêves, les avertissant de fuir ce lieu. Ils sollicitent maintenant mes conseils et ma guidance.\n\nComment devraient-ils interpréter ces rêves ? Comment devraient-ils y répondre ? Car ils les tiennent pour un présage trop funeste pour l'ignorer..."
  balrog_struggle.2161.a: "Ces rêves montrent que le Balrog nous craint ! Prenez courage !"
  balrog_struggle.2161.b: "Les rêves ne sont que rêves. Chassez-les de votre esprit..."
@@ -284,7 +393,7 @@
  balrog_struggle.2161.tt.1: "Courtisans réconfortés"
  balrog_struggle.2161.tt.2: "Courtisans effrayés"
 
- balrog_struggle.2171.t: "Embrasement dans les Profondeurs"
+ balrog_struggle.2171.t: "Embrasement dans les profondeurs"
  balrog_struggle.2171.desc: "Je m'éveille au bruit d'un grand feu rugissant, avec d'autres au loin. Me levant vivement de ma couche, j'aboie des ordres aux premiers [root_char.GetCulture.GetNameNoTooltip] que je vois, leur disant de rassembler tous ceux qu'ils peuvent mobiliser.\n\nCourant dans les couloirs, j'arrive à une salle enveloppée de flammes. L'incendie grandit sans cesse et pourrait bientôt compromettre l'intégrité structurelle même de la halle !\n\nJe dois choisir rapidement. Dois-je tenter de sauver le bâtiment, et risquer que les flammes se propagent si nous n'y parvenons pas ? Ou dois-je me concentrer sur la maîtrise du brasier et considérer le bâtiment comme perdu ?"
  balrog_struggle.2171.a: "Apportez de l'eau, immédiatement, il peut encore être sauvé !"
  balrog_struggle.2171.b: "Il est trop tard. Nous ne pouvons que l'empêcher d'aller plus loin."
@@ -294,49 +403,94 @@
  balrog_struggle.2171.tt.lost: "Vous échouez à éteindre l'incendie"
  balrog_struggle.2171.tt.lost_building: "Un bâtiment dans [selected_county.GetNameNoTier] brûle"
 
- balrog_struggle.3001.t: "Perdu dans le Feu et les Flammes"
+ balrog_struggle.3001.t: "Perdu dans le feu et les flammes"
  balrog_struggle.3001.desc: "Nous savions que cela arriverait un jour. Avec le [balrog|E] errant dans les profondeurs, les échappées belles ne pouvaient durer éternellement.\n\nNous avons récemment découvert un corps terriblement brûlé, résultat évident d'une rencontre avec le Balrog. Nous avons finalement pu déterminer qu'il s'agissait de [victim.GetName], qui avait disparu depuis quelques jours.\n\nC'est un sinistre rappel des risques que nous affrontons, tant que le Balrog vit encore..."
  balrog_struggle.3001.a: "Un autre finit en cendres."
 
- balrog_struggle.3011.t: "L'Exode"
+ balrog_struggle.3011.t: "L'exode"
  balrog_struggle.3011.desc: "Un jour, pendant que je travaille, un messager accourt vers moi, à bout de souffle.\n\n« [leaver.GetName] nous a abandonnés ! Et a emporté tout ce qu'[leaver.Custom('FR_IlElle')] pouvait avec [leaver.Custom('FR_LuiElle')] ! Tous ses biens et son or ont été retirés de [plundered_county.GetName], et [leaver.Custom('FR_IlElle')] n'est pas parti[leaver.GetWomanMan] seul[leaver.GetWomanMan]. Il ne reste pratiquement plus personne ! [leaver.Custom('FR_IlElle')|U] n'a laissé qu'une note, disant qu[leaver.Custom('FR_IlElle')] en avait fini avec ce royaume maudit et cherchait une nouvelle vie dans les terres lointaines de [new_employer.GetName]. »"
  balrog_struggle.3011.a: "Quoi ? Ramenez-les ici !"
 
- balrog_struggle.3021.t: "Le Culte s'implante"
+ balrog_struggle.3021.t: "Le culte s'implante"
  balrog_struggle.3021.desc: "[cultist.GetName] m'approche un jour après le repas, après que les feux se soient éteints et que je sois assis sur ma chaise, pensif. [cultist.Custom('FR_IlElle')|U] a un regard maniaque dans son œil, un terrible fanatisme bouillonnant sous la surface.\n\n« Mon seigneur ! Sûrement vous pouvez comprendre ! Pourquoi résister à la volonté divine ! Rejoignez-moi dans la repentance, et vous pourrez être épargné de l'heure du jugement ! Confessez vos péchés et soumettez-vous à Harûs ! »\n\nJe me sens distinctement déstabilisé, mais avant que je réponde, [cultist.GetName] s'éloigne en divaguant, murmurant et ricanant. J'avais entendu des rumeurs, mais maintenant, les voilà devant mes yeux !"
  balrog_struggle.3021.a: "Espérons que cela ne se répande pas davantage !"
  balrog_struggle.3021.a.spread: "Le culte se répand davantage"
  balrog_struggle.3021.b: "Repentez-vous, car l'heure approche !"
 
- balrog_struggle.3031.t: "Destruction Gratuite"
+ balrog_struggle.3031.t: "Destruction gratuite"
  balrog_struggle.3031.desc: "Je ne reçois la nouvelle que lorsque tout est déjà fini. Le [balrog|E] a fait rage à travers [selected_county.GetNameNoTier]. Bien qu'une grande partie de la population ait été évacuée avec succès, tous n'y sont pas parvenus, et les bâtiments ne peuvent être déplacés comme les gens !\n\nLorsque la poussière retombe, les terres de [selected_county.GetNameNoTooltip] ont été dévastées. Bien que ce ne soit pas totalement irrémédiable et que la structure principale de l'excavation soit intacte, il faudra beaucoup de temps et d'efforts pour reconstruire ce qui a été perdu."
  balrog_struggle.3031.a: "Maudit soit ce démon !"
 
- balrog_struggle.3041.t: "S'Attaquer aux Faibles"
+ balrog_struggle.3041.t: "S'attaquer aux faibles"
  balrog_struggle.3041.desc: "C'est une entreprise risquée que d'essayer d'établir des colonies dans la [moria|E].\n\nLes salles anciennes recèlent maints secrets, et tout autant de périls. Juste ma chance que la colonie dans [selected_county.GetNameNoTier] soit maintenant tombée au pire d'entre eux ! Le [balrog|E] a complètement dévasté la colonie. Ce qui furent jadis de braves colons ont fui vers ma cour, tremblant de peur et refusant de retourner à l'ancienne colonie."
  balrog_struggle.3041.a: "Tous disaient que j'étais fou d'excaver une demeure avec un démon... !"
 
- balrog_struggle.3051.t: "Sous l'Attaque"
+ balrog_struggle.3051.t: "Sous l'attaque"
  balrog_struggle.3051.desc: "[selected_county.GetNameNoTier] a subi un coup terrible sous la forme du [balrog|E]. Ce qui l'a déclenché, nous l'ignorons, mais il a fait rage à travers la forteresse. Qui plus est, non content de massacrer la population, il a même détruit tunnels et supports vitaux sur son passage ! Toute la zone de [selected_county.GetNameNoTier] est maintenant diminuée, et il nous faudra du temps et des efforts pour restaurer sa taille et ses capacités d'antan."
  balrog_struggle.3051.a: "Notre tourment ne finira-t-il jamais !?"
 
- balrog_struggle.3061.t: "Arrêt Économique"
+ balrog_struggle.3061.t: "Arrêt économique"
  balrog_struggle.3061.desc: "Les salles de [selected_county.GetNameNoTier] sont silencieux. Nuls marteaux ne résonnent, nulle pioche ne creuse le sol. Les chants s'éteignent. Là où il y avait jadis activité et vie, il n'y a plus qu'un silence né d'une peur profonde et durable.\n\nLes nombreuses incursions récentes du [balrog|E] dans les niveaux supérieurs ont amené le peuple de [selected_county.GetNameNoTier] à réduire massivement son activité économique pour tenter d'éviter sa colère. Ils font le strict minimum requis pour survivre, mais sinon se tapissent dans les coins sombres et prient [CHARACTER.GetFaith.HighGodName] pour la sécurité et la délivrance. Jusqu'à présent leurs prières ont été exaucées, et nulle dévastation ne leur a été infligée. Mais l'arrêt complet de presque toute activité a résulté en un effondrement économique total, qui paralysera la province pour des mois, sinon des années à venir."
  balrog_struggle.3061.a: "C'est un moindre mal, pourtant mal il demeure."
 
- balrog_struggle.3071.t: "Vassaux Paniqués"
+ balrog_struggle.3071.t: "Vassaux paniqués"
  balrog_struggle.3071.desc: "Mes vassaux sont devenus de plus en plus inquiets et paniqués dernièrement. Le stress de la présence du [balrog|E] et les calamités continuelles qu'elle apporte ont tendu la confiance en moi jusqu'à la limite absolue. Finalement, quelque chose devait céder.\n\n[leader.GetName] a maintenant ouvertement levé sa bannière en révolte, prétendant que mon piètre commandement ne peut plus être supporté. Beaucoup ont afflué à ses côtés et ont renoncé à leurs serments de fidélité, disant qu'ils gagneront leur liberté par l'acier s'il le faut.\n\nLes laisser partir sans combat détruira ce qui me reste de légitimité, et je n'ai donc d'autre choix que de les dénoncer et me préparer à la bataille à venir."
  balrog_struggle.3071.a: "Ne voyez-vous pas ! Vous faites ce qu'il veut !"
  balrog_struggle.3071.a.effect: "[leader.GetTitledFirstName] vous déclare la guerre, avec tous autres vassaux mécontents, cherchant l'indépendance."
 
- balrog_struggle.4001.t: "La Fureur du Balrog - la Fin est Proche"
+ balrog_struggle.4001.t: "La fureur du Balrog - la fin est proche"
  balrog_struggle.4001.desc: "Il n'y a nul espoir pour [selected_county.GetNameNoTier]. Le [balrog|E] est totalement enflammé de courroux, et il massacre maintenant son chemin à travers les salles, détruisant tout ce qui évoque même vaguement notre présence dans la province. Le sang de mon peuple coule comme des rivières, des réfugiés désespérés fuyant en masses blotties. Les salles sont calcinées par la chaleur infernale du démon, et détruits sous de terribles piétinements et une lame ruineuse.\n\nNous pouvons entendre ses terribles rugissements, même de loin. Il approche. Même si nous devions échapper aujourd'hui, sa fureur ne s'apaisera pas facilement ! Oh pourquoi avons-nous agi comme nous l'avons fait ? Nous aurions dû agir avec plus de prudence, pour éviter cette colère !"
  balrog_struggle.4001.a: "[ROOT.Char.GetFaith.HighGodName] délivre-nous !"
+
+ #Explore Moria Custom Loc - Random Room Descriptions 
+ # Chamber Type: Use [ROOT.Char.Custom('jind_RandomRoom_Type')]
+ jind_RandomRoom_Type_Mine: "La salle semble faire partie d'un réseau minier plus vaste, de nombreux couloirs latéraux s'enfonçant profondément dans les entrailles de la terre."
+ jind_RandomRoom_Type_Utility: "Écartée des grands axes de circulation, la salle semble être un passage utilitaire d'une sorte ou d'une autre, étroit et dissimulé."
+ jind_RandomRoom_Type_Storeroom: "La salle est vaste, et son écho porte loin. Les carcasses vides d'immenses caisses, tonneaux et coffres trahissent l'une des nombreuses grandes salles de stockage et entrepôts de l'ancien [khazaddum|E]."
+ jind_RandomRoom_Type_SmallDwelling: "La salle semble être de nature résidentielle. Petite, elle fut sans doute le foyer d'un seul [dwarf|E]."
+ jind_RandomRoom_Type_Stairs: "La salle n'est qu'un palier sur un escalier immense, plongeant profondément sous terre."
+ jind_RandomRoom_Type_Watercourse: "La salle est un vaste réservoir. Des aqueducs courent en hauteur et déversent leurs eaux dans le large bassin qui s'étend tout autour de moi."
+ jind_RandomRoom_Type_Garrison: "Une grande porte renforcée d'une lourde herse de fer révèle que la salle était jadis une garnison [Concept('dwarven','naine')|E]."
+ jind_RandomRoom_Type_Forge: "La salle abrite les vestiges d'une ancienne forge [Concept('dwarven','naine')|E]."
+ jind_RandomRoom_Type_Workshop: "Des tables encombrées d'outils et d'ouvrages inachevés s'étendent devant moi. La salle semble avoir été jadis un atelier d'une sorte ou d'une autre."
+ jind_RandomRoom_Type_LargeDwelling: "La salle semble être de nature résidentielle. Avec ses dizaines de pièces communicantes, elle fut sans doute le foyer d'une [house|El] [Concept('dwarven','naine')|E] tout entière."
+ jind_RandomRoom_Type_CivicBuilding: "Avec ses hauts plafonds en ogive, la salle semble avoir été jadis un édifice civique d'importance, peut-être une archive ou une galerie."
+ jind_RandomRoom_Type_GreatHall: "La salle est incontestablement l'une des grandes salles d'assemblée du [durinsfolk|E]. S'étendant loin dans les ténèbres, je distingue encore les vestiges d'étals de marché et de tables de festin."
+ 
+ # Chamber Appearance: Use [ROOT.Char.Custom('jind_RandomRoom_Appearance')]
+
+ jind_RandomRoom_Appearance_Shunned: "Il est clair que cet endroit fut évité par les [dwarves|El]. Les portes ont été scellées, murées, et des runes d'avertissement marquent chaque surface."
+ jind_RandomRoom_Appearance_Unfinished: "Des échafaudages s'accrochent aux murs et des outils abandonnés jonchent le sol. Il semble que cet endroit était en construction lorsqu'il fut déserté."
+ jind_RandomRoom_Appearance_Austere: "Seules de nues parois de pierre m'accueillent, cependant. Peu de décoration semble avoir jamais orné cet endroit."
+ jind_RandomRoom_Appearance_Ancient: "La pierre ici est antique, simple dans sa conception mais d'une exécution exquise. Il est probable que cet endroit fut parmi les premiers jamais creusés, peut-être même par [durin|E] en personne."
+ jind_RandomRoom_Appearance_Simple: "Sans grand ornement, cet endroit n'était manifestement jamais rien de plus que strictement fonctionnel. Nul grand seigneur n'y résida, nul haut fait ne s'y accomplit."
+ jind_RandomRoom_Appearance_Heroic: "Statues et sculptures ciselées parent chaque paroi, ancêtres vénérés et héros du [durinsfolk|E]."
+ jind_RandomRoom_Appearance_Homely: "Même dans l'abandon, cet endroit dégage une chaleur familière. Il fut construit pour le confort, non pour la grandeur."
+ jind_RandomRoom_Appearance_RichlyDecorated: "D'une décoration somptueuse, cet endroit fut de toute évidence un lieu de prestige et de faste. Chaque surface était ornée d'une manière ou d'une autre : statues ciselées, incrustations dorées, tapisseries finement tissées."
+ jind_RandomRoom_Appearance_Elven: "L'architecture de cet endroit est immédiatement reconnaissable comme [elven|El] dans sa facture, un témoignage persistant de l'amitié entre l'[eregion|E] et [khazaddum|E]."
+ jind_RandomRoom_Appearance_Fortified: "Il est clair que cet endroit fut conçu pour être défendable. Des pièges dissimulés et des meurtrières, depuis longtemps hors d'usage, nichent dans chaque paroi."
+ jind_RandomRoom_Appearance_Natural: "Chose intéressante, cet endroit semble être une caverne en grande partie naturelle, à peine aménagée par les [dwarves|E]."
+ jind_RandomRoom_Appearance_Enchanted: "Il est clair que cet endroit fut jadis un lieu de grande puissance et de grande magie. Des runes de pouvoir ornent chaque surface, bien que leurs sortilèges soient depuis longtemps brisés."
+ 
+ # Chamber Condition: Use [ROOT.Char.Custom('jind_RandomRoom_Condition')]
+ jind_RandomRoom_Condition_CampOrcs: "À présent pourtant, la salle est devenue un repaire d'[orcs|E]. Bien qu'ils soient partis depuis longtemps, leurs misérables habitations et leurs ossements épars encombrent l'espace."
+ jind_RandomRoom_Condition_Blocked: "Désormais, la salle est partiellement effondrée. Des pierres tombées ont obstrué l'accès à une grande partie de l'espace."
+ jind_RandomRoom_Condition_SuspiciouslyIntact: "La salle est cependant suspecte dans son intégrité. Pour quelque raison que ce soit, aucun être vivant n'y a mis les pieds."
+ jind_RandomRoom_Condition_Flooded: "Aujourd'hui, la salle est entièrement inondée."
+ jind_RandomRoom_Condition_UtterlyRuined: "Or aujourd'hui, la salle est entièrement en ruines. Avec un plafond et un sol effondrés, et des couloirs comblés presque jusqu'au toit de décombres, il est malaisé de s'y déplacer."
+ jind_RandomRoom_Condition_GoblinGnawed: "Pourtant aujourd'hui, la salle a été défigurée par des tunnels [goblin|El], forés à travers les murs et les plafonds comme par des insectes."
+ jind_RandomRoom_Condition_EarthquakeShattered: "À présent, la salle a été éventrée. Un immense gouffre la traverse en son centre, plongeant profondément dans les entrailles de la terre."
+ jind_RandomRoom_Condition_Burnt: "La salle est pourtant marquée de profondes cicatrices noires. Une fine couche de suie recouvre chaque surface."
+ jind_RandomRoom_Condition_Despoiled: "La salle est en grande partie intacte, mais elle a manifestement été visitée par des [orcs|E]. Chaque icône [Concept('dwarven','naine')|E] a été délibérément brisée, remaniée en dérision, et piégée."
+ jind_RandomRoom_Condition_PassageOfTime: "La salle est en grande partie intacte, mais elle a succombé, comme tant d'autres choses, aux ravages lents du temps."
+ jind_RandomRoom_Condition_Intact: "Bien que froide et sombre, la salle est étonnamment préservée. Un instant, je puis imaginer ce qu'elle fut autrefois, il y a bien longtemps."
+ jind_RandomRoom_Condition_CampAdventurer: "Quelqu'un d'autre y établit son campement, plus récemment : un campement abandonné, qui n'était point l'œuvre des [orcs|E]."
+
 
 
  ##############################
  #                            #
- #    Lutte de Thâni-Hazâd    #
+ #    Thâni-Hazâd Struggle    #
  #                            #
  ##############################
 
@@ -365,14 +519,14 @@
 
  ### Modificateurs ###
 
- old_order_triumphant_th_struggle_modifier: "Ancien Ordre Triomphant"
+ old_order_triumphant_th_struggle_modifier: "Ancien Ordre triomphant"
  old_order_triumphant_th_struggle_modifier_desc: "L'ordre est la pierre angulaire du succès, et notre [dynasty|El] a assuré ce succès"
- cant_form_thani_hazad_modifier: "Ancien Ordre Effondré"
+ cant_form_thani_hazad_modifier: "Ancien Ordre effondré"
  cant_form_thani_hazad_modifier_desc: "Votre [dynasty|El] faisait partie de l'Ancien Ordre et ne peut donc unir [GetTitleByKey('e_thani_hazad').GetName] pendant une période de #V 50#! ans"
 
  # Événements
 
- thani_hazad_struggle.0001.t: "Les Machinations des Balân-Lâi"
+ thani_hazad_struggle.0001.t: "Les machinations des Balân-Lâi"
  thani_hazad_struggle.0001.desc: "Le [thanihazad|E] est une terre imprégnée d'histoire, de tradition et de conflits. Dans son histoire, il y a eu d'innombrables alliances et rivalités ; amitiés et animosités ; cultures et peuples ; certains nouveaux et d'autres anciens.\n\nLes [balan_lai|E] ont dominé la péninsule pendant des années innombrables, et dans les couloirs obscurs, Princes et pauvres intriguent et complotent à l'envi. Au nord se trouvent les [anbalukkhori|E], leurs ennemis depuis des générations innombrables, qui cherchent comme toujours à dévaster leurs anciens adversaires.\n\nPourtant les [adunai|E] ne sont pas les seuls habitants des [sevenlands|E]. Les jungles anciennes cachent les salles d'anciens rois Elfes et d'humbles Drúedain ; et les natifs de la terre survivent et prospèrent comme toujours, qu'ils vivent dans le contentement ou cherchent la liberté de la domination des seigneurs [adunai|E]."
  thani_hazad_struggle.0001.a: "Il y a une obscurité qui gît sous la surface." #GOOD
  thani_hazad_struggle.0001.b: "Anciennes sont ces terres, et toujours elles perdureront." #NEUTRAL

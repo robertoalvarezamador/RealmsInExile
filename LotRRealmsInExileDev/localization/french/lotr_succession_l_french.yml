@@ -43,7 +43,7 @@
  tooltip_aristocratic_elective_diplo_education_4: "[ROOT.Char.Custom('FR_IlElle')|U] est un [GetTrait('education_diplomacy_4').GetName( GetNullCharacter )] : $VALUE|=+0$"
  tooltip_aristocratic_elective_is_councillor: "[ROOT.Char.Custom('FR_IlElle')|U] siège au [council|El] : $VALUE|=+0$"
  tooltip_aristocratic_elective_historic_rhunic_dynasty: "Sa [dynasty|El] a jadis dirigé un grand [empire|E] du Rhûn : $VALUE|=+0$"
- 
+
  ##Oligarchic Elective 
  oligarchic_elective_succession_law: "Élection Oligarchique"
  oligarchic_elective_electors: "Souverain et Vassaux de Jure"
@@ -60,7 +60,7 @@
  tooltip_oligarchic_elective_fame_3: "Son [dynast|El] Maître Marchand a un [prestige_level|El] de [GetModifier( 'prestige_level_3' ).GetNameWithTooltip|L] : $VALUE|=+0$"
  tooltip_oligarchic_elective_fame_4: "Son [dynast|El] Maître Marchand a un [prestige_level|El] de [GetModifier( 'prestige_level_4' ).GetNameWithTooltip|L] ou supérieur : $VALUE|=+0$"
  tooltip_oligarchic_merchant_dynast_stewardship: "Sa compétence en [stewardship|El] en tant que Maître Marchand : $VALUE|=+0$"
- 
+
  #Oligarchic Elective, Voting Behavior
  tooltip_oligarchic_merchants_hate_winelords: "[candidate.Custom('FR_IlElle')|U] appartient à la faction des Seigneurs du Vin : $VALUE|=+0$"
  tooltip_oligarchic_winelords_hate_merchants: "[candidate.Custom('FR_IlElle')|U] appartient à la faction des Maîtres Marchands : $VALUE|=+0$"
@@ -85,7 +85,7 @@
  balan_lai_leader_elective_electors_tooltip: "Pour être un [elector|El] valide dans le Conclave du [balan_lai|E], l'électeur doit être un [independent_ruler|El] possédant le [trait|El] [GetTrait('balan_lai_member').GetName( GetNullCharacter )|l] et appartenir à la [culture|El] Kharadûnâim ou l'une de ses descendantes."
  balan_lai_leader_elective_candidates: "Héritier Principal du Dirigeant et Membres du Balân-Lâi"
  balan_lai_leader_elective_candidates_tooltip: "Pour être un candidat valide à la direction dans le Conclave du [balan_lai|E], le candidat doit être l'[primary_heir|El] du Dirigeant Actuel ou un [independent_ruler|El] possédant le [trait|El] [GetTrait('balan_lai_member').GetName( GetNullCharacter )|l]. Tout candidat doit également appartenir à la [culture|El] Kharadûnâim ou l'une de ses descendantes."
- 
+
  ##Balan Lai HRE Elective 
  balan_lai_elective_candidates: "Candidat du Balân-Lâi"
  balan_lai_elective_candidates_tooltip: "Pour être un candidat valide au Conclave du [balan_lai|E], le candidat doit être l'[primary_heir|El] du Souverain actuel ou un [independent_ruler|El] avec le [trait|El] [GetTrait('balan_lai_member').GetName( GetNullCharacter )]. Tout candidat doit également appartenir à la [culture|El] Kharadûnâim ou l'une de ses descendantes."
@@ -103,7 +103,7 @@
  tamska_elective_electors_tooltip: "Pour être un [elector|El] valide dans l'Ascension de la Tamska, l'Électeur doit être la Tamska actuelle ou un [ruler|El] dans le territoire [de_jure|El] du titre, et suivre une [faith|El] possédant le [core_tenet|El] [GetFaithDoctrine('tenet_tamska_main').GetBaseName]."
  tamska_elective_candidates: "[GetTrait('tamska_heir').GetName( GetNullCharacter )] Identifiée, Filles de la Dirigeante et [vassals|El] Féminins"
  tamska_elective_candidates_tooltip: "Pour être une candidate valide dans l'Ascension de la Tamska, la candidate doit être une femme et suivre une foi possédant le [core_tenet|El] [GetFaithDoctrine('tenet_tamska_main').GetBaseName].\n\nToute femme identifiée comme la [GetTrait('tamska_heir').GetName( GetNullCharacter )], ainsi que toutes les filles biologiques de la Tamska actuelle seront considérées comme candidates. Lorsqu'aucune candidate ne remplit ces critères, les vassales féminines du royaume seront envisagées comme alternatives jusqu'à ce qu'une nouvelle [GetTrait('tamska_heir').GetName( GetNullCharacter )] soit découverte."
- 
+
  tooltip_tamska_elective_level_of_devotion: "Son [piety_level|El] : $VALUE|=+0$"
 
  tooltip_tamska_myself_vote_tamska_heir: "Je suis la véritable [GetTrait('tamska_heir').GetName( GetNullCharacter )] : $VALUE|=+0$"
@@ -120,7 +120,7 @@
  tooltip_tamska_elector_vote_does_not_share_my_culture: "[candidate.Custom('FR_IlElle')|U] appartient à une [culture|El] différente : $VALUE|=+0$"
  tooltip_tamska_elector_vote_tamska_dynasty: "[candidate.Custom('FR_IlElle')|U] appartient à la [dynasty|El] [GetDynastyByID('dynasty_tamskal').GetName] : $VALUE|=+0$"
  tooltip_tamska_elector_vote_youth: "Son Âge : $VALUE|=+0$"
-  
+
  # Orcish succession law
  orcish_succession_law_1: "Succession orque"
 
@@ -158,3 +158,5 @@
  succession_law_cannot_be_removed: "Cette loi ne peut être supprimée"
  tooltip_feudal_elector_pro_vote_dwarf_father: "[candidate.Custom('FR_IlElle')|U] est la réincarnation d'un Père des Nains : $VALUE|=+0$"
  tooltip_dwarven_vote_strength_is_father: "Cet électeur est la réincarnation d'un Père des Nains : $VALUE|=+0$"
+ tooltip_feudal_elector_against_dwarf_father_killer: "[candidate.GetSheHe|U] a tué un Père-des-Nains réincarné : $VALUE|=+0$"
+ tooltip_feudal_elector_against_dwarf_father_reflection_killer: "[candidate.GetSheHe|U] a tué le reflet d'un Père-des-Nains : $VALUE|=+0$"
