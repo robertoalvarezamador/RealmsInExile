@@ -2161,6 +2161,28 @@ lotr_intro_events.5508 = { # Introduction to Sauron - Long Winter
 	}
 }
 
+lotr_intro_events.5509 = { # Introduction to Khorahil - Rise of Angmar
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.5509.t
+	desc = lotr_intro_events.5509.desc
+	theme = intrigue_intimidation_focus
+	override_background = {
+		reference = throne_room_evil
+	}
+	left_portrait = {
+		character = root
+		animation = menacing
+	}
+	
+	immediate = {
+		play_music_cue = lotr_cue_nazgul
+	}
+	
+	option = {
+		name = lotr_intro_events.5509.a
+	}
+}
 ##########################
 ###	   				   ###
 ### Human Intro Events ###

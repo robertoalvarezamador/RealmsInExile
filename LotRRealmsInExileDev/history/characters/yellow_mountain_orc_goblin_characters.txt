@@ -358,12 +358,77 @@ lineukkri4 = {
 	}				
 }
 # Rise of Angmar Yellow Mountains
+lineilkrum1grandfather = {
+	name = Fornagath
+	
+	dynasty = dynasty_ilkrum
+    religion = faith_murghuri
+    culture = echomaker_goblin
+	
+    sexuality = heterosexual
+
+	trait = gregarious
+	trait = greedy
+	trait = ambitious
+	trait = education_diplomacy_4
+	trait = forder
+
+    diplomacy = 9
+    martial = 9
+    stewardship = 5
+    intrigue = 8
+    learning = 5
+    prowess = 9
+	
+    5006.11.12 = {
+        birth = yes
+		give_nickname = nick_the_flood_orc
+		effect = {
+			add_character_flag = had_nickname_event
+		}
+    }
+
+    5184.3.20 = {
+        death = { death_reason = death_battle }
+    }
+}
+lineilkrum1father = {
+	name = Pochak
+	
+	dynasty = dynasty_ilkrum
+    religion = faith_murghuri
+    culture = echomaker_goblin
+	
+	father = lineilkrum1grandfather
+	
+    sexuality = heterosexual
+
+	trait = craven
+	trait = lazy
+	trait = wrathful
+	trait = education_diplomacy_1
+
+    5101.12.1 = {
+        birth = yes
+		give_nickname = nick_the_pathetic
+		effect = {
+			add_character_flag = had_nickname_event
+		}
+    }
+
+    5303.7.30 = {
+        death = { death_reason = death_crushed }
+    }
+}
+
 lineilkrum1 = {
 	name = Klalg
 	
 	dynasty = dynasty_ilkrum
     religion = faith_murghuri
     culture = echomaker_goblin
+	
+	father = lineilkrum1father
 	
     sexuality = asexual
 
@@ -383,7 +448,11 @@ lineilkrum1 = {
         birth = yes
     }
 	5322.1.1 = {
-		add_spouse = lineilkrum2	
+		add_spouse = lineilkrum2
+		give_nickname = nick_the_crafty
+		effect = {
+			add_character_flag = had_nickname_event
+		}		
 	}
     5373.7.30 = {
         trait = burned
@@ -441,6 +510,7 @@ lineilkrum3 = { #RoA ruler
 	
 	trait = education_diplomacy_3
 	trait = cavern_commander
+	trait = august
 
     diplomacy = 5
     martial = 4
@@ -471,14 +541,52 @@ lineilkrum3 = { #RoA ruler
 				trait = cavern_commander
 				value = 45
 			}
+			# Sort his perk tree out.
+			if = {
+				limit = { NOT = { has_perk = benevolent_intent_perk } }
+				add_perk = benevolent_intent_perk
+			}
+			if = {
+				limit = { NOT = { has_perk = inspiring_rule_perk } }
+				add_perk = inspiring_rule_perk
+			}
+			if = {
+				limit = { NOT = { has_perk = firm_hand_perk } }
+				add_perk = firm_hand_perk
+			}
+			if = {
+				limit = { NOT = { has_perk = praetorian_guard_perk } }
+				add_perk = praetorian_guard_perk
+			}
+			if = {
+				limit = { NOT = { has_perk = true_ruler_perk } }
+				add_perk = true_ruler_perk
+			}
+			if = {
+				limit = { NOT = { has_perk = writing_history_perk } }
+				add_perk = writing_history_perk
+			}
+			if = {
+				limit = { NOT = { has_perk = a_life_of_glory_perk } }
+				add_perk = a_life_of_glory_perk
+			}
+			if = {
+				limit = { NOT = { has_perk = dignitas_perk } }
+				add_perk = dignitas_perk
+			}
+			if = {
+				limit = { NOT = { has_perk = august_perk } }
+				add_perk = august_perk
+			}
 		}
+		
 		effect = {
 			start_tributary = {
                 contract_group = tributary_subjugated
                 suzerain = character:nazgul5
             }
-			tributary_contract_set_obligation_level = { type = default_tributary_taxes level = 1 }
-			tributary_contract_set_obligation_level = { type = default_tributary_prestige level = 1 }
+			tributary_contract_set_obligation_level = { type = default_tributary_taxes level = 0 }
+			tributary_contract_set_obligation_level = { type = default_tributary_prestige level = 2 }
 			tributary_contract_set_obligation_level = { type = suzerain_war_participation_guarantee level = 1 }
 		}
 	}

@@ -2837,12 +2837,7 @@ decision_khorahil_infiltrate_yellow_mountains = { #For RoA Khorahil and Indur - 
 				geographical_region = custom_petition_murghuri_region
 			}
 		}
-		NOT = {
-			is_target_in_global_variable_list = {
-				name = unavailable_unique_decisions
-				target = flag:decision_khorahil_infiltrate_yellow_mountains
-			}
-		}
+		NOT = { has_character_flag = nazgul_infiltrated_yellow_mountains }
 	}
 	is_valid = {
 		is_independent_ruler = yes
@@ -2871,30 +2866,13 @@ decision_khorahil_infiltrate_yellow_mountains = { #For RoA Khorahil and Indur - 
 	effect = {
 		custom_tooltip = {
 			text = decision_khorahil_infiltrate_yellow_mountains.tt
-			every_ruler = {
-				limit = {
-					AND = {
-						capital_county = {
-							title_province = {
-								geographical_region = custom_petition_murghuri_region
-							}
-						}
-						has_trait = nazgul
-						is_independent_ruler = yes
-					}							
-				}
-				trigger_event = sirayn.0003
-			}
+			trigger_event = sirayn.0003
 		}
 		custom_tooltip = {
 			text = decision_khorahil_infiltrate_yellow_mountains.tt2
 		}
 		custom_tooltip = {
 			text = decision_khorahil_infiltrate_yellow_mountains.tt3
-		}
-		add_to_global_variable_list = {
-			name = unavailable_unique_decisions
-			target = flag:decision_khorahil_infiltrate_yellow_mountains
 		}
 	}
 
