@@ -109,11 +109,11 @@ seregul.9997 = { # Stormhost event when Seregul becomes leader
 			}
 			modifier = { # Game Rule
 				has_game_rule = weighted_ai_behavior
-				add = 5
+				add = 25
 			}
 			modifier = { # Game Rule
 				has_game_rule = random_ai_behavior
-				add = 33
+				add = 50
 			}
 		}
 	}
@@ -133,11 +133,11 @@ seregul.9997 = { # Stormhost event when Seregul becomes leader
 			}
 			modifier = { # Game Rule
 				has_game_rule = weighted_ai_behavior
-				add = 20
+				add = 75
 			}
 			modifier = { # Game Rule
 				has_game_rule = random_ai_behavior
-				add = 33
+				add = 50
 			}
 		}
 	}
@@ -146,25 +146,14 @@ seregul.9997 = { # Stormhost event when Seregul becomes leader
 		name = seregul.9997.c
 		add_prestige = medium_prestige_gain
 		add_short_term_gold = 100
+		start_scheme = {
+			target_character = character:lineofagathohin173
+			type = murder
+		}
 		every_in_list = {
 			list = balan_lai
 			scope:seregul_secret = {
 				reveal_to ?= prev
-			}
-		}
-		ai_chance = {
-			base = 0 # LotR: This should be tied to WotR mode.
-			modifier = { # Game Rule
-				has_game_rule = default_ai_behavior
-				add = 100
-			}
-			modifier = { # Game Rule
-				has_game_rule = weighted_ai_behavior
-				add = 75
-			}
-			modifier = { # Game Rule
-				has_game_rule = random_ai_behavior
-				add = 34
 			}
 		}
 	}
@@ -1361,7 +1350,7 @@ seregul.0007 = { # Hidden event to give everyone Seregul vassalizes their contra
 	hidden = yes
 	immediate = {
 		if = {
-			limit = { scope:vassal = { has_government = feudal_government } }
+			limit = { root = { has_government = feudal_government } }
 			hidden_effect = {
 				root = {
 					vassal_contract_set_obligation_level = { type = jizya_special_rights level = 1 } 
@@ -2278,6 +2267,7 @@ seregul.0250 = { # Pél is stabilized
 	}
 
 	option = {
+		name = seregul.0250.a
 		add_character_modifier = {
 			modifier = seregul_stabilized_pel_modifier
 			years = 10
@@ -3874,8 +3864,21 @@ seregul.0402 = { # The First Gift
 		if = {
 			limit = { character:lineofagathohin173 != title:d_balan_lai_leader.holder }
 			trigger_event = {
-				id = seregul.0403
+				id = seregul.0418
 				days = { 300 400 }
+			}
+		}
+	}
+}
+
+seregul.0418 = {
+	hidden = yes
+	immediate = {
+		if = {
+			limit = { character:lineofagathohin173 != title:d_balan_lai_leader.holder }
+			trigger_event = {
+				id = seregul.0403
+				days = 1
 			}
 		}
 	}
@@ -3924,10 +3927,23 @@ seregul.0403 = { # The Second Gift
 		if = {
 			limit = { character:lineofagathohin173 != title:d_balan_lai_leader.holder }
 			trigger_event = {
-				id = seregul.0404
+				id = seregul.0419
 				days = {300 400}
 			}
 		}	
+	}
+}
+
+seregul.0419 = {
+	hidden = yes
+	immediate = {
+		if = {
+			limit = { character:lineofagathohin173 != title:d_balan_lai_leader.holder }
+			trigger_event = {
+				id = seregul.0404
+				days = 1
+			}
+		}
 	}
 }
 

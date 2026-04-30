@@ -886,14 +886,7 @@ decision_stabilize_pel = {	# Make your vassals like you
 	confirm_text = decision_stabilize_pel_confirm
 	decision_group_type = realms_in_exile_major
 
-	ai_check_interval_by_tier = {
-		barony = 0
-		county = 0
-		duchy = 0
-		kingdom = 12
-		empire = 12
-		hegemony = 12
-	}
+	ai_check_interval = 1
 	ai_potential = {
 		always = yes
 	}
@@ -917,7 +910,7 @@ decision_stabilize_pel = {	# Make your vassals like you
 	 					value >= 0
 					}
 	 			}
-				dread >= 30
+				dread >= 20
 	 		}
 	 	}
 	 	trigger_if = {
@@ -1254,7 +1247,7 @@ decision_seek_the_princes = {
 	confirm_text = decision_seek_the_princes_confirm
 	decision_group_type = realms_in_exile_major
 	
-	ai_check_interval = 6
+	ai_check_interval = 1
 	ai_potential = {
 		always = yes
 	}
