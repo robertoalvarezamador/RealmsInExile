@@ -83,7 +83,7 @@ lineofovatha1 = { # Son of Ovatha
         death = { death_reason = death_natural_causes }
     }
 }
-lineofovatha_hero_maiden = {
+lineofovatha_hero_maiden = { #Variag Heroine from the reign of Ovatha I 
     name = Ovazha
     female = yes
     dna = lineofovatha_hero_maiden_dna
@@ -93,8 +93,6 @@ lineofovatha_hero_maiden = {
     culture = variag
 
     father = nazgul9
-
-    sexuality = heterosexual
 
     trait = brave
     trait = gregarious
@@ -4844,7 +4842,7 @@ lineofskakali100 = {
 
 
 ### High Vracarath ###
-havrilofkhand = { # Usriven, high priestess of Tumrakhi at T.A. 1349. She is in an active Power Struggle with Yurzal Khalid, a Warlord that recently took control of the Southern part of Lower Khand
+havrilofkhand = { # Havril, High Vracarath and reincarnation of Ovazha Ovathanid, a Variag Heroine from the times of Ovatha I 
 	name = Havril
 	
 	religion = faith_khandish_sauronic			
@@ -4880,7 +4878,7 @@ havrilofkhand = { # Usriven, high priestess of Tumrakhi at T.A. 1349. She is in 
 	}
 
 	5355.8.12 = {						
-		death = { death_reason = death_murder_known killer = line_khalid1 }  					
+		death = { death_reason = death_murder_known killer = line_khalid3 }  					
 	}						
 }
 usrivenofkhand = { # Usriven, high priestess of Tumrakhi at T.A. 1349. She is in an active Power Struggle with Yurzal Khalid, a Warlord that recently took control of the Southern part of Lower Khand
@@ -4890,6 +4888,8 @@ usrivenofkhand = { # Usriven, high priestess of Tumrakhi at T.A. 1349. She is in
 	culture = variag
 	female = yes
 	
+    sexuality = bisexual
+
 	diplomacy = 10
 	martial = 6
 	stewardship = 5
@@ -4913,23 +4913,23 @@ usrivenofkhand = { # Usriven, high priestess of Tumrakhi at T.A. 1349. She is in
 	}
 
 	5341.1.1 = {						
-		    add_trait_xp = {
-			 	 	trait = lifestyle_mystic
-		  		value = 50
-		  	}
-            effect = {
-            add_trait_xp = {
-                trait = unyielding_defender
-                value = 34
-            }
-        }
-	}
+		add_trait_xp = {
+		 	 	trait = lifestyle_mystic
+			value = 50
+		}
+    }
 
     5355.8.12 = { # Khudriag Yurzal murdered the previous High Vracarath after having used her to legitimize her conquests. He considered her a threat to his rule and an obstacle to his ambitions.			
         effect = { 
 			set_relation_rival = { reason = rival_murderer target = character:line_khalid1 }
-		}					
+		}
 	}	
+    5371.1.12 = {
+        add_trait_xp = { # Repulsed an attack by Yurzal in his attempt to take Hron Tumrakhi and enter Upper Lower Khand
+            trait = unyielding_defender
+            value = 34
+        }
+    }
 
 	5400.6.3 = {						
 		death = { death_reason = death_natural_causes }  					
@@ -12374,7 +12374,7 @@ line_prekhalid1 = {
     }
 
     5343.6.11 = {
-        death = { death_reason = death_battle killer = usrivenofkhand }
+        death = { death_reason = death_battle }
     }
 }
 
@@ -12385,6 +12385,8 @@ line_khalid1 = {
     dynasty = dynasty_khalid
     religion = faith_khandish_sauronic
     culture = variag
+
+    father = line_prekhalid1
 
     sexuality = heterosexual
 
@@ -12488,9 +12490,9 @@ line_khalid3 = {
 
     trait = wrathful
     trait = brave
-    trait = cynical
+    trait = deceitful
 
-	trait = education_martial_2
+	trait = education_martial_3
     trait = reaver
     trait = beauty_good_1
 	trait = strong
@@ -12502,7 +12504,7 @@ line_khalid3 = {
     5373.4.26 = {
         add_spouse = line_khalid4
         effect = {
-            add_trait_xp = { # Butcher of Eldarûk
+            add_trait_xp = { # Butcher of Laorkhi
                 trait = reaver
                 value = 34
             }
@@ -12634,30 +12636,6 @@ line_khalid3sister1 = {
 
     5406.7.4 = {
         death = { death_reason = death_battle }
-    }
-}
-
-line_khalid4 = {
-    name = Nounith
-    female = yes
-
-    religion = faith_khandish_sauronic
-    culture = variag
-
-    mother = linevikh6
-
-    trait = craven
-    trait = callous
-    trait = forgiving
-
-    trait = depressed_1
-
-    5348.7.20 = {
-        birth = yes
-    }
-
-    5409.1.4 = {
-        death = { death_reason = death_natural_causes }
     }
 }
 
@@ -12999,6 +12977,32 @@ linevikh7 = {
     }
 }
 
+line_khalid4 = { # intermarried
+    name = Nounith
+    female = yes
+
+    religion = faith_khandish_sauronic
+    culture = variag
+
+    mother = linevikh6
+
+    trait = craven
+    trait = arbitrary
+    trait = forgiving
+
+    trait = education_diplomacy_1
+
+    trait = depressed_1
+
+    5348.7.20 = {
+        birth = yes
+    }
+
+    5409.1.4 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
 ### Vazid ### Charming and Handsome Enough
 
 linevazid1 = {
@@ -13240,7 +13244,7 @@ linevazid5c1 = {
 
 ### Alaid Dynasty ###
 linealaid3 = {
-    name = Molluk
+    name = Lu_u_thkan
 
     #dynasty = dynasty_alaid
     religion = faith_khandish_sauronic
@@ -13261,7 +13265,7 @@ linealaid3 = {
     }
 }
 linealaid4 = {
-    name = Molluk
+    name = Tulrok
 
     #dynasty = dynasty_alaid
     religion = faith_khandish_sauronic
