@@ -9008,6 +9008,10 @@ sailing.5500 = { # Setting out for the hunt
 			limit = { has_character_flag = sailing_whitedread_sighted }
 			remove_character_flag = sailing_whitedread_sighted
 		}
+		if = {
+			limit = { has_character_flag = sailing_kraken_sighted }
+			remove_character_flag = sailing_kraken_sighted
+		}
 	}
 	option = { # All right, let's keep our eyes open!
 		name = sailing.5500.a
@@ -9063,7 +9067,7 @@ sailing.5500 = { # Setting out for the hunt
 					#custom_tooltip = sailing.5000.a.tt.j
 					if = {
 						limit = { has_character_flag = white_dread_slain }
-						add_character_flag = sailing_spermwhale_sighted
+						add_character_flag = sailing_kraken_sighted
 						trigger_event = { id = sailing.5501 days = 5 }
 					}
 					else = {
@@ -9154,6 +9158,12 @@ sailing.5501 = { # Look for signs of a creature!
 				}
 				desc = sailing.5501.desc.k
 			}
+			triggered_desc = {
+				trigger = {
+					root = { has_character_flag = sailing_kraken_sighted }
+				}
+				desc = sailing.5501.desc.l
+			}
 		}
 	}
 	theme = sailing_activity
@@ -9228,8 +9238,15 @@ sailing.5501 = { # Look for signs of a creature!
 		trigger = { has_character_flag = sailing_whitedread_sighted }
 		trigger_event = sailing.5511
 	}
+	option = { # Gaah! Get ready to defend the ship!
+		name = sailing.5501.j
+		custom_tooltip = sailing.5501.j.tt
+		trigger = { has_character_flag = sailing_kraken_sighted }
+		trigger_event = sailing.5513
+	}
 	option = { # We'll look for better prey.
 		name = sailing.5501.k
+		trigger = { NOT = { has_character_flag = sailing_kraken_sighted } } # The Kraken doesn't allow you to run
 		custom_tooltip = sailing.5501.k.tt
 		add_character_flag = sailing_looking_new_prey
 		trigger_event = { id = sailing.5500 days = 15 }
@@ -10251,6 +10268,125 @@ sailing.5512 = { # the White Dread escapes you
 		}
 	}
 }
+
+sailing.5513 = { # Try to slay the Kraken (CURRENT OBJECTIVE: SURVIVE)
+	type = activity_event
+	content_source = realms_dlc
+	title = sailing.5513.t
+	theme = disaster
+	desc = sailing.5513.desc
+	theme = sailing_activity
+	override_background = {
+		reference = ocean
+	}
+	right_portrait = {
+		character = root
+		animation = aggressive_spear
+	}
+	left_portrait = {
+		character = scope:first_mate
+		animation = fear
+	}
+	override_effect_2d = {
+		reference = rain
+	}
+	widgets = {
+		widget = {
+			gui = "event_window_widget_vfx_lightning_storm"
+			container = "foreground_shader_vfx_container"
+		}
+	}
+	option = { # Ready, aim, and...
+		name = sailing.5511.a
+		random_list = {
+			3 = {
+				modifier = {
+					add = 10
+					has_trait_xp = {
+						trait = lifestyle_mariner
+						value < 50
+					}
+				}
+				modifier = {
+					add = 20
+					has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
+				}
+				modifier = {
+					add = 30
+					has_trait_xp = {
+						trait = lifestyle_mariner
+						value >= 100
+					}
+				}
+				modifier = {
+					add = 5
+					has_trait = brave
+				}
+				custom_tooltip = sailing.5513.a.success
+				trigger_event = { id = sailing.9001 days = 5 }
+				send_interface_toast = {
+					left_icon = ROOT
+					title = sailing.5513.a.success
+					custom_tooltip = sailing.hunt.success
+					add_gold = monumental_gold_value
+					add_prestige = monumental_prestige_gain
+					add_legitimacy = massive_legitimacy_gain
+				}
+				if = {
+					limit = { scope:host = { is_landless_adventurer = yes } }
+					scope:host = {
+						domicile = { change_provisions = massive_provisions_gain }
+					}
+				}
+			}
+			95 = {
+				modifier = {
+					add = -10
+					has_trait_xp = {
+						trait = lifestyle_mariner
+						value < 50
+					}
+				}
+				modifier = {
+					add = -20
+					has_trait_xp_between_50_100 = { TRAIT = lifestyle_mariner }
+				}
+				modifier = {
+					add = -30
+					has_trait_xp = {
+						trait = lifestyle_mariner
+						value >= 100
+					}
+				}
+				modifier = {
+					add = -5
+					has_trait = brave
+				}
+				custom_tooltip = sailing.5513.a.failure
+				send_interface_toast = {
+					left_icon = ROOT
+					title = sailing.5513.a.failure
+					custom_tooltip = sailing.hunt.failure
+				}
+				random = {
+					chance = 95
+					increase_wounds_effect = { REASON = fight }
+				}
+				random = {
+					chance = 75
+					scope:activity = {
+						random_attending_character = {
+							limit = { NOT = { this = scope:host } }
+							death = { death_reason = death_drowned }
+						}
+					}
+				}
+				trigger_event = { id = sailing.5512 days = 5 }
+			}
+		}
+	}
+}
+
 
 ############################
 ## More Coast Exploration
@@ -19309,6 +19445,10 @@ sailing.9003 = {
 			if = {
 				limit = { has_character_flag = sailing_whitedread_sighted }
 				remove_character_flag = sailing_whitedread_sighted
+			}
+			if = {
+				limit = { has_character_flag = sailing_kraken_sighted }
+				remove_character_flag = sailing_kraken_sighted
 			}
 		}
 		scope:activity = {

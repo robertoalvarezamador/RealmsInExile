@@ -53,8 +53,8 @@
 	can_start_showing_failures_only = { # Done
 		is_available_adult = yes
 		custom_tooltip = {
-			text = expedition_variable_trigger
-			NOT = { has_variable = expedition_type_cooldown }
+			text = sailing_variable_trigger
+			NOT = { has_variable = sailing_type_cooldown }
 		}
 	}
 
@@ -995,7 +995,7 @@
 		desc = activity_sailing_guest_desc
 	}
 
-	cooldown = { years = 2 }
+	#cooldown = { years = 2 }
 
 	conclusion_description = {
 		desc = activity_sailing_conclusion_desc
@@ -2259,6 +2259,12 @@
 					this.house ?= { NOT = { has_house_modifier = owns_big_ship } }
 				}
 				this.house ?= { add_house_modifier = owns_big_ship }
+			}
+		}
+		scope:host = {
+			set_variable = {
+				name = sailing_type_cooldown
+				years = 2
 			}
 		}
 	}
