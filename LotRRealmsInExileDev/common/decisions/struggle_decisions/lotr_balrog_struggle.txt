@@ -204,16 +204,19 @@ struggle_balrog_explore_moria = {
 			any_character_struggle = {
 				involvement = interloper
 				is_struggle_type = balrog_struggle
+			}		
+		}
+		NOR = {
+			any_character_struggle = {
+				involvement = involved
+				is_struggle_type = balrog_struggle
+				is_struggle_phase = struggle_balrog_phase_slumbering
 			}
-			# AND = {
-				# is_landless_adventurer = yes
-				# custom_tooltip = {
-					# text = decision_explore_moria.tt3
-					# root.domicile.domicile_location.county = {
-						# geographical_region = middleearth_mountains_misty_khazad_dum
-					# }					
-				# }
-			# }			
+			any_character_struggle = {
+				involvement = interloper
+				is_struggle_type = balrog_struggle
+				is_struggle_phase = struggle_balrog_phase_slumbering
+			}
 		}
 	}
 	is_valid = {
@@ -368,6 +371,18 @@ struggle_balrog_hide_realm = {
 				involvement = interloper
 				is_struggle_type = balrog_struggle
 			}			
+		}
+		NOR = {
+			any_character_struggle = {
+				involvement = involved
+				is_struggle_type = balrog_struggle
+				is_struggle_phase = struggle_balrog_phase_slumbering
+			}
+			any_character_struggle = {
+				involvement = interloper
+				is_struggle_type = balrog_struggle
+				is_struggle_phase = struggle_balrog_phase_slumbering
+			}
 		}
 		NOT = {
 			has_character_modifier = lotr_balrog_hiding_realm
