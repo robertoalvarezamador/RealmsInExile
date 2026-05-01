@@ -7091,6 +7091,52 @@ character_view_bg = {
 		}
 	}
 
+	# Minas Tirith
+
+	texture = {
+		reference = "character_view/throneroom_minas_tirith.dds"
+
+		trigger = {
+			OR = {
+				AND = {
+					exists = capital_county
+					capital_county = title:c_minas_tirith
+					has_title = title:c_minas_tirith
+				}
+				AND = {
+					exists = host
+					host = {
+						exists = capital_county
+						capital_county = title:c_minas_tirith
+						has_title = title:c_minas_tirith
+					}
+				}
+			}
+		}
+	}
+	
+	environment = {
+		reference = "environment_minas_tirith"
+
+		trigger = {
+			OR = {
+				AND = {
+					exists = capital_county
+					capital_county = title:c_minas_tirith
+					has_title = title:c_minas_tirith
+				}
+				AND = {
+					exists = host
+					host = {
+						exists = capital_county
+						capital_county = title:c_minas_tirith
+						has_title = title:c_minas_tirith
+					}
+				}
+			}
+		}
+	}
+
 	# Pelargir
 
 	texture = {

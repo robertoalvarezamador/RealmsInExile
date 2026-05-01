@@ -2227,6 +2227,101 @@ environment_dunedain_throneroom = {
 	}
 }
 
+environment_minas_tirith = {
+	cubemap = "gfx/portraits/environments/castle_interior_01.dds"
+	cubemap_intensity = 0.5
+
+	lights = {
+		#########################################################################
+		#								KEY LIGHT								#
+		#########################################################################
+		0 = {
+			type = "spot_light"
+			affected_by_shadow = yes
+
+			color = hsv{ 0.07 0.15 1.75 }
+			position = cylindrical	{ 300 200 300 }
+
+			# For spot lights and directional lights
+			look_at = { 0 5 0 }
+			look_at_node = {
+				default = camera_torso_look_at
+			}
+
+			# For spot lights and point lights
+			radius = 1000
+			falloff = 10
+
+			# For point lights
+			outer_cone_angle = 20
+			inner_cone_angle = 0
+
+
+		}
+
+		#########################################################################
+		#							RIGHT RIM LIGHT								#
+		#########################################################################
+		1 = {
+
+			type = "spot_light"	# Valid types are "spot_light", "point_light", and "directional_light"
+			affected_by_shadow = yes
+
+			color = hsv{ 0.05 0.1 0.8 } # Hue, saturation, value. Increase value for more intense lights
+			position = cylindrical{ 140 175 -105 } # Radius, height, angle
+
+			# For spot lights and directional lights
+			look_at = { 0 5 0 }
+			look_at_node = {
+				default = camera_torso_look_at
+			}
+
+			# For spot lights and point lights
+			radius = 1000
+			falloff = 10
+
+			# For point lights
+			outer_cone_angle = 55
+			inner_cone_angle = 0
+		}
+
+		#########################################################################
+		#							LEFT RIM LIGHT								#
+		#########################################################################
+		2 = {
+			type = "directional_light"
+			affected_by_shadow = yes
+
+			color = hsv{ 0.07 0.1 1 } # Hue, saturation, value. Increase value for more intense lights
+			position = cylindrical{ 320 250	100 } # Radius, height, angle
+
+			# For spot lights and directional lights
+			look_at = { 0 0 0 }
+			look_at_node = {
+				default = camera_torso_look_at
+			}
+
+			# For spot lights and point lights
+			radius = 1000
+			falloff = 10
+
+			# For point lights
+			outer_cone_angle = 85
+			inner_cone_angle = 0
+		}
+	}
+
+	shadow_camera = {
+		position = cylindrical{ 200 220 25  }
+		look_at = { 0 0	0 }
+		look_at_node = {
+				default = camera_torso_look_at
+			}
+		fov = 70
+		camera_near_far = { 10 650 }
+	}
+}
+
 environment_throneroom_pelargir = {
 
 	cubemap = "gfx/portraits/environments/events_tavern_01.dds"
