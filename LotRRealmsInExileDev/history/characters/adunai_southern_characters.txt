@@ -51630,7 +51630,7 @@ lineofbelzirani52 = { # RoA ruler
     }
 
     5310.9.5 = {
-        add_spouse = lineofazrathani1sister
+        add_spouse = lineofziranihin1sister
     }
 
     5447.9.10 = {
@@ -51683,7 +51683,7 @@ lineofbelzirani53 = {
     culture = kharadunaim
 
     father = lineofbelzirani52
-    mother = lineofazrathani1sister
+    mother = lineofziranihin1sister
 
     sexuality = heterosexual
 
@@ -51720,7 +51720,7 @@ lineofbelzirani54 = {
     culture = kharadunaim
 
     father = lineofbelzirani52
-    mother = lineofazrathani1sister
+    mother = lineofziranihin1sister
 
     sexuality = heterosexual
 
@@ -51759,7 +51759,7 @@ lineofbelzirani55 = {
     culture = kharadunaim
 
     father = lineofbelzirani52
-    mother = lineofazrathani1sister
+    mother = lineofziranihin1sister
 
     sexuality = heterosexual
 
@@ -52713,7 +52713,12 @@ lineofkrassabarohin29bro = {
     father = lineofkrassabarohin27
     mother = lineofkrassabarohin28
 
+    trait = lustful
+    trait = gregarious
+    trait = greedy
+
 	trait = blood_of_numenor_4
+    trait = education_diplomacy_3
 	
 	5181.3.4 = {
 		birth = yes
@@ -91338,12 +91343,14 @@ khorahilofficer2 = {
 }
 
 ### Thani-Hazad eigth princedom upstart - RoA 
-lineofazrathani1 = {
+lineofziranihin = {
     name = Da_a_iruzo_o_r
 
-    dynasty = dynasty_azrathanil
+    dynasty = dynasty_ziranihin
     religion = faith_thani_hazad
     culture = kharadunaim
+
+    father = lineofkrassabarohin29bro
 
     sexuality = heterosexual
 
@@ -91351,6 +91358,7 @@ lineofazrathani1 = {
     trait = honest
     trait = patient
     trait = gregarious
+    trait = bastard_founder
 
     diplomacy = 5
     martial = 2
@@ -91366,7 +91374,7 @@ lineofazrathani1 = {
     }
 
     5277.7.17 = {
-        add_spouse = lineofazrathani2
+        add_spouse = lineofziranihin2
     }
 
     5375.5.7 = {
@@ -91374,13 +91382,15 @@ lineofazrathani1 = {
     }
 }
 
-lineofazrathani1sister = {
+lineofziranihin1sister = {
     name = Da_a_iriphe_e_l
 	female = yes
 
-    dynasty = dynasty_azrathanil
+    dynasty = dynasty_ziranihin
     religion = faith_thani_hazad
     culture = kharadunaim
+
+    father = lineofkrassabarohin29bro
 
     sexuality = heterosexual
 
@@ -91389,6 +91399,7 @@ lineofazrathani1sister = {
     trait = diligent
     trait = just
 	trait = beauty_good_2
+    trait = bastard
 
     diplomacy = 6
     martial = 2
@@ -91408,7 +91419,7 @@ lineofazrathani1sister = {
     }
 }
 
-lineofazrathani2 = {
+lineofziranihin2 = {
     name = Imraphel
 	female = yes
 
@@ -91436,26 +91447,27 @@ lineofazrathani2 = {
     }
 
 
-    5380.4.22 = {
-        death = { death_reason = death_natural_causes }
+    5311.6.16 = {
+        death = { death_reason = death_childbirth }
     }
 }
 
-lineofazrathani3 = { # RoA ruler
+lineofziranihin3 = { # RoA ruler
     name = Lo_o_mizi_i_r
 
-    dynasty = dynasty_azrathanil
+    dynasty = dynasty_ziranihin
     religion = faith_thani_hazad
     culture = kharadunaim
 
     sexuality = heterosexual
-	father = lineofazrathani1
-	mother = lineofazrathani2
+	father = lineofziranihin1
+	mother = lineofziranihin2
 
     trait = blood_of_numenor_4
     trait = honest
     trait = ambitious
     trait = diligent
+    trait = twin
 
     diplomacy = 8
     martial = 6
@@ -91464,7 +91476,46 @@ lineofazrathani3 = { # RoA ruler
     learning = 2
     prowess = 6
 
-    trait = education_diplomacy_4
+    trait = education_stewardship_4
+
+    5311.6.16 = {
+        birth = yes
+    }
+
+    5315.1.24 = {
+        set_relation_best_friend = character:lineofziranihin4
+    }
+
+    5444.4.24 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofziranihin4 = {
+    name = Neruhil
+
+    dynasty = dynasty_ziranihin
+    religion = faith_thani_hazad
+    culture = kharadunaim
+
+    sexuality = heterosexual
+	father = lineofziranihin1
+	mother = lineofziranihin2
+
+    trait = blood_of_numenor_4
+    trait = honest
+    trait = brave
+    trait = diligent
+    trait = twin
+
+    diplomacy = 4
+    martial = 8
+    stewardship = 4
+    intrigue = 2
+    learning = 5
+    prowess = 10
+
+    trait = education_martial_3
 
     5311.6.16 = {
         birth = yes
