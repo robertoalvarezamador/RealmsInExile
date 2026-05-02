@@ -112,6 +112,7 @@ lotr_on_title_gain = {
 			limit = {
 				has_defensive_alliance = yes
 				NOT = { confederation ?= { has_variable = lotr_no_confederation_rename } }
+				scope:title = root.primary_title
 			}
 			confederation = {
 				random_confederation_member = {
@@ -2983,6 +2984,22 @@ lotr_on_rank_up = {# Will not fire during history execution or for dying charact
 # scope:title = old primary title
 lotr_on_rank_down = {# Will not fire during history execution or for dying characters
 	effect = {
+		if = {
+			limit = {
+				has_defensive_alliance = yes
+				NOT = { confederation ?= { has_variable = lotr_no_confederation_rename } }
+			}
+			confederation = {
+				random_confederation_member = {
+					limit = { NOT = { this = root } }
+					save_scope_as = defensive_alliance_member
+				}
+			}
+			lotr_refresh_defensive_alliance_name = {
+				DEFENSIVE_ALLY = scope:defensive_alliance_member
+                LOC_KEY = two_realm_name
+			}
+		}
 		# LotR - if protectorate and same title tier as protector, break protectorate
 		every_relation = {
 			type = tributary_protectorate
