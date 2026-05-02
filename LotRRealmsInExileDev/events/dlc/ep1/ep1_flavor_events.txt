@@ -191,7 +191,7 @@ scripted_effect ep1_flavour_0001_reveal_secret_child_effect = {
 	# Then, do the actual reveal.
 	## First the effects of the extra-marital sex.
 	### We regard this as the same as cheating actively for simplicity and the sake of the scale of the lie.
-	extramaritial_sex_exposure_consequences_with_had_recent_sex_var_effect = { SPOUSE_EVENT = no }
+	extramarital_sex_exposure_consequences_with_had_recent_sex_var_effect = { SPOUSE_EVENT = no }
 	# Finally, deal with scope:scion_actual's transformation.
 	scope:scion_actual = {
 		# Then make scope:scion_actual a bastard.
@@ -229,7 +229,7 @@ scripted_effect ep1_flavour_0001_reveal_secret_child_effect = {
 						}
 					}
 				}
-				
+
 			}
 			add_trait = adulterer
 		}
@@ -258,6 +258,7 @@ ep1_flavor.0001 = {
 	cooldown = { years = 100 }
 
 	trigger = {
+		is_ai = no
 		# Standard checks.
 		has_royal_court = yes
 		has_dlc_feature = royal_court
@@ -290,7 +291,7 @@ ep1_flavor.0001 = {
 
 	weight_multiplier = {
 		base = 1
-		
+
 		# Court weightings: plug in a court type that should see this event more often.
 		ep1_weight_up_for_court_type_modifier = { COURT_TYPE = court_diplomatic }
 	}
@@ -417,7 +418,7 @@ ep1_flavor.0001 = {
 			}
 		}
 	}
-	
+
 	# Backup candidate: No doubt scope:scion_parent was simply holding HerHis hand for my [Relative]?
 	option = {
 		name = ep1_flavor.0001.b
@@ -437,7 +438,7 @@ ep1_flavor.0001 = {
 			}
 		}
 	}
-	
+
 	# Grab them both, the world must know!
 	option = {
 		name = ep1_flavor.0001.c
@@ -503,7 +504,7 @@ ep1_flavor.0001 = {
 					min = -49
 				}
 				desc = ep1_flavor.0001.c.tt.failure
-				send_interface_toast = {	
+				send_interface_toast = {
 					title = ep1_flavor.0001.c.tt.failure
 					left_icon = scope:scion_parent
 					# Scope:scion gets away.
@@ -710,7 +711,7 @@ ep1_flavor.0011 = {
 
 	weight_multiplier = {
 		base = 1
-		
+
 		# Court weightings: plug in a court type that should see this event more often.
 		ep1_weight_up_for_court_type_modifier = { COURT_TYPE = court_diplomatic }
 	}
@@ -941,7 +942,7 @@ ep1_flavor.0011 = {
 			}
 		}
 	}
-	
+
 	# Alright, you trashed it, you can clean it up. SERVANTS! A mop!
 	option = {
 		name = ep1_flavor.0011.b
@@ -1266,7 +1267,7 @@ ep1_flavor.0021 = {
 
 	weight_multiplier = {
 		base = 1
-		
+
 		# Court weightings: plug in a court type that should see this event more often.
 		ep1_weight_up_for_court_type_modifier = { COURT_TYPE = court_diplomatic }
 	}
@@ -1430,7 +1431,7 @@ ep1_flavor.0021 = {
 					min = -49
 				}
 				desc = ep1_flavor.0021.a.tt.failure
-				send_interface_toast = {	
+				send_interface_toast = {
 					title = ep1_flavor.0021.a.tt.failure
 					left_icon = scope:rival_monarch
 					# Some from you...
@@ -1458,7 +1459,7 @@ ep1_flavor.0021 = {
 			}
 		}
 	}
-	
+
 	# Are they not our linguistic cousins?
 	option = {
 		name = ep1_flavor.0021.b
@@ -1493,7 +1494,7 @@ ep1_flavor.0021 = {
 			}
 		}
 	}
-	
+
 	# Two noble courts and not a sodding brain between them...
 	option = {
 		name = ep1_flavor.0021.c
@@ -1612,7 +1613,7 @@ ep1_flavor.0031 = {
 
 	weight_multiplier = {
 		base = 1
-		
+
 		# No court weighting, since we hard-restrict this to scholarly courts.
 	}
 
@@ -1655,7 +1656,7 @@ ep1_flavor.0031 = {
 			}
 		}
 	}
-	
+
 	# We like to drink with scope:scholar_2, because scope:scholar_2 is our mate!
 	option = {
 		name = ep1_flavor.0031.b
@@ -1791,16 +1792,16 @@ ep1_flavor.1000 = {
 	override_background = {
 		reference = sitting_room
 	}
-	
+
 	cooldown = {
 		years = 10
 	}
-	
+
 	left_portrait = {
 		character = scope:eunuch_target
 		animation = flirtation
 	}
-	
+
 	trigger = {
 		has_ep1_dlc_trigger = yes
 		is_landed_or_landless_administrative = yes
@@ -1862,7 +1863,7 @@ ep1_flavor.1000 = {
 									title_province = {
 										squared_distance = { target = root.capital_province value < squared_distance_massive }
 									}
-								}	
+								}
 							}
 						}
 					}
@@ -1882,7 +1883,7 @@ ep1_flavor.1000 = {
 				save_scope_as = eunuch_target
 			}
 		}
-		
+
 		if = { # Find somewhere else for the eunuch to move if they do not get employment
 			limit = {
 				any_neighboring_and_across_water_top_liege_realm = {
@@ -1905,16 +1906,16 @@ ep1_flavor.1000 = {
 
 	option = { # Accept the Eunuch's offer
 		name = ep1_flavor.1000.a
-		
+
 		pay_short_term_gold = {
 			target = scope:eunuch_target
 			gold = root.tiny_gold_value
 		}
-		
+
 		add_courtier = scope:eunuch_target
-	
+
 		appoint_court_eunuch_effect = yes
-		
+
 		scope:eunuch_target = {
 			add_opinion = {
 				target = root
@@ -1926,7 +1927,7 @@ ep1_flavor.1000 = {
 				years = 25
 			}
 		}
-		
+
 		stress_impact = {
 			greedy = massive_stress_impact_gain
 			paranoid = major_stress_gain
@@ -1945,7 +1946,7 @@ ep1_flavor.1000 = {
 
 	option = { # Negotiate with the eunuch
 		name = ep1_flavor.1000.b
-		
+
 		duel = {
 			skill = diplomacy
 			value = 12
@@ -1956,7 +1957,7 @@ ep1_flavor.1000 = {
 					multiplier = 3.5
 					min = -49
 				}
-				
+
 
 				desc = ep1_flavor.1000.c.success
 				send_interface_toast = {
@@ -1986,7 +1987,7 @@ ep1_flavor.1000 = {
 				send_interface_toast = {
 					title = ep1_flavor.1000.c.failure
 					left_icon = scope:eunuch_target
-					
+
 					add_prestige = minor_prestige_loss
 					scope:eunuch_target = {
 						hidden_effect = {
@@ -2001,9 +2002,9 @@ ep1_flavor.1000 = {
 							}
 						}
 					}
-		
+
 					custom_tooltip = eunuch_moves_tt
-					
+
 					hidden_effect = {
 						scope:eunuch_target = {
 							if = {
@@ -2017,7 +2018,7 @@ ep1_flavor.1000 = {
 				}
 			}
 		}
-		
+
 		stress_impact = {
 			generous = medium_stress_impact_gain
 			patient = medium_stress_impact_gain
@@ -2034,9 +2035,9 @@ ep1_flavor.1000 = {
 
 	option = { # Deny the eunuch
 		name = ep1_flavor.1000.c
-		
+
 		custom_tooltip = eunuch_moves_tt
-		
+
 		hidden_effect = {
 			scope:eunuch_target = {
 				if = {
@@ -2047,7 +2048,7 @@ ep1_flavor.1000 = {
 				}
 			}
 		}
-		
+
 		stress_impact = {
 			diligent = massive_stress_impact_gain
 			gregarious = major_stress_impact_gain
@@ -2069,16 +2070,16 @@ ep1_flavor.1200 = {
 	title = ep1_flavor.1200.t
 	desc = ep1_flavor.1200.desc
 	theme = intrigue
-	
+
 	cooldown = {
 		years = 30
 	}
-	
+
 	left_portrait = {
 		character = scope:eunuch_target
 		animation = personality_rational
 	}
-	
+
 	trigger = {
 		has_ep1_dlc_trigger = yes
 		is_landed_or_landless_administrative = yes
@@ -2161,7 +2162,7 @@ ep1_flavor.1200 = {
 									title_province = {
 										squared_distance = { target = root.capital_province value < squared_distance_massive }
 									}
-								}	
+								}
 							}
 						}
 					}
@@ -2185,17 +2186,17 @@ ep1_flavor.1200 = {
 
 	option = { # Boost to learning languages
 		name = ep1_flavor.1200.a
-		
+
 		pay_short_term_gold = {
 			target = scope:eunuch_target
 			gold = root.tiny_gold_value
 		}
-		
+
 		add_character_modifier = {
 			modifier = secrets_of_language_modifier
 			years = 15
 		}
-		
+
 		stress_impact = {
 			greedy = massive_stress_impact_gain
 			paranoid = major_stress_gain
@@ -2213,17 +2214,17 @@ ep1_flavor.1200 = {
 
 	option = { # Hostile Scheme boost
 		name = ep1_flavor.1200.b
-		
+
 		pay_short_term_gold = {
 			target = scope:eunuch_target
 			gold = root.tiny_gold_value
 		}
-		
+
 		add_character_modifier = {
 			modifier = secrets_of_murder_modifier
 			years = 15
 		}
-		
+
 		stress_impact = {
 			forgiving = massive_stress_impact_gain
 			compassionate = major_stress_gain
@@ -2242,17 +2243,17 @@ ep1_flavor.1200 = {
 
 	option = { # Stewardship tips
 		name = ep1_flavor.1200.c
-		
+
 		pay_short_term_gold = {
 			target = scope:eunuch_target
 			gold = root.tiny_gold_value
 		}
-		
+
 		add_character_modifier = {
 			modifier = secrets_of_the_realm_modifier
 			years = 15
 		}
-		
+
 		stress_impact = {
 			lazy = massive_stress_impact_gain
 			impatient = medium_stress_impact_gain
@@ -2265,7 +2266,7 @@ ep1_flavor.1200 = {
 
 	option = { # No, thank you
 		name = ep1_flavor.1200.d
-		
+
 		scope:eunuch_target = {
 			add_opinion = {
 				target = root
@@ -2284,7 +2285,7 @@ ep1_flavor.1200 = {
 				}
 			}
 		}
-		
+
 		stress_impact = {
 			diligent = massive_stress_impact_gain
 			gregarious = medium_stress_impact_gain
@@ -2305,7 +2306,7 @@ ep1_flavor.1200 = {
 # Joe
 
 ##################################################
-# 2000 - 2999	
+# 2000 - 2999
 ##################################################
 
 #########################
@@ -2565,7 +2566,7 @@ ep1_flavor.2000 = {
 		character = cp:councillor_marshal
 		animation = marshal
 	}
-	
+
 	trigger = {
 		has_ep1_dlc_trigger = yes
 		has_royal_court = yes
@@ -2594,7 +2595,7 @@ ep1_flavor.2000 = {
 				culture = { culture_has_pikemen_maa = yes }
 				number_maa_regiments_of_base_type = { type = heavy_infantry value > 0 }
 				number_maa_regiments_of_base_type = { type = pikemen value > 0 }
-				
+
 			}
 			OR = {
 				OR = {
@@ -2774,7 +2775,6 @@ ep1_flavor.2000 = {
 			trigger = {
 				scope:maa_type_1 = flag:cavalry
 				OR = {
-					# culture = culture:amronost
 					# culture = culture:french
 					culture = { has_cultural_tradition = tradition_chivalry }
 				}
@@ -2897,7 +2897,6 @@ ep1_flavor.2000 = {
 			trigger = {
 				scope:maa_type_2 = flag:cavalry
 				OR = {
-					# culture = culture:amronost
 					# culture = culture:french
 					culture = { has_cultural_tradition = tradition_chivalry }
 				}
@@ -3349,7 +3348,7 @@ ep1_flavor.2010 = {
 	lower_center_portrait = {
 		character = scope:councillor_2
 	}
-	
+
 	trigger = {
 		is_ai = no # Murder schemes are heavy for performance
 		has_ep1_dlc_trigger = yes
@@ -3457,7 +3456,7 @@ ep1_flavor.2010 = {
 		# find hostile scheme that does involve councillor as an agent
 		if = {
 			limit = {
-				any_targeting_scheme = { ep1_flavor_2010_councillor_scheme_trigger = yes } 
+				any_targeting_scheme = { ep1_flavor_2010_councillor_scheme_trigger = yes }
 			}
 			ordered_targeting_scheme = {
 				limit = { ep1_flavor_2010_councillor_scheme_trigger = yes }
@@ -3483,7 +3482,7 @@ ep1_flavor.2010 = {
 			}
 		}
 		# create hostile scheme via a random courtier
-		else = { 
+		else = {
 			random_courtier = {
 				limit = {
 					is_available_ai_adult = yes
@@ -3612,7 +3611,7 @@ ep1_flavor.2010 = {
 				ai_boldness = 1
 			}
 		}
-	}	
+	}
 
 	option = { # Councillor 1
 		name = {
@@ -3704,7 +3703,7 @@ ep1_flavor.2010 = {
 				add_prestige = medium_prestige_gain
 				change_current_court_grandeur = minor_court_grandeur_gain
 			}
-			40 = {	
+			40 = {
 				desc = ep1_flavor.2010.d.failure
 				compare_modifier = {
 					value = scope:duel_value
@@ -3918,7 +3917,7 @@ ep1_flavor.2020 = {
 		character = scope:knight_2
 		animation = marshal
 	}
-	
+
 	trigger = {
 		has_ep1_dlc_trigger = yes
 		has_royal_court = yes
@@ -4207,7 +4206,7 @@ ep1_flavor.2020 = {
 			}
 		}
 	}
-	
+
 	option = { # Side with neither
 		name = ep1_flavor.2020.c
 		duel = {
@@ -4619,7 +4618,7 @@ ep1_flavor.2040 = {
 		}
 	}
 
-	option = { 
+	option = {
 		name = ep1_flavor.2040.a
 		trigger = { exists = scope:my_artifact }
 		custom_tooltip = ep1_flavor.2040.tt_my
@@ -4660,7 +4659,7 @@ ep1_flavor.2040 = {
 		}
 	}
 
-	option = { 
+	option = {
 		name = ep1_flavor.2040.b
 		trigger = {
 			NOT = { exists = scope:my_artifact }
@@ -4685,7 +4684,7 @@ ep1_flavor.2040 = {
 		}
 	}
 
-	option = { 
+	option = {
 		name = ep1_flavor.2040.c
 		stress_impact = {
 			profligate = medium_stress_impact_gain
@@ -4814,7 +4813,7 @@ ep1_flavor.2070 = {
 						triggered_desc = { # Same faith same culture
 							trigger = {
 								scope:symposium_scholar.faith = scope:symposium_courtier.faith
-								scope:symposium_scholar.culture = scope:symposium_courtier.culture 
+								scope:symposium_scholar.culture = scope:symposium_courtier.culture
 
 							}
 							desc = ep1_flavor.2070.desc.theo_same_faith
@@ -4893,7 +4892,7 @@ ep1_flavor.2070 = {
 		character = scope:symposium_scholar
 		animation = schadenfreude
 	}
-	
+
 	trigger = {
 		has_ep1_dlc_trigger = yes
 		has_royal_court = yes
@@ -5035,7 +5034,7 @@ ep1_flavor.2070 = {
 					custom_tooltip = ep1_flavor.2070.c.tt
 					hidden_effect = {
 						random_list = {
-							2 = { 
+							2 = {
 								send_interface_toast = {
 									title = ep1_flavor.2070.c.success
 									left_icon = scope:symposium_scholar
@@ -5055,7 +5054,7 @@ ep1_flavor.2070 = {
 					}
 				}
 			}
-			6 = {	
+			6 = {
 				desc = ep1_flavor.2070.c.failure
 				compare_modifier = {
 					value = scope:duel_value
@@ -5187,7 +5186,7 @@ ep1_flavor.2060 = {
 		character = scope:victim_scope
 		outfit_tags = { beggar_rags }
 	}
-	
+
 	trigger = {
 		has_ep1_dlc_trigger = yes
 		has_royal_court = yes
@@ -5288,7 +5287,7 @@ ep1_flavor.2060 = {
 					killer = scope:grocer_scope
 				}
 			}
-			scope:grocer_scope = {	
+			scope:grocer_scope = {
 				add_secret = {
 					type = secret_murder
 					target = scope:victim_scope
@@ -5788,7 +5787,7 @@ ep1_flavor.2030 = {
 		character = scope:local_dispute_2
 		animation = disapproval
 	}
-	
+
 	trigger = {
 		has_ep1_dlc_trigger = yes
 		is_landed_or_landless_administrative = yes
@@ -6012,7 +6011,7 @@ ep1_flavor.2030 = {
 			left_icon = scope:local_dispute_1
 			add_courtier = scope:local_dispute_1
 		}
-		scope:local_dispute_1 = { 
+		scope:local_dispute_1 = {
 			add_opinion = {
 				target = root
 				modifier = grateful_opinion
@@ -6049,7 +6048,7 @@ ep1_flavor.2030 = {
 			left_icon = scope:local_dispute_2
 			add_courtier = scope:local_dispute_2
 		}
-		scope:local_dispute_2 = { 
+		scope:local_dispute_2 = {
 			add_opinion = {
 				target = root
 				modifier = grateful_opinion

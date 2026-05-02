@@ -153,41 +153,41 @@ councillor_spouse_diplomacy.1001 = {
 			limit = { exists = scope:close_kin }
 		send_interface_message = {
 				type = msg_spouse_task_good
-			title = councillor_spouse_diplomacy.1001.desc
-			desc = {
-				triggered_desc = {
-					trigger = {
-						scope:councillor = { diplomacy < average_skill_level }
+				title = councillor_spouse_diplomacy.1001.desc
+				desc = {
+					triggered_desc = {
+						trigger = {
+							scope:councillor = { diplomacy < average_skill_level }
+						}
+						desc = spouse_task_diplomacy_good_unskilled_notification_tooltip
 					}
-					desc = spouse_task_diplomacy_good_unskilled_notification_tooltip
-				}
-				triggered_desc = {
-					trigger = {
-						scope:councillor = { diplomacy >= average_skill_level }
+					triggered_desc = {
+						trigger = {
+							scope:councillor = { diplomacy >= average_skill_level }
+						}
+						desc = spouse_task_diplomacy_good_skilled_notification_tooltip
 					}
-					desc = spouse_task_diplomacy_good_skilled_notification_tooltip
 				}
-			}
 
-			left_icon = scope:close_kin
-			right_icon = scope:councillor
-			
-			scope:close_kin = {
-				add_opinion = {
-					target = root
-					modifier = respect_opinion
-					opinion = 20
-				}
-				hidden_effect = {
+				left_icon = scope:close_kin
+				right_icon = scope:councillor
+				
+				scope:close_kin = {
 					add_opinion = {
-						target = scope:councillor
+						target = root
 						modifier = respect_opinion
 						opinion = 20
+					}
+					hidden_effect = {
+						add_opinion = {
+							target = scope:councillor
+							modifier = respect_opinion
+							opinion = 20
+						}
 					}
 				}
 			}
 		}
-	}
 	}
 }
 
@@ -1762,18 +1762,17 @@ scripted_trigger councillor_spouse_diplomacy_2004_title_trigger = {
 			}
 		}
 	}
-	any_claimant = { councillor_spouse_diplomacy_2004_claimant_trigger = yes }
+	any_claimant = {
+		councillor_spouse_diplomacy_2004_claimant_trigger = yes
+	}
 }
 
 scripted_trigger councillor_spouse_diplomacy_2004_realm_trigger = {
-	holder = { 
+	holder = {
 		highest_held_title_tier > tier_county
-		is_wastelands = no #LotR
 	}
-	any_in_de_facto_hierarchy = { councillor_spouse_diplomacy_2004_title_trigger = yes }
-	trigger_if = {
-		limit = { holder = { is_tributary = yes } }
-		NOT = { holder.suzerain = root.top_liege }
+	any_in_de_facto_hierarchy = {
+		councillor_spouse_diplomacy_2004_title_trigger = yes
 	}
 }
 
@@ -1800,7 +1799,9 @@ councillor_spouse_diplomacy.2004 = {
 		}
 		spouse_diplomacy_tier_2_trigger = yes
 		NOT = { has_character_flag = had_event_councillor_spouse_diplomacy_2004 }
-		any_neighboring_top_liege_realm = { councillor_spouse_diplomacy_2004_realm_trigger = yes }
+		any_neighboring_top_liege_realm = {
+			councillor_spouse_diplomacy_2004_realm_trigger = yes
+		}
 	}
 
 	weight_multiplier = {

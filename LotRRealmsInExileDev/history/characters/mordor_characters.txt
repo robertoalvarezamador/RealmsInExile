@@ -124,8 +124,8 @@ lieutenant_gothmog = {
 
 	dynasty = dynasty_lieutenantofmorgul
 	religion = lidless_eye
-	culture = mordorrim # Of those called Black Numenorean, in truth but a Evil gondorian
-	# dna = # to be made
+	culture = mordorrim # Of those called Black Numenorean, in truth but a renegade gondorian
+	dna = gothmog_dna
 
 	sexuality = asexual
 
@@ -154,6 +154,19 @@ lieutenant_gothmog = {
 		birth = yes
 	}
 
+	7030.1.1 = {
+		effect = {
+			if = {
+				limit = {
+					has_dlc_feature = roads_to_power  # If you don't have this, he's just a courtier
+				}
+				start_tributary = {
+					contract_group = tributary_ranger
+					suzerain = character:lineofsauron
+				}
+			}
+		}
+	}
 	7052.3.15 = {
 		death = { death_reason = death_battle }	#Battle of the Pelennor Fields
 	}
@@ -3553,8 +3566,6 @@ linefilukh8 = {
     sexuality = heterosexual
 
     trait = lustful
-    trait = temperate
-    trait = lazy
 
     diplomacy = 2
     martial = 2
@@ -3565,8 +3576,17 @@ linefilukh8 = {
 
     trait = education_intrigue_4
 
+	trait = curious
+
+	disallow_random_traits = yes
+
     5372.2.5 = {
         birth = yes
+    }
+
+	5388.2.5 = {
+        trait = temperate
+    	trait = lazy
     }
 
     5439.8.12 = {

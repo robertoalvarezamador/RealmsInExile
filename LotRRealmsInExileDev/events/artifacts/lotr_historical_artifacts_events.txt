@@ -4,7 +4,7 @@ namespace = lotr_historical_artifacts
 # Generation of historical artifacts #
 
 #Historical artifacts generator at game start
-lotr_historical_artifacts.0001 = {
+lotr_historical_artifacts.0001 = { # Moved to scripted effect
 	scope = none
 	hidden = yes
 
@@ -833,24 +833,15 @@ lotr_historical_artifacts.0001 = {
 
 		if = {
 			limit = {
-				current_date < 5978.1.1 #Minas Ithil is taken
+				current_date < 6035.1.1 #Minas Ithil is taken
 				title:e_gondor.holder ?= { is_human = yes }
 			}
 			title:e_gondor.holder = {
 				create_artifact_palantir_minasithil_effect = { OWNER = this }
 			}
 		}
-		else_if = {
-			limit = {
-				current_date < 6034.1.1 #Sauron returns to Mordor
-				title:k_morgul.holder ?= { is_nazgul = yes }
-			}
-			title:k_morgul.holder = {
-				create_artifact_palantir_minasithil_effect = { OWNER = this }
-			}
-		}
 		else = {
-			character:lineofsauron = {
+			title:e_mordor.holder ?= {
 				create_artifact_palantir_minasithil_effect = { OWNER = this }
 			}
 		}
@@ -927,7 +918,7 @@ lotr_historical_artifacts.0001 = {
 
 		if = {
 			limit = { title:k_belfalas.holder ?= { is_human = yes } }
-			title:k_belfalas.holder = { # The Prince of Dol Amroth receives Mithrellas' Talisman
+			title:k_belfalas.holder = { # The Prince of Dol Amroth receives his artifacts
 				if = {
 					limit = { current_date > 6100.1.1 }
 					create_artifact_mithrellas_talisman_effect = { OWNER = this }
@@ -935,6 +926,10 @@ lotr_historical_artifacts.0001 = {
 				if = {
 					limit = { current_date > 6110.1.1 }
 					create_artifact_lindalf_effect = { OWNER = this }
+				}
+				if = {
+					limit = { current_date > 6110.1.1 }
+					create_artifact_swan_circlet_effect = { OWNER = this }
 				}
 			}
 		}
@@ -1389,8 +1384,8 @@ lotr_historical_artifacts.0001 = {
 
 		if = {
 			limit = {
-				current_date > 6785.1.1
-				current_date < 6977.1.1
+				current_date >= 6785.1.1
+				current_date <= 6977.1.1
 			}
 			dynasty:dynasty_aivadiuria.dynast ?= { # Ruler of Dale receives Black Arrow
 				create_artifact_black_arrow_effect = { OWNER = this }
@@ -1401,7 +1396,7 @@ lotr_historical_artifacts.0001 = {
 				current_date > 6965.1.1
 				character:lineofdale46 = { is_alive = yes }
 			}
-			character:lineofdale46 = { # Bard receives Bard's Bow
+			character:lineofdale46 ?= { # Bard receives Bard's Bow
 				create_artifact_bard_bow_effect = { OWNER = this }
 			}
 		}
@@ -1410,7 +1405,7 @@ lotr_historical_artifacts.0001 = {
 				current_date > 6977.1.1
 				title:k_dale.holder ?= { is_human = yes }
 			}
-			title:k_dale.holder = { # Ruler of Dale receives Bard's Bow
+			title:k_dale.holder ?= { # Ruler of Dale receives Bard's Bow
 				create_artifact_bard_bow_effect = { OWNER = this }
 			}
 		}
@@ -1421,7 +1416,7 @@ lotr_historical_artifacts.0001 = {
 				current_date > 6950.1.1
 				title:k_upper_khand.holder ?= { is_human = yes }
 			}
-			title:k_upper_khand.holder = { # Ruler of Upper Khand receives Throne of the Ôvatha
+			title:k_upper_khand.holder ?= { # Ruler of Upper Khand receives Throne of the Ôvatha
 				create_artifact_throne_ovatha_effect = { OWNER = this }
 			}
 		}
@@ -1430,7 +1425,7 @@ lotr_historical_artifacts.0001 = {
 				current_date > 6799.8.29
 				title:e_golden_realm_rhun.holder ?= { is_human = yes }
 			}
-			title:e_golden_realm_rhun.holder = { # The emperor of Medloshukain receives the Crown of Bountig
+			title:e_golden_realm_rhun.holder ?= { # The emperor of Medloshukain receives the Crown of Bountig
 				create_artifact_crown_bountig_effect = { OWNER = this }
 			}
 		}
@@ -1465,7 +1460,7 @@ lotr_historical_artifacts.0001 = {
 			limit = {
 				title:d_inzilloni.holder ?= { is_human = yes }
 			}
-			title:d_inzilloni.holder = {
+			title:d_inzilloni.holder ?= {
 				create_artifact_the_grand_concordant_effect = { OWNER = this }
 			}
 		}
@@ -1473,7 +1468,7 @@ lotr_historical_artifacts.0001 = {
 			limit = {
 				title:d_azarideth.holder ?= { is_human = yes }
 			}
-			title:d_azarideth.holder = {
+			title:d_azarideth.holder ?= {
 				create_artifact_the_grand_concordant_effect = { OWNER = this }
 			}
 		}
@@ -1481,7 +1476,7 @@ lotr_historical_artifacts.0001 = {
 			limit = {
 				title:k_gimilthani.holder ?= { is_human = yes }
 			}
-			title:k_gimilthani.holder = {
+			title:k_gimilthani.holder ?= {
 				create_artifact_the_grand_concordant_effect = { OWNER = this }
 			}
 		}
@@ -1489,7 +1484,7 @@ lotr_historical_artifacts.0001 = {
 			limit = {
 				title:d_alsarias.holder ?= { is_human = yes }
 			}
-			title:d_alsarias.holder = {
+			title:d_alsarias.holder ?= {
 				create_artifact_the_grand_concordant_effect = { OWNER = this }
 			}
 		}
@@ -1505,7 +1500,7 @@ lotr_historical_artifacts.0001 = {
 			limit = {
 				title:k_pel.holder ?= { is_human = yes }
 			}
-			title:k_pel.holder = {
+			title:k_pel.holder ?= {
 				create_artifact_the_grand_concordant_effect = { OWNER = this }
 			}
 		}
@@ -1513,7 +1508,7 @@ lotr_historical_artifacts.0001 = {
 			limit = {
 				title:d_gimileth.holder ?= { is_human = yes }
 			}
-			title:d_gimileth.holder = {
+			title:d_gimileth.holder ?= {
 				create_artifact_the_grand_concordant_effect = { OWNER = this }
 			}
 		}
@@ -1522,7 +1517,7 @@ lotr_historical_artifacts.0001 = {
 			limit = {
 				title:c_barzain.holder ?= { is_human = yes }
 			}
-			title:c_barzain.holder = {
+			title:c_barzain.holder ?= {
 				create_artifact_tarat_balazayn_effect = { OWNER = this }
 			}
 		}
@@ -1531,7 +1526,7 @@ lotr_historical_artifacts.0001 = {
 			limit = {
 				title:c_tul_harar.holder ?= { is_human = yes }
 			}
-			title:c_tul_harar.holder = {
+			title:c_tul_harar.holder ?= {
 				create_artifact_ring_maubezin_effect = { OWNER = this }
 			}
 		}
@@ -1540,7 +1535,7 @@ lotr_historical_artifacts.0001 = {
 				title:c_firad.holder ?= { culture = culture:bulgan }
 				current_date > 6700.1.1
 			}
-			title:c_firad.holder = {
+			title:c_firad.holder ?= {
 				create_artifact_sikentr_bone_effect = { OWNER = this }
 			}
 		}
@@ -1552,7 +1547,7 @@ lotr_historical_artifacts.0001 = {
 				current_date < 5983.5.1
 				title:c_pelepelplu.holder ?= { is_human = yes }
 			}
-			title:c_pelepelplu.holder = {
+			title:c_pelepelplu.holder ?= {
 				create_artifact_sword_of_khy_effect = { OWNER = this }
 			}
 		}
@@ -1567,7 +1562,7 @@ lotr_historical_artifacts.0001 = {
 				}
 				title:k_sammar.holder ?= { is_human = yes }
 			}
-			title:k_sammar.holder = {
+			title:k_sammar.holder ?= {
 				create_artifact_khjana_seat_effect = { OWNER = this }
 			}
 		}
@@ -1578,7 +1573,7 @@ lotr_historical_artifacts.0001 = {
 			limit = {
 				current_date > 6752.06.08
 			}
-			title:c_thaamutasenga.holder = {
+			title:c_thaamutasenga.holder ?= {
 				create_artifact_codyan_spyglass_effect = { OWNER = this }
 			}
 		}
@@ -1586,7 +1581,7 @@ lotr_historical_artifacts.0001 = {
 			limit = {
 				title:c_ambason.holder ?= { culture = culture:ambason }
 			}
-			title:c_ambason.holder = { # Ambason get Amba's Bow
+			title:c_ambason.holder ?= { # Ambason get Amba's Bow
 				create_artifact_amba_bow_effect = { OWNER = this }
 			}
 		}
@@ -1594,7 +1589,7 @@ lotr_historical_artifacts.0001 = {
 			limit = {
 				current_date > 3044.1.1
 			}
-			title:k_hathor.holder = { # Hathor gets the rune stone
+			title:k_hathor.holder ?= { # Hathor gets the rune stone
 				create_artifact_eriador_rune_stone_effect = { OWNER = this }
 			}
 		}

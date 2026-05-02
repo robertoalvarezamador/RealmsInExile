@@ -280,6 +280,7 @@ struggle_thani_hazad_unification = {
 		hidden_effect = {
 			confederation = {
 				every_confederation_member = {
+					limit = { this != root }
 					add_to_list = confederation_vassals
 					every_tributary = {
 						limit = {
@@ -334,9 +335,6 @@ struggle_thani_hazad_unification = {
 			}
 			every_in_list = {
 				list = confederation_vassals
-				limit = {
-					this != root
-				}
 				change_liege = {
 					liege = root
 					change = scope:change

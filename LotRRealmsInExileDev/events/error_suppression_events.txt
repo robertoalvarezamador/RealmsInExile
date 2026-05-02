@@ -6,14 +6,14 @@ namespace = error_suppression
 error_suppression.0001 = {
 	hidden = yes
 	orphan = yes
-	
+
 	trigger = {
 		is_married = yes
 	}
-	
+
 	option = {
 		name = OK_BUTTON
-		
+
 		add_character_modifier = {
 			modifier = matilda_of_canossa_modifier
 		}
@@ -27,7 +27,7 @@ error_suppression.0001 = {
 			modifier = guiscard_modifier
 		}
 
-		
+
 		# "Variable 'has_scripted_appearance' is used but is never set"
 		# It's used in history, but we read the history after we check for these unused variable errors.
 		add_character_flag = easteregg
@@ -37,7 +37,7 @@ error_suppression.0001 = {
 		add_character_flag = no_headgear
 		add_character_flag = no_drunkard_visual
 		add_character_flag = lady_in_shadows
-		
+
 		if = { limit = {
 			# "Variable 'has_scripted_appearance' is set but is never used"
 			# In no-graphics we never read the portrait script that uses these flags, so then the above fix causes issues.
@@ -58,6 +58,18 @@ error_suppression.0001 = {
 			}
 			exists = var:reichskrone
 			exists = var:pope_hat
+			exists = var:debug_test_story_enemy
+			exists = var:debug_test_story_liege
+			exists = var:debug_test_story_counter
+			exists = var:debug_test_story_test_title
+			exists = var:debug_test_story_test_artifact
+			exists = var:debug_test_story_courtiers
+			exists = var:debug_test_story_title_list
+			exists = var:debug_test_story_artifact_list
+			exists = var:stewardship_duty_special_vassal_1
+			exists = var:stewardship_duty_special_vassal_2
+			exists = var:gok_final_date
+
 			has_variable = show_historical_gui
 			has_variable = nerge_activity
 
@@ -116,7 +128,6 @@ error_suppression.0001 = {
 			scope:poem_tune = flag:crows_cry_at_night
 			scope:poem_tune = flag:phoenix_perched_on_the_parasol_tree
 			scope:poem_tune = flag:imperial_avenue_procession
-			scope:poem_tune = flag:rain_hits_a_bell
 			scope:poem_tune = flag:divination_song
 			scope:poem_tune = flag:attached_to_her_skirt
 			scope:poem_tune = flag:partridge_sky
@@ -138,13 +149,13 @@ error_suppression.0001 = {
 error_suppression.0002 = {
 	hidden = yes
 	orphan = yes
-	
+
 	trigger = {
 		any_character_artifact = {
-			exists = var:last_person_to_steal 
+			exists = var:last_person_to_steal
 		}
 	}
-	
+
 	option = {
 		name = OK_BUTTON
 	}
@@ -152,17 +163,17 @@ error_suppression.0002 = {
 # Memory events to make sure they appear in the right order chronologically
 error_suppression.0003 = {
 	hidden = yes
-	
+
 	immediate = {
 		create_character_memory = {
 			type = imprisoned_other
-			
+
 			participants = {
 				imprisoned = scope:prisoner_memory
 			}
 		}
 	}
-	
+
 	option = {
 		name = OK_BUTTON
 	}
@@ -172,7 +183,7 @@ error_suppression.0003 = {
 error_suppression.0004 = {
 	hidden = yes
 	orphan = yes
-	
+
 	trigger = {
 		# var:dummy ?= flag:kumari_kandam
 		# var:dummy ?= flag:prester_john_kingdom
@@ -187,12 +198,25 @@ error_suppression.0004 = {
 		# var:dummy ?= flag:mahishmati
 		# var:dummy ?= flag:albion
 	}
-	
+
 	option = {
 		name = OK_BUTTON
 		set_variable = {
 			name = dummy
 			value = 1
 		}
+	}
+}
+
+# misc vars
+error_suppression.0005 = {
+	hidden = yes
+	orphan = yes
+	immediate = {
+		set_variable = enable_raiding_without_restrictions
+		set_variable = can_not_marry
+		set_variable = block_death_event
+		set_variable = can_be_councillor_override
+		set_variable = artifact_prevent_transfer
 	}
 }

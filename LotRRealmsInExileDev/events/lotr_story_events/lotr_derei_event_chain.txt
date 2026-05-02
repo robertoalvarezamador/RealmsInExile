@@ -33,6 +33,7 @@ derei.1000 = { # Derei sets off to ask for advice
 
     option = {
         name = derei.1000.a
+        set_variable = cannot_cancel_travel
         start_travel_plan = {
             destination = title:c_ainglad.title_province
             players_use_planner = no
@@ -58,7 +59,8 @@ derei.1001 = { # Terilaen gives Derei a riddle
         animation = happy_teacher
     }
     immediate = { 
-        title:k_drel.holder = { save_scope_as = terilaen } 
+        title:k_drel.holder = { save_scope_as = terilaen }
+        remove_variable = cannot_cancel_travel
     }
 
     option = {
@@ -97,6 +99,7 @@ derei.1002 = { # Derei meets Phorakon
         add_character_flag = met_phorakon
         character:lineofelros22 = { save_scope_as = zimrathon }
         character:lineofprinceimrazor1 = { save_scope_as = imrazorI }
+        remove_variable = cannot_cancel_travel
     }
 
     option = { # Friendly
@@ -295,6 +298,7 @@ derei.1004 = { # Derei meets Imrazor
     immediate = {
         title:d_alsarias.holder = { save_scope_as = imrazor }
         add_character_flag = met_imrazor
+        remove_variable = cannot_cancel_travel
     }
 
     option = { # Friendly
@@ -575,13 +579,61 @@ derei.1007 = { # Derei meets Daroc
     immediate = {
         title:d_holzoreth.holder = { save_scope_as = daroc }
         add_character_flag = met_daroc
+        remove_variable = cannot_cancel_travel
     }
 
     option = { # Try to get on his softer side
+        trigger = { is_ai = no }
         name = derei.1007.a
         duel = {
             skill = diplomacy
             target = scope:daroc
+
+            20 = {
+                compare_modifier = {
+                    value = scope:duel_value
+                    multiplier = 2
+                }
+                send_interface_toast = {
+                    title = derei.1007.a.success
+                    left_icon = root
+                    right_icon = scope:daroc
+                    set_relation_friend = scope:daroc
+                    add_martial_lifestyle_xp = 250
+                }
+                hidden_effect = {
+                    scope:daroc = {
+                        send_interface_toast = {
+                            title = derei.1002.a.toast
+                            left_icon = character:lineofgimilethtwo107
+                            show_as_tooltip = {
+                                set_relation_friend = character:lineofgimilethtwo107
+                            }
+                        }
+                    }
+                }
+            }
+            20 = {
+                compare_modifier = {
+                    value = scope:duel_value
+                    multiplier = 1
+                }
+                send_interface_toast = {
+                    title = derei.1007.a.failure
+                    left_icon = root
+                    right_icon = scope:daroc
+                    add_stress = minor_stress_gain
+                    add_prestige = minor_prestige_loss
+                }
+            }
+        }
+    }
+    option = { # Try to get on his softer side
+        trigger = { is_ai = yes }
+        name = derei.1007.a
+        duel = {
+            skill = diplomacy
+            value = 10
 
             20 = {
                 compare_modifier = {
@@ -720,6 +772,7 @@ derei.1009 = { # Derei goes to Mispir
 	    remove_character_flag = met_imrazor
 	    remove_character_flag = met_daroc
         remove_character_flag = derei_riddle
+        remove_variable = cannot_cancel_travel
 	}
     
     option = { # I learned much
@@ -1055,6 +1108,7 @@ derei.1015 = { # Visiting the vassals
             is_available_adult = yes
             is_at_war = no
         }
+        set_variable = cannot_cancel_travel
         start_travel_plan = {
             destination = title:b_kharadukal.title_province
             destination = title:c_gulurath.title_province
@@ -1129,6 +1183,7 @@ derei.1017 = { # Moreno
     }
     immediate = {
         title:c_gulurath.holder = { save_scope_as = moreno }
+        remove_variable = cannot_cancel_travel
     }
     option = { # Don't escalate
         name = derei.1017.a
@@ -1253,6 +1308,7 @@ derei.1018 = { # Derei has plans!
             }
         }
         custom_tooltip = derei.1018.tt
+        set_variable = cannot_cancel_travel
         start_travel_plan = {
             destination = title:c_ainglad.title_province
             players_use_planner = no
@@ -1301,6 +1357,7 @@ derei.1019 = { # Will he travel now?
             is_available_adult = yes
         }
         name = derei.1019.a
+        set_variable = cannot_cancel_travel
         start_travel_plan = {
             destination = title:c_ainglad.title_province
             players_use_planner = no
@@ -1331,7 +1388,10 @@ derei.1020 = { # Second visit to Terilaen
         character = character:lineofmeglasul3
         animation = interested_left
     }
-    immediate = { title:k_drel.holder = { save_scope_as = terilaen } }
+    immediate = { 
+        title:k_drel.holder = { save_scope_as = terilaen }
+        remove_variable = cannot_cancel_travel 
+    }
     option = {
         name = derei.1020.a
         custom_tooltip = derei.1020.tt
@@ -1599,12 +1659,8 @@ derei.1022 = { # Send the letter
         custom_tooltip = {
 			text = refunded_decision_cost
 		}
-        add_prestige = 500
-        add_piety = 1000
-        hidden_effect = {
-            add_prestige_experience = -500
-            add_piety_experience = -1000
-        }
+        add_prestige_no_experience = 500
+        add_piety_no_experience = 1000
         ai_chance = {
             base = 100
             modifier = {

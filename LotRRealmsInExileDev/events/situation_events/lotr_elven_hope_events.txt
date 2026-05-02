@@ -483,7 +483,10 @@ elven_hope.0020 = { # Check phase and reduce dev at random
 						}
 						scope:mithlondholder = {
 							if = { 
-								limit = { is_elf = yes } 
+								limit = { 
+									is_elf = yes 
+									capital_province = { geographical_region = middleearth_west_beleriand }
+								} 
 								add_elven_hope_effect = { VALUE = miniscule_elven_hope_loss HOPE_EFFECT = effect_elven_hope_elves_sailed_west }
 							}
 						}

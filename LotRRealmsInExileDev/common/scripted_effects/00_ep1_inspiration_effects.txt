@@ -2856,7 +2856,7 @@ inspiration_adventure_create_artifact_effect = {
 									game_start_date > 6020
 									NOT = {
 										any_artifact = {
-											has_variable = stewards_rod
+											has_variable = steward_rod
 										}
 									}
 									scope:location ?= {
@@ -2921,6 +2921,33 @@ inspiration_adventure_create_artifact_effect = {
 									}
 								}
 								create_artifact_swan_shield_effect = { OWNER = root }
+							}
+							10 = { # Circlet of Dol Amroth
+								modifier = {
+									OR = {
+										scope:adventurer.adventure_inspiration_average_skill_value >= high_inspiration_skill
+										AND = {
+											exists = scope:inspiration_owner.var:artifact_quality
+											scope:inspiration_owner.var:artifact_quality > high_adventurer_epic_quality_level #Cumulative vent choices
+										}
+									}
+									add = 5
+								}
+								trigger = {
+									game_start_date > 6120
+									NOT = {
+										any_artifact = {
+											has_variable = swan_circlet
+										}
+									}
+									scope:location ?= {
+										OR = {
+											geographical_region = middleearth_west_gondor_centralfiefdoms
+											geographical_region = middleearth_west_gondor_easternfiefdoms
+										}
+									}
+								}
+								create_artifact_swan_circlet_effect = { OWNER = root }
 							}
 							10 = { #Mace of Anárion
 								modifier = {
@@ -6211,7 +6238,10 @@ inspiration_adventure_create_artifact_effect = {
 				}
 			}
 			if = {
-				limit = { exists = scope:epic }
+				limit = {
+					exists = scope:epic
+					NOT = { exists = scope:task_contract_taker }
+				}
 				scope:epic = {
 					add_artifact_history = {
 						location = root.capital_province
@@ -6222,7 +6252,10 @@ inspiration_adventure_create_artifact_effect = {
 				}
 			}
 			else_if = {
-				limit = { exists = scope:newly_created_artifact }
+				limit = {
+					exists = scope:newly_created_artifact
+					NOT = { exists = scope:task_contract_taker }
+				}
 				scope:newly_created_artifact = {
 					add_artifact_history = {
 						location = root.capital_province

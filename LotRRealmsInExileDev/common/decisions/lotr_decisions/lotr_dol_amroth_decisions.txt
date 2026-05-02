@@ -36,6 +36,7 @@ decision_amrothian_reserves = {
 		culture = {
 			has_cultural_pillar = heritage_dunedain
 		}
+		faith_is_good = yes
 		is_landed = yes
 		OR = {
 			has_title = title:k_belfalas
@@ -81,7 +82,7 @@ decision_amrothian_reserves = {
 	}
 	
 	cost = {
-		gold = 300 
+		gold = 150 
 	}
 	
 	effect = {
@@ -148,6 +149,7 @@ decision_dol_amroth_edhellond = {
 		culture = {
 			has_cultural_pillar = heritage_dunedain
 		}
+		faith_is_good = yes
 		is_landed = yes
 		OR = {
 			has_title = title:k_belfalas
@@ -183,7 +185,6 @@ decision_dol_amroth_edhellond = {
 	}
 	
 	cost = {
-		gold = 150
 		prestige = 250
 	}
 	
@@ -252,6 +253,7 @@ decision_dol_amroth_tolfalas = {
 		culture = {
 			has_cultural_pillar = heritage_dunedain
 		}
+		faith_is_good = yes
 		is_landed = yes
 		OR = {
 			AND = {
@@ -274,12 +276,15 @@ decision_dol_amroth_tolfalas = {
 			has_building_or_higher = castle_03
 		}
 		title:c_fortolfalas.title_province = {
-			has_building_or_higher = castle_03
+			has_building_or_higher = castle_02
 		}
-		title:d_tolfalas.holder = {				
-			opinion = {
-				target = root
-				value >= very_high_positive_opinion
+		trigger_if = {
+			limit = { title:d_tolfalas.holder != root }
+			title:d_tolfalas.holder = {				
+				opinion = {
+					target = root
+					value >= very_high_positive_opinion
+				}
 			}
 		}
 		# province:355 = {
@@ -294,7 +299,8 @@ decision_dol_amroth_tolfalas = {
 	}
 	
 	cost = {
-		gold = 300
+		gold = 150
+		prestige = 150
 	}
 	
 	effect = {
@@ -357,6 +363,7 @@ decision_dol_amroth_tirith_aear = {
 		culture = {
 			has_cultural_pillar = heritage_dunedain
 		}
+		faith_is_good = yes
 		is_landed = yes
 		AND = {
 			has_title = title:k_belfalas
@@ -388,7 +395,7 @@ decision_dol_amroth_tirith_aear = {
 	}
 	
 	cost = {
-		gold = 1000
+		gold = 500
 	}
 	
 	effect = {
@@ -443,6 +450,7 @@ decision_dol_amroth_swan_guard = {
 		culture = {
 			has_cultural_pillar = heritage_dunedain
 		}
+		faith_is_good = yes
 		is_landed = yes
 		AND = {
 			has_title = title:k_belfalas
@@ -497,7 +505,7 @@ decision_dol_amroth_swan_guard = {
 	}
 	
 	cost = {
-		gold = 300
+		gold = 150
 		prestige = 500
 	}
 	
@@ -550,6 +558,7 @@ decision_dol_amroth_harondor = {
 		culture = {
 			has_cultural_pillar = heritage_dunedain
 		}
+		faith_is_good = yes
 		is_landed = yes
 		AND = {
 			has_title = title:k_belfalas
@@ -574,7 +583,7 @@ decision_dol_amroth_harondor = {
 		trigger_if = {
 			limit = {
 				title:d_harfalas.holder ?= { 
-					faith_is_good = yes 
+					faith_is_evil = no
 					OR = {
 						is_independent_ruler = yes 
 						liege = root
@@ -596,7 +605,10 @@ decision_dol_amroth_harondor = {
 			OR = {
 				completely_controls = title:d_harfalas
 				has_title = title:d_harfalas
-				top_liege = { completely_controls = title:d_harfalas }
+				custom_tooltip = { 
+					text = gondor_holds_harfalas
+					top_liege = { completely_controls = title:d_harfalas }
+				}
 			}
 		}
 	}
@@ -634,7 +646,7 @@ decision_dol_amroth_harondor = {
 			name = unavailable_unique_decisions
 			target = flag:decision_dol_amroth_harondor
 		}
-		add_character_flag = dol_amroth_ready_to_burn_umbar
+		#add_character_flag = dol_amroth_ready_to_burn_umbar
 		trigger_event = {
 			id = dol_amroth.0412
 			days = 1 
@@ -674,6 +686,7 @@ decision_dol_amroth_umbar = {
 		culture = {
 			has_cultural_pillar = heritage_dunedain
 		}
+		faith_is_good = yes
 		is_landed = yes
 		AND = {
 			has_title = title:k_belfalas
@@ -683,18 +696,23 @@ decision_dol_amroth_umbar = {
 			name = unavailable_unique_decisions
 			target = flag:decision_dol_amroth_harondor
 		}
-		has_character_flag = dol_amroth_ready_to_burn_umbar
+		#has_character_flag = dol_amroth_ready_to_burn_umbar
 	}
 	is_valid = {
 		custom_tooltip = {
 			text = decision_dol_amroth_umbar_liege
 			title:c_umbar.holder.top_liege != root.top_liege
 		}
+		NOT = { completely_controls = title:c_umbar }
 		completely_controls = title:k_belfalas
-		custom_tooltip = {
-			text = decision_dol_amroth_umbar_knights
-			number_of_knights >= 10
+		OR = {
+			completely_controls = title:c_mirlond
+			completely_controls = title:c_ramlond
 		}
+		# custom_tooltip = {
+			# text = decision_dol_amroth_umbar_knights
+			# number_of_knights >= 10
+		# }
 		custom_tooltip = {
 			text = decision_dol_amroth_umbar_maa
 			number_of_maa_regiments >= 7
@@ -710,7 +728,8 @@ decision_dol_amroth_umbar = {
 	cooldown = { years = 10 }
 	
 	cost = {
-		gold = 250
+		gold = 100
+		prestige = 200
 	}
 	
 	effect = {

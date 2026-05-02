@@ -744,7 +744,7 @@ pet_animal.0106 = {
 					NOT = {
 						any_owned_story = {
 							type = story_cycle_pet_cat
-							}
+						}
 					}
 					this != scope:spouse
 				}
@@ -755,7 +755,7 @@ pet_animal.0106 = {
 					NOT = {
 						any_owned_story = {
 							type = story_cycle_pet_cat
-							}
+						}
 					}
 					this != scope:spouse
 				}
@@ -769,7 +769,7 @@ pet_animal.0106 = {
 					NOT = {
 						any_owned_story = {
 							type = story_cycle_pet_cat
-							}
+						}
 					}
 					NOT = { is_in_list = can_get_cat }
 					this != scope:spouse
@@ -781,7 +781,7 @@ pet_animal.0106 = {
 					NOT = {
 						any_owned_story = {
 							type = story_cycle_pet_cat
-							}
+						}
 					}
 					NOT = { is_in_list = can_get_cat }
 					this != scope:spouse
@@ -796,7 +796,7 @@ pet_animal.0106 = {
 					NOT = {
 						any_owned_story = {
 							type = story_cycle_pet_cat
-							}
+						}
 					}
 					NOT = { is_in_list = can_get_cat }
 					this != scope:spouse
@@ -808,7 +808,7 @@ pet_animal.0106 = {
 					NOT = {
 						any_owned_story = {
 							type = story_cycle_pet_cat
-							}
+						}
 					}
 					NOT = { is_in_list = can_get_cat }
 					this != scope:spouse
@@ -822,7 +822,7 @@ pet_animal.0106 = {
 					NOT = {
 						any_owned_story = {
 							type = story_cycle_pet_cat
-							}
+						}
 					}
 					NOT = { is_in_list = can_get_cat }
 					this != scope:spouse
@@ -833,7 +833,7 @@ pet_animal.0106 = {
 					NOT = {
 						any_owned_story = {
 							type = story_cycle_pet_cat
-							}
+						}
 					}
 					NOT = { is_in_list = can_get_cat }
 					this != scope:spouse
@@ -3345,7 +3345,7 @@ pet_animal.1190 = {
 					NOT = {
 						any_owned_story = {
 							type = story_cycle_pet_cat
-							}
+						}
 					}
 				}
 			}
@@ -3355,7 +3355,7 @@ pet_animal.1190 = {
 					NOT = {
 						any_owned_story = {
 							type = story_cycle_pet_cat
-							}
+						}
 					}
 				}
 				add_to_list = can_get_dog
@@ -3368,7 +3368,7 @@ pet_animal.1190 = {
 					NOT = {
 						any_owned_story = {
 							type = story_cycle_pet_cat
-							}
+						}
 					}
 					NOT = { is_in_list = can_get_dog }
 				}
@@ -3379,7 +3379,7 @@ pet_animal.1190 = {
 					NOT = {
 						any_owned_story = {
 							type = story_cycle_pet_cat
-							}
+						}
 					}
 					NOT = { is_in_list = can_get_dog }
 				}
@@ -3393,7 +3393,7 @@ pet_animal.1190 = {
 					NOT = {
 						any_owned_story = {
 							type = story_cycle_pet_cat
-							}
+						}
 					}
 					NOT = { is_in_list = can_get_dog }
 				}
@@ -3404,7 +3404,7 @@ pet_animal.1190 = {
 					NOT = {
 						any_owned_story = {
 							type = story_cycle_pet_cat
-							}
+						}
 					}
 					NOT = { is_in_list = can_get_dog }
 				}
@@ -3417,7 +3417,7 @@ pet_animal.1190 = {
 					NOT = {
 						any_owned_story = {
 							type = story_cycle_pet_cat
-							}
+						}
 					}
 					NOT = { is_in_list = can_get_dog }
 				}
@@ -3427,7 +3427,7 @@ pet_animal.1190 = {
 					NOT = {
 						any_owned_story = {
 							type = story_cycle_pet_cat
-							}
+						}
 					}
 					NOT = { is_in_list = can_get_dog }
 				}
@@ -3621,7 +3621,7 @@ pet_animal.1192 = {
 				scope:receiver= {
 					any_owned_story = {
 						type = story_cycle_pet_dog
-						}
+					}
 				}
 			}
 			save_scope_value_as = {
@@ -4639,6 +4639,13 @@ pet_animal.3001 = {
 			set_variable = {
 				name = story_cycle_eagle_name
 				value = flag:custom
+			}
+		}
+		random_owned_story = {
+			limit = { story_type = story_cycle_pet_eagle }
+			set_variable = {
+				name = story_cycle_eagle_name
+				value = story_owner.var:story_cycle_eagle_name
 			}
 		}
 	}
@@ -6835,11 +6842,8 @@ pet_animal.3080 = { # Your eagle brings you a little gift
 	}
 
 	trigger = {
-		NOT = {
-			any_artifact = { # Don't want to give this event to someone who's already stacked on artifacts
-				artifact_owner = root
-				count >= 3
-			}
+		any_character_artifact = { # Don't want to give this event to someone who's already stacked on artifacts
+			count < 3
 		}
 	}
 

@@ -26,7 +26,6 @@ purge_of_ray.0120 = {
 
 	immediate = {
 		play_music_cue = mx_cue_war_declared
-
 		title:k_ray.holder = {
 			save_scope_as = mardat
 		}
@@ -57,8 +56,6 @@ purge_of_ray.0120 = {
 				}
 			}
 		}
-
-
 		ai_chance = {
 			base = 100
 			ai_value_modifier = {
@@ -537,7 +534,7 @@ purge_of_ray.1000 = {
 	immediate = {
 		random_vassal = {
 			limit = {
-				NOT = {
+				NOR = {
 					faith = faith:faith_haruze
 					has_character_flag = purge_safe_haven
 				}
@@ -1067,7 +1064,7 @@ purge_of_ray.1015 = {
 
 	trigger = {
 		any_vassal = {
-			NOT = {
+			NOR = {
 				faith = faith:faith_haruze
 				has_character_flag = purge_safe_haven
 			}
@@ -1448,6 +1445,7 @@ purge_of_ray.1018 = {
 
 	trigger = {
 		any_vassal = {
+			highest_held_title_tier = tier_county
 			NOR = {
 				faith = faith:faith_haruze
 				has_character_flag = purge_safe_haven

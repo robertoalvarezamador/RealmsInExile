@@ -781,6 +781,25 @@ lotr_intro_events.0013 = { # Introduction to Alilêl, the Solitary Blade
 	}
 }
 
+lotr_intro_events.0014 = { # Introduction to Amroth of Lorien
+	content_source = realms_dlc
+	type = character_event	
+	title = lotr_intro_events.0014.t
+	desc = lotr_intro_events.0014.desc
+	theme = elven
+
+	override_background = {
+		reference = lorien_day
+	}
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+	option = { 
+		name = lotr_intro_events.0014.a
+	}
+}
+
 ############################
 ###	   				     ###
 ### Dwarven Intro Events ###
@@ -1640,7 +1659,7 @@ lotr_intro_events.4011 = { # Introduction to Ulzog of Mablad-dum in RoA
 	desc = lotr_intro_events.4011.desc
 	theme = learning_scholarship_focus
 	override_background = {
-		reference = throne_room_evil 
+		reference = throne_room_orc 
 	}
 	left_portrait = {
 		character = root
@@ -2142,6 +2161,28 @@ lotr_intro_events.5508 = { # Introduction to Sauron - Long Winter
 	}
 }
 
+lotr_intro_events.5509 = { # Introduction to Khorahil - Rise of Angmar
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.5509.t
+	desc = lotr_intro_events.5509.desc
+	theme = intrigue_intimidation_focus
+	override_background = {
+		reference = throne_room_evil
+	}
+	left_portrait = {
+		character = root
+		animation = menacing
+	}
+	
+	immediate = {
+		play_music_cue = lotr_cue_nazgul
+	}
+	
+	option = {
+		name = lotr_intro_events.5509.a
+	}
+}
 ##########################
 ###	   				   ###
 ### Human Intro Events ###
@@ -2883,7 +2924,7 @@ lotr_intro_events.6230 = { # Introduction to Steward Beren
 	}
 	left_portrait = {
 		character = root
-		animation = personality_cynical
+		animation = personality_bold
 	}
 
 	option = {
@@ -2891,6 +2932,26 @@ lotr_intro_events.6230 = { # Introduction to Steward Beren
 		custom_tooltip = lotr_intro_events.6230.a.tt
 	}
 }
+
+lotr_intro_events.6231 = { # Introduction to Romendacil II 
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.6231.t
+	desc = lotr_intro_events.6231.desc
+	theme = gondor
+	override_background = {
+		reference = minas_tirith
+	}
+	left_portrait = {
+		character = root
+		animation = personality_cynical
+	}
+
+	option = {
+		name = lotr_intro_events.6231.a
+	}
+}
+
 
 ### Rohan ###
 
@@ -3486,8 +3547,8 @@ lotr_intro_events.6802 = { # Introduction to Nîlûhîn II
 	option = { # The Eighth Entail Stands
 		name = lotr_intro_events.6802.a
 		trigger_event = {
-			id = bellakar.0101
-			years = 3
+			id = bellakar_story.0101
+			days = 10
 		}
 	}
 }
@@ -4423,14 +4484,33 @@ lotr_intro_events.7506 = { # Introduction to Seregul
 
 	option = {
 		name = lotr_intro_events.7506.a
-		# trigger_event = {
-		# 	id = lotr_seregul_events.9999
-		#    days = 30 
-		# }
-		# trigger_event = {
-		# 	id = lotr_seregul_events.0301
-		#    days = { 300 400 }
-		# }
+		hidden_effect = { 
+			title:d_kurdurasi.holder = {
+				add_truce_both_ways = {
+					character = character:lineofbandit1
+					years = 10
+					name = TRUCE_TRADE_DEAL
+				}
+			}
+			add_legitimacy = -5000
+			add_prestige_level = -1
+		}
+		trigger_event = { # Choose a focus
+			id = seregul.9999
+			days = 3
+		}
+		trigger_event = { # Deal with your wife's lover
+			id = seregul.0001
+			days = 7
+		}
+		trigger_event = { # The Stormhost letter
+			id = seregul.0300
+		   days = { 1000 1200 }
+		}
+		trigger_event = { # Pél might revolt
+			id = seregul.0251
+			years = 5
+		}
 	}
 }
 
@@ -4713,6 +4793,107 @@ lotr_intro_events.7517 = { #Introduction to Vatrad Harruaban/Vladimir Harkonnen,
 		add_pressed_claim = title:d_darsalan
 		add_pressed_claim = title:d_koanoz
 		add_pressed_claim = title:d_zhar_daniz
+	}
+}
+
+lotr_intro_events.7518 = { # Introduction to Azulzir's Travels Laamp
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.7518.t
+	desc = lotr_intro_events.7518.desc
+	theme = travel_learning
+	override_background = { reference = docks_adunai }
+	left_portrait = {
+		character = root
+		animation = happy_teacher
+	}
+
+	trigger = {
+		has_dlc_feature = landless_playable # Don't trigger if not acutally a laamp
+	}
+
+	immediate = {	
+		hidden_effect = {
+			trigger_event = { id = lotr_thani_hazad.4003 }
+		}
+		add_character_modifier = {	#Makes first trips possible
+			modifier = azulzir_prepared_travel
+			years = 5
+		}					
+		add_gold = 750 # inhereted Fortune from father
+	}
+
+
+	option = {# I hope to see the utter south, with all its trade and vibrancy, and return to share what I have discovered!
+		name = lotr_intro_events.7518.a
+		custom_tooltip = lotr_intro_events.7518.a.tt
+		add_realm_law_skip_effects = camp_purpose_explorers
+		domicile ?= { change_provisions = medium_provisions_gain }
+		domicile = { 		
+			add_domicile_building = supply_tent_01			
+			add_domicile_building = supply_tent_sutler			
+		}
+		add_prestige = minor_prestige_gain		
+        start_travel_plan = { #Travel to the caravan
+            destination = title:c_arpel.title_province
+            on_arrival_event = lotr_thani_hazad.4010
+            return_trip = no
+            players_use_planner = no
+			travel_with_domicile = yes
+            on_arrival_destinations = all
+        }			
+		ai_chance = { base = 50 } #Sometimes he will head mag and khy!
+	}
+
+	option = {# I hope to see the all the lands of the adunai, and see what has become of the legacy of our forefathers!
+		name = lotr_intro_events.7518.b
+		custom_tooltip = lotr_intro_events.7518.b.tt
+		domicile ?= { change_provisions = medium_provisions_gain }
+		add_realm_law_skip_effects = camp_purpose_explorers
+		domicile = { 
+			add_domicile_building = camp_fire_01			
+			add_domicile_building = camp_fire_local_hangers_on				
+		}	
+        add_prestige = minor_prestige_gain
+        start_travel_plan = { #Travel to the caravan
+            destination = title:c_adunazain.title_province
+            on_arrival_event = lotr_thani_hazad.4000
+            return_trip = no
+            players_use_planner = no
+			travel_with_domicile = yes
+            on_arrival_destinations = all
+        }		
+		ai_chance = { base = 50 } #Sometimes he will head northwards to An-balkumagan and Bellakar!		
+	}
+
+	option = { # I Hope to explore the world, find a new home, and get away from the city life!
+		name = lotr_intro_events.7518.c
+		custom_tooltip = lotr_intro_events.7518.c.tt
+		add_realm_law_skip_effects = camp_purpose_explorers
+		domicile ?= { change_provisions = medium_provisions_gain }
+		domicile = {
+			add_domicile_building = settlement_supplies_01
+			add_domicile_building = settlement_supplies_02
+		}		
+		ai_chance = { base = 0 } #player only so we don't random adunai somewhere
+	}
+}
+
+lotr_intro_events.7519 = { #Introduction to Lômizîr of the Eight Princedom, T.A. 1349
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.7519.t
+	desc = lotr_intro_events.7519.desc
+	theme = migration
+	override_background = { reference = throne_room }
+
+	left_portrait = {
+		character = root
+		animation = personality_greedy
+	}
+	option = {
+		name = lotr_intro_events.7519.a 
+		province:5389 = { add_province_modifier = mining_emerald_province_modifier }
 	}
 }
 
@@ -5499,6 +5680,16 @@ lotr_intro_events.7916 = { # Introduction to King Zimrikhâr of Anarike
 	}
 }
 
+lotr_intro_events.7917 = { #introduction to Abrazamir the Utmost serene of Anarike
+	hidden = yes
+	immediate = {
+		trigger_event = {
+			id = anarike.1001
+			days = 0
+		}
+	}
+}
+
 # Sirayn 7950-7990
 
 lotr_intro_events.7951 = { # Introduction to Mâkha Khamrattyn, the Last Bulgan
@@ -5810,6 +6001,10 @@ lotr_intro_events.7958 = { # Introduction to Aykafaak of Ambason
 		name = lotr_intro_events.7958.a
 	}
 }
+
+
+### KHY Rise of Angmar ###
+
 
 # Codya - 7990-7999
 

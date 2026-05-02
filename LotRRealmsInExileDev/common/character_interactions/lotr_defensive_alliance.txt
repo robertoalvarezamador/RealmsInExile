@@ -18,7 +18,7 @@ establish_defensive_alliance_interaction = {
 
 	is_shown = {
 		scope:actor = { 
-			is_ruler = yes
+			is_independent_ruler = yes
 			is_wastelands = no
 			is_sauron = no
 			is_nazgul = no
@@ -28,7 +28,7 @@ establish_defensive_alliance_interaction = {
 			top_overlord != scope:recipient
 		}
 		scope:recipient = {
-			is_ruler = yes
+			is_independent_ruler = yes
 			is_sauron = no
 			is_nazgul = no
 			scope:recipient != scope:actor
@@ -37,8 +37,8 @@ establish_defensive_alliance_interaction = {
 		trigger_if = {
 			limit = { #Allow lore-breaking alliances between players
 				OR = {
-					scope:actor = { is_ai = yes} 
-					scope:recipient = { is_ai = yes} 
+					scope:actor = { is_ai = yes } 
+					scope:recipient = { is_ai = yes } 
 				}
 			}
 			scope:actor = { lotr_tolerance_trigger = { CHARACTER = scope:recipient } } #Basic racial and alignment compatibility
@@ -47,6 +47,7 @@ establish_defensive_alliance_interaction = {
 
 	is_valid_showing_failures_only = {
 		scope:actor = {
+			is_independent_ruler = yes
 			NOT = { is_allied_to = scope:recipient }
 			is_confederation_member = no
 			is_landed = yes
@@ -62,6 +63,7 @@ establish_defensive_alliance_interaction = {
 			}
 		}
 		scope:recipient = {
+			is_independent_ruler = yes
 			is_landed = yes
 			is_imprisoned = no
 			is_confederation_member = no

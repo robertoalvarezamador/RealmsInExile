@@ -1513,3 +1513,59 @@ flavourevent.0015 = { # Chennacatti Animal Sacrifice Event
 		}
 	}
 }
+
+# Haunted by the White Dread
+flavourevent.0016 = {
+	content_source = realms_dlc
+	type = character_event
+	title = flavourevent.0016.t
+	desc = flavourevent.0016.desc
+	theme = skull
+	override_effect_2d = {
+		reference = fog
+	}
+	override_background = { reference = relaxing_room }
+
+	trigger = {
+		has_character_modifier = the_white_beast_modifier
+	}
+	
+	right_portrait = {
+		character = root
+		animation = stress
+	}
+	
+	option = { # That darned whale. He's mocking me!
+		name = flavourevent.0016.a
+		stress_impact = {
+			base = 20
+			wrathful = 30
+			calm = 10
+		}
+	}
+	
+	option = { # I HAVE TO SAIL RIGHT FKN NOW
+		name = flavourevent.0016.b
+		if = {
+			limit = { has_variable = sailing_type_cooldown }
+			remove_variable = sailing_type_cooldown
+			custom_tooltip = flavourevent.0016.b.tt
+		}
+		if = {
+			limit = { is_ai = no }
+			open_view_data = {
+				view = activity_list_detail_host_window
+				data = activity_type:activity_sailing
+			}
+		}
+	}
+	
+	option = { # Ha ha, silly whale... You have no power here!
+		name = flavourevent.0016.c
+		add_stress = -50
+		random = {
+			chance = 25
+			add_trait = lunatic_1
+		}
+	}
+}

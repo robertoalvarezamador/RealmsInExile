@@ -119,95 +119,158 @@
 	}
 
 	silvan_legwear_common = {
-
+	
 		dna_modifiers = {
 			accessory = {
 				mode = add
 				gene = legwear
 				template = silvan_legwear
-				range = { 0.11 0.39 } # For the randomness to work correctly
+				range = { 0.01 0.29 } # For the randomness to work correctly
 			}
 		}	
 		weight = {
 			base = 0
 			modifier = {
-				add = 110
-				portrait_commoner_clothing_trigger = {
-					CULTURE_INPUT = lasgalendrim
-				}
-			}
-		}
-	}
-
-	silvan_legwear_low = {
-
-		dna_modifiers = {
-			accessory = {
-				mode = add
-				gene = legwear
-				template = silvan_legwear
-				range = { 0.41 0.69 } # For the randomness to work correctly
-			}
-		}	
-		weight = {
-			base = 0
-			modifier = {
-				add = 120
-				portrait_low_nobles_clothing_trigger = {
-					CULTURE_INPUT = lasgalendrim
-				}
-			}
-		}
-	}
-
-	silvan_legwear_high = {
-
-		dna_modifiers = {
-			accessory = {
-				mode = add
-				gene = legwear
-				template = silvan_legwear
-				range = { 0.81 1 } # For the randomness to work correctly
-			}
-		}	
-		weight = {
-			base = 0
-			modifier = {
-				add = 130
+				add = 101
+				portrait_lasgalendrim_clothing_trigger = yes
 				OR = {
-					portrait_high_nobles_clothing_trigger = {
-						CULTURE_INPUT = lasgalendrim
-					}
-				}
-			}
+					scope:culture = culture:lasgalendrim
+				}				
+			}			
 		}
 	}
-
-	silvan_legwear_royalty = {
-
+	
+	silvan_nobility_legwear = {
+	
 		dna_modifiers = {
 			accessory = {
 				mode = add
 				gene = legwear
 				template = silvan_legwear
-				range = { 0.41 0.79 } # For the randomness to work correctly
+				range = { 0.31 0.59 } # For the randomness to work correctly
 			}
 		}	
 		weight = {
 			base = 0
 			modifier = {
 				add = 150
-				OR = {
-					portrait_royalty_clothing_trigger = {
-						CULTURE_INPUT = lasgalendrim
+				trigger_if = {
+					limit = { exists = this }
+					OR = {
+						AND = {
+							OR = {
+								highest_held_title_tier = tier_county
+								AND = {
+									government_has_flag = government_is_republic
+									primary_title.tier > 1
+								}
+								AND = { is_ruler = yes government_has_flag = government_is_theocracy }
+							}
+							NOT = { AND = { is_ruler = yes government_has_flag = government_is_mercenary  } } # Blocked for mercenaries
+							portrait_lasgalendrim_clothing_trigger = yes
+							OR = {
+								scope:culture = culture:lasgalendrim
+							}										
+						}
+						AND = {
+							exists = primary_spouse
+							OR = {
+								is_ruler = no
+								highest_held_title_tier = tier_barony
+							}
+							primary_spouse = {
+								OR = {
+									highest_held_title_tier = tier_county
+									AND = {
+										government_has_flag = government_is_republic
+										primary_title.tier > 1
+									}
+									AND = { is_ruler = yes government_has_flag = government_is_theocracy }
+								}
+								portrait_lasgalendrim_clothing_trigger = yes
+								OR = {
+									scope:culture = culture:lasgalendrim
+								}
+							}	
+						}
 					}
-					portrait_imperial_clothing_trigger = {
-						CULTURE_INPUT = lasgalendrim
-					}
+				}
+				trigger_else = {
+					scope:highest_held_title_tier = tier_county
+					portrait_lasgalendrim_clothing_trigger = yes
+					OR = {
+						scope:culture = culture:lasgalendrim
+					}		
 				}
 			}
 		}
 	}
+	
+	silvan_high_nobility_legwear = {
+	
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = legwear
+				template = silvan_legwear
+				range = { 0.61 0.99 } # For the randomness to work correctly
+			}
+		}	
+		weight = {
+			base = 0
+			modifier = {
+				add = 155
+				trigger_if = {
+					limit = { exists = this }
+					OR = {
+						AND = {
+							OR = {
+								highest_held_title_tier > tier_county
+								AND = {
+									government_has_flag = government_is_republic
+									primary_title.tier > 1
+								}
+								AND = { is_ruler = yes government_has_flag = government_is_theocracy }
+							}
+							NOT = { AND = { is_ruler = yes government_has_flag = government_is_mercenary  } } # Blocked for mercenaries
+							portrait_lasgalendrim_clothing_trigger = yes
+							OR = {
+								scope:culture = culture:lasgalendrim
+							}										
+						}
+						AND = {
+							exists = primary_spouse
+							OR = {
+								is_ruler = no
+								highest_held_title_tier = tier_barony
+							}
+							primary_spouse = {
+								OR = {
+									highest_held_title_tier > tier_county
+									AND = {
+										government_has_flag = government_is_republic
+										primary_title.tier > 1
+									}
+									AND = { is_ruler = yes government_has_flag = government_is_theocracy }
+								}
+								portrait_lasgalendrim_clothing_trigger = yes
+								OR = {
+									scope:culture = culture:lasgalendrim
+								}
+							}	
+						}
+					}
+				}
+				trigger_else = {
+					scope:highest_held_title_tier > tier_county
+					portrait_lasgalendrim_clothing_trigger = yes
+					OR = {
+						scope:culture = culture:lasgalendrim
+					}		
+				}
+			}
+		}
+	}	
 
 	elven_war_legwear = {
 
@@ -680,6 +743,35 @@
 		}
 	}
 
+	religious_legwear_greybeards = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = legwear
+	            template = religious_legwear
+	            range = { 0 0.49 }
+			}
+		}	
+		weight = {
+			base = 0
+			modifier = {
+                add = 300
+                is_dwarf = yes
+				is_male = yes
+				portrait_dwarf_clothing_trigger = yes
+				exists = liege
+				liege = { primary_title = title:d_mount_dolmed }				
+            }
+			modifier = {
+                add = 300
+                is_dwarf = yes
+				is_male = yes
+				is_alive = no
+				dynasty = dynasty:dynasty_eldran			
+            }
+		}
+	}
+
 	numenorean_common_legwear = {
 
 		dna_modifiers = {
@@ -894,8 +986,8 @@
 			accessory = {
 				mode = add
 				gene = legwear
-				template = caledhrim_war_legwear
-				range = { 0 1 } # For the randomness to work correctly
+				template = generic_boots_legwear
+				range = { 0.67 1 } # For the randomness to work correctly
 			}
 		}	
 		weight = {
@@ -1196,14 +1288,14 @@
 			}
 		}
 	}
-	
-	adunai_war_legwear_low = {
+
+	umbarean_war_legwear_low = {
 		dna_modifiers = {
 			accessory = {
 				mode = add
 				gene = legwear
-				template = adunai_war_legwear
-				range = { 0.01 0.39 } # For the randomness to work correctly
+				template = umbarean_war_legwear
+				range = { 0.01 0.49 } # For the randomness to work correctly
 			}
 		}	
 		weight = {
@@ -1213,22 +1305,82 @@
                 OR = {
 	                portrait_commoner_armor_trigger = { 
                         CULTURE_INPUT = umbar
-                    }
+					}
+                    portrait_low_nobles_armor_trigger = { 
+                        CULTURE_INPUT = umbar
+                    }	
+                }
+            }
+            modifier = {
+                add = 80        # So priests who are actively serving in a raised army as a commander or knight wear armor instead of priest robes
+                OR = {
+	                portrait_commoner_armor_in_army_trigger = { 
+                        CULTURE_INPUT = umbar
+                    }	
+                    portrait_low_nobles_armor_in_army_trigger = { 
+                        CULTURE_INPUT = umbar
+                    }				
+                }
+            }
+		}
+	}
+
+	bellakari_war_legwear_low = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = legwear
+				template = bellakari_war_legwear
+				range = { 0.01 0.49 } # For the randomness to work correctly
+			}
+		}	
+		weight = {
+			base = 0
+			modifier = {
+                add = 101
+                OR = {
                     portrait_commoner_armor_trigger = { 
                         CULTURE_INPUT = bellakari
                     }
+                    portrait_low_nobles_armor_trigger = { 
+                        CULTURE_INPUT = bellakari
+                    }
+                }
+            }
+            modifier = {
+                add = 80        # So priests who are actively serving in a raised army as a commander or knight wear armor instead of priest robes
+                OR = {
+                    portrait_commoner_armor_in_army_trigger = { 
+                        CULTURE_INPUT = bellakari
+                    }
+                    portrait_low_nobles_armor_in_army_trigger = { 
+                        CULTURE_INPUT = bellakari
+                    }
+                }
+            }
+		}
+	}
+
+	kharadunaim_war_legwear_low = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = legwear
+				template = kharadunaim_war_legwear
+				range = { 0.01 0.49 } # For the randomness to work correctly
+			}
+		}	
+		weight = {
+			base = 0
+			modifier = {
+                add = 101
+                OR = {
                     portrait_commoner_armor_trigger = { 
                         CULTURE_INPUT = anbalukkhori
                     }
                     portrait_commoner_armor_trigger = { 
                         CULTURE_INPUT = thani_hazad
                     }					
-                    portrait_low_nobles_armor_trigger = { 
-                        CULTURE_INPUT = umbar
-                    }
-                    portrait_low_nobles_armor_trigger = { 
-                        CULTURE_INPUT = bellakari
-                    }
                     portrait_low_nobles_armor_trigger = { 
                         CULTURE_INPUT = anbalukkhori
                     }
@@ -1240,23 +1392,11 @@
             modifier = {
                 add = 80        # So priests who are actively serving in a raised army as a commander or knight wear armor instead of priest robes
                 OR = {
-	                portrait_commoner_armor_in_army_trigger = { 
-                        CULTURE_INPUT = umbar
-                    }
-                    portrait_commoner_armor_in_army_trigger = { 
-                        CULTURE_INPUT = bellakari
-                    }
                     portrait_commoner_armor_in_army_trigger = { 
                         CULTURE_INPUT = anbalukkhori
                     }
                     portrait_commoner_armor_in_army_trigger = { 
                         CULTURE_INPUT = thani_hazad
-                    }					
-                    portrait_low_nobles_armor_in_army_trigger = { 
-                        CULTURE_INPUT = umbar
-                    }
-                    portrait_low_nobles_armor_in_army_trigger = { 
-                        CULTURE_INPUT = bellakari
                     }
                     portrait_low_nobles_armor_in_army_trigger = { 
                         CULTURE_INPUT = anbalukkhori
@@ -1268,14 +1408,14 @@
             }
 		}
 	}
-
-	adunai_war_legwear_high = {
+	
+	umbarean_war_legwear_high = {
 		dna_modifiers = {
 			accessory = {
 				mode = add
 				gene = legwear
-				template = adunai_war_legwear
-				range = { 0.41 0.79 } # For the randomness to work correctly
+				template = umbarean_war_legwear
+				range = { 0.50 1.00 } # For the randomness to work correctly
 			}
 		}	
 		weight = {
@@ -1285,10 +1425,64 @@
                 OR = {
 					portrait_high_nobles_armor_trigger = { 
                         CULTURE_INPUT = umbar
+                    }				
+                }
+            }
+            modifier = {
+                add = 80        # So priests who are actively serving in a raised army as a commander or knight wear armor instead of priest robes
+                OR = {
+                    portrait_high_nobles_armor_in_army_trigger = { 
+                        CULTURE_INPUT = umbar
                     }
+                }
+            }
+		}
+	}
+
+	bellakari_war_legwear_high = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = legwear
+				template = bellakari_war_legwear
+				range = { 0.50 1.00 } # For the randomness to work correctly
+			}
+		}	
+		weight = {
+			base = 0
+			modifier = {
+                add = 102
+                OR = {
                     portrait_high_nobles_armor_trigger = { 
                         CULTURE_INPUT = bellakari
+                    }			
+                }
+            }
+            modifier = {
+                add = 80        # So priests who are actively serving in a raised army as a commander or knight wear armor instead of priest robes
+                OR = {
+                    portrait_high_nobles_armor_in_army_trigger = { 
+                        CULTURE_INPUT = bellakari
                     }
+                }
+            }
+		}
+	}
+	
+	kharadunaim_war_legwear_high = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = legwear
+				template = kharadunaim_war_legwear
+				range = { 0.50 1.00 } # For the randomness to work correctly
+			}
+		}	
+		weight = {
+			base = 0
+			modifier = {
+                add = 102
+                OR = {
                     portrait_high_nobles_armor_trigger = { 
                         CULTURE_INPUT = anbalukkhori
                     }
@@ -1301,12 +1495,6 @@
                 add = 80        # So priests who are actively serving in a raised army as a commander or knight wear armor instead of priest robes
                 OR = {
                     portrait_high_nobles_armor_in_army_trigger = { 
-                        CULTURE_INPUT = umbar
-                    }
-                    portrait_high_nobles_armor_in_army_trigger = { 
-                        CULTURE_INPUT = bellakari
-                    }
-                    portrait_high_nobles_armor_in_army_trigger = { 
                         CULTURE_INPUT = anbalukkhori
                     }
                     portrait_high_nobles_armor_in_army_trigger = { 
@@ -1316,7 +1504,6 @@
             }
 		}
 	}	
-	
 
 	northmen_common_legwear = {
 

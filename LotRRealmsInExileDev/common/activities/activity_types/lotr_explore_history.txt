@@ -4,26 +4,7 @@ activity_explore_history = {
 
 	is_shown = {
 		is_playable_character = yes
-		OR = {
-			AND = {
-				OR = { #Freep Eldar, Istari and Numenorean-descendants have access to Histories/Propaganda
-					lotr_has_numenorean_culture_trigger = yes
-					is_eldar = yes
-					is_istari = yes
-				}
-				religion = { is_in_family = rf_eruhini }
-			}
-			AND = {
-				lotr_has_numenorean_culture_trigger = yes
-				faith = {
-					OR = { #Faiths with Adunaic tenets have access to Histories/Propaganda
-						has_doctrine = tenet_adunaic_birthright
-						has_doctrine = tenet_adunaic_mandate
-						has_doctrine = tenet_memory_of_akallabeth
-					}
-				}
-			}
-		}
+		lotr_can_explore_histories = yes
 		lotr_is_shown_basic_activity_trigger = yes # LOTR
 		#Every other activity must be blocked until an uncrowned AI crowns themselves
 		trigger_if = {
@@ -802,14 +783,14 @@ activity_explore_history = {
 					has_building_or_higher = wonder_isengard_good_04 
 				}
 			}
-			add = 150
+			add = 100
 		}
 		if = {
 			limit = { 
 				has_building_or_higher = wonder_minas_anor_01
 				NOT = { has_building_or_higher = wonder_minas_anor_06 }
 			}
-			add = 150
+			add = 100
 		}
 		if = {
 			limit = { has_building = wonder_port_of_pelargir_01 }
@@ -1104,13 +1085,15 @@ activity_explore_history = {
 	}
 
 	host_intents = {
-		intents = { reduce_stress_intent }
+		intents = { reduce_stress_intent legitimacy_intent explore_history_study_hard_intent inspire_hope_intent }
 		default = reduce_stress_intent
+		player_defaults = { reduce_stress_intent }
 	}
 
 	guest_intents = {
-		intents = { reduce_stress_intent }
+		intents = { reduce_stress_intent legitimacy_intent explore_history_study_hard_intent inspire_hope_intent }
 		default = reduce_stress_intent
+		player_defaults = { reduce_stress_intent }
 	}
 	
 	travel_entourage_selection = {

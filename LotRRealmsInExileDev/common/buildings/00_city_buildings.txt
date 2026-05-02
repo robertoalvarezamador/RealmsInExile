@@ -9,6 +9,7 @@
 @holding_illustration_iberian = "gfx/interface/illustrations/holding_types/fp2_city_iberian.dds"
 @holding_illustration_iranian = "gfx/interface/illustrations/holding_types/fp3_city_iranian.dds"
 @holding_illustration_byzantine = "gfx/interface/illustrations/holding_types/ep3_city_byzantine.dds"
+@holding_illustration_trosky = "gfx/interface/illustrations/holding_types/kcd_castle_trosky.dds"
 
 ##############
 ### Realms ###
@@ -2980,6 +2981,10 @@ guild_halls_02 = {
 
 	can_construct_potential = {
 		has_building_or_higher = city_01
+	}
+
+	can_construct_showing_failures_only = {
+		building_requirement_tribal = no
 		culture = {
 			trigger_if = {
 				limit = {
@@ -2988,10 +2993,6 @@ guild_halls_02 = {
 				has_innovation = innovation_crop_rotation
 			}
 		}
-	}
-
-	can_construct_showing_failures_only = {
-		building_requirement_tribal = no
 	}
 
 	cost_gold = normal_building_tier_2_cost
@@ -3029,7 +3030,7 @@ guild_halls_02 = {
 guild_halls_03 = {
 	construction_time = standard_construction_time
 
-    is_enabled = { scope:holder = { lotr_normal_building_trigger = yes } }
+    is_enabled = { scope:holder = { lotr_normal_building_trigger = yes } } #LotR
 
 	can_construct = {
 		trigger_if = {
@@ -3095,7 +3096,7 @@ guild_halls_03 = {
 guild_halls_04 = {
 	construction_time = standard_construction_time
 	
-    is_enabled = { scope:holder = { lotr_normal_building_trigger = yes } }
+    is_enabled = { scope:holder = { lotr_normal_building_trigger = yes } } #LotR
 
 	can_construct = {
 		trigger_if = {

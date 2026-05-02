@@ -1211,6 +1211,24 @@ ep3_adventurer_ai_contract_find_next_contract_effect = {
 							task_contract_employer = scope:new_employer
 						}
 					}
+					500 = { # Convert evil ruler (Elves only)
+						trigger = {
+							can_create_task_contract = {
+								type_name = lotr_laamp_0001
+								employer = scope:new_employer
+							} 
+						}
+						modifier = {
+							diplomacy != 0
+							factor = diplomacy
+						}
+						create_task_contract = {
+							task_contract_type = lotr_laamp_0001
+							task_contract_tier = scope:new_employer.task_contract_tier_value
+							location = scope:new_employer.capital_province
+							task_contract_employer = scope:new_employer
+						}
+					}
 					# MERCENARY
 					500 = {
 						trigger = {

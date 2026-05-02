@@ -602,7 +602,7 @@ create_custom_empire_effect = {
 
 break_with_old_ways_become_fundamentalist = {
 	remove_doctrine = unreformed_faith_doctrine
-	# remove_doctrine = tenet_unreformed_syncretism #LotR
+	#remove_doctrine = tenet_communal_identity #LotR
 	add_doctrine = tenet_armed_pilgrimages
 	remove_doctrine = doctrine_pluralism_pluralistic
 	add_doctrine = doctrine_pluralism_fundamentalist
@@ -610,7 +610,7 @@ break_with_old_ways_become_fundamentalist = {
 
 break_with_old_ways_become_righteous = {
 	remove_doctrine = unreformed_faith_doctrine
-	# remove_doctrine = tenet_unreformed_syncretism #LotR
+	#remove_doctrine = tenet_communal_identity #LotR
 	add_doctrine = tenet_esotericism
 	remove_doctrine = doctrine_pluralism_pluralistic
 	add_doctrine = doctrine_pluralism_righteous
@@ -618,10 +618,16 @@ break_with_old_ways_become_righteous = {
 
 break_with_old_ways_become_chosen_people = {
 	remove_doctrine = unreformed_faith_doctrine
-	# remove_doctrine = tenet_unreformed_syncretism #LotR
+	#remove_doctrine = tenet_unreformed_syncretism #LotR
 	add_doctrine = tenet_communal_identity
 	remove_doctrine = doctrine_pluralism_pluralistic
 	add_doctrine = doctrine_pluralism_righteous
+}
+
+break_with_old_ways_become_syncretic = {
+	remove_doctrine = unreformed_faith_doctrine
+	remove_doctrine = tenet_communal_identity
+	add_doctrine = tenet_unreformed_syncretism
 }
 
 #EP3
@@ -825,4 +831,9 @@ reinstitute_grain_dole_decision_effect = {
 	# 	change_influence = massive_influence_gain
 	# }
 	# set_variable = unlocked_grain_dole
+}
+
+create_dar_al_islam_effect = {
+	save_scope_as = new_hegemon
+	
 }

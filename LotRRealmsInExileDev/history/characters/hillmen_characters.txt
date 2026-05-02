@@ -1251,35 +1251,33 @@ linebraighir46 = {
 ### Aramirach Tribe
 linearamir1 = {
 	name = Aramir
-	
-	dynasty_house = house_aramirach
+
+	dynasty = dynasty_aramirach
 	religion = faith_hillmen
 	culture = hillmen
-	
+
 	father = linerhudaur3
 	mother = linebraighir8
-	
+
 	trait = gregarious
 	trait = patient
 	trait = diligent
-	
+
 	trait = education_diplomacy_3
-	
-	trait = bastard_founder
 	trait = beauty_good_2
-	
+    trait = bastard_founder
 
 	trait = blood_of_numenor_5
+
 	5012.8.16 = {
 		birth = yes
-        
 	}
-	
-	5051.1.3 = {
+
+	5041.1.3 = {
 		add_spouse = linearamir2
 	}
-	
-	5124.7.13 = {
+
+	5201.7.13 = {
 		death = { death_reason = death_natural_causes }
 	}
 }
@@ -1300,174 +1298,126 @@ linearamir2 = {
 	}
 }
 
-linearamir3 = {
-	name = Eremon
-	
-	dynasty_house = house_aramirach
+linearamir3 = { # never married, celibate
+	name = Eri
+
+	dynasty = dynasty_aramirach
 	religion = faith_hillmen
 	culture = hillmen
-	
+
+	sexuality = asexual
+
 	father = linearamir1
 	mother = linearamir2
-	
-	trait = content
-	trait = lazy
-	trait = patient
-	
-	trait = education_stewardship_1
+
+	trait = shy
+	trait = chaste
+	trait = just
+
+	trait = education_learning_2
 	trait = beauty_good_1
-	trait = blood_of_numenor_4
-	
-	5067.2.4 = {
+	trait = celibate
+
+	trait = blood_of_numenor_5
+
+	5045.2.3 = {
 		birth = yes
 	}
 	
-	5089.1.1 = {
-		add_spouse = linearamir4
-	}
-	
-	5167.7.13 = {
+	5225.1.9 = {
 		death = { death_reason = death_natural_causes }
 	}
 }
 
 linearamir4 = {
-	name = Eithne
-	female = yes
-	
-	religion = faith_hillmen
-	culture = hillmen
-	
-	5059.6.2 = {
-		birth = yes
-	}
-	
-	5135.1.3 = {
-		death = { death_reason = death_natural_causes }
-	}
-}
-
-linearamir5a = { # never married, celibate
-	name = Eri
-	
-	dynasty_house = house_aramirach
-	religion = faith_hillmen
-	culture = hillmen
-	
-	sexuality = asexual
-	
-	father = linearamir3
-	mother = linearamir4
-	
-	trait = shy
-	trait = chaste
-	trait = just
-	
-	trait = education_learning_2
-	
-	trait = beauty_good_1
-	trait = celibate
-	
-
-	trait = blood_of_numenor_3
-	5094.2.3 = {
-		birth = yes
-	}
-	
-	5179.1.9 = {
-		death = { death_reason = death_natural_causes }
-	}
-}
-
-linearamir5 = {
 	name = Midhir
 	
-	dynasty_house = house_aramirach
+	dynasty = dynasty_aramirach
 	religion = faith_hillmen
 	culture = hillmen
 	
-	father = linearamir3
-	mother = linearamir4
+	father = linearamir1
+	mother = linearamir2
+
+    sexuality = heterosexual
 	
 	trait = diligent
 	trait = arrogant
 	trait = patient
 	
 	trait = education_stewardship_2
-	
 	trait = beauty_good_1
-	
 
-	trait = blood_of_numenor_3
-	5099.12.18 = {
+	trait = blood_of_numenor_5
+
+	5048.12.18 = {
 		birth = yes
 	}
 	
-	5137.1.1 = {
-		add_spouse = linearamir6
+	5099.1.1 = {
+		add_spouse = linearamir5
 	}
 	
-	5191.5.21 = {
+	5224.5.21 = {
 		death = { death_reason = death_natural_causes }
 	}
 }
 
-linearamir6 = {
-	name = Clothra
+linearamir5 = {
+	name = Eithne
 	female = yes
 	
 	religion = faith_hillmen
 	culture = hillmen
 	
-	5111.6.28 = {
+	5081.6.28 = {
 		birth = yes
 	}
 	
-	5168.2.17 = {
+	5138.2.17 = {
 		death = { death_reason = death_natural_causes }
 	}
 }
 
-linearamir7 = {
+linearamir6 = {
 	name = Duilin
 	
-	dynasty_house = house_aramirach
+	dynasty = dynasty_aramirach
 	religion = faith_hillmen
 	culture = hillmen
 	
-	father = linearamir5
-	mother = linearamir6
+	father = linearamir4
+	mother = linearamir5
 	
 	trait = calm
 	trait = just
 	trait = greedy
 	
 	trait = education_diplomacy_1
-	
-	
 
-	trait = blood_of_numenor_3
-	5142.11.5 = {
+	trait = blood_of_numenor_4
+
+	5101.11.5 = {
 		birth = yes
 	}
 	
-	5177.1.1 = {
-		add_spouse = linearamir8
+	5157.1.1 = {
+		add_spouse = linearamir7
 	}
 	
-	5197.3.6 = {
-		death = { death_reason = death_natural_causes }
+	5205.3.6 = {
+		death = { death_reason = death_hunting_accident }
 	}
 }
 
-linearamir8 = {
+linearamir7 = {
 	name = Clothra
 	female = yes
 	
 	religion = faith_hillmen
 	culture = hillmen
 	
-	5148.3.7 = {
+	5138.3.7 = {
 		birth = yes
 	}
 	
@@ -1476,36 +1426,36 @@ linearamir8 = {
 	}
 }
 
-linearamir9 = { # Secondary Line
+linearamir8 = {
     name = Lugh
 
-    dynasty_house = house_aramirach
+    dynasty = dynasty_aramirach
     religion = faith_hillmen
     culture = hillmen
 	
-	father = linearamir5
-	mother = linearamir6
+	father = linearamir4
+	mother = linearamir5
 
     trait = compassionate
     trait = deceitful
     trait = temperate
 	
-	trait = blood_of_numenor_3
+	trait = blood_of_numenor_4
 
-    5146.7.10 = {
+    5106.7.10 = {
         birth = yes
     }
 
-    5170.4.16 = {
-        add_spouse = linearamir10
+    5139.4.16 = {
+        add_spouse = linearamir9
     }
 
-    5231.7.23 = {
+    5271.7.23 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-linearamir10 = {
+linearamir9 = {
     name = Tlachtga
     female = yes
 
@@ -1516,7 +1466,7 @@ linearamir10 = {
     trait = greedy
     trait = craven
 
-    5153.2.10 = {
+    5123.2.10 = {
         birth = yes
     }
 
@@ -1525,31 +1475,80 @@ linearamir10 = {
     }
 }
 
+linearamir10 = { # Usurper-King of Rhudaur, Ruadcara was of part-Dúnedain descent, claiming he was descended from king Elenethron and seizing the throne from the indolent Forodagnir
+	name = R_uadcara
+
+	dynasty = dynasty_aramirach
+	religion = faith_hillmen
+	culture = hillmen
+
+	father = linearamir6
+	mother = linearamir7
+
+	trait = just
+	trait = ambitious
+	trait = brave
+
+	trait = education_martial_4
+    trait = aggressive_attacker
+    trait = giant
+	trait = disloyal
+
+	trait = blood_of_numenor_4
+
+	5161.4.17 = {	
+		birth = yes
+		effect = {
+			learn_language = language_westron
+		}
+	}
+
+	5209.1.1 = {
+		give_nickname = nick_the_butcher
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+	}
+
+	5219.2.7 = {
+		add_spouse = lineendril35b
+	}
+
+	5264.1.1 = {
+		death = {
+			death_reason = death_execution
+			killer = linerhudaur6
+		}
+	}
+}
+
 linearamir11 = {
     name = Breor
 
-    dynasty_house = house_aramirach
+    dynasty = dynasty_aramirach
     religion = faith_hillmen
     culture = hillmen
 
-    father = linearamir9
-    mother = linearamir10
+    father = linearamir8
+    mother = linearamir9
 
     trait = generous
     trait = forgiving
     trait = just
-	
-	trait = blood_of_numenor_2
-	
-    5181.5.9 = {
+
+	trait = blood_of_numenor_4
+
+    5140.5.9 = {
         birth = yes
     }
 
-    5208.3.16 = {
+    5168.3.16 = {
         add_spouse = linearamir12
     }
 
-    5244.4.13 = {
+    5292.4.13 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -1565,19 +1564,110 @@ linearamir12 = {
     trait = callous
     trait = lazy
 
-    5181.7.9 = {
+    5141.7.9 = {
         birth = yes
     }
 
-    5252.10.22 = {
+    5212.10.22 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 linearamir13 = {
+	name = Fachtna
+	female = yes
+
+	dynasty = dynasty_aramirach
+	religion = faith_hillmen
+	culture = hillmen
+
+	father = linearamir10
+	mother = lineendril35b
+
+	trait = patient
+	trait = just
+	trait = arrogant
+
+    trait = education_learning_2
+
+	trait = blood_of_numenor_4
+
+	5224.2.7 = {	
+		birth = yes
+	}
+
+	5264.1.1 = {
+		death = {
+			death_reason = death_execution
+			killer = linerhudaur6
+		}
+	}
+}
+
+linearamir14 = {
+	name = Elenthorn
+
+	dynasty = dynasty_aramirach
+	religion = faith_hillmen
+	culture = hillmen
+
+	father = linearamir10
+	mother = lineendril35b
+
+	trait = wrathful
+	trait = ambitious
+	trait = chaste
+	
+    trait = education_diplomacy_3
+
+	trait = blood_of_numenor_4
+
+	5229.11.25 = {
+		birth = yes
+	}
+
+	5264.1.1 = {
+		death = {
+			death_reason = death_execution
+			killer = linerhudaur6
+		}
+	}
+}
+
+linearamir15 = {
+	name = Aramir
+
+	dynasty = dynasty_aramirach
+	religion = faith_hillmen
+	culture = hillmen
+
+	father = linearamir10
+	mother = lineendril35b
+
+	trait = content
+	trait = lazy
+	trait = chaste
+
+    trait = education_intrigue_1
+	
+	trait = blood_of_numenor_4
+	
+	5236.8.14 = {	
+		birth = yes
+	}
+	
+	5264.1.1 = {
+		death = {
+			death_reason = death_execution
+			killer = linerhudaur6
+		}
+	}
+}
+
+linearamir16 = {
     name = Baga
 
-    dynasty_house = house_aramirach
+    dynasty = dynasty_aramirach
     religion = faith_hillmen
     culture = hillmen
 
@@ -1588,21 +1678,22 @@ linearamir13 = {
     trait = diligent
     trait = gluttonous
 	
-	trait = blood_of_numenor_2
-    5216.8.25 = {
+	trait = blood_of_numenor_3
+
+    5169.8.25 = {
         birth = yes
     }
 
-    5234.7.27 = {
-        add_spouse = linearamir14
+    5190.7.27 = {
+        add_spouse = linearamir17
     }
 
-    5277.9.13 = {
+    5308.9.13 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-linearamir14 = {
+linearamir17 = {
     name = Gullion
     female = yes
 
@@ -1613,47 +1704,48 @@ linearamir14 = {
     trait = gregarious
     trait = cynical
 
-    5213.4.8 = {
+    5170.4.8 = {
         birth = yes
     }
 
-    5291.1.13 = {
+    5248.1.13 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-linearamir15 = {
+linearamir18 = {
     name = Cormak
 
-    dynasty_house = house_aramirach
+    dynasty = dynasty_aramirach
     religion = faith_hillmen
     culture = hillmen
 
-    father = linearamir13
-    mother = linearamir14
+    father = linearamir16
+    mother = linearamir17
 
     trait = patient
     trait = humble
     trait = generous
-	
-	trait = blood_of_numenor_2
-	trait = loyal
-	trait = education_stewardship_3
 
-    5252.12.5 = {
+	trait = education_stewardship_3
+    trait = loyal
+
+    trait = blood_of_numenor_2
+
+    5197.12.5 = {
         birth = yes
     }
 
-    5275.5.21 = {
-        add_spouse = linearamir16
+    5236.5.21 = {
+        add_spouse = linearamir19
     }
 
-    5313.3.9 = {
+    5324.3.9 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-linearamir16 = {
+linearamir19 = {
     name = Faife
     female = yes
 
@@ -1664,72 +1756,73 @@ linearamir16 = {
     trait = lustful
     trait = gluttonous
 
-    5252.7.28 = {
+    5220.7.28 = {
         birth = yes
     }
 
-    5313.8.23 = {
+    5286.8.23 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-linearamir17a = { # Intermarried, grandmother of Hwaldar
+linearamir20 = { # Intermarried, grandmother of Hwaldar
     name = Muirne
     female = yes
 
-    dynasty_house = house_aramirach
+    dynasty = dynasty_aramirach
     religion = faith_hillmen
     culture = hillmen
 
-    father = linearamir15
-    mother = linearamir16
+    father = linearamir18
+    mother = linearamir19
 
     trait = wrathful
     trait = just
     trait = cynical
+
 	trait = education_diplomacy_2
 	
 	trait = blood_of_numenor_1
 
-    5276.8.15 = {
+    5237.8.15 = {
         birth = yes
     }
 
-    5344.4.21 = {
+    5345.4.21 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-linearamir17 = {
+linearamir21 = {
     name = Osgar
 
-    dynasty_house = house_aramirach
+    dynasty = dynasty_aramirach
     religion = faith_hillmen
     culture = hillmen
 
-    father = linearamir15
-    mother = linearamir16
+    father = linearamir18
+    mother = linearamir19
 
     trait = paranoid
     trait = gluttonous
     trait = gregarious
 	
-	trait = blood_of_numenor_1
+	trait = blood_of_numenor_2
 
-    5278.4.24 = {
+    5240.4.24 = {
         birth = yes
     }
 
-    5305.12.18 = {
-        add_spouse = linearamir18
+    5274.12.18 = {
+        add_spouse = linearamir22
     }
 
-    5361.10.23 = {
+    5351.10.23 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-linearamir18 = {
+linearamir22 = {
     name = Argoen
     female = yes
 
@@ -1740,24 +1833,24 @@ linearamir18 = {
     trait = fickle
     trait = gregarious
 
-    5277.11.7 = {
+    5257.11.7 = {
         birth = yes
     }
 
-    5343.4.28 = {
+    5323.4.28 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-linearamir19 = {
+linearamir23 = {
     name = Cen
 
-    dynasty_house = house_aramirach
+    dynasty = dynasty_aramirach
     religion = faith_hillmen
     culture = hillmen
 
-    father = linearamir17
-    mother = linearamir18
+    father = linearamir21
+    mother = linearamir22
 
     trait = vengeful
     trait = callous
@@ -1765,7 +1858,7 @@ linearamir19 = {
 	
 	trait = blood_of_numenor_1
 
-    5307.6.19 = {
+    5276.6.19 = {
         birth = yes
     }
 
@@ -1778,16 +1871,16 @@ linearamir19 = {
         }
     }
 
-    5329.9.21 = {
-        add_spouse = linearamir20
+    5309.9.21 = {
+        add_spouse = linearamir24
     }
 
-    5367.10.18 = {
+    5380.10.18 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-linearamir20 = {
+linearamir24 = {
     name = Finnine
     female = yes
 
@@ -1798,131 +1891,24 @@ linearamir20 = {
     trait = fickle
     trait = calm
 
-    5310.6.20 = {
+    5290.6.20 = {
         birth = yes
     }
 
-    5383.8.19 = {
+    5363.8.19 = {
         death = { death_reason = death_natural_causes }
-    }
-}
-
-linearamir21 = { # Dunedain loyalist hillmen chieftain, slaughtered during invasion of the Angle
-    name = Duinfinn
-
-    dynasty_house = house_aramirach
-    religion = faith_hillmen
-    culture = hillmen
-
-    father = linearamir19
-    mother = linearamir20
-
-    trait = brave
-    trait = trusting
-    trait = temperate
-	
-	trait = education_martial_2
-	trait = blood_of_numenor_1
-	trait = loyal
-
-    5333.8.13 = {
-        birth = yes
-    }
-
-    5366.7.8 = {
-        add_spouse = linedaurich33b
-    }
-
-    5383.9.22 = { # Hwaldar seizes the angle, slaughtering remaining Dunedain
-        death = { death_reason = death_duel killer = lineormoch5 }
-    }
-}
-
-linearamir23 = {
-    name = Gaidiar
-
-    dynasty_house = house_aramirach
-    religion = faith_hillmen
-    culture = hillmen
-
-    father = linearamir19
-    mother = linearamir20
-
-    trait = lazy
-    trait = honest
-    trait = forgiving
-	
-	trait = blood_of_numenor_1
-
-    5337.6.17 = {
-        birth = yes
-    }
-
-    5358.5.6 = {
-        add_spouse = linearamir24
-    }
-
-    5383.9.22 = { # Hwaldar seizes the angle, slaughtering remaining Dunedain
-        death = { death_reason = death_execution killer = linecenndoch1 }
-    }
-}
-
-linearamir24 = {
-    name = Ethniu
-    female = yes
-
-    religion = faith_hillmen
-    culture = hillmen
-
-    trait = chaste
-    trait = arrogant
-    trait = paranoid
-
-    5339.1.10 = {
-        birth = yes
-    }
-
-    5383.9.22 = { # Hwaldar seizes the angle, slaughtering remaining Dunedain
-        death = { death_reason = death_siege }
     }
 }
 
 linearamir25 = {
-    name = Emergaid
-    female = yes
-
-    dynasty_house = house_aramirach
-    religion = faith_hillmen
-    culture = hillmen
-
-    father = linearamir19
-    mother = linearamir20
-
-    trait = just
-    trait = gregarious
-    trait = fickle
-	
-	trait = blood_of_numenor_1
-	trait = depressed_1
-
-    5341.5.11 = {
-        birth = yes
-    }
-
-    5417.7.25 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
-
-linearamir26 = {
     name = Camman
 
-    dynasty_house = house_aramirach
+    dynasty = dynasty_aramirach
     religion = faith_hillmen
     culture = hillmen
 
-    father = linearamir17
-    mother = linearamir18
+    father = linearamir21
+    mother = linearamir22
 
     trait = sadistic
     trait = vengeful
@@ -1930,20 +1916,20 @@ linearamir26 = {
 	
 	trait = blood_of_numenor_1
 
-    5308.5.16 = {
+    5277.5.16 = {
         birth = yes
     }
 
-    5325.5.18 = {
-        add_spouse = linearamir27
+    5315.5.18 = {
+        add_spouse = linearamir26
     }
 
-    5381.6.4 = {
+    5379.6.4 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-linearamir27 = {
+linearamir26 = {
     name = Dunlaith
     female = yes
 
@@ -1954,7 +1940,7 @@ linearamir27 = {
     trait = humble
     trait = arbitrary
 
-    5308.4.12 = {
+    5298.4.12 = {
         birth = yes
     }
 
@@ -1963,15 +1949,122 @@ linearamir27 = {
     }
 }
 
-linearamir28 = {
-    name = Darragh
+linearamir27 = { # Dunedain loyalist hillmen chieftain, slaughtered during invasion of the Angle
+    name = Duinfinn
 
-    dynasty_house = house_aramirach
+    dynasty = dynasty_aramirach
     religion = faith_hillmen
     culture = hillmen
 
-    father = linearamir26
-    mother = linearamir27
+    father = linearamir23
+    mother = linearamir24
+
+    trait = brave
+    trait = trusting
+    trait = temperate
+	
+	trait = education_martial_2
+	trait = blood_of_numenor_1
+	trait = loyal
+
+    5310.8.13 = {
+        birth = yes
+    }
+
+    5356.7.8 = {
+        add_spouse = linedaurich33b
+    }
+
+    5383.9.22 = { # Hwaldar seizes the angle, slaughtering remaining Dunedain
+        death = { death_reason = death_duel killer = lineormoch5 }
+    }
+}
+
+linearamir28 = {
+    name = Gaidiar
+
+    dynasty = dynasty_aramirach
+    religion = faith_hillmen
+    culture = hillmen
+
+    father = linearamir23
+    mother = linearamir24
+
+    trait = lazy
+    trait = honest
+    trait = forgiving
+	
+	trait = blood_of_numenor_1
+
+    5314.6.17 = {
+        birth = yes
+    }
+
+    5338.5.6 = {
+        add_spouse = linearamir29
+    }
+
+    5383.9.22 = { # Hwaldar seizes the angle, slaughtering remaining Dunedain
+        death = { death_reason = death_execution killer = linecenndoch1 }
+    }
+}
+
+linearamir29 = {
+    name = Ethniu
+    female = yes
+
+    religion = faith_hillmen
+    culture = hillmen
+
+    trait = chaste
+    trait = arrogant
+    trait = paranoid
+
+    5319.1.10 = {
+        birth = yes
+    }
+
+    5383.9.22 = { # Hwaldar seizes the angle, slaughtering remaining Dunedain
+        death = { death_reason = death_siege }
+    }
+}
+
+linearamir30 = {
+    name = Emergaid
+    female = yes
+
+    dynasty = dynasty_aramirach
+    religion = faith_hillmen
+    culture = hillmen
+
+    father = linearamir23
+    mother = linearamir24
+
+    trait = just
+    trait = gregarious
+    trait = fickle
+	
+	trait = blood_of_numenor_1
+	trait = depressed_1
+
+    5319.5.11 = {
+        birth = yes
+    }
+
+    5417.7.25 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linearamir31 = {
+    name = Darragh
+
+    dynasty = dynasty_aramirach
+    religion = faith_hillmen
+    culture = hillmen
+
+    father = linearamir25
+    mother = linearamir26
 
     trait = calm
     trait = lustful
@@ -1979,16 +2072,16 @@ linearamir28 = {
 	
 	trait = blood_of_numenor_1
 
-    5332.3.12 = {
+    5317.3.12 = {
         birth = yes
     }
 
-    5352.6.11 = {
-        add_spouse = linearamir29
+    5347.6.11 = {
+        add_spouse = linearamir32
     }
 
     5382.5.1 = { # Angmar start date
-		employer = linearamir21
+		employer = linearamir27
     }
 
     5383.9.22 = { # Hwaldar seizes the angle, slaughtering remaining Dunedain
@@ -1996,7 +2089,7 @@ linearamir28 = {
     }
 }
 
-linearamir29 = {
+linearamir32 = {
     name = Righa
     female = yes
 
@@ -2007,168 +2100,17 @@ linearamir29 = {
     trait = craven
     trait = cynical
 
-    5334.1.8 = {
+    5324.1.8 = {
         birth = yes
     }
 
     5382.5.1 = { # Angmar start date
-		employer = linearamir21
+		employer = linearamir27
     }
 
     5383.9.22 = { # Hwaldar seizes the angle, slaughtering remaining Dunedain
         death = { death_reason = death_execution killer = linecenndoch1 }
     }
-}
-
-# Ruadcara's Line
-lineruadcara = { # Usurper-King of Rhudaur, Ruadcara was of part-Dúnedain descent, claiming he was descended from king Elenethron and seizing the throne from the indolent Forodagnir
-	name = R_uadcara
-	
-	dynasty_house = house_aramirach
-	religion = faith_hillmen
-	culture = hillmen
-	
-	father = linearamir7
-	mother = linearamir8
-
-	
-	trait = aggressive_attacker	
-	trait = education_martial_4	
-	
-	trait = just
-	trait = ambitious	
-	trait = brave
-	
-	trait = giant
-	trait = disloyal
-		
-
-	trait = blood_of_numenor_3
-	5181.1.1 = {	
-		birth = yes
-		effect = {
-			learn_language = language_westron
-		}
-	}
-	
-	5209.1.1 = {
-		give_nickname = nick_the_butcher
-		effect = {
-			add_character_flag = {
-				flag = had_nickname_event
-			}
-		}
-	}
-	
-	5219.2.7 = {
-		add_spouse = lineendril35b
-	}
-
-	5264.1.1 = {
-		death = {
-			death_reason = death_execution
-			killer = linerhudaur6
-		}
-	}
-}
-
-lineruadcara1 = {
-	name = Fachtna
-	female = yes
-	
-	dynasty_house = house_aramirach
-	religion = faith_hillmen
-	culture = hillmen
-	
-	father = lineruadcara
-	mother = lineendril35b
-
-	
-	
-	trait = education_learning_2
-	
-	trait = patient
-	trait = just
-	trait = arrogant
-		
-
-	trait = blood_of_numenor_3
-	5224.2.7 = {	
-		birth = yes
-	}
-	
-	5264.1.1 = {
-		death = {
-			death_reason = death_execution
-			killer = linerhudaur6
-		}
-	}
-}
-
-lineruadcara2 = {
-	name = Elenthorn
-	
-	dynasty_house = house_aramirach
-	religion = faith_hillmen
-	culture = hillmen
-	
-	father = lineruadcara
-	mother = lineendril35b
-
-	trait = education_diplomacy_3
-	
-	trait = wrathful
-	trait = ambitious
-	trait = chaste
-		
-
-	trait = blood_of_numenor_4
-	5229.11.25 = {	
-		birth = yes
-	}
-	
-	#5255.7.9 = {
-	#	add_spouse = 
-	#}
-	
-	5264.1.1 = {
-		death = {
-			death_reason = death_execution
-			killer = linerhudaur6
-		}
-	}
-}
-
-lineruadcara3 = {
-	name = Aramir
-	
-	dynasty_house = house_aramirach
-	religion = faith_hillmen
-	culture = hillmen
-	
-	father = lineruadcara
-	mother = lineendril35b
-
-	
-	
-	trait = education_intrigue_1
-	
-	trait = content
-	trait = lazy
-	trait = chaste
-	
-	trait = blood_of_numenor_3
-	
-	5236.8.14 = {	
-		birth = yes
-	}
-	
-	5264.1.1 = {
-		death = {
-			death_reason = death_execution
-			killer = linerhudaur6
-		}
-	}
 }
 
 ### Daurich Tribe
@@ -2721,7 +2663,7 @@ linedaurich26 = {
         birth = yes
     }
 
-    5336.6.1 = {
+    5326.6.1 = {
         add_spouse = linedaurich27
     }
 
@@ -2885,7 +2827,7 @@ linedaurich33b = { # Intermarried
 	
 	trait = education_diplomacy_2
 
-    5335.10.21 = {
+    5330.10.21 = {
         birth = yes
     }
 
@@ -3123,7 +3065,7 @@ linedeirach14 = {
     }
 
     5296.8.17 = {
-        add_spouse = linearamir17a
+        add_spouse = linearamir20
     }
 
     5347.7.18 = {
@@ -3187,13 +3129,11 @@ linedeirach16 = { # Intermarried
     culture = hillmen
 
     father = linedeirach14
-    mother = linearamir17a
+    mother = linearamir20
 
     trait = paranoid
     trait = greedy
     trait = shy
-	
-	trait = blood_of_numenor_1
 
     5300.8.19 = {
         birth = yes
@@ -3216,7 +3156,7 @@ linedeirach17 = { # Father of Hwaldar
     culture = hillmen
 
     father = linedeirach14
-    mother = linearamir17a
+    mother = linearamir20
 
     trait = vengeful
     trait = content
@@ -3231,7 +3171,7 @@ linedeirach17 = { # Father of Hwaldar
     }
 
     5361.8.11 = {
-        death = { death_reason = death_natural_causes }
+        death = { death_reason = death_ill }
     }
 }
 
@@ -3565,13 +3505,13 @@ linedeirach30 = {
     culture = hillmen
 
     father = linedeirach14
-    mother = linearamir17a
+    mother = linearamir20
 
     trait = fickle
     trait = trusting
     trait = vengeful
 
-    5304.9.21 = {
+    5303.9.21 = {
         birth = yes
     }
 
@@ -3636,6 +3576,7 @@ linebroccach = { # Hwaldar, High-Chief of Rhudaur and the Hill-men, lieutenant o
 		birth = yes
 		effect = {	
 			add_character_flag = no_auto_family
+            lotr_set_signature_weapon_history_effect = { WEAPON = flag:axe }
 		}
 	}
 	
@@ -3754,7 +3695,7 @@ lineormoch5 = {
 	}
 
 	5383.9.22 = {
-		death = { death_reason = death_duel killer = linearamir21 }
+		death = { death_reason = death_duel killer = linearamir27 }
 	}
 }
 
@@ -4532,8 +4473,7 @@ linemerghach9 = {
 }
 
 linemerghach11 = {
-    name = Macha
-    female = yes
+    name = R_oin
 
     dynasty = dynasty_merghach
     religion = faith_hillmen
@@ -4542,15 +4482,90 @@ linemerghach11 = {
     father = linemerghach3
     mother = linemerghach4
 
-    trait = callous
-    trait = generous
-    trait = lazy
+    trait = ambitious
+    trait = vengeful
+    trait = wrathful
+
+    trait = education_martial_2
 
     5285.10.8 = {
         birth = yes
     }
 
+    5318.4.11 = {
+        add_spouse = linemerghach11wife
+    }
+
+    5328.8.23 = { # Left Rhudaur out of shame of failing to save his father in battle go Angmar and swearing vengeance against the Dunedain
+       religion = faith_angmar_azira 
+    }
+
     5352.4.28 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linemerghach11wife = {
+    name = Eorann 
+    female = yes
+
+    religion = faith_angmar_azira
+    culture = hillmen
+
+    trait = just
+    trait = callous
+    trait = impatient
+
+    trait = education_stewardship_2
+
+    5292.8.14 = {
+        birth = yes
+    }
+
+    5328.8.23 = {
+       religion = faith_angmar_azira 
+    }
+
+    5359.6.16 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linemerghach11daughter = {
+    name = Durbhola 
+    female = yes
+
+    dynasty = dynasty_merghach
+    religion = faith_angmar_azira
+    culture = hillmen
+
+    father = linemerghach11
+    mother = linemerghach11wife
+
+    sexuality = bisexual
+
+    trait = just
+    trait = callous
+    trait = impatient
+
+    diplomacy = 5
+    martial = 3
+    stewardship = 7
+    intrigue = 6
+    learning = 4
+    prowess = 4
+
+    trait = education_stewardship_2
+
+    5319.1.17 = {
+        birth = yes
+    }
+
+    5374.6.14 = {
+        trait = widowed
+    }
+
+    5390.7.9 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -5503,7 +5518,6 @@ linemoighir3 = { # Brother in arms of Hwaldar during his uprising, died
 	
 	trait = education_martial_1
 	trait = lifestyle_blademaster
-	trait = blood_of_numenor_1
 
     5336.5.6 = {
         birth = yes

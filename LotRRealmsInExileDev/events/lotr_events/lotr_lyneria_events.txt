@@ -3,7 +3,25 @@
 lyneria.0001 = { # Game Start introduction to any Lynerian ruler
 	content_source = realms_dlc
 	type = character_event
-	title = lyneria.0001.t
+	title = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { # League of Lyneria
+					game_start_date <= 6000
+					OR = {
+						has_title = title:c_pelorna
+						has_title = title:c_murnak
+						has_title = title:c_caryalon
+						has_title = title:c_emelcyn
+						has_title = title:c_calora
+						has_title = title:c_nymia
+					}
+				}
+				desc = lyneria.0001.t.league_of_lyneria
+			}
+			desc = lyneria.0001.t
+		}
+	} 
 	desc = {
 		desc = lyneria.0001.desc.start
 		first_valid = {

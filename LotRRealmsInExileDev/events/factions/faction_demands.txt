@@ -144,7 +144,7 @@ faction_demand.0001 = {
 		# May have ceased to exist by the time this triggers
 		exists = scope:faction
 	}
-	
+
 	immediate = {
 		# Grab our scope for loc.
 		save_scope_as = faction_target
@@ -292,7 +292,7 @@ faction_demand.0001 = {
 	# Attempt to bribe.
 	option = {
 		name = "FACTION_DEMAND_BRIBE_CO_EMPEROR"
-		show_as_unavailable = { has_active_diarchy = yes }
+		show_as_unavailable = { may_appoint_co_emperors_trigger = yes }
 		trigger = { faction_target_can_attempt_to_bribe_with_co_emperorship_trigger = yes }
 
 		# Ping-pong the choice back to the target.
@@ -349,7 +349,7 @@ faction_demand.0001 = {
 				multiplier = -25
 			}
 			modifier = {
-				add = -5000
+				add = 5000
 				OR = {
 					# mpo_has_gok_mongol_empire_trigger = yes
 					# has_title = title:e_ilkhanate
@@ -696,7 +696,7 @@ faction_demand.0101 = {
 
 	option = {
 		name = "FACTION_DEMAND_BRIBE_CO_EMPEROR"
-		show_as_unavailable = { has_active_diarchy = yes }
+		show_as_unavailable = { may_appoint_co_emperors_trigger = yes }
 		trigger = { faction_target_can_attempt_to_bribe_with_co_emperorship_trigger = yes }
 
 		# Ping-pong the choice back to the target.
@@ -2216,7 +2216,7 @@ faction_demand.2001 = {
 		name = "FACTION_DEMAND_BRIBE_CO_EMPEROR"
 		show_as_unavailable = {
 			OR = {
-				has_active_diarchy = yes
+				may_appoint_co_emperors_trigger = yes
 				scope:faction_leader != scope:faction.special_character
 			}
 		}
@@ -2834,7 +2834,7 @@ faction_demand.0221 = {
 
 	option = {
 		name = "FACTION_DEMAND_BRIBE_CO_EMPEROR"
-		show_as_unavailable = { has_active_diarchy = yes }
+		show_as_unavailable = { may_appoint_co_emperors_trigger = yes }
 		trigger = { faction_target_can_attempt_to_bribe_with_co_emperorship_trigger = yes }
 
 		# Ping-pong the choice back to the target.
@@ -3325,9 +3325,9 @@ faction_demand.1000 = {
 		# This effect should always be placed here, _before_ all the other effects in the block.
 		trigger_event = { on_action = on_faction_demand_accepted }
 
-			add_dread = medium_dread_loss
-			# LEGITIMACY LOSS FOR ACCEPTING FACTION DEMANDS
-			faction_accept_demand_legitimacy_effect = yes
+		add_dread = medium_dread_loss
+		# LEGITIMACY LOSS FOR ACCEPTING FACTION DEMANDS
+		faction_accept_demand_legitimacy_effect = yes
 
 		# We are doing this before the create_title_and_vassal_change as the scope:change will be stored as a event_target for the faction_demand.1002 and cause an "OOS" - Title and vassal changes should be resolved in the same tick
 		scope:faction = {
@@ -3495,7 +3495,7 @@ faction_demand.1000 = {
 
 	option = {
 		name = "FACTION_DEMAND_BRIBE_CO_EMPEROR"
-		show_as_unavailable = { has_active_diarchy = yes }
+		show_as_unavailable = { may_appoint_co_emperors_trigger = yes }
 		trigger = { faction_target_can_attempt_to_bribe_with_co_emperorship_trigger = yes }
 
 		# Ping-pong the choice back to the target.
@@ -4044,7 +4044,7 @@ faction_demand.9998 = {
 			}
 			modifier = {
 				add = 10000
-				scope:faction_leader = { is_no_men_enabled = yes }
+				scope:peasant_leader = { is_no_men_enabled = yes }
 			}
 		}
 	}

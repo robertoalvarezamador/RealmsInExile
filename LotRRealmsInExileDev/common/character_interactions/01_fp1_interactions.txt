@@ -862,23 +862,16 @@ designate_shieldmaiden_interaction = {
 	}
 	ai_frequency_by_tier = {
 		barony = 0
-		county = 180
-		duchy = 180
-		kingdom = 60
-		empire = 60
-		hegemony = 60
+		county = 12 #Lotr
+		duchy = 12 #Lotr
+		kingdom = 12 #Lotr
+		empire = 12 #Lotr 
+		hegemony = 12 #Lotr
 	}
 
 	is_shown = {
 		scope:actor = { #LotR
 			NOT = { has_culture = culture:wastelands }
-			religion = { is_in_family = rf_eruhini } #LotR
-			OR = {
-			    culture = { has_cultural_pillar = heritage_northron } #LotR
-				culture = { has_cultural_pillar = heritage_eotheod } # LotR
-				culture = culture:variag # LotR
-				culture = { any_parent_culture_or_above = { this = culture:variag } } # LotR
-			}
 		}
 
 		scope:recipient = { #LotR
@@ -1026,8 +1019,6 @@ designate_shieldmaiden_interaction = {
 	}
 
 	ai_potential = {
-		religion = { is_in_family = rf_eruhini } #LotR
-		culture = { has_cultural_pillar = heritage_eotheod } #LotR
 		#Has access to the appropriate cultural parameter.
 		culture = { has_cultural_parameter = has_access_to_shieldmaidens }
 		prestige > major_prestige_value

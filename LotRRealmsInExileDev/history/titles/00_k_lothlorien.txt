@@ -1,14 +1,33 @@
-﻿k_lothlorien = {
+﻿e_laurelindorenan = {
+	1142.1.1 = { # Lorien is founded
+		effect = {
+			lotr_move_dejure_capital_effect = { COUNTY = c_cerin_amroth }
+		}
+	}
+	6014.7.9 = {
+		effect = {
+			lotr_move_dejure_capital_effect = { COUNTY = c_caras_galadhon }
+		}
+	}
+}
+
+k_lothlorien = {
 	1142.1.1 = { # Lorien is founded
 		holder = lineofamdir1 # Amdir
+		effect = {
+			lotr_move_dejure_capital_effect = { COUNTY = c_cerin_amroth }
+		}
 	}
 	4026.1.1 = {
 		holder = lineofamdir3 # Amroth
 	}
 	6014.7.9 = {
 		holder = lineoffinarfin5 # Galadriel
+		effect = {
+			lotr_move_dejure_capital_effect = { COUNTY = c_caras_galadhon }
+		}
 	}
-	7054.9.29 = {
+	7054.9.29 = { # Galadriel passes into the West
 		holder = lineofelmo5 # Celeborn
 	}
 	7136.9.3 = {
@@ -20,14 +39,20 @@
 d_lorien = {
 	1142.1.1 = { # Lorien is founded
 		holder = lineofamdir1 # Amdir
+		effect = {
+			lotr_move_dejure_capital_effect = { COUNTY = c_cerin_amroth }
+		}
 	}
 	4026.1.1 = {
 		holder = lineofamdir3 # Amroth
 	}
 	6014.7.9 = {
 		holder = lineoffinarfin5 # Galadriel
+		effect = {
+			lotr_move_dejure_capital_effect = { COUNTY = c_caras_galadhon }
+		}
 	}
-	7054.9.29 = {
+	7054.9.29 = { # Galadriel passes into the West
 		holder = lineofelmo5 # Celeborn
 	}
 	7136.9.3 = {
@@ -36,19 +61,18 @@ d_lorien = {
 }
 
 c_caras_galadhon = {
-	1142.1.1 = { # Lorien is founded
-		holder = lineofamdir1 # Amdir
-		change_development_level = 30
+	1967.7.9 = { # Galadriel leaves Eregion
+		holder = lineoffinarfin5 #Galadriel
+		liege = k_lothlorien
+		change_development_level = 22
 	}
 	4026.1.1 = {
-		holder = lineofamdir3 # Amroth
-		change_development_level = 25
+		change_development_level = 18
 	}
 	6014.7.9 = {
-		holder = lineoffinarfin5 # Galadriel
 		change_development_level = 20
 	}
-	7054.9.29 = {
+	7054.9.29 = { # Galadriel passes into the West
 		holder = lineofelmo5 #Celeborn
 	}
 	7136.9.3 = {
@@ -58,16 +82,17 @@ c_caras_galadhon = {
 	}
 }
 
-c_melbrethil = { 
-	1967.7.9 = { # Galadriel leaves Eregion
-		holder = lineoffinarfin5 #Galadriel
-		liege = k_lothlorien
+c_melbrethil = {
+	1142.1.1 = { # Lorien is founded
+		holder = lineofamdir1 # Amdir
 		change_development_level = 20
 	}
 	4026.1.1 = {
+		holder = lineofamdir3 # Amroth
 		change_development_level = 17
 	}
 	6014.7.9 = {
+		holder = lineoffinarfin5 # Galadriel
 		change_development_level = 14
 	}
 	7054.9.29 = { # Galadriel passes into the West
@@ -100,15 +125,17 @@ c_egladil = {
 }
 
 c_cerin_amroth = {
-	4142.1.1 = {
-		holder = lineofelmo5 #Celeborn
-		liege = k_lothlorien
-		change_development_level = 22
+	1142.1.1 = { # Lorien is founded
+		holder = lineofamdir1 # Amdir
+		change_development_level = 30
 	}
 	4026.1.1 = {
-		change_development_level = 18
+		holder = lineofamdir3 # Amroth
+		change_development_level = 25
 	}
 	6014.7.9 = {
+		holder = lineofelmo5 #Celeborn
+		liege = k_lothlorien
 		change_development_level = 15
 	}
 	7100.2.5 = {
@@ -153,17 +180,16 @@ d_iathglan = {
 
 c_nimrodel = {
 	3831.1.1 = {
-		holder = lineofamdir4 #Nimrodel
+		holder = lineoftirneldor1 #Tirneldor
 		liege = d_iathglan
 		change_development_level = 20
 	}
 	4026.1.1 = {
+		holder = lineoftirneldor3 #Haldir
 		change_development_level = 16
 	}
-	6014.7.9 = { #Nimrodel goes south
-		holder = lineoftirneldor3 #Haldir
+	6014.7.9 = {
 		change_development_level = 12
-		liege = k_lothlorien
 	}
 	7094.10.30 = {
 		holder = k_wastelands_holder
@@ -175,7 +201,7 @@ c_nimrodel = {
 c_harglan_nimrodel = {
 	1142.1.1 = {
 		holder = lineoftirneldor1 #Tirneldor
-		liege = k_lothlorien
+		liege = d_iathglan
 		change_development_level = 16
 	}
 	4026.4.12 = {
@@ -195,7 +221,7 @@ c_harglan_nimrodel = {
 c_thinglad = {
 	1142.1.1 = {
 		holder = lineoftirneldor1 #Tirneldor
-		liege = k_lothlorien
+		liege = d_iathglan
 		change_development_level = 18
 	}
 	4026.4.12 = {
@@ -213,18 +239,6 @@ c_thinglad = {
 }
 
 d_parth_celebrant = {
-	2809.1.1 = { #Lórien expands southwards
-		holder = lineoftalanthir1 #Talanthir
-		liege = k_lothlorien
-		government = elven_government
-	}
-	4026.4.12 = { #Last Alliance
-		holder = lineoftalanthir3 #Glórwen
-	}
-	6014.7.9 = { #Departure of Amroth
-		holder = 0
-		liege = 0
-	}
 	6919.4.28 = {
         holder = lineofguthmunding1 #Wiglaf
 		government = tribal_government
@@ -258,16 +272,7 @@ d_parth_celebrant = {
 }
 
 c_byre_tor = {
-	2809.1.1 = { #Lórien expands southwards
-		holder = lineoftalanthir1 #Talanthir
-		liege = d_parth_celebrant
-		government = elven_government
-		change_development_level = 10
-	}
-	4026.4.12 = { #Last Alliance
-		holder = lineoftalanthir3 #Glórwen
-	}
-	6014.7.9 = { #Departure of Amroth
+	1.1.1 = {
 		holder = k_wastelands_holder
 		change_development_level = -100
 		government = wastelands_government
@@ -308,20 +313,10 @@ c_byre_tor = {
 }
 
 c_aduialand = {
-	2809.1.1 = { #Lórien expands southwards
-		holder = lineoftalanthir1 #Talanthir
-		liege = d_parth_celebrant
-		government = elven_government
-		change_development_level = 10
-	}
-	4026.4.12 = { #Last Alliance
-		holder = lineoftalanthir3 #Glórwen
-	}
-	6014.7.9 = { #Departure of Amroth
+	1.1.1 = {
 		holder = k_wastelands_holder
 		change_development_level = -100
 		government = wastelands_government
-		liege = 0
 	}
 	6876.8.28 = {
 		holder = lineofguthmunding0	#Guthmund
@@ -359,20 +354,10 @@ c_aduialand = {
 }
 
 c_athraduin = {
-	2809.1.1 = { #Lórien expands southwards
-		holder = lineoftalanthir1 #Talanthir
-		liege = d_parth_celebrant
-		government = elven_government
-		change_development_level = 10
-	}
-	4026.4.12 = { #Last Alliance
-		holder = lineoftalanthir3 #Glórwen
-	}
-	6014.7.9 = { #Departure of Amroth
+	1.1.1 = {
 		holder = k_wastelands_holder
 		change_development_level = -100
 		government = wastelands_government
-		liege = 0
 	}
 	6750.2.19 = {
 		holder = linewistaning4

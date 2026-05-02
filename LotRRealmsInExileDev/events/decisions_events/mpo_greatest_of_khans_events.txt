@@ -200,7 +200,7 @@ mpo_greatest_of_khans.0100 = {
 					TRIBUTARY = this
 					SUZERAIN = root
 				}
-			} 
+			}
 			save_scope_as = gurkhan_to_gok
 			#Player notification and offer to join/submit event
 			every_player = {
@@ -1043,14 +1043,7 @@ mpo_greatest_of_khans.0001 = {
 				add_dynasty_prestige = fought_gok_alone_value
 			}
 		}
-		# if = { #LotR
-		# 	limit = {
-		# 		exists = dynasty
-		# 	}
-		# 	dynasty = {
-		# 		add_dynasty_modifier = gok_house_modifier
-		# 	}
-		# }
+		mpo_add_golden_lineage_effect = yes
 	}
 
 	option = {
@@ -1150,7 +1143,7 @@ mpo_greatest_of_khans.0002 = {
 				custom_tooltip = gok_threatening_powers_tt
 				custom_tooltip = mongol_invasion.1002.genghis_khan_tt
 				custom_tooltip = gok_time_limit_end_decision_other_players_tt
-				mpo_add_golden_lineage_effect = { CHARACTER = scope:genghis_khan }
+				mpo_add_golden_lineage_effect = yes
 			}
 			if = {
 				limit = {
@@ -1642,11 +1635,11 @@ mpo_greatest_of_khans.0003 = {
 									save_temporary_scope_as = maybe_confederate
 								}
 								valid_confederation_member_trigger = { CHARACTER = scope:maybe_confederate }
-								
+
 							}
 						}
 					}
-					
+
 				}
 			}
 			trigger_event = {
@@ -1695,16 +1688,16 @@ mpo_greatest_of_khans.0021 = {
 			desc = mpo_greatest_of_khans.0021.desc
 		}
 	}
-		
+
 	sender = scope:recipient
 
 	immediate = {
-		
+
 	}
 
 	option = {
 		name = mpo_greatest_of_khans.0021.a
-		show_as_tooltip = { 
+		show_as_tooltip = {
 			mpo_gok_offer_submission_effect = yes
 		}
 	}
@@ -1732,7 +1725,7 @@ mpo_greatest_of_khans.0022 = {
 			desc = mpo_greatest_of_khans.0022.desc
 		}
 	}
-		
+
 	sender = scope:recipient
 
 	option = {
@@ -2026,19 +2019,16 @@ mpo_greatest_of_khans.0030 = {
 
 		ai_chance = {
 			base = 100
-			# modifier = { #LotR
-			# 	OR = {
-			# 		primary_title = title:e_byzantium
-			# 		primary_title = title:e_roman_empire
-			# 	}
-			# 	add = 100
-			# }
+			modifier = {
+				is_roman_emperor_trigger = yes
+				add = 100
+			}
 			modifier = {
 				culture = {
 					OR = {
-						has_cultural_pillar = ethos_bureaucratic 
-						has_cultural_pillar = ethos_courtly 
-						has_cultural_pillar = ethos_egalitarian 
+						has_cultural_pillar = ethos_bureaucratic
+						has_cultural_pillar = ethos_courtly
+						has_cultural_pillar = ethos_egalitarian
 					}
 				}
 				add = 50
@@ -2052,8 +2042,8 @@ mpo_greatest_of_khans.0030 = {
 			modifier = {
 				culture = {
 					OR = {
-						has_cultural_tradition = tradition_fp3_enlightened_magnates 
-						has_cultural_tradition = tradition_loyal_soldiers 
+						has_cultural_tradition = tradition_fp3_enlightened_magnates
+						has_cultural_tradition = tradition_loyal_soldiers
 					}
 				}
 				add = 20
@@ -2102,8 +2092,8 @@ mpo_greatest_of_khans.0030 = {
 				culture = {
 					OR = {
 						has_cultural_pillar = ethos_stoic
-						has_cultural_pillar = ethos_bellicose 
-						has_cultural_pillar = ethos_communal 
+						has_cultural_pillar = ethos_bellicose
+						has_cultural_pillar = ethos_communal
 					}
 				}
 				add = -50
@@ -2515,7 +2505,7 @@ mpo_greatest_of_khans.1001 = {
 			custom_tooltip = genghis_khan_mongol_troops_tt
 			custom_tooltip = gok_threatening_powers_tt
 			custom_tooltip = mongol_invasion.1002.genghis_khan_tt
-			mpo_add_golden_lineage_effect = { CHARACTER = scope:temujin }
+			mpo_add_golden_lineage_effect = yes
 		}
 		# if = { #LotR
 		# 	limit = {

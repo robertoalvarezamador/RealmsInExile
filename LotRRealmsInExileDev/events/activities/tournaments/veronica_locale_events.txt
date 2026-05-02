@@ -518,6 +518,7 @@ ep2_locale_events.5500 = {
 		stress_impact = {
 			humble = medium_stress_impact_gain
 		}
+		hidden_effect = { destroy_artifact = scope:ancient_plaque }
 
 		ai_chance = {
 			base = 100
@@ -555,6 +556,7 @@ ep2_locale_events.5500 = {
 			sadistic = medium_stress_impact_gain
 			eccentric = medium_stress_impact_gain
 		}
+		hidden_effect = { destroy_artifact = scope:ancient_plaque }
 		ai_chance = {
 			base = 100
 			ai_value_modifier = {
@@ -828,7 +830,7 @@ ep2_locale_events.5000 = {
 			random = {
 				chance = 30
 				scope:my_child = {
-					remove_childhoood_traits_effect = yes
+					remove_childhood_traits_effect = yes
 					add_trait = rowdy
 				}
 			}
@@ -1667,12 +1669,12 @@ scripted_trigger ep2_locale_events_5030_valid_counselor = {
 	is_councillor = yes
 	has_any_high_skill_rating = yes
 	is_ruler = no
-	NOT = { has_council_position = councillor_court_chaplain } #let's not poach bishops
-	liege ?= { is_ai = yes } #we don't want to steal councillors from the players
+	NOT = { has_council_position = councillor_court_chaplain } # let's not poach bishops
+	liege ?= { is_ai = yes } # we don't want to steal councillors from the players
 	liege = { save_temporary_scope_as = temporary_liege }
 	liege != root
-	NOT = { is_spouse_of = scope:temporary_liege } #we don't wanna steal their spouse
-	NOT = { is_heir_of = scope:temporary_liege } #or their heirs
+	NOT = { is_spouse_of = scope:temporary_liege } # we don't wanna steal their spouse
+	NOT = { is_close_or_extended_family_of = scope:temporary_liege } # or their mum
 }
 
 scripted_effect ep2_locale_events_5030_employ_effect = {
@@ -1983,7 +1985,7 @@ ep2_locale_events.5030 = {
 		name = ep2_locale_events.5030.e
 		if = {
 			limit = { activity_is_competing_trigger = yes }
-		activity_tournament_change_contestant_score_effect = { SCORE = increase_minor }
+			activity_tournament_change_contestant_score_effect = { SCORE = increase_minor }
 		}
 		scope:councillor_employer = {
 			add_opinion = {
@@ -2482,7 +2484,7 @@ ep2_locale_events.1070 = {
 		trigger = {
 			has_activity_intent = reduce_stress_intent
 		}
-		custom_tooltip = available_because_intent_tt
+		reason = activity_intent
 		stress_impact = {
 			base = major_stress_impact_loss
 		}
@@ -2940,7 +2942,7 @@ ep2_locale_events.2560 = {
 	# Buy banners to increase your PtV
 	option = {
 		name = ep2_locale_events.2560.d
-		custom_tooltip = available_because_intent_tt
+		reason = activity_intent
 		trigger = {
 			has_activity_intent = win_contest_intent
 			activity_is_competing_trigger = yes

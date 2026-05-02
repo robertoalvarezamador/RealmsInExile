@@ -2076,19 +2076,32 @@ marriage_ai_accept_modifier = { ###MARRIAGE SCRIPTED MODIFIERS###
 		desc = TRADITION_PENALTY_BELLAKARANI
 	}
 
-	modifier = {
-		add = -250 # To stop them marrying people off to random powerful natives 
-		scope:recipient.culture = { has_cultural_parameter = dislikes_marrying_outside_of_tradition_blacknumenorean }
-		NOT = { scope:actor.culture = { has_cultural_parameter = dislikes_marrying_outside_of_tradition_blacknumenorean } }
+	modifier = { # No Adunaic outsider marriage
+		## Actual modifier
+		add = -250
+
+		## Triggers
+		scope:recipient = {
+			culture = {
+				has_cultural_parameter = dislikes_marrying_outside_adunai_heritage
+			}
+		}
+		NOT = {
+			scope:actor.culture = { 
+				lotr_culture_has_adunaic_supremacy_tradition = yes
+			}
+		}
+		
+		## Description
 		desc = TRADITION_PENALTY_BLACKNUMENOREAN
 	}
 
-	modifier = {
-		add = -250 # dito
-		scope:recipient.culture = { has_cultural_parameter = dislikes_marrying_outside_of_tradition_kharadunai }
-		NOT = { scope:actor.culture = { has_cultural_parameter = dislikes_marrying_outside_of_tradition_kharadunai } }
-		desc = TRADITION_PENALTY_KHARADUNAI
-	}
+#	modifier = {
+#		add = -250 # dito
+#		scope:recipient.culture = { has_cultural_parameter = dislikes_marrying_outside_of_tradition_kharadunai }
+#		NOT = { scope:actor.culture = { has_cultural_parameter = dislikes_marrying_outside_of_tradition_kharadunai } }
+#		desc = TRADITION_PENALTY_KHARADUNAI
+#	}
 
 	modifier = { # Neither the princes of the Balan-lai nor their heirs should marry
 		add = -750
@@ -2475,6 +2488,7 @@ marriage_ai_accept_modifier = { ###MARRIAGE SCRIPTED MODIFIERS###
 	modifier = {
 		add = ep2_activities_legacy_2_grand_weddings_acceptance_boost_value
 		scope:actor.dynasty ?= { has_dynasty_perk = ep2_activities_legacy_2  }
+		scope:grand_wedding_promise = yes
 		desc = GRAND_WEDDING_DYNASTY_LEGACY_BONUS
 	}
 
@@ -2921,22 +2935,22 @@ marriage_ai_accept_modifier = { ###MARRIAGE SCRIPTED MODIFIERS###
 	modifier = {
 		scope:actor.house ?= {
 			OR = {
-				has_house_power_parameter = increased_marriage_acceptance_1
-				has_house_power_parameter = increased_marriage_acceptance_2
-				has_house_power_parameter = increased_marriage_acceptance_3
+				has_house_aspiration_parameter = increased_marriage_acceptance_1
+				has_house_aspiration_parameter = increased_marriage_acceptance_2
+				has_house_aspiration_parameter = increased_marriage_acceptance_3
 			}
 		}
 		add = {
 			value = 0
 			if = {
 				limit = {
-					scope:actor.house ?= { has_house_power_parameter = increased_marriage_acceptance_3 }
+					scope:actor.house ?= { has_house_aspiration_parameter = increased_marriage_acceptance_3 }
 				}
 				add = increased_marriage_acceptance_3_value
 			}
 			else_if = {
 				limit = {
-					scope:actor.house ?= { has_house_power_parameter = increased_marriage_acceptance_2 }
+					scope:actor.house ?= { has_house_aspiration_parameter = increased_marriage_acceptance_2 }
 				}
 				add = increased_marriage_acceptance_2_value
 			}
@@ -3397,7 +3411,7 @@ divorce_character_ai_accept_modifier = {
 	# HOUSE ASPIRATIONS #
 	#####################
 	modifier = { #House Aspiration Ceremony
-		scope:actor.house ?= { has_house_power_parameter = ceremony_marriage_acceptance }
+		scope:actor.house ?= { has_house_aspiration_parameter = ceremony_marriage_acceptance }
 		add = 15
 		desc = ceremony_house_power
 	}

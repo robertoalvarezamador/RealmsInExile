@@ -396,7 +396,7 @@ fp3_yearly.8001 = { #Frontier Fortress Benefactor
 		}
 
 		remove_treasury_or_gold = minor_treasury_or_gold_value #gotta pay for travel expenses! 
-
+		
 		stress_impact = { 
    			diligent = medium_stress_impact_loss
    			brave = minor_stress_impact_loss
@@ -1205,9 +1205,9 @@ fp3_yearly.8002 = { #Faith at the Frontier
 
 scripted_trigger fp3_yearly_8003_far_away_mountain_trigger = {
 	county_has_province_with_terrain = {
-			terrain = mountains
-			terrain = desert_mountains 
-		}
+		terrain = mountains
+		terrain = desert_mountains
+	}
 	squared_distance = {
 		target = root.capital_province
 		value > squared_distance_large
@@ -3370,7 +3370,8 @@ fp3_yearly.8014 = {
 		}
 		else_if = {
 			limit = { 
-				any_powerful_vassal = { fp3_opportunistic_drunkard_trigger = yes }
+				any_powerful_vassal = { 											fp3_opportunistic_drunkard_trigger = yes	
+				}
 			}
 			random_powerful_vassal = {
 				limit = { 
@@ -3381,7 +3382,8 @@ fp3_yearly.8014 = {
 		}
 		else_if = {
 			limit = { 
-				any_courtier_or_guest = { fp3_opportunistic_drunkard_trigger = yes	}
+				any_courtier_or_guest = { 											fp3_opportunistic_drunkard_trigger = yes	
+				}
 			}
 			random_courtier_or_guest = {
 				limit = { 
@@ -4018,9 +4020,10 @@ fp3_yearly.8018 = {
 			}
 		}
 
-		# NOT = {
-			# culture = culture:khy
-		# }
+		NOR = {
+			title:h_china.holder ?= root
+			culture = culture:han
+		}
 
 		gold < 0
 	}

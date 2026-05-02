@@ -2795,7 +2795,10 @@ dwarven_beard_care_decision = { # Groom that beard! ~ by Xenephulon
 			has_game_rule = beards_for_all # If the other peoples have beards, why not?
 		}
 		age >= 18 #Up from 12
-		NOT = { has_trait = beardless }
+		NOR = {
+			has_trait = beardless_plague
+			has_trait = beardless
+		}
 	}
 
 	is_valid_showing_failures_only = { # Gotta be able to get to the barber
@@ -2975,7 +2978,6 @@ decision_king_under_the_mountains = { # Hegemony by Hybrid
 	decision_group_type = realms_in_exile_major
 
 	sort_order = 20
-
 
 	title = {
 		triggered_desc = {
@@ -3241,6 +3243,17 @@ decision_king_under_the_mountains = { # Hegemony by Hybrid
 				}
 			}
 			province:3210 = { has_building = wonder_gundabad_01 }
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_available_adult = yes
+		is_at_war = no
+		NOR = {
+			has_trait = beardless_plague
+			has_trait = beardless
+			has_trait = dwarf_father_killer
 		}
 	}
 
