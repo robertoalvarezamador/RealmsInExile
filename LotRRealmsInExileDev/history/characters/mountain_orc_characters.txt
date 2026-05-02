@@ -1875,30 +1875,31 @@ lineoferfaukar12 = {
    name = Gralak
    female = yes
 
-   religion = cult_of_the_ulukai
-   culture = worauthai_madur
+    religion = cult_of_the_ulukai
+    culture = worauthai_madur
 
-   sexuality = heterosexual
+    sexuality = heterosexual
 
-   trait = trusting
-   trait = diligent
+    trait = trusting
+    trait = diligent
+    trait = lustful
 
-   diplomacy = 4
-   martial = 4
-   stewardship = 5
-   intrigue = 7
-   learning = 9
-   prowess = 5
+    diplomacy = 4
+    martial = 4
+    stewardship = 5
+    intrigue = 7
+    learning = 9
+    prowess = 5
 
-   trait = education_learning_4
+    trait = education_learning_4
 
-   5274.6.19 = {
+    5274.6.19 = {
        birth = yes
-   }
+    }
 
-   5518.6.18 = {
+    5518.6.18 = {
        death = { death_reason = death_natural_causes }
-   }
+    }
 }
 
 lineoferfaukar13 = { #Angmar start date ruler
@@ -1915,6 +1916,7 @@ lineoferfaukar13 = { #Angmar start date ruler
 
    trait = gregarious
    trait = lustful
+   trait = callous
 	# trait = skorbuk
 
    diplomacy = 8
@@ -1926,20 +1928,29 @@ lineoferfaukar13 = { #Angmar start date ruler
 
    trait = education_diplomacy_2
 
-   5360.5.8 = {
+    5360.5.8 = {
        birth = yes
 	   effect = {
 		   add_character_flag = no_auto_family
 	   }
-   }
+    }
 
-   5426.5.12 = {
+    5375.5.5 = {
+        give_nickname = nick_the_sickly
+        effect = {
+            add_character_flag = {
+                flag = had_nickname_event
+            }
+        }
+    }
+
+    5426.5.12 = {
        add_spouse = lineoferfaukar14
-   }
+    }
 
-   5500.10.18 = {
+    5500.10.18 = {
        death = { death_reason = death_chopped_to_pieces }
-   }
+    }
 }
 
 lineoferfaukar14 = {
@@ -4022,6 +4033,15 @@ lineofbalcog3b = {	#Vassal of his brother, rules during the Angmar start date
         birth = yes
     }
 
+    5320.1.1 = {
+        give_nickname = nick_the_fanatical
+        effect = {
+            add_character_flag = {
+                flag = had_nickname_event
+            }
+        }
+	}
+
     5477.7.15 = {
         death = { death_reason = death_troll }
     }
@@ -5537,7 +5557,7 @@ lineofbalcog36 = {
 # the Uruk-Ongmair or Angmar Orcs are Worauthai Madûr who came under Service of the Witch King, and thus beocme a part of the Angmar culture
 
 # Line of  of the Durbalag
-lineofbakzur1 = { # One of Radzag spawns, breaks apart the Bolgdur and his fathers realm along with his sibling
+lineofbakzur1 = { # One of Radzag spawns, breaks apart the Bolgdur and his father's realm along with his sibling
     name = Bakzur
 
     dynasty = dynasty_bolgdur
@@ -5566,6 +5586,16 @@ lineofbakzur1 = { # One of Radzag spawns, breaks apart the Bolgdur and his fathe
     5331.9.1 = {
         birth = yes
     }
+
+    5355.1.1 = {
+        give_nickname = nick_the_ever_wounded
+        trait = scarred
+        effect = {
+            add_character_flag = {
+                flag = had_nickname_event
+            }
+        }
+	}
 
     5366.4.1 = {
         add_spouse = lineofbakzur2
@@ -6813,6 +6843,14 @@ mtgramorc2 = { # rules Zargul, squabbles with his brothers
 	5354.4.4 = {
 		birth = yes
 	}
+    5377.4.3 = {
+        give_nickname = nick_the_screamer
+        effect = {
+            add_character_flag = {
+                flag = had_nickname_event
+            }
+        }
+    }
 	5403.3.3 = {
 		death = { death_reason = death_attacked }
 	}
@@ -6837,6 +6875,14 @@ mtgramorc3 = { # rules Garzugul, squabbles with his brothers
 	5355.5.5 = {
 		birth = yes
 	}
+    5377.4.3 = {
+        give_nickname = nick_the_whiner
+        effect = {
+            add_character_flag = {
+                flag = had_nickname_event
+            }
+        }
+    }
 	5402.2.2 = {
 		death = { death_reason = death_battle }
 	}
@@ -6854,13 +6900,21 @@ mtgramorc4 = { # rules Gormakh, squabbles with his brothers
 	mother = mtgramorc1wife
 	sexuality = heterosexual
 
-	trait = calm
-    trait = fickle
-	trait = honest
+	trait = stubborn
+    trait = wrathful
+	trait = paranoid
 
 	5356.6.6 = {
 		birth = yes
 	}
+    5377.4.3 = {
+        give_nickname = nick_the_vile
+        effect = {
+            add_character_flag = {
+                flag = had_nickname_event
+            }
+        }
+    }
 	5401.1.1 = {
 		death = { death_reason = death_warg }
 	}
@@ -6879,6 +6933,12 @@ mtgramorc5 = { # First victim of the Heart-ripper
 
 	5357.7.7 = {
 		birth = yes
+	}
+    5377.4.3 = {
+		give_nickname = nick_the_pathetic
+		effect = {
+			add_character_flag = had_nickname_event
+		}
 	}
 	5378.12.18 = {
 		death = {
@@ -6922,6 +6982,12 @@ linemuzdug1 = {
     }
 
     5377.4.3 = {
+        give_nickname = nick_the_unkillable
+        effect = {
+            add_character_flag = {
+                flag = had_nickname_event
+            }
+        }
         death = { death_reason = death_beaten }
     }
 }
@@ -6984,6 +7050,15 @@ linemuzdug3 = { # Angmar start date ruler
 
     5340.3.27 = {
         birth = yes
+    }
+
+    5362.1.1 = {
+        give_nickname = nick_who_flees
+        effect = {
+            add_character_flag = {
+                flag = had_nickname_event
+            }
+        }
     }
 
     5373.12.24 = {
@@ -7266,6 +7341,15 @@ linekrimpbar5 = { # Angmar start date ruler
         add_spouse = linekrimpbar6
     }
 
+    5362.1.1 = {
+        give_nickname = nick_the_cunning
+        effect = {
+            add_character_flag = {
+                flag = had_nickname_event
+            }
+        }
+    }
+
     5397.10.13 = {
         death = { death_reason = death_raid }
     }
@@ -7513,6 +7597,16 @@ linetozrakh5 = { # Angmar start date ruler
 
     5334.8.13 = {
         add_spouse = linetozrakh6
+    }
+
+    5377.4.3 = {
+        give_nickname = nick_the_tongue
+        effect = {
+            add_character_flag = {
+                flag = had_nickname_event
+            }
+        }
+        death = { death_reason = death_beaten }
     }
 
     5407.4.28 = {
@@ -8220,6 +8314,15 @@ lineforthrokh11 = { # Angmar start date ruler
         add_spouse = lineforthrokh12
     }
 
+    5375.5.5 = {
+        give_nickname = nick_the_advisor
+        effect = {
+            add_character_flag = {
+                flag = had_nickname_event
+            }
+        }
+    }
+
     5386.1.20 = {
         death = { death_reason = death_decapitated }
     }
@@ -8476,7 +8579,7 @@ linehizgur5 = { # Angmar start date ruler
     sexuality = heterosexual
 
     trait = patient
-    trait = generous
+    trait = sadistic
     trait = lazy
 
     diplomacy = 6
@@ -8494,6 +8597,15 @@ linehizgur5 = { # Angmar start date ruler
 
     5337.1.18 = {
         add_spouse = linehizgur6
+    }
+
+    5375.5.5 = {
+        give_nickname = nick_the_choker
+        effect = {
+            add_character_flag = {
+                flag = had_nickname_event
+            }
+        }
     }
 
     5403.2.19 = {
@@ -9181,6 +9293,15 @@ lineburzlukh5 = { # Angmar start date ruler
         add_spouse = lineburzlukh6
     }
 
+    5375.5.5 = {
+        give_nickname = nick_the_shield
+        effect = {
+            add_character_flag = {
+                flag = had_nickname_event
+            }
+        }
+    }
+
     5429.2.8 = {
         death = { death_reason = death_troll }
     }
@@ -9557,6 +9678,15 @@ linedurzugh3 = { # Angmar start date ruler
         add_spouse = linedurzugh4
     }
 
+    5375.5.5 = {
+        give_nickname = nick_the_crafty
+        effect = {
+            add_character_flag = {
+                flag = had_nickname_event
+            }
+        }
+    }
+
     5403.5.14 = {
         death = { death_reason = death_fight }
     }
@@ -9761,6 +9891,15 @@ lineoshrakazh3 = { # Angmar start date ruler
 
     5357.5.9 = {
         add_spouse = lineoshrakazh4
+    }
+
+    5375.5.5 = {
+        give_nickname = nick_the_crippler
+        effect = {
+            add_character_flag = {
+                flag = had_nickname_event
+            }
+        }
     }
 
     5423.3.28 = {
@@ -10062,8 +10201,8 @@ linekorglub5 = { # Angmar start date ruler
     sexuality = heterosexual
 
     trait = lustful
-    trait = just
-    trait = generous
+    trait = gluttonous
+    trait = greedy
 
     diplomacy = 7
     martial = 5
@@ -10080,6 +10219,15 @@ linekorglub5 = { # Angmar start date ruler
 
     5365.6.6 = {
         add_spouse = linekorglub6
+    }
+
+    5375.9.25 = {
+        give_nickname =  nick_the_hungry
+        effect = {
+            add_character_flag = {
+                flag = had_nickname_event
+            }
+        }
     }
 
     5429.1.25 = {
@@ -10366,6 +10514,15 @@ lineworgrakh5 = { # Angmar start date ruler
 
     5346.3.26 = {
         add_spouse = lineworgrakh6
+    }
+
+    5355.9.25 = {
+        give_nickname =  nick_the_friendly
+        effect = {
+            add_character_flag = {
+                flag = had_nickname_event
+            }
+        }
     }
 
     5455.8.25 = {
@@ -10711,10 +10868,19 @@ linefirrakh7 = { # Angmar start date ruler
     learning = 3
     prowess = 5
 
-    trait = education_diplomacy_4
+    trait = education_intrigue_4
 
-    5367.3.25 = {
+    5345.3.25 = {
         birth = yes
+    }
+
+    5375.5.5 = {
+        give_nickname = nick_the_prickler
+        effect = {
+            add_character_flag = {
+                flag = had_nickname_event
+            }
+        }
     }
 
     5385.3.28 = {
@@ -10748,7 +10914,7 @@ linefirrakh8 = {
 
     trait = education_intrigue_2
 
-    5364.7.6 = {
+    5344.7.6 = {
         birth = yes
     }
 
@@ -11324,21 +11490,31 @@ linepugrakh5 = { # Angmar start date ruler
     trait = content
     trait = wrathful
 
-    diplomacy = 17
-    martial = 23
-    stewardship = 10
-    intrigue = 24
-    learning = 25
-    prowess = 22
+    diplomacy = 7
+    martial = 3
+    stewardship = 5
+    intrigue = 4
+    learning = 5
+    prowess = 11
 
     trait = education_learning_4
 
     5275.2.15 = {
         birth = yes
+        lotr_set_signature_weapon_history_effect = { WEAPON = flag:hammer }
     }
 
     5298.4.21 = {
         add_spouse = linepugrakh6
+    }
+
+    5375.5.5 = {
+        give_nickname = nick_the_smasher
+        effect = {
+            add_character_flag = {
+                flag = had_nickname_event
+            }
+        }
     }
 
     5403.7.15 = {
@@ -17874,7 +18050,7 @@ linehakrog4 = {
 
     trait = education_martial_2
 
-    5343.7.7 = {
+    5337.7.7 = {
         birth = yes
     }
 
@@ -17883,7 +18059,7 @@ linehakrog4 = {
     }
 }
 
-linehakrog5 = { #Angmar start date ruler
+linehakrog5 = {
     name = Fimbet
     female = yes
 	dynasty = dynasty_hakrog
@@ -17953,7 +18129,7 @@ linehakrog6 = {
     }
 }
 
-linehakrog7 = {
+linehakrog7 = { #Angmar start date ruler
     name = Lagrad
 
     dynasty = dynasty_hakrog
@@ -17978,8 +18154,17 @@ linehakrog7 = {
 
     trait = education_stewardship_4
 
-    5370.3.21 = {
+    5361.3.21 = {
         birth = yes
+    }
+
+    5381.5.5 = {
+        give_nickname = nick_the_hasty
+        effect = {
+            add_character_flag = {
+                flag = had_nickname_event
+            }
+        }
     }
 
     5392.4.3 = {
@@ -18373,6 +18558,15 @@ linemolug3 = { #Angmar start date ruler
     5360.11.27 = {
         add_spouse = linemolug4
     }
+    
+    5364.5.5 = {
+        give_nickname = nick_the_head_hunter
+        effect = {
+            add_character_flag = {
+                flag = had_nickname_event
+            }
+        }
+    }
 
     5425.11.22 = {
         trait = burned
@@ -18392,9 +18586,9 @@ linemolug3b = {
 
     sexuality = heterosexual
 
-    trait = lazy
-    trait = paranoid
-    trait = humble
+    trait = sadistic
+    trait = vengeful
+    trait = impatient
 
     diplomacy = 4
     martial = 7
@@ -18407,6 +18601,15 @@ linemolug3b = {
 
     5334.5.5 = {
         birth = yes
+    }
+
+    5364.5.5 = {
+        give_nickname = nick_dwarf_eater
+        effect = {
+            add_character_flag = {
+                flag = had_nickname_event
+            }
+        }
     }
 
     5435.12.29 = {
@@ -18866,6 +19069,15 @@ linekurrazhur3 = { #Angmar start date ruler
 
     5345.7.2 = {
         add_spouse = linekurrazhur4
+    }
+
+    5375.5.5 = {
+        give_nickname = nick_the_gutless
+        effect = {
+            add_character_flag = {
+                flag = had_nickname_event
+            }
+        }
     }
 
     5408.11.9 = {
