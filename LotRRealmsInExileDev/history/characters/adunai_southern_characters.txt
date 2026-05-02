@@ -222,7 +222,7 @@ lineofanballukkhorohin2 = { # Dâirukhôr the Rebuilder, who saw the recover of 
 		}	
 	}			
 }
-lineofanballukkhorohin3 = { # Pharazbâr the Golden, king during the second rise of Akhôrahil the Storm King and the war of the Thôn an-Khârlôkh, agreed to align with Akhôrahil in return for the annexation of Tulwang, which had been lost
+lineofanballukkhorohin3 = { # Pharazbâr the Golden, king during the second rise of Akhôrahil the Storm King and the war of the Thôn an-Khârlôkh, agreed to align with Akhôrahil in return for the annexation of Tulwang, which had been lost -- Rise of Angmar ruler
 	name = Belkhor
     dna = pharazbar_anbaluk_roa_king_dna
 				
@@ -249,7 +249,7 @@ lineofanballukkhorohin3 = { # Pharazbâr the Golden, king during the second rise
 		}	
 	}
 }
-lineofanballukkhorohin4 = { # Son of Pharazbâr, Sakulbâr the Daring	#juke note: angmar start date ruler # Alrain note: heir, not ruler
+lineofanballukkhorohin4 = { # Son of Pharazbâr, Sakulbâr the Daring
 	name = Sakulba_a_r
     dna = sakulbar_anbaluk_roa_dna
 				
@@ -258,7 +258,6 @@ lineofanballukkhorohin4 = { # Son of Pharazbâr, Sakulbâr the Daring	#juke note
 	culture = anbalukkhori
 	
 	father = lineofanballukkhorohin2
-	
 	
 	trait = physique_good_2
 	trait = education_martial_4	
@@ -275,7 +274,6 @@ lineofanballukkhorohin4 = { # Son of Pharazbâr, Sakulbâr the Daring	#juke note
 				flag = had_nickname_event
 			}
 		}
-        
 	}
 	5469.11.29 = {
 		death = { 		
@@ -34512,7 +34510,7 @@ linehammerdelgeneral14 = {
 		death = { death_reason = death_natural_causes }
 	}
 }
-linehammerdelgeneral15 = {
+linehammerdelgeneral15 = { # RoA ruler
 	name = Balkuzor
 	
 	dynasty = dynasty_hammerdelgenerals
@@ -34580,6 +34578,38 @@ linehammerdelgeneral16 = {
 		death = { death_reason = death_natural_causes }
 	}
 }
+linehammerdelgeneral16sister = {
+	name = Azrubari_i_
+	female = yes
+	
+	dynasty = dynasty_hammerdelgenerals
+	religion = faith_thani_hazad
+	culture = kharadunaim
+	
+	father = linehammerdelgeneral15
+	mother = lineofadunazir60sister
+	
+    trait = blood_of_numenor_3
+	trait = diligent
+	trait = gregarious
+	trait = trusting
+	trait = education_diplomacy_3
+	
+	diplomacy = 7
+	martial = 3
+	stewardship = 6
+	intrigue = 5
+	learning = 5
+	prowess = 2
+	
+	5339.9.19 = {
+		birth = yes
+	}
+
+	5477.7.17 = {
+		death = { death_reason = death_natural_causes }
+	}
+}
 linehammerdelgeneral17 = {
 	name = Farazo_o_n
 	
@@ -34609,6 +34639,40 @@ linehammerdelgeneral17 = {
 	}
 	5486.1.1 = {
 		death = { death_reason = death_natural_causes }
+	}
+}
+linehammerdelgeneral17brother = {
+	name = Lora_a_n
+	
+	dynasty = dynasty_hammerdelgenerals
+	religion = faith_thani_hazad
+	culture = kharadunaim
+	
+	father = linehammerdelgeneral16
+	mother = lineazariroth24bigsister
+	
+    trait = blood_of_numenor_3
+	trait = pensive
+    disallow_random_traits = yes
+	
+	diplomacy = 3
+	martial = 7
+	stewardship = 8
+	intrigue = 4
+	learning = 3
+	prowess = 6
+	
+	5369.9.19 = {
+		birth = yes
+	}
+	5385.9.19 = {
+		trait = fickle 
+		trait = arrogant 
+		trait = honest 
+		trait = education_stewardship_3
+	}
+	5433.3.13 = {
+		death = { death_reason = death_feast_accident }
 	}
 }
 linehammerdelgeneral18 = {
@@ -51785,6 +51849,43 @@ lineofbelzirani55 = {
     }
 
     5489.2.19 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofbelzirani56 = {
+    name = Karbazi_i_r
+
+    dynasty_house = house_belzirani
+    religion = faith_thani_hazad
+    culture = kharadunaim
+
+    father = lineofbelzirani52
+    mother = lineofziranihin1sister
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_5
+	trait = beauty_good_1
+    trait = brave
+    trait = wrathful
+    trait = honest
+	trait = education_martial_prowess_3
+
+    diplomacy = 3
+    martial = 6
+    stewardship = 5
+    intrigue = 5
+    learning = 5
+    prowess = 12
+
+    trait = education_martial_2
+
+    5338.5.29 = {
+        birth = yes
+    }
+
+    5505.5.15 = {
         death = { death_reason = death_natural_causes }
     }
 }
