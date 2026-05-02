@@ -2003,6 +2003,8 @@ h_amav_host = {
 	}
 }
 
+### Shayn ###
+
 d_ambason = {
 	color = { 254 226 17 }
 	capital = c_ambason
@@ -2021,6 +2023,23 @@ k_ambason = {
 	ignore_titularity_for_title_weighting = yes
 	de_jure_drift_disabled = no
 	no_automatic_claims = no
+}
+
+d_sanctum_of_the_maimaki = {
+	color = { 107 88 65 }
+	definite_form = yes
+	ruler_uses_title_name = no
+	landless = yes
+
+	capital = c_eluakrifar
+
+	ai_primary_priority = {
+		add = @always_primary_score
+	}
+
+	no_automatic_claims = yes
+	always_follows_primary_heir = yes
+	destroy_if_invalid_heir = yes
 }
 
 #### Admin Gondor Titles ####
