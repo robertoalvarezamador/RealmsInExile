@@ -843,6 +843,24 @@ gondor.0501 = { # Denethor reacts to Aragorn's return
 		custom_tooltip = gondor.0501.a.tt1
 		custom_tooltip = gondor.0501.a.tt2
 
+		if = {
+			limit = {
+				is_confederation_member = yes
+				root.confederation = {
+					any_confederation_member = {
+						has_title = title:e_bellakar
+					}
+				}
+				global_var:bellakar_north_focus = yes
+			}
+			scope:aragorn = {
+				trigger_event = {
+					id = bellakar_story.0227
+					days = 5
+				}
+			}
+		}
+
 		trigger = {
 			trigger_if = {
 				limit = { is_ai = yes }
@@ -1061,6 +1079,8 @@ gondor.0501 = { # Denethor reacts to Aragorn's return
 		}
 	}
 }
+
+
 
 gondor.0502 = { # Aragorn is allowed into Minas Tirith and is coronated
 	content_source = realms_dlc
