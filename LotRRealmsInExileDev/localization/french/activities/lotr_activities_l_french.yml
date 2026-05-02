@@ -301,6 +301,13 @@
  chose_book1_log: "[CHARACTER.GetShortUIName|U] décida de conserver [book_1.GetName]"
  chose_book2_log: "[CHARACTER.GetShortUIName|U] décida de conserver [book_2.GetName]"
  
+ explore_history_study_hard_intent_header: "Étudier ardemment:"
+ explore_history_study_hard_intent: "Étudier ardemment"
+ explore_history_study_hard_intent_desc: "Vous avez consacré beaucoup de ressources à la préparation de ceci, et vous comptez en tirer le meilleur parti."
+ explore_history_lost_stress_log_title: "Stress perdu"
+ explore_history_increased_legitimacy_log_title: "Légitimité accrue"
+ explore_history_studied_hard_log_title: "Étudié ardemment"
+
  #Guest Rules
  #activity_invite_other_elven_rulers: "Elven Rulers"
 
@@ -357,6 +364,13 @@
  ancestor_veneration_extra_funding: "Financement supplémentaire"
  ancestor_veneration_extra_funding_desc: "$EFFECT_LIST_BULLET$ Possibilité de choisir un second domaine d'attention\n\n#weak Moyens suffisants pour mener une vénération digne de mémoire et de respect.#!"
 
+ ancestor_veneration_study_hard_intent_header: "Étudier ardemment:"
+ ancestor_veneration_study_hard_intent: "Étudier ardemment"
+ ancestor_veneration_study_hard_intent_desc: "Vous avez consacré beaucoup de ressources à la préparation de ceci, et vous comptez en tirer le meilleur parti."
+ ancestor_veneration_lost_stress_log_title: "Stress perdu"
+ ancestor_veneration_increased_legitimacy_log_title: "Légitimité accrue"
+ ancestor_veneration_studied_hard_log_title: "Étudié ardemment"
+
  # Provinces
  activity_ancestor_veneration_destination_selection: "Se rendre sur un site disposant d'une grande bibliothèque offrira de meilleures opportunités d'étude."
  activity_ancestor_veneration_province_desc: "Vous tenez une Vénération des Ancêtres à [ROOT.Province.GetName]\n[ROOT.Province.GetName] est une [holding|El] de type Cité Souterraine\n"
@@ -364,14 +378,15 @@
  activity_ancestor_veneration.is_location_valid.not_in_list: "#N Cette province est en dehors du [realm|El] de votre [top_liege_possessive|E], n'est pas détenue par l'un de vos [contact_list_contacts|El] lettrés, et ne possède aucun registre significatif."
  TRAVEL_NAME_FOR_activity_ancestor_veneration: "[Character.GetFirstNamePossessiveNoTooltip] $activity_ancestor_veneration$"
 
- activity_ancestor_veneration_province_desc_wonder_mazalabkan: "#P +++ $building_wonder_mazalabkan$#!\n"
- activity_ancestor_veneration_province_desc_wonder_gundabad_02: "#P +++ $building_wonder_gundabad_02$#!\n"
- activity_ancestor_veneration_province_desc_wonder_mirrormere: "#P +++ $building_wonder_mirrormere$#!\n"
+ activity_ancestor_veneration_province_desc_wonder_isengard: "#P +++ $building_wonder_isengard_01$#!\n"
  activity_ancestor_veneration_province_desc_dwarven_hoard_01: "#P +++ [GetBuilding('dwarven_hoard_01').GetName]#!\n"
  activity_ancestor_veneration_province_desc_dwarven_hoard_02: "#P +++ [GetBuilding('dwarven_hoard_02').GetName]#!\n"
  activity_ancestor_veneration_province_desc_dwarven_hoard_03: "#P +++ [GetBuilding('dwarven_hoard_03').GetName]#!\n"
  activity_ancestor_veneration_province_desc_dwarven_hoard_04: "#P +++ [GetBuilding('dwarven_hoard_04').GetName]#!\n"
  activity_ancestor_veneration_province_desc_dwarven_hoard_05: "#P +++ [GetBuilding('dwarven_hoard_05').GetName]#!\n"
+ activity_ancestor_veneration_province_desc_wonder_mazalabkan: "#P +++ $building_wonder_mazalabkan$#!\n"
+ activity_ancestor_veneration_province_desc_wonder_gundabad_02: "#P +++ $building_wonder_gundabad_02$#!\n"
+ activity_ancestor_veneration_province_desc_wonder_mirrormere: "#P +++ $building_wonder_mirrormere$#!\n"
  activity_ancestor_veneration_province_desc_wonder_durin_throne_t5: "#P +++ $building_wonder_durin_throne_t5$#!\n"
  activity_ancestor_veneration_province_desc_wonder_nogrod_reborn: "#P +++ $building_wonder_nogrod_reborn$#!\n"
  activity_ancestor_veneration_province_desc_wonder_belegost_reborn: "#P +++ $building_wonder_belegost_reborn$#!\n"
@@ -406,6 +421,7 @@
  activity_ancestor_veneration_province_desc_wonder_nar_agathol: "#P + $building_wonder_nar_agathol$#!\n"
 
  ancestor_veneration_base_cost: "Coût de base"
+ ancestor_veneration_cost_discount_wonder_isengard: "Ce lieu dispose de  $building_wonder_isengard_01$#!"
  ancestor_veneration_cost_discount_dwarven_hoard_01: "Ce lieu dispose de  [GetBuilding('dwarven_hoard_01').GetName]#!"
  ancestor_veneration_cost_discount_dwarven_hoard_02: "Ce lieu dispose de  [GetBuilding('dwarven_hoard_02').GetName]#!"
  ancestor_veneration_cost_discount_dwarven_hoard_03: "Ce lieu dispose de  [GetBuilding('dwarven_hoard_03').GetName]#!"
@@ -985,7 +1001,8 @@
  
  opinion_attended_sailing_trip_guest: "M'a convié à une odyssée maritime"
  opinion_attended_sailing_trip_host: "A participé à mon odyssée maritime"
- 
+ sailing_variable_trigger: "Ne peut pas utiliser cette [activity|E] jusqu'à [GetCurrentDateWithDiff( GetVarTimeRemaining( GetPlayer.MakeScope, 'sailing_type_cooldown') )]"
+
  activity_sailing_province_desc_common_tradeport_minor: "#P + $building_type_common_tradeport_01$#! ([building|E])\n"
  activity_sailing_province_desc_common_tradeport_medium: "#P ++ $building_type_common_tradeport_01$#! ([building|E])\n"
  activity_sailing_province_desc_common_tradeport_major: "#P +++ $building_type_common_tradeport_01$#! ([building|E])\n"

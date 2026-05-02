@@ -1,8 +1,8 @@
 ﻿l_french:
  target_tier_title: "C’est un[recipient.Custom('FR_E')] [recipient.GetTitleTierName|l]"
  your_piety_level: "Votre [piety_level|El]"
- 
- 
+
+
  promised_to_not_convert_character: "Vous avez promis de ne pas convertir [recipient.Custom('FR_le_Char_U_Pi')][recipient.GetShortUIName] avant [GetCurrentDateWithDiff( GetVarTimeRemaining( recipient.MakeScope, 'cannot_be_converted_by_value') )]"
  promised_to_not_convert_county: "Vous avez promis de ne pas convertir la région de [county.GetName] avant [GetCurrentDateWithDiff( GetVarTimeRemaining( county.MakeScope, 'cannot_be_converted_by_value') )]"
  #For translators, all the antagonize stuff should be deleted before it reaches you. But if it does not, let us know. - Hugo
@@ -46,7 +46,7 @@
  fp3_antagonize_character_interaction.recipient_message.13: "Votre [recipient.Custom2('RelationToMe', SCOPE.sC('secondary_recipient'))], [secondary_recipient.Custom('FR_le_Char_Pi')][secondary_recipient.GetTitledFirstName], a fait récemment preuve d’une grande gentillesse, en aidant un autre membre de la [house|E] [secondary_recipient.GetHouse.GetBaseName] à résoudre un conflit, alors que toute erreur aurait pu nuire à sa propre réputation."
  fp3_antagonize_character_interaction.recipient_message.14: "Vous avez vraiment de la chance d’avoir [secondary_recipient.Custom('FR_le_Char_Pi')][secondary_recipient.GetTitledFirstName] comme [recipient.Custom2('RelationToMeShort', SCOPE.sC('secondary_recipient'))]. Nul ne défend sa [house|E] avec tant de passion ; vous pouvez vraiment compter sur [secondary_recipient.Custom('FR_LuiElle')]."
  fp3_antagonize_character_interaction.recipient_message.15: "[secondary_recipient.Custom('FR_le_Char_Pi')|U][secondary_recipient.GetTitledFirstName] est une personne merveilleuse. Peut-être devriez-vous changer d’avis à son sujet ?"
- 
+
  fp3_persian_struggle_previously_swayed_tt: "A précédemment été influencé pendant l’[persian_struggle|El] : $VALUE|=+0$"
  fp3_demand_submission_interaction: "Demander la soumission"
  fp3_demand_submission_interaction_desc: "Exigez la loyauté [recipient.Custom('FR_du_Char_U_Pi')][recipient.GetShortUINameNoTooltip] sous la forme d’un [hook|El] en usant de piété, ruse ou intimidation."
@@ -64,10 +64,10 @@
  DEMAND_SUBMISSION_RECIPIENT_IS_PARANOID: "[recipient.Custom('FR_le_Char_U_Pi')|U][recipient.GetShortUIName] est [GetTrait('paranoid').GetName(recipient.Self)|l] : $VALUE|=+0$"
  DEMAND_SUBMISSION_NOTIFICATION: "Il ne suffit pas de me reconnaître comme votre [recipient.GetFaith.ReligiousHeadName|l] ; vous devez aussi me céder toute autorité terrestre au nom [recipient.GetFaith.HighGodNamePossessive]."
  DEMAND_SUBMISSION_INSTALL_LOYALIST_WARNING: "Le [casus_belli|El] #high $fp3_install_loyalist_cb$#! est #V 50 %#! moins cher lorsqu’il est utilisé contre ce dirigeant"
- 
+
  I_AM_NOT_INVOLVED_IN_FP3_STRUGGLE: "Je ne suis pas [struggle_involved|El] dans l’[persian_struggle|El]"
  THEY_ARE_NOT_INVOLVED_IN_FP3_STRUGGLE: "[TARGET_CHARACTER.Custom('FR_le_Char_U_Pi')|U][TARGET_CHARACTER.GetShortUIName] n’est pas [struggle_involved|El][TARGET_CHARACTER.Custom('FR_E')|E] dans l’[persian_struggle|El]"
- 
+
  fp3_request_turkic_invasion_interaction: "Demander une incursion"
  lotr_request_easterling_invasion_interaction: "Appeler l'Invasion des Orientais" #LOTR
  recipient_secondary_lotr_request_easterling_invasion_interaction: "@trebuchet_icon! Envahisseur des Steppes" #LOTR
@@ -123,7 +123,7 @@
  AI_AVOID_LETHAL_DUEL_WITH_FAMILY: "Réticence à tuer un membre de la [close_family|El] : $VALUE|+=0$"
  AI_AVOID_LETHAL_DUEL: "Réticence à se battre à mort : $VALUE|+=0$"
  AI_NOT_SORYO_OR_BUSHIDO: "N'est pas un [government|El] [GetGovernment('japan_feudal_government').GetName] ou n'a pas la [tradition|El] [GetCultureTradition('tradition_tgp_bushido').GetName]: $VALUE|+=0$"
- 
+
  fp3_change_allegiance: "Rejoindre mon camp"
  fp3_change_allegiance.desc.actor_is_supporter: "Convaincre [recipient.Custom('FR_le_Char_U_Pi')][recipient.GetShortUIName] de devenir [GetTrait('fp3_struggle_supporter').GetName( GetNullCharacter )|l]"
  fp3_change_allegiance.desc.actor_is_detractor: "Convaincre [recipient.Custom('FR_le_Char_U_Pi')][recipient.GetShortUIName] de devenir [GetTrait('fp3_struggle_detractor').GetName( GetNullCharacter )|l]"
@@ -137,23 +137,23 @@
  #fp3_change_allegiance.tt.recently_changed_mind: "[recipient.Custom('FR_le_Char_U_Pi')|U][recipient.GetShortUIName] a récemment changé de position à la demande d’autrui"
  #fp3_change_allegiance.tt.recently_refused: "[recipient.Custom('FR_le_Char_U_Pi')|U][recipient.GetShortUIName] a récemment refusé de changer de position et ne veut plus entendre parler de cette question"
  #fp3_change_allegiance.tt.hof_is_d_sunni: "Le [head_of_faith|El] [recipient.Custom('FR_du_Char_U_Pi')][recipient.GetShortUIName] n’est pas [GetTitleByKey('d_sunni').Custom('GetIncumbentOrNone')]"
- 
+
  fp3_request_honorary_titles_interaction: "Demander un titre honorifique"
  fp3_request_honorary_titles_interaction_desc: "Demandez au [Concept('head_of_faith', 'chef')|E] de votre foi de vous honorer d’un titre spécifique"
- 
+
  new_honorary_title_acquired_title: "Nouveau titre honorifique reçu"
  one_of_the_title_is_available_tt: "Un titre honorifique est disponible"
- 
+
  fp3_request_house_unity_change_interaction: "Demande d’interférence dans l’unité de la maison"
  fp3_request_house_unity_change_interaction_desc: "Demandez au [Concept('head_of_faith', 'chef')|E] de votre foi d’orienter l’[house_unity|El] dans une certaine direction"
- 
+
  #you_are_the_liege_of_the_caliph_tt: "Vous êtes le [liege|El] [GetTitleByKey('d_sunni').GetHolder.Custom('FR_du_Char_Pi')][GetTitleByKey('d_sunni').GetHolder.GetTitledFirstName]"
- 
+
  DECREASE_HOUSE_UNITY: "Diminuer l’unité de la Maison"
  INCREASE_HOUSE_UNITY: "Augmenter l’unité de la Maison"
- 
+
  INTERACTION_DETRACTOR: "[recipient.Custom('FR_le_Char_U_Pi')|U][recipient.GetShortUIName|U] est [GetTrait('fp3_struggle_detractor').GetName( GetNullCharacter )|l] : $VALUE|0N$"
  INTERACTION_SUPPORTER: "[recipient.Custom('FR_le_Char_U_Pi')|U][recipient.GetShortUIName|U] est [GetTrait('fp3_struggle_supporter').GetName( GetNullCharacter )|l] : $VALUE|0N$"
  INTERACTION_FRIENDLY: "[actor.Custom('FR_le_Char_U_Pi')|U][actor.GetShortUIName] et [recipient.Custom('FR_le_Char_U_Pi')][recipient.GetShortUIName] ont une relation positive : $VALUE|+=0$"
- 
+
  fp3_clan_head_preference_tt: "[THIS.Char.GetShortUIName] : [SCOPE.ScriptValue('fp3_clan_head_preference_incumbent_value')|0] contre [SCOPE.ScriptValue('fp3_clan_head_preference_challenger_value')|0]"
