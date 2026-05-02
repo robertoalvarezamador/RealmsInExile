@@ -2069,7 +2069,7 @@ festival.019 = {
 	}
 
 	right_portrait = {
-		character = scope:play_planner # LotR - fixed vanilla error
+		character = scope:event_planner
 		animation = obsequious_bow
 	}
 
@@ -2542,7 +2542,7 @@ festival.022 = {
 				tags = { good }
 				character = root
 				root = {
-					add_gold = minor_gold_loss
+					remove_short_term_gold = minor_gold_value
 				}
 				scope:activity.activity_location.county = {
 					add_county_modifier = {
@@ -3070,7 +3070,7 @@ festival.100 = {
 				character = root
 				target = scope:target_character2
 				
-				scope:target_character.house ?= { 
+				scope:target_character.house ?= {
 					change_house_relation_effect = {
 						HOUSE = root.house
 						VALUE = house_relation_improve_minor_value
@@ -3326,7 +3326,7 @@ festival.101 = {
 	 		opinion = 20
 	 	}
 				
-		scope:target_character.house ?= { 
+		scope:target_character.house ?= {
 			change_house_relation_effect = {
 				HOUSE = root.house
 				VALUE = house_relation_improve_minor_value
@@ -3669,7 +3669,7 @@ festival.102 = {
 			 			}
 			 			change_influence = minor_influence_gain
 			 		}
-			 		house ?= { 
+			 		house ?= {
 						change_house_relation_effect = {
 							HOUSE = root.house
 							VALUE = house_relation_improve_minor_value
@@ -3706,6 +3706,7 @@ festival.102 = {
 		scope:activity = {
 			every_attending_character = {
 				limit = {
+					this != root
 					is_ai = yes
 					OR = {
 						has_trait = temperate
@@ -4766,7 +4767,7 @@ festival.105 = {
 			}
 		}
 
-		scope:target_character.house ?= { 
+		scope:target_character.house ?= {
 			change_house_relation_effect = {
 				HOUSE = root.house
 				VALUE = house_relation_improve_minor_value
@@ -5042,7 +5043,7 @@ festival.106 = {
 	option = {
 		name = festival.106.a 
 
-		scope:target_character.house ?= { 
+		scope:target_character.house ?= {
 			change_house_relation_effect = {
 				HOUSE = root.house
 				VALUE = house_relation_improve_minor_value
@@ -5168,7 +5169,7 @@ festival.106 = {
 			}
 		}
 
-		scope:target_character.house ?= { 
+		scope:target_character.house ?= {
 			change_house_relation_effect = {
 				HOUSE = root.house
 				VALUE = house_relation_damage_minor_value
@@ -5179,7 +5180,7 @@ festival.106 = {
 			}
 		}
 
-		scope:target_character.house ?= { 
+		scope:target_character.house ?= {
 			change_house_relation_effect = {
 				HOUSE = scope:target_character2.house
 				VALUE = house_relation_damage_minor_value
@@ -5467,7 +5468,7 @@ festival.107 = {
 			change_influence = minor_influence_loss
 		}
 
-		scope:target_character.house ?= { 
+		scope:target_character.house ?= {
 			change_house_relation_effect = {
 				HOUSE = root.house
 				VALUE = house_relation_damage_minor_value
@@ -5504,7 +5505,7 @@ festival.107 = {
 			change_influence = minor_influence_gain
 		}
 
-		scope:target_character.house ?= { 
+		scope:target_character.house ?= {
 			change_house_relation_effect = {
 				HOUSE = root.house
 				VALUE = house_relation_improve_minor_value
@@ -5764,7 +5765,7 @@ festival.108 = {
 			}			
 		}
 
-		scope:target_character.house ?= { 
+		scope:target_character.house ?= {
 			change_house_relation_effect = {
 				HOUSE = scope:target_character3.house
 				VALUE = house_relation_damage_minor_value
@@ -5834,7 +5835,7 @@ festival.108 = {
 			}
 		}
 
-		scope:target_character2.house ?= { 
+		scope:target_character2.house ?= {
 			change_house_relation_effect = {
 				HOUSE = root.house
 				VALUE = house_relation_improve_minor_value
@@ -5858,7 +5859,7 @@ festival.108 = {
 	}
 }
 
-festival.109 = { # Poetics Under Duress
+festival.109 = {
 	type = activity_event
 	title = festival.109.t
 	desc = festival.109.desc
@@ -6039,7 +6040,7 @@ festival.109 = { # Poetics Under Duress
 			}
 		}
 
-		scope:target_character.house ?= { 
+		scope:target_character.house ?= {
 			change_house_relation_effect = {
 				HOUSE = root.house
 				VALUE = house_relation_damage_minor_value
@@ -6100,7 +6101,7 @@ festival.109 = { # Poetics Under Duress
 			}
 		}
 
-		scope:target_character2.house ?= { 
+		scope:target_character2.house ?= {
 			change_house_relation_effect = {
 				HOUSE = root.house
 				VALUE = house_relation_damage_minor_value
@@ -6119,7 +6120,7 @@ festival.109 = { # Poetics Under Duress
 			}
 		}
 
-		scope:target_character.house ?= { 
+		scope:target_character.house ?= {
 			change_house_relation_effect = {
 				HOUSE = root.house
 				VALUE = house_relation_improve_minor_value
@@ -6339,7 +6340,7 @@ festival.114 = {
 			}			
 		}
 
-		scope:target_character.house ?= { 
+		scope:target_character.house ?= {
 			change_house_relation_effect = {
 				HOUSE = root.house
 				VALUE = house_relation_improve_minor_value
@@ -6573,7 +6574,7 @@ festival.1000 = {
 			modifier = respect_opinion
 			opinion = 15
 		}
-		scope:bloc_member_head_1.house = { 
+		scope:bloc_member_head_1.house = {
 			change_house_relation_effect = {
 				HOUSE = root.house
 				VALUE = house_relation_improve_minor_value
@@ -6597,7 +6598,7 @@ festival.1000 = {
 			modifier = insulted_opinion
 			opinion = -15
 		}
-		scope:bloc_member_head_1.house = { 
+		scope:bloc_member_head_1.house = {
 			change_house_relation_effect = {
 				HOUSE = scope:bloc_member_head_1.house.house_confederation.leading_house
 				VALUE = house_relation_damage_minor_value
@@ -6620,7 +6621,7 @@ festival.1000 = {
 				intent_target = scope:bloc_member_head_1
 			}
 		}
-		house = { 
+		house = {
 			change_house_relation_effect = {
 				HOUSE = scope:bloc_member_head_1.house
 				VALUE = house_relation_improve_minor_value
@@ -6647,7 +6648,7 @@ festival.1000 = {
 				intent_target = scope:bloc_member_head_2
 			}
 		}
-		house = { 
+		house = {
 			change_house_relation_effect = {
 				HOUSE = scope:bloc_member_head_2.house
 				VALUE = house_relation_improve_minor_value

@@ -4410,6 +4410,7 @@ bp1_yearly.5709 = {
 			faith = scope:rival_on_sight.faith
 			culture = scope:rival_on_sight.culture
 			age = scope:rival_on_sight.age
+			dynasty = none
 			gender_female_chance = root_faith_dominant_gender_adjusted_female_chance
 			save_scope_as = rival_friend
 		}
@@ -7179,6 +7180,7 @@ bp1_yearly.5725 = {
 	cooldown = { years = 25 }
 
 	trigger = {
+		is_ai = no
 
 		# DLC trigger
 		has_bp1_dlc_trigger = yes
@@ -7237,7 +7239,7 @@ bp1_yearly.5725 = {
 				add_trait_xp = {
 					trait = lifestyle_blademaster
 					value = 50
-	}
+				}
 			}
 		}
 	}
@@ -7612,6 +7614,7 @@ bp1_yearly.5728 = {
 					rarity = common
 					rarity = masterwork
 				}
+				NOT = { has_variable = artifact_prevent_transfer }
 			}
 			save_scope_as = burned_artifact
 		}
@@ -8781,30 +8784,29 @@ bp1_yearly.5805 = {
 
 # Find a suitable claimant to become a rival
 scripted_trigger bp1_yearly_8000_claimant_trigger = {
-    is_ai = yes
-    #is_adult = yes
+	is_ai = yes
 	is_lotr_adult = yes
-    is_landed = yes
-    is_imprisoned = no
-    # Shouldn't be intimidated
-    has_dread_level_towards = {
-        target = root
-        level < 1 
-    }
-    # Shouldn't be friendly
-    has_any_good_relationship_with_root_trigger = no
-    NOR = {
-        # only excluding existing rivals, not potential
-        has_relation_rival = root
-        has_relation_victim = root
-        has_relation_bully = root
-        # Shouldn't be family or allies
-        is_close_family_of = root
-        is_consort_of = root
-        is_allied_to = root
-        # Shouldn't be satisfied
-        has_trait = content
-    }
+	is_landed = yes
+	is_imprisoned = no
+	# Shouldn't be intimidated
+	has_dread_level_towards = {
+		target = root
+		level < 1
+	}
+	# Shouldn't be friendly
+	has_any_good_relationship_with_root_trigger = no
+	NOR = {
+		# only excluding existing rivals, not potential
+		has_relation_rival = root
+		has_relation_victim = root
+		has_relation_bully = root
+		# Shouldn't be family or allies
+		is_close_family_of = root
+		is_consort_of = root
+		is_allied_to = root
+		# Shouldn't be satisfied
+		has_trait = content
+	}
 }
 
 bp1_yearly.8000 = {
@@ -12757,7 +12759,7 @@ bp1_yearly.8130 = {
 				}
 			}
 			save_scope_as = murderous_scope
-			# Start Scheme if necessary
+			# Start Scheme if neccessary
 			if = {
 				limit = {
 					NOT = {

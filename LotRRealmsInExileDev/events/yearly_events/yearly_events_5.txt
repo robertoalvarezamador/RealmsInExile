@@ -195,7 +195,7 @@ yearly.5001 = {
 					limit = {
 						yearly_5001_valid_spouse_trigger = yes
 						save_temporary_scope_as = bickering_target_spouse
-						root = {					
+						root = {
 							any_relation = {
 								type = lover
 								yearly_5001_valid_lover_trigger = yes
@@ -1516,7 +1516,7 @@ yearly.5010 = {
 				opinion = 25
 			}
 		}
-		
+
 		if = {
 			limit = {
 				scope:bickering_vassal_1 = { has_relation_rival = root }
@@ -2940,7 +2940,7 @@ yearly.5024 = {
 											value < -20
 										}
 									}
-									ai_vengefulness >= medium_positive_vengefulness	
+									ai_vengefulness >= medium_positive_vengefulness
 								}
 							}
 							scope:scoped_heir = { cannot_be_killed = no }
@@ -2967,9 +2967,9 @@ yearly.5024 = {
 				}
 			}
 			hidden_effect = {
-				unknown_murder_effect = { 
-					VICTIM = scope:scoped_heir 
-					MURDERER = scope:helpful_councillor 
+				unknown_murder_effect = {
+					VICTIM = scope:scoped_heir
+					MURDERER = scope:helpful_councillor
 					REASON = death_accident
 				}
 			}
@@ -3116,7 +3116,7 @@ yearly.5024 = {
 			}
 		}
 		trait = paranoid
-		
+
 		scope:helpful_councillor = {
 			random_secret = {	
 				type = secret_murder
@@ -4080,7 +4080,7 @@ yearly.5040 = {
 						add_character_flag = {
 							flag = flag_yearly_5040_deadly_interrogation
 							days = 120
-						}					
+						}
 					}
 					trigger_event = yearly.5042
 				}
@@ -4095,15 +4095,15 @@ yearly.5040 = {
 								add = 10
 								has_trait = sadistic
 							}
-							trigger_event = yearly.5043  		
-						}	
+							trigger_event = yearly.5043
+						}
 						10 = {
 							send_interface_toast = {
 								left_icon = scope:whisperer_1
 								right_icon = scope:whisperer_2
 								title = yearly.5040.torturefail.desc
-							}	 		
-						}					
+							}
+						}
 					}
 				}
 			}
@@ -4357,7 +4357,7 @@ scripted_trigger suitable_courtier_yearly_5050_trigger = {
 		is_spouse_of = root
 		is_close_or_extended_family_of = root
 		is_theocratic_lessee = yes # Your wife cannot ask you to banish your bishop!
-		
+
 		any_relation = {
 			type = friend
 			is_spouse_of = root
@@ -4777,13 +4777,13 @@ yearly.5051 = {
 		character = scope:scoped_spouse
 		animation = shock
 	}
-	
+
 
 	trigger = {
 		scope:scoped_spouse = { is_alive = yes }
 		is_spouse_of = scope:scoped_spouse
 	}
-	
+
 	option = { #Hook spouse.
 		name = yearly.5051.z
 		trigger = {
@@ -5030,7 +5030,7 @@ yearly.5052 = {
 		scope:scoped_spouse = { is_alive = yes }
 		is_spouse_of = scope:scoped_spouse
 	}
-	
+
 	option = { #Punish courtier.
 		name = yearly.5052.a
 		scope:scoped_spouse = {
@@ -5508,11 +5508,11 @@ yearly.8000 = { # Vassal offers liege a gift, by Alexander Oltner
 		character = scope:vassal
 		animation = personality_content
 	}
-	
+
 	trigger = {
 		NOT = { has_character_flag = had_event_yearly_8000 }
 		is_capable_adult = yes
-		
+
 		#Find a suitable vassal
 		any_vassal = {
 			yearly_8000_vassal_trigger = yes
@@ -5523,7 +5523,7 @@ yearly.8000 = { # Vassal offers liege a gift, by Alexander Oltner
 	weight_multiplier = {
 		base = 1
 	}
-	
+
 	immediate = {
 		add_character_flag = {
 			flag = had_event_yearly_8000
@@ -5536,21 +5536,21 @@ yearly.8000 = { # Vassal offers liege a gift, by Alexander Oltner
 			save_scope_as = vassal
 		}
 	}
-	
+
 	option = { # Paranoid option
 		name = yearly.8000.d
-		
+
 		trigger = {
 			has_trait = paranoid
 		}
-		
+
 		if = {
 			limit = {
 				stress > 0
 			}
 			add_stress = minor_stress_loss
 		}
-		
+
 		scope:vassal = {
 			add_opinion = {
 				modifier = respect_opinion
@@ -5569,22 +5569,22 @@ yearly.8000 = { # Vassal offers liege a gift, by Alexander Oltner
 
 	option = { # Accept the vassal's gift
 		name = yearly.8000.a
-		
+
 		scope:vassal = {
 			pay_treasury_or_gold = {
 				target = root
 				value = medium_treasury_or_gold_value
 			}
-			
+
 			add_opinion = {
 				modifier = respect_opinion
 				target = root
 				opinion = 15
 			}
 		}
-		
+
 		add_prestige = minor_prestige_value
-		
+
 		hidden_effect = {
 			add_opinion = {
 				modifier = respect_opinion
@@ -5609,23 +5609,23 @@ yearly.8000 = { # Vassal offers liege a gift, by Alexander Oltner
 			generous = medium_stress_impact_gain
 		}
 	}
-	
+
 	option = { # Make the vassal pay more
 		name = yearly.8000.b
-		
+
 		scope:vassal = {
 			pay_treasury_or_gold = {
 				target = root
 				value = major_treasury_or_gold_value
 			}
-			
+
 			add_opinion = {
 				modifier = respect_opinion
 				target = root
 				opinion = -30
 			}
 		}
-		
+
 		add_prestige = medium_prestige_value
 
 		ai_chance = {
@@ -5637,13 +5637,13 @@ yearly.8000 = { # Vassal offers liege a gift, by Alexander Oltner
 					ai_greed < 0
 				}
 			}
-			
+
 			modifier = {
 				factor = 2
 				ai_honor < 0
 				ai_greed > 0
 			}
-			
+
 			modifier = {
 				factor = 10
 				ai_honor <= high_negative_ai_value
@@ -5661,10 +5661,10 @@ yearly.8000 = { # Vassal offers liege a gift, by Alexander Oltner
 			honest = minor_stress_impact_gain
 		}
 	}
-	
+
 	option = { # Use the money to befriend the vassal
 		name = yearly.8000.c
-		
+
 		trigger = {
 			NAND = {
 				OR = {
@@ -5678,7 +5678,7 @@ yearly.8000 = { # Vassal offers liege a gift, by Alexander Oltner
 				}
 			}
 		}
-		
+
 		scope:vassal = {
 			add_opinion = {
 				modifier = respect_opinion
@@ -5686,7 +5686,7 @@ yearly.8000 = { # Vassal offers liege a gift, by Alexander Oltner
 				opinion = 35
 			}
 		}
-		
+
 		add_prestige = medium_prestige_value
 		if = {
 			limit = {
@@ -5728,10 +5728,10 @@ yearly.8000 = { # Vassal offers liege a gift, by Alexander Oltner
 			arbitrary = medium_stress_impact_gain
 		}
 	}
-	
+
 	option = { # Eat the vassal
 		name = yearly.8000.e
-		
+
 		trigger = {
 			scope:vassal = { cannot_be_killed = no }
 			OR = {
@@ -5744,7 +5744,7 @@ yearly.8000 = { # Vassal offers liege a gift, by Alexander Oltner
 				any_secret = { type = secret_cannibal }
 			}
 		}
-		
+
 		scope:vassal = {
 			pay_treasury_or_gold = {
 				target = root
@@ -5760,7 +5760,7 @@ yearly.8000 = { # Vassal offers liege a gift, by Alexander Oltner
 				REASON = death_eaten
 			}
 		}
-		
+
 		add_prestige = medium_prestige_value
 		add_stress = massive_stress_loss
 		random = {
@@ -5773,7 +5773,7 @@ yearly.8000 = { # Vassal offers liege a gift, by Alexander Oltner
 				}
 			}
 		}
-		
+
 		ai_chance = {
 			base = 100
 			modifier = {
@@ -5784,7 +5784,7 @@ yearly.8000 = { # Vassal offers liege a gift, by Alexander Oltner
 				}
 			}
 		}
-		
+
 		stress_impact = {
 			paranoid = medium_stress_impact_gain
 		}
@@ -5813,13 +5813,13 @@ yearly.8100 = { # The peasantry of a Domain province gives you a gift, by Alexan
 		outfit_tags = { beggar_rags }
 		hide_info = yes
 	}
-	
+
 	override_background = { reference = market }
-	
+
 	trigger = {
 		NOT = { has_character_flag = had_event_yearly_8100 }
 		is_capable_adult = yes
-		
+
 		#Find a suitable county
 		any_held_title = {
 			yearly_8100_county_trigger = yes
@@ -5830,7 +5830,7 @@ yearly.8100 = { # The peasantry of a Domain province gives you a gift, by Alexan
 	weight_multiplier = {
 		base = 1
 	}
-	
+
 	immediate = {
 		add_character_flag = {
 			flag = had_event_yearly_8100
@@ -5864,7 +5864,7 @@ yearly.8100 = { # The peasantry of a Domain province gives you a gift, by Alexan
 
 	option = { # Accept the gift
 		name = yearly.8100.a
-		
+
 		add_gold = minor_gold_value
 
 		ai_chance = {
@@ -5879,10 +5879,10 @@ yearly.8100 = { # The peasantry of a Domain province gives you a gift, by Alexan
 			generous = medium_stress_impact_gain
 		}
 	}
-	
+
 	option = { # Make the County pay more
 		name = yearly.8100.b
-		
+
 		add_gold = major_gold_value
 		add_dread = medium_dread_gain
 		scope:county = {
@@ -5891,7 +5891,7 @@ yearly.8100 = { # The peasantry of a Domain province gives you a gift, by Alexan
 
 		ai_chance = {
 			base = 25
-			
+
 			modifier = {
 				factor = 10
 				ai_honor <= high_negative_ai_value
@@ -5908,10 +5908,10 @@ yearly.8100 = { # The peasantry of a Domain province gives you a gift, by Alexan
 			honest = minor_stress_impact_gain
 		}
 	}
-	
+
 	option = { # Reinvest the money
 		name = yearly.8100.c
-		
+
 		scope:county = {
 			add_county_modifier = {
 				modifier = reinvested_in_province_modifier
@@ -5965,7 +5965,7 @@ yearly.8200 = { # Your realm priest offers you part of a large donation, by Alex
 		character = scope:realm_priest
 		animation = steward
 	}
-	
+
 	trigger = {
 		NOT = { has_character_flag = had_event_yearly_8200 }
 		is_capable_adult = yes
@@ -5974,7 +5974,7 @@ yearly.8200 = { # Your realm priest offers you part of a large donation, by Alex
 			government_has_flag = government_is_tribal
 			government_has_flag = government_is_nomadic
 		}
-		
+
 		exists = cp:councillor_court_chaplain
 		cp:councillor_court_chaplain = {
 			is_available_ai_adult = yes
@@ -5993,7 +5993,7 @@ yearly.8200 = { # Your realm priest offers you part of a large donation, by Alex
 	weight_multiplier = {
 		base = 1
 	}
-	
+
 	immediate = {
 		add_character_flag = {
 			flag = had_event_yearly_8200
@@ -6011,19 +6011,19 @@ yearly.8200 = { # Your realm priest offers you part of a large donation, by Alex
 			}
 		}
 	}
-	
+
 	option = { # Have the priest denounced as a heretic and burned
 		name = yearly.8200.a
 		trait = zealous
-		
+
 		trigger = {
 			has_trait = zealous
 			NOT = { is_elf = yes }
 		}
-		
+
 		add_piety = medium_piety_gain
 		add_dread = medium_dread_gain
-		
+
 		scope:realm_priest = {
 			add_trait = burned #LotR
 			death = {
@@ -6056,7 +6056,7 @@ yearly.8200 = { # Your realm priest offers you part of a large donation, by Alex
 
 	option = { # Accept the gift
 		name = yearly.8200.b
-		
+
 		scope:realm_priest = {
 			pay_treasury_or_gold = {
 				target = root
@@ -6076,10 +6076,10 @@ yearly.8200 = { # Your realm priest offers you part of a large donation, by Alex
 			generous = medium_stress_impact_gain
 		}
 	}
-	
+
 	option = { # Make the Priest give you the entire donation
 		name = yearly.8200.c
-		
+
 		scope:realm_priest = {
 			pay_treasury_or_gold = {
 				target = root
@@ -6095,7 +6095,7 @@ yearly.8200 = { # Your realm priest offers you part of a large donation, by Alex
 
 		ai_chance = {
 			base = 25
-			
+
 			modifier = {
 				factor = 0
 				OR = {
@@ -6120,12 +6120,12 @@ yearly.8200 = { # Your realm priest offers you part of a large donation, by Alex
 			honest = minor_stress_impact_gain
 		}
 	}
-	
+
 	option = { # Donate it to the poor
 		name = yearly.8200.d
-		
+
 		add_piety = major_piety_gain
-		
+
 		scope:realm_priest = {
 			add_opinion = {
 				modifier = pious_opinion
@@ -6136,7 +6136,7 @@ yearly.8200 = { # Your realm priest offers you part of a large donation, by Alex
 
 		ai_chance = {
 			base = 25
-			
+
 			modifier = {
 				factor = 0
 				OR = {
@@ -6151,7 +6151,7 @@ yearly.8200 = { # Your realm priest offers you part of a large donation, by Alex
 			cynical = minor_stress_impact_gain
 		}
 	}
-	
+
 }
 
 scripted_trigger yearly_8300_vassal_trigger = {
@@ -6187,15 +6187,15 @@ yearly.8300 = { # A group of vassals collectively wish to contribute to your war
 	}
 	lower_left_portrait = scope:vassal_2
 	lower_right_portrait = scope:vassal_4
-	
+
 	trigger = {
 		NOT = { has_character_flag = had_event_yearly_8300 }
 		is_capable_adult = yes
 		is_at_war = yes
 		is_in_civil_war = no
-		
+
 		NOT = { treasury_or_gold >= major_treasury_or_gold_value }
-		
+
 		any_vassal = {
 			count >= 4
 			yearly_8300_vassal_trigger = yes
@@ -6216,7 +6216,7 @@ yearly.8300 = { # A group of vassals collectively wish to contribute to your war
 			gold < 0
 		}
 	}
-	
+
 	immediate = {
 		add_character_flag = {
 			flag = had_event_yearly_8300
@@ -6261,7 +6261,7 @@ yearly.8300 = { # A group of vassals collectively wish to contribute to your war
 			save_scope_as = vassal_4
 		}
 	}
-	
+
 	option = { # Lunatic: I'd much rather levy your pants!
 		name = yearly.8300.d
 		trait = lunatic_1
@@ -6272,7 +6272,7 @@ yearly.8300 = { # A group of vassals collectively wish to contribute to your war
 				has_trait = lunatic_genetic
 			}
 		}
-		
+
 		add_prestige = major_prestige_value
 		if = {
 			limit = {
@@ -6280,7 +6280,7 @@ yearly.8300 = { # A group of vassals collectively wish to contribute to your war
 			}
 			add_stress = major_stress_impact_loss
 		}
-		
+
 		scope:vassal_1 = {
 			add_prestige = medium_prestige_loss
 			add_opinion = {
@@ -6321,7 +6321,7 @@ yearly.8300 = { # A group of vassals collectively wish to contribute to your war
 
 	option = { # Accept the gift
 		name = yearly.8300.a
-		
+
 		scope:vassal_1 = {
 			pay_treasury_or_gold = {
 				target = root
@@ -6358,7 +6358,7 @@ yearly.8300 = { # A group of vassals collectively wish to contribute to your war
 				add_prestige = minor_prestige_value
 			}
 		}
-		
+
 		hidden_effect = {
 			add_opinion = {
 				modifier = respect_opinion
@@ -6394,10 +6394,10 @@ yearly.8300 = { # A group of vassals collectively wish to contribute to your war
 			generous = minor_stress_impact_gain
 		}
 	}
-	
+
 	option = { # Seize all they have
 		name = yearly.8300.b
-		
+
 		scope:vassal_1 = {
 			pay_treasury_or_gold = {
 				target = root
@@ -6426,7 +6426,7 @@ yearly.8300 = { # A group of vassals collectively wish to contribute to your war
 
 		ai_chance = {
 			base = 25
-			
+
 			modifier = {
 				factor = 0
 				OR = {
@@ -6434,7 +6434,7 @@ yearly.8300 = { # A group of vassals collectively wish to contribute to your war
 					ai_greed < 0
 				}
 			}
-			
+
 			modifier = {
 				factor = 4
 				ai_greed >= medium_positive_ai_value
@@ -6447,12 +6447,12 @@ yearly.8300 = { # A group of vassals collectively wish to contribute to your war
 			brave = minor_stress_impact_gain
 		}
 	}
-	
+
 	option = { # Appreciate the gesture, but keep the money
 		name = yearly.8300.c
-		
+
 		add_prestige = minor_prestige_value
-		
+
 		scope:vassal_1 = {
 			add_opinion = {
 				modifier = respect_opinion
@@ -6481,7 +6481,7 @@ yearly.8300 = { # A group of vassals collectively wish to contribute to your war
 				opinion = 10
 			}
 		}
-		
+
 		ai_chance = {
 			base = 25
 		}
@@ -6490,7 +6490,7 @@ yearly.8300 = { # A group of vassals collectively wish to contribute to your war
 			greedy = major_stress_impact_gain
 		}
 	}
-	
+
 }
 
 scripted_trigger yearly_8400_guest_trigger = {
@@ -6504,7 +6504,7 @@ scripted_trigger yearly_8400_guest_trigger = {
 		}
 	}
 	save_temporary_scope_as = deviant_guest
-	trait_is_criminal_in_faith_trigger = { TRAIT = deviant FAITH = scope:deviant_guest.faith GENDER_CHARACTER = scope:deviant_guest }
+	trait_is_criminal_in_faith_trigger = { TRAIT = trait:deviant FAITH = scope:deviant_guest.faith GENDER_CHARACTER = scope:deviant_guest }
 }
 
 scripted_trigger yearly_8400_court_target_trigger = {
@@ -6530,22 +6530,22 @@ yearly.8400 = { # Discover that a guest is a deviant, by Alexander Oltner
 		character = scope:deviant_guest
 		animation = shock
 	}
-	
+
 	trigger = {
 		NOT = { has_character_flag = had_event_yearly_8400 }
 		is_capable_adult = yes
-		
+
 		any_courtier_or_guest = {
 			yearly_8400_guest_trigger = yes
 		}
-		
-		trait_is_criminal_in_faith_trigger = { TRAIT = deviant FAITH = root.faith GENDER_CHARACTER = scope:deviant_guest }
+
+		trait_is_criminal_in_faith_trigger = { TRAIT = trait:deviant FAITH = root.faith GENDER_CHARACTER = scope:deviant_guest }
 	}
 
 	weight_multiplier = {
 		base = 1
 	}
-	
+
 	immediate = {
 		add_character_flag = {
 			flag = had_event_yearly_8400
@@ -6581,7 +6581,7 @@ yearly.8400 = { # Discover that a guest is a deviant, by Alexander Oltner
 				}
 			}
 		}
-		
+
 		if = {
 			limit = {
 				is_ai = no
@@ -6615,7 +6615,7 @@ yearly.8400 = { # Discover that a guest is a deviant, by Alexander Oltner
 			trigger = { exists = scope:appropriate_court_target_owner }
 			text = yearly.8400.special
 		}
-		
+
 		scope:deviant_guest_secret = {
 			reveal_to = root
 		}
@@ -6634,7 +6634,7 @@ yearly.8400 = { # Discover that a guest is a deviant, by Alexander Oltner
 				select_and_move_to_pool_effect = yes
 			}
 		}
-		
+
 		ai_chance = {
 			base = 100
 			modifier = {
@@ -6653,12 +6653,12 @@ yearly.8400 = { # Discover that a guest is a deviant, by Alexander Oltner
 			just = medium_stress_impact_gain
 		}
 	}
-	
+
 	option = { # Expose and throw them in jail
 		name = yearly.8400.b
-		
+
 		add_piety = major_piety_gain
-		
+
 		scope:deviant_guest_secret = {
 			expose_secret = root
 		}
@@ -6670,17 +6670,17 @@ yearly.8400 = { # Discover that a guest is a deviant, by Alexander Oltner
 
 		ai_chance = {
 			base = 25
-			
+
 			modifier = {
 				factor = 0
 				ai_zeal < 0
 			}
-			
+
 			modifier = {
 				factor = 0
 				has_trait = forgiving
 			}
-			
+
 			modifier = {
 				factor = 5
 				ai_zeal >= medium_positive_ai_value
@@ -6692,14 +6692,14 @@ yearly.8400 = { # Discover that a guest is a deviant, by Alexander Oltner
 			deviant = massive_stress_impact_gain
 		}
 	}
-	
+
 	option = { # Learn of the secret and let them stay
 		name = yearly.8400.c
-		
+
 		scope:deviant_guest_secret = {
 			reveal_to = root
 		}
-		
+
 		scope:deviant_guest = {
 			add_opinion = {
 				modifier = kindness_opinion
@@ -6707,7 +6707,7 @@ yearly.8400 = { # Discover that a guest is a deviant, by Alexander Oltner
 				opinion = 25
 			}
 		}
-			
+
 		ai_chance = {
 			base = 100
 		}
@@ -6717,30 +6717,30 @@ yearly.8400 = { # Discover that a guest is a deviant, by Alexander Oltner
 			just = medium_stress_impact_gain
 		}
 	}
-	
+
 	option = { # Learn of the secret, and... join in on the fun
 		name = yearly.8400.d
-		
+
 		scope:deviant_guest_secret = {
 			reveal_to = root
 		}
-		
+
 		give_deviant_secret_or_trait_effect = yes
-		
+
 		if = {
 			limit = {
 				stress > 0
 			}
 			add_stress = monumental_stress_loss
 		}
-		
+
 		if = {
 			limit = {
 				can_set_relation_friend_trigger = { CHARACTER = scope:deviant_guest }
 			}
 			set_relation_friend = { reason = friend_deviant_fun target = scope:deviant_guest }
 		}
-		
+
 		ai_chance = {
 			base = 5
 			modifier = {
@@ -6754,7 +6754,7 @@ yearly.8400 = { # Discover that a guest is a deviant, by Alexander Oltner
 			temperate = major_stress_impact_gain
 		}
 	}
-	
+
 	after = {
 		scope:deviant_guest = {
 			if = {
@@ -6787,7 +6787,7 @@ yearly.8500 = { # Your Head of Faith sends you a gift if you're fighting heathen
 			desc = yearly.8500.desc.b
 		}
 	}
-	
+
 	trigger = {
 		NOT = { has_character_flag = had_event_yearly_8500 }
 		is_capable_adult = yes
@@ -6823,7 +6823,7 @@ yearly.8500 = { # Your Head of Faith sends you a gift if you're fighting heathen
 			gold < 0
 		}
 	}
-	
+
 	immediate = {
 		add_character_flag = {
 			flag = had_event_yearly_8500
@@ -6833,10 +6833,10 @@ yearly.8500 = { # Your Head of Faith sends you a gift if you're fighting heathen
 			save_scope_as = current_head_of_faith
 		}
 	}
-	
+
 	option = {
 		name = yearly.8500.a
-		
+
 		scope:current_head_of_faith = {
 			pay_treasury_or_gold = {
 				target = root
@@ -6844,10 +6844,10 @@ yearly.8500 = { # Your Head of Faith sends you a gift if you're fighting heathen
 			}
 		}
 	}
-	
+
 	option = {
 		name = yearly.8500.b
-		
+
 		add_piety = medium_piety_gain
 		scope:current_head_of_faith = {
 			add_opinion = {
@@ -6885,21 +6885,13 @@ yearly.9020 = {
 	}
 	left_portrait = scope:marshal #cp:councillor_marshal
 	right_portrait = scope:knight
-	
+
 	trigger = {
 		NOT = { has_character_flag = had_event_yearly_9020 }
 		NOT = { has_character_modifier = yearly_9020_personal_war_elephant }
 		is_available_adult = yes
 		is_at_war = no
-		# number_maa_regiments_of_type = { #LotR
-		# 	type = war_elephant
-		# 	value > 0
-		# }
-		#number_maa_regiments_of_type = { #LotR
-		#	type = war_mumak
-		#	value > 0
-		#}
-		"number_maa_regiments_of_type(war_mumak)" > 0
+		"number_maa_regiments_of_type(war_mumak)" > 0 #LOTR
 		exists = cp:councillor_marshal
 		any_knight = {
 			yearly_9020_knight_trigger = yes
@@ -6908,13 +6900,13 @@ yearly.9020 = {
 			yearly_9020_county_trigger = yes
 		}
 	}
-	
+
 	immediate = {
 		add_character_flag = {
 			flag = had_event_yearly_9020
 			years = 25
 		}
-		
+
 		cp:councillor_marshal = {
 			save_scope_as = marshal
 		}
@@ -6943,10 +6935,10 @@ yearly.9020 = {
 			save_scope_as = county
 		}
 	}
-	
+
 	option = { #Keep it yourself
 		name = yearly.9020.a
-		
+
 		add_character_modifier = {
 			modifier = yearly_9020_personal_war_elephant
 			years = 40
@@ -6955,7 +6947,7 @@ yearly.9020 = {
 		stress_impact = {
 			generous = minor_stress_impact_gain
 		}
-		
+
 		ai_chance = {
 			base = 100
 			modifier = {
@@ -6970,14 +6962,14 @@ yearly.9020 = {
 	}
 	option = { #Gift it to your Marshal
 		name = yearly.9020.b
-		
+
 		trigger = {
 			exists = scope:marshal
 			scope:marshal = {
 				NOT = { has_character_modifier = yearly_9020_personal_war_elephant }
 			}
 		}
-		
+
 		scope:marshal = {
 			add_character_modifier = {
 				modifier = yearly_9020_personal_war_elephant
@@ -6989,7 +6981,7 @@ yearly.9020 = {
 				opinion = 20
 			}
 		}
-		
+
 		ai_chance = {
 			base = 100
 			modifier = {
@@ -7003,9 +6995,9 @@ yearly.9020 = {
 	}
 	option = { #Gift it to a Knight
 		name = yearly.9020.c
-		
+
 		trigger = { exists = scope:knight }
-		
+
 		scope:knight = {
 			add_character_modifier = {
 				modifier = yearly_9020_personal_war_elephant
@@ -7017,12 +7009,12 @@ yearly.9020 = {
 				opinion = 20
 			}
 		}
-		
+
 		ai_chance = {
 			base = 200
 		}
 	}
-	
+
 	option = { #Release the Elephant
 #		name = {
 #			trigger = { religion = religion:hinduism_religion }
@@ -7034,7 +7026,7 @@ yearly.9020 = {
 #		}
 		
 		add_piety = medium_piety_gain
-		
+
 		ai_chance = {
 			base = 100
 		}

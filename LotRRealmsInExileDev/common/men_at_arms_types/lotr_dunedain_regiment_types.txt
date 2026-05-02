@@ -41,7 +41,7 @@ gondorian_footmen = { # Armored spearmen, represent elite formations organized i
 	}
 
 	damage = 38
-	toughness = 24
+	toughness = 34
 	pursuit = 0
 	screen = 20
 	
@@ -234,7 +234,7 @@ rangers_of_ithilien = {
 	counters = {
 		skirmishers = 1
 		elephant_cavalry = 1
-		monster = 1
+		monster = 1.5
 	}
 
 	buy_cost = { gold = 120 }
@@ -302,6 +302,7 @@ harondorim_rangers = {
 		pikemen = 1
 		heavy_infantry = 1
 		elephant_cavalry = 1
+		monster = 1
 	}
 
 	buy_cost = { gold = 155 }
@@ -459,8 +460,8 @@ swan_knights = {
 
 
 	counters = {
-		skirmishers = 2
-		archers = 1
+		skirmishers = 1
+		archers = 2
 	}
 
 	buy_cost = { gold = 285 }
@@ -504,6 +505,7 @@ wardens_tirith_aear = {
 		heavy_cavalry = 1
 		camel_cavalry = 1
 		elephant_cavalry = 1
+		monster = 1
 	}
 
 	buy_cost = { gold = 165 }
@@ -553,6 +555,7 @@ gondorian_clansmen = {
 
 	counters = {
 		heavy_infantry = 2
+		monster = 1
 	}
 
 	winter_bonus = {
@@ -1155,35 +1158,30 @@ talon_knights = { #Elite of the elite Dol Amroth knights
 		}
 	}
 	
-	damage = 145
-	toughness = 100
-	pursuit = 0
-	screen = 30
+	damage = 36
+	toughness = 56
+	pursuit = 5
+	screen = 25
 
 	counters = {
 		pikemen = 1 
-		skirmishers = 1
-		heavy_infantry = 1
+		archers = 1
 		peasant_militia = 2
 	}
 
-	buy_cost = { gold = 250 }
-	low_maintenance_cost = { gold = 1 }
-	high_maintenance_cost = { gold = 3 }
+	buy_cost = { gold = 140 }
+	low_maintenance_cost = { gold = 0.5 }
+	high_maintenance_cost = { gold = 1.5 }
 	
 	stack = 50
 
 	icon = talon_knights
 	
 	terrain_bonus = {
-		plains = { damage = 15 toughness = 12 screen = 5 }
-		drylands = { damage = 15 toughness = 12 screen = 5 }
-		hills = { damage = 8 toughness = 6 screen = 3 }
+		plains = { damage = 5 toughness = 8 pursuit = 1 screen = 4 }
+		farmlands = { damage = 5 toughness = 8 pursuit = 1 screen = 4 }
 	}
-	winter_bonus = {
-		normal_winter = { damage = 8 toughness = 6 screen = 3 }
-		harsh_winter = { damage = 8 toughness = 6 screen = 3 }
-	}
+
 }
 
 # haven_guard = { 

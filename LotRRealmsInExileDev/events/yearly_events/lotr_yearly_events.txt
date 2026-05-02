@@ -1,0 +1,480 @@
+﻿namespace = lotr_yearly
+
+### LotR Yearly Events ###
+#	lotr_yearly.0001-0099		Childhood Parent/Guardian Events
+#	
+
+
+
+###############################################
+###	CHILDHOOD PARENT/GUARDIAN EVENTS		###
+### lotr_yearly.0001-0099					###
+###############################################
+# Events from the perspective of a parent/guardian/host
+
+
+# The Longing - Parent/Guardian perspective, Child wants to go to sea 
+# by Juke
+scripted_trigger lotr_yearly_0001_eligible_child_trigger = {
+	age >= 6
+	age < 15
+	is_available = yes
+	is_ai = yes
+	location = root.location
+	NOT = { has_trait = lifestyle_mariner }
+	can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = ROOT } # As a shorthand for 'Is it considered fine for them to steer ships'
+	NOT = { has_variable = had_lotr_yearly_0001_learning_event }
+}
+scripted_trigger lotr_yearly_0001_model_sailor_trigger = {
+	is_available_ai_adult = yes
+	has_trait = lifestyle_mariner
+}
+lotr_yearly.0001 = {
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_yearly.0001.t
+	desc = {
+		desc = lotr_yearly.0001.desc.intro
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:sailor_child = {
+						OR = {
+							is_child_of = root
+							is_grandchild_of = root
+							is_great_grandchild_of = root
+						}
+					}
+				}
+				desc = lotr_yearly.0001.desc.parent
+			}
+			desc = lotr_yearly.0001.desc.guardian
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = scope:model_sailor } }
+				desc = lotr_yearly.0001.desc.nosailor
+			}
+			triggered_desc = {
+				trigger = { scope:model_sailor = ROOT }
+				desc = lotr_yearly.0001.desc.model_sailor_you
+			}
+			triggered_desc = {
+				trigger = {
+					scope:model_sailor = {
+						is_close_or_extended_family_of = scope:sailor_child
+					}
+				}
+				desc = lotr_yearly.0001.desc.model_sailor_family
+			}
+			desc = lotr_yearly.0001.desc.model_sailor
+		}
+		desc = lotr_yearly.0001.desc.outro
+	}
+	theme = family
+	override_background = { reference = docks }
+	left_portrait = {
+		character = root
+		triggered_animation = {
+			trigger = { has_trait = callous }
+			animation = personality_cynical
+		}
+	}
+
+	right_portrait = {
+		character = scope:sailor_child
+		animation = love
+	}
+
+	lower_center_portrait = {
+		trigger = { NOT = { scope:model_sailor ?= root } }
+		character = scope:model_sailor
+	}
+
+	#Set up the cooldown
+	cooldown = { years = 10 }
+
+	trigger = {
+		#Standard checks
+		is_available_adult = yes
+		lotr_can_sail = yes
+		is_landed_or_landless_administrative = yes
+		capital_county ?= {
+			any_county_province = {
+				is_coastal = yes
+				has_holding = yes
+			}
+		}
+		OR = {
+			any_courtier = {
+				OR = {
+					is_child_of = root
+					is_grandchild_of = root
+					is_great_grandchild_of = root
+				}
+				lotr_yearly_0001_eligible_child_trigger = yes
+			}
+			any_relation = {
+				type = ward
+				lotr_yearly_0001_eligible_child_trigger = yes
+			}
+			any_warden_hostage = {
+				lotr_yearly_0001_eligible_child_trigger = yes
+			}
+		}
+	}
+	weight_multiplier = {
+		base = 1
+		modifier = {
+			has_trait = lifestyle_mariner
+			add = 1
+		}
+		modifier = {
+			OR = {
+				culture = { has_cultural_parameter = sailing_traits_more_common }
+				faith = { has_doctrine_parameter = sailing_traits_more_common_faith }
+			}
+			add = 1
+		}
+	}
+	immediate = {
+		random_list = {
+			40 = {
+				trigger = {
+					any_courtier = {
+						OR = {
+							is_child_of = root
+							is_grandchild_of = root
+							is_great_grandchild_of = root
+						}
+						lotr_yearly_0001_eligible_child_trigger = yes
+					}
+				}
+				random_courtier = {
+					limit = {
+						OR = {
+							is_child_of = root
+							is_grandchild_of = root
+							is_great_grandchild_of = root
+						}
+						lotr_yearly_0001_eligible_child_trigger = yes
+						this = root.player_heir
+					}
+					alternative_limit = {
+						is_child_of = root
+						lotr_yearly_0001_eligible_child_trigger = yes
+					}
+					alternative_limit = {
+						OR = {
+							is_grandchild_of = root
+							is_great_grandchild_of = root
+						}
+						lotr_yearly_0001_eligible_child_trigger = yes
+					}
+					save_scope_as = sailor_child
+				}
+				modifier = {
+					any_courtier = {
+						OR = {
+							is_child_of = root
+							is_grandchild_of = root
+							is_great_grandchild_of = root
+						}
+						lotr_yearly_0001_eligible_child_trigger = yes
+						this = root.player_heir
+					}
+					add = 50
+				}
+			}
+			30 = {
+				trigger = {
+					any_relation = {
+						type = ward
+						lotr_yearly_0001_eligible_child_trigger = yes
+					}
+				}
+				random_relation = {
+					type = ward
+					limit = { 
+						lotr_yearly_0001_eligible_child_trigger = yes
+						has_focus = education_learning
+					}
+					alternative_limit = { lotr_yearly_0001_eligible_child_trigger = yes }
+					save_scope_as = sailor_child
+				}
+			}
+			30 = {
+				trigger = {
+					any_warden_hostage = {
+						lotr_yearly_0001_eligible_child_trigger = yes
+					}
+				}
+				random_warden_hostage = {
+					#A child you care about
+					limit = { 
+						lotr_yearly_0001_eligible_child_trigger = yes
+						has_focus = education_learning
+					}
+					alternative_limit = { lotr_yearly_0001_eligible_child_trigger = yes }
+					save_scope_as = sailor_child
+				}
+			}
+		}
+		scope:sailor_child = {
+			set_variable = {
+				name = had_lotr_yearly_0001_learning_event
+				value = flag:yes
+			}
+		}
+
+		## Find our Model Sailor
+		if = { # If youre a sailor, its you
+			limit = { has_trait = lifestyle_mariner }
+			save_scope_as = model_sailor
+		}
+		else_if = { # Otherwise, build a list
+			limit = {
+				OR = {
+					any_courtier_or_guest = { lotr_yearly_0001_model_sailor_trigger = yes }
+					any_councillor = { lotr_yearly_0001_model_sailor_trigger = yes }
+					any_spouse = { lotr_yearly_0001_model_sailor_trigger = yes }
+					scope:sailor_child = {
+						any_relation = {
+							type = guardian
+							lotr_yearly_0001_model_sailor_trigger = yes
+						}
+					}
+				}
+			}
+			every_courtier_or_guest = {
+				limit = { lotr_yearly_0001_model_sailor_trigger = yes }
+				add_to_list = potential_sailors
+			}
+			every_councillor = {
+				limit = { lotr_yearly_0001_model_sailor_trigger = yes }
+				add_to_list = potential_sailors
+			}
+			every_spouse = {
+				limit = { lotr_yearly_0001_model_sailor_trigger = yes }
+				add_to_list = potential_sailors
+			}
+			scope:sailor_child = {
+				every_relation = {
+					type = guardian
+					limit = { lotr_yearly_0001_model_sailor_trigger = yes }
+					add_to_list = potential_sailors
+				}
+			}
+			random_in_list = {
+				list = potential_sailors
+				save_scope_as = model_sailor
+				weight = {
+					base = 1
+					modifier = {
+						add = 10
+						has_relation_guardian = scope:sailor_child
+					}
+					modifier = {
+						add = 10
+						is_close_family_of = scope:sailor_child
+					}
+					modifier = {
+						add = 5
+						has_court_position = court_tutor_court_position
+					}
+				}
+			}
+		}
+		# If both of these fail, the event is set up to also work without a model sailor
+	}
+	option = { # You can learn
+		name = {
+			text = {
+				first_valid = {
+					triggered_desc = {
+						trigger = {
+							exists = scope:model_sailor
+							this = scope:model_sailor
+						}
+						desc = lotr_yearly.0001.a.me
+					}
+					triggered_desc = {
+						trigger = { exists = scope:model_sailor }
+						desc = lotr_yearly.0001.a.sailor
+					}
+					desc = lotr_yearly.0001.a.nosailor
+				}
+			}
+		}
+		trait = lifestyle_mariner
+		if = {
+			limit = {
+				exists = scope:model_sailor
+				NOT = { this = scope:model_sailor }
+			}
+			pay_short_term_gold = {
+				target = scope:model_sailor
+				gold = minor_gold_value
+			}
+		}
+		else = {
+			remove_short_term_gold = minor_gold_value
+		}
+		reverse_add_opinion = {
+			target = scope:sailor_child
+			modifier = teaching_moment_opinion
+			opinion = 15
+		}
+		random_list = {
+			50 = {
+				desc = taught_sailing_success
+				send_interface_toast = {
+					left_icon = scope:sailor_child
+					type = event_toast_effect_good
+					title = reinforce_soldiers_skill_success
+					scope:sailor_child = { add_trait = lifestyle_mariner }
+				}
+				modifier = {
+					add = 5
+					exists = scope:model_sailor
+				}
+				modifier = {
+					add = 10
+					exists = scope:model_sailor
+					scope:model_sailor = {
+						has_trait_xp = {
+							trait = lifestyle_mariner
+							value >= 50
+						}
+					}
+				}
+				modifier = {
+					add = 10
+					exists = scope:model_sailor
+					scope:model_sailor = {
+						has_trait_xp = {
+							trait = lifestyle_mariner
+							value >= 100
+						}
+					}
+				}
+				modifier = {
+					add = 10
+					OR = {
+						culture = { has_cultural_parameter = sailing_traits_more_common }
+						faith = { has_doctrine_parameter = sailing_traits_more_common_faith }
+					}
+				}
+				modifier = {
+					add = 5
+					scope:sailor_child = {
+						OR = {
+							has_trait = rowdy
+							has_trait = diligent
+							has_trait = stubborn
+						}
+					}
+				}
+				modifier = {
+					add = -10
+					scope:sailor_child = {
+						OR = {
+							has_trait = fickle
+							has_trait = arbitrary
+							has_trait = lazy
+						}
+					}
+				}
+			}
+			50 = {
+				desc = taught_sailing_failure
+				send_interface_toast = {
+					left_icon = scope:sailor_child
+					type = event_toast_effect_bad
+					title = taught_sailing_failure
+					add_prestige = minor_prestige_loss
+				}
+				modifier = {
+					add = -5
+					exists = scope:model_sailor
+				}
+				modifier = {
+					add = -10
+					exists = scope:model_sailor
+					scope:model_sailor = {
+						has_trait_xp = {
+							trait = lifestyle_mariner
+							value >= 50
+						}
+					}
+				}
+				modifier = {
+					add = -10
+					exists = scope:model_sailor
+					scope:model_sailor = {
+						has_trait_xp = {
+							trait = lifestyle_mariner
+							value >= 100
+						}
+					}
+				}
+				modifier = {
+					add = -10
+					OR = {
+						culture = { has_cultural_parameter = sailing_traits_more_common }
+						faith = { has_doctrine_parameter = sailing_traits_more_common_faith }
+					}
+				}
+				modifier = {
+					add = -5
+					scope:sailor_child = {
+						OR = {
+							has_trait = rowdy
+							has_trait = diligent
+							has_trait = stubborn
+						}
+					}
+				}
+				modifier = {
+					add = 10
+					scope:sailor_child = {
+						OR = {
+							has_trait = fickle
+							has_trait = arbitrary
+							has_trait = lazy
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 100
+			modifier = {
+				culture = { has_cultural_parameter = sailing_traits_more_common }
+				factor = 2
+			}
+			modifier = {
+				has_trait = lifestyle_mariner
+				factor = 2
+			}
+			modifier = {
+				short_term_gold < minor_gold_value
+				factor = 0.2
+			}
+		}
+	}
+	option = { # Nope!
+		name = lotr_yearly.0001.d
+		reverse_add_opinion = {
+			target = scope:sailor_child
+			modifier = disappointed_opinion
+			opinion = -30
+		}
+		stress_impact = {
+			greedy = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 33
+		}
+	}
+}

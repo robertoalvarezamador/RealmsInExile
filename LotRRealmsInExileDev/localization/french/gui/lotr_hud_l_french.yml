@@ -96,7 +96,7 @@
  lotr_year_of_the_trees: "[ageYT|E]"
  
  lotr_culture_has_diverged_or_hybridzed: "[SelectLocalization( Culture.MakeScope.Var('lotr_is_hybridized_culture').IsSet, 'lotr_culture_hybridized', 'lotr_culture_diverged' )]"
- lotr_culture_diverged: "Divergé de [Culture.MakeScope.Var('parent_1').Culture.GetName] en $lotr_culture_formed_date$ $lotr_culture_formed_era$"
- lotr_culture_hybridized: "Né de la fusion de [Culture.MakeScope.Var('parent_1').Culture.GetName] et [Culture.MakeScope.Var('parent_2').Culture.GetName] en  $lotr_culture_formed_date$ $lotr_culture_formed_era$"
+ lotr_culture_diverged: "Divergé des [Culture.MakeScope.Var('parent_1').Culture.GetCollectiveNoun] en $lotr_culture_formed_date$ $lotr_culture_formed_era$"
+ lotr_culture_hybridized: "Né de la fusion des [Culture.MakeScope.Var('parent_1').Culture.GetCollectiveNoun] et [Culture.MakeScope.Var('parent_2').Culture.GetCollectiveNoun] en $lotr_culture_formed_date$ $lotr_culture_formed_era$"
  
 lotr_no_second_in_command: "Vous n'avez pas de [orc_government_second_in_command|E]" # We're changing this, right Jaco???

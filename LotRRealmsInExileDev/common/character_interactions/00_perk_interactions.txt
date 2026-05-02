@@ -22,13 +22,13 @@ claim_throne_interaction = {
 	
 	is_shown = {
 		exists = scope:actor.liege
-		scope:recipient = {
+		scope:recipient = { #LotR
 			this = scope:actor.liege
-			NOT = { has_culture = culture:wastelands }
+			is_wastelands = no
 			is_in_valinor = no
 		}
-		scope:actor = { 
-			NOT = { has_culture = culture:wastelands }
+		scope:actor = { #LotR
+			is_wastelands = no
 			is_in_valinor = no
 		}
 		scope:recipient = scope:actor.liege
@@ -386,8 +386,8 @@ fabricate_hook_interaction = {
 	desc = fabricate_hook_interaction_desc
 	
 	is_shown = {
-		scope:recipient = {			
-			NOT = { has_culture = culture:wastelands }
+		scope:recipient = { #LotR	
+			is_wastelands = no
 			is_in_valinor = no
 		}
 		scope:actor = {
@@ -412,8 +412,8 @@ fabricate_hook_interaction = {
 					house = { has_house_unity_stage = competitive }	
 				}	
 			}
-			is_in_valinor = no
-			NOT = { has_culture = culture:wastelands }
+			is_in_valinor = no #LotR
+			is_wastelands = no #LotR
 		}
 		scope:recipient != scope:actor
 	}
@@ -561,13 +561,6 @@ fabricate_hook_interaction = {
 						AGENT_5 = agent_lookout
 					}
 				}
-				show_as_tooltip = {
-					stress_impact = {
-						just = medium_stress_impact_gain
-						honest = medium_stress_impact_gain
-						compassionate = minor_stress_impact_gain
-					}
-				}
 			}
 		}
 	}
@@ -677,7 +670,7 @@ fabricate_hook_interaction = {
 		modifier = {
 			add = {
 				value = -40
-				if = {
+				if = { #LotR
 					limit = {
 						scope:actor.culture = { has_cultural_tradition = tradition_intricate_plotters }
 					}
@@ -713,7 +706,7 @@ fabricate_hook_interaction = {
 		modifier = {
 			factor = {
 				value = 0
-				if = {
+				if = { #LotR
 					limit = {
 						scope:actor.culture = { has_cultural_tradition = tradition_intricate_plotters }
 					}
@@ -765,13 +758,13 @@ demand_payment_interaction = {
 					}
 				}
 			}
-			is_in_valinor = no
-			NOT = { has_culture = culture:wastelands }
+			is_in_valinor = no #LotR
+			is_wastelands = no #LotR
 		}
 		scope:recipient = {
 			is_ai = yes
-			is_in_valinor = no
-			NOT = { has_culture = culture:wastelands }
+			is_in_valinor = no #LotR
+			is_wastelands = no #LotR
 		}
 		scope:recipient != scope:actor
 	}
@@ -892,7 +885,7 @@ demand_payment_interaction = {
 			VALUE = -100
 		}
 
-		modifier = {
+		modifier = { #LotR
 			add = -1000
 			trigger_if = {
 				scope:actor = {			
@@ -901,7 +894,7 @@ demand_payment_interaction = {
 			}
 		}
 		
-		modifier = {
+		modifier = { #LotR
 			add = -1000
 			trigger_if = {
 				scope:recipient = {			
@@ -974,9 +967,9 @@ buy_claim_interaction = {
 				}
 			}
 			NOT = { target_is_liege_or_above = scope:recipient }
-			is_in_valinor = no
-			NOT = { has_culture = culture:wastelands }
-			trigger_if = {
+			is_in_valinor = no #LotR
+			is_wastelands = no #LotR
+			trigger_if = { #LotR
 				limit = { is_elf = yes }
 				has_game_rule = free_elven_expansion
 			}
@@ -996,8 +989,8 @@ buy_claim_interaction = {
 			NOT = {	
 				target_is_liege_or_above = scope:actor
 			}
-			NOT = { has_culture = culture:wastelands }
-			is_in_valinor = no
+			is_wastelands = no #LotR
+			is_in_valinor = no #LotR
 		}
 	}
 
@@ -1005,11 +998,7 @@ buy_claim_interaction = {
 		scope:target = {
 			tier >= tier_county
 		}
-		scope:target = {
-			NOT = {
-				culture = culture:wastelands
-			}
-		}
+		scope:target = { is_wastelands = no } #LotR
 	}
 	
 	is_valid_showing_failures_only = {

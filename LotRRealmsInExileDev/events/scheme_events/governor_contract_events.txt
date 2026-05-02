@@ -138,9 +138,12 @@ governor_contract_event.1001 = {
 		trigger = {
 			root.location = {
 				graphical_wilderness_desert_trigger = yes
-				# county.culture = {
-				# 	has_cultural_parameter = unlock_maa_horse_archers
-				# }
+				county = {
+					OR = {
+						culture = { culture_has_archer_cavalry_maa = yes }
+						holder ?= { mpo_can_recruit_nomad_maa_trigger = yes }
+					}	
+				}
 			}
 		}
 		reference = ep2_travel_nomad_settlement_desert
@@ -149,9 +152,12 @@ governor_contract_event.1001 = {
 		trigger = {
 			root.location = {
 				graphical_wilderness_desert_trigger = yes
-				# county.culture = {
-				# 	NOT = { has_cultural_parameter = unlock_maa_horse_archers }
-				# }
+				county = {
+					NOR = {
+						culture = { culture_has_archer_cavalry_maa = yes }
+						holder ?= { mpo_can_recruit_nomad_maa_trigger = yes  }
+					}
+				}
 			}
 		}
 		reference = ep2_travel_settlement_desert
@@ -412,9 +418,26 @@ governor_contract_event.1003 = {
 		trigger = {
 			root.location = {
 				graphical_wilderness_desert_trigger = yes
-				# county.culture = { #LotR
-				# 	NOT = { has_cultural_parameter = unlock_maa_horse_archers }
-				# }
+				county = {
+					OR = {
+						culture = { culture_has_archer_cavalry_maa = yes }
+						holder ?= { mpo_can_recruit_nomad_maa_trigger = yes  }
+					}	
+				}
+			}
+		}
+		reference = ep2_travel_nomad_settlement_desert
+	}
+	override_background = {
+		trigger = {
+			root.location = {
+				graphical_wilderness_desert_trigger = yes
+				county = {
+					NOR = {
+						culture = { culture_has_archer_cavalry_maa = yes }
+						holder ?= { mpo_can_recruit_nomad_maa_trigger = yes  }
+					}	
+				}
 			}
 		}
 		reference = ep2_travel_settlement_desert
@@ -573,9 +596,20 @@ governor_contract_event.1004 = {
 		trigger = {
 			root.location = {
 				graphical_wilderness_desert_trigger = yes
-				# county.culture = { #LotR
-				# 	NOT = { has_cultural_parameter = unlock_maa_horse_archers }
-				# }
+				county.culture = {
+					culture_has_archer_cavalry_maa = yes
+				}
+			}
+		}
+		reference = ep2_travel_nomad_settlement_desert
+	}
+	override_background = {
+		trigger = {
+			root.location = {
+				graphical_wilderness_desert_trigger = yes
+				county.culture = {
+					NOT = { culture_has_archer_cavalry_maa = yes }
+				}
 			}
 		}
 		reference = ep2_travel_settlement_desert
@@ -891,6 +925,75 @@ governor_contract_event.1013 = {
 				}
 				hungry_times = {
 					scope:contract_taker = { trigger_event = governor_contract_event.2111 }
+				}
+				jail_inspection = {
+					scope:contract_taker = { trigger_event = tgp_governor_contract_event.0001 }
+				}
+				potent_physick = {
+					scope:contract_taker = { trigger_event = tgp_governor_contract_event.0002 }
+				}
+				irregular_accounting = {
+					scope:contract_taker = { trigger_event = tgp_governor_contract_event.0003 }
+				}
+				salt_smugglers = {
+					scope:contract_taker = { trigger_event = tgp_governor_contract_event.0004 }
+				}
+				hoarding_grain = {
+					scope:contract_taker = { trigger_event = tgp_governor_contract_event.0005 }
+				}
+				hoarding_grain = {
+					scope:contract_taker = { trigger_event = tgp_governor_contract_event.0005 }
+				}
+				doddering_magistrate = {
+					scope:contract_taker = { trigger_event = tgp_governor_contract_event.0006 }
+				}
+				burdensome_taxes = {
+					scope:contract_taker = { trigger_event = tgp_governor_contract_event.0007 }
+				}
+				unsafe_highways = {
+					scope:contract_taker = { trigger_event = tgp_governor_contract_event.0008 }
+				}
+				dam_in_disrepair = {
+					scope:contract_taker = { trigger_event = tgp_governor_contract_event.0009 }
+				}
+				lines_in_the_soil = {
+					scope:contract_taker = { trigger_event = tgp_governor_contract_event.0010 }
+				}
+				fraud_in_broad_daylight = {
+					scope:contract_taker = { trigger_event = tgp_governor_contract_event.0011 }
+				}
+				crumbling_bridge = {
+					scope:contract_taker = { trigger_event = tgp_governor_contract_event.0012 }
+				}
+				confusion_of_tongues = {
+					scope:contract_taker = { trigger_event = tgp_governor_contract_event.0013 }
+				}
+				seditious_storytelling = {
+					scope:contract_taker = { trigger_event = tgp_governor_contract_event.0014 }
+				}
+				quaking_in_panic = {
+					scope:contract_taker = { trigger_event = tgp_governor_contract_event.0015 }
+				}
+				monopoly_in_the_marketplace = {
+					scope:contract_taker = { trigger_event = tgp_governor_contract_event.0033 }
+				}
+				contested_inheritance = {
+					scope:contract_taker = { trigger_event = tgp_governor_contract_event.0035 }
+				}
+				unsanctioned_deity = {
+					scope:contract_taker = { trigger_event = governor_contract_events_tova.0051 }
+				}
+				escaped_justice = {
+					scope:contract_taker = { trigger_event = governor_contract_events_tova.0056 }
+				}
+				forced_conscription = {
+					scope:contract_taker = { trigger_event = governor_contract_events_tova.0061 }
+				}
+				combat_train_monks = {
+					scope:contract_taker = { trigger_event = governor_contract_events_tova.0066 }
+				}
+				missing_equipment = {
+					scope:contract_taker = { trigger_event = tgp_governor_contract_event.2001 }
 				}
 			}
 		}
@@ -3045,7 +3148,7 @@ governor_contract_event.2060 = {
 				save_scope_as = scammer
 				after_creation = {
 					add_character_flag = created
-			}
+				}
 			}
 		}
 		generate_governance_outcome_effect = { OPTIONS = 6 }
@@ -3239,7 +3342,11 @@ governor_contract_event.2071 = {
 	override_background = { reference = market }
 	left_portrait = {
 		character = root
-		animation = acknowledging
+		# triggered_animation = { #LOTR TODO Stewards when Rod of Stewards is finished
+		# 	trigger = { religion = religion:christianity_religion }
+		# 	animation = acknowledging # anim uses crucifix scepter
+		# }
+		animation = war_over_tie
 	}
 	right_portrait = {
 		character = scope:peasant

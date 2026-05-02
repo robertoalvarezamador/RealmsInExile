@@ -80,11 +80,14 @@ ramparts_01 = {
 ramparts_02 = {
 	construction_time = standard_construction_time
 
-    is_enabled = { scope:holder = { lotr_normal_fortification_trigger = yes } }
+    is_enabled = { scope:holder = { lotr_normal_fortification_trigger = yes } } #LOTR
 
 	can_construct_potential = {
 		building_ramparts_requirement_terrain = yes
 		building_requirement_castle_city_church = { LEVEL = 01 }
+	}
+
+	can_construct_showing_failures_only = {
 		trigger_if = {
 			limit = {
 				NOT = {
@@ -102,9 +105,6 @@ ramparts_02 = {
 				has_cultural_parameter = next_level_fortification
 			}
 		}
-	}
-
-	can_construct_showing_failures_only = {
 		building_requirement_tribal = no
 	}
 	
@@ -713,11 +713,14 @@ curtain_walls_01 = {
 curtain_walls_02 = {
 	construction_time = standard_construction_time
 
-    is_enabled = { scope:holder = { lotr_normal_fortification_trigger = yes } }
+    is_enabled = { scope:holder = { lotr_normal_fortification_trigger = yes } } #LOTR
 
 	can_construct_potential = {
 		building_curtain_walls_requirement_terrain = yes
 		building_requirement_castle_city_church = { LEVEL = 01 }
+	}
+
+	can_construct_showing_failures_only = {
 		trigger_if = {
 			limit = {
 				NOT = {
@@ -735,9 +738,6 @@ curtain_walls_02 = {
 				has_cultural_parameter = next_level_fortification
 			}
 		}
-	}
-
-	can_construct_showing_failures_only = {
 		building_requirement_tribal = no
 	}
 	
@@ -1353,11 +1353,14 @@ watchtowers_02 = {
 	construction_time = standard_construction_time
 	effect_desc = watchtowers_desc
 
-    is_enabled = { scope:holder = { lotr_normal_fortification_trigger = yes } }
+    is_enabled = { scope:holder = { lotr_normal_fortification_trigger = yes } } #LOTR
 
 	can_construct_potential = {
 		building_watchtowers_requirement_terrain = yes
 		building_requirement_castle_city_church = { LEVEL = 01 }
+	}
+
+	can_construct_showing_failures_only = {
 		trigger_if = {
 			limit = {
 				NOT = {
@@ -1375,9 +1378,6 @@ watchtowers_02 = {
 				has_cultural_parameter = next_level_fortification
 			}
 		}
-	}
-
-	can_construct_showing_failures_only = {
 		building_requirement_tribal = no
 	}
 	
@@ -2001,11 +2001,14 @@ hill_forts_01 = {
 hill_forts_02 = {
 	construction_time = slow_construction_time
 
-    is_enabled = { scope:holder = { lotr_normal_fortification_trigger = yes } }
+    is_enabled = { scope:holder = { lotr_normal_fortification_trigger = yes } } #LOTR
 
 	can_construct_potential = {
 		building_hill_forts_requirement_terrain = yes
 		building_requirement_castle_city_church = { LEVEL = 01 }
+	}
+
+	can_construct_showing_failures_only = {
 		trigger_if = {
 			limit = {
 				NOT = {
@@ -2023,9 +2026,6 @@ hill_forts_02 = {
 				has_cultural_parameter = next_level_fortification
 			}
 		}
-	}
-
-	can_construct_showing_failures_only = {
 		building_requirement_tribal = no
 	}
 	

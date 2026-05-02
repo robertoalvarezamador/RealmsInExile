@@ -239,18 +239,23 @@ building_orchards_requirement_terrain = {
 }
 
 building_farm_estates_requirement_terrain = {
-	# terrain = farmlands #LOTR
 	OR = {
 		terrain = farmlands
-		# Edited for LotR Noria.
 		AND = {
+			OR = {
+				terrain = hills
+				terrain = jungle
+			}
+			county.culture = { has_cultural_parameter = rice_cultivators_can_construct_paddy_fields_in_hills_and_jungle }
+		}
+		AND = { #LotR
 			OR = {
 				terrain = oasis
 				terrain = red_desert
 			}
 			has_building_or_higher = noria_01
 		}
-		AND = {
+		AND = { #LotR
 			OR = {
 				terrain = oasis
 				terrain = red_desert
@@ -985,6 +990,21 @@ religious_special_building_exclusion_trigger = { # checks if any special buildin
 	# }
 }
 
+building_monastic_schools_holding_level_requirement_trigger = {
+	trigger_if = {
+		limit = { scope:holder.faith = { has_doctrine_parameter = monastic_schools_allowed_in_every_holding_type } }
+		OR = {
+			has_building_or_higher = castle_$LEVEL$
+			has_building_or_higher = city_$LEVEL$
+			has_building_or_higher = temple_$LEVEL$
+			has_building_or_higher = temple_citadel_$LEVEL$
+		}
+	}
+	trigger_else = {
+		has_building_or_higher = temple_$LEVEL$
+	}
+}
+
 building_murex_farm_requirement_terrain = {
 	is_county_capital = yes
 	is_coastal = yes
@@ -1035,26 +1055,22 @@ building_examination_hall_requirement_terrain = {
 }
 
 building_breweries_requirement = {
-	OR = {
-		AND = {
+	trigger_if = {
+		limit = {
 			has_building_or_higher = temple_$NUMBER$
-			OR = {
-				# faith = faith:catholic #LotR
-				faith = { has_doctrine_parameter = allows_brewery }
-			}
 		}
-		AND = {
-			has_building_or_higher = city_$NUMBER$
-			culture = { has_cultural_parameter = allows_brewery }
+		OR = {
+			#faith = faith:catholic #LotR
+			faith = { has_doctrine_parameter = allows_brewery }
 		}
-		AND = {
+	}
+	trigger_else = {
+		OR = { #LotR
+			building_requirement_castle_city_church = { LEVEL = $NUMBER$ }
 			has_building_or_higher = dwarven_depths_01
-			culture = { has_cultural_parameter = allows_brewery }
-		}
-		AND = {
 			has_building_or_higher = elven_settlement_01
-			culture = { has_cultural_parameter = allows_brewery }
 		}
+		culture = { has_cultural_parameter = allows_brewery }
 	}
 }
 

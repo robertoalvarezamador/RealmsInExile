@@ -1463,8 +1463,8 @@ bp1_yearly.9009 = {
 		}
 	}
 
-	after = { 
-		add_character_flag = had_event_bp1_yearly_9009 
+	after = {
+		add_character_flag = had_event_bp1_yearly_9009
 		scope:bp1_yearly_9009_lover = {
 			remove_character_flag = is_naked
 		}
@@ -1914,7 +1914,7 @@ bp1_yearly.9015 = {
 					#is_adult = yes
 					is_lotr_adult = yes
 					trait_is_shunned_or_criminal_in_faith_trigger = {
-						TRAIT = incestuous
+						TRAIT = trait:incestuous
 						GENDER_CHARACTER = scope:bp1_yearly_9007_doppelganger
 						FAITH = root.faith
 					}
@@ -1938,7 +1938,7 @@ bp1_yearly.9015 = {
 						#is_adult = yes
 						is_lotr_adult = yes
 						trait_is_shunned_or_criminal_in_faith_trigger = {
-							TRAIT = incestuous
+							TRAIT = trait:incestuous
 							GENDER_CHARACTER = root
 							FAITH = scope:bp1_yearly_9007_doppelganger.faith
 						}
@@ -2012,7 +2012,7 @@ bp1_yearly.9015 = {
 				}
 			}
 			if = {
-				limit = { 
+				limit = {
 					NOT = { has_relation_friend = scope:bp1_yearly_9007_doppelganger }
 				}
 				set_relation_friend = { reason = friend_long_lost_twin target = scope:bp1_yearly_9007_doppelganger }
@@ -2350,7 +2350,7 @@ bp1_yearly.9016 = {
 							title = 9016_uppity_child_wins
 							left_icon = root
 							right_icon = scope:bp1_yearly_9016_heir
-							scope:bp1_yearly_9016_uppity_child = { 
+							scope:bp1_yearly_9016_uppity_child = {
 								disinherit_effect = { DISINHERITOR = root }
 							}
 						}
@@ -2960,7 +2960,7 @@ scripted_trigger bp1_yearly_9019_spouse_trigger = {
 			faith = { has_doctrine_parameter = homosexuality_accepted }
 			NOT = {
 				trait_is_shunned_in_faith_trigger = {
-					TRAIT = adulterer
+					TRAIT = trait:adulterer
 					FAITH = root.faith
 					GENDER_CHARACTER = root
 				}
@@ -3507,7 +3507,7 @@ bp1_yearly.9020 = {
 	option = { # I would report you to the authorities for love
 		name = bp1_yearly.9020.c
 		trigger = {
-			trait_is_shunned_or_criminal_in_my_or_lieges_faith_trigger = { TRAIT = deviant GENDER_CHARACTER = root }
+			trait_is_shunned_or_criminal_in_my_or_lieges_faith_trigger = { TRAIT = trait:deviant GENDER_CHARACTER = root }
 			exists = scope:bp1_yearly_9020_spouse_secret
 		}
 		scope:bp1_yearly_9020_spouse_secret = {
@@ -5824,7 +5824,7 @@ bp1_yearly.9030 = {
 	after = { add_character_flag = had_event_bp1_yearly_9030 }
 }
 
-# Redemption: making ammends with rival's family
+# Redemption: making amends with rival's family
 
 bp1_yearly.9031 = {
 	type = character_event
@@ -6045,7 +6045,7 @@ bp1_yearly.9031 = {
 	after = { add_character_flag = had_event_bp1_yearly_9031 }
 }
 
-# Redemption: making ammends with rival
+# Redemption: making amends with rival
 
 bp1_yearly.9032 = {
 	type = character_event
@@ -6538,7 +6538,7 @@ bp1_yearly.9034 = {
 			}
 		}
 		else = {
-			location = { save_scope_as = bp1_yearly_9034_swampy_location } 
+			location = { save_scope_as = bp1_yearly_9034_swampy_location }
 		}
 		random_relation = {
 			type = friend
@@ -6567,7 +6567,6 @@ bp1_yearly.9034 = {
 				beauty_bad_3 = {}
 				albino = {}
 				scaly = {}
-				sorcerer_1 = {}
 			}
 			location = scope:bp1_yearly_9034_swampy_location
 			save_scope_as = bp1_yearly_9034_witch
@@ -7590,7 +7589,7 @@ bp1_yearly.9042 = {
 			base = 10
 			modifier = {
 				factor = 0
-					has_trait = zealous
+				has_trait = zealous
 
 			}
 		}
@@ -7728,14 +7727,14 @@ bp1_yearly.9043 = {
 				AND = {
 					is_deviant_trigger = yes
 					trait_is_shunned_or_criminal_in_my_or_lieges_faith_trigger = {
-						TRAIT = deviant
+						TRAIT = trait:deviant
 						GENDER_CHARACTER = cp:councillor_court_chaplain
 					}
 				}
 				AND = {
 					is_cannibal_trigger = yes
 					trait_is_shunned_or_criminal_in_my_or_lieges_faith_trigger = {
-						TRAIT = cannibal
+						TRAIT = trait:cannibal
 						GENDER_CHARACTER = cp:councillor_court_chaplain
 					}
 				}
@@ -7759,7 +7758,7 @@ bp1_yearly.9043 = {
 				if = {
 					limit = {
 						trait_is_shunned_or_criminal_in_my_or_lieges_faith_trigger = {
-							TRAIT = cannibal
+							TRAIT = trait:cannibal
 							GENDER_CHARACTER = cp:councillor_court_chaplain
 						}
 					}
@@ -7780,7 +7779,7 @@ bp1_yearly.9043 = {
 				if = {
 					limit = {
 						trait_is_shunned_or_criminal_in_my_or_lieges_faith_trigger = {
-							TRAIT = deviant
+							TRAIT = trait:deviant
 							GENDER_CHARACTER = cp:councillor_court_chaplain
 						}
 					}
@@ -7839,7 +7838,7 @@ bp1_yearly.9043 = {
 			if = {
 				limit = {
 					trait_is_shunned_or_criminal_in_my_or_lieges_faith_trigger = {
-						TRAIT = cannibal
+						TRAIT = trait:cannibal
 						GENDER_CHARACTER = root
 					}
 				}
@@ -7860,7 +7859,7 @@ bp1_yearly.9043 = {
 			if = {
 				limit = {
 					trait_is_shunned_or_criminal_in_my_or_lieges_faith_trigger = {
-						TRAIT = deviant
+						TRAIT = trait:deviant
 						GENDER_CHARACTER = root
 					}
 				}
@@ -8241,7 +8240,7 @@ bp1_yearly.9046 = {
 			# }
 			desc = bp1_yearly.9046.desc.not_christian
 		}
-		desc = bp1_yearly.9046.desc.outro
+			desc = bp1_yearly.9046.desc.outro
 	}
 	theme = family
 	override_background = temple

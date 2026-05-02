@@ -2435,6 +2435,21 @@ c_isengard = {
 	}
 }
 
+b_nancurunir = {
+	6792.8.30 = { # Granted by the Steward Beren of Gondor to the Wizard Saruman the White.
+		holder = lineofsaruman
+	}
+	7052.3.3 = {
+		holder = k_wastelands_holder
+	}
+	7052.5.1 = { # Held by the Ents on behalf of the King of the Reunited Kingdom — Represented in game as held be the King of the Reunited Kingdom
+		holder = lineisildur42 # Elessar
+	}
+	7174.3.1 = {
+		holder = lineisildur43 #Eldarion	
+	}
+}
+
 ### Kingdom of Drúwaith Iaur
 
 ## Duchy of Parth Iaur
@@ -3270,6 +3285,7 @@ k_andrast = {
 	4900.5.2 = { # Appointed by the King of Gondor Tarannon Falastur
 		holder = linehandarod1
 		liege = e_gondor
+		de_jure_liege = e_gondor
 		government = administrative_government
 		effect = {
 			administrative_government_dlc_check = { REPLACEMENT = feudal_government }
@@ -3311,7 +3327,8 @@ k_andrast = {
 	}
 	6000.1.1 = {
 		holder = 0
-		liege = 0				
+		liege = 0
+		de_jure_liege = e_enedhwaith				
 	}
 	7063.4.8 = {			
 		holder = lineohtarion9 # Orodil	unites Andrast and swears fealty to Aragorn

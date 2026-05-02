@@ -301,6 +301,25 @@ offer_vassalization_interaction = {
 			}
 			add = 25
 		}
+		#LotR - Gân Head of Faith Vassalization
+		modifier = { # Vassalization of the First Elder of Gân
+			desc = offer_vassalization_sanctum_of_the_maimaki_tt
+			trigger = {
+				AND = {
+					scope:actor = { 
+						has_culture = culture:ganim
+						has_faith = faith:faith_gan
+						has_primary_title = title:k_gan
+					}
+					scope:recipient = { 
+						has_culture = culture:ganim
+						has_title = title:d_sanctum_of_the_maimaki
+						has_faith = faith:faith_gan
+					}
+				}				
+			}
+			add = 200
+		}
 
 		# PERKS
 		modifier = { # Perk boost
@@ -788,7 +807,14 @@ offer_vassalization_interaction = {
 						character_is_realm_neighbor = scope:recipient
 					}
 				}
-				scope:recipient.capital_province = { squared_distance = { target = scope:actor.capital_province value < 200000 } }
+				scope:recipient = {
+					# landless ruler count as within realm
+					trigger_if = {
+						limit = { is_landed = no }
+						NOT = { capital_county.holder = { target_is_same_character_or_above = scope:actor } }
+					}
+					capital_province = { squared_distance = { target = scope:actor.capital_province value < 200000 } }
+				}
 			}
 			add = -250
 		}
@@ -800,7 +826,14 @@ offer_vassalization_interaction = {
 						character_is_realm_neighbor = scope:recipient
 					}
 				}
-				scope:recipient.capital_province = { squared_distance = { target = scope:actor.capital_province value >= 200000 } }
+				scope:recipient = {
+					# landless ruler count as within realm
+					trigger_if = {
+						limit = { is_landed = no }
+						NOT = { capital_county.holder = { target_is_same_character_or_above = scope:actor } }
+					}
+					capital_province = { squared_distance = { target = scope:actor.capital_province value >= 200000 } }
+				}
 			}
 			add = -500
 		}
@@ -1271,15 +1304,18 @@ offer_vassalization_interaction = {
 
 		# LOTR - Clyans are more resilient to admin
 		modifier = {
-			culture = {
-				OR = {
-					this = culture:clyan
-					any_parent_culture_or_above = {
+			scope:actor = { government_has_flag = government_is_administrative }
+			scope:recipient = {
+				culture = {
+					OR = {
 						this = culture:clyan
+						any_parent_culture_or_above = {
+							this = culture:clyan
+						}
 					}
 				}
+				primary_title ?= title:k_cly
 			}
-			primary_title ?= title:k_cly
 			add = -1000
 			desc = ADMIN_ACCEPTANCE_CLYAN_REASON
 		}
@@ -1302,6 +1338,13 @@ offer_vassalization_interaction = {
 						# 	this = culture:han
 						# }
 						this = culture:khyan #LotR
+						any_parent_culture_or_above = {
+							this = culture:khyan
+						}
+						this = culture:gondorian #LOTR
+						any_parent_culture_or_above = {
+							this = culture:gondorian
+						}
 					}
 				}
 			}
@@ -1727,8 +1770,13 @@ offer_fealty_interaction = {
 					NOT = {
 						any_neighboring_top_liege_realm_owner = { this = scope:recipient }
 					}
+					# landless ruler count as within realm
+					trigger_if = {
+						limit = { is_landed = no }
+						NOT = { capital_county.holder = { target_is_same_character_or_above = scope:actor } }
+					}
+					capital_province = { squared_distance = { target = scope:recipient.capital_province value < 200000 } }
 				}
-				scope:actor.capital_province = { squared_distance = { target = scope:recipient.capital_province value < 200000 } }
 			}
 			add = -15
 		}
@@ -1739,14 +1787,13 @@ offer_fealty_interaction = {
 					NOT = {
 						any_neighboring_top_liege_realm_owner = { this = scope:recipient }
 					}
-				}
-				trigger_if = {
-					limit = {
-						exists = scope:recipient.suzerain
-						scope:recipient.suzerain != scope:actor
+					# landless ruler count as within realm
+					trigger_if = {
+						limit = { is_landed = no }
+						NOT = { capital_county.holder = { target_is_same_character_or_above = scope:actor } }
 					}
+					capital_province = { squared_distance = { target = scope:recipient.capital_province value >= 200000 } }
 				}
-				scope:actor.capital_province = { squared_distance = { target = scope:recipient.capital_province value >= 200000 } }
 			}
 			add = -25
 		}
@@ -2155,7 +2202,7 @@ force_vote_in_succession_election_interaction = {
 
 	extra_icon = "gfx/interface/icons/character_interactions/hook_icon.dds"
 
-	on_accept = { #TRIG COMPATCH
+	on_accept = {
 		scope:actor = {
 			send_interface_message = {
 				type = event_title_good
@@ -2442,7 +2489,7 @@ grant_independence_interaction = {
 
 	auto_accept = yes
 
-	on_accept = { #TRIG COMPATCH
+	on_accept = {
 		scope:actor = {
 			stress_impact = {
 				ambitious = medium_stress_impact_gain
@@ -2694,7 +2741,7 @@ expose_secret_interaction = {
 
 	desc = expose_secret_interaction_desc
 
-	is_shown = { # TRIG COMPATCH
+	is_shown = {
 		scope:recipient = {
 			any_secret = {
 				is_known_by = scope:actor

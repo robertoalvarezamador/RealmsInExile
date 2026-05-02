@@ -111,7 +111,8 @@ lotr_on_title_gain = {
 		if = {
 			limit = {
 				has_defensive_alliance = yes
-				NOT = { confederation ?= { has_variable = balan_lai_confederation } }
+				NOT = { confederation ?= { has_variable = lotr_no_confederation_rename } }
+				scope:title = root.primary_title
 			}
 			confederation = {
 				random_confederation_member = {
@@ -1264,7 +1265,34 @@ lotr_on_title_gain = {
 							}
 						}
 						scope:title ?= {
-							set_county_culture = culture:kazgumhoth
+							if = {
+								limit = {
+									title_province = {
+										OR = {
+											geographical_region = middleearth_harad_far
+											geographical_region = middleearth_uttersouth
+											geographical_region = middleearth_harad_bayoformal
+											geographical_region = middleearth_mountains_yellow
+										}
+									}
+								}
+								set_county_culture = culture:rukhashai
+							}
+							else_if = {
+								limit = {
+									title_province = {
+										OR = {
+											geographical_region = middleearth_forodwaith
+											geographical_region = middleearth_west_arnor
+											geographical_region = middleearth_west_eregion
+											geographical_region = middleearth_mountains_blue
+											geographical_region = middleearth_west_beleriand
+										}										
+									}
+								}
+								set_county_culture = culture:uruk_ongmair
+							}
+							else = { set_county_culture = culture:kazgumhoth }
 							set_county_faith = root.faith
 							if = {
 								limit = { county.development_level >= medium_development_level }
@@ -1933,7 +1961,45 @@ lotr_on_title_gain = {
 			}
 			else = { add_character_modifier = elven_child_legitimacy_boost_modifier }
 		}
-		if = {
+		if = { # Seregul does not like other people getting elected
+            limit = { 
+                scope:title = title:d_balan_lai_leader
+                title:d_balan_lai_leader.holder != character:lineofagathohin173
+                title:k_pel.holder ?= character:lineofagathohin173
+            }
+            title:k_pel.holder = {
+                trigger_event = {
+                    id = seregul.9998
+                    days = 1
+                }
+            }
+        }
+		if = { # Seregul inherits the Balan Lai on the canon path
+            limit = { 
+                scope:title = title:d_balan_lai_leader
+                character:lineofagathohin173 ?= {
+					this = title:d_balan_lai_leader.holder
+					OR = {
+						has_character_flag = accepted_stormhost
+						has_character_flag = end_of_gifts
+					}
+				}
+            }
+            character:lineofagathohin173 = {
+                trigger_event = {
+                    id = seregul.9996
+                    days = 1
+				}
+            }
+        }
+		if = { # Pel has to be stabilized
+			limit = {
+				scope:title = title:k_pel
+				global_var:pel_destabilized = yes
+			}
+			title:k_pel.holder = { add_character_modifier = pel_destabilized_modifier }
+		}
+		if = { 
 			limit = { is_gondor =yes }
 			gondor_strength_gamerule_buffs = yes
 		}
@@ -2918,6 +2984,22 @@ lotr_on_rank_up = {# Will not fire during history execution or for dying charact
 # scope:title = old primary title
 lotr_on_rank_down = {# Will not fire during history execution or for dying characters
 	effect = {
+		if = {
+			limit = {
+				has_defensive_alliance = yes
+				NOT = { confederation ?= { has_variable = lotr_no_confederation_rename } }
+			}
+			confederation = {
+				random_confederation_member = {
+					limit = { NOT = { this = root } }
+					save_scope_as = defensive_alliance_member
+				}
+			}
+			lotr_refresh_defensive_alliance_name = {
+				DEFENSIVE_ALLY = scope:defensive_alliance_member
+                LOC_KEY = two_realm_name
+			}
+		}
 		# LotR - if protectorate and same title tier as protector, break protectorate
 		every_relation = {
 			type = tributary_protectorate

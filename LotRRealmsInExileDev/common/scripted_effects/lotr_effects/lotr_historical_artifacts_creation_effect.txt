@@ -587,7 +587,7 @@ create_artifact_ring_of_longbeards_effect = {
 			ARTIFACT = this
 			TYPE = inherited
 			DATE = 6618.1.8
-			RECIPIENT = character:lineofdurin79
+			RECIPIENT = character:lineofdurin79 # Dáin I
 		}
 		lotr_add_artifact_history = {
 			ARTIFACT = this
@@ -7393,10 +7393,10 @@ create_artifact_steward_rod_effect = {
 
 	# Create the artifact
 	create_artifact = {
-		name = stewards_rod
-		description = stewards_rod_description
+		name = steward_rod
+		description = steward_rod_description
 		type = regalia
-		visuals = stewards_rod
+		visuals = steward_rod
 		wealth = scope:wealth
 		quality = scope:quality
 		template = steward_rod_template # Template is where you set restrictions on usability!
@@ -7418,7 +7418,7 @@ create_artifact_steward_rod_effect = {
 			name = artifact_succession_title
 			value = title:e_gondor_steward
 		}
-		set_variable = stewards_rod 
+		set_variable = steward_rod 
 		save_scope_as = epic
 
 		add_artifact_title_history = {
@@ -8032,7 +8032,10 @@ create_artifact_palantir_minasanor_effect = {
 	# Create the artifact
 	create_artifact = {
 		name = palantir_minasanor_name
-		description = palantir_minasanor_description
+		description = {
+			desc = palantir_description
+			desc = palantir_minasanor_description
+		}
 		creator = character:lineoffinwe3 #Fëanor
 		type = pedestal
 		visuals = palantir
@@ -14534,7 +14537,12 @@ create_artifact_black_arrow_effect = {
 	}
 
 	scope:newly_created_artifact ?= {
-		equip_artifact_to_owner_replace = yes
+		if = {
+			limit = {
+				scope:owner = { can_equip_artifact = prev }
+			}
+			equip_artifact_to_owner_replace = yes
+		}
 		set_variable = { name = historical_unique_artifact value = yes }
 		set_variable = black_arrow
 		set_variable = relic 

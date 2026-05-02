@@ -306,7 +306,7 @@ e_tamska_anjiru = { # Twin Kingdoms - Valake Civil War
 	destroy_if_invalid_heir = yes
 	de_jure_drift_disabled = yes
 	destroy_on_succession = yes
-	capital = c_ayahopa
+	capital = c_kulasa_rusek
 }
 
 k_korul = { # Titular title for the powerful Sajumier family
@@ -318,6 +318,17 @@ k_korul = { # Titular title for the powerful Sajumier family
 	always_follows_primary_heir = yes
 	ignore_titularity_for_title_weighting = yes
 	capital = c_korul
+}
+
+k_putorak = { # Titular wanua kingdom in RoA
+	color = { 44 55 99 }
+	definite_form = yes
+	#landless = yes
+	destroy_if_invalid_heir = yes
+	de_jure_drift_disabled = yes
+	always_follows_primary_heir = yes
+	ignore_titularity_for_title_weighting = yes
+	capital = c_sa_hukaf
 }
 
 d_bukumagen = { # Opeyemi's starting tribe
@@ -371,6 +382,14 @@ e_arthedain = {
 	always_follows_primary_heir = yes
 	ignore_titularity_for_title_weighting = yes
 	capital = c_fornost
+	ai_primary_priority = {
+		if = {
+			limit = {
+				NOT = { has_title = title:e_arnor }
+			}
+			add = @always_primary_score
+		}
+	}
 }
 
 k_arne = {
@@ -1644,7 +1663,7 @@ e_codya = { # The Codyan Yoke
 # Thani Hazad
 
 d_balan_lai_leader = { # Titular title used to track the elected leader of the Balan lai
-	color = { 112 41 99 }
+	color = { 30 40 168 }
 	landless = yes
 	de_jure_drift_disabled = yes
 	definite_form = yes
@@ -2002,6 +2021,8 @@ h_amav_host = {
 	}
 }
 
+### Shayn ###
+
 d_ambason = {
 	color = { 254 226 17 }
 	capital = c_ambason
@@ -2020,6 +2041,24 @@ k_ambason = {
 	ignore_titularity_for_title_weighting = yes
 	de_jure_drift_disabled = no
 	no_automatic_claims = no
+}
+
+d_sanctum_of_the_maimaki = {
+	color = { 107 88 65 }
+	definite_form = yes
+	ruler_uses_title_name = no
+	landless = yes
+
+	capital = c_eluakrifar
+
+	ai_primary_priority = {
+		add = @always_primary_score
+	}
+
+	no_automatic_claims = yes
+	always_follows_primary_heir = no
+	destroy_if_invalid_heir = yes
+	ignore_titularity_for_title_weighting = yes
 }
 
 #### Admin Gondor Titles ####

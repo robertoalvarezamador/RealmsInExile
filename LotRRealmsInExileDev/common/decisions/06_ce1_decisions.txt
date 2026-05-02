@@ -465,10 +465,8 @@ isolate_capital_decision = {
 				}
 				capital_county = {
                     any_neighboring_county = {
-                        any_county_province = {
-                            any_province_epidemic = {
-                                count >= 1
-                            }
+                        any_county_province_epidemic = {
+                            count >= 1
                         }
                     }
                 }
@@ -479,11 +477,9 @@ isolate_capital_decision = {
 			OR = {
 				any_sub_realm_county = { #LotR
 					count >= 1
-					any_county_province = {
-						any_province_epidemic = {
-							outbreak_intensity >= minor
-							NOT = { epidemic_type = epidemic_type:long_winter_plague }
-						}
+					any_county_province_epidemic = {
+						outbreak_intensity >= minor
+						NOT = { epidemic_type = epidemic_type:long_winter_plague }
 					}
 				}
 				realm_has_any_epidemic = {
@@ -492,10 +488,8 @@ isolate_capital_decision = {
 				}
 				capital_county = {
                     any_neighboring_county = {
-                        any_county_province = {
-                            any_province_epidemic = {
-                                count >= 1
-                            }
+                        any_county_province_epidemic = {
+                            count >= 1
                         }
                     }
                 }
@@ -806,12 +800,26 @@ isolate_family_decision = {
 					is_landed = yes
 					any_held_title = { is_noble_family_title = yes } # Still exclude adventurers
 				}
-				custom_tooltip = {
-					text = you_are_at_your_capital_tt
-					exists = root.capital_province
-					location = root.capital_province
+				trigger_if = {
+					limit = { exists = current_travel_plan }
+					is_available_travelling_adult = yes
 				}
-				is_available = yes
+				trigger_else = {
+					custom_tooltip = {
+						text = you_are_at_your_capital_tt
+						exists = root.capital_province
+						location = root.capital_province
+					}
+					trigger_if = {
+						limit = {
+							involved_activity.activity_location ?= capital_province
+						}
+						is_physically_able = yes
+					}
+					trigger_else = {
+						is_available = yes
+					}
+				}
 				custom_tooltip = {
 					text = ai_unisolate_cooldown_tt
 					NOT = { has_variable = isolating_cooldown_var }
@@ -887,7 +895,14 @@ isolate_family_decision = {
 			limit = {
 				scope:isolate_family_disaster_decision = yes
 			}
-			show_as_tooltip = { isolate_family_decision_effect = yes }
+			show_as_tooltip = { 
+				isolate_family_decision_effect = yes
+				if = {
+					limit = { capital_province ?= location }
+					add_legitimacy_effect = { LEGITIMACY = minor_legitimacy_loss }
+				}
+				add_prestige = major_prestige_loss
+			}
 			hidden_effect = {
 				set_variable = isolated_due_to_disaster
 				trigger_event = natural_disaster.0110
@@ -897,7 +912,11 @@ isolate_family_decision = {
 			limit = {
 				scope:isolate_family_decision = yes
 			}
-			show_as_tooltip = { isolate_family_decision_effect = yes }
+			show_as_tooltip = { 
+				isolate_family_decision_effect = yes
+				add_legitimacy_effect = { LEGITIMACY = minor_legitimacy_loss }
+				add_prestige = major_prestige_loss
+			}
 			hidden_effect = {
 				trigger_event = epidemic_events.0100
 			}

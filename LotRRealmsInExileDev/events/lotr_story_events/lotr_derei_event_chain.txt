@@ -583,10 +583,57 @@ derei.1007 = { # Derei meets Daroc
     }
 
     option = { # Try to get on his softer side
+        trigger = { is_ai = no }
         name = derei.1007.a
         duel = {
             skill = diplomacy
             target = scope:daroc
+
+            20 = {
+                compare_modifier = {
+                    value = scope:duel_value
+                    multiplier = 2
+                }
+                send_interface_toast = {
+                    title = derei.1007.a.success
+                    left_icon = root
+                    right_icon = scope:daroc
+                    set_relation_friend = scope:daroc
+                    add_martial_lifestyle_xp = 250
+                }
+                hidden_effect = {
+                    scope:daroc = {
+                        send_interface_toast = {
+                            title = derei.1002.a.toast
+                            left_icon = character:lineofgimilethtwo107
+                            show_as_tooltip = {
+                                set_relation_friend = character:lineofgimilethtwo107
+                            }
+                        }
+                    }
+                }
+            }
+            20 = {
+                compare_modifier = {
+                    value = scope:duel_value
+                    multiplier = 1
+                }
+                send_interface_toast = {
+                    title = derei.1007.a.failure
+                    left_icon = root
+                    right_icon = scope:daroc
+                    add_stress = minor_stress_gain
+                    add_prestige = minor_prestige_loss
+                }
+            }
+        }
+    }
+    option = { # Try to get on his softer side
+        trigger = { is_ai = yes }
+        name = derei.1007.a
+        duel = {
+            skill = diplomacy
+            value = 10
 
             20 = {
                 compare_modifier = {
@@ -1612,12 +1659,8 @@ derei.1022 = { # Send the letter
         custom_tooltip = {
 			text = refunded_decision_cost
 		}
-        add_prestige = 500
-        add_piety = 1000
-        hidden_effect = {
-            add_prestige_experience = -500
-            add_piety_experience = -1000
-        }
+        add_prestige_no_experience = 500
+        add_piety_no_experience = 1000
         ai_chance = {
             base = 100
             modifier = {

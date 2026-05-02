@@ -157,7 +157,7 @@ stewardship_duty.0001 = {
 					factor = 3
 				}
 				modifier = {
-						stewardship_duty_0001_complaisant_trigger = yes
+					stewardship_duty_0001_complaisant_trigger = yes
 
 					factor = 0.5
 				}
@@ -198,7 +198,7 @@ stewardship_duty.0001 = {
 					factor = 3
 				}
 				modifier = {
-						stewardship_duty_0001_complaisant_trigger = yes
+					stewardship_duty_0001_complaisant_trigger = yes
 
 					factor = 0.5
 				}
@@ -237,7 +237,7 @@ stewardship_duty.0001 = {
 					factor = 3
 					}
 					modifier = {
-							stewardship_duty_0001_complaisant_trigger = yes
+						stewardship_duty_0001_complaisant_trigger = yes
 
 						factor = 0.5
 					}
@@ -718,7 +718,7 @@ scripted_trigger stewardship_duty_1055_valid_mother_parent_or_spouse = {
 		limit = {
 			is_vassal_or_below_of = root
 		}
-	highest_held_title_tier > 1
+		highest_held_title_tier > 1
 	}
 
 	#Must be of a different dynasty than Root.
@@ -747,7 +747,7 @@ scripted_trigger stewardship_duty_1055_valid_father_parent = {
 		limit = {
 			is_vassal_or_below_of = root
 		}
-	highest_held_title_tier > 1
+		highest_held_title_tier > 1
 	}
 	# Must be of a different dynasty than Root or Vassal 1.
 	NOR = {
@@ -793,17 +793,17 @@ stewardship_duty.1055 = {
 		NOT = { has_character_flag = had_event_stewardship_duty_1055 }
 		#We must have a vassal with a different dynasty who has an unwed daughter.
 		OR = {
-		any_vassal_or_below = {
-			is_vassal_of = root
-			stewardship_duty_1055_valid_mother_parent_or_spouse = yes
-			save_temporary_scope_as = vassal_1
-			#We also must have a vassal from a diffent family who has an unwed son.
-			root = {
-				any_vassal_or_below = {
-					stewardship_duty_1055_valid_father_parent = yes
+			any_vassal_or_below = {
+				is_vassal_of = root
+				stewardship_duty_1055_valid_mother_parent_or_spouse = yes
+				save_temporary_scope_as = vassal_1
+				#We also must have a vassal from a diffent family who has an unwed son.
+				root = {
+					any_vassal_or_below = {
+						stewardship_duty_1055_valid_father_parent = yes
+					}
 				}
 			}
-		}
 			AND = {
 				has_government = landless_adventurer_government
 				any_courtier = {
@@ -1225,8 +1225,8 @@ stewardship_duty.1062 = {
 	lower_center_portrait = scope:client_3
 
 	trigger = {
-				is_ai = no
-				gold > medium_gold_value
+		is_ai = no
+		gold > medium_gold_value
 		NOT = { has_character_flag = had_stewardship_duty_1062_event }
 		exists = capital_province # Need a pool to put characters into
 	}
@@ -6926,6 +6926,16 @@ stewardship_duty_special.2001 = {
 				days = 3
 			}
 			create_story = story_diplomacy_lifestyle_mediation
+			random_owned_story = {
+				set_variable = {
+					name = stewardship_duty_special_vassal_1
+					value = scope:vassal_1
+				}
+				set_variable = {
+					name = stewardship_duty_special_vassal_2
+					value = scope:vassal_2
+				}
+			}
 		}
 		custom_tooltip = stewardship_lifestyle_rank_up_indication
 	}
@@ -7670,6 +7680,9 @@ stewardship_duty_special.2015 = {
 	
 	option = { # Call for a trial by your Chancellor
 		name = stewardship_duty_special.2015.c
+		trigger = {
+			exists = cp:councillor_chancellor
+		}
 		custom_tooltip = statecraft_mediation_fair
 		if = {
 			limit = {

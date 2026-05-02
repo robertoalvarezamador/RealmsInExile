@@ -48,7 +48,11 @@
 								is_maiar_fallen = yes
 								is_nazgul = yes
 							}
-							capital_county = title:c_amon_lanc
+							capital_county = {
+								title_province = {
+									geographical_region = middleearth_west_rhovanion_mirkwood
+								}
+							}
 						}
 					}
 				}
@@ -57,10 +61,70 @@
 			triggered_desc = {
 				trigger = {
 					scope:councillor_liege = {
+						AND = {
+							OR = {
+								is_maiar_fallen = yes
+								is_nazgul = yes
+							}
+							capital_county = {
+								title_province = {
+									OR = {
+										geographical_region = middleearth_harad_far
+										geographical_region = middleearth_uttersouth
+										geographical_region = middleearth_harad_bayoformal
+										geographical_region = middleearth_mountains_yellow
+									}
+								}
+							}
+						}
+					}
+				}
+				desc = task_ravage_the_land_effect_desc_1_southern_nazgul_umaiar
+			}
+			triggered_desc = {
+				trigger = {
+					scope:councillor_liege = {
+						AND = {
+							OR = {
+								is_maiar_fallen = yes
+								is_nazgul = yes
+							}
+							capital_county = {
+								title_province = {
+									OR = {
+										geographical_region = middleearth_forodwaith
+										geographical_region = middleearth_west_arnor
+										geographical_region = middleearth_west_eregion
+										geographical_region = middleearth_mountains_blue
+									}
+								}
+							}
+						}
+					}
+				}
+				desc = task_ravage_the_land_effect_desc_1_angmar
+			}				
+			triggered_desc = {
+				trigger = {
+					scope:councillor_liege = {
 						is_maiar_fallen = yes
 						is_evil_istari = no
 						NOT = {
-							capital_county = title:c_amon_lanc
+							capital_county = {
+								title_province = {
+									OR = {
+										geographical_region = middleearth_west_rhovanion_mirkwood
+										geographical_region = middleearth_harad_far
+										geographical_region = middleearth_uttersouth
+										geographical_region = middleearth_harad_bayoformal
+										geographical_region = middleearth_mountains_yellow
+										geographical_region = middleearth_forodwaith
+										geographical_region = middleearth_west_arnor
+										geographical_region = middleearth_west_eregion
+										geographical_region = middleearth_mountains_blue
+									}
+								}
+							}
 						}
 					}
 				}
@@ -71,7 +135,21 @@
 					scope:councillor_liege = {
 						is_nazgul = yes
 						NOT = {
-							capital_county = title:c_amon_lanc
+							capital_county = {
+								title_province = {
+									OR = {
+										geographical_region = middleearth_west_rhovanion_mirkwood
+										geographical_region = middleearth_harad_far
+										geographical_region = middleearth_uttersouth
+										geographical_region = middleearth_harad_bayoformal
+										geographical_region = middleearth_mountains_yellow
+										geographical_region = middleearth_forodwaith
+										geographical_region = middleearth_west_arnor
+										geographical_region = middleearth_west_eregion
+										geographical_region = middleearth_mountains_blue
+									}
+								}
+							}
 						}
 					}
 				}
@@ -348,12 +426,65 @@
 								is_maiar_fallen = yes
 								is_nazgul = yes
 							}
-							capital_county = title:c_amon_lanc
+							capital_county = {
+								title_province = {
+									geographical_region = middleearth_west_rhovanion_mirkwood
+								}
+							}
 						}
 					}
 					scope:county = { NOT = { is_orc = yes } }
 				}
 				set_county_culture = culture:kazgumhoth
+			}
+			else_if = {
+				limit = {
+					scope:councillor_liege = {
+						AND = {
+							OR = {
+								is_maiar_fallen = yes
+								is_nazgul = yes
+							}
+							capital_county = {
+								title_province = {
+									OR = {
+										geographical_region = middleearth_harad_far
+										geographical_region = middleearth_uttersouth
+										geographical_region = middleearth_harad_bayoformal
+										geographical_region = middleearth_mountains_yellow
+									}
+								}
+							}
+						}
+					}
+					scope:county = { NOT = { is_orc = yes } }
+				}
+				set_county_culture = culture:rukhashai
+			}
+			else_if = {
+				limit = {
+					scope:councillor_liege = {
+						AND = {
+							OR = {
+								is_maiar_fallen = yes
+								is_nazgul = yes
+							}
+							capital_county = {
+								title_province = {
+									OR = {
+										geographical_region = middleearth_forodwaith
+										geographical_region = middleearth_west_arnor
+										geographical_region = middleearth_west_eregion
+										geographical_region = middleearth_mountains_blue
+										geographical_region = middleearth_west_beleriand
+									}
+								}
+							}
+						}
+					}
+					scope:county = { NOT = { is_orc = yes } }
+				}
+				set_county_culture = culture:uruk_ongmair
 			}
 			else_if = {
 				limit = {
@@ -496,7 +627,10 @@ task_elven_settlement = {
 		desc = {
 			triggered_desc = {
 				trigger = {
-					scope:county.holder = { NOT = { this = scope:councillor_liege } }
+					trigger_if = {
+						limit = { exists = scope:county }
+						scope:county.holder = { NOT = { this = scope:councillor_liege } }
+					}
 				}
 				desc = task_elven_settlement_effect_gain_control_desc
 			}

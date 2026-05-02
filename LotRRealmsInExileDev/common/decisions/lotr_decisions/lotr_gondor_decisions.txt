@@ -1092,7 +1092,18 @@ decision_destroy_mordor = {
 				}
 				custom_tooltip = {
 					text = destroy_mordor_bellakar_harnen_requierment
-					completely_controls_region = custom_harnendor
+					any_county_in_region = {
+						region = custom_harnendor
+						holder = {
+							OR = {
+								any_liege_or_above = {this = root}
+								any_liege_or_above = {this = {is_gondor = yes}}
+								this = root
+								this = {is_gondor = yes}
+							}						
+						}
+						count = all
+					}
 				}								
 			}		
 			trigger_if = {
@@ -1158,6 +1169,10 @@ decision_destroy_mordor = {
 					is_gondor = yes
 					has_primary_title = title:h_numenor_in_exile
 					has_primary_title = title:h_reunited_kingdom
+					AND = {
+						has_primary_title = title:e_bellakar
+						global_var:bellakar_north_focus = yes
+					}
 				}
 			}
 			trigger_event = gondor.2100

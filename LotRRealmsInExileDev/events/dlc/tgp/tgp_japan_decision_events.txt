@@ -1,8 +1,8 @@
 ﻿namespace = tgp_japan_decision
 
-# # tgp_japan_establish_house_fief_decision
+# tgp_japan_establish_house_fief_decision
 
-scripted_effect tgp_establish_house_fief_save_scopes_effect = { #LotR
+scripted_effect tgp_establish_house_fief_save_scopes_effect = {
 	top_liege ?= { save_scope_as = regent }
 	save_scope_as = new_head
 	house = {
@@ -1837,7 +1837,7 @@ tgp_japan_decision.9005 = { # NOTIFICATION FOR OLD HOUSE HEADS
 	}
 }
 
-# # tgp_japan_become_shogun_decision
+# tgp_japan_become_shogun_decision
 
 tgp_japan_decision.9101 = {
 	type = character_event
@@ -1845,7 +1845,7 @@ tgp_japan_decision.9101 = {
 	title = tgp_japan_decision.9101.t
 	desc = tgp_japan_decision.9101.desc
 	theme = crown
-	# override_background = { reference = tgp_fullscreen_japanese_shogunate } # LotR
+	override_background = { reference = tgp_fullscreen_japanese_shogunate }
 	left_portrait = {
 		character = root
 		triggered_animation = {
@@ -1938,7 +1938,7 @@ tgp_japan_decision.9102 = {
 	}
 }
 
-# # tgp_japan_imperial_branch_decision
+# tgp_japan_imperial_branch_decision
 
 tgp_japan_decision.9201 = {
 	orphan = yes #LotR
@@ -2166,7 +2166,7 @@ tgp_japan_decision.9201 = {
 	}
 }
 
-# # tgp_japan_emperor_restoration_decision
+# tgp_japan_emperor_restoration_decision
 
 tgp_japan_decision.9301 = {
 	type = character_event
@@ -2178,10 +2178,26 @@ tgp_japan_decision.9301 = {
 		character = root
 		animation = holding_hu
 	}
+	right_portrait = {
+		character = scope:attacker
+		animation = war_over_win
+		trigger = {	
+			NOT = { this = root }
+		}
+	}
+	lower_center_portrait = scope:defender
+
+	override_effect_2d = { reference = legend_glow }
 
 	immediate = {
 		play_sound_effect = "event:/DLC/EP4/SFX/Stingers/Japan/tgp_mx_sting_restoring_japanese_emperor"
 		save_scope_as = tenno
+		save_scope_as = bg_override_char
+		japan_clear_flavour_flags_effect = yes
+		set_global_variable = {
+			name = tenno_restored
+			value = yes
+		}
 		add_character_flag = ceremonial_liege_flag
 		# Inform Vassals
 		every_player = {
@@ -2200,15 +2216,25 @@ tgp_japan_decision.9302 = {
 	type = character_event
 	title = tgp_japan_decision.9302.t
 	desc = tgp_japan_decision.9302.desc
-	theme = realm
+	theme = crown
+
+	override_effect_2d = { reference = legend_glow }
 
 	left_portrait = {
 		character = scope:tenno
-		animation = war_over_win
+		animation = holding_hu
 	}
+	right_portrait = {
+		character = scope:attacker
+		animation = war_over_win
+		trigger = {
+			NOT = { this = scope:tenno }
+		}
+	}
+	lower_center_portrait = scope:defender
 
 	immediate = {
-		play_sound_effect = "event:/DLC/EP4/SFX/Stingers/Japan/tgp_mx_sting_become_japanese_shogun"
+		play_sound_effect = "event:/DLC/EP4/SFX/Stingers/Japan/tgp_mx_sting_restoring_japanese_emperor"
 		show_as_tooltip = {
 			scope:tenno = { restore_ceremonial_liege_faction_reward_effect = yes }
 		}
@@ -2219,7 +2245,7 @@ tgp_japan_decision.9302 = {
 	}
 }
 
-# #Become a Poet - Ceremony - House Aspiration
+#Become a Poet - Ceremony - House Aspiration
 tgp_japan_decision.9401 = {
 	orphan = yes #LotR
 	type = character_event
@@ -2299,7 +2325,7 @@ tgp_japan_decision.9401 = {
 	}
 }
 
-# # tgp_japan_become_a_monk_decision - Becoming a Buddhist monk near the end of your life (or when you become seriously ill)
+# tgp_japan_become_a_monk_decision - Becoming a Buddhist monk near the end of your life (or when you become seriously ill)
 tgp_japan_decision.9500 = {
 	type = character_event
 	title = tgp_japan_decision.9500.t
@@ -2317,7 +2343,7 @@ tgp_japan_decision.9500 = {
 	}
 }
 
-# # tgp_japan_establish_soryo_administration_decision
+# tgp_japan_establish_soryo_administration_decision
 
 tgp_japan_decision.9601 = {
 	orphan = yes #LotR
@@ -2384,11 +2410,11 @@ tgp_japan_decision.9602 = { # Vassal AI event
 				}
 				modifier = {
 					add = 15
-					house = { has_house_power_parameter = unlocks_japanese_manor_archive }
+					house = { has_house_aspiration_parameter = unlocks_japanese_manor_archive }
 				}
 				modifier = {
 					add = 15
-					house = { has_house_power_parameter = ceremony_cheaper_feasts }
+					house = { has_house_aspiration_parameter = ceremony_cheaper_feasts }
 				}
 				modifier = {
 					add = 30
@@ -2582,9 +2608,10 @@ tgp_japan_decision.9603 = { # Vassal player event
 	}
 }
 
-tgp_japan_decision.9604 = { # War setup # LOTR
+tgp_japan_decision.9604 = { # War setup
 	type = character_event
 	hidden = yes
+
 	immediate = {
 		if = {
 			limit = { any_in_list = { variable = war_joiners } }
@@ -2692,7 +2719,7 @@ tgp_japan_decision.9604 = { # War setup # LOTR
 			}
 		}
 		trigger_event = {
-			id = tgp_japan_decision.9605 #LotR
+			id = tgp_japan_decision.9605
 			delayed = yes
 		}
 	}
@@ -2852,7 +2879,7 @@ tgp_japan_decision.9607 = { # War won vassal event
 
 	immediate = {
 		play_sound_effect = "event:/DLC/EP4/SFX/Stingers/Japan/tgp_mx_sting_become_japanese_shogun"
-		#japanese_establish_soryo_administration_reward_effect = yes
+		show_as_tooltip = { japanese_establish_soryo_administration_reward_effect = yes }
 	}
 
 	option = {
@@ -2860,7 +2887,7 @@ tgp_japan_decision.9607 = { # War won vassal event
 	}
 }
 
-# # tgp_japan_restore_japanese_monarchy_decision
+# tgp_japan_restore_japanese_monarchy_decision
 
 tgp_japan_decision.9901 = {
 	orphan = yes # LOTR
@@ -2941,7 +2968,7 @@ tgp_japan_decision.9902 = {
 	}
 }
 
-# # tgp_japan_restore_japanese_government_decision
+# tgp_japan_restore_japanese_government_decision
 
 tgp_japan_decision.9911 = {
 	orphan = yes # LOTR
@@ -3038,7 +3065,7 @@ tgp_japan_decision.9912 = {
 	}
 }
 
-# #Player called to war by rebellious vassal. (vs imprisonment)
+#Player called to war by rebellious vassal. (vs imprisonment)
 tgp_japan_decision.9913 = {
 	orphan = yes #LotR
 	type = letter_event
@@ -3098,8 +3125,8 @@ scripted_trigger dominion_fight_partial = {
 		list = potential_vassals
 	}
 }
-# #Assert Regional Dominion
-# #tgp_japan_decision.9960
+#Assert Regional Dominion
+#tgp_japan_decision.9960
 tgp_japan_decision.9960 = {
 	type = character_event
 	window = big_event_window
@@ -3197,7 +3224,7 @@ tgp_japan_decision.9960 = {
 		remove_character_flag = wear_armor
 	}
 }
-# #winner follow up
+#winner follow up
 tgp_japan_decision.9961 = {
 	orphan = yes #LotR
 	type = character_event
@@ -3235,55 +3262,7 @@ tgp_japan_decision.9961 = {
 				days = 1
 			}
 		}
-		scope:title_scope = {
-			create_title_and_vassal_change = {
-				type = created
-				save_scope_as = change
-			}
-			change_title_holder = {
-				holder = root
-				change = scope:change
-			}
-			every_de_jure_county = {
-				limit = {
-					holder.top_liege = root.top_liege # in same realm
-					holder.liege = root.top_liege # is not already a sub-vassal
-					NOR = {
-						holder = root # held my me
-						holder.liege = root # or my vassal
-					}
-				}
-				if = {
-					limit = {
-						holder = {
-							NOT = { government_allows = administrative }
-							highest_held_title_tier <= tier_county
-						}
-					}
-					holder = {
-						change_liege = {
-							liege = root
-							change = scope:change
-						}
-					}
-				}
-				else_if = {
-					limit = {
-						holder = {
-							OR = {
-								government_allows = administrative
-								this = root.top_liege
-							}
-						}
-					}
-					change_title_holder = {
-						holder = root
-						change = scope:change
-					}
-				}
-			}
-			resolve_title_and_vassal_change = scope:change
-		}
+		scope:title_scope = { tgp_japan_assert_regional_dominance_war_outcome_effect = yes }
 	}
 	#you won, enjoy
 	option = {
@@ -3293,7 +3272,7 @@ tgp_japan_decision.9961 = {
 		remove_character_flag = wear_armor
 	}
 }
-# #loser follow up
+#loser follow up
 tgp_japan_decision.9962 = {
 	type = character_event
 	window = big_event_window
@@ -3328,7 +3307,7 @@ tgp_japan_decision.9962 = {
 		name = tgp_japan_decision.9962.a
 	}
 }
-# #letter event
+#letter event
 tgp_japan_decision.9963 = {
 	orphan = yes #LotR
 	type = letter_event

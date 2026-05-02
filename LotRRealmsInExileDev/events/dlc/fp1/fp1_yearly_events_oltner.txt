@@ -180,7 +180,7 @@ fp1_yearly.2000 = {
 		is_available_at_peace_adult = yes
 		NOT = { has_character_flag = had_event_fp1_yearly_2000 }
 		is_landed_or_landless_administrative = yes
-		
+
 		any_child = {
 			suitable_child_to_leave = yes
 			save_temporary_scope_as = child_to_leave
@@ -1135,8 +1135,17 @@ fp1_yearly.2200 = {
 		
 		is_landed_or_landless_administrative = yes
 		
+		#faith = {
+		#	has_doctrine = tenet_warmonger
+		#}
+		
+		#OR = {
+		#	culture = { has_cultural_pillar = heritage_north_germanic }
+		#	religion = religion:germanic_religion
+		#}
+		
 		lotr_can_be_berserker_trigger = yes #LOTR
-
+		
 		OR = {
 			is_ai = no
 			number_of_knights < max_number_of_knights
@@ -1777,9 +1786,6 @@ fp1_yearly.2400 = {
 		
 		NOR = {
 			has_trait = lazy
-			any_owned_story = {
-				story_type = story_cycle_pet_dog
-			}
 		}
 	}
 
@@ -1908,7 +1914,7 @@ scripted_trigger fp1_yearly_2500_guest_trigger = {
 		}
 	}
 	save_temporary_scope_as = deviant_guest
-	trait_is_criminal_in_faith_trigger = { TRAIT = deviant FAITH = scope:deviant_guest.faith GENDER_CHARACTER = scope:deviant_guest }
+	trait_is_criminal_in_faith_trigger = { TRAIT = trait:deviant FAITH = scope:deviant_guest.faith GENDER_CHARACTER = scope:deviant_guest }
 }
 
 scripted_trigger fp1_yearly_2500_court_target_trigger = {
@@ -1952,7 +1958,7 @@ fp1_yearly.2500 = {
 			fp1_yearly_2500_guest_trigger = yes
 		}
 		
-		trait_is_criminal_in_faith_trigger = { TRAIT = deviant FAITH = root.faith GENDER_CHARACTER = scope:deviant_guest }
+		trait_is_criminal_in_faith_trigger = { TRAIT = trait:deviant FAITH = root.faith GENDER_CHARACTER = scope:deviant_guest }
 		
 		any_held_title = {
 			title_tier = county
@@ -2545,32 +2551,12 @@ fp1_yearly.2601 = {
 		if = {
 			limit = {
 				exists = var:success_no_one_harmed
-				NOT = {
-					culture = {
-						OR = {
-							this = culture:nafarati
-							any_parent_culture_or_above = {
-								this = culture:nafarati
-							}
-						}
-					} 
-				}
 			}
 			lotr_make_berserker_effect = yes # LOTR
 		}
 		else_if = {
 			limit = {
 				exists = var:success_harm_close_one
-				NOT = {
-					culture = {
-						OR = {
-							this = culture:nafarati
-							any_parent_culture_or_above = {
-								this = culture:nafarati
-							}
-						}
-					} 
-				}
 			}
 			random_courtier = {
 				limit = {
@@ -2588,93 +2574,7 @@ fp1_yearly.2601 = {
 				save_scope_as = harmed_victim
 			}
 			lotr_make_berserker_effect = yes # LOTR
-			add_dread = minor_dread_gain
-		
-			create_character_memory = {
-				type = hurt_someone_close_to_me
-				participants = { close_relation = scope:harmed_victim }
-			}
-		}
-		else_if = {
-			limit = {
-				exists = var:success_kill_berserker
-				NOT = {
-					culture = {
-						OR = {
-							this = culture:nafarati
-							any_parent_culture_or_above = {
-								this = culture:nafarati
-							}
-						}
-					} 
-				}
-			}
-			scope:berserker_teacher = {
-				berserker_killing_spree_effect = yes
-			}
-			lotr_make_berserker_effect = yes # LOTR
-			add_dread = minor_dread_gain
-		
-			create_character_memory = {
-				type = hurt_someone_close_to_me
-				participants = { close_relation = scope:berserker_teacher }
-			}
-		}
-		else_if = {
-			limit = {
-				exists = var:success_kill_everyone
-				NOT = {
-					culture = {
-						OR = {
-							this = culture:nafarati
-							any_parent_culture_or_above = {
-								this = culture:nafarati
-							}
-						}
-					} 
-				}
-			}
-			every_courtier = {
-				limit = {
-					is_ai = yes
-				}
-				berserker_killing_spree_effect = yes
-			}
-			lotr_make_berserker_effect = yes # LOTR
-			add_dread = 100
-		
-			create_character_memory = {
-				type = killed_everyone
-			}
-		}
-		else_if = {
-			limit = {
-				exists = var:success_no_one_harmed
-			}
-			lotr_make_berserker_effect = yes # LOTR
-		}
-		else_if = {
-			limit = {
-				exists = var:success_harm_close_one
-			}
-			random_courtier = {
-				limit = {
-					is_of_major_interest_to_root_trigger = yes
-					is_ai = yes
-					age > 12
-					NOT = {
-						this = scope:berserker_teacher
-					}
-				}
-				increase_wounds_effect = { REASON = duel }
-				add_opinion = {
-					modifier = cruelty_opinion
-					target = root
-					opinion = -20
-				}
-				save_scope_as = harmed_victim
-			}
-			lotr_make_berserker_effect = yes # LOTR
+			
 			add_dread = minor_dread_gain
 		
 			create_character_memory = {

@@ -583,7 +583,7 @@ decision_dol_amroth_harondor = {
 		trigger_if = {
 			limit = {
 				title:d_harfalas.holder ?= { 
-					faith_is_good = yes 
+					faith_is_evil = no
 					OR = {
 						is_independent_ruler = yes 
 						liege = root
@@ -605,7 +605,10 @@ decision_dol_amroth_harondor = {
 			OR = {
 				completely_controls = title:d_harfalas
 				has_title = title:d_harfalas
-				top_liege = { completely_controls = title:d_harfalas }
+				custom_tooltip = { 
+					text = gondor_holds_harfalas
+					top_liege = { completely_controls = title:d_harfalas }
+				}
 			}
 		}
 	}
@@ -643,7 +646,7 @@ decision_dol_amroth_harondor = {
 			name = unavailable_unique_decisions
 			target = flag:decision_dol_amroth_harondor
 		}
-		add_character_flag = dol_amroth_ready_to_burn_umbar
+		#add_character_flag = dol_amroth_ready_to_burn_umbar
 		trigger_event = {
 			id = dol_amroth.0412
 			days = 1 
@@ -693,7 +696,7 @@ decision_dol_amroth_umbar = {
 			name = unavailable_unique_decisions
 			target = flag:decision_dol_amroth_harondor
 		}
-		has_character_flag = dol_amroth_ready_to_burn_umbar
+		#has_character_flag = dol_amroth_ready_to_burn_umbar
 	}
 	is_valid = {
 		custom_tooltip = {

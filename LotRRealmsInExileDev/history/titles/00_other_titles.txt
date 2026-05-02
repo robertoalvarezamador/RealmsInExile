@@ -76,6 +76,9 @@ d_watch_on_mordor = {
 		liege = e_gondor
 		de_jure_liege = k_ithilien
         government = administrative_government
+        succession_laws = {
+			appointment_succession_law
+		}
         effect = {
 			administrative_government_dlc_check = { REPLACEMENT = feudal_government }
 			set_administrative_themes_type = { LEVEL = 3 } # Frontier
@@ -376,22 +379,25 @@ d_bukumagen = {
 d_balan_lai_leader = {
 	4707.1.1 = {
 		holder = linealsariastwo1
+        succession_laws = { balan_lai_leader_elective_succession_law }
 	}
     4709.7.4 = {
 		holder = 0
 	}
 
+    5380.1.1 = {
+        holder = lineazariroth22
+    }
+
 	6618.1.1 = {
 		holder = lineofinzilloni35
-		succession_laws = { balan_lai_leader_elective_succession_law }
 	}
 	6736.1.1 = { # Ziryô is badass!
 		holder = linehammerdelgeneral42
-		#succession_laws = { balan_lai_leader_elective_succession_law }
 	}
+
 	6974.1.1 = {
 		holder = lineofgimilthani48
-		#succession_laws = { balan_lai_leader_elective_succession_law }
 	}
 }
 
@@ -584,6 +590,125 @@ d_concordant_circle = { # Pel head of faith
 	7024.12.6 = {
 		holder = lineofjinibi31
 	}
+}
+
+d_high_vracarath = { # High Priestess of Khand
+    5321.1.23 = {
+        holder = havrilofkhand
+        government = theocracy_government
+    }
+    5355.8.12 = {
+        holder = usrivenofkhand
+        liege = 0
+    }
+	6771.2.1 = {	
+		holder = hargraiofkhand
+	}
+	7028.6.12 = {	
+		holder = vronkhaliofkhand
+        liege = k_lower_khand
+	}
+}
+
+d_sanctum_of_the_maimaki = { # First Elder of Majarim
+    5067.7.14 = {
+        holder = lineofmajaraveovim1 #Nakantima
+        government = theocracy_government
+    }
+    5150.10.9 = {
+        holder = lineofmajaraveovim3 #Olyaanam
+    }
+    5174.9.5 = {
+        holder = lineofmajaraveovim5 #Zaandaove
+    }
+    5220.2.17 = {
+        holder = lineofmajaraveovim7 #Muraazand
+    }
+    5257.6.27 = {
+        holder = lineofmajaraveovim9 #Daalahaym
+    }
+    5286.1.1 = {
+        holder = lineofmajaraveovim11 #Lootima
+    }
+    5317.2.26 = {
+        holder = lineofmajaraveovim13 #Eelchini
+    }
+    5371.9.12 = {
+        liege = k_gan
+    }
+    5378.2.10 = {
+        holder = lineofmajaraveovim15 #Loshayd_aar
+    }
+    5384.7.1 = {
+        holder = lineofmajaraveovim17 #Mbuguumar
+    }
+    5393.7.27 = {
+        holder = lineofmajaraveovim19 #Kriima
+    }
+    5448.7.21 = {
+        holder = lineofmajaraveovim21 #Kihaukar
+    }
+    5462.8.20 = { # Kingdom of Gân collapses
+        liege = 0
+    }
+    5494.6.26 = {
+        holder = 0
+    }
+
+    6650.10.18 = {
+        holder = lineofmyroveim1
+    }
+    6714.06.12 = {
+        holder = lineofmyroveim3
+    }
+    6743.04.03 = {
+        holder = lineofmyroveim5
+    }
+    6758.10.21 = {
+        holder = lineofmyroveim12
+    }
+    6776.11.17 = {
+        holder = lineofmyroveim16
+    }
+    6785.01.01 = {
+        tributary_of = {
+			suzerain = e_mumakan
+			contract_group = tributary_subjugated
+		}
+    }
+    6788.03.28 = {
+        holder = lineofmyroveim17
+    }
+    6800.07.26 = {
+        holder = lineofmyroveim19
+    }
+    6800.09.03 = {
+        holder = lineofmyroveim27
+    }
+    6880.10.08 = {
+        holder = lineofndalynim1
+    }
+    6939.02.21 = {
+        holder = lineofndalynim3
+    }
+    6974.07.21 = {
+        holder = lineofndalynim8
+    }
+    7001.01.05 = {
+        holder = lineofndalynim14
+    }
+    7038.08.14 = {
+        holder = lineofndalynim23
+    }
+    7052.07.10 = {
+        holder = lineofndalynim27
+    }
+    7069.06.09 = {
+        holder = lineofndalynim34
+    }
+    7080.08.16 = {
+        holder = lineofndalynim39
+    }
 }
 
 ### Dwarven titles to be implemented
@@ -1614,5 +1739,65 @@ k_khazad_madur = { # SHOULD NOT BE A KINGDOM TITLE IN FUTURE. Capital of the Nor
     }
 	6743.4.10 = {
         holder = 0
+    }
+}
+
+d_nhazadh = { #In theory, All Harshandattan(religion) rulers of Harshandatt should hold this title
+    5148.10.6 = { #Dynasty 27
+        holder = lineof27thdynasty1 #Sanakht
+    }
+    5167.11.11 = {
+        holder = lineof27thdynasty3 #Seljhan
+    }
+    5195.6.17 = {
+        holder = lineof27thdynasty5 #Meryre
+    }
+    5221.5.28 = {
+        holder = lineof27thdynasty7 #Answar
+    }
+    5225.9.15 = {
+        holder = lineof27thdynasty7brother #Mendahor
+    }
+    5253.6.24 = {
+        holder = lineof27thdynasty9 #Sanakht II
+    }
+    5291.1.26 = {
+        holder = lineof27thdynasty9brother #Nemer
+    }
+    5300.5.12 = {
+        holder = lineof27thdynasty11 #Answar II
+    }
+    5311.12.25 = {
+        holder = lineof27thdynasty13 #Psounaath
+    }
+    5356.12.1 = {
+        holder = lineof27thdynasty15 #Sanakht III
+    }
+    5384.10.28 = {
+        holder = lineof27thdynasty17 #Teleardhat
+    }
+    5403.11.27 = {
+        holder = lineof27thdynasty26 #Hanhuher
+    }
+    5409.6.6 = { #Dynasty 28 begun
+        holder = lineof28thdynasty9 #Aransiros
+    }
+    5430.3.15 = {
+        holder = lineof28thdynasty11 #Ptoras
+    }
+    5438.8.28 = {
+        holder = lineof28thdynasty13 #Eladhny
+    }
+    5505.6.3 = {
+        holder = lineof28thdynasty23 #Anju_u_n
+    }
+    5509.4.7 = {
+        holder = lineof28thdynasty17 #Emeanoros
+    }
+    5550.3.19 = {
+        holder = lineof28thdynasty19 #Eladhmes
+    }
+    5567.1.1 = { #Dynasty 29
+        holder = 0 #Xshayârshan IV of Khyan, foreign Arienism Emperor
     }
 }

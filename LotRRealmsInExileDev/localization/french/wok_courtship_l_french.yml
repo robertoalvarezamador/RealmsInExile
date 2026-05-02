@@ -1,7 +1,7 @@
 ﻿l_french:
 
  NO_CHARACTERS_TO_SELECT_MARRIAGE: "[SelectLocalization(GetScriptedGui('uses_consensual_marriages').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End),'NO_CHARACTERS_TO_SELECT_CONSENSUAL','NO_CHARACTERS_TO_SELECT_POLITICAL')]"
- NO_CHARACTERS_TO_SELECT_CONSENSUAL: "#weak Aucun personnage valide trouvé.\n\nDu fait d'un de vos [heritage|El] ou [traditions|E] [cultural|E], vous avez besoin de certaines [relations|E] pour épouser d'autres personnages :\n$setting_marriage_consent_desc$\n\nUtilisez l'interaction « Arranger une relation » sur d'autres dirigeants pour l'établir.#!"
+ NO_CHARACTERS_TO_SELECT_CONSENSUAL: "#weak Aucun personnage valide trouvé.\n\nDu fait d'un de vos [heritage|El] ou [traditions|El] [cultural|El], vous avez besoin de certaines [relations|E] pour épouser d'autres personnages :\n$setting_marriage_consent_desc$\n\nUtilisez l'interaction « Arranger une relation » sur d'autres dirigeants pour l'établir.#!"
  NO_CHARACTERS_TO_SELECT_POLITICAL: "#weak Aucun personnage valide trouvé#!"
 
 
@@ -11,13 +11,13 @@
  actor_secondary_find_courtship_match: "Courtisan"
  find_courtship_match: "Chercher un.e partenaire approprié.e"
  find_courtship_match_desc: "Chercher un.e partenaire parmi plusieurs candidat.e.s."
- arrange_courtship_romance_tooltip: "[secondary_actor.GetTitledFirstName] commencera à courtiser [secondary_recipient.GetTitledFirstName], cherchant à établir une romance entre eux deux. Si [secondary_actor.Custom('FR_IlElle')] réussit, ils accepteront d'être [married|E]s et la proposition de mariage pourra automatiquement être proposée."
- arrange_courtship_bypasses_ai: "\n\nIgnorer la condition d'accord du suzerain, qui n'est pas informé de ce choix - c'est entre les candidats seuls."
+ arrange_courtship_romance_tooltip: "[secondary_actor.GetTitledFirstName] commencera à courtiser [secondary_recipient.GetTitledFirstName], cherchant à établir une romance entre eux deux. Si [secondary_actor.Custom('FR_IlElle')] réussit, ils accepteront d'être [married|El] et la proposition de mariage pourra automatiquement être proposée."
+ arrange_courtship_bypasses_ai: "\n\nIgnorer la condition d'accord du suzerain, qui n'est pas informé de ce choix, c'est entre les candidats seuls."
  rule_marriage_consent: "Consentement au marriage"
  setting_marriage_political: "Politique"
  setting_marriage_doctrinal: "Doctrinal"
  setting_marriage_consent: "Consentement total"
- setting_marriage_political_desc: "Les dirigeants contrôlent toujours qui épouse qui - les futurs époux n'ont rien à dire en la matière."
+ setting_marriage_political_desc: "Les dirigeants contrôlent toujours qui épouse qui, les futurs époux n'ont rien à dire en la matière."
  arrange_courtship_outcome: "$arrange_courtship$ Outcome"
  arrange_courtship_success: "[owner.GetTitledFirstNamePossessive] tentative de [scheme.GetSchemeType.GetTypeName] de [target.GetTitledFirstName] a réussi !"
  arrange_courtship_failure: "[owner.GetTitledFirstNamePossessive] tentative de [scheme.GetSchemeType.GetTypeName] de [target.GetTitledFirstName] a échoué !"
@@ -32,8 +32,8 @@
  BOTTOMBAR_ARRANGED_COURTSHIP_TOOLTIP: "#T Relations arrangées#!\nCourtisan : [Scheme.GetOwner.GetFullName]\n[Scheme.GetTooltip]"
  SCHEME_WINDOW_ARRANGED_COURTSHIPS: "Relations arrangées"
  SCHEME_WINDOW_NO_ARRANGED_COURTSHIPS: "#EMP Aucune relation arrangée\nPour en débuter une, intéragissez avec un autre [ruler|El]#!"
- setting_marriage_doctrinal_desc: "Les [doctrines|E] de la [faith|El] déterminent si les dirigeants contrôlent le marriage ou si les personnages sont libres de courtiser."
- setting_marriage_consent_desc: "Les [adults|E] nécessitent une relation de type [friend|El], [lover|El], ou [soulmate|El] pour se marrier.\nLes [children|E] peuvent être [betrothed|E] s'ils sont [friends|El] ou ont une [crush|E] mutuel."
+ setting_marriage_doctrinal_desc: "Les [doctrines|El] de la [faith|El] déterminent si les dirigeants contrôlent le marriage ou si les personnages sont libres de courtiser."
+ setting_marriage_consent_desc: "Les [adults|El] nécessitent une relation de type [friend|El], [lover|El], ou [soulmate|El] pour se marrier.\nLes [children|E] peuvent être [betrothed|E] s'ils sont [friends|El] ou ont une [crush|El] mutuel."
  NOT_IS_ATTRACTED_TO_TRIGGER: "N'est pas attiré par [TARGET_CHARACTER.GetShortUIName]"
  THEY_ARE_NOT_ATTRACTED_TO_TRIGGER: "[CHARACTER.GetShortUIName] n'est pas attiré[CHARACTER.Custom('FR_E')] par [TARGET_CHARACTER.GetShortUIName]"
 
@@ -98,7 +98,7 @@
  wok_courtship.1004.reaction_fallback: "« C'était vraiment mauvais. Ne mangeons plus jamais cela. »"
  
  wok_courtship.poop.t: "$court_event_title$ Une question inattendue"
- wok_courtship.poop.intro: "Je divertis [target.GetTitledFirstName] avec une histoire que j'ai sans doute déjà racontée cent fois — celle de mes exploits au combat."
+ wok_courtship.poop.intro: "Je divertis [target.GetTitledFirstName] avec une histoire que j'ai sans doute déjà racontée cent fois ; celle de mes exploits au combat."
  wok_courtship.poop.prompt: "\n\n« Et si vous devez faire vos besoins ? » [target.GetFirstName] penche la tête. « Les batailles peuvent durer des heures… Que faites-vous quand la nature appelle ? »"
  #wok_courtship.poop.outro: "\n\nThe silence left hanging in the air is deafening."
  wok_courtship.poop.truth: "Eh bien… mieux vaut être embarrassé que mort !"
@@ -146,9 +146,9 @@
  wok_courtship.poop.demonstration.a: "Voilà à quoi ressemble le véritable amour."
 
  wok_courtship.poop.admission: "Je finis par admettre que [GetPlayer.Custom('HowManyTimesIPooped')]\n\n"
- wok_courtship.poop.once: "Moi, [GetPlayer.GetFullNameNoTooltip], me suis souillé[e] dans mon armure. Une seule fois — mais volontairement."
+ wok_courtship.poop.once: "Moi, [GetPlayer.GetFullNameNoTooltip], me suis souillé[e] dans mon armure. Une seule fois ; mais volontairement."
  wok_courtship.poop.twice: "Moi, [GetPlayer.GetFullNameNoTooltip], me suis souillé[e] dans mon armure. Deux fois, toutes deux volontairement."
- wok_courtship.poop.more_than_twice: "Moi, [GetPlayer.GetFullNameNoTooltip], me suis souillé[e] dans mon armure [GetPlayer.MakeScope.Var('poop_events_counter').GetValue|0V] fois — toujours volontairement."
+ wok_courtship.poop.more_than_twice: "Moi, [GetPlayer.GetFullNameNoTooltip], me suis souillé[e] dans mon armure [GetPlayer.MakeScope.Var('poop_events_counter').GetValue|0V] fois ; toujours volontairement."
  wok_courtship.poop.none: "Cela ne m'est jamais arrivé, mais j'ai vu d'autres y être contraints."
  wok_courtship.poop.truth.desc_intro_extra: "Je passe un long moment à raconter à [target.GetFirstName] mes expériences du champ de bataille, y compris les aspects les plus crus que l'on évite d'ordinaire d'évoquer."
  #wok_courtship.poop.truth.desc: ""
@@ -172,7 +172,7 @@
  wok_courtship.3001.intro_emotional: "Les larmes aux yeux, [target.GetFirstName] me supplie de mettre fin à ces jeux, affirmant que les demi-vérités et l'incertitude sont insupportables ! « Nous devons être plus ouverts l'un envers l'autre ! » s'exclame [target.Custom('FR_IlElle')]. « Je t'en prie ! »"
  wok_courtship.3001.intro_emotional_me: "Les larmes aux yeux, je supplie de mettre fin à ces jeux, affirmant que les demi-vérités et l'incertitude sont insupportables ! « Nous devons être plus ouverts l'un envers l'autre ! » m'exclamé-je. « Je t'en prie ! »"
  wok_courtship.3001.intro_dominant: "« Je sais que tu me caches des choses, » dit [target.GetFirstName] avec un léger sourire. « À vrai dire, j'en cache moi-même quelques-unes. Et si nous révélions chacun un petit secret de notre passé, pour dissiper tout cela ? »"
- wok_courtship.3001.intro_dominant_me: "Je sens bien que [target.GetFirstName] me cache quelque chose, sans parvenir à savoir quoi. Alors que je le/la pousse dans ses retranchements, [target.Custom('FR_IlElle')] propose de me le dire — mais seulement si je révèle un secret d'importance comparable."
+ wok_courtship.3001.intro_dominant_me: "Je sens bien que [target.GetFirstName] me cache quelque chose, sans parvenir à savoir quoi. Alors que je le/la pousse dans ses retranchements, [target.Custom('FR_IlElle')] propose de me le dire ; mais seulement si je révèle un secret d'importance comparable."
  wok_courtship.3001.desc: "\n\nNous tournons autour du pot depuis un moment, et il est clair que nous gardons tous deux des secrets."
  wokc_3001_learn_effect: "Je découvrirai l'un des [secrets|E] de [target.GetFirstName]"
 
@@ -208,7 +208,7 @@
  wok_courtship_outcomes.1001.t: "$court_event_title$ Dot"
  wok_courtship_outcomes.1001.desc_intro: "Bien qu'[liege.Custom('FR_IlElle')] ait d'abord été disposé(e) à envisager la chose, [liege.GetTitledFirstName] a décidé que [liege.Custom('FR_IlElle')] ne me laissera pas épouser [target.GetTitledFirstName] sans fournir une dot conséquente prouvant que je peux subvenir à ses besoins."
  wok_courtship_outcomes.1001.desc_successful: "La somme demandée est plutôt classique."
- wok_courtship_outcomes.1001.desc_unsuccessful: "La somme exigée par [liege.GetFirstName] est exorbitante — il semble qu'[liege.Custom('FR_IlElle')] préfère que je renonce de moi-même plutôt que de me refuser ouvertement."
+ wok_courtship_outcomes.1001.desc_unsuccessful: "La somme exigée par [liege.GetFirstName] est exorbitante ; il semble qu'[liege.Custom('FR_IlElle')] préfère que je renonce de moi-même plutôt que de me refuser ouvertement."
  wok_courtship_outcomes.1001.desc: "\n\nSi je paie la dot, nous serons immédiatement mariés. Sinon, [target.GetFirstName] pourrait le prendre comme une insulte…"
 
  wok_courtship_outcomes.1001.pay_gold: "Je paierai !"
@@ -219,7 +219,7 @@
 
  wok_courtship_matchmaker.1001.t: "$court_event_title$ Demande d'aide"
  wok_courtship_matchmaker.1001.gallant: "Je peux t'apprendre à te mettre en valeur !"
- wok_courtship_matchmaker.1001.money: "Tiens — achète-lui quelque chose de beau."
+ wok_courtship_matchmaker.1001.money: "Tiens ; achète-lui quelque chose de beau."
  wok_courtship_matchmaker.1001.much_money: "Les gemmes résolvent tous les problèmes !"
  wok_courtship_matchmaker.1001.hook: "Je pourrais avoir un levier sur lui/elle…"
  wok_courtship_matchmaker.1001.hook.liege: "[target_liege.GetTitledFirstName] me doit une faveur…"

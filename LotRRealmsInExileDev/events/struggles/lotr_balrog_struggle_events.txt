@@ -206,11 +206,23 @@ balrog_struggle.0100 = {
 	#cooldown = { months = 6 }
 	trigger = {
 		struggle:balrog_struggle = {
-			is_struggle_phase = struggle_balrog_phase_dormant
-			any_involved_ruler = {
-				is_landed = yes
-				count <= 6
+			OR = {
+				AND = {
+					is_struggle_phase = struggle_balrog_phase_dormant		#stronger version for Dormant. It's free real estate!
+					any_involved_ruler = {
+						is_landed = yes
+						count <= 6
+					}					
+				}
+				AND = {
+					is_struggle_phase = struggle_balrog_phase_wandering		#weaker version for Wandering, just to make sure there aren't only one or two actors in Moria after Armageddon
+					any_involved_ruler = {
+						is_landed = yes
+						count <= 2
+					}										
+				}
 			}
+
 		}
 	}
 
@@ -257,7 +269,7 @@ balrog_struggle.0100 = {
 					add_piety = 250
 					add_character_modifier = {
 						modifier = orc_adventurer_slave_influx
-						years = 2
+						years = 5
 					}
 				}
 			}
@@ -298,8 +310,25 @@ balrog_struggle.0100 = {
 				generate_coa = yes
 			}
 		}
+		every_character_struggle = {
+			involvement = involved
+			activate_struggle_catalyst = {
+				catalyst = catalyst_new_colony_in_moria
+				character = scope:gob_leader
+			}
+		}		
+		struggle:balrog_struggle = {
+			every_involved_ruler = {
+				send_interface_toast = {
+					title = balrog_struggle.0100.toast
+					left_icon = scope:gob_leader
+
+				}			
+			}			
+		}
+
 		trigger_event = {	#loop until we have a solid population again
-			id = balrog_struggle.100
+			id = balrog_struggle.0100
 			days = { 180 540 }
 		}
 		# if = {
@@ -572,6 +601,1578 @@ balrog_struggle.1012 = {
 
 	option = {
 		name = balrog_struggle.1012.a
+	}
+}
+
+# Explore Moria Decision maintenance event
+balrog_struggle.1020 = {
+	hidden = yes
+
+	immediate = {
+		#root.location = { save_scope_as = selected_province }	
+		random_list = { #Choose reward event
+			3 = {
+				trigger_event = {
+					id = balrog_struggle.1021
+				}				
+			}
+			1 = {
+				trigger_event = {
+					id = balrog_struggle.1022
+				}				
+			}
+			3 = {
+				trigger_event = {
+					id = balrog_struggle.1023
+				}				
+			}
+			2 = {
+				trigger_event = {
+					id = balrog_struggle.1024
+				}
+			}
+			1 = { #Unique Locations
+					if = {
+						limit = { root.location = title:c_falna_um.title_province } #Caves of Thrym Thistlebeard
+						trigger_event = {
+							id = balrog_struggle.1030
+						}							
+					}
+					else_if = {
+						limit = { root.location = title:c_east_hall.title_province }	#First Hall
+						trigger_event = {
+							id = balrog_struggle.1031
+						}							
+					}
+					else_if = {
+						limit = { root.location = title:c_durins_hall.title_province }	#The King's Hall
+						trigger_event = {
+							id = balrog_struggle.1032
+						}							
+					}
+					else_if = {
+						limit = { root.location = title:c_mines_of_caradhras.title_province }	#Great West Cave
+						trigger_event = {
+							id = balrog_struggle.1033
+						}							
+					}
+					else_if = {
+						limit = { root.location = title:c_zandrukul_akhar.title_province }	#Vaults of Uruktharbun
+						trigger_event = {
+							id = balrog_struggle.1034
+						}							
+					}
+					else_if = {
+						limit = { root.location = title:c_west_hall.title_province }	#Lost Citadel of the Ring-Smiths
+						trigger_event = {
+							id = balrog_struggle.1035
+						}							
+					}
+					else_if = {
+						limit = { root.location = title:c_etharul_nula.title_province }	#Armouries of the Third Deep
+						trigger_event = {
+							id = balrog_struggle.1036
+						}							
+					}
+					else = {
+						trigger_event = {	#Fallback if no unique
+							id = balrog_struggle.1022
+						}							
+					}
+			}
+		}
+	}
+}
+
+# Explore Moria random location events
+balrog_struggle.1021 = {	# Reward: Gold
+	content_source = realms_dlc
+	type = character_event
+	title = balrog_struggle.1021.t
+	desc = balrog_struggle.1021.desc
+	theme = travel
+	override_background = {
+		reference = temple_dwarven
+	}
+
+	right_portrait = {
+		character = root
+		animation = lantern
+	}
+
+	option = {
+		name = balrog_struggle.1021.a		
+		random = {
+			chance = 33
+			every_character_struggle = {
+				involvement = involved
+				activate_struggle_catalyst = {
+					catalyst = catalyst_balrog_event_anger
+					character = root
+				}
+			}
+			every_character_struggle = {
+				involvement = interloper
+				activate_struggle_catalyst = {
+					catalyst = catalyst_balrog_event_anger
+					character = root
+				}
+			}
+		}
+		random_list = {
+			1 = {			
+				send_interface_toast = {
+					title = balrog_struggle.1021.gold
+					left_icon = root
+					add_short_term_gold = massive_gold_value
+				}
+			}			
+			2 = {
+				send_interface_toast = {
+					title = balrog_struggle.1021.gold
+					left_icon = root
+					add_short_term_gold = major_gold_value
+				}
+			}
+			3 = {
+				send_interface_toast = {
+					title = balrog_struggle.1021.gold
+					left_icon = root
+					add_short_term_gold = medium_gold_value
+				}
+			}
+			4 = {
+				send_interface_toast = {
+					title = balrog_struggle.1021.gold
+					left_icon = root
+					add_short_term_gold = minor_gold_value
+				}
+			}
+			2 = {
+				send_interface_toast = {
+					title = balrog_struggle.1021.gold
+					left_icon = root
+					add_short_term_gold = tiny_gold_value
+				}
+			}			
+		}
+		
+	}
+	option = {
+		name = balrog_struggle.1021.b		
+		random = {
+			chance = 66
+			every_character_struggle = {
+				involvement = involved
+				activate_struggle_catalyst = {
+					catalyst = catalyst_balrog_event_anger
+					character = root
+				}
+			}
+			every_character_struggle = {
+				involvement = interloper
+				activate_struggle_catalyst = {
+					catalyst = catalyst_balrog_event_anger
+					character = root
+				}
+			}
+		}
+		random_list = {
+			2 = {
+				send_interface_toast = {
+					title = balrog_struggle.1021.gold
+					left_icon = root
+					add_short_term_gold = massive_gold_value
+				}
+			}			
+			4 = {
+				send_interface_toast = {
+					title = balrog_struggle.1021.gold
+					left_icon = root
+					add_short_term_gold = major_gold_value
+				}
+			}
+			3 = {
+				send_interface_toast = {
+					title = balrog_struggle.1021.gold
+					left_icon = root
+					add_short_term_gold = medium_gold_value
+				}
+			}
+			2 = {
+				send_interface_toast = {
+					title = balrog_struggle.1021.gold
+					left_icon = root
+					add_short_term_gold = minor_gold_value
+				}
+			}
+			1 = {
+				send_interface_toast = {
+					title = balrog_struggle.1021.gold
+					left_icon = root
+					add_short_term_gold = tiny_gold_value
+				}
+			}			
+		}
+	}
+}
+
+balrog_struggle.1022 = {	# Reward: Random Artifact
+	content_source = realms_dlc
+	type = character_event
+	title = balrog_struggle.1022.t
+	desc = balrog_struggle.1022.desc
+	theme = travel
+	override_background = {
+		reference = temple_dwarven
+	}
+
+	right_portrait = {
+		character = root
+		animation = lantern
+	}
+
+	option = {
+		name = balrog_struggle.1022.a		
+		random = {
+			chance = 33
+			every_character_struggle = {
+				involvement = involved
+				activate_struggle_catalyst = {
+					catalyst = catalyst_balrog_event_anger
+					character = root
+				}
+			}
+			every_character_struggle = {
+				involvement = interloper
+				activate_struggle_catalyst = {
+					catalyst = catalyst_balrog_event_anger
+					character = root
+				}
+			}
+		}
+		custom_tooltip = {
+			text = balrog_struggle.1022.tt
+			random_list = {
+				7 = {
+					random_dummy_gender_effect = yes
+					send_interface_toast = {
+						title = balrog_struggle.1021.artifact
+						left_icon = root
+						create_artifact_armor_effect = {
+							OWNER = root
+							CREATOR = scope:dummy_gender
+							SET_ARMOR_TYPE = flag:no
+						}
+					}					
+				}
+				7 = {
+					random_dummy_gender_effect = yes
+					send_interface_toast = {
+						title = balrog_struggle.1021.artifact
+						left_icon = root
+						create_artifact_regalia_effect = { 
+							 OWNER = root
+							 SMITH = scope:dummy_gender
+						}
+					}	
+				}
+				7 = {
+					random_dummy_gender_effect = yes
+					send_interface_toast = {
+						title = balrog_struggle.1021.artifact
+						left_icon = root
+						create_artifact_weapon_effect = { 
+							OWNER = root
+							CREATOR = scope:dummy_gender
+							SET_WEAPON_TYPE = flag:no
+						}
+					}					
+				}
+				9 = {
+					random_dummy_gender_effect = yes
+					send_interface_toast = {
+						title = balrog_struggle.1021.artifact
+						left_icon = root
+						create_artifact_crown_effect = {
+							OWNER = root
+							SMITH = scope:dummy_gender
+						}
+					}
+				}
+				9 = {
+					random_dummy_gender_effect = yes
+					send_interface_toast = {
+						title = balrog_struggle.1021.artifact
+						left_icon = root
+						create_artifact_brooch_effect = {
+							OWNER = root
+							SMITH = scope:dummy_gender
+						}
+					}
+				}
+				9 = {
+					random_dummy_gender_effect = yes
+					send_interface_toast = {
+						title = balrog_struggle.1021.artifact
+						left_icon = root
+						create_artifact_necklace_effect = {
+							OWNER = root 
+							SMITH = scope:dummy_gender
+						}
+					}
+				}
+				17 = {
+					random_dummy_gender_effect = yes
+					send_interface_toast = {
+						title = balrog_struggle.1021.artifact
+						left_icon = root
+						create_artifact_urn_effect = { 
+							OWNER = root
+							POTTER = scope:dummy_gender
+						}
+					}
+				}
+				15 = {
+					random_dummy_gender_effect = yes
+					send_interface_toast = {
+						title = balrog_struggle.1021.artifact
+						left_icon = root
+						create_artifact_ring_effect = {
+							OWNER = root
+							SMITH = scope:dummy_gender
+						}
+					}
+				}
+				20 = {
+					random_dummy_gender_effect = yes
+					send_interface_toast = {
+						title = balrog_struggle.1021.artifact
+						left_icon = root
+						create_artifact_bowl_effect = {
+							OWNER = root
+							SMITH = scope:dummy_gender
+						}
+					}
+				}
+				# 15 = {
+					# create_artifact_plate_effect = {
+						# OWNER = root
+						# SMITH = scope:dummy_gender
+					# }
+				# }
+			}			
+		}
+	}
+	option = {
+		name = balrog_struggle.1022.b		
+		random = {
+			chance = 66
+			every_character_struggle = {
+				involvement = involved
+				activate_struggle_catalyst = {
+					catalyst = catalyst_balrog_event_anger
+					character = root
+				}
+			}
+			every_character_struggle = {
+				involvement = interloper
+				activate_struggle_catalyst = {
+					catalyst = catalyst_balrog_event_anger
+					character = root
+				}
+			}
+		}
+		custom_tooltip = {
+			text = balrog_struggle.1022.tt2
+			random_list = {
+				10 = {
+					send_interface_toast = {
+						title = balrog_struggle.1021.artifact
+						left_icon = root
+						create_artifact_dwarven_tools_effect = {
+							OWNER = root
+						}
+					}
+				}
+				10 = {
+					send_interface_toast = {
+						title = balrog_struggle.1021.artifact
+						left_icon = root
+						create_artifact_mahal_figurine_effect = { 
+							OWNER = root
+						}
+					}
+				}
+				10 = {
+					send_interface_toast = {
+						title = balrog_struggle.1021.artifact
+						left_icon = root
+						create_artifact_stonesinger_tablet_effect = { 
+							OWNER = root
+						}
+					}	
+				}
+				10 = {
+					send_interface_toast = {
+						title = balrog_struggle.1021.artifact
+						left_icon = root
+						create_artifact_windlance_bolt_effect = { 
+							OWNER = root
+						}
+					}					
+				}			
+				10 = {
+					random_dummy_gender_effect = yes
+					send_interface_toast = {
+						title = balrog_struggle.1021.artifact
+						left_icon = root
+						create_artifact_armor_effect = {
+							OWNER = root
+							CREATOR = scope:dummy_gender
+							SET_ARMOR_TYPE = flag:no
+						}
+					}					
+				}
+				10 = {
+					random_dummy_gender_effect = yes
+					send_interface_toast = {
+						title = balrog_struggle.1021.artifact
+						left_icon = root
+						create_artifact_regalia_effect = { 
+							 OWNER = root
+							 SMITH = scope:dummy_gender
+						}
+					}	
+				}
+				8 = {
+					random_dummy_gender_effect = yes
+					send_interface_toast = {
+						title = balrog_struggle.1021.artifact
+						left_icon = root
+						create_artifact_weapon_effect = { 
+							OWNER = root
+							CREATOR = scope:dummy_gender
+							SET_WEAPON_TYPE = flag:no
+						}
+					}					
+				}
+				8 = {
+					random_dummy_gender_effect = yes
+					send_interface_toast = {
+						title = balrog_struggle.1021.artifact
+						left_icon = root
+						create_artifact_crown_effect = {
+							OWNER = root
+							SMITH = scope:dummy_gender
+						}
+					}
+				}
+				8 = {
+					random_dummy_gender_effect = yes
+					send_interface_toast = {
+						title = balrog_struggle.1021.artifact
+						left_icon = root
+						create_artifact_brooch_effect = {
+							OWNER = root
+							SMITH = scope:dummy_gender
+						}
+					}
+				}
+				8 = {
+					random_dummy_gender_effect = yes
+					send_interface_toast = {
+						title = balrog_struggle.1021.artifact
+						left_icon = root
+						create_artifact_necklace_effect = {
+							OWNER = root 
+							SMITH = scope:dummy_gender
+						}
+					}
+				}
+				8 = {
+					random_dummy_gender_effect = yes
+					send_interface_toast = {
+						title = balrog_struggle.1021.artifact
+						left_icon = root
+						create_artifact_ring_effect = {
+							OWNER = root
+							SMITH = scope:dummy_gender
+						}
+					}
+				}				
+			}			
+		}
+
+	}
+}
+balrog_struggle.1023 = {	# Reward: Random Positive Modifier
+	content_source = realms_dlc
+	type = character_event
+	title = balrog_struggle.1023.t
+	desc = balrog_struggle.1023.desc
+	theme = travel
+	override_background = {
+		reference = temple_dwarven
+	}
+
+	right_portrait = {
+		character = root
+		animation = lantern
+	}
+
+	option = {
+		name = balrog_struggle.1023.a		
+		random = {
+			chance = 33
+			every_character_struggle = {
+				involvement = involved
+				activate_struggle_catalyst = {
+					catalyst = catalyst_balrog_event_anger
+					character = root
+				}
+			}
+			every_character_struggle = {
+				involvement = interloper
+				activate_struggle_catalyst = {
+					catalyst = catalyst_balrog_event_anger
+					character = root
+				}
+			}
+		}
+		random_list = {
+			34 = {
+				send_interface_toast = {
+					title = balrog_struggle.1021.supplies
+					left_icon = root
+					add_character_modifier = {
+						modifier = lotr_balrog_explore_moria_supply_cache
+						years = 5
+					}
+				}
+			}
+			33 = {
+				send_interface_toast = {
+					title = balrog_struggle.1021.supplies
+					left_icon = root
+					add_character_modifier = {
+						modifier = lotr_balrog_explore_moria_construction_supplies
+						years = 5
+					}
+				}
+			}
+			33 = {
+				send_interface_toast = {
+					title = balrog_struggle.1021.supplies
+					left_icon = root
+					add_character_modifier = {
+						modifier = lotr_balrog_explore_moria_blacksmithing_tools
+						years = 5
+					}
+				}
+			}
+		}
+	}
+	option = {
+		name = balrog_struggle.1023.b		
+		random = {
+			chance = 66
+			every_character_struggle = {
+				involvement = involved
+				activate_struggle_catalyst = {
+					catalyst = catalyst_balrog_event_anger
+					character = root
+				}
+			}
+			every_character_struggle = {
+				involvement = interloper
+				activate_struggle_catalyst = {
+					catalyst = catalyst_balrog_event_anger
+					character = root
+				}
+			}
+		}
+		random_list = {
+			34 = {
+				send_interface_toast = {
+					title = balrog_struggle.1021.supplies
+					left_icon = root
+					add_character_modifier = {
+						modifier = lotr_balrog_explore_moria_supply_cache_large
+						years = 5
+					}
+				}
+			}
+			33 = {
+				send_interface_toast = {
+					title = balrog_struggle.1021.supplies
+					left_icon = root
+					add_character_modifier = {
+						modifier = lotr_balrog_explore_moria_construction_supplies_large
+						years = 5
+					}
+				}
+			}
+			33 = {
+				send_interface_toast = {
+					title = balrog_struggle.1021.supplies
+					left_icon = root
+					add_character_modifier = {
+						modifier = lotr_balrog_explore_moria_blacksmithing_tools_large
+						years = 5
+					}
+				}
+			}
+		}
+	}
+}
+
+balrog_struggle.1024 = {	# Reward: Random Crafting Material
+	content_source = realms_dlc
+	type = character_event
+	title = balrog_struggle.1024.t
+	desc = balrog_struggle.1024.desc
+	theme = travel
+	override_background = {
+		reference = temple_dwarven
+	}
+
+	right_portrait = {
+		character = root
+		animation = lantern
+	}
+
+	option = {
+		name = balrog_struggle.1024.a		
+		random = {
+			chance = 33
+			every_character_struggle = {
+				involvement = involved
+				activate_struggle_catalyst = {
+					catalyst = catalyst_balrog_event_anger
+					character = root
+				}
+			}
+			every_character_struggle = {
+				involvement = interloper
+				activate_struggle_catalyst = {
+					catalyst = catalyst_balrog_event_anger
+					character = root
+				}
+			}
+		}
+		custom_tooltip = {
+			text = balrog_struggle.1024.tt
+			random_list = {
+				15 = {
+					root = {
+						create_metal_gem_artifact = {
+							METAL = lead
+							MODIFIER = artifact_monthly_minor_prestige_3_modifier
+						}
+					}
+					send_interface_toast = {
+						title = balrog_struggle.1021.materials_metal
+						left_icon = root
+						add_short_term_gold = 100
+					}
+				}
+				15 = {
+					root = {
+						create_metal_gem_artifact = {
+							METAL = copper
+							MODIFIER = artifact_monthly_minor_prestige_3_modifier
+						}
+					}
+					send_interface_toast = {
+						title = balrog_struggle.1021.materials_metal
+						left_icon = root
+						add_short_term_gold = 100
+					}
+				}
+				15 = {
+					root = {
+						create_metal_gem_artifact = {
+							METAL = tin
+							MODIFIER = artifact_monthly_minor_prestige_3_modifier
+						}
+					}
+					send_interface_toast = {
+						title = balrog_struggle.1021.materials_metal
+						left_icon = root
+						add_short_term_gold = 100
+					}
+				}
+				15 = {
+					root = {
+						create_metal_gem_artifact = {
+							METAL = iron
+							MODIFIER = artifact_monthly_minor_prestige_3_modifier
+						}
+					}
+					send_interface_toast = {
+						title = balrog_struggle.1021.materials_metal
+						left_icon = root
+						add_short_term_gold = 100
+					}
+				}
+				10 = {
+					root = {
+						create_metal_gem_artifact = {
+							METAL = amethyst
+							MODIFIER = artifact_monthly_minor_prestige_3_modifier
+						}
+					}
+					send_interface_toast = {
+						title = balrog_struggle.1021.materials_gems
+						left_icon = root
+						add_short_term_gold = 200
+					}
+				}
+				10 = {
+					root = {
+						create_metal_gem_artifact = {
+							METAL = onyx
+							MODIFIER = artifact_monthly_minor_prestige_3_modifier
+						}
+					}
+					send_interface_toast = {
+						title = balrog_struggle.1021.materials_gems
+						left_icon = root
+						add_short_term_gold = 200
+					}
+				}
+				10 = {
+					root = {
+						create_metal_gem_artifact = {
+							METAL = peridot
+							MODIFIER = artifact_monthly_minor_prestige_3_modifier
+						}
+					}
+					send_interface_toast = {
+						title = balrog_struggle.1021.materials_gems
+						left_icon = root
+						add_short_term_gold = 200
+					}
+				}
+				10 = {
+					root = {
+						create_metal_gem_artifact = {
+							METAL = quartz
+							MODIFIER = artifact_monthly_minor_prestige_3_modifier
+						}
+					}
+					send_interface_toast = {
+						title = balrog_struggle.1021.materials_gems
+						left_icon = root
+						add_short_term_gold = 100
+					}
+				}
+			}				
+		}
+	}
+	option = {
+		name = balrog_struggle.1024.b		
+		random = {
+			chance = 66
+			every_character_struggle = {
+				involvement = involved
+				activate_struggle_catalyst = {
+					catalyst = catalyst_balrog_event_anger
+					character = root
+				}
+			}
+			every_character_struggle = {
+				involvement = interloper
+				activate_struggle_catalyst = {
+					catalyst = catalyst_balrog_event_anger
+					character = root
+				}
+			}
+		}
+		custom_tooltip = {
+			text = balrog_struggle.1024.tt2
+			random_list = {
+				10 = {
+					root = {
+						create_metal_gem_artifact = {
+							METAL = lead
+							MODIFIER = artifact_monthly_minor_prestige_3_modifier
+						}
+					}
+					send_interface_toast = {
+						title = balrog_struggle.1021.materials_metal
+						left_icon = root
+						add_short_term_gold = 100
+					}
+				}
+				10 = {
+					root = {
+						create_metal_gem_artifact = {
+							METAL = copper
+							MODIFIER = artifact_monthly_minor_prestige_3_modifier
+						}
+					}
+					send_interface_toast = {
+						title = balrog_struggle.1021.materials_metal
+						left_icon = root
+						add_short_term_gold = 100
+					}
+				}
+				10 = {
+					root = {
+						create_metal_gem_artifact = {
+							METAL = tin
+							MODIFIER = artifact_monthly_minor_prestige_3_modifier
+						}
+					}
+					send_interface_toast = {
+						title = balrog_struggle.1021.materials_metal
+						left_icon = root
+						add_short_term_gold = 100
+					}
+				}
+				10 = {
+					root = {
+						create_metal_gem_artifact = {
+							METAL = iron
+							MODIFIER = artifact_monthly_minor_prestige_3_modifier
+						}
+					}
+					send_interface_toast = {
+						title = balrog_struggle.1021.materials_metal
+						left_icon = root
+						add_short_term_gold = 100
+					}
+				}
+				1 = {
+					root = {
+						create_metal_gem_artifact = {
+							METAL = mithril
+							MODIFIER = artifact_monthly_minor_prestige_3_modifier
+						}
+					}
+					send_interface_toast = {
+						title = balrog_struggle.1021.materials_metal
+						left_icon = root
+						add_short_term_gold = 500
+					}
+				}
+				5 = {
+					root = {
+						create_metal_gem_artifact = {
+							METAL = gold
+							MODIFIER = artifact_monthly_minor_prestige_3_modifier
+						}
+					}
+					send_interface_toast = {
+						title = balrog_struggle.1021.materials_metal
+						left_icon = root
+						add_short_term_gold = 300
+					}
+				}
+				6 = {
+					root = {
+						create_metal_gem_artifact = {
+							METAL = silver
+							MODIFIER = artifact_monthly_minor_prestige_3_modifier
+						}
+					}
+					send_interface_toast = {
+						title = balrog_struggle.1021.materials_metal
+						left_icon = root
+						add_short_term_gold = 200
+					}
+				}
+				5 = {
+					root = {
+						create_metal_gem_artifact = {
+							METAL = diamond
+							MODIFIER = artifact_monthly_minor_prestige_3_modifier
+						}
+					}
+					send_interface_toast = {
+						title = balrog_struggle.1021.materials_gems
+						left_icon = root
+						add_short_term_gold = 500
+					}
+				}
+				5 = {
+					root = {
+						create_metal_gem_artifact = {
+							METAL = ruby
+							MODIFIER = artifact_monthly_minor_prestige_3_modifier
+						}
+					}
+					send_interface_toast = {
+						title = balrog_struggle.1021.materials_gems
+						left_icon = root
+						add_short_term_gold = 300
+					}
+				}
+				5 = {
+					root = {
+						create_metal_gem_artifact = {
+							METAL = sapphire
+							MODIFIER = artifact_monthly_minor_prestige_3_modifier
+						}
+					}
+					send_interface_toast = {
+						title = balrog_struggle.1021.materials_gems
+						left_icon = root
+						add_short_term_gold = 300
+					}
+				}
+				5 = {
+					root = {
+						create_metal_gem_artifact = {
+							METAL = emerald
+							MODIFIER = artifact_monthly_minor_prestige_3_modifier
+						}
+					}
+					send_interface_toast = {
+						title = balrog_struggle.1021.materials_gems
+						left_icon = root
+						add_short_term_gold = 300
+					}
+				}
+				7 = {
+					root = {
+						create_metal_gem_artifact = {
+							METAL = amethyst
+							MODIFIER = artifact_monthly_minor_prestige_3_modifier
+						}
+					}
+					send_interface_toast = {
+						title = balrog_struggle.1021.materials_gems
+						left_icon = root
+						add_short_term_gold = 200
+					}
+				}
+				7 = {
+					root = {
+						create_metal_gem_artifact = {
+							METAL = onyx
+							MODIFIER = artifact_monthly_minor_prestige_3_modifier
+						}
+					}
+					send_interface_toast = {
+						title = balrog_struggle.1021.materials_gems
+						left_icon = root
+						add_short_term_gold = 200
+					}
+				}
+				7 = {
+					root = {
+						create_metal_gem_artifact = {
+							METAL = peridot
+							MODIFIER = artifact_monthly_minor_prestige_3_modifier
+						}
+					}
+					send_interface_toast = {
+						title = balrog_struggle.1021.materials_gems
+						left_icon = root
+						add_short_term_gold = 200
+					}
+				}
+				7 = {
+					root = {
+						create_metal_gem_artifact = {
+							METAL = quartz
+							MODIFIER = artifact_monthly_minor_prestige_3_modifier
+						}
+					}
+					send_interface_toast = {
+						title = balrog_struggle.1021.materials_gems
+						left_icon = root
+						add_short_term_gold = 100
+					}
+				}
+			}			
+		}
+	}
+}
+
+balrog_struggle.1030 = {	# Unique Chamber: Caves of Thrimur Thistlebeard
+	content_source = realms_dlc
+	type = character_event
+	title = balrog_struggle.1030.t
+	desc = balrog_struggle.1030.desc
+	theme = travel
+	override_background = {
+		reference = nimrodel
+	}
+
+	right_portrait = {
+		character = root
+		animation = lantern
+	}
+
+	option = {
+		name = balrog_struggle.1030.a		
+		random = {
+			chance = 50
+			every_character_struggle = {
+				involvement = involved
+				activate_struggle_catalyst = {
+					catalyst = catalyst_balrog_event_anger
+					character = root
+				}
+			}
+			every_character_struggle = {
+				involvement = interloper
+				activate_struggle_catalyst = {
+					catalyst = catalyst_balrog_event_anger
+					character = root
+				}
+			}
+		}
+		if = {
+			limit = {
+				is_ai = no	#AI can't discover this- it's a special reward for players.
+			}
+			title:c_falna_um = {
+				title_province = {
+					add_province_modifier = {
+						modifier = lotr_balrog_explore_moria_unique_location_thistlebeard
+					}	
+				}
+			}
+		}
+		else = {
+			add_short_term_gold = massive_gold_value
+		}
+	}
+}
+
+balrog_struggle.1031 = {	# Unique Chamber: First Hall
+	content_source = realms_dlc
+	type = character_event
+	title = balrog_struggle.1031.t
+	desc = balrog_struggle.1031.desc
+	theme = travel
+	override_background = {
+		reference = corridor_dwarven
+	}
+
+	right_portrait = {
+		character = root
+		animation = lantern
+	}
+
+	option = {
+		name = balrog_struggle.1031.a		
+		trigger = {
+			faith_is_good = yes
+		}		
+		random = {
+			chance = 50
+			every_character_struggle = {
+				involvement = involved
+				activate_struggle_catalyst = {
+					catalyst = catalyst_balrog_event_anger
+					character = root
+				}
+			}
+			every_character_struggle = {
+				involvement = interloper
+				activate_struggle_catalyst = {
+					catalyst = catalyst_balrog_event_anger
+					character = root
+				}
+			}
+		}
+		if = {
+			limit = {
+				is_ai = no	#AI can't discover this- it's a special reward for players.
+			}
+			title:c_east_hall = {
+				title_province = {
+					add_province_modifier = {
+						modifier = lotr_balrog_explore_moria_unique_location_first_hall
+					}	
+				}
+			}
+			create_artifact_mahal_figurine_effect = { OWNER = root }
+		}
+		else = {
+			add_short_term_gold = massive_gold_value
+		}
+	}
+	option = {
+		name = balrog_struggle.1031.b		
+		trigger = {
+			faith_is_good = no
+		}
+		random = {
+			chance = 50
+			every_character_struggle = {
+				involvement = involved
+				activate_struggle_catalyst = {
+					catalyst = catalyst_balrog_event_anger
+					character = root
+				}
+			}
+			every_character_struggle = {
+				involvement = interloper
+				activate_struggle_catalyst = {
+					catalyst = catalyst_balrog_event_anger
+					character = root
+				}
+			}
+		}
+		if = {
+			limit = {
+				is_ai = no	#AI can't discover this- it's a special reward for players.
+			}
+			title:c_east_hall = {
+				title_province = {
+					add_province_modifier = {
+						modifier = lotr_balrog_explore_moria_unique_location_first_hall
+					}	
+				}
+			}
+			create_artifact_mahal_figurine_effect = { OWNER = root }
+		}
+		else = {
+			add_short_term_gold = massive_gold_value
+		}
+	}
+}
+
+balrog_struggle.1032 = {	# Unique Chamber: The King's Hall
+	content_source = realms_dlc
+	type = character_event
+	title = balrog_struggle.1032.t
+	desc = balrog_struggle.1032.desc
+	theme = travel
+	override_background = {
+		reference = throne_room_dwarf
+	}
+
+	right_portrait = {
+		character = root
+		animation = lantern
+	}
+
+	option = {
+		name = balrog_struggle.1032.a		
+		random = {
+			chance = 50
+			every_character_struggle = {
+				involvement = involved
+				activate_struggle_catalyst = {
+					catalyst = catalyst_balrog_event_anger
+					character = root
+				}
+			}
+			every_character_struggle = {
+				involvement = interloper
+				activate_struggle_catalyst = {
+					catalyst = catalyst_balrog_event_anger
+					character = root
+				}
+			}
+		}
+		if = {
+			limit = {
+				is_ai = no	#AI can't discover this- it's a special reward for players.
+			}
+			title:c_durins_hall = {
+				title_province = {
+					add_province_modifier = {
+						modifier = lotr_balrog_explore_moria_unique_location_kings_hall	#placeholder
+					}	
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						any_artifact = {
+							has_variable = durins_helm
+						}
+					}
+				}
+				create_artifact_durins_helm_effect = { OWNER = root }
+			}							
+		}
+		else = {
+			add_short_term_gold = massive_gold_value
+		}
+	}
+}
+
+balrog_struggle.1033 = {	# Unique Chamber: Great West Cave
+	content_source = realms_dlc
+	type = character_event
+	title = balrog_struggle.1033.t
+	desc = balrog_struggle.1033.desc
+	theme = travel
+	override_background = {
+		reference = halls
+	}
+
+	right_portrait = {
+		character = root
+		animation = lantern
+	}
+
+	option = {
+		name = balrog_struggle.1033.a		
+		random = {
+			chance = 50
+			every_character_struggle = {
+				involvement = involved
+				activate_struggle_catalyst = {
+					catalyst = catalyst_balrog_event_anger
+					character = root
+				}
+			}
+			every_character_struggle = {
+				involvement = interloper
+				activate_struggle_catalyst = {
+					catalyst = catalyst_balrog_event_anger
+					character = root
+				}
+			}
+		}
+		root = {
+			create_metal_gem_artifact = {
+				METAL = mithril
+				MODIFIER = artifact_monthly_minor_prestige_3_modifier
+			}
+		}		
+		if = {
+			limit = {
+				is_ai = no	#AI can't discover this- it's a special reward for players.
+			}
+			title:c_mines_of_caradhras = {
+				title_province = {
+					add_province_modifier = {
+						modifier = lotr_balrog_explore_moria_unique_location_west_cave
+					}	
+				}
+			}
+		}
+		else = {
+			add_short_term_gold = massive_gold_value
+		}
+	}
+}
+
+balrog_struggle.1034 = {	# Unique Chamber: Vaults of Uruktharbun
+	content_source = realms_dlc
+	type = character_event
+	title = balrog_struggle.1034.t
+	desc = balrog_struggle.1034.desc
+	theme = travel
+	override_background = {
+		reference = dwarven_gate
+	}
+
+	right_portrait = {
+		character = root
+		animation = lantern
+	}
+
+	option = {
+		name = balrog_struggle.1034.a		
+		if = {
+			limit = { has_trait = greedy }
+			add_stress = 30
+		}
+		if = {
+			limit = { has_trait = generous }
+			add_stress = -30
+		}			
+		random = {
+			chance = 50
+			every_character_struggle = {
+				involvement = involved
+				activate_struggle_catalyst = {
+					catalyst = catalyst_balrog_event_anger
+					character = root
+				}
+			}
+			every_character_struggle = {
+				involvement = interloper
+				activate_struggle_catalyst = {
+					catalyst = catalyst_balrog_event_anger
+					character = root
+				}
+			}
+		}
+		random_list = {
+			1 = {			
+				send_interface_toast = {
+					title = balrog_struggle.1021.gold
+					left_icon = root
+					add_short_term_gold = {
+							value = {
+							value = massive_gold_value
+							multiply = 2
+							add = 100
+						}
+					}
+				}
+			}			
+			2 = {
+				send_interface_toast = {
+					title = balrog_struggle.1021.gold
+					left_icon = root
+					add_short_term_gold = {
+							value = {
+							value = major_gold_value
+							multiply = 2
+							add = 100
+						}
+					}
+				}
+			}
+			3 = {
+				send_interface_toast = {
+					title = balrog_struggle.1021.gold
+					left_icon = root
+					add_short_term_gold = {
+							value = {
+							value = medium_gold_value
+							multiply = 2
+							add = 100
+						}
+					}
+				}
+			}
+			2 = {
+				send_interface_toast = {
+					title = balrog_struggle.1021.gold
+					left_icon = root
+					add_short_term_gold = {
+							value = {
+							value = minor_gold_value
+							multiply = 2
+							add = 100
+						}
+					}
+				}
+			}
+			1 = {
+				send_interface_toast = {
+					title = balrog_struggle.1021.gold
+					left_icon = root
+					add_short_term_gold = {
+							value = {
+							value = tiny_gold_value
+							multiply = 2
+							add = 100
+						}
+					}
+				}
+			}					
+		}
+		if = {
+			limit = {
+				is_ai = no	#AI can't discover this- it's a special reward for players.
+			}
+			title:c_zandrukul_akhar = {
+				title_province = {
+					add_province_modifier = {
+						modifier = lotr_balrog_explore_moria_unique_location_vaults
+					}	
+				}
+			}
+		}
+		else = {
+			add_short_term_gold = massive_gold_value
+		}
+	}
+	option = {
+		name = balrog_struggle.1034.b		
+		if = {
+			limit = { has_trait = greedy }
+			add_stress = -30
+		}
+		if = {
+			limit = { has_trait = generous }
+			add_stress = 30
+		}			
+		random = {
+			chance = 75
+			every_character_struggle = {
+				involvement = involved
+				activate_struggle_catalyst = {
+					catalyst = catalyst_balrog_event_anger
+					character = root
+				}
+			}
+			every_character_struggle = {
+				involvement = interloper
+				activate_struggle_catalyst = {
+					catalyst = catalyst_balrog_event_anger
+					character = root
+				}
+			}
+		}
+		duel = {
+			skill = prowess
+			value = 20
+			
+			20 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 2
+				}
+				send_interface_toast = {
+					title = balrog_struggle.1021.gold
+					left_icon = root
+					add_short_term_gold = {
+						value = {
+							value = monumental_gold_value
+							multiply = 2
+							add = 200
+						}
+					}
+				}				
+			}
+
+			40 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -1
+				}
+				increase_wounds_effect = { REASON = fight }
+				add_stress = 100
+			}	
+		}
+		if = {
+			limit = {
+				is_ai = no	#AI can't discover this- it's a special reward for players.
+			}
+			title:c_zandrukul_akhar = {
+				title_province = {
+					add_province_modifier = {
+						modifier = lotr_balrog_explore_moria_unique_location_vaults
+					}	
+				}
+			}
+		}
+		else = {
+			add_short_term_gold = massive_gold_value
+		}
+	}
+}
+
+balrog_struggle.1035 = {	# Unique Chamber: Lost Citadel of the Ring-Smiths
+	content_source = realms_dlc
+	type = character_event
+	title = balrog_struggle.1035.t
+	desc = balrog_struggle.1035.desc
+	theme = travel
+	override_background = {
+		reference = corridor_dwarven
+	}
+
+	right_portrait = {
+		character = root
+		animation = lantern
+	}
+
+	option = {
+		name = balrog_struggle.1035.a			
+		random = {
+			chance = 50
+			every_character_struggle = {
+				involvement = involved
+				activate_struggle_catalyst = {
+					catalyst = catalyst_balrog_event_anger
+					character = root
+				}
+			}
+			every_character_struggle = {
+				involvement = interloper
+				activate_struggle_catalyst = {
+					catalyst = catalyst_balrog_event_anger
+					character = root
+				}
+			}
+		}
+		if = {
+			limit = {
+				is_ai = no	#AI can't discover this- it's a special reward for players.
+			}
+			title:c_west_hall = {
+				title_province = {
+					add_province_modifier = {
+						modifier = lotr_balrog_explore_moria_unique_location_ringsmith	#placeholder
+					}	
+				}
+			}
+			create_artifact_lesser_ring_effect = { OWNER = root }							
+		}
+		else = {
+			add_short_term_gold = massive_gold_value
+		}	
+	}
+}
+
+balrog_struggle.1036 = {	# Unique Chamber: Armouries of the Third Deep
+	content_source = realms_dlc
+	type = character_event
+	title = balrog_struggle.1036.t
+	desc = balrog_struggle.1036.desc
+	theme = travel
+	override_background = {
+		reference = market_dwarven
+	}
+
+	right_portrait = {
+		character = root
+		animation = lantern
+	}
+
+	option = {
+		name = balrog_struggle.1036.a		
+		random = {
+			chance = 50
+			every_character_struggle = {
+				involvement = involved
+				activate_struggle_catalyst = {
+					catalyst = catalyst_balrog_event_anger
+					character = root
+				}
+			}
+			every_character_struggle = {
+				involvement = interloper
+				activate_struggle_catalyst = {
+					catalyst = catalyst_balrog_event_anger
+					character = root
+				}
+			}
+		}
+		if = {
+			limit = {
+				is_ai = no	#AI can't discover this- it's a special reward for players.
+			}
+			title:c_etharul_nula = {
+				title_province = {
+					add_province_modifier = {
+						modifier = lotr_balrog_explore_moria_unique_location_armouries
+					}	
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						any_artifact = {
+							has_variable = axe_of_durin
+						}
+					}
+				}
+				create_artifact_axe_of_durin_effect = { OWNER = root }
+			}							
+		}
+		else = {
+			add_short_term_gold = massive_gold_value
+		}
 	}
 }
 

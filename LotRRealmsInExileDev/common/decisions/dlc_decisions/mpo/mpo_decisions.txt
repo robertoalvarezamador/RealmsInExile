@@ -108,21 +108,13 @@ call_for_confederation_decision = {
 
 	is_valid_showing_failures_only = {
 		age >= 6
+		NOT = { has_trait = infirm }
+		is_available = yes
 		trigger_if = {
 			limit = {
-				is_ai = no
+				is_ai = yes
 			}
-			NOT = { exists = involved_activity }
-			NOT = { has_trait = infirm }
-			is_physically_able = yes
-			is_travelling = no
-		}
-		trigger_else = {
-			is_imprisoned = no
-			is_incapable = no
-			is_alive = yes
 			is_migrating = no
-			NOT = { has_trait = infirm }
 		}
 	}
 
@@ -487,20 +479,7 @@ leave_confederation_decision = {
 	}
 
 	is_valid_showing_failures_only = {
-		trigger_if = {
-			limit = {
-				is_ai = no
-			}
-			NOT = { exists = involved_activity }
-			is_physically_able = yes
-			is_travelling = no
-		}
-		trigger_else = {
-			is_alive = yes
-			is_imprisoned = no
-			is_incapable = no
-			NOT = { exists = involved_activity }
-		}
+		is_available = yes
 	}
 
 	cost = {
@@ -587,7 +566,7 @@ leave_confederation_decision = {
 			days = 1
 		}
 
-		if = {
+		if = { #LotR
 			limit = { has_trait = balan_lai_member }
 			remove_trait = balan_lai_member
 		}
@@ -1743,14 +1722,14 @@ leave_confederation_decision = {
 			add = -20
 		}
 
-		modifier = {
+		modifier = { #LotR
 			factor = 0.05 #Leave a __very__ small chance for these people to leave it
 			trigger = {
 				confederation = { has_variable = balan_lai_confederation }
 			}
 		}
 
-		modifier = {
+		modifier = { #LotR
 			factor = 0.20 #Leave a __very__ small chance for these people to leave it
 			trigger = {
 				confederation = { has_variable = lotr_permanent_defensive_alliance }
@@ -1887,6 +1866,19 @@ mpo_decision_fertility_dance = {
         }
     }
 
+    widget = {
+        controller = create_holy_order
+        barony_valid = {
+            trigger_if = {
+                limit = { exists = this }
+                is_capital_barony = yes
+                county = {
+                    uses_county_fertility = yes
+                }
+            }
+        }
+    }
+
     effect = {
         scope:barony.county = { save_scope_as = fertility_county }
         custom_tooltip = {
@@ -1920,19 +1912,6 @@ mpo_decision_fertility_dance = {
 				}
 			}		
 		}
-    }
-
-    widget = {
-        controller = create_holy_order
-        barony_valid = {
-            trigger_if = {
-                limit = { exists = this }
-                is_capital_barony = yes
-                county = {
-                    uses_county_fertility = yes
-                }
-            }
-        }
     }
 	
 	ai_check_interval_by_tier = {
@@ -2405,7 +2384,11 @@ mpo_decision_introduce_heir = {
 #	dlc_mpo_steppe_persia_expansion
 #	dlc_mpo_steppe_siberia_further_expansion
 ## Eastern Steppe expansion regions:
-#	world_steppe_tarim
+#	dlc_mpo_steppe_hexi_tarim_expansion
+#	dlc_mpo_steppe_north_china_expansion
+#	dlc_mpo_steppe_central_china_expansion
+#	world_asia_korea
+#	world_asia_japan
 
 ### Expand The Steppe Decision ###
 expand_the_steppe_decision = {
@@ -3672,7 +3655,6 @@ mpo_become_greatest_of_khans_decision = {
 				}
 				add_realm_law_skip_effects = single_heir_succession_kurultai_law
 			}
-			custom_tooltip = gain_gok_dynasty_modifier_tt
 		}
 
 		custom_description_no_bullet = { text = mpo_gok_war_of_submission_defeat_tt }
@@ -4176,6 +4158,8 @@ mpo_gok_world_conquest_decision = {
 	}
 	decision_group_type = nomad_major
 	desc = mpo_gok_world_conquest_decision_desc
+
+	cooldown = { years = 5 }
 	
 	ai_check_interval_by_tier = {
 		barony = 0

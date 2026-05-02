@@ -915,34 +915,41 @@ headgear = {
 		}
 	}
 
-	# dwarf_khazad_dum_royalty = { # Change after Dwarven crowns are in
-	# 	dna_modifiers = {
-	# 		accessory = {
-	# 			mode = add
-	# 			gene = headgear
-	# 			template = dwarf_royalty_headgear
-	# 			range = { 0.96 0.99 } # For the randomness to work correctly
-	# 		}
-	# 	}	
-	# 	weight = {
-	# 		base = 0
-	# 		modifier = {
-	# 			add = 300		
-	#			has_title = title:k_khazad_dum
-	# 			culture = {
-	# 				has_cultural_pillar = heritage_longbeard
-	# 			}
-	# 			OR = {
-    #             	portrait_royalty_trigger = {
-    #                 	CULTURE_INPUT = dwarf
-    #             	}
-    #             	portrait_imperial_trigger = {
-    #                		CULTURE_INPUT = dwarf
-    #             	}
-	# 			}
-	# 		}
-	# 	}
-	# }
+	dwarf_khazad_dum_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = dwarf_royalty_headgear
+				range = { 0.16 0.19 } # For the randomness to work correctly
+			}
+		}	
+		weight = {
+			base = 0
+			modifier = {
+				add = 300
+				OR = {
+					has_title = title:k_khazad_dum
+					any_spouse = { has_title = title:k_khazad_dum }
+				}
+				culture = {
+					has_cultural_pillar = heritage_longbeard
+				}
+				OR = {
+                	portrait_royalty_trigger = {
+                    	CULTURE_INPUT = dwarf
+                	}
+                	portrait_imperial_trigger = {
+                   		CULTURE_INPUT = dwarf
+                	}
+				}
+			}
+			modifier = {
+				add = 300
+				has_inactive_trait = equipped_longbeard_crown
+			}
+		}
+	}
 
 	dwarf_erebor_royalty = {
 		dna_modifiers = {
@@ -950,7 +957,7 @@ headgear = {
 				mode = add
 				gene = headgear
 				template = dwarf_royalty_headgear
-				range = { 0.16 0.24 } # For the randomness to work correctly
+				range = { 0.21 0.24 } # For the randomness to work correctly
 			}
 		}	
 		weight = {
@@ -1425,14 +1432,100 @@ headgear = {
 				mode = add
 				gene = headgear
 				template = arnorian_high_headgear
-				range = { 0.51 0.74 } # For the randomness to work correctly
+				range = { 0.51 0.59 } # For the randomness to work correctly
 			}
 		}	
 		weight = {
 			base = 0
 			modifier = {
 				add = 125
-				has_dlc = "Garments of the Holy Roman Empire"
+				OR = {
+					portrait_royalty_trigger = {
+						CULTURE_INPUT = arnorian
+					}
+					portrait_royalty_trigger = {
+						CULTURE_INPUT = dunedain
+					}
+				}
+			}
+		}
+	}
+
+	arthedain_kings = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = arnorian_high_headgear
+				range = { 0.61 0.64 } # For the randomness to work correctly
+			}
+		}	
+		weight = {
+			base = 0
+			modifier = {
+				add = 200
+				OR = {
+					has_primary_title = title:k_arthedain
+					any_spouse = { has_primary_title = title:k_arthedain }
+				}
+				OR = {
+					portrait_royalty_trigger = {
+						CULTURE_INPUT = arnorian
+					}
+					portrait_royalty_trigger = {
+						CULTURE_INPUT = dunedain
+					}
+				}
+			}
+		}
+	}
+
+	cardolan_kings = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = arnorian_high_headgear
+				range = { 0.71 0.74 } # For the randomness to work correctly
+			}
+		}	
+		weight = {
+			base = 0
+			modifier = {
+				add = 200
+				OR = {
+					has_primary_title = title:k_cardolan
+					any_spouse = { has_primary_title = title:k_cardolan }
+				}
+				OR = {
+					portrait_royalty_trigger = {
+						CULTURE_INPUT = arnorian
+					}
+					portrait_royalty_trigger = {
+						CULTURE_INPUT = dunedain
+					}
+				}
+			}
+		}
+	}
+
+	rhudaur_kings = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = arnorian_high_headgear
+				range = { 0.66 0.69 } # For the randomness to work correctly
+			}
+		}	
+		weight = {
+			base = 0
+			modifier = {
+				add = 200
+				OR = {
+					has_primary_title = title:k_rhudaur
+					any_spouse = { has_primary_title = title:k_rhudaur }
+				}
 				OR = {
 					portrait_royalty_trigger = {
 						CULTURE_INPUT = arnorian
@@ -1457,8 +1550,7 @@ headgear = {
 		weight = {
 			base = 0
 			modifier = {
-				add = 125
-                has_ep1_dlc_trigger = yes
+				add = 250
 				OR = {
 					portrait_imperial_trigger = {
 						CULTURE_INPUT = arnorian
@@ -2956,7 +3048,7 @@ headgear = {
 		weight = {
 			base = 0
 			modifier = {
-				add = 100
+				add = 101
 					portrait_low_nobles_clothing_trigger = {
 						CULTURE_INPUT = gwathiurim
 					}
@@ -2976,7 +3068,7 @@ headgear = {
 		weight = {
 			base = 0
 			modifier = {
-				add = 100
+				add = 105
                 portrait_high_nobles_headgear_trigger = {
                     CULTURE_INPUT = gwathiurim
                 }
@@ -3016,7 +3108,7 @@ headgear = {
 		weight = {
 			base = 0
 			modifier = {
-				add = 110
+				add = 115
                 portrait_imperial_trigger = {
                     CULTURE_INPUT = gwathiurim
                 }   

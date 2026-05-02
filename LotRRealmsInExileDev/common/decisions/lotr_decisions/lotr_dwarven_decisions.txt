@@ -2979,7 +2979,6 @@ decision_king_under_the_mountains = { # Hegemony by Hybrid
 
 	sort_order = 20
 
-
 	title = {
 		triggered_desc = {
 			trigger = { is_orc = yes }
@@ -3244,6 +3243,17 @@ decision_king_under_the_mountains = { # Hegemony by Hybrid
 				}
 			}
 			province:3210 = { has_building = wonder_gundabad_01 }
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_available_adult = yes
+		is_at_war = no
+		NOR = {
+			has_trait = beardless_plague
+			has_trait = beardless
+			has_trait = dwarf_father_killer
 		}
 	}
 

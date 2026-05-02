@@ -1029,6 +1029,15 @@ lifestyle_nicknames.0009 = { # Learning nickname for someone who's arrogant
 			has_perk = scholar_perk
 			has_perk = theologian_perk
 		}
+		modifier = { # Propagandists more likely
+			factor = 2
+			has_trait = lifestyle_archivist
+			has_trait_xp = {
+				trait = lifestyle_archivist
+				track = propagandist
+				value >= 50
+			}
+		}
 	}
 	
 	immediate = {
@@ -1142,6 +1151,15 @@ lifestyle_nicknames.0010 = { # Learning nickname when the character is humble
 			has_perk = scholar_perk
 			has_perk = theologian_perk
 		}
+		modifier = { # Historians more likely
+			factor = 2
+			has_trait = lifestyle_archivist
+			has_trait_xp = {
+				trait = lifestyle_archivist
+				track = historian
+				value >= 50
+			}
+		}
 	}
 	
 	immediate = {
@@ -1186,6 +1204,10 @@ lifestyle_nicknames.0010 = { # Learning nickname when the character is humble
 		
 		ai_chance = {
 			base = 100
+			modifier = {
+				has_trait = lifestyle_archivist
+				add = 100
+			}
 		}
 	}
 

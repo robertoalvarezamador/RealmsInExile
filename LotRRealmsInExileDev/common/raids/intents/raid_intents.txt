@@ -99,8 +99,20 @@ pillage_intent = {
 			government_has_flag = government_is_nomadic
 			government_has_flag = government_is_tribal
 			faith = { has_doctrine_parameter = faith_can_raid }
-			culture = { has_cultural_pillar = heritage_orc }
-			culture = { has_cultural_pillar = heritage_goblin }
+			#Let vikings be vikings
+			culture = { has_innovation = innovation_longboats }
+			culture = { has_cultural_pillar = heritage_orc } #LotR
+			culture = { has_cultural_pillar = heritage_goblin } #LotR
+		}
+	}
+
+	is_valid = {
+		NOR = {
+			government_has_flag = government_is_nomadic
+			government_has_flag = government_is_tribal
+			faith = { has_doctrine_parameter = faith_can_raid }
+			#Let vikings be vikings
+			culture = { has_innovation = innovation_longboats }
 		}
 	}
 }

@@ -518,10 +518,10 @@ GetRealmOrDomicileTooltip = {
 		trigger = {
 			trigger_if = {
 				limit = { is_ruler = yes }
-				is_governor = yes
+				is_governor_or_admin_count = yes
 			}
 			trigger_else = {
-				liege ?= { is_governor = yes }
+				liege ?= { is_governor_or_admin_count = yes }
 			}
 		}
 		localization_key = GOVERNORSHIP_TOOLTIP
@@ -772,7 +772,7 @@ GetServants = {
 
 	text = {
 		trigger = {
-			is_landless_adventurer = yes
+			has_government = landless_adventurer_government
 		}
 		localization_key = followers_adventurer
 	}
@@ -1172,7 +1172,7 @@ GetGovernmentIcon = {
 		}
 		localization_key = steppe_admin_icon_concept
 	}
-	text = {
+	text = { #LotR
 		trigger = {
 			trigger_if = {
 				limit = {
@@ -1192,7 +1192,7 @@ GetGovernmentIcon = {
 		}
 		localization_key = elven_icon_concept
 	}
-	text = {
+	text = { #LotR
 		trigger = {
 			trigger_if = {
 				limit = {
@@ -1212,7 +1212,7 @@ GetGovernmentIcon = {
 		}
 		localization_key = hobbit_icon_concept
 	}
-	text = {
+	text = { #LotR
 		trigger = {
 			trigger_if = {
 				limit = {
@@ -1232,7 +1232,7 @@ GetGovernmentIcon = {
 		}
 		localization_key = oligarchy_icon_concept
 	}
-	text = {
+	text = { #LotR
 		trigger = {
 			trigger_if = {
 				limit = {

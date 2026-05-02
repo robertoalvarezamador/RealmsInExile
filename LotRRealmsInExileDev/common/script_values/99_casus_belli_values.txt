@@ -314,6 +314,15 @@ common_cb_cost_multiplier_core = {
 			desc = THANI_HAZAD_STRUGGLE_ADDITIONAL_WAR_COST
 		}
 	}
+	if = {
+		limit = {
+			scope:attacker = { has_character_modifier = pel_destabilized_modifier }
+		}
+		multiply = {
+			value = 20
+			desc = pel_destabilized_modifier
+		}
+	}
 }
 
 common_cb_cost_multiplier = {

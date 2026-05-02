@@ -1,391 +1,1307 @@
 ﻿l_russian:
+ MOD_DUNE_SEA_ADVANTAGE: "[command_modifier_i|E][advantage|E] в Море Дюн"
+ MOD_DUNE_SEA_ATTRITION: "[command_modifier_i|E]Потери в Море Дюн"
+ MOD_RED_DESERT_ADVANTAGE: "[command_modifier_i|E][advantage|E] в Красной Пустыне"
+ MOD_RED_DESERT_ATTRITION: "[command_modifier_i|E]Потери в Красной Пустыне"
+
+ MOD_DEEP_FOREST_ADVANTAGE: "[command_modifier_i|E][advantage|E] в лесной чаще"
+ MOD_DEEP_FOREST_ATTRITION: "[command_modifier_i|E]Потери в лесной чаще"
+ MOD_DEEP_FOREST_DETECTION: "[command_modifier_i|E]Обнаружение в лесной чаще"
+ MOD_MALLORN_FOREST_ADVANTAGE: "[command_modifier_i|E][advantage|E] в лесу мэллорнов"
+ MOD_MALLORN_FOREST_ATTRITION: "[command_modifier_i|E]Потери в лесу мэллорнов"
+ MOD_MALLORN_FOREST_DETECTION: "[command_modifier_i|E]Обнаружение в лесу мэллорнов"
+ 
+ monster_damage_add: "[damage|E] [Concept( 'monster', 'чудовищ' )|E]" 
+ monster_damage_mult: "[damage|E] [Concept( 'heavy_monster', 'огромных чудовищ' )|E]"
+ monster_toughness_add: "[toughness|E] [Concept( 'monster', 'чудовищ' )|E]"
+ monster_toughness_mult: "[toughness|E] [Concept( 'heavy_monster', 'огромных чудовищ' )|E]"
+ monster_pursuit_add: "[pursuit|E] [Concept( 'monster', 'чудовищ' )|E]"
+ monster_pursuit_mult: "$monster_pursuit_add$"
+ monster_screen_add: "[screen|E] [Concept( 'monster', 'чудовищ' )|E]"
+ monster_screen_mult: "$monster_screen_add$"
+ monster_siege_value_add: "[siege_progress|E] [Concept( 'heavy_monster', 'огромных чудовищ' )|E]"
+ monster_maintenance_mult: "Содержание [Concept( 'heavy_monster', 'огромных чудовищ' )|E]"
+ monster_recruitment_cost_mult: "Стоимость содержания [Concept( 'heavy_monster', 'огромных чудовищ' )|E]"
+ monster_max_size_add: "Максимальный размер [Concept( 'regiments', 'полков' )|E] [Concept( 'heavy_monster', 'огромных чудовищ' )|E]"
+ 
+ stationed_monster_damage_mult: "[damage|E] [Concept( 'stationed', 'расположенных' )|E] здесь [Concept( 'monster', 'чудовищ' )|E]"
+ stationed_monster_toughness_mult: "[toughness|E] [Concept( 'stationed', 'расположенных' )|E] здесь [Concept( 'monster', 'чудовищ' )|E]"
+ stationed_monster_pursuit_mult: "[pursuit|E] [Concept( 'stationed', 'расположенных' )|E] здесь [Concept( 'monster', 'чудовищ' )|E]"
+ stationed_monster_screen_mult: "[screen|E] [Concept( 'stationed', 'расположенных' )|E] здесь [Concept( 'monster', 'чудовищ' )|E]"
+ stationed_monster_damage_add: "[damage|E] [Concept( 'stationed', 'расположенных' )|E] здесь [Concept( 'monster', 'чудовищ' )|E]"
+ stationed_monster_toughness_add: "[toughness|E] [Concept( 'stationed', 'расположенных' )|E] здесь [Concept( 'monster', 'чудовищ' )|E]"
+ stationed_monster_pursuit_add: "[pursuit|E] [Concept( 'stationed', 'расположенных' )|E] здесь [Concept( 'monster', 'чудовищ' )|E]"
+ stationed_monster_screen_add: "[screen|E] [Concept( 'stationed', 'расположенных' )|E] здесь [Concept( 'monster', 'чудовищ' )|E]"
+
  ### Additions to Vanilla ###
- steward_convince_dejure_potential_county_faith_alignment_tt:0 "They view our faith as [faith_hostile|E] or [faith_evil|E]"
- 
+ steward_convince_dejure_potential_county_faith_alignment_tt: "They view our faith as [faith_hostile|E] or [faith_evil|E]"
+ nomad_war_band: "Банда кочевников-наёмников"
+ nomad_war_band_desc: "This character has hired a band of Nomads to help educate their troops, much to the horror of some of their vassals."
+
+ rebuffed_nomad_war_band: "Дал отпор воинам-кочевникам"
+ rebuffed_nomad_war_band_desc: "In an impressive show of bravery this character has brazenly insulted a large group of nomadic warriors while traveling."
+
+ elven_holding_build_speed: "Время строительства [Concept('building', 'зданий')|E] в Эльфийском приюте"
+ dwarven_holding_build_speed: "Время строительства [Concept('building', 'зданий')|E] в Пещере"
+ settlement_holding_build_speed: "Время строительства [Concept('building', 'зданий')|E] в Поселении"
+ wilderness_holding_build_speed: "Время строительства [Concept('building', 'зданий')|E] в Диких землях"
+
+ elven_holding_build_gold_cost: "Стоимость строительства [Concept('building', 'зданий')|E] в Эльфийском приюте"
+ dwarven_holding_build_gold_cost: "Стоимость строительства [Concept('building', 'зданий')|E] в Пещере"
+ settlement_holding_build_gold_cost: "Стоимость строительства [Concept('building', 'зданий')|E] в Поселении"
+ wilderness_holding_build_gold_cost: "Стоимость строительства [Concept('building', 'зданий')|E] в Диких землях"
+
+ elven_holding_holding_build_speed: "Время строительства [Concept('holdings', 'владений')|E] в Эльфийском приюте"
+ dwarven_holding_holding_build_speed: "Время строительства [Concept('holdings', 'владений')|E] в Пещере"
+ settlement_holding_holding_build_speed: "Время строительства [Concept('holdings', 'владений')|E] в Поселении"
+ wilderness_holding_holding_build_speed: "Время строительства [Concept('holdings', 'владений')|E] в Диких землях"
+
+ elven_holding_holding_build_gold_cost: "Стоимость строительства [Concept('holdings', 'владений')|E] в Эльфийском приюте"
+ dwarven_holding_holding_build_gold_cost: "Стоимость строительства [Concept('holdings', 'владений')|E] в Пещере"
+ settlement_holding_holding_build_gold_cost: "Стоимость строительства [Concept('holdings', 'владений')|E] в Поселении"
+ wilderness_holding_holding_build_gold_cost: "Стоимость строительства [Concept('holdings', 'владений')|E] в Диких землях"
+
  ### Game Mechanics ###
- NUMENOREAN_BLOOD_HIGHER_TIER_REASON:0 "Нуменорская кровь вашего Кандидата сильнее: $VALUE|=+0$"
- NUMENOREAN_BLOOD_LOWER_TIER_REASON:0 "Нуменорская кровь вашего Кандидата слабее: $VALUE|=+0$"
- TOO_YOUNG_TO_MARRY:0 "Возраст персонажа [secondary_recipient.GetShortUIName|U] слишком низок для заключения брака: $VALUE|=+0$"
+ NUMENOREAN_BLOOD_HIGHER_TIER_REASON: "Нуменорская кровь вашего Кандидата сильнее: $VALUE|=+0$"
+ NUMENOREAN_BLOOD_LOWER_TIER_REASON: "Нуменорская кровь вашего Кандидата слабее: $VALUE|=+0$"
+ TOO_YOUNG_TO_MARRY: "[secondary_recipient.GetShortUIName|U] ещё слишком [Select_CString(secondary_recipient.IsFemale, 'юна', 'юн' )], чтобы заключить брак: $VALUE|=+0$"
 
- offer_vassalization_interaction_aibehavior_different_religion_tt:0 "You are of a different [religion|E]: $VALUE|=+0$"
+ offer_vassalization_interaction_aibehavior_different_religion_tt: "You are of a different [religion|E]: $VALUE|=+0$"
+ offer_vassalization_interaction_aibehavior_different_race_tt: "Вы относитесь к другой [Concept( 'conceptrace', 'расе' )|E]: $VALUE|=+0$"
+ offer_vassalization_interaction_aibehavior_dunedain_chief_tt: "The Chieftain of the [dunedain|E] will not kneel lightly: $VALUE|=+0$"
 
-
- offer_vassalization_khand_vracarath_tt:0 "You are the ruler of $e_khand$: $VALUE|=+0$"
- offer_vassalization_lower_khand_vracarath_tt:0 "You are the ruler of $k_lower_khand$: $VALUE|=+0$"
- offer_vassalization_upper_khand_vracarath_tt:0 "You are the ruler of $k_upper_khand$: $VALUE|=+0$" 
+ offer_vassalization_khand_vracarath_tt: "$e_khand$ находится под вашим правлением: $VALUE|=+0$"
+ offer_vassalization_lower_khand_vracarath_tt: "$k_lower_khand$ находится под вашим правлением: $VALUE|=+0$"
+ offer_vassalization_upper_khand_vracarath_tt: "$k_upper_khand$ находится под вашим правлением: $VALUE|=+0$"
+ offer_vassalization_mountainfather_tt: "You are the Mountainfather, uniter of the Eredrim"
  
- WESTRON_LINGUA_FRANCA:0 "Общепринятый язык в западных землях: $VALUE|=+0$"
+ 
+ WESTRON_LINGUA_FRANCA: "Общий язык Западных земель: $VALUE|=+0$"
 
- slave_influx_modifier_county:0 "Приток рабов"
- slave_influx_modifier_county_desc:0 "В провинции наблюдается наплыв новых рабов, захваченных в последней экспедиции. В основном они трудятся на строительстве или обрабатывают поля."
- slave_influx_modifier_duchy:0 "Приток рабов"
- slave_influx_modifier_duchy_desc:0 "В провинции наблюдается наплыв новых рабов, захваченных в последней экспедиции. В основном они трудятся на строительстве или обрабатывают поля."
- slave_influx_modifier_kingdom:0 "Приток рабов"
- slave_influx_modifier_kingdom_desc:0 "В провинции наблюдается наплыв новых рабов, захваченных в последней экспедиции. В основном они трудятся на строительстве или обрабатывают поля."
- slave_influx_modifier_empire:0 "Приток рабов"
- slave_influx_modifier_empire_desc:0 "В провинции наблюдается наплыв новых рабов, захваченных в последней экспедиции. В основном они трудятся на строительстве или обрабатывают поля."
+ slave_influx_modifier_county: "Приток рабов"
+ slave_influx_modifier_county_desc: "В провинции наблюдается наплыв новых рабов, захваченных в последней экспедиции. В основном они трудятся на строительстве или обрабатывают поля."
+ slave_influx_modifier_duchy: "Приток рабов"
+ slave_influx_modifier_duchy_desc: "В провинции наблюдается наплыв новых рабов, захваченных в последней экспедиции. В основном они трудятся на строительстве или обрабатывают поля."
+ slave_influx_modifier_kingdom: "Приток рабов"
+ slave_influx_modifier_kingdom_desc: "В провинции наблюдается наплыв новых рабов, захваченных в последней экспедиции. В основном они трудятся на строительстве или обрабатывают поля."
+ slave_influx_modifier_empire: "Приток рабов"
+ slave_influx_modifier_empire_desc: "В провинции наблюдается наплыв новых рабов, захваченных в последней экспедиции. В основном они трудятся на строительстве или обрабатывают поля."
 
- ### Elves ###
- elves_in_edhellond:0 "Эльфийское влияние"
- bustling_elven_harbour:0 "Bustling elven harbour"
+ ### ELVES ###
+ elves_in_edhellond: "Эльфийское влияние"
+ bustling_elven_harbour: "Многолюдная эльфийская гавань"
 
+ bejewelled_gardens_modifier: "Bejewelled Gardens"
+ bejewelled_gardens_modifier_desc: "This character's gardens shine wondrously with the glint of jewels."
 
+ shimmering_gardens_modifier: "Shimmering Gardens"
+ shimmering_gardens_modifier_desc: "This character's gardens shimmer wondrously with the glint of countless jewels, making them a sight to behold."
+ 
+ #Kinn-lai Ardinak Decision Modifiers
+ ardinak_desecrated_forest_modifier: "Бесконтрольная вырубка"
+ ardinak_desecrated_forest_modifier_desc: "This character went to extreme lengths to traverse the jungles of Ardinâk."
+ 
+ ardinak_healed_forest_county_modifier: "Healing Jungle"
+ ardinak_healed_forest_county_modifier_desc: "The wounds of Ardinâk's curse have been healed in some places here."
+ 
+ ardinak_curse_lifted_county_modifier: "Curse Lifted"
+ ardinak_curse_lifted_county_modifier_desc: "Ardinâk's curse has been lifted, allowing the island to flourish."
+ 
+ ardinak_dismissed_knight_concerns_modifier: "Dismissed Concerns"
+ ardinak_dismissed_knight_concerns_modifier_desc: "This character callously dismissed the concerns of their retinue."
+ 
+ ardinak_abandoned_retinue_modifier: "Abandoned Retinue"
+ ardinak_abandoned_retinue_modifier_desc: "This character has left their retinue, and now explores the depths of Ardinâk alone."
+ 
+ ardinak_lingering_curse_modifier: "Lingering Curse"
+ ardinak_lingering_curse_modifier_desc: "Ardinâk's curse has begun to affect this character, disrupting their focus."
+
+ ardinak_nightmare_trance_modifier: "Nightmare Trance"
+ ardinak_nightmare_trance_modifier_desc: "The trance has gone horribly wrong! This character dwells in a living nightmare."
+ 
+ ardinak_virulent_curse_modifier: "Curse of the Taurâklaksa"
+ ardinak_virulent_curse_modifier_desc: "This character is plagued by a deadly curse that ruins the mind and poisons the body."
+ 
  ### Dúnedain Modifiers ###
- anduril_modifier:0 "Андуриль"
- anduril_modifier_desc:0 "Перекованный и восстановленный из обломков [narsil|E], "[flameofthewest|E]" символизирует воодушевление и силу дунэдайн."
- princely_house_of_dol_amroth: "Княжеский дом Дол Амрота" #Машинный перевод 25.06.2023
- princely_house_of_dol_amroth_desc: "Из-за их связи с Элендилом эта династия была удостоена княжеской чести." #Машинный перевод 25.06.2023
- princely_house_of_ithilien: "Княжеский дом Итилиэн" #Машинный перевод 25.06.2023
- princely_house_of_ithilien_desc: "Благодаря их верному служению королям Гондора, этот дом был удостоен княжеской чести." #Машинный перевод 25.06.2023
- princely_house_of_cardolan: "Княжеский дом Кардолана" #Машинный перевод 25.06.2023
- princely_house_of_cardolan_desc: "Из-за их готовности признать истинных королей Арнора этому дому была дарована княжеская честь." #Машинный перевод 25.06.2023
- siege_of_gondor: "Осада Гондора" #Машинный перевод 25.06.2023
- siege_of_gondor_desc: "Гондор оказывается в тяжелом положении со стороны своих многочисленных врагов. И все же доблесть Гондора не истощается и сплачивается, чтобы защитить себя." #Машинный перевод 25.06.2023
- return_of_the_king_modifier: "Возвращение короля" #Машинный перевод 25.06.2023
- return_of_the_king_modifier_desc: "Возвращение их короля обновило боевой дух [gondorian|E]. Теперь он сплачивает их для последнего удара по Темному Лорду и его прислужникам." #Машинный перевод 25.06.2023
- 
+ anduril_modifier: "Андуриль"
+ anduril_modifier_desc: "Перекованный и восстановленный из обломков [narsil|E], «[flameofthewest|E]» символизирует воодушевление и силу дунэдайн."
+ princely_house_of_dol_amroth: "Princely House of Dol Amroth"
+ princely_house_of_dol_amroth_desc: "Due to their connection to Elendil, this dynasty was granted princely honor."
+ princely_house_of_ithilien: "Princely House of Ithilien"
+ princely_house_of_ithilien_desc: "On account of their loyal servitude to the Kings of Gondor, this house was granted princely honor."
+ princely_house_of_cardolan: "Princely House of Cardolan"
+ princely_house_of_cardolan_desc: "On account of their willingness to acknowledge the true kings of Arnor, this house was granted princely honor."
+ siege_of_gondor: "Осада Гондора"
+ siege_of_gondor_desc: "Gondor finds itself sorely pressed by its many foes. Yet the valour of Gondor is not spent, and rallies to defend itself."
+ return_of_the_king_modifier: "Возвращение Короля"
+ return_of_the_king_modifier_desc: "The return of their king has renewed the [gondorian|E] fighting spirit. Now he rallies them for a final push against the Dark Lord and his lackeys."
+ restoration_of_gondor_modifier:"Restorer of Gondor"
+ united_support_lords_of_gondor: "Fully Supported by the Lords of Gondor"
+ united_support_lords_of_gondor_desc: "Your claim to the throne of [gondor|E] is fully backed by the Lords of Gondor."
+ divided_support_lords_of_gondor: "Divided Support from the Lords of Gondor"
+ divided_support_lords_of_gondor_desc: "Not all Lords of [gondor|E] support your claim to the throne..."
+ eradan_experienced_traveler: "Опытный путешественник"
+ eradan_experienced_traveler_desc: "This character is a masterful traveler, avoiding danger at every step."
+
  ### War Misc ###
- lotr_conquering_modifier:0 "Great Conquerors"
- lotr_conquering_modifier_desc:0 "Whether out of need or desire for glory, members of this house intend on immortalising their name, worthy amongst even the most revered of their ancestors through blood and iron."
-   
+ lotr_conquering_modifier: "Великие завоеватели"
+ lotr_conquering_modifier_desc: "Whether out of need or desire for glory, members of this house intend on immortalising their name, worthy amongst even the most revered of their ancestors through blood and iron."
+ 
  ### Dorwinion Factions ###
- winelords:0 "Винные Лорды"
- winelords_desc:0 "Эта династия встала на сторону Винных Лордов."
- master_merchants:0 "Великие Купцы"
- master_merchants_desc:0 "Эта династия относит себя к Великим Купцам."
-  
-  ### Rhovanion Modifiers ### 
- heir_of_vidugavia: "Наследник Видугавии" #Машинный перевод 25.06.2023
- heir_of_vidugavia_desc: "Стойкое лидерство этой династии привело к восстановлению Королевства Рованион, и их народ надеется, что они продолжат вести их в будущее." #Машинный перевод 25.06.2023
- savior_of_rhovanion: "Спаситель Рованиона" #Машинный перевод 25.06.2023
- savior_of_rhovanion_desc: "Этот персонаж отвоевал равнины Рованиона для своего народа, а процветание и размеры их владений превосходят даже легендарную Видугавию. Они уже становятся персонажами легенд и фольклора, почитаемыми и почитаемыми своим народом." #Машинный перевод 25.06.2023
+ winelords: "Винные Лорды"
+ winelords_desc: "Эта династия встала на сторону Винных Лордов."
+ master_merchants: "Великие Купцы"
+ master_merchants_desc: "Эта династия относит себя к Великим Купцам."
+
+ ### Rhovanion Modifiers ###
+ heir_of_vidugavia: "Наследник Видугавии"
+ heir_of_vidugavia_desc: "The stalwart leadership of this dynasty led to the restoration of the Kingdom of Rhovanion, and their people look to them to continue guiding them into the future."
+ savior_of_rhovanion: "Спаситель Рованиона"
+ savior_of_rhovanion_desc: "This character reclaimed the plains of Rhovanion for their people, and the prosperity and size of their realm surpasses even that of the legendary Vidugavia. They are already becoming viewed as a character of legend and folklore, esteemed and revered by their people."
 
  ### Rhun Modifiers ###
- rising_star_medloshukain:0 "Rising Star of Medlóshûkain"
- rising_star_medloshukain_desc:0 "Due to their personal prowess and popularity with their peers, this lord seems like a shoe-in to the position of Loke-kan"
+ rising_star_medloshukain: "Восходящая звезда Медлошукайна"
+ rising_star_medloshukain_desc: "Due to their personal prowess and popularity with their peers, this lord seems like a shoe-in to the position of Lôke-Kân."
 
+ lotr_bountig_convinced_easterling_lord: "Convinced Easterling Lord"
+ lotr_bountig_convinced_easterling_lord_desc: "This ruler has been convinced to by Bountig Medlokan to focus on outside threats."
+
+ lotr_bountig_failed_to_convince_easterling_lord: "Unconvinced Easterling Lord"
+ lotr_bountig_failed_to_convince_easterling_lord_desc: "This ruler still stubbornly clings to his warlike ways."
+ 
  ### Anduin Vale ###
- aladegan:0 "Аледеган"
- aladegan_desc:0 "Эта династия признаётся в качестве дома Аледегана, полноправных правителей Леса и Долины"
+ aladegan: "Аладеган"
+ aladegan_desc: "Эта династия признана в качестве дома Аледегана, полноправных правителей Леса и Долины"
 
  ### Khand ###
- ascendant_khand:0 "Лидеры возрождающегося Кханда"
- ascendant_khand_desc:0 "Эта династия привела Кханд в золотую эру расцвета, силы и единения. И хотя, как правило, Кханд после смерти правителя распадается на малые части, эта династия столь известна и любима, что ей, возможно, удасться предотвратить скорый распад."
-  
+ ascendant_khand: "Лидеры возрождающегося Кханда"
+ ascendant_khand_desc: "Эта династия привела Кханд в золотую эру расцвета, силы и единения. И хотя, как правило, Кханд после смерти правителя распадается на малые части, эта династия столь известна и любима, что ей, возможно, удасться предотвратить скорый распад."
+
  ### Dúnedain Widowhood ###
- refused_widowhood_modifier:0 "Отказ от вдовства"
- refused_widowhood_modifier_desc:0 "Этот персонаж решил не соблюдать традиции своего народа и отказался исполнить свои священные обязательства о верности одному человеку в браке даже в посмертии."
+ refused_widowhood_modifier: "Refused Widowhood"
+ refused_widowhood_modifier_desc: "Этот персонаж решил не соблюдать традиции своего народа и отказался исполнить свои священные обязательства о верности одному человеку в браке даже в посмертии."
 
  ### Oath of Eorl ###
- raised_large_oath_host_modifier:0 "Поднял большое воинство"
- raised_large_oath_host_modifier_desc:0 "Этот персонаж выполнил свою Клятву и послал большое войско в поддержку своего союзника."
- raised_small_oath_host_modifier:0 "Поднял малое воинство"
- raised_small_oath_host_modifier_desc:0 "Этот персонаж выполнил свою Клятву и послал небольшое войско в поддержку своего союзника."
- muster_of_rohan_modifier:0 "Рохан собирает войска"
- muster_of_rohan_modifier_desc:0 "Этот персонаж ответил на призы сюзерена и отправил ему в поддержку эоред."
-  
-  ### Isengard ### 
- friend_of_the_dunlendings_character_modifier: "Друг дунландцев" #Машинный перевод 25.06.2023
- friend_of_the_dunlendings_character_modifier_desc: "Этот персонаж работал над объединением дунландцев под властью их собственного народа, заслужив их благодарность." #Машинный перевод 25.06.2023
- enemy_of_the_dunlendings_character_modifier: "Враг дунландцев" #Машинный перевод 25.06.2023
- enemy_of_the_dunlendings_character_modifier_desc: "Этот персонаж несправедливо претендовал на земли Дунланда и стремился заставить его жителей преклонить колени против их воли." #Машинный перевод 25.06.2023
- unifier_of_the_dunlendings_character_modifier: "Объединитель дунландцев" #Машинный перевод 25.06.2023
- unifier_of_the_dunlendings_character_modifier_desc: "Этот персонаж сумел объединить свой раздробленный народ под единым знаменем, заслужив их любовь." #Машинный перевод 25.06.2023
- dunlending_opinion:0 "Мнение дунландцев стад"
- adornaen_opinion:0 "Мнение дунландцев холмов"
- isengard_dunlending_opinion: "Мнение Изенгарда Дунландца" #Машинный перевод 25.06.2023
- gondorian_opinion: "Гондорское мнение" #Машинный перевод 25.06.2023
- rohirrim_opinion: "Мнение Рохиррим" #Машинный перевод 25.06.2023
- loyal_dunlendings_of_isengard_county_modifier: "Верные дунландские гарнизоны" #Машинный перевод 25.06.2023
- loyal_dunlendings_of_isengard_county_modifier_desc: "Гарнизон в этой провинции был поддержан группой верных воинов Дунландца." #Машинный перевод 25.06.2023
- stripped_of_raw_resources_county_modifier: "Исчерпаны природные ресурсы" #Машинный перевод 25.06.2023
- stripped_of_raw_resources_county_modifier_desc: "Многие естественные запасы камня и древесины были истощены за пределами Изенгарда, чтобы удовлетворить постоянно растущие потребности промышленности." #Машинный перевод 25.06.2023
- shoddy_steel_character_modifier: "Низкокачественная сталь" #Машинный перевод 25.06.2023
- shoddy_steel_character_modifier_desc: "Этот персонаж не смог обеспечить свои кузницы ресурсами, необходимыми для правильной работы, что привело к более низкому качеству стали для вооружения отрядов под их командованием." #Машинный перевод 25.06.2023
- mustered_rohirrim_character_modifier: "Эоэрэ Собрана" #Машинный перевод 25.06.2023
- mustered_rohirrim_character_modifier_desc: "Этот персонаж собрал большую часть своих войск, чтобы сформировать Эохэрэ для защиты Риддермарка." #Машинный перевод 25.06.2023
- ineffective_agents_character_modifier: "Неэффективные агенты" #Машинный перевод 25.06.2023
- ineffective_agents_character_modifier_desc: "Агенты этого персонажа недавно доказали свою неэффективность в проведении интриг и коварства." #Машинный перевод 25.06.2023
- industrialised_isengard_1_county_modifier: "Мастерские Изенгарда" #Машинный перевод 25.06.2023
- industrialised_isengard_1_county_modifier_desc: "Орки под командованием Сарумана разграбили древние нуменорские сады Изенгарда, вырубив деревья и построив обширные мастерские и жилые помещения для орков в недавно выкопанных ямах." #Машинный перевод 25.06.2023
- industrialised_isengard_2_county_modifier: "Печи Изенгарда" #Машинный перевод 25.06.2023
- industrialised_isengard_2_county_modifier_desc: "Орки под командованием Сарумана разграбили древние нуменорские сады Изенгарда, заменив их открытыми ямами, изрыгающими дым и сажу из бесчисленных подземных печей и кузниц." #Машинный перевод 25.06.2023
- industrialised_isengard_3_county_modifier: "Промышленный комплекс Изенгарда" #Машинный перевод 25.06.2023
- industrialised_isengard_3_county_modifier_desc: "Орки под командованием Сарумана разграбили древние нуменорские сады Изенгарда и вырыли подземный промышленный лабиринт, питая постоянно растущую военную машину волшебника." #Машинный перевод 25.06.2023
- industrialised_isengard_1_province_modifier: "Ямы Изенгарда" #Машинный перевод 25.06.2023
- industrialised_isengard_1_province_modifier_desc: "Эти ямы дали свежий камень и металл под ныне опустошенными садами Изенгарда." #Машинный перевод 25.06.2023
- industrialised_isengard_2_province_modifier: "Копи Изенгарда" #Машинный перевод 25.06.2023
- industrialised_isengard_2_province_modifier_desc: "Богатства земли выкапываются из глубин Изенгарда как орками, так и людьми." #Машинный перевод 25.06.2023
- industrialised_isengard_3_province_modifier: "Лабиринт Изенгарда" #Машинный перевод 25.06.2023
- industrialised_isengard_3_province_modifier_desc: "Рабочие трудятся в постоянно растущей сети лабиринтов туннелей и пещер, добывая все ценное из земли под Изенгардом." #Машинный перевод 25.06.2023
- westfold_raided_county_modifier: "Рейды в Вестфолде" #Машинный перевод 25.06.2023
- westfold_raided_county_modifier_desc: "Эта провинция недавно подверглась набегам, и ее жители были разорены бандой организованных орков и дунландцев." #Машинный перевод 25.06.2023
- seat_of_the_new_dark_lord_county_modifier: "Престол Нового Темного Лорда" #Машинный перевод 25.06.2023
- seat_of_the_new_dark_lord_county_modifier_desc: "Эта провинция была укреплена Саруманом как место его власти в качестве нового Темного Лорда Средиземья." #Машинный перевод 25.06.2023
- dunland_capital_modifier: "Место Верховного Короля" #Машинный перевод 25.06.2023
- dunland_capital_modifier_desc: "Верховный король Дунланда выбрал эту провинцию своей столицей, и она принимает множество поселенцев-дунландцев." #Машинный перевод 25.06.2023
- academy_tuition_fees_modifier_1: "Стоимость обучения" #Машинный перевод 25.06.2023
- academy_tuition_fees_modifier_1_desc: "Этот персонаж получает регулярный доход от учеников, посещающих их академию." #Машинный перевод 25.06.2023
- academy_tuition_fees_modifier_2: "Стоимость обучения" #Машинный перевод 25.06.2023
- academy_tuition_fees_modifier_2_desc: "Этот персонаж получает регулярный доход от студентов, посещающих их академии." #Машинный перевод 25.06.2023
- academy_tuition_fees_modifier_3: "Стоимость обучения" #Машинный перевод 25.06.2023
- academy_tuition_fees_modifier_3_desc: "Этот персонаж получает регулярный доход от студентов, посещающих их академии." #Машинный перевод 25.06.2023
- academy_tuition_fees_modifier_4: "Стоимость обучения" #Машинный перевод 25.06.2023
- academy_tuition_fees_modifier_4_desc: "Этот персонаж получает регулярный доход от студентов, посещающих их академии." #Машинный перевод 25.06.2023
- academy_tuition_fees_modifier_5: "Стоимость обучения" #Машинный перевод 25.06.2023
- academy_tuition_fees_modifier_5_desc: "Этот персонаж получает регулярный доход от студентов, посещающих их академии." #Машинный перевод 25.06.2023
- academy_tuition_fees_modifier_6: "Стоимость обучения" #Машинный перевод 25.06.2023
- academy_tuition_fees_modifier_6_desc: "Этот персонаж получает регулярный доход от студентов, посещающих их академии." #Машинный перевод 25.06.2023
- academy_tuition_fees_modifier_7: "Стоимость обучения" #Машинный перевод 25.06.2023
- academy_tuition_fees_modifier_7_desc: "Этот персонаж получает регулярный доход от студентов, посещающих их академии." #Машинный перевод 25.06.2023
- academy_tuition_fees_modifier_8: "Стоимость обучения" #Машинный перевод 25.06.2023
- academy_tuition_fees_modifier_8_desc: "Этот персонаж получает регулярный доход от студентов, посещающих их академии." #Машинный перевод 25.06.2023
- academy_tuition_fees_modifier_9: "Стоимость обучения" #Машинный перевод 25.06.2023
- academy_tuition_fees_modifier_9_desc: "Этот персонаж получает регулярный доход от студентов, посещающих их академии." #Машинный перевод 25.06.2023
- academy_tuition_fees_modifier_10: "Стоимость обучения" #Машинный перевод 25.06.2023
- academy_tuition_fees_modifier_10_desc: "Этот персонаж получает регулярный доход от студентов, посещающих их академии." #Машинный перевод 25.06.2023
-  ### Elf Modifiers ### 
- elf_childraising_modifier: "Воспитание ребенка" #Машинный перевод 25.06.2023
- elf_childraising_modifier_desc: "Этот персонаж и его супруг духовно привержены воспитанию своего ребенка до зрелости." #Машинный перевод 25.06.2023
- elf_child_limit_modifier: "Закончили воспитывать детей" #Машинный перевод 25.06.2023
- elf_child_limit_modifier_desc: "Этот эльф завершил часть своей жизни, связанную с воспитанием детей, и их желание производить потомство прекратилось.\n\nХотя они всегда будут оглядываться на те дни с большой любовью, теперь они направили свои силы тела и разума на другие задачи и искусства." #Машинный перевод 25.06.2023
-  
- elven_homeland_county_modifier: "Родина эльфов" #Машинный перевод 25.06.2023
- elven_homeland_county_modifier_desc: "Это графство является традиционной родиной эльфов и может стать целью Elven Restoration Casus Belli." #Машинный перевод 25.06.2023
-  
- valar_ban_modifier: "Запрет Валар" #Машинный перевод 25.06.2023
- valar_ban_modifier_desc: "Из-за их мятежа, гордыни или отказа покаяться этот персонаж находится под запретом Валар, лишенным права плавать в Валинор." #Машинный перевод 25.06.2023
-  
- hidden_elven_refugees_modifier: "Скрытые эльфийские беженцы" #Машинный перевод 25.06.2023
- hidden_elven_refugees_modifier_desc: "Хотя подавляющее большинство эльфов, которые когда-то жили здесь, бежали, все же остались некоторые упрямые противники, наносящие удары по оккупантам их земли из скрытых убежищ." #Машинный перевод 25.06.2023
-  
- marauding_orc_dregs_modifier: "Мародерство орков" #Машинный перевод 25.06.2023
- marauding_orc_dregs_modifier_desc: "Хотя орки, которые когда-то населяли эту землю, обычно либо бежали, либо были преданы мечу, некоторые банды орков все еще бродят по земле, грабя и преследуя жителей." #Машинный перевод 25.06.2023
-  
- legacy_of_oropher_modifier: "Наследие Орофера" #Машинный перевод 25.06.2023
- light_of_the_forest_modifier: "Свет леса" #Машинный перевод 25.06.2023
-  
-  ### Route Modifiers ### 
-  
- rhun_road_province_modifier: "Рун Роуд" #Машинный перевод 25.06.2023
- rhun_road_province_modifier_desc: "Эта провинция лежит на «Дороге Руна», главном торговом пути с востока на запад в северном Средиземье." #Машинный перевод 25.06.2023
- rhun_road_income_character_modifier_1: "Плата за проезд по Рун-Роуд (I)" #Машинный перевод 25.06.2023
- rhun_road_income_character_modifier_1_desc: "Этот персонаж контролирует небольшой участок Рунской дороги, способный взимать мизерные пошлины с караванов и путешественников." #Машинный перевод 25.06.2023
- rhun_road_income_character_modifier_2: "Плата за проезд Рун-Роуд (II)" #Машинный перевод 25.06.2023
- rhun_road_income_character_modifier_2_desc: "Этот персонаж контролирует средний сегмент Рунской дороги, способный взимать небольшую плату с караванов и путешественников." #Машинный перевод 25.06.2023
- rhun_road_income_character_modifier_3: "Плата за проезд Рун-Роуд (III)" #Машинный перевод 25.06.2023
- rhun_road_income_character_modifier_3_desc: "Этот персонаж контролирует примерно треть Рунской дороги, способный взимать приличную сумму пошлин с караванов и путешественников." #Машинный перевод 25.06.2023
- rhun_road_income_character_modifier_4: "Плата за проезд по Рун-Роуд (IV)" #Машинный перевод 25.06.2023
- rhun_road_income_character_modifier_4_desc: "Этот персонаж контролирует чуть менее половины Рунской дороги, способной взимать солидные пошлины с караванов и путешественников." #Машинный перевод 25.06.2023
- rhun_road_income_character_modifier_5: "Плата за проезд Рун-Роуд (V)" #Машинный перевод 25.06.2023
- rhun_road_income_character_modifier_5_desc: "Этот персонаж контролирует примерно половину Рун-роуд, способный взимать значительную плату с караванов и путешественников." #Машинный перевод 25.06.2023
- rhun_road_income_character_modifier_6: "Плата за проезд Рун-Роуд (VI)" #Машинный перевод 25.06.2023
- rhun_road_income_character_modifier_6_desc: "Этот персонаж контролирует большую часть Рунской дороги и может взимать значительную плату с караванов и путешественников." #Машинный перевод 25.06.2023
- rhun_road_income_character_modifier_7: "Плата за проезд Рун-Роуд (VII)" #Машинный перевод 25.06.2023
- rhun_road_income_character_modifier_7_desc: "Этот персонаж контролирует большую часть Рунской дороги и может взимать огромные суммы с караванов и путешественников." #Машинный перевод 25.06.2023
- rhun_road_income_character_modifier_8: "Плата за проезд Рун-Роуд (VIII)" #Машинный перевод 25.06.2023
- rhun_road_income_character_modifier_8_desc: "Этот персонаж контролирует три четверти Рунской дороги и может взимать большие пошлины с караванов и путешественников." #Машинный перевод 25.06.2023
- rhun_road_income_character_modifier_9: "Плата за проезд Рун-Роуд (IX)" #Машинный перевод 25.06.2023
- rhun_road_income_character_modifier_9_desc: "Этот персонаж контролирует почти всю Рунскую дорогу, способную взимать прибыль с караванов и путешественников." #Машинный перевод 25.06.2023
- rhun_road_income_character_modifier_10: "Плата за проезд Рун-Роуд (X)" #Машинный перевод 25.06.2023
- rhun_road_income_character_modifier_10_desc: "Этот персонаж контролирует всю Рунскую дорогу, способный диктовать любые пошлины караванам и путешественникам, которые они пожелают." #Машинный перевод 25.06.2023
-  
+ raised_large_oath_host_modifier: "Поднял большое воинство"
+ raised_large_oath_host_modifier_desc: "Этот персонаж выполнил свою Клятву и послал большое войско в поддержку своего союзника."
+ raised_small_oath_host_modifier: "Поднял малое воинство"
+ raised_small_oath_host_modifier_desc: "Этот персонаж выполнил свою Клятву и послал небольшое войско в поддержку своего союзника."
+ muster_of_rohan_modifier: "Muster of Rohan"
+ muster_of_rohan_modifier_desc: "Этот персонаж ответил на призыв сюзерена и отправил ему в поддержку эоред."
+
+ ### Isengard ###
+ friend_of_the_dunlendings_character_modifier: "Друг дунландцев"
+ friend_of_the_dunlendings_character_modifier_desc: "This character worked to unite the Dunlendings under a ruler of their own people, earning their gratitude."
+ enemy_of_the_dunlendings_character_modifier: "Враг дунландцев"
+ enemy_of_the_dunlendings_character_modifier_desc: "This character unjustly claimed the lands of Dunland and sought to force its people to bend the knee against their will."
+ unifier_of_the_dunlendings_character_modifier: ""
+ unifier_of_the_dunlendings_character_modifier_desc: "This character managed to unite their fractured people under a single banner, earning their love."
+ loyal_dunlendings_of_isengard_county_modifier: "Лояльные гарнизоны дунландцев"
+ loyal_dunlendings_of_isengard_county_modifier_desc: "The garrison in this province has been bolstered by a group loyal Dunlending warriors."
+ stripped_of_raw_resources_county_modifier: "Природные ресурсы истощены"
+ stripped_of_raw_resources_county_modifier_desc: "Many natural supplies of stone and timber have been exhausted outside of Isengard in order to feed the ever growing needs of industry."
+ shoddy_steel_character_modifier: "Некачественная сталь"
+ shoddy_steel_character_modifier_desc: "This character failed to supply their forges with the resources required to operate properly, resulting in a lower quality of steel to arm the units under their command."
+ mustered_rohirrim_character_modifier: "Éoherë Mustered"
+ mustered_rohirrim_character_modifier_desc: "This character has had the majority of their troops mustered to form a Éoherë in defence of the Riddermark."
+ ineffective_agents_character_modifier: "Бесполезные агенты"
+ ineffective_agents_character_modifier_desc: "This character's agents have recently proven ineffective at carrying out acts of intrigue and guile."
+ industrialised_isengard_1_county_modifier: "Мастерские Изенгарда"
+ industrialised_isengard_1_county_modifier_desc: "The orcs under Saruman's command have despoiled Isengard's ancient Númenórean gardens, felling its trees and building sprawling workshops and orcish living quarters in newly delved pits."
+ industrialised_isengard_2_county_modifier: "Печи Изенгарда"
+ industrialised_isengard_2_county_modifier_desc: "The orcs under Saruman's command have despoiled Isengard's ancient Númenórean gardens, replaced with open pits belching smoke and soot from countless furnaces and forges underground."
+ industrialised_isengard_3_county_modifier: "Industrial Complex of Isengard"
+ industrialised_isengard_3_county_modifier_desc: "The orcs under Saruman's command have despoiled Isengard's ancient Númenórean gardens and dug a subterranean labyrinth of industry, fueling the wizard's ever growing war machine."
+ industrialised_isengard_1_province_modifier: "Ямы Изенгарда"
+ industrialised_isengard_1_province_modifier_desc: "These pits have yielded fresh stone and metals beneath the now despoiled gardens of Isengard."
+ industrialised_isengard_2_province_modifier: "Шахты Изенгарда"
+ industrialised_isengard_2_province_modifier_desc: "The riches of the earth are dug from the depths beneath Isengard by Orcs and Men alike."
+ industrialised_isengard_3_province_modifier: "The Labyrinth of Isengard"
+ industrialised_isengard_3_province_modifier_desc: "Workers slave away in an ever-growing labyrinthine network of tunnels and caves, extracting anything of value in the earth beneath Isengard."
+ industrialised_isengard_1_character_modifier: "Мастерские Изенгарда"
+ industrialised_isengard_2_character_modifier: "Печи Изенгарда"
+ industrialised_isengard_3_character_modifier: "Industrial Complex of Isengard"
+ westfold_raided_county_modifier: "Raids in the Westfold"
+ westfold_raided_county_modifier_desc: "This province was recently raided and its people ravaged by a band of organised Orcs and Dunlendings."
+ seat_of_the_new_dark_lord_county_modifier: "Seat of the New Dark Lord"
+ seat_of_the_new_dark_lord_county_modifier_desc: "This province was fortified by Saruman as his seat of power as the new Dark Lord of Middle-earth."
+ dunland_capital_modifier: "Seat of the High King"
+ dunland_capital_modifier_desc: "The High King of Dunland has chosen this province as his capital and it is receiving many Dunlending settlers"
+ academy_tuition_fees_modifier_1: "Tuition Fees"
+ academy_tuition_fees_modifier_1_desc: "This character receives a regular income from students attending their academy."
+ academy_tuition_fees_modifier_2: "Tuition Fees"
+ academy_tuition_fees_modifier_2_desc: "This character receives a regular income from students attending their academies."
+ academy_tuition_fees_modifier_3: "Tuition Fees"
+ academy_tuition_fees_modifier_3_desc: "This character receives a regular income from students attending their academies."
+ academy_tuition_fees_modifier_4: "Tuition Fees"
+ academy_tuition_fees_modifier_4_desc: "This character receives a regular income from students attending their academies."
+ academy_tuition_fees_modifier_5: "Tuition Fees"
+ academy_tuition_fees_modifier_5_desc: "This character receives a regular income from students attending their academies."
+ academy_tuition_fees_modifier_6: "Tuition Fees"
+ academy_tuition_fees_modifier_6_desc: "This character receives a regular income from students attending their academies."
+ academy_tuition_fees_modifier_7: "Tuition Fees"
+ academy_tuition_fees_modifier_7_desc: "This character receives a regular income from students attending their academies."
+ academy_tuition_fees_modifier_8: "Tuition Fees"
+ academy_tuition_fees_modifier_8_desc: "This character receives a regular income from students attending their academies."
+ academy_tuition_fees_modifier_9: "Tuition Fees"
+ academy_tuition_fees_modifier_9_desc: "This character receives a regular income from students attending their academies."
+ academy_tuition_fees_modifier_10: "Tuition Fees"
+ academy_tuition_fees_modifier_10_desc: "This character receives a regular income from students attending their academies."
+ saruman_rearm_orthanc_guard_modifier: "Rearmed Orthanc Guards"
+ saruman_rearm_orthanc_guard_modifier_desc: "The guardsmen of Orthanc have been re-armed with armor from [gondor|E|]."
+ gandalfs_approval_modifier: "Одобрение Гэндальфа"
+ gandalfs_approval_modifier_desc: "Saruman has convinced Gandalf that his change of heart is genuine."
+ 
+ ### Elf Modifiers ###
+ elf_childraising_modifier: "Raising a Child"
+ elf_childraising_modifier_desc: "Члены этой супружеской пары вкладывают все духовные силы, чтобы воспитать ребёнка вплоть до его зрелости."
+ elf_child_limit_modifier: "Finished Raising Children"
+ elf_child_limit_modifier_desc: "Этот эльф выполнил свою задачу по воспитанию детей, а желание принести в мир новую жизнь покинуло его.\n\nИ хотя он будет вспоминать эти дни с некоторой теплотой, его теперь заботят другие жизненные устремления."
+ 
+ elven_homeland_county_modifier: "Эльфийские земли"
+ elven_homeland_county_modifier_desc: "This county is a traditional homeland of the elves and may become the target of a Elven Restoration Casus Belli."
+
+ valar_ban_modifier: "Запрет Валар"
+ valar_ban_modifier_desc: "Due to their acts of rebellion, pride, or refusal to repent, this character is under the ban of the Valar, denied the right to sail to Valinor."
+
+ hidden_elven_refugees_modifier: "Скрытые эльфийские приюты"
+ hidden_elven_refugees_modifier_desc: "Though the vast majority of the Elves who once dwelt here have fled, there remain some stubborn holdouts, striking against the occupiers of their land from hidden refuges."
+
+ marauding_orc_drags_modifier: "Marauding Orc Dregs"
+ marauding_orc_drags_modifier_desc: "Though the orcs which once filled this land have generally either fled or been put to the sword, some orc bands still roam the land, pillaging and harassing the inhabitants."
+
+ legacy_of_oropher_modifier: "Наследие Орофера"
+ light_of_the_forest_modifier: "Light of the Forest"
+
+ unlocked_armored_greenwood_units: "Позолоченая броня"
+ unlocked_armored_greenwood_units_desc: "This house has decided to arm their soldiers in gilded armor."
+ asfaloth_modifier: "Асфалот"
+ asfaloth_modifier_desc: "[glorfindel|E] rides the elven steed Asfaloth, renowned for its speed and endurance."
+ 
+ elven_cultural_festival_modifier: "Постановка о Первой Эпохе"
+ elven_cultural_festival_modifier_desc: "A recurring performance of a play from the First Age is held in this county"
+ 
+ elves_are_leaving_modifier: "Исход эльфов"
+ elves_are_leaving_modifier_desc: "Эльфы покидают это графство."
+ 
+ secured_high_pass_modifier: "High Pass Secured"
+ secured_high_pass_modifier_desc: "The High Pass between [eriador|E] and [rhovanion|E] has been secured by the [elves|E] of [imladris|E]."
+ 
+ lotr_strengthen_capital_modifier: "Strengthened Capital"
+ lotr_strengthen_capital_modifier_desc: "This [county|E] has seen vast investment into its [capital|E] in a [great_project|E]."
+ 
+ lotr_strengthen_capital_character_modifier: "Capital Builder"
+ lotr_strengthen_capital_character_modifier_desc: "This character has completed a [great_project|E] to strengthen their capital."
+ 
+ lotr_strengthen_capital_architects_modifier: "Impeccable Architecture"
+ lotr_strengthen_capital_architects_modifier_desc: "The [capital|E] has been refurbished and strengthened with the use of advanced building techniques, granting stability and sturdiness to all its buildings, as well as its capability for a growing population."
+
+ lotr_strengthen_capital_engineers_modifier: "Ingenious Engineering"
+ lotr_strengthen_capital_engineers_modifier_desc: "The capital's infrastructure has been refurbished and strengthened with such engineering skill that any new buildings will greatly benefit from the work preceding them."
+
+ lotr_strengthen_capital_sculptors_modifier: "Красивые скульптуры"
+ lotr_strengthen_capital_sculptors_modifier_desc: "On every corner in the capital, stunning pieces of art in the form of chiseled statues have been carefully placed, entertaining visitors and townspeople alike."
+ 
+ ### Druadan Modifiers ###
+ druadan_watch_stone_modifier: "Druadan Watch-Stone"
+ druadan_watch_stone_modifier_desc: "There is a druadan watch-stone in this province, which keeps a silent vigil over its home even when its creator is gone."
+ 
+ druadan_watch_stone_creator_modifier: "Crafted a Watch-Stone"
+ druadan_watch_stone_creator_modifier_desc: "This character has crafted a watch-stone, earning them respect amongst the Druedain."
+
+ ### Route Modifiers ###
+
+ rhun_road_province_modifier: "Дорога Руна"
+ rhun_road_province_modifier_desc: "This province lies on the 'Rhûn Road', the major east-west trade route in northern Middle-earth."
+ rhun_road_income_character_modifier_1: "Rhûn Road Tolls (I)"
+ rhun_road_income_character_modifier_1_desc: "This character controls a small segment of the Rhûn Road, able to levy a pittance of tolls upon caravans and travelers."
+ rhun_road_income_character_modifier_2: "Rhûn Road Tolls (II)"
+ rhun_road_income_character_modifier_2_desc: "This character controls a middling segment of the Rhûn Road, able to levy a small amount of tolls upon caravans and travelers."
+ rhun_road_income_character_modifier_3: "Rhûn Road Tolls (III)"
+ rhun_road_income_character_modifier_3_desc: "This character controls about a third of the Rhûn Road, able to levy a decent amount of tolls upon caravans and travelers."
+ rhun_road_income_character_modifier_4: "Rhûn Road Tolls (IV)"
+ rhun_road_income_character_modifier_4_desc: "This character controls somewhat under half of the Rhûn Road, able to levy a solid amount of tolls upon caravans and travelers."
+ rhun_road_income_character_modifier_5: "Rhûn Road Tolls (V)"
+ rhun_road_income_character_modifier_5_desc: "This character controls roughly half of the Rhûn Road, able to levy a substantial amount of tolls upon caravans and travelers."
+ rhun_road_income_character_modifier_6: "Rhûn Road Tolls (VI)"
+ rhun_road_income_character_modifier_6_desc: "This character controls a majority of the Rhûn Road, able to levy a substantial amount of tolls upon caravans and travelers."
+ rhun_road_income_character_modifier_7: "Rhûn Road Tolls (VII)"
+ rhun_road_income_character_modifier_7_desc: "This character controls a large majority of the Rhûn Road, able to levy hefty amounts of tolls upon caravans and travelers."
+ rhun_road_income_character_modifier_8: "Rhûn Road Tolls (VIII)"
+ rhun_road_income_character_modifier_8_desc: "This character controls over three-fourths of the Rhûn Road, able to levy a great amount of tolls upon caravans and travelers."
+ rhun_road_income_character_modifier_9: "Rhûn Road Tolls (IX)"
+ rhun_road_income_character_modifier_9_desc: "This character controls almost the entirety of the Rhûn Road, able to levy lucrative tolls upon caravans and travelers."
+ rhun_road_income_character_modifier_10: "Rhûn Road Tolls (X)"
+ rhun_road_income_character_modifier_10_desc: "This character controls the entirety of the Rhûn Road, able to dictate whatever tolls upon caravans and travelers they wish."
+ royal_road_rebuilt_county_modifer: "With the Royal Road once again providing a secure passage for trade between the northern and southern realms, trade tarrifs now boost the income of this county."
+
  ### Orc Modifiers ###
- berserker_training_modifier:0 "Путь берсеркера"
- berserker_training_modifier_desc:0 "Этот персонаж тренируется, чтобы стать берсеркером."
+ berserker_training_modifier: "Путь берсерка"
+ berserker_training_modifier_desc: "Этот персонаж тренируется, чтобы стать берсерком."
 
- orc_traitor_modifier:0 "Орк-предатель"
- orc_traitor_modifier_desc:0 "Этот персонаж — предатель, который свернул с истинного орочьего пути."
+ orc_traitor_modifier: "Орк-предатель"
+ orc_traitor_modifier_desc: "Этот персонаж — предатель, который свернул с истинного орочьего пути."
 
- orc_challenge_retired_modifier:0 "Грязный трус"
- orc_challenge_retired_modifier_desc:0 "Этот персонаж — трус, который не явился на бой, который сам же и спровоцировал."
+ orc_challenge_retired_modifier: "Жалкий трус"
+ orc_challenge_retired_modifier_desc: "Этот персонаж — трус, который не явился на бой, который сам же и спровоцировал."
 
- orc_challenge_rejected_modifier:0 "Отклонил бой насмерть"
- orc_challenge_rejected_modifier_desc:0 "Этот персонаж отклонил вызов на смертельную схватку."
+ orc_challenge_rejected_modifier: "Отклонил бой насмерть"
+ orc_challenge_rejected_modifier_desc: "Этот персонаж отклонил вызов на смертельную схватку."
 
- orc_challenge_win_modifier:0 "Достойный лидер орков"
- orc_challenge_win_modifier_desc:0 "Этот персонаж одержал верх в схватке на смерть и утвердил собственное лидерство."
+ orc_challenge_win_modifier: "Consecrated Orc Leader"
+ orc_challenge_win_modifier_desc: "Этот персонаж одержал верх в схватке на смерть и утвердил собственное лидерство."
  
- orc_great_warchief_modifier:0 "Великий вождь"
- orc_great_warchief_modifier_desc:0 "Этот персонаж объединил орков под своими знамёнами с помощью силы и жестокости, послужив вестником новой эры доминирования орков."
+ orc_great_warchief_modifier: "Славный вождь"
+ orc_great_warchief_modifier_desc: "Этот персонаж объединил орков под своими знамёнами с помощью силы и жестокости, послужив вестником новой эры доминирования орков."
  
- orc_champion_bodyguard_modifier:0 "Орочий воин-телохранитель"
- orc_champion_bodyguard_modifier_desc:0 "Этот персонаж нанял на службу могучего орка-воителя."
+ orc_champion_bodyguard_modifier: "Орочий воин-телохранитель"
+ orc_champion_bodyguard_modifier_desc: "Этот персонаж нанял на службу могучего орка-воителя."
+ 
+ orcs_morgai_fly_master_modifier: "Моргайский муховод"
+ orcs_morgai_fly_master_modifier_desc: "Самопровозглашённый дрессировщик жутких и опасных Моргайских мух. В этом персонаже мухи организовали своё гнездо. На него неприятно смотреть, а сойтись с ним в бою – и вовсе страшно. Но жить ему осталось, вероятно, недолго..."
 
- orcs_morgai_fly_master_modifier:0 "Моргайский муховод"
- orcs_morgai_fly_master_modifier_desc:0 "Самопровозглашённый дрессировщик жутких и опасных Моргайских мух. В этом персонаже мухи организовали своё гнездо. На него неприятно смотреть, а сойтись с ним в бою – и вовсе страшно. Но жить ему осталось, вероятно, недолго..."
+ orcs_recruited_troll_modifier: "Troll-master"
+ orcs_recruited_troll_modifier_desc: "This character has recruited the wild [trolls|E], and his dreadful reputation precedes him."
  
- orcs_ghul_kin_modifier:0 "Любитель гулей"
- orcs_ghul_kin_modifier_desc:0 "Этот орк восхищается и вдохновляется отвратительными вредителями Мордора, известными как гули. Персонаж живёт с ними, спит среди них и идёт с ними в бой. Пусть другие орки его сторонятся и отталкивают, его это мало волнует, поскольку у него уже есть новая «семья»."
+ orcs_ghul_kin_modifier: "Любитель гулей"
+ orcs_ghul_kin_modifier_desc: "Этот [orc|E] восхищается и вдохновляется отвратительными вредителями Мордора, известными как гули. Персонаж живёт с ними, спит среди них и идёт с ними в бой. Пусть другие орки его сторонятся и отталкивают, его это мало волнует, поскольку у него уже есть новая «семья»."
  
+ shadow_of_gram_modifier: "Shadow of Gram"
+ shadow_of_gram_modifier_desc: "This character has established themselves as a seasoned warrior and raider, striking deep into the heart of Eriador."
+ 
+ orc_anarchy_county_modifier: "Power Vacuum"
+ orc_anarchy_county_modifier_desc: "Rival factions slaughter each other in the streets in a desperate bid for power. Without a clear leader, this county has descended into anarchy."
+ 
+ gram_resurgent_county_modifier: "Gram Resurgent"
+ gram_resurgent_county_modifier_desc: "Loyal overseers manage the slave-warrens of Gram with ruthless efficiency."
+ 
+ gram_loot_influx_province_modifier: "Loot Influx"
+ gram_loot_influx_province_modifier_desc: "Mount Gram is bolstered by a steady influx of looted treasure and slaves, straight from the [shire|E]."
+ 
+ rise_of_azog_modifier: "Возвышение Азога"
+ rise_of_azog_modifier_desc: "Владыка Мории только начал подъём к власти..."
+ 
+ foundations_of_stone_county_modifier: "Deepest Darkness"
+ foundations_of_stone_county_modifier_desc: "This county is plagued by nameless horrors. Any ruler that directly holds this county will periodically receive strange, stress-inducing events."
+
+ foundations_of_stone_character_modifier: "Dark-Dweller"
+ foundations_of_stone_character_modifier_desc: "This character lurks in the darkness at the roots of the world. They periodically receive strange, stress-inducing events."
+
+ nameless_thing_boon_stewardship: "Revelation of Wealth"
+ nameless_thing_boon_stewardship_desc: "An encounter with a nameless horror has imparted upon this character a mind-shattering revelation."
+
+ nameless_thing_boon_martial: "Revelation of Steel"
+ nameless_thing_boon_martial_desc: "An encounter with a nameless horror has imparted upon this character a mind-shattering revelation."
+
+ nameless_thing_boon_intrigue: "Revelation of Shadow"
+ nameless_thing_boon_intrigue_desc: "An encounter with a nameless horror has imparted upon this character a mind-shattering revelation."
+ 
+ nameless_thing_boon_diplomacy: "Revelation of Lies"
+ nameless_thing_boon_diplomacy_desc: "An encounter with a nameless horror has imparted upon this character a mind-shattering revelation."
+
+ nameless_thing_boon_learning: "Revelation of Truth"
+ nameless_thing_boon_learning_desc: "An encounter with a nameless horror has imparted upon this character a mind-shattering revelation."
+ 
+ nameless_thing_suspected_doppelganger_modifier: "Suspected Doppelgänger"
+ nameless_thing_suspected_doppelganger_modifier_desc: "This character may not be who they say they are..."
+ 
+ desolation_ravaged_lands_county_modifier: "Pillaged Land"
+ desolation_ravaged_lands_county_modifier_desc: "Every drop of wealth is being squeezed out of the local populace."
+ 
+ orc_adventurer_slave_influx: "Construction Fervor"
+ orc_adventurer_slave_influx_desc: "Bolstered by an influx of slaves and plundered resources, this character can rapidly build up their new realm."
+
+ orc_lust_for_adventure_modifier: "Страсть к приключениям"
+ orc_lust_for_adventure_modifier_desc: "This character yearns to adventure in distant lands."
+
+ orcs_settling_mablad_dum: "Поддержка колонизации"
+ orcs_settling_mablad_dum_desc: "Bolstered by a mysterious benefactor, this character has ample resources to devote to subterranean colonization."
+ 
+ yellow_mountain_goblin_uniter_modifier: "Spawn of the Deep"
+ yellow_mountain_goblin_uniter_modifier_desc: "This dynasty united the Yellow Mountains under goblin rule."
+ marketcher_goblin_opinion: "Мнение: [GetCultureByKey('marketcher_goblin').GetName]"
+ peltripper_goblin_opinion: "Мнение: [GetCultureByKey('peltripper_goblin').GetName]"
  ### Corsair Modifiers ###
- lotr_corsair_modifier:0 "Корсар"
- lotr_corsair_modifier_desc:0 "Всем известно, что этот персонаж не проявит жалости к тем, кого в море постигло несчастье."
- lotr_sea_aid_modifier:0 "Матросы-рекруты"
- lotr_sea_aid_modifier_desc:0 "Этот персонаж набрал несколько матросов-рекрутов после спасения их в море."
- lotr_sea_left_modifier:0 "Покинул моряков"
- lotr_sea_left_modifier_desc:0 "Всем суждено умереть, а море ничуть не хуже дыры в земле."
+ lotr_corsair_modifier: "Корсар"
+ lotr_corsair_modifier_desc: "Всем известно, что этот персонаж не проявит жалости к тем, кого в море постигло несчастье."
+ lotr_sea_aid_modifier: "Naval Recruits"
+ lotr_sea_aid_modifier_desc: "Этот персонаж набрал несколько матросов-рекрутов после спасения их в море."
+ lotr_sea_left_modifier: "Покинул моряков"
+ lotr_sea_left_modifier_desc: "Всем суждено умереть, а море ничуть не хуже дыры в земле."
  
  ### Umbar Modifiers ###
- political_violence:0 "Политические беспорядки"
- political_violence_desc:0 "В этой провинции происходят жестокие политические беспорядки"
+ political_violence: "Политические беспорядки"
+ political_violence_desc: "В этой провинции происходят жестокие политические беспорядки"
  
  ### Rohirrim Modifiers 
- lotr_tracked_orcs_modifier:0 "Выследил орков"
- lotr_tracked_orcs_modifier_desc:0 "Этот персонаж вместе со своим отрядом выяснил местоположение крупного лагеря орков. Король, получив информацию, быстро уничтожил его."
- lotr_rohan_orcslayer_modifier:0 "Убийца орков"
- lotr_rohan_orcslayer_modifier_desc:0 "Этот персонаж снискал честь и уважение для себя и своего отряда, уничтожив крупный орочий патруль в Королевских землях, что не осталось незамеченным..."
+ lotr_tracked_orcs_modifier: "Выследил орков"
+ lotr_tracked_orcs_modifier_desc: "Этот персонаж вместе со своим отрядом выяснил местоположение крупного лагеря орков. Король, получив информацию, быстро уничтожил его."
+ lotr_rohan_orcslayer_modifier: "Убийца орков"
+ lotr_rohan_orcslayer_modifier_desc: "Этот персонаж снискал честь и уважение для себя и своего отряда, уничтожив крупный орочий патруль в Королевских землях, что не осталось незамеченным..."
 
- rohirrim_settlement:0 "Поселения рохиррим"
- rohirrim_settlement_desc:0 "В этом регионе наблюдается приток поселенцев рохиррим, что приводит к росту населения и активному строительству. Местные, однако, не в восторге от этих пришельцев."
-
- meara_story_modifier:0 "Meara Rider"
- meara_story_modifier_desc:0 "This individual rides one of the Mearas, the kings of horses descended from Felaróf, the legendary mount of Eorl the Young"
+ rohirrim_settlement: "Rohirrim Settlements"
+ rohirrim_settlement_desc: "В этом регионе наблюдается приток поселенцев рохиррим, что приводит к росту населения и активному строительству. Местные, однако, не в восторге от этих пришельцев."
  
- bonded_with_meara_modifier:0 "Meara Friend"
- bonded_with_meara_modifier_desc:0 "This individual has bonded with their Meara mount, they now move and fight as one."
+ meara_story_modifier: "Meara Rider"
+ meara_story_modifier_desc: "This individual rides one of the Mearas, the kings of horses descended from Felaróf, the legendary mount of Eorl the Young"
  
- resurgent_eotheod:0 "Resurgent Éotheod"
- resurgent_eotheod_desc:0 "The Éotheod have recently begun to increase in numbers and are starting to rebuild and reorganize."
-  
- rider_of_the_mark:0 "Всадник Марки"
-  
- wisdom_of_brego:0 "Мудрость Брего"
-  
- blood_eorl_the_young:0 "Кровь Эорла Юного"
+ bonded_with_meara_modifier: "Meara Friend"
+ bonded_with_meara_modifier_desc: "This individual has bonded with their Meara mount, they now move and fight as one."
+ 
+ resurgent_eotheod: "Resurgent Éotheod"
+ resurgent_eotheod_desc: "The Éotheod have recently begun to increase in numbers and are starting to rebuild and reorganize."
+ 
+ rider_of_the_mark: "Rider of the Mark"
+ 
+ wisdom_of_brego: "Wisdom of Brego"
+ 
+ blood_eorl_the_young: "Blood of Eorl the Young"
 
+ second_marshal_offensive_5_modifier: "Detailed Offensive Preparations"
+ second_marshal_offensive_4_modifier: "$second_marshal_offensive_5_modifier$"
+ second_marshal_offensive_3_modifier: "$second_marshal_offensive_5_modifier$"
+ second_marshal_offensive_2_modifier: "$second_marshal_offensive_5_modifier$"
+ second_marshal_offensive_1_modifier: "$second_marshal_offensive_5_modifier$"
+
+ third_marshal_offensive_5_modifier: "Offensive Preparations"
+ third_marshal_offensive_4_modifier: "$third_marshal_offensive_5_modifier$"
+ third_marshal_offensive_3_modifier: "$third_marshal_offensive_5_modifier$"
+ third_marshal_offensive_2_modifier: "$third_marshal_offensive_5_modifier$"
+ third_marshal_offensive_1_modifier: "$third_marshal_offensive_5_modifier$"
+
+ second_marshal_defensive_5_modifier: "Detailed Defensive Measures"
+ second_marshal_defensive_4_modifier: "$second_marshal_defensive_5_modifier$"
+ second_marshal_defensive_3_modifier: "$second_marshal_defensive_5_modifier$"
+ second_marshal_defensive_2_modifier: "$second_marshal_defensive_5_modifier$"
+ second_marshal_defensive_1_modifier: "$second_marshal_defensive_5_modifier$"
+
+ third_marshal_defensive_5_modifier: "Defensive Measures"
+ third_marshal_defensive_4_modifier: "$third_marshal_defensive_5_modifier$"
+ third_marshal_defensive_3_modifier: "$third_marshal_defensive_5_modifier$"
+ third_marshal_defensive_2_modifier: "$third_marshal_defensive_5_modifier$"
+ third_marshal_defensive_1_modifier: "$third_marshal_defensive_5_modifier$"
+ 
  # Haradrim Modifiers
- jelut_unifier_modifier:0 "Собиратель Джелут"
- jelut_unifier_modifier_desc:0 "This character has united the disparate Jelut tribes under their Kingdom."
-  
+ jelut_unifier_modifier: "Jelut Unifier"
+ jelut_unifier_modifier_desc: "This character has united the disparate Jelut tribes under their Kingdom."
+ arysori_dynasty_modifier: "Caravan Kings"
+ arysori_dynasty_modifier_desc: "This clan solidified the Kingdom of Arysor, which has become a flourishing beacon of [trans_haradric_trade|E] that features many wonders from the farthest corners of [middleearth|E]."
+ lurmsakun_dynasty_modifier: "Leaders of Lûrmsakûn"
+ lurmsakun_dynasty_modifier_desc: "This clan restored glory of the Lûrmsakûn, which has become a great realm of [haradrim|E] in the east of [nearharad|E]."
+ siaken_dynasty_modifier: "Kingly Recognition"
+ siaken_dynasty_modifier_desc: "This clan has elevated the Siaken, now recognized as equals by the other kings of [nearharad|E]."
+ lord_of_the_dunes_modifier: "Lord of the Dunes"
+ lord_of_the_dunes_modifier_desc: "This character has united the sand men of the Dune Sea under one banner"
+ lushek_pust_dynasty_modifier: "Descendants of Eastern Pûst"
+ lushek_pust_dynasty_modifier_desc: "This clan restored ancient Pûst kingdom and is descended from the eastern remnants of old Pûst\n\nUnder their rule people of Abrakhan began to settle and delve mines in the eastern mountains"
+ darsalai_dynasty_modifier: "Descendants of Western Pûst"
+ darsalai_dynasty_modifier_desc: "This clan restored ancient Pûst kingdom is descended from the western remnants of old Pûst\n\nUnder their rule people of Abrakhan became more open to others and settled deserts of Darsalan"
+ zaja_sahr_county_modifier: "Water from the Zaja Sahr"
+ zaja_sahr_county_modifier_desc: "Great amounts of water come from the Great Noria, supporting growing population"
+ orjalun_county_modifier: "Fortified Pass of Orjalun"
+ orjalun_county_modifier_desc: "Defences of Orjalun are fortified with new walls and soldiers"
  ### Druedain Modifiers ###
- honnin_resettlements:0 "Создание хоннинских сообществ"
- honnin_resettlements_desc:0 "Сообщества хоннинов организовываются на этой территории как часть программы повторного заселения их древних земель"
+ honnin_resettlements: "Establishing Honnin Communities"
+ honnin_resettlements_desc: "Сообщества хоннинов организовываются на этой территории как часть программы повторного заселения их древних земель"
  
  ### Bellakar Modifiers ###
- northernfocus:0 "Внимание на север"
- northernfocus_desc:0 "Понимая, что настоящие сражения ждут на севере, этот персонаж поручил уделить особое внимание флоту и способствовать экспансии в северном направлении"
- southernfocus:0 "Защита Родины"
- southernfocus_desc:0 "Осознавая, что в первую очередь необходимо выступить на защиту Родины, этот персонаж отдал приказ подготовить силы к вторжению извне."
-  
-   ### Cult of Saints Modifiers ### 
- patron_saint_prophet_modifier: "Посвящается Изиндубету Пророку" #Машинный перевод 25.06.2023
- patron_saint_prophet_modifier_desc: "Этот персонаж посвящает свое поклонение Изиндубету Пророку. Его обычно считают основателем Батан ан-Изинди, и он получал видения от Единого." #Машинный перевод 25.06.2023
- patron_saint_militant_modifier: "Посвящается святому Тамарзиру Воинствующему" #Машинный перевод 25.06.2023
- patron_saint_militant_modifier_desc: "Этот персонаж посвящает свое поклонение Святому Тамарзиру Воинствующему, великому Святому Мечу, который защитил веру от язычников в трудную минуту." #Машинный перевод 25.06.2023
- patron_saint_wise_modifier: "Посвящается Святому Эрухору Мудрому" #Машинный перевод 25.06.2023
- patron_saint_wise_modifier_desc: "Этот персонаж посвящает свое поклонение Святому Эрухору Мудрому, одному из величайших ученых и политиков Фелайи. Его религиозное учение укрепило уникальную индивидуальность и независимость Фелаи от Беллакара." #Машинный перевод 25.06.2023
- patron_saint_pilgrim_modifier: "Посвящается святому Бредабану, покровителю паломников." #Машинный перевод 25.06.2023
- patron_saint_pilgrim_modifier_desc: "Этот персонаж посвящает свое поклонение святому Бродабану, покровителю паломников, святому человеку, который путешествовал по миру, чтобы увидеть красоту, созданную [valargods|E], распространяя веру посредством паломничества." #Машинный перевод 25.06.2023
- patron_saint_anointed_modifier: "Посвящается святому Бавабатору Помазаннику." #Машинный перевод 25.06.2023
- patron_saint_anointed_modifier_desc: "Этот персонаж посвящает свое поклонение Святому Бавабатору II Помазаннику, Первому Лорду Фелаи, который был настолько набожным и добродетельным, что его следует помнить как пример для всех будущих правителей Фелаи." #Машинный перевод 25.06.2023
- patron_saint_chaste_modifier: "Посвящается Святой Бахгаллее Целомудренной" #Машинный перевод 25.06.2023
- patron_saint_chaste_modifier_desc: "Этот персонаж посвящает свое поклонение святой Балгалейе Целомудренной, благочестивой и добродетельной монахине, посвятившей свою жизнь раздаче милостыни бедным." #Машинный перевод 25.06.2023
- patron_saint_reformer: "Посвящается Святому Бору Реформатору" #Машинный перевод 25.06.2023
- patron_saint_reformer_desc: "Этот персонаж посвящает свое поклонение Святому Бору Реформатору, новейшему Святому. Бор был амбициозным правителем, который преобразовал Теджин и показал своему народу истинную веру." #Машинный перевод 25.06.2023
-  
- ### Magic Modifiers ###
- morgul_corruption_modifier:0 "Моргульская порча"
- morgul_corruption_modifier_desc:0 "Это место было осквернено грязными ритуалами [nazgulcharacter|E]."
+ city_of_cats_modifier: "City of Cats"
+ city_of_cats_modifier_desc: "Esmer is known as the 'City of Cats' among the people of [bellakar|E]. Anywhere from the lower city docks to the courtyards of the $building_type_wonder_ishtra_shrine$, roaming felines can be found. They are quite popular with the people of the city, who readily feed them, and it is often joked that they are the true rulers of the city.\n\nUnlocks a [decision|E] to #V $decision_lotr_adopt_cat$#!"
+
+ ### Preparing the Fleets ###
+ lotr_preparing_the_fleets_modifier: "Preparing the Fleets"
+ lotr_preparing_the_fleets_modifier_desc: "This character is preparing great fleets with which to invade Gondor."
+
+ lotr_extensive_preparations_modifier: "Extensive Preparations"
+ lotr_extensive_preparations_modifier_desc: "This character is conducting even more extensive preparations for the invasion of Gondor."
+
+ lotr_fleets_long_prepared_harwan_modifier: "Host Long Prepared"
+ lotr_fleets_long_prepared_harwan_modifier_desc: "This character has long prepared a host with which to invade Gondor."
  
- fading_morgul_corruption_modifier:0 "Слабеющая Моргульская порча"
- fading_morgul_corruption_modifier_desc:0 "Хотя эти земли удалось очистить от сил тьмы, в них остаются следы их былого правления. Люди здесь не живут."
+ lotr_fleets_long_prepared_umbar_modifier: "Fleets Long Prepared"
+ lotr_fleets_long_prepared_umbar_modifier_desc: "This character has long prepared fleets with which to invade Gondor."
 
+ lotr_fleets_long_prepared_harwan_ai_modifier: "Host Long Prepared"
+ lotr_fleets_long_prepared_harwan_ai_modifier_desc: "This character has long prepared a host with which to invade Gondor."
+ 
+ lotr_fleets_long_prepared_umbar_ai_modifier: "Fleets Long Prepared"
+ lotr_fleets_long_prepared_umbar_ai_modifier_desc: "This character has long prepared fleets with which to invade Gondor."
+ 
+ ### Bellakar Modifiers ###
+ northernfocus: "Northern Focus"
+ northernfocus_desc: "Понимая, что настоящие сражения ждут на севере, этот персонаж поручил уделить особое внимание флоту и способствовать экспансии в северном направлении"
+ southernfocus: "Defense of the Homeland"
+ southernfocus_desc: "Осознавая, что в первую очередь необходимо выступить на защиту Родины, этот персонаж отдал приказ подготовить силы к вторжению извне."
+ 
+  ### Cult of Saints Modifiers ###
+ patron_saint_prophet_modifier: "Dedicated to Izindubêth the Prophet"
+ patron_saint_prophet_modifier_desc: "This character dedicates their worship to Izindubêth the Prophet. He is generally regarded as the founder of the [Glossary('Batân an-Izindi','batan_an_izindi_gloss')] and he received visions from the One."
+ patron_saint_militant_modifier: "Dedicated to Saint Tamarzîr the Militant"
+ patron_saint_militant_modifier_desc: "This character dedicates their worship to Saint Tamarzîr the Militant, a great Sword-Saint who defended the faith from heathens in a time of need."
+ patron_saint_wise_modifier: "Dedicated to Saint Erukhôr the Wise"
+ patron_saint_wise_modifier_desc: "This character dedicates their worship to Saint Erukhôr the Wise, one of the greatest scholars and politicians of Felaya. His religious teaching cemented Felaya's unique identity and independence from Bellakar."
+ patron_saint_pilgrim_modifier: "Dedicated to Saint Broedaban the Patron of Pilgrims"
+ patron_saint_pilgrim_modifier_desc: "This character dedicates their worship to Saint Broedaban the Patron of Pilgrims, a holy man who travelled the world to view the beauty the [valargods|E] had created, spreading the faith through pilgrimage."
+ patron_saint_anointed_modifier: "Dedicated to Saint Bavabathor the Anointed"
+ patron_saint_anointed_modifier_desc: "This character dedicates their worship to Saint Bavabathor II the Anointed, a First Lord of Felaya who was so pious and virtuous that he must be remembered as an example for all future rulers of Felaya."
+ patron_saint_chaste_modifier: "Dedicated to Saint Bahlgahleya the Chaste"
+ patron_saint_chaste_modifier_desc: "This character dedicates their worship to Saint Bahlgahleya the Chaste, a pious and virtuous nun who dedicated her life to bringing alms to the poor."
+ patron_saint_reformer: "Dedicated to Saint Bôr the Reformer"
+ patron_saint_reformer_desc: "This character dedicates their worship to Saint Bôr the Reformer, the newest Saint. Bôr was an ambitious ruler who reformed the Tedjin and showed his people the true faith."
+ 
+ ### Magic Modifiers ###
+ morgul_corruption_modifier: "Morgul Corruption"
+ morgul_corruption_modifier_desc: "Это место было осквернено грязными ритуалами [nazgulcharacter|E]."
+ 
+ fading_morgul_corruption_modifier: "Fading Morgul Corruption"
+ fading_morgul_corruption_modifier_desc: "Хотя эти земли удалось очистить от сил тьмы, в них остаются следы их былого правления. Люди здесь не живут."
+ 
  ### Dale Modifiers ###
- thriving_dwarf_trade:0 "Процветающая торговля с гномами"
- thriving_dwarf_trade_desc:0 "Местный народ тесно связан со своими соседями-гномами, как экономически, так и политически. Эта связь привела к экономическому росту и притоку населения."
- minor_dwarf_trade:0 "Умеренная торговля с гномами"
- minor_dwarf_trade_desc:0 "Местные жители заключает небольшие торговые сделки с гномами, но в остальном стараются держаться от них подальше. Экономический рост носит ограниченный характер."
- collapsing_dwarf_trade:0 "Сниженная торговля с гномами"
- collapsing_dwarf_trade_desc:0 "Исторически местные жители вели активную торговлю с гномами, но по какой-то причине в последнее время её уровень упал, а местами и вовсе полностью сошёл на нет, от чего местная экономика пришла в упадок"
+ thriving_dwarf_trade: "Thriving Dwarf Trade"
+ thriving_dwarf_trade_desc: "Местный народ тесно связан со своими соседями-гномами, как экономически, так и политически. Эта связь привела к экономическому росту и притоку населения."
+ minor_dwarf_trade: "Minor Dwarf Trade"
+ minor_dwarf_trade_desc: "Местные жители заключает небольшие торговые сделки с гномами, но в остальном стараются держаться от них подальше. Экономический рост носит ограниченный характер."
+ collapsing_dwarf_trade: "Collapsing Dwarf Trade"
+ collapsing_dwarf_trade_desc: "Исторически местные жители вели активную торговлю с гномами, но по какой-то причине в последнее время её уровень упал, а местами и вовсе полностью сошёл на нет, отчего местная экономика пришла в упадок"
  # add 'lagging' trade, 'restored' trade, and an intermediate trade at a later date, and make contingent on the actual dwarves nearby
-
+ 
  # Abrakhan Modifiers
- decision_ballakaze_auxiliaries_troops:0 "Bellakaze Auxiliary Troops"
+ decision_ballakaze_auxiliaries_troops: "Bellakaze Auxiliary Troops"
  
  ### Other Event Modifiers ###
  
- reconverted_tedjin_modifier:0 "Возвращенный теджин"
- reconverted_tedjin_modifier_desc:0 "Возвращенный теджин" 
- reconverted_tedjin_liege_modifier:0 "Возвращенный сюзерен теджин"
- reconverted_tedjin_liege_modifier_desc:0 "Возвращенный сюзерен теджин"  
- tedjin_moderate_modifier:0 "Умеренные теджин"
- tedjin_moderate_modifier_desc:0 "Умеренные теджин"
- tedjin_reformer_modifier:0 "Реформатор теджин"
- tedjin_reformer_modifier_desc:0 "Реформатор теджин"
- IS_SICK_REASON:0 "Переживает тяжелое заболевание!"
-  
-  #Khand 
- khand_heir_0_successes: "Совершенно непригодный для правления" #Машинный перевод 25.06.2023
- khand_heir_0_successes_desc: "Лорды клана Варяг широко считают этого персонажа совершенно непригодным для управления ими." #Машинный перевод 25.06.2023
- khand_heir_1_successes: "Непригодный для правления" #Машинный перевод 25.06.2023
- khand_heir_1_successes_desc: "Лорды клана Варяг считают этого персонажа неподходящим для управления ими." #Машинный перевод 25.06.2023
- khand_heir_2_successes: "Не хватает потенциала" #Машинный перевод 25.06.2023
- khand_heir_2_successes_desc: "Лорды клана Варяг считают, что этому персонажу не хватает потенциала в качестве будущего правителя." #Машинный перевод 25.06.2023
- khand_heir_3_successes: "Лидерский потенциал" #Машинный перевод 25.06.2023
- khand_heir_3_successes_desc: "Лорды клана Варяг считают, что этот персонаж демонстрирует некоторый потенциал в качестве будущего правителя." #Машинный перевод 25.06.2023
- khand_heir_4_successes: "Соответствовать правилу" #Машинный перевод 25.06.2023
- khand_heir_4_successes_desc: "Лорды клана Варяг считают этого персонажа подходящим для своего будущего правителя." #Машинный перевод 25.06.2023
- khand_heir_5_successes: "Естественный преемник" #Машинный перевод 25.06.2023
- khand_heir_5_successes_desc: "Лорды клана Варяг широко считают этого персонажа естественным и бесплатным будущим правителем." #Машинный перевод 25.06.2023
-  
-  ### Ring of Men event chain modifiers 
-  
- peasants_spooked_by_nazgul_modifier: "Крестьяне боятся Назгулов" #Машинный перевод 25.06.2023
- peasants_spooked_by_nazgul_modifier_desc: "Ваши крестьяне не раз сталкивались с грозными черными всадниками и неохотно покидают свои дома после наступления темноты." #Машинный перевод 25.06.2023
-  
- precious_obsession_modifier: "Драгоценный потерянный" #Машинный перевод 25.06.2023
- precious_obsession_modifier_desc: "Драгоценное навсегда потеряно для вас, все, что вы можете сделать, это попытаться жить с этой зияющей раной внутри вас." #Машинный перевод 25.06.2023
-  
-  ### Hold court modifiers 
- hold_court_physician_attending_vassal_modifier: "Врач, посещающий вассала" #Машинный перевод 25.06.2023
- hold_court_physician_attending_vassal_modifier_desc: "Этот персонаж в настоящее время лечит неизлечимо больного пациента и имеет ограниченное время для выполнения других обязанностей." #Машинный перевод 25.06.2023
-  
- hold_court_physician_teaching_modifier: "Преподавание врача" #Машинный перевод 25.06.2023
- hold_court_physician_teaching_modifier_desc: "Этот персонаж в настоящее время обучает коллегу-человека тому, что он может, о способах эльфийского исцеления, и у него ограниченное время, чтобы заняться другими обязанностями." #Машинный перевод 25.06.2023
-  
-### Filler event modifiers 
-  
-# saved_great_elk_filler_modifier: "Большой лось спасен" #Машинный перевод 25.06.2023
-# saved_great_elk_filler_modifier_desc: "С помощью волшебника, известного как Радагаст, вам удалось вылечить одного из заболевших Великих Лосей." #Машинный перевод 25.06.2023
-  
-# let_elk_die_filler_modifier: "Прохождение большого лося" #Машинный перевод 25.06.2023
-# let_elk_die_filler_modifier_desc: "Из-за вашей невнимательности одно из священных животных вашего народа было убито." #Машинный перевод 25.06.2023
-  
-# let_forest_burn_filler_modifier: "Пылающий лес" #Машинный перевод 25.06.2023
-# let_forest_burn_filler_modifier_desc: "Орки сжигают леса в вашем королевстве, пока вы ничего не делаете." #Машинный перевод 25.06.2023
-  
-# took_account_of_actions: "Взял на себя ответственность" #Машинный перевод 25.06.2023
-# took_account_of_actions_desc: "Вы решили в будущем поступать лучше в отношении решений, рискующих жизнями эльфов." #Машинный перевод 25.06.2023
-  
-# stifled_trade_filler_modifier: "Торговый спад" #Машинный перевод 25.06.2023
-# stifled_trade_filler_modifier_desc: "Из-за не отогнанных с дорог зверей торговля замедлилась." #Машинный перевод 25.06.2023
-  
-# helped_the_soldiers_modifier: "Солдатская поддержка" #Машинный перевод 25.06.2023
-# helped_the_soldiers_modifier_desc: "Вы использовали золото, полученное от дорогого друга, для поддержки своих солдат." #Машинный перевод 25.06.2023
-  
-### Umbar modifiers 
- castamiri_claim_failed: "Не удалось нажать Castamiri Claim" #Машинный перевод 25.06.2023
- castamiri_claim_failed_desc:0 "This character attempted to reclaim [gondor|E] as a descendant of Castamir, but failed."
- dynasty_castamiri_claim_failed:0 "Recently failed to Press the Casamiri Claim"
- dynasty_castamiri_claim_failed_desc:0 "The descendants of Castamir recently attempted to claim [gondor|E], but failed"
-  
-### Travel 
-  
- halls_travel_danger: "[GetTerrain( 'halls' ).GetName] [travel_danger|E]" #Машинный перевод 25.06.2023
- red_desert_travel_danger: "[GetTerrain( 'red_desert' ).GetName] [travel_danger|E]" #Машинный перевод 25.06.2023
- dune_sea_travel_danger: "[GetTerrain( 'dune_sea' ).GetName] [travel_danger|E]" #Машинный перевод 25.06.2023
- saltflats_travel_danger: "[GetTerrain( 'saltflats' ).GetName] [travel_danger|E]" #Машинный перевод 25.06.2023
- volcanic_plains_travel_danger: "[GetTerrain( 'volcanic_plains' ).GetName] [travel_danger|E]" #Машинный перевод 25.06.2023
- deep_forest_travel_danger: "[GetTerrain( 'deep_forest' ).GetName] [travel_danger|E]" #Машинный перевод 25.06.2023
- mallorn_forest_travel_danger: "[GetTerrain( 'mallorn_forest' ).GetName] [travel_danger|E]" #Машинный перевод 25.06.2023
+ reconverted_tedjin_modifier: "Reconverted Tedjin"
+ reconverted_tedjin_modifier_desc: "Reconverted Tedjin" 
+ reconverted_tedjin_liege_modifier: "Reconverted Tedjin Liege"
+ reconverted_tedjin_liege_modifier_desc: "Reconverted Tedjin Liege"  
+ tedjin_moderate_modifier: "Tedjin Moderate"
+ tedjin_moderate_modifier_desc: "Tedjin Moderate"
+ tedjin_reformer_modifier: "Tedjin Reformer"
+ tedjin_reformer_modifier_desc: "Tedjin Reformer"
+ IS_SICK_REASON: "Переживает тяжелое заболевание!"
+ tedjin_united_modifier: "A United People"
+ tedjin_united_modifier_desc: "The Tedjin have united behind this character, and will continue to support his prosperous reign."
+
+ #Khand
+ khand_heir_0_successes: "Totally Unfit to Rule"
+ khand_heir_0_successes_desc: "This character is widely regarded by the Variag clan lords to be totally unfit to rule them."
+ khand_heir_1_successes: "Unfit to Rule"
+ khand_heir_1_successes_desc: "This character is regarded by the Variag clan lords to be unfit to rule them."
+ khand_heir_2_successes: "Lacks Potential"
+ khand_heir_2_successes_desc: "This character is believed by the Variag clan lords to be lacking potential as a future ruler."
+ khand_heir_3_successes: "Leadership Potential"
+ khand_heir_3_successes_desc: "This character is believed by the Variag clan lords to show some potential as a future ruler."
+ khand_heir_4_successes: "Fit to Rule"
+ khand_heir_4_successes_desc: "This character is regarded by the Variag clan lords to be fit to be their future ruler."
+ khand_heir_5_successes: "A Natural Successor"
+ khand_heir_5_successes_desc: "This character is widely regarded by the Variag clan lords to be a natural and unconstested future ruler."
+
+ lotr_ovatha_VIII_uniting_khand: "Uniting Lower Khand"
+ lotr_ovatha_VIII_uniting_khand_desc: "This character has decided to devote his entire life towards uniting Khand, in an effort to stem the easterling hordes"
+ 
+ ### Ring of Men event chain modifiers
+ 
+ peasants_spooked_by_nazgul_modifier: "Peasants scared of Nazgûl"
+ peasants_spooked_by_nazgul_modifier_desc: "Your peasants have had many encounters with a menacing black riders and are reluctant to leave their homes after dark."
+ 
+ precious_obsession_modifier: "Precious Lost"
+ precious_obsession_modifier_desc: "The Precious is forever lost to you, all you can do is try to live on with this gaping wound inside of you."
+ 
+ ### Hold court modifiers
+ hold_court_physician_attending_vassal_modifier: "Physician attending vassal"
+ hold_court_physician_attending_vassal_modifier_desc: "This character is currently attending a terminally ill patient and has limited time to tend to other duties"
+ 
+ hold_court_physician_teaching_modifier: "Physician teaching"
+ hold_court_physician_teaching_modifier_desc: "This character is currently teaching a human colleague what he can of the ways of Elven healing and has limited time to tend to other duties"
+
+### Filler event modifiers
+
+# saved_great_elk_filler_modifier: "Great Elk Saved"
+# saved_great_elk_filler_modifier_desc: "With the help of the wizard known as Radagast, you managed to heal one of the Great Elks that fell ill."
+
+# let_elk_die_filler_modifier: "Passing of a Great Elk"
+# let_elk_die_filler_modifier_desc: "Due to your carelessness, one of the sacred animals to your people has been slain."
+
+# let_forest_burn_filler_modifier: "The Forest Aflame"
+# let_forest_burn_filler_modifier_desc: "Orcs have been burning the forests in in your kingdom while you do nothing."
+
+# took_account_of_actions: "Took Responsibility"
+# took_account_of_actions_desc: "You have resolved to do better in the future regarding decisions risking the lives of elves."
+
+# stifled_trade_filler_modifier: "Trade Downturn"
+# stifled_trade_filler_modifier_desc: "Due to beasts that were not driven away from the roads, trade has slowed down."
+
+# helped_the_soldiers_modifier: "Soldier Support"
+# helped_the_soldiers_modifier_desc: "You used gold that you gained from a dear friend to support your soldiers."
+
+### Umbar modifiers
+ castamiri_claim_failed: "False Heir of Castamir"
+ castamiri_claim_failed_desc: "This character attempted to reclaim [gondor|E] as a descendant of Castamir, but failed."
+ dynasty_castamiri_claim_failed: "Recently failed to Press the Casamiri Claim"
+ dynasty_castamiri_claim_failed_desc: "The descendants of Castamir recently attempted to claim [gondor|E], but failed"
+ lotr_converting_umbar_modifier: "Adûnaic Revival"
+ lotr_converting_umbar_modifier_desc: "You have enacted aggressive policies to spread your new [adunaic|E] creed to Umbar\n\nCounty Faith Conversion speed is increased by #P 100% #!"
+ COURT_CHAPLAIN_CONVERSION_UMBAR_CONVERSION_BUFF_MODIFIER: "Adûnaic Revival"
+ ardinak_cursed_isle_modifier: "Cursed Isle of Ardinâk"
+ ardinak_cursed_isle_modifier_desc: "Ardinâk, once a mighty [numenorean|E] haven, has been deserted for centuries. A mysterious plague had depopulated the isle, leaving it so cursed that none have dared to reclaim it. Until now..."
 
 ### Wastelands modifiers
+ fostered_hunt_clubs: "Wolf-hunting Fostered"
+ fostered_hunt_clubs_desc: "Wolf-hunting was fostered in this province."
+ uncontrolled_hunting: "Uncontrolled Wolf-hunting"
+ uncontrolled_hunting_desc: "Wolf-hunting went out of control in this province during the settlement of this province."
+ ruled_by_bandits_modifier: "Ruled by Bandits"
+ ruled_by_bandits_modifier_desc: "This province is controlled by bandits."
+ local_hero_gone: "Local Hero Gone"
+ local_hero_gone_desc: "A local hero has gone and left this province."
+ settlers_tempted: "Artifact Temptation"
+ settlers_tempted_desc: "Settlers are tempted by ancient noldo artifacts in the region"
+ reclaiming_the_dead_modifier: "Reclaiming the Dead"
+ reclaiming_the_dead_modifier_desc: "You have reclaimed the remainins of dead settlers and returned their valuables to their kin"
+ good_mushrooms_modifier: "Growing Mushrooms"
+ good_mushrooms_modifier_desc: "You controlled the toxic particles coming out from the growing fungus."
+ bad_mushrooms_modifier: "Toxic Mushrooms"
+ bad_mushrooms_modifier_desc: "Toxic mushrooms grow in this province."
+ pirate_adventurer_modifier: "Corsair Adventurer"
+ pirate_adventurer_modifier_desc: "Этот персонаж покинул свой дом с армией грабителей и авантюристов и хочет создать собственную корсарскую вольницу."
+ sacked_by_pirates_modifier: "Sacked by Pirates"
+ sacked_by_pirates_modifier_desc: "This county has recently been plundered by pirates, leaving its stores depleted and disrupting trade."
+ pirate_adventurer_event_troops: "Corsair Adventurers"
+ PIRATE_ARMY_NEUTRAL_NAME: "Corsair Crew"
+
+### Ettenmoors
+ trolls_from_the_ettenmoors_modifier: "Trolls from the Ettenmoors!"
+ trolls_from_the_ettenmoors_modifier_desc: "This province has been raided by [trolls|E] from the Ettenmoors!"
+ safe_rhudaur: "Safe Rhudaur"
+ safe_rhudaur_desc: "You have driven away menacing foes in Rhudaur and the province is safer now"
+
+ long_winter_aftermath: "Long Winter Aftermath"
+ long_winter_aftermath_desc: "This province suffers from the aftermath of a severe winter"
+
 # Aragorn gets this modifier if he defeats Sauron
- easy_arnor_settle:0 "Repopulation of the Dúnedain"
- easy_arnor_settle_desc:0 "Due to [sauroncharacter|E] being defeated, the Dúnedain have started to increase in numbers."
+ easy_arnor_settle: "Repopulation of the Dúnedain"
+ easy_arnor_settle_desc: "Due to [sauroncharacter|E] being defeated, the Dúnedain have started to increase in numbers."
 
 # Modifier gets applied to wilderness counties if settler has above ^^^ modifier
- arnor_settler_influx:0 "Influx of settlers"
- arnor_settler_influx_desc:0 "Due to an increase in the population, this realm is finding it easier to [colonise|E] [wilderness|E] counties"
+ arnor_settler_influx: "Influx of Settlers"
+ arnor_settler_influx_desc: "Due to an increase in the population, this realm is finding it easier to [colonise|E] [wilderness|E] counties"
+
+ banned_bear_fighting: "Banned Bear Fighting"
+ banned_bear_fighting_desc: "The people of this province are angered by the recent ban on bear fighting dens."
+
+ permitted_bear_fighting: "Permitted Bear Fighting"
+ permitted_bear_fighting_desc: "The people of this province are pleased by the legalization of bear fighting dens."
+
+ fostered_wolf_hunting: "Wolf-hunter Fosterer"
+ fostered_wolf_hunting_desc: "You foster hunts on wolves."
  
+ ## Dwarven modifiers
+ recently_shaved: "Recently Shaved"
+ recently_shaved_desc: "This character has been shaved so recently that the skin on their cheeks is still visible. The shame of it!"
+
+ shaved_dwarf_father_modifier: "Shaved Dwarf Father"
+ shaved_dwarf_father_modifier_desc: "This character shaved a [dwarffather|E], earning them enmity from all Dwarves"
+
+ shaved_dwarf_father_reflection_modifier: "Shaved Dwarf Father's Reflection"
+ shaved_dwarf_father_reflection_modifier_desc: "This character shaved a [dwarffather|E]'s Reflection, earning them disdain from all Dwarves"
+ 
+ reflection_of_durin: "Reflection of Durin"
+ reflection_of_durin_desc: "This character seems to emulate their [dwarffather|E] [durin|E], father of the [longbeards|E]."
+
+ reflection_of_uri: "Reflection of Úri"
+ reflection_of_uri_desc: "This character seems to emulate their [dwarffather|E] [uri|E], father of the [firebeards|E]."
+
+ reflection_of_dwalin: "Reflection of Dwálin"
+ reflection_of_dwalin_desc: "This character seems to emulate their [dwarffather|E] [dwalin|E], father of the [broadbeams|E]."
+
+ reflection_of_sindri: "Reflection of Sindri"
+ reflection_of_sindri_desc: "This character seems to emulate their [dwarffather|E] [sindri|E], father of the [ironfists|E]."
+
+ reflection_of_thulin: "Reflection of Thúlin"
+ reflection_of_thulin_desc: "This character seems to emulate their [dwarffather|E] [thulin|E], father of the [stiffbeards|E]."
+
+ reflection_of_thrar: "Reflection of Thrár"
+ reflection_of_thrar_desc: "This character seems to emulate their [dwarffather|E] [thrar|E], father of the [blacklocks|E]."
+
+ reflection_of_bavor: "Reflection of Bavór"
+ reflection_of_bavor_desc: "This character seems to emulate their [dwarffather|E] [bavor|E], father of the [stonefoots|E]."
+
+ change_dorfdad_name: "[new_dorfdad.GetNameNoTooltip] will change first name to [new_dorfdad.GetFirstNameNoTooltip]"
+ change_dorfdad_modifier: "[new_dorfdad.GetNameNoTooltip] has lost Reflection of [new_dorfdad.GetFirstNameNoTooltip]"
+ durin_modifier: "Has lost [GetModifier('reflection_of_durin').GetNameWithTooltip]"
+ uri_modifier: "Has lost [GetModifier('reflection_of_uri').GetNameWithTooltip]"
+ dwalin_modifier: "Has lost [GetModifier('reflection_of_dwalin').GetNameWithTooltip]"
+ sindri_modifier: "Has lost [GetModifier('reflection_of_sindri').GetNameWithTooltip]"
+ thulin_modifier: "Has lost [GetModifier('reflection_of_thulin').GetNameWithTooltip]"
+ thrar_modifier: "Has lost [GetModifier('reflection_of_thrar').GetNameWithTooltip]"
+ bavor_modifier: "Has lost [GetModifier('reflection_of_bavor').GetNameWithTooltip]"
+ inviting_dwarves_modifier: "Extended Invitation"
+ pilgrim_of_mount_dolmed: "Pilgrim of Mount Dolmed"
+ pilgrim_of_mount_dolmed_desc: "This character has paid their respects to the Greybeards, master Stone-Singers of the Zelemabkân monastery atop Mount Dolmed."
+ drenchbeard: "Drenchbeard"
+ drenchbeard_desc: "Uncommonly fond of water, this [dwarf|E] finds peace and vitality where most kin find discomfort."
+
+ thorins_tomb_modifier: "Усыпальница Торина"
+ thorins_tomb_modifier_desc: "Thorin Oakenshield rests embalmed on stone, clutching the [arkenstone|E] and the sword Orcrist."
+ 
+ plundered_thorins_tomb_orcrist_modifier: "Thorin's Tomb Plundered - Orcrist Missing"
+ plundered_thorins_tomb_orcrist_modifier_desc: "Thorin's tomb has been plundered and the sword Orcrist is missing. The Dwarves of Erebor will not rest until the artifact is recovered."
+ 
+ plundered_thorins_tomb_arkenstone_modifier: "Thorin's Tomb Plundered - Arkenstone Missing"
+ plundered_thorins_tomb_arkenstone_modifier_desc: "Thorin's tomb has been plundered and the [arkenstone|E] is missing. The Dwarves of Erebor will not rest until the artifact is recovered."
+ 
+ plundered_thorins_tomb_modifier: "Plundered Thorin's Tomb"
+ plundered_thorins_tomb_modifier_desc: "This character has plundered the tomb of Thorin Oakenshield and earned the undying enmity of Dwarfkind."
+ 
+ kept_thorins_artifact_modifier: "Kept Thorin's Artifacts"
+ kept_thorins_artifact_modifier_desc: "This character has decided not to return Thorin's artifacts to his tomb and has brought upon himself the resentment of Dwarves."
+ 
+ restored_thorins_tomb_modifier: "Усыпальница Торина"
+ restored_thorins_tomb_modifier_desc: "Thorin Oakenshield can rest peacefully now that his tomb has been restored to its original state."
+
+ dwarf_friend_modifier: "Dwarf-friend"
+ dwarf_friend_modifier_desc: "This character has been named a friend to all Dwarfkind for their amicable actions."
+
+ dwarf_father_reflection_killer_modifier: "Dwarf-foe"
+ dwarf_father_reflection_killer_modifier_desc: "This character's actions have led to the death of [dwarffather|E]'s reflection, causing much resentment amongst the [dwarves|E]."
+
+ unifier_durins_folk: "High Kings of Durin's Folk"
+ unifier_durins_folk_desc: "The line of Durin has unified the disparate groups of Longbeards under one High King, and has ushered in an age of unparalleled prosperity for their people."
+ 
+ nordinbad_oathbreaker: "Клятвопреступник"
+ nordinbad_oathbreaker_desc: "This character swore an oath only to betray their friends, forever staining their honor."
+ 
+ longbeard_migration: "Longbeard Migration"
+ longbeard_migration_desc: "Many are coming to the [greymountains|E] from the realm of [erebor|E] and the [ironhills|E] now to repopulate and restore this fallen land."
+
+ zorzir_blacklock_survivors: "Blacklock Survivors"
+ zorzir_blacklock_survivors_desc: "This character chose to remain close by, allowing survivors to more easily flock to their banner."
+
+ zorzir_survey_outpost: "Old Survey Outpost"
+ zorzir_survey_outpost_desc: "Though never truly excavated, this county hosts an old [dwarven|E] surveying outpost, well-stocked with tools and building materials."
+ 
+ zorzir_settlers_from_barazimabul: "Settlers from Barazimabûl"
+ zorzir_settlers_from_barazimabul_desc: "This county bustles with countless [dwarven|E] merchants and settlers from Barazimabûl."
+ 
+ heroes_of_the_blacklocks: "Heroes of the Blacklocks"
+ heroes_of_the_blacklocks_desc: "This dynasty selflessly reclaimed Mablâd-dûm for the rightful heirs of Thrár."
+ 
+ zorzir_lost_contact: "Expedition in Disarray"
+ zorzir_lost_contact_desc: "Trapped behind enemy lines, their expedition in shambles, this character has lost contact with the outside world."
+ 
+ warlord_modifier: "Hérohta of the Eldar"
+ warlord_modifier_desc: "No king, but a master of war. Though the Eldar days pass, the mighty of the Eldar Days will not pass silently, but blaze against the night - to victory or ruin."
+
+ ## Faith conversion modifier
+ faith_conversion_cost_slave_to_saurons_will: "Slave to Sauron's will"
+ faith_conversion_cost_gold_sickness: "Gold sickness"
+ 
+ lotr_munchies_sated_modifier: "Overate"
+ lotr_munchies_sated_modifier_desc: "This character overindulged after being overcome by a sudden hunger."
+
+ hobbit_no_secondbreakfast_positive: "Invigorated by Diet"
+ hobbit_no_secondbreakfast_positive_desc: "This character successfully skips some of the many meals eaten by [hobbits|E], leaving them energized."
+ hobbit_no_secondbreakfast_negative: "Famished by Diet"
+ hobbit_no_secondbreakfast_negative_desc: "This character unsuccessfully attempted to skip some of the many meals eaten by [hobbits|E], leaving him famished and lethargic."
+
+ hobbit_laughingstock_modifier: "Laughingstock"
+ hobbit_laughingstock_modifier_desc: "This character is a laughingstock among all [hobbits|E], due to their unsuccessful attempt to get his people to skip a few meals."
+
+ lotr_vanquished_modifier: "Vanquished"
+ lotr_vanquished_modifier_desc: "This character has been vanquished and will take some time before they can manage their own realm again"
+
+ ## Great Fat One Faith Modifiers
+ the_fat_one_well_fed_tier_1: "Nourished"
+ the_fat_one_well_fed_tier_1_desc: "This character has enough food to keep them going, and not much more."
+ the_fat_one_well_fed_tier_2: "Well-fed"
+ the_fat_one_well_fed_tier_2_desc: "This character eats hearty meals, giving them the strength to pursue their ambitions."
+ the_fat_one_well_fed_tier_3: "Plump"
+ the_fat_one_well_fed_tier_3_desc: "This character is known to eat large and varied meals, and their figure has grown plump and protective."
+ the_fat_one_well_fed_tier_4: "Bulging"
+ the_fat_one_well_fed_tier_4_desc: "This character eats great quantities of food, and their hulking figure is an imposing form of muscle and fat."
+ the_fat_one_well_fed_tier_5: "Obese"
+ the_fat_one_well_fed_tier_5_desc: "Eating a truly monumental quantity of food, this goliath of fat is able to pack it away like no other. Come not between them and their food, lest you be broken by their weight!"
+
+ ### Ulkhash Decision Modifiers ###
+ volcano_forges_province_modifier: "Volcanic Forges"
+ volcano_forges_province_modifier_desc: "This province's forges are fueled by the very heart of the mountain."
+
+ ### Gundabad Decision Modifiers ###
+ gundabad_rising_character_modifier: "Gundabad Rising"
+ gundabad_rising_character_modifier_desc: "This character has overseen the consolidation of Gundabad and is organising large-scale efforts to restore its former power."
+
+ gundabad_war_forges_character_modifier: "War Forges of Gundabad"
+ gundabad_war_forges_character_modifier_desc: "This character has fired up the ancient dwarven forges of Gundabad, driving great industry to fuel their great war machine." 
+
+ gundabad_ravaged_lands_county_modifier: "Ravaged Lands"
+ gundabad_ravaged_lands_county_modifier_desc: "This county's native population has been ravaged by vengeful orc bands of Gundabad, who slaughtered and burned anything and anyone that dared to resist them." 
+
+ durins_bane_modifier: "Проклятие Дурина"
+ durins_bane_modifier_desc: "Durin's Bane slumbers in the depths of Khazad-dûm. It may yet awaken once more..."
+
+ heretic_faction_rose_against_me_modifier: "Heretic Faction"
+
+ rebuilding_ost_in_edhil: "Rebuilding Ost-in-Edhil"
+ bear_on_shrooms_loose: "Shroomed Bear"
+ bear_on_shrooms_loose_desc: "A bear high on some of the local produce is terrorising this county"
+
+ lotr_harrowing_tales: "Harrowing Tales"
+ lotr_harrowing_tales_desc: "You jump at every corner, expecting monstrous beings to jump out at"
+
+ lotr_sprite_in_mines: "Mischievous Sprite"
+ lotr_sprite_in_mines_desc: "A Sprite is stealing items from your mine, causing the locals to be suspicious of each other"
+
+ lotr_sprite_driven_away: "Sprite driven away"
+ lotr_sprite_driven_away_desc: "The locals claim that you have driven away a mischievous sprite that has been plagueing them"
+
+ lotr_death_flower: "Death Flower"
+ lotr_death_flower_desc: "This character has recieved a legendary 'death flower', causing unforseen effects"
+
+ lotr_homegrown_food: "Homegrown Flowers"
+ lotr_homegrown_food_desc: "This county has discovered a veritable feast in a few homegrown flowers"
+ 
+ lotr_recently_invited_dwarves: "Recently Invited"
+ lotr_recently_invited_dwarves_desc: "This ruler has recently been invited to set up a Dwarven colony in the mountains.\n\n#n May not be the target of a Reduce Development War #!"
+ 
+ block_settlement_ability: "This land cannot be colonized"
+
+ youthful_vigor_1_modifier: "Youthful Vigor"
+ youthful_vigor_1_modifier_desc: "Though advanced in years, this character still weathers diseases like a youth"
+
+ youthful_vigor_1_5_modifier: "$youthful_vigor_1_modifier$"
+ youthful_vigor_1_5_modifier_desc: "$youthful_vigor_1_modifier_desc$"
+ 
+ youthful_vigor_2_modifier: "$youthful_vigor_1_modifier$"
+ youthful_vigor_2_modifier_desc: "$youthful_vigor_1_modifier_desc$"
+ 
+ mothered_many_children_lotr_modifier: "$mothered_many_children_modifier$"
+
+ uncanny_health_lotr_modifier: "Uncanny Health"
+ uncanny_health_lotr_modifier_desc: "This character is blessed with an unusually healthy youth."
+ 
+ adunaim_capital_modifier: "Adunaim Capital"
+ adunaim_capital_modifier_desc: "This province has been named the capital of the Ar-Adunaim."
+
+ witch_king_xp_boost: "Король-чародей Ангмара"
+ witch_king_xp_boost_desc: "Come not between the Nazgûl and his prey! Or he will not slay thee in thy turn. He will bear thee away to the houses of lamentation, beyond all darkness, where thy flesh shall be devoured, and thy shriveled mind be left naked to the Lidless Eye!"
+
+ sauron_weakened_modifier: "Саурон: Weakened"
+ sauron_strengthened_1_modifier: "Саурон: Recovering Strength"
+ sauron_strengthened_2_modifier: "Саурон: Great and Terrible"
+ sauron_strengthened_3_modifier: "Саурон: Lord of the Earth"
+ sauron_strengthened_4_modifier: "Саурон: Flames of Udûn"
+
+ lotr_attacked_defensive_ally: "Attacked a defensive ally"
+
+ legacy_of_sea_drakes: "Legacy of Sea Drakes"
+ legacy_of_sea_drakes_desc: "Line of the pious founders of Kadir's hosts. Seemingly fated to spread their brand of freedom across the seas of Middle-earth."
+
+ lotr_tulwangi_rebellion_work_concessions_modifier: "Work Concessions Granted"
+ lotr_tulwangi_rebellion_work_concessions_modifier_desc: "The workers in this province have been granted small concessions, decreasing their productivity."
+
+ lotr_tulwangi_rebellion_martial_law_modifier: "Martial Law Declared"
+ lotr_tulwangi_rebellion_martial_law_modifier_desc: "This province is under martial law due to rebel activity."
+
+ lotr_tulwangi_rebellion_rebel_hotbed_modifier: "Rebel Hotbed"
+ lotr_tulwangi_rebellion_rebel_hotbed_modifier_desc: "This province is a hotbed of rebel activity."
+
+ lotr_tulwangi_rebellion_offered_mercenary_troops_modifier: "Offered Mercenary Aid"
+ lotr_tulwangi_rebellion_offered_mercenary_troops_modifier_desc: "This character offered many of his men as mercenaries to a neighbouring ruler."
+
+ lotr_tulwangi_rebellion_pillaged_modifier: "Scoured in Vengeance"
+ lotr_tulwangi_rebellion_pillaged_modifier_desc: "This province has been utterly scoured by their [black_numenorean|E] overlords in vengeance due to their perceived rebel sympathies."
+
+ lotr_tulwangi_rebellion_tulwangi_slaves_modifier: "Tûlwangi Slave Workforce"
+ lotr_tulwangi_rebellion_tulwangi_slaves_modifier_desc: "This character boasts entire towns and villages worth of people as slaves; recompense for perceived or real treason."
+
+ lotr_tulwangi_rebellion_slightly_pillaged_modifier: "Devasated by Tûlwangi Revolt"
+ lotr_tulwangi_rebellion_slightly_pillaged_modifier_desc: "This province has been devastated by conflict, though it has been spared further pillaging and destruction."
+ 
+ imrazor_princely_visits: "Visiting the Princes"
+ imrazor_princely_visits_desc: "While you are visiting your fellow princes of the Balan-lai, you are granted additional travel speed and security."
+
+ seregul_focusing_south_modifier: "Focusing Southward"
+ seregul_focusing_south_modifier_desc: "I must focus my efforts against my rivals to the south."
+
+ seregul_focusing_east_modifier: "Focusing Eastward"
+ seregul_focusing_east_modifier_desc: "I must focus my efforts east against the external threat."
+
+ seregul_focusing_west_modifier: "Focusing Westward"
+ seregul_focusing_west_modifier_desc: "I must focus my efforts inward before I can move west."
+
+ seregul_focusing_everywhere_modifier: "Overextension"
+ seregul_focusing_everywhere_modifier_desc: "Try to do it all, and you'll do none"
+
+ seregul_strangled_trade_modifier: "Strangled Trade"
+ seregul_strangled_trade_modifier_desc: "This city is blockaded by land and sea, cripling its economy"
+
+ seregul_stabilized_pel_modifier: "Vassal Soothed"
+ seregul_stabilized_pel_modifier_desc: "Through promises, bribes, threats, and favours, you have calmed your vassals for the next step"
+
+ seregul_anbalukkhori_advisers_modifier: "Anbalukkhôri Advisers"
+ seregul_anbalukkhori_advisers_modifier_desc: "Your officer's ranks have been swelled by Anbalukkhôrî, buoying your efficiency and dread."
+
+ th_neh_peace_modifier: "Nothing Ever Happens"
+ th_neh_peace_modifier_desc: "Should you break something? Scream a little? No. You don't think you'll bother."
+
+ th_neh_harassed_modifier: "Things Are Happening"
+ th_neh_harassed_modifier_desc: "Trouble concentrating, old friend?"
+
+ th_neh_harasser_modifier: "Something Must Happen"
+ th_neh_harasser_modifier_desc: "You have sent out missives to the local ruler, insulting and degrading them to try and get a reaction."
+
+ ### Bhakti ###
+ bhakti_mumakan_mumathumur: "Devotee of Mûmathûmûr"
+ bhakti_mumakan_mumathumur_desc: "This character's favored god is Mûmathûmûr, High-king of the Gods."
+ bhakti_mumakan_lakabah: "Devotee of Lakabah"
+ bhakti_mumakan_lakabah_desc: "This character's favored god is Lakabah, Lord of Beasts and patron of the hunt."
+ bhakti_mumakan_mubadahr: "Devotee of Mûbadahr"
+ bhakti_mumakan_mubadahr_desc: "This character's favored god is Mûbadahr, the lord of destruction and rage."
+ bhakti_mumakan_amav: "Devotee of Amâv"
+ bhakti_mumakan_amav_desc: "This character's favored god is Amâv, God and Patron of Mankind."
+ bhakti_mumakan_ahsuli: "Devotee of Ahsûli"
+ bhakti_mumakan_ahsuli_desc: "This character's favored goddess is Ahsûli, Lady of Grace, keeper of the home and hearth."
+
+ zajantak_war_king: "War-king of Zajantak"
+ zajantak_war_king_desc: "In the court of Zajantak is the fervor of reunification most easily seen. Here have gathered the greatest captains and warriors of the Greater Gái."
+ renewed_fervor_of_zajantak: "Renewed fervor of Zajantak"
+ renewed_fervor_of_zajantak_desc: "All across Zajantak, people are celebrating - they are ready to go to war against their most hateful enemy to the west, and free their kindred."
+
+ mountainfather_modifier: "Mountainfather"
+ mountainfather_modifier_dec: "You are the Mountainfather, uniter of the Eredrim."
+
+ mountainfathers_dynasty_modifier: "Sons of the Mountains"
+ mountainfathers_dynasty_modifier_desc: "Your dynasty claims descent from the Mountainfather, great uniter of your people."
+
+ mountainmother_modifier: "Mountainmother"
+ mountainmother_modifier_dec: "You are the Mountainmother, uniter of the Eredrim."
+
+ mountainmothers_dynasty_modifier: "Sons of the Mountains"
+ mountainmothers_dynasty_modifier_desc: "Your dynasty claims descent from the Mountainmother, great uniter of your people."
+ 
+ ## Dale event modifiers ##
+ dale_trade_focus: "Дэйл: Trade Focus"
+ dale_trade_focus_desc: "The efforts of the Realm of Dale are focussed on trade and economy."
+ dale_military_focus: "Дэйл: Military Focus"
+ dale_military_focus_desc: "The efforts of the Realm of Dale are focussed on military and warfare."
+ dale_dwarven_armour_purchased: "Приобрёл гномский доспех"
+ dale_dwarven_armour_purchased_desc: "This character has outfitted their army with dwarven arms and armour made in Erebor."
+ dale_refused_mordor: "Refused the Messenger of Mordor"
+ dale_refused_mordor_desc: "Dale has rejected the demands of [mordor|E] to help in their search for "the least of rings" "
+ dale_accepted_mordor: "Agreed to the demands of Mordor"
+ dale_accepted_mordor_desc: "Dale has agreed to the demands of [mordor|E] to help in their search for "the least of rings" "
+ 
+ ## War of the Rohirrim Content modifiers ##
+ wulf_diplomatic_faith_character_modifier: "Voice of the Mist"
+ wulf_diplomatic_faith_character_modifier_desc: "Wulf has embraced the spirit of Tûrthalis, gaining the wisdom and grace to guide others with clarity and unity."
+
+ wulf_martial_faith_character_modifier: "Storm-Forged Warrior"
+ wulf_martial_faith_character_modifier_desc: "Wulf has sworn himself to Khrabnazarh, embodying the spirit of the storm and wielding its fury on the battlefield."
+
+ wulf_middle_ground_faith_character_modifier: "Heir of the Mark"
+ wulf_middle_ground_faith_character_modifier_desc: "Wulf has reaffirmed his Rohirric heritage, standing firm in his claim as a true son of the Riddermark."
+
+ wulf_the_merciful_character_modifier: "Wulf the Merciful"
+ wulf_the_merciful_character_modifier_desc: "Wulf showed mercy to the Eorlings after conquering the Riddermark."
+
+ wulf_oathkeeper_character_modifier: "Oathkeeper"
+ wulf_oathkeeper_character_modifier_desc: "Wulf’s attempt to renew the ancient Oath of Eorl has earned him the respect of those who value diplomacy and tradition - but not all share his reverence for Gondor."
+
+ wulf_defier_of_the_white_city_character_modifier: "Defier of the White City"
+ wulf_defier_of_the_white_city_character_modifier_desc: "By refusing to renew the Oath of Eorl, Wulf has pleased those who value independence and conquest, though many question his disdain for Gondor’s alliance."
+
+ helm_bracing_for_war_character_modifier: "Bracing for War"
+ helm_bracing_for_war_character_modifier_desc: "Helm has received troubling reports of Wulf and the Dunlendings mustering for a major assault on Rohan. He has begun fortifying his defenses and readying his forces."
+
+ ## Azog Modifiers ##
+ misty_mountains_raid: "Recent Orc Raid"
+ misty_mountains_raid_desc: "This county has recently been raided by the Orcs of the Misty Mountains."
+
+ failed_misty_mountains_raid: "Recent Failed Orc Raid"
+ failed_misty_mountains_raid_desc: "Recently, the Orcs of the Misty Mountains attempted to raid this county, but were repelled."
+
+ ## Malador Modifiers ##
+ malador_diplomatic_character_modifier: "A Time for Words"
+ malador_diplomatic_character_modifier_desc: "Malador has decided the path forwards is by words and not swords."
+
+ amav_patron_god: "$mumakan_god_amav_name$: Patron God"
+ ji_indur_patron_god: "$Ji_Indur$: Patron God"
+ ascuru_hudari_patron_god: "Аскуру Худари: Patron God"
+ 
+ ### MORDOR ###
+ malnourished_slave_lotr_modifier: "Malnourished Slave"
+ malnourished_slave_lotr_modifier_desc: "This character suffers from malnourishment due to longtime starvation as a slave of [mordor|E]."
+
+ ## Gollum Health modifier
+ ringbearer_health_modifier: "Ringbearer"
+ ringbearer_health_modifier_desc: "This individual is blessed with elongated life through some unknown manner."
+ former_ringbearer_health_modifier: "Former Ringbearer"
+ former_ringbearer_health_modifier_desc: "This individual's longlife blessing has begun to fade."
+ 
+ ### SIRAYN ###
+ sikentr_legacy_dynasty_modifier: "Sikentr's Legacy"
+ sikentr_legacy_dynasty_modifier_desc: "This dynasty reforged the ancient empire of the Bulgan hero Sikentr, reclaiming the glory of the Bulgan and securing their place as the masters of Sîrayn."
+
+ powan_unification_county_modifier: "Thriving Market"
+ powan_unification_county_modifier_desc: "Trade caravans and merchant guilds converge here, drawn by newfound stability and profitable routes. Local markets flourish, and coin flows more freely than ever before."
+
+ powan_unification_dynasty_modifier: "Stewards of Trade"
+ powan_unification_dynasty_modifier_desc: "Guided by pragmatism and vision, this dynasty oversaw the rise of unified trade. Their name is now synonymous with prosperity, order, and open roads."
+ 
+ powan_conquest_county_modifier: "Fortified Borders"
+ powan_conquest_county_modifier_desc: "The borders of Pôwa have been fortified, granting greater security against enemy incursions."
+ 
+ powan_conquest_dynasty_modifier: "Rise of Pôa"
+ powan_conquest_dynasty_modifier_desc: "The rise of Pôa as a kingdom no longer under constant threat of subjugation has been cemented."
+ 
+ sirayn_secured_modifier: "$e_sirayn$ Secured"
+ sirayn_secured_modifier_desc: "[GetTitleByKey('e_sirayn').GetNameNoTier] has been secured against foreign faiths, now we shall spread our own creed.\n\n#P +10#! [faith|E] conversion speed in [counties|E] of our [religion|E]. "
+
+ ### KHY ###
+ built_khy_mausoleum_modifier: "Built Dynastic Mausoleum"
+ built_khy_mausoleum_modifier_desc: "This dynasty has built a dynastic mausoleum"
+
+ ## Khorahil Modifiers ##
+ 
+ khorahil_bulgan_overseers: "Favoring the Bulgan"
+ khorahil_bulgan_overseers_desc: "Khôrahil has installed Bulgan tribesmen as his enforcers, quelling rebellion and ensuring stability."
+
+ khorahil_black_numenorean_overseers: "Favoring Black Númenóreans"
+ khorahil_black_numenorean_overseers_desc: "Khôrahil has installed Black Númenóreans as his enforcers, extracting tribute and impressing recruits."
+
+ khorahil_orc_overseers: "Favoring Orcs"
+ khorahil_orc_overseers_desc: "Khôrahil has unleashed orcs upon Sîrayn, devastating the land, but earning their respect."
+
+ khorahil_bulgan_overseers_county_modifier: "Bulgan Enforcers"
+ khorahil_bulgan_overseers_county_modifier_desc: "Bulgan militias keep the local populace terrified and docile."
+
+ khorahil_black_numenorean_overseers_county_modifier: "Black Númenórean Overseers"
+ khorahil_black_numenorean_overseers_county_modifier_desc: "Black Númenórean officials, installed in local administration, demand increasingly heavy tribute."
+
+## Mumakan Modifiers ###
+ sack_of_taru_makar: "Sack of $c_taru_makar$"
+ sack_of_taru_makar_desc: "In [thirdage|E] 2992, the $nafarati$ sacked $c_taru_makar$, putting her palisaides to flame and her people to the sword. Once the greatest settlement of $d_drenikan$, it is now an empty husk, and locals say the scent of the burnings still lingers in the air.\n\n"
+ 
+ gan_conquest_modifier: "Conquest of Gân"
+ gan_conquest_modifier_desc: "With the full subjugation of [GetTitleByKey('k_gan').GetNameNoTier], new tribute is flowing into the [capital|E], renewing its trade and commerce."
+ 
+ hathor_conquest_modifier: "Conquest of Hathor"
+ hathor_conquest_modifier_desc: "With the conquest of [GetTitleByKey('k_hathor').GetNameNoTier], their warriors now swell the ranks of the realm's armies."
+ 
+ koronande_conquest_modifier: "Conquest of Kôronânde"
+ koronande_conquest_modifier_desc: "With the fall of [GetTitleByKey('k_koronande').GetNameNoTier], new markets open for our merchants, allowing for trade to grow."
+ 
+ lynerian_sea_trade_modifier: "Lynerian Sea Trade"
+ lynerian_sea_trade_modifier_desc: "This county greatly profits from trade with [GetTitleByKey('k_lyneria').GetNameNoTier] and the many city-states at the entrance to the Bay of Ormal."
+
+ lynerian_overland_trade_modifier: "Lynerian Overland Trade"
+ lynerian_overland_trade_modifier_desc: "This county greatly profits from trade with [GetTitleByKey('k_lyneria').GetNameNoTier] and the lands across the Yellow Mountains."
+
+ lynerian_influence: "Lynerian Influence"
+ lynerian_influence_desc: "This character has established strong trade links with [GetTitleByKey('k_lyneria').GetNameNoTier], and foreign goods and ideas are pouring into the realm.\n\n#V $culture_parameter_lotr_may_adopt_oligarchy$#!\n\n"
+
+ new_league_member: "New League Member"
+ new_league_member_desc: "This character has just joined the Lynerian League, and is seeing new economic growth and diplomatic reach."
+ 
+ goblin_appeasement_modifier: "Appeased the Uvâg"
+ goblin_appeasement_modifier_desc: "This character has sent an offering to the Uvâg, the cruel creatures that dwell deep beneath the [yellowmountains|E]."
+ 
+ nafarati_roused_tribes_modifier: "Roused Nafarati Tribes"
+ nafarati_roused_tribes_modifier_desc: "The tribes of the Nafarati have been roused by the creation of a kingdom of their own, and are ready to make war upon their foes with renewed ferocity."
+
+### Ranger Modifiers ###
+ ranger_subsidy: "Subsidy from Liege"
+ ranger_subsidy_desc: "You are receiving monitary support from your liege to help you in your duties as a ranger"
+
+ suzerain_subsidy: "Subsidizing Rangers"
+ suzerain_subsidy_desc: "You are providing monitary support to your vassal rangers to help them in their duties"
+ 
+ landless_local_arbitration_rangers_modifier: "$local_arbitration_perk_adventurer_name$ #weak (Rangers)#!"
+
+########################
+### Cultural Opinion ###
+########################
+
+ dunlending_opinion: "Dunlending Opinion"
+ adornaen_opinion: "Adornaen Opinion"
+ isengard_dunlending_opinion: "Isengard Dunlending Opinion"
+ gondorian_opinion: "Gondorian Opinion"
+ rohirrim_opinion: "Rohirrim Opinion"
+ dunedain_opinion: "Dunedain Opinion"
+ rukhashai_opinion: "Rukhâs-hai Opinion"
+ echomaker_goblin_opinion: "Echo-Maker Opinion"
+ bulgan_opinion: "Bulgan Opinion"
+ tanturaki_opinion: "Tantûraki Opinion"
+ anbalukkhori_opinion: "Anbalûkkhôri Opinion"
+ kharadunaim_opinion: "Kharadûnâi Opinion"
+
+
+## Tharbad Modifiers ##
+
+ lw_mediation_modifier: "Emergency Aid"
+ lw_mediation_modifier_desc: "This province is receiving emergency aid to deal with an ongoing crisis."
+
+ tharbad_resettle_county_modifier: "Resettlement Effort"
+ tharbad_resettle_county_modifier_desc: "This county is seeing an influx of new settlement."
+
+ tharbad_resettle_character_modifier: "Resettlement Effort"
+ tharbad_resettle_character_modifier_desc: "This character's realm is seeing an influx of new settlers."
+
+ tharbad_gondor_investment_modifier: "Gondorian Investment"
+ tharbad_gondor_investment_modifier_desc: "Gondor is investing in the local economy."
+
+ tharbad_dunland_investment_modifier: "Dunlending Investment"
+ tharbad_dunland_investment_modifier_desc: "Dunland is investing in the local economy."
+
+ tharbad_ruins_modifier_1: "Reusable Ruins"
+ tharbad_ruins_modifier_1_desc: "This character's realm has a large amount of ruins that can be used to construct buildings."
+
+ tharbad_ruins_modifier_2: "Reusable Ruins"
+ tharbad_ruins_modifier_2_desc: "This character's realm has a huge amount of ruins that can be used to construct buildings."
+
+ tharbad_survey_modifier: "Ruins Survey"
+ tharbad_survey_modifier_desc: "This character is conducting a major survey of ruins."
+
+ tharbad_econ_boom_modifier: "Economic Boom"
+ tharbad_econ_boom_modifier_desc: "This county is experiencing an economic boom."
+
+ tharbad_rebuilding_effort_modifier: "Reconstruction Effort"
+ tharbad_rebuilding_effort_modifier_desc: "This county is undergoing a major rebuilding effort."
+
+
+### Kultamieli Event Chain Modifiers ###
+
+ modifier_langwell_slaves_angmar: "Influx of Northman Slaves"
+ modifier_langwell_slaves_angmar_desc: "This character's realm has received an influx of slaves and resources from the northern Anduin Vale."
+
+ modifier_langwell_slaves_angmar_2: "Large Influx of Northman Slaves"
+ modifier_langwell_slaves_angmar_2_desc: "This character's realm has received a large influx of slaves and resources from the northern Anduin Vale."
+
+ modifier_langwell_slaves_angmar_3: "Small Influx of Northman Slaves"
+ modifier_langwell_slaves_angmar_3_desc: "This character's realm has received a small amount of slaves and resources from the northern Anduin Vale."
+
+ taurau_raided_county_modifier: "Recently Raided"
+ taurau_raided_county_modifier_desc: "This province was recently ravaged by the forces of Angmar."
+
+ kultamieli_intrigue_buff: "The Winter King's Dagger"
+ kultamieli_intrigue_buff_desc: "This character has been tasked by the Witch-King of Angmar to sow dissent in the ranks of the Northmen of Langwell."
+
+ confederation_of_langwell_defensive_modifier: "Defensive Posture"
+ confederation_of_langwell_defensive_modifier_desc: "The Confederation of Langwell has adopted a defensive posture."
+
+ confederation_of_langwell_offensive_modifier: "Offensive Posture"
+ confederation_of_langwell_offensive_modifier_desc: "The Confederation of Langwell has adopted an offensive posture."
+
+### Rây Storyline Modifier s###
+
+ mardat_travels: "Mardat's Travels"
+ mardat_travels_desc: "Mardat has taken great steps and caution to ensure fast and reliable travel as he gathers support for his plots."
+
+ mardat_rob_merchants: "Criminal Trade Tolls"
+ mardat_rob_merchants_desc: "Mardat's network of false criminals have lead to him greatly increasing his personal wealth at the cost of his reputation and his realm."
+
+ ray_robbed_merchants: "Raided Caravans of Rây"
+ ray_robbed_merchants_desc: "Devastating large scale raids on Rây's many merchants have left the realm's economy in ruins."
+
+ mardat_purge_county_modifier: "Devastating Religious Purge"
+ mardat_purge_county_modifier_desc: "The aftermath of the Purge of [ray|e] has had devastating impacts here."
+
+ mardat_powa_trade_modifier: "Pôwan Trade Monopoly"
+ mardat_powa_trade_modifier_desc: "Having promised the Pôwan tribesmen a monopoly on all western trade, Rây's economy is now suffering from a drop in merchant income."
+
+ powa_ray_trade_monopoly: "Râyan Trade Monopoly"
+ powa_ray_trade_monopoly_desc: "Having secured a monopoly on all westward trade from Rây, the realm is experiencing unprecedented prosperity"
+
+ mardat_river_guards: "Guarded Rîyesha River"
+ mardat_river_guards_desc: "The major Rîyesha river through witch much of Rây's wealth flows is currently under Khäz-gramaze control."
+
+ mardat_river_rebuilt: "Prospering Rîyesha River"
+ mardat_river_rebuilt_desc: "Surprising many, the Khäz-gramaze overlords of Rây have decided to restore free travel on the Rîyesha river."
+
+ mardat_river_starved: "Starved Rîyesha River"
+ mardat_river_starved_desc: "The lands along the vales of the Rîyesha have fallen into disrepair as the Khäz-gramaze overlords of Rây attempt to starve its rebelious subjects out."
+
+ ray_rebel_leader_modifier: "Great Rebel Leader"
+ ray_rebel_leader_modifier_desc: "This character is the leader of one of the great rebel factions in the Purge of [ray|e]."
+
+ ray_safe_haven_modifier: "Safe Haven Leader"
+ ray_safe_haven_modifier_desc: "This character has succeeded in securing their realm from the ravages of the Purge of [ray|e], gaining the love of their people."
+
+ ray_refugee_economy_modifier: "Economic Revitalization"
+ ray_refugee_economy_modifier_desc: "The scattered and desperate people of [ray|e] are flocking to this ruler's realm where their labor is used to bring about economic prosperity."
+
+ ray_refugee_militray_modifier: "Military Revitalization"
+ ray_refugee_militray_modifier_desc: "The scattered and desperate people of [ray|e] are flocking to this ruler's realm where their labor is used to build a powerful army."
+
+ ray_refugee_failure_modifier: "Out of Control Population"
+ ray_refugee_failure_modifier_desc: "The scattered and desperate people of [ray|e] are flocking to this ruler's realm, but they have failed to control the situation."
+
+ mardat_forced_repopulation: "Forced Repopulation"
+ mardat_forced_repopulation_desc: "This county's population was forcefully kept in place and brutally repressed for its people's attempt at leaving."
+
+ mardat_forced_labor_modifier: "Mass Forced Labor"
+ mardat_forced_labor_modifier_desc: "This county's population has found istelf forced to work on public projects en masse. This has lead to economic growth but great discontentment among the locals."
+
+ mardat_county_reconstruction_modifier: "Economic Restoration"
+ mardat_county_reconstruction_modifier_desc: "Large scale local investment has saved this county from economic ruin, bringing back prosperity to the land."
+
+ mardat_purge_cult_county_modifier: "Local Doomsday Cult"
+ mardat_purge_cult_county_modifier_desc: "This county has been taken over by an aggressive and dangerous doomsday cult, greatly reducing the power of the local lord over the land."
+
+ rebel_county_work_modifier: "Reinforced Local Workforce"
+ rebel_county_work_modifier_desc: "The recent stream of workers into this county has brought great prosperity to the region."
+
+ ray_rebel_crime_crackdown_modifier: "Large Scale Crime Crackdown"
+ ray_rebel_crime_crackdown_modifier_desc: "A successful crackdown on crime in this county has lead to much greater control by the official authority in the region."
+ 
+ ray_rebel_crime_rampant_modifier: "Rampant Crime Lords"
+ ray_rebel_crime_rampant_modifier_desc: "The takeover of this county by local crime lords has left the official authority powerless in the region."
+
+ ray_vatalinar_paranoia: "Paranoid Investigations"
+ ray_vatalinar_paranoia_desc: "This character is obsessed with uncovering the hidden schemes of their realm to the detriment of everything else."
+
+ ### Zantaka Storyline Modifiers ###
+ zantaka_bad_reputation: "Lowborn Infamy"
+ zantaka_bad_reputation_desc: "This character's shameful past and low birth brings them great infamy and disdain from the #italic proper#! lords of their realm."
+
+ zantaka_olygarch_control: "Mass Oligarch Handouts"
+ zantaka_olygarch_control_desc: "Large scale concessions to the local Oligarchs have led to the complete collapse of central authority over this land."
+
+ zantaka_end_monopolies: "Ended Trade Monopolies"
+ zantaka_end_monopolies_desc: "This ruler has gone against the traditional monopoly system of Lyneria, giving opportunity to the people at the cost of making the nobility grumble."
+
+ zantaka_peasant_investment: "Mass Local Investments"
+ zantaka_peasant_investment_desc: "Massive investments into local infrastructure have lead to great prosperity in this realm."
+
+ zantaka_peasant_trade: "Mass Trade Investments"
+ zantaka_peasant_trade_desc: "Massive investment into local trade infrastructure have lead to great prosperity and naval dominance for this realm."
+
+ ### Koronade Modifier ###
+ koronande_sacked: "Sack of Kôrlan"
+ koronande_sacked_desc: "The sack of Kôrlan by the forces of Mûmakan has left the once great city in utter disrepair."
+
+
+
+#################################
+### Sunset Invasion Modifiers ###
+#################################
+
+### Valinor Invasion Modifiers ###
+ landing_of_valinor_host_modifier: "Landing of the Valinorean Host"
+ landing_of_valinor_host_modifier_desc: "This county has been fortified with thousands of Noldorin elves."
+
+### Pharazon Invasion Modifiers ###
+ landing_of_pharazon_host_modifier: "Landing of the Pharazonean Host"
+ landing_of_pharazon_host_modifier_desc: "This county has been fortified with thousands of [numenoreans|E]."
+
+### Pharazon Invasion Modifiers ###
+ landing_of_amav_host_modifier: "The second coming of Amav"
+ landing_of_amav_host_modifier_desc: "This county has been fortified with thousands of Mumakil."
+
+### Legitimacy loss nerfing modifiers ###
+ dwarven_child_legitimacy_boost_modifier: "Child Monarch"
+ dwarven_child_legitimacy_boost_modifier_desc: "As a child monarch of a late-blooming race, this character's legitimacy decreases more slowly"
+ hobbit_child_legitimacy_boost_modifier: "$dwarven_child_legitimacy_boost_modifier$"
+ hobbit_child_legitimacy_boost_modifier_desc: "$dwarven_child_legitimacy_boost_modifier_desc$"
+ elven_child_legitimacy_boost_modifier: "$dwarven_child_legitimacy_boost_modifier$"
+ elven_child_legitimacy_boost_modifier_desc: "A$dwarven_child_legitimacy_boost_modifier_desc$"
