@@ -2027,18 +2027,20 @@ k_ambason = {
 
 d_sanctum_of_the_maimaki = {
 	color = { 107 88 65 }
-	destroy_if_invalid_heir = yes
-	de_jure_drift_disabled = yes
-	always_follows_primary_heir = yes
-	capital = c_eluakrifar
 	definite_form = yes
 	ruler_uses_title_name = no
 	landless = yes
-	no_automatic_claims = yes
+
+	capital = c_eluakrifar
 
 	ai_primary_priority = {
 		add = @always_primary_score
 	}
+
+	no_automatic_claims = yes
+	always_follows_primary_heir = yes
+	destroy_if_invalid_heir = yes
+	ignore_titularity_for_title_weighting = yes
 }
 
 #### Admin Gondor Titles ####
