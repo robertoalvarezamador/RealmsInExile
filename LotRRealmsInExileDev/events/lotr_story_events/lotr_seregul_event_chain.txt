@@ -2508,7 +2508,10 @@ seregul.0252 = { # Time's up, the heartlands of Pél revolt!
 				save_scope_as = join_war
 			}
 		}
-		hidden_effect = { confederation = { remove_confederation_member = root } }
+		hidden_effect = {
+			confederation = { remove_confederation_member = root } 
+			remove_trait = balan_lai_member
+		}
 	}
    
 	option = { # Time to rebuild Pél the hard way
@@ -2611,6 +2614,7 @@ seregul.0255 = { # Seregul has won!
 	}
 	immediate = {
 		title:d_balan_lai_leader.holder.confederation = { add_confederation_member = root }
+		hidden_effect = { add_trait = balan_lai_member }
 	}
 	option = {
 		name = seregul.0255.a
@@ -4096,6 +4100,7 @@ seregul.0409 = {
 			title:d_balan_lai_leader.holder.confederation = {
 				remove_confederation_member = character:lineofagathohin173
 			}
+			character:lineofagathohin173 = { remove_trait = balan_lai_member }
 			character:lineofagathohin173 = {
 				trigger_event = {
 					id = seregul.0410
@@ -4137,7 +4142,6 @@ seregul.0410 = { # Time's up
 				}
 				add_to_list ?= betrayed_by_seregul
 			}
-			remove_confederation_member = root
 		}
 		title:d_balan_lai_leader.holder = {
 			start_war = {
@@ -4944,5 +4948,10 @@ seregul.0417 = { # A new Prince of Pél, probably a placeholder event until we c
 		}
 		resolve_title_and_vassal_change = scope:change
 		scope:fallback_prince = { add_trait = balan_lai_member }
+	}
+	after = {
+		title:d_balan_lai_leader.holder.confederation = {
+			add_confederation_member = title:k_pel.holder
+		}
 	}
 }
