@@ -2647,6 +2647,190 @@
             }
 		}
 	}	
+
+    adunai_evil_war_low = {#Adunai evil-aligned
+        dna_modifiers = {
+            accessory = {
+                mode = add
+                gene = clothes
+                template = anbalukkhori_war_clothes
+				range = { 0.0 0.49 } # For the randomness to work correctly
+            }
+            accessory = {
+				mode = add
+				gene = cloaks
+				template = no_cloak
+				range = { 0 1 }
+			}
+        }
+        outfit_tags = { military_outfit }
+        weight = {
+            base = 0
+            modifier = {
+                add = 500
+                OR = {
+                    religion = { is_in_family = rf_forcesofevil }
+				}
+                OR = {
+                    portrait_commoner_armor_trigger = { 
+                        CULTURE_INPUT = anbalukkhori
+                    }
+                    portrait_low_nobles_armor_trigger = { 
+                        CULTURE_INPUT = anbalukkhori
+                    }
+                    portrait_commoner_armor_trigger = {
+                        CULTURE_INPUT = bellakari
+                    }
+                    portrait_low_nobles_armor_trigger = {
+                        CULTURE_INPUT = bellakari
+                    }
+                    portrait_commoner_armor_trigger = { 
+                        CULTURE_INPUT = thani_hazad
+                    }
+                    portrait_low_nobles_armor_trigger = { 
+                        CULTURE_INPUT = thani_hazad
+                    }
+                    portrait_commoner_armor_trigger = {
+                        CULTURE_INPUT = umbar
+                    }
+                    portrait_low_nobles_armor_trigger = {
+                        CULTURE_INPUT = umbar
+                    }
+                    AND = {
+                        portrait_commoner_armor_trigger = { 
+                            CULTURE_INPUT = numenorean
+                        }
+                        scope:culture = culture:tanturaki
+                    }
+                    AND = {
+                        portrait_low_nobles_armor_trigger = { 
+                            CULTURE_INPUT = numenorean
+                        }
+                        scope:culture = culture:tanturaki
+                    }
+                }
+                #has_ep2_dlc_trigger = yes
+            }
+            modifier = {
+                add = 500        # So priests who are actively serving in a raised army as a commander or knight wear armor instead of priest robes
+                OR = {
+					religion = { is_in_family = rf_forcesofevil }
+				}
+                OR = {
+                    portrait_commoner_armor_in_army_trigger = { 
+                        CULTURE_INPUT = anbalukkhori
+                    }
+                    portrait_low_nobles_armor_in_army_trigger = { 
+                        CULTURE_INPUT = anbalukkhori
+                    }
+                    portrait_commoner_armor_in_army_trigger = {
+                        CULTURE_INPUT = bellakari
+                    }
+                    portrait_low_nobles_armor_in_army_trigger = {
+                        CULTURE_INPUT = bellakari
+                    }
+                    portrait_commoner_armor_in_army_trigger = { 
+                        CULTURE_INPUT = thani_hazad
+                    }
+                    portrait_low_nobles_armor_in_army_trigger = { 
+                        CULTURE_INPUT = thani_hazad
+                    }
+                    portrait_commoner_armor_in_army_trigger = {
+                        CULTURE_INPUT = umbar
+                    }
+                    portrait_low_nobles_armor_in_army_trigger = {
+                        CULTURE_INPUT = umbar
+                    }
+                    AND = {
+                        portrait_commoner_armor_in_army_trigger = { 
+                            CULTURE_INPUT = numenorean
+                        }
+                        scope:culture = culture:tanturaki
+                    }
+                    AND = {
+                        portrait_low_nobles_armor_in_army_trigger = { 
+                            CULTURE_INPUT = numenorean
+                        }
+                        scope:culture = culture:tanturaki
+                    }
+                }
+            }
+        }
+    }	
+	
+    adunai_evil_war_high = {#Adunai evil-aligned
+        dna_modifiers = {
+            accessory = {
+                mode = add
+                gene = clothes
+                template = anbalukkhori_war_clothes
+				range = { 0.76 1.0 } # For the randomness to work correctly
+            }
+            accessory = {
+				mode = add
+				gene = cloaks
+				template = no_cloak
+				range = { 0 1 }
+			}
+        }
+        outfit_tags = { military_outfit }
+        weight = {
+            base = 0
+            modifier = {
+                add = 750
+                OR = {
+					religion = { is_in_family = rf_forcesofevil }
+				}
+                OR = {
+                    portrait_high_nobles_armor_trigger = { 
+                        CULTURE_INPUT = anbalukkhori
+                    }
+                    portrait_high_nobles_armor_trigger = {
+                        CULTURE_INPUT = bellakari
+                    }
+                    portrait_high_nobles_armor_trigger = { 
+                        CULTURE_INPUT = thani_hazad
+                    }
+                    portrait_high_nobles_armor_trigger = {
+                        CULTURE_INPUT = umbar
+                    }
+                    AND = {
+                        portrait_high_nobles_armor_trigger = { 
+                            CULTURE_INPUT = numenorean
+                        }
+                        scope:culture = culture:tanturaki
+                    }
+                }
+                #has_ep2_dlc_trigger = yes
+            }
+            modifier = {
+                add = 750        # So priests who are actively serving in a raised army as a commander or knight wear armor instead of priest robes
+                OR = {
+					religion = { is_in_family = rf_forcesofevil }
+				}
+                OR = {
+                    portrait_high_nobles_armor_in_army_trigger = { 
+                        CULTURE_INPUT = anbalukkhori
+                    }
+                    portrait_high_nobles_armor_in_army_trigger = {
+                        CULTURE_INPUT = bellakari
+                    }
+                    portrait_high_nobles_armor_in_army_trigger = { 
+                        CULTURE_INPUT = thani_hazad
+                    }
+                    portrait_high_nobles_armor_in_army_trigger = {
+                        CULTURE_INPUT = umbar
+                    }
+                    AND = {
+                        portrait_high_nobles_armor_in_army_trigger = { 
+                            CULTURE_INPUT = numenorean
+                        }
+                        scope:culture = culture:tanturaki
+                    }
+                }
+            }
+        }
+    }
 	
     umbarean_war_low = {#Umbar
         dna_modifiers = {
@@ -2657,13 +2841,13 @@
 				range = { 0.0 0.49 } # For the randomness to work correctly
             }
         }  
-        outfit_tags = { military_outfit umbar_war_commoner }
+        outfit_tags = { military_outfit umbar_war_commoner umbar_war_low }
         weight = {
             base = 0
             modifier = {
                 add = 100
                 #has_ep2_dlc_trigger = yes				
-               OR = {
+                OR = {
                     portrait_commoner_armor_trigger = {
                         CULTURE_INPUT = umbar
                     }
@@ -2671,6 +2855,7 @@
                         CULTURE_INPUT = umbar
                     }
 				}
+                NOT = { scope:culture = culture:umbaredain }
                 #portrait_era1_armor_trigger = yes 
             }
             modifier = {
@@ -2680,7 +2865,8 @@
  					portrait_commoner_armor_in_army_trigger = { 
                         CULTURE_INPUT = umbar
                     }
-                } 				
+                } 
+                NOT = { scope:culture = culture:umbaredain }			
             }
         }
     }	
@@ -2694,7 +2880,7 @@
 				range = { 0.51 0.74 } # For the randomness to work correctly
             }
         }
-        outfit_tags = { military_outfit umbar_war_prince }
+        outfit_tags = { military_outfit umbar_war_high umbar_war_prince }
         weight = {
             base = 0
             modifier = {
@@ -2702,6 +2888,7 @@
                 portrait_high_nobles_armor_trigger = {
                     CULTURE_INPUT = umbar
                 }
+                NOT = { scope:culture = culture:umbaredain }
                 #has_ep3_dlc_trigger = yes
                 #portrait_era1_trigger = yes
             }
@@ -2710,6 +2897,7 @@
                 portrait_high_nobles_armor_in_army_trigger = {
                     CULTURE_INPUT = umbar
                 }
+                NOT = { scope:culture = culture:umbaredain }
                 #has_ep3_dlc_trigger = yes
 				# OR = {
                 #     portrait_era1_armor_trigger = yes
@@ -2734,7 +2922,7 @@
 				range = { 0 1 }
 			}
         }
-        outfit_tags = { military_outfit tanturaki_war_low }
+        outfit_tags = { military_outfit tanturaki_war_commoner tanturaki_war_low }
         weight = {
             base = 0
             modifier = {
@@ -2779,7 +2967,7 @@
 				range = { 0 1 }
 			}
         }
-        outfit_tags = { military_outfit tanturaki_war_high southern_adunai_war_prince }
+        outfit_tags = { military_outfit tanturaki_war_high tanturaki_war_prince }
         weight = {
             base = 0
             modifier = {
@@ -2814,7 +3002,7 @@
 				range = { 0 1 }
 			}
         }
-        outfit_tags = { military_outfit anbalukkhori_war_low }
+        outfit_tags = { military_outfit anbalukkhori_war_commoner anbalukkhori_war_low }
         weight = {
             base = 0
             modifier = {
@@ -2859,7 +3047,7 @@
 				range = { 0 1 }
 			}
         }
-        outfit_tags = { military_outfit anbalukkhori_war_high southern_adunai_war_prince }
+        outfit_tags = { military_outfit anbalukkhori_war_high anbalukkhori_war_prince }
         weight = {
             base = 0
             modifier = {
@@ -2894,7 +3082,7 @@
 				range = { 0 1 }
 			}
         }
-        outfit_tags = { military_outfit bellakari_war_commoner }
+        outfit_tags = { military_outfit bellakari_war_commoner bellakari_war_low }
         weight = {
             base = 0
             modifier = {
@@ -2948,7 +3136,7 @@
 				range = { 0 1 }
 			}
         }
-        outfit_tags = { military_outfit bellakari_war_prince }
+        outfit_tags = { military_outfit bellakari_war_high bellakari_war_prince }
         weight = {
             base = 0
             modifier = {
