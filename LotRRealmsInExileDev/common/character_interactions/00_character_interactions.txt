@@ -301,6 +301,25 @@ offer_vassalization_interaction = {
 			}
 			add = 25
 		}
+		#LotR - Gân Head of Faith Vassalization
+		modifier = { # Vassalization of the First Elder of Gân
+			desc = offer_vassalization_sanctum_of_the_maimaki_tt
+			trigger = {
+				AND = {
+					scope:actor = { 
+						has_culture = culture:ganim
+						has_faith = faith:faith_gan
+						has_primary_title = title:k_gan
+					}
+					scope:recipient = { 
+						has_culture = culture:ganim
+						has_title = title:d_sanctum_of_the_maimaki
+						has_faith = faith:faith_gan
+					}
+				}				
+			}
+			add = 200
+		}
 
 		# PERKS
 		modifier = { # Perk boost

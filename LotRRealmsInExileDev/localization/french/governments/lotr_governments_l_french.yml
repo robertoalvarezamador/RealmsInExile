@@ -110,3 +110,13 @@
  #oligarchy_vassal_desc should get it's own game concept
  oligarchy_vassal_desc: "$game_concept_oligarchy_government_desc$"
  #government_is_oligarchy: "est une oligarchie"
+
+ government_change_rights: "Administration locale"
+ government_change_rights_default: "Aucune $government_change_rights|l$"
+ government_change_rights_default_short: "Par défaut"
+ government_change_rights_protected: "$government_change_rights$ protégée"
+ government_change_rights_protected_desc: "#emphasis #bold Privilèges du [vassal|El] :#!#!\n$EFFECT_LIST_BULLET$Le [liege|El] ne peut pas révoquer les [titles|El] des [vassals|El]\n$EFFECT_LIST_BULLET$ Le [liege|El] ne peut pas exiger que les [vassals|El] adoptent un [government|El] de type [administrative|El]\n\n#flavor Le [vassal|El] est assuré d’être propriétaire de ses [titles|El], puisque le [liege|El] ne peut pas les révoquer, qu’il ait un [Concept('revoke_title_reason','motif')|E] ou non.\n\nLe vassal bénéficie également d’un statut de protection spécial, le pays lui reconnaissant officiellement le droit à conserver son propre mode de [government|El].#!"
+ government_change_rights_protected_short: "Accordé"
+
+ demand_admin_contract: "[recipient.Custom('FR_le_Char_U_Pi')|U][recipient.GetShortUIName] possède le privilège de vassal #high $government_change_rights_protected$#!"
+ ADMIN_ACCEPTANCE_CONRACT_REASON: "Bénéficie du privilège de vassal « $government_change_rights_protected$ » : $VALUE|=+0$"

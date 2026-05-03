@@ -843,6 +843,24 @@ gondor.0501 = { # Denethor reacts to Aragorn's return
 		custom_tooltip = gondor.0501.a.tt1
 		custom_tooltip = gondor.0501.a.tt2
 
+		if = {
+			limit = {
+				is_confederation_member = yes
+				root.confederation = {
+					any_confederation_member = {
+						has_title = title:e_bellakar
+					}
+				}
+				global_var:bellakar_north_focus = yes
+			}
+			scope:aragorn = {
+				trigger_event = {
+					id = bellakar_story.0227
+					days = 5
+				}
+			}
+		}
+
 		trigger = {
 			trigger_if = {
 				limit = { is_ai = yes }
@@ -1061,6 +1079,8 @@ gondor.0501 = { # Denethor reacts to Aragorn's return
 		}
 	}
 }
+
+
 
 gondor.0502 = { # Aragorn is allowed into Minas Tirith and is coronated
 	content_source = realms_dlc
@@ -6351,7 +6371,19 @@ gondor.2100 = { # Begin the assault on Mordor
 		reference = minas_tirith
 	}
 
-	immediate = { play_music_cue = lotr_cue_gondor }
+	immediate = { 
+		play_music_cue = lotr_cue_gondor
+		if = {
+			limit = {
+				is_gondor = no
+				any_ruler = {is_gondor = yes}
+			}
+			random_ruler = {
+				limit = {is_gondor = yes}
+				save_scope_as = gondor_ruler
+			}
+		}
+	}
 
 	option = {
 		name = gondor.2100.a
@@ -6372,6 +6404,22 @@ gondor.2100 = { # Begin the assault on Mordor
 				}
 				every_tributary = {
 					scope:destroy_mordor_war ?= { add_defender = prev }
+				}
+			}
+		}
+		if = {
+			limit = {
+				exists = title:e_mordor
+				is_gondor = no
+				has_primary_title = title:e_bellakar
+				any_ruler = {is_gondor = yes}
+			}
+			root = {
+				random_character_war = {
+					limit = {
+						using_cb = final_battle_gondor_cb
+					}
+					add_attacker = scope:gondor_ruler
 				}
 			}
 		}

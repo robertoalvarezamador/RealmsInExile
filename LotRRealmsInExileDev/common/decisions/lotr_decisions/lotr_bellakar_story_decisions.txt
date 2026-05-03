@@ -173,12 +173,16 @@ decision_bellakar_zajantak_raids = { # Sponsor Zajantak Raids
 				is_independent_ruler = yes				
 			}
 		}
-		title:e_thon_an_kharlokh.holder = {
-			exists = yes
-			faith_is_evil = yes
-			any_sub_realm_county = {
-				kingdom = title:k_tulwang
-			}				
+		title:e_thon_an_kharlokh = { is_title_created = yes }
+		trigger_if = {
+			limit = {title:e_thon_an_kharlokh = { is_title_created = yes }}
+			title:e_thon_an_kharlokh.holder = {
+				exists = yes
+				faith_is_evil = yes
+				any_sub_realm_county = {
+					kingdom = title:k_tulwang
+				}				
+			}			
 		}
 		global_var:bellakar_south_focus = yes
 	}
