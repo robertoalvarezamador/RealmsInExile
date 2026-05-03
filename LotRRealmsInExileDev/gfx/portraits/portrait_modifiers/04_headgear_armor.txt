@@ -3216,13 +3216,36 @@
 
 	## THANI-HAZAD ##
 
+	thani_hazad_war_commoners = {
+        dna_modifiers = {
+            accessory = {
+                mode = add
+                gene = headgear
+                template = thani_hazad_war_headgear
+				range = { 0.01 0.19 } # For the randomness to work correctly
+            }
+        }
+        outfit_tags = { military_outfit thani_hazad_war_commoner }
+        weight = {
+            base = 0
+            modifier = {
+                add = 110 # larger than the western war headgear
+                has_fp2_dlc_trigger = yes 
+				portrait_wear_helmet_trigger = yes
+                portrait_commoner_armor_trigger = { 
+					CULTURE_INPUT = thani_hazad
+				}
+            }
+        }
+    }
+
     thani_hazad_war_low_nobles = {
         dna_modifiers = {
             accessory = {
                 mode = add
                 gene = headgear
                 template = thani_hazad_war_headgear
-				range = { 0.01 0.49 } # For the randomness to work correctly
+				range = { 0.21 0.49 } # For the randomness to work correctly
             }
         }
         outfit_tags = { military_outfit thani_hazad_war_low }
@@ -3230,16 +3253,11 @@
             base = 0
             modifier = {
                 add = 120 # larger than the western war headgear
-                has_fp2_dlc_trigger = yes 
+
 				portrait_wear_helmet_trigger = yes
-                OR = {
-                    portrait_commoner_armor_trigger = { 
-                        CULTURE_INPUT = thani_hazad
-                    }
-                    portrait_low_nobles_armor_trigger = { 
-                        CULTURE_INPUT = thani_hazad
-                    }
-                }
+                portrait_low_nobles_armor_trigger = { 
+					CULTURE_INPUT = thani_hazad
+				}
             }
         }
     }
@@ -3253,12 +3271,11 @@
 				range = { 0.51 0.99 } # For the randomness to work correctly
             }
         }
-        outfit_tags = { military_outfit thani_hazad_war_high }
+        outfit_tags = { military_outfit thani_hazad_war_high thani_hazad_war_prince }
         weight = {
             base = 0
 			modifier = {
-                add = 130
-                has_fp2_dlc_trigger = yes 				
+                add = 130				
 				portrait_wear_helmet_trigger = yes
                 portrait_high_nobles_armor_trigger = {
                     CULTURE_INPUT = thani_hazad
