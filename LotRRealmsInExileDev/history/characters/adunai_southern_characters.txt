@@ -39383,6 +39383,10 @@ lineofadunazir59bro2 = {
 		birth = yes
 	}
 
+    5359.8.10 = {
+        add_spouse = lineofkrassabarohin29bro2
+    }
+
 	5445.11.6 = {
 		death = { death_reason = death_mysterious }
 	}
@@ -39396,6 +39400,7 @@ lineofadunazir59bro3 = {
 	culture = kharadunaim
 
     father = lineofadunazir59bro2
+    mother = lineofkrassabarohin29bro2
 
     trait = blood_of_numenor_3
 	trait = impatient
@@ -39432,6 +39437,7 @@ lineofadunazir59bro4 = {
 	culture = kharadunaim
 
     father = lineofadunazir59bro2
+    mother = lineofkrassabarohin29bro2
 
     trait = blood_of_numenor_3
 	trait = sadistic
@@ -39543,6 +39549,9 @@ lineofadunazir61 = {
 	5307.1.2 = {
 		birth = yes
 	}
+    5358.3.5 = {
+        add_spouse = lineofkrassabarohin29bro3
+    }
 	5456.1.1 = {
 		death = { death_reason = death_natural_causes }
 	}
@@ -39618,6 +39627,7 @@ lineofadunazir62 = {
 	culture = kharadunaim
 
     father = lineofadunazir61
+    mother = lineofkrassabarohin29bro3
 
     trait = blood_of_numenor_4
 	trait = gregarious
@@ -39652,6 +39662,7 @@ lineofadunazir62sister = {
 	culture = kharadunaim
 
     father = lineofadunazir61
+    mother = lineofkrassabarohin29bro3
 
     trait = blood_of_numenor_3
 	trait = gregarious
@@ -52309,6 +52320,10 @@ lineofbelzirani52 = { # RoA ruler
         add_spouse = lineofziranihin1sister
     }
 
+    5318.1.1 = {
+        set_relation_lover = character:lineofziranihin1sister
+    }
+
     5447.9.10 = {
         death = { death_reason = death_natural_causes }
     }
@@ -53445,10 +53460,20 @@ lineofkrassabarohin29bro = {
 }
 lineofkrassabarohin29browife = {
 	name = Arde_e_ne_e_th
+
+    dynasty = dynasty_zaradan
     religion = faith_thani_hazad
 	female = yes
     culture = kharadunaim
 
+    father = lineofzaradan63
+
+    trait = patient
+    trait = content
+    trait = shy
+    trait = bastard
+
+    trait = education_learning_2
 	trait = blood_of_numenor_4
 	
 	5180.1.1 = {
@@ -53496,6 +53521,71 @@ lineofkrassabarohin29broson = {
 	}
 }
 
+lineofkrassabarohin29broson1 = {
+	name = Imrahil
+	
+    dynasty = dynasty_krassabarohin
+    religion = faith_thani_hazad
+    culture = kharadunaim
+	
+    father = lineofkrassabarohin29broson
+    mother = linemispirtwo1sister
+
+    trait = arrogant
+    trait = brave
+    trait = just
+
+    diplomacy = 5
+    martial = 7
+    stewardship = 4
+    intrigue = 5
+    learning = 6
+    prowess = 8
+
+    trait = education_martial_3
+	trait = blood_of_numenor_4
+	
+	5337.1.19 = {
+		birth = yes
+	}
+	5495.12.30 = {
+		death = { death_reason = death_natural_causes }
+	}
+}
+
+lineofkrassabarohin29broson2 = {
+	name = Inzilbe_e_lin
+    female = yes
+	
+    dynasty = dynasty_krassabarohin
+    religion = faith_thani_hazad
+    culture = kharadunaim
+	
+    father = lineofkrassabarohin29broson
+    mother = linemispirtwo1sister
+
+    trait = honest
+    trait = stubborn
+    trait = temperate
+
+    diplomacy = 8
+    martial = 0
+    stewardship = 7
+    intrigue = 4
+    learning = 5
+    prowess = 3
+
+    trait = education_stewardship_3
+	trait = blood_of_numenor_4
+	
+	5343.2.14 = {
+		birth = yes
+	}
+	5482.1.18 = {
+		death = { death_reason = death_natural_causes }
+	}
+}
+
 lineofkrassabarohin29bro1 = {
 	name = Inzilbor
 	
@@ -53526,10 +53616,151 @@ lineofkrassabarohin29bro1 = {
     5300.7.7 = {
         add_spouse = lineofadunazir58bro2
     }
+    5301.3.28 = {
+        set_relation_soulmate = character:lineofadunazir58bro2
+    }
     5382.5.1 = {
         employer = lineofkrassabarohin31
     }
 	5410.2.18 = {
+		death = { death_reason = death_natural_causes }
+	}
+}
+
+lineofkrassabarohin29bro2 = {
+    name = Kastaphe_e_l
+    female = yes
+	
+    dynasty = dynasty_krassabarohin
+    religion = faith_thani_hazad
+    culture = kharadunaim
+	
+    father = lineofkrassabarohin29bro1
+    mother = lineofadunazir58bro2
+
+    trait = fickle
+    trait = lustful
+    trait = lazy
+
+    diplomacy = 6
+    martial = 2
+    stewardship = 3
+    intrigue = 4
+    learning = 1
+    prowess = 8
+
+    trait = education_diplomacy_2
+	trait = blood_of_numenor_4
+	
+	5301.3.28 = {
+		birth = yes
+	}
+	5452.8.18 = {
+		death = { death_reason = death_natural_causes }
+	}
+}
+
+lineofkrassabarohin29bro3 = {
+    name = Azruphe_e_l
+    female = yes
+	
+    dynasty = dynasty_krassabarohin
+    religion = faith_thani_hazad
+    culture = kharadunaim
+	
+    father = lineofkrassabarohin29bro1
+    mother = lineofadunazir58bro2
+
+    trait = humble
+    trait = temperate
+    trait = lazy
+
+    diplomacy = 8
+    martial = 3
+    stewardship = 5
+    intrigue = 4
+    learning = 6
+    prowess = 2
+
+    trait = education_learning_3
+	trait = blood_of_numenor_4
+	
+	5306.10.5 = {
+		birth = yes
+	}
+	5465.2.3 = {
+		death = { death_reason = death_natural_causes }
+	}
+}
+
+lineofkrassabarohin29bro4 = {
+    name = Ni_i_llu_u_phe_e_l
+    female = yes
+	
+    dynasty = dynasty_krassabarohin
+    religion = faith_thani_hazad
+    culture = kharadunaim
+	
+    father = lineofkrassabarohin29bro1
+    mother = lineofadunazir58bro2
+
+    trait = diligent
+    trait = zealous
+    trait = forgiving
+
+    diplomacy = 6
+    martial = 1
+    stewardship = 8
+    intrigue = 4
+    learning = 8
+    prowess = 2
+
+    trait = education_learning_3
+	trait = blood_of_numenor_4
+	
+	5315.3.15 = {
+		birth = yes
+	}
+	5452.8.18 = {
+		death = { death_reason = death_natural_causes }
+	}
+}
+
+lineofkrassabarohin29bro5 = {
+    name = Arnube_e_n
+	
+    dynasty = dynasty_krassabarohin
+    religion = faith_thani_hazad
+    culture = kharadunaim
+	
+    father = lineofkrassabarohin29bro1
+    mother = lineofadunazir58bro2
+
+    trait = stubborn
+    trait = greedy
+    trait = just
+
+    diplomacy = 6
+    martial = 5
+    stewardship = 8
+    intrigue = 2
+    learning = 5
+    prowess = 8
+
+    trait = education_stewardship_3
+	trait = blood_of_numenor_4
+	
+	5332.7.15 = {
+		birth = yes
+	}
+    5355.3.1 = {
+        set_relation_friend = character:lineofziranihin3
+        set_relation_friend = character:lineofziranihin4
+    }
+    5382.1.1 = {
+        employer = lineofziranihin3
+    }
+	5490.7.15 = {
 		death = { death_reason = death_natural_causes }
 	}
 }
@@ -53624,8 +53855,11 @@ lineofkrassabarohin30 = {
     name = Nimruphe_e_l
     female = yes
 
+    dynasty_house = house_dairukhorazar
     religion = faith_thani_hazad
     culture = kharadunaim
+
+    father = lineazariroth19
 
     sexuality = heterosexual
 
@@ -53738,8 +53972,11 @@ lineofkrassabarohin32 = {
     name = Amme_e_th
     female = yes
 
+    dynasty = dynasty_alsariastwo
     religion = faith_thani_hazad
     culture = kharadunaim
+
+    father = linealsariastwo7
 
     sexuality = heterosexual
 
@@ -53811,8 +54048,11 @@ lineofkrassabarohin34 = {
     name = Arphaze_e_ne_e_th
     female = yes
 
+    dynasty = dynasty_erimrazor
     religion = faith_thani_hazad
     culture = kharadunaim
+
+    father = lineofgimilthani24
 
     sexuality = heterosexual
 
@@ -92124,6 +92364,10 @@ lineofziranihin1 = {
 
     5277.7.17 = {
         add_spouse = lineofziranihin2
+    }
+
+    5311.6.16 = {
+        add_trait = widowed
     }
 
     5375.5.7 = {
