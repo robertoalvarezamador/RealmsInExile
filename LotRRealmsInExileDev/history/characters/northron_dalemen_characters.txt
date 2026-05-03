@@ -38564,12 +38564,55 @@ lineofgirig26 = {
 
 ### House Lucrecea ###
 
+lineoflucrecea0 = {
+    name = Obada
+
+	dynasty = dynasty_lucrecea
+    religion = faith_northmen
+    culture = rhovanorim
+
+    6946.11.12 = {
+        birth = yes
+    }
+
+    6978.8.12 = {
+        add_spouse = lineoflucrecea0wife
+    }
+
+    7031.11.12 = {
+		give_nickname = nick_the_old
+	}
+
+    7036.7.21 = {
+        death = { death_reason = death_old_age }
+    }
+}
+
+lineoflucrecea0wife = { #Start as Rhovannic Counts in WotR
+    name = Urraca
+    female = yes
+
+    religion = faith_northmen
+    culture = rhovanorim
+
+    6951.9.19 = {
+        birth = yes
+    }
+
+    7018.4.28 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
 lineoflucrecea1 = { #Start as Rhovannic Counts in WotR
     name = Alatheo
 
 	dynasty = dynasty_lucrecea
     religion = faith_northmen
     culture = rhovanorim
+
+    father = lineoflucrecea0
+    mother = lineoflucrecea0wife
 
     6981.9.19 = {
         birth = yes
