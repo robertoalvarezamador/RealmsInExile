@@ -11299,7 +11299,28 @@ lineofbyrgarth28 = { # By sheer force of her competence, her father appointed he
         birth = yes
     }
 
+    6981.3.12 = {
+        add_matrilineal_spouse = lineofbyrgarth28husband
+    }
+
     7032.3.17 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofbyrgarth28husband = {
+    name = Klalg 
+
+    religion = faith_kerkassk
+    culture = ulgath
+
+    sexuality = heterosexual
+
+    6954.8.22 = {
+        birth = yes
+    }
+
+    7023.6.27 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -11796,6 +11817,7 @@ lineofbyrgarth44 = {
     religion = faith_kerkassk
     culture = ulgath
 
+    father = lineofbyrgarth28husband
     mother = lineofbyrgarth28
 
     sexuality = heterosexual
@@ -11899,6 +11921,7 @@ lineofbyrgarth47 = {
     religion = faith_kerkassk
     culture = ulgath
 
+    father = lineofbyrgarth28husband
     mother = lineofbyrgarth28
 
     sexuality = heterosexual
@@ -48882,12 +48905,54 @@ lineofkugavodid40 = {
 ## Other Characters
 
 # The Lord of Blades, Amdûr
+lineofamdur0 = {
+    name = Amdu_u_r
+
+    religion = faith_kerkassk
+    culture = asdriag
+
+    sexuality = heterosexual
+    
+    6962.3.12 = {
+        birth = yes
+    }
+
+    6997.3.12 = {
+        add_spouse = lineofamdur0wife
+    }
+
+	7022.6.21 = {
+        death = { death_reason = death_battle }
+    }
+}
+lineofamdur0wife = {
+    name = Amdu_u_r
+    female = yes
+
+    religion = faith_kerkassk
+    culture = asdriag
+
+    sexuality = heterosexual
+    
+    6960.3.12 = {
+        birth = yes
+    }
+
+	7027.4.16 = {
+        death = { death_reason = death_vanished }
+    }
+}
+
 lineofamdur1 = {
     name = Amdu_u_r
 
     religion = faith_kerkassk
     culture = asdriag
+
     dna = amdur_dna
+
+    father = lineofamdur0
+    mother = lineofamdur0wife
 
     sexuality = asexual
 
