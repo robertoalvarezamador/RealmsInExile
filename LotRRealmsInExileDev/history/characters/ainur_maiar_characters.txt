@@ -106,6 +106,10 @@ lineofmelian = { # Melian
 	504.5.6 = {	# Flees back to the Gardens of Lórien after the death of her husband
 		add_trait = sailed_west
 		employer = lineofingwe2
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
 	}
 }
 
@@ -585,6 +589,10 @@ lineofgandalf = { # Gandalf the Grey, aka Olorin
 		culture = maiar
 		add_trait = sailed_west
 		employer = lineofingwe4
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
 		trait = maiar
 		remove_trait = istari
 		remove_trait = hashishiyah

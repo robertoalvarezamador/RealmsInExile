@@ -265,11 +265,14 @@ sailed_west = {
 			}
 			triggered_desc = {
 				trigger = {
-					is_alive = yes
+					OR = {
+						is_sailed_west_historical_1 = yes
+						is_sailed_west_historical_2 = yes
+					}
 				}
-				desc = trait_sailed_west_character_desc
+				desc = trait_sailed_west_character_historical_desc
 			}
-			desc = trait_sailed_west_character_historical_desc
+			desc = trait_sailed_west_character_desc
 		}
 	}
 }
