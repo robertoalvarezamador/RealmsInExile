@@ -123,7 +123,7 @@ lineofszoranh1 = {
     }
 
     7026.1.1 = {
-		add_spouse = lineofbhalrimscarletsword
+		add_spouse = lineofszoranh2
     }	
 
     7071.9.20 = {
@@ -238,12 +238,66 @@ lineofbhalrimscarletsword = { # Bhalrîm
 }
 
 ### Line of Akvulmes ###
-lineofakvulmes1 = {
+lineofakvulmes0 = {
+    name = Dhara_a_m
+
+    religion = faith_nlkum_kadir
+    culture = vulmaw
+
+    sexuality = heterosexual
+
+    trait = brave
+    trait = gregarious
+    trait = stubborn
+
+    diplomacy = 4
+    martial = 7
+    stewardship = 5
+    intrigue = 5
+    learning = 5
+    prowess = 9
+
+    trait = education_martial_2
+
+    5300.1.19 = {
+        birth = yes
+    }
+
+    5328.8.27 = {
+        add_spouse = lineofakvulmes0wife
+    }
+
+    5384.9.18 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+lineofakvulmes0wife = {
+    name = Lho_o_adu_u_r
+    female = yes
+
+    religion = faith_nlkum_kadir
+    culture = vulmaw
+
+    sexuality = heterosexual
+
+    5306.5.21 = {
+        birth = yes
+    }
+
+    5373.9.18 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofakvulmes1 = { # Rise of Angmar start date ruler
     name = Tha_a_nselo_o_
 
     dynasty = dynasty_akvulmes
     religion = faith_nlkum_kadir
     culture = vulmaw
+
+    father = lineofakvulmes0
+    mother = lineofakvulmes0wife
 
     sexuality = heterosexual
 

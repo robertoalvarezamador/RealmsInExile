@@ -28,6 +28,45 @@
 ############
 
 ### Awọn, Witch Doctor Of The Thâni-Hazâd Swamps
+lineofawon0 = {
+    name = Ayomide
+
+   	religion = faith_dark_drel
+    culture = pel
+
+    sexuality = heterosexual
+
+    6981.9.17 = {
+        birth = yes
+    }
+
+    7007.12.27 = {
+        add_spouse = lineofawon0wife
+    }
+
+    7024.9.21 = {
+        death = { death_reason = death_fall }
+    }
+}
+
+lineofawon0wife = {
+    name = Shibuzo
+    female = yes
+
+    religion = faith_dark_drel
+    culture = pel
+
+    sexuality = heterosexual
+
+    6985.5.20 = {
+        birth = yes
+    }
+
+    7026.4.19 = {
+        death = { death_reason = death_poison }
+    }
+}
+
 lineofawon1 = {
     name = Fishi
     female = yes
@@ -35,6 +74,9 @@ lineofawon1 = {
     dynasty = dynasty_awon
     religion = faith_dark_drel
     culture = adena
+
+    father = lineofawon0
+    mother = lineofawon0wife
 
     sexuality = bisexual
 
@@ -12452,14 +12494,58 @@ lineofarogwe56 = {
 
 
 ### The Bandit King
-lineofbandit1 = {
-    name = Ushenza
+
+lineofbandit0 = {
+    name = Ayomide
+
+   	religion = faith_dark_drel
+    culture = pel
+
+    sexuality = heterosexual
+
+    6950.11.6 = {
+        birth = yes
+    }
+
+    7003.12.27 = {
+        add_spouse = lineofbandit0wife
+    }
+
+    7021.8.21 = {
+        death = { death_reason = death_beaten }
+    }
+}
+
+lineofbandit0wife = {
+    name = Shibuzo
+    female = yes
 
     religion = faith_dark_drel
     culture = pel
-    dna = banditking_dna
+
+    sexuality = heterosexual
+
+    6970.5.20 = {
+        birth = yes
+    }
+
+    7021.8.21 = {
+        death = { death_reason = death_disappearance }
+    }
+}
+
+lineofbandit1 = { # Bandit King
+    name = Ushenza
 
     dynasty = dynasty_ushenzi
+    religion = faith_dark_drel
+    culture = pel
+
+    dna = banditking_dna
+
+    father = lineofbandit0
+    mother = lineofbandit0wife
+
     sexuality = asexual
 
     trait = gregarious

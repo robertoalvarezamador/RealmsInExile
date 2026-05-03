@@ -328342,10 +328342,6 @@ lineofmaborakim7 = {
 
     sexuality = heterosexual
 
-    trait = gluttonous
-    trait = honest
-    trait = brave
-
     diplomacy = 6
     martial = 4
     stewardship = 7
@@ -328355,8 +328351,16 @@ lineofmaborakim7 = {
 
     trait = education_stewardship_3
 
-    5388.4.19 = {
+	disallow_random_traits = yes
+
+    5381.4.19 = {
         birth = yes
+    }
+
+	5397.4.19 = {
+        trait = gluttonous
+    	trait = honest
+    	trait = brave
     }
 
     5408.6.22 = {
@@ -328745,12 +328749,54 @@ lineofmaborakim18 = {
 }
 
 ### Line of Dogohirim, ROA vassals of Hathor ###
+lineofdogohirim0 = {
+    name = amanur
+
+    religion = faith_koronande
+    culture = koronandi
+
+    sexuality = heterosexual
+
+    5265.6.9 = {
+        birth = yes
+    }
+
+    5299.8.4 = {
+        add_spouse = lineofdogohirim0wife
+    }
+
+    5342.6.21 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofdogohirim0wife = {
+    name = thukudur
+    female = yes
+
+    religion = faith_koronande
+    culture = koronandi
+
+    sexuality = heterosexual
+
+    5275.8.11 = {
+        birth = yes
+    }
+
+    5355.8.20 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
 lineofdogohirim1 = {
     name = kimar
 
     dynasty = dynasty_dogohirim
     religion = faith_hathor
     culture = hathorim
+
+	father = lineofdogohirim0
+	mother = lineofdogohirim0wife
 
     sexuality = asexual
 
@@ -328892,10 +328938,6 @@ lineofdogohirim5 = {
 
     sexuality = heterosexual
 
-    trait = gluttonous
-    trait = patient
-    trait = sadistic
-
     diplomacy = 5
     martial = 4
     stewardship = 4
@@ -328905,8 +328947,16 @@ lineofdogohirim5 = {
 
     trait = education_learning_2
 
-    5385.8.26 = {
+	disallow_random_traits = yes
+
+    5380.8.26 = {
         birth = yes
+    }
+
+	5396.8.26 = {
+        trait = gluttonous
+    	trait = patient
+    	trait = sadistic
     }
 
     5407.5.18 = {
@@ -329469,6 +329519,44 @@ lineofdogohirim21 = {
 }
 
 ### Line of Hirakumim ###
+lineofhirakumim0 = {
+    name = aathuk
+
+    religion = faith_koronande
+    culture = koronandi
+
+    sexuality = heterosexual
+
+    5274.6.9 = {
+        birth = yes
+    }
+
+    5301.8.4 = {
+        add_spouse = lineofhirakumim0wife
+    }
+
+    5362.6.19 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofhirakumim0wife = {
+    name = gibibor
+    female = yes
+
+    religion = faith_koronande
+    culture = koronandi
+
+    sexuality = heterosexual
+
+    5278.8.11 = {
+        birth = yes
+    }
+
+    5377.2.9 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
 
 lineofhirakumim1 = {
     name = hathok
@@ -329476,6 +329564,9 @@ lineofhirakumim1 = {
     dynasty = dynasty_hirakumim
     religion = faith_hathor
     culture = hathorim
+
+	father = lineofhirakumim0
+	mother = lineofhirakumim0wife
 
     sexuality = heterosexual
 
@@ -338991,12 +339082,54 @@ lineofmpeloarugail18 = {
 }
 
 ### Line of Nsaankuuil ###
+lineofnsaankuuil0 = {
+    name = ceejek
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    5280.1.8 = {
+        birth = yes
+    }
+
+    5304.8.4 = {
+        add_spouse = lineofnsaankuuil0wife
+    }
+
+    5367.8.27 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofnsaankuuil0wife = {
+    name = duguk
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    5285.11.8 = {
+        birth = yes
+    }
+
+    5362.6.22 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
 lineofnsaankuuil1 = {
     name = olidul
 
     dynasty = dynasty_nsaankuuil
     religion = faith_amav
     culture = inkamakil
+
+	father = lineofnsaankuuil0
+	mother = lineofnsaankuuil0wife
 
     sexuality = heterosexual
 
@@ -345840,12 +345973,54 @@ lineofmiraruubuil24 = {
 }
 
 ### Line of Gamojekumail ###
+lineofgamojekumail0 = {
+    name = gamomula
+
+    religion = faith_amav
+    culture = mumakanil
+
+    sexuality = heterosexual
+
+    5267.7.9 = {
+        birth = yes
+    }
+
+    5299.8.4 = {
+        add_spouse = lineofgamojekumail0wife
+    }
+
+    5334.5.24 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofgamojekumail0wife = {
+    name = kumaka
+    female = yes
+
+    religion = faith_amav
+    culture = mumakanil
+
+    sexuality = heterosexual
+
+    5266.9.12 = {
+        birth = yes
+    }
+
+    5342.5.19 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
 lineofgamojekumail1 = {
     name = piramaka
 
     dynasty = dynasty_gamojekumail
     religion = faith_amav
     culture = mumakanil
+	
+	father = lineofgamojekumail0
+	mother = lineofgamojekumail0wife
 
     sexuality = heterosexual
 
@@ -349161,12 +349336,54 @@ lineofdhogomulae21 = {
 }
 
 ### Line of Gavikhalae ###
+lineofgavikhalae0 = {
+    name = mashosh
+
+    religion = faith_tyar
+    culture = sharaeke
+
+    sexuality = heterosexual
+
+    5295.1.8 = {
+        birth = yes
+    }
+
+    5319.8.4 = {
+        add_spouse = lineofgavikhalae0wife
+    }
+
+    5367.6.21 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofgavikhalae0wife = {
+    name = bashiili
+    female = yes
+
+    religion = faith_tyar
+    culture = sharaeke
+
+    sexuality = heterosexual
+
+    5291.10.9 = {
+        birth = yes
+    }
+
+    5367.6.19 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
 lineofgavikhalae1 = {
     name = keeuvaku
 
     dynasty = dynasty_gavikhalae
     religion = faith_tyar
     culture = dusherae
+
+	father = lineofgavikhalae0
+	mother = lineofgavikhalae0wife
 
     sexuality = bisexual
 
@@ -350263,12 +350480,54 @@ lineofandhaagavai19 = {
 }
 
 ### Line of Shalanarai ###
+lineofshalanarai0 = {
+    name = gamomula
+
+    religion = faith_amav
+    culture = sharaeke
+
+    sexuality = heterosexual
+
+    5300.1.8 = {
+        birth = yes
+    }
+
+    5337.8.4 = {
+        add_spouse = lineofshalanarai0wife
+    }
+
+    5372.6.21 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofshalanarai0wife = {
+    name = kumaka
+    female = yes
+
+    religion = faith_amav
+    culture = sharaeke
+
+    sexuality = heterosexual
+
+    5311.11.8 = {
+        birth = yes
+    }
+
+    5378.6.22 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
 lineofshalanarai1 = {
     name = tukuvaku
 
     dynasty = dynasty_shalanarai
     religion = faith_amav
     culture = sharaeke
+
+	father = lineofshalanarai0
+	mother = lineofshalanarai0wife
 
     sexuality = heterosexual
 
@@ -351215,12 +351474,54 @@ lineofkaimamuri15 = {
 }
 
 ### Line of Tarasaraki ###
+lineoftarasaraki0 = {
+    name = kumak
+
+    religion = faith_amav
+    culture = tuktani
+
+    sexuality = heterosexual
+
+    5315.6.8 = {
+        birth = yes
+    }
+
+    5341.8.4 = {
+        add_spouse = lineoftarasaraki0wife
+    }
+
+    5387.6.21 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftarasaraki0wife = {
+    name = masosokum
+    female = yes
+
+    religion = faith_amav
+    culture = tuktani
+
+    sexuality = heterosexual
+
+    5321.10.9 = {
+        birth = yes
+    }
+
+    5377.8.20 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
 lineoftarasaraki1 = {
     name = urogipal
 
     dynasty = dynasty_tarasaraki
     religion = faith_amav
     culture = tuktani
+
+	father = lineoftarasaraki0
+    mother = lineoftarasaraki0wife
 
     sexuality = heterosexual
 
