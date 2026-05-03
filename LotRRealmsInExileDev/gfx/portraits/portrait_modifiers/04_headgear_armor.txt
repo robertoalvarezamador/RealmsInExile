@@ -757,6 +757,7 @@
 						CULTURE_INPUT = numenorean
 					}
 				}
+				NOT = { scope:culture = culture:tanturaki }
 			}
 		}
 	}
@@ -784,6 +785,7 @@
 						CULTURE_INPUT = numenorean
 					}
 				}
+				NOT = { scope:culture = culture:tanturaki }
 			}
 		}
 	}
@@ -805,6 +807,7 @@
                 portrait_war_nobles_helmet_trigger = {
                     CULTURE_INPUT = numenorean
                 }
+				NOT = { scope:culture = culture:tanturaki }
 			}
 		}
 	}
@@ -1413,6 +1416,100 @@
 						CULTURE_INPUT = umbar
 					}
 				}	
+			}
+		}
+	}
+
+	tanturaki_war_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = anbalukkhori_war_headgear
+				range = { 0.01 0.24 } # For the randomness to work correctly
+			}
+		}
+        outfit_tags = { military_outfit tanturaki_war_low }		
+		weight = {
+			base = 0
+            modifier = {
+                add = 120
+				portrait_wear_helmet_trigger = yes				
+                portrait_commoner_armor_trigger = {
+                    CULTURE_INPUT = numenorean
+                }
+				scope:culture = culture:tanturaki
+            }
+		}
+	}
+
+	tanturaki_war_low_nobility = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = anbalukkhori_war_headgear
+				range = { 0.26 0.49 } # For the randomness to work correctly
+			}
+		}
+        outfit_tags = { military_outfit tanturaki_war_low }		
+		weight = {
+			base = 0
+            modifier = {
+                add = 120
+				portrait_wear_helmet_trigger = yes				
+                portrait_low_nobles_armor_trigger = {
+                    CULTURE_INPUT = numenorean
+				}
+				scope:culture = culture:tanturaki			
+            }
+		}
+	}
+	
+	tanturaki_war_high_nobility = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = anbalukkhori_war_headgear
+				range = { 0.51 0.74 } # For the randomness to work correctly
+			}
+		}
+        outfit_tags = { military_outfit tanturaki_war_high }		
+		weight = {
+			base = 0
+            modifier = {
+                add = 130
+				portrait_wear_helmet_trigger = yes			
+                portrait_high_nobles_armor_trigger = {
+                    CULTURE_INPUT = numenorean
+                }
+				scope:culture = culture:tanturaki
+            }
+		}
+	}
+	
+	tanturaki_war_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = anbalukkhori_war_headgear
+				range = { 0.76 0.99 } # For the randomness to work correctly
+			}
+		}
+        outfit_tags = { military_outfit tanturaki_war_high southern_adunai_war_prince }		
+		weight = {
+			base = 0
+			modifier = {
+				add = 140
+				portrait_wear_helmet_trigger = yes
+				OR = {
+					portrait_royalty_armor_trigger = {
+						CULTURE_INPUT = numenorean
+					}
+				}
+				scope:culture = culture:tanturaki
 			}
 		}
 	}
