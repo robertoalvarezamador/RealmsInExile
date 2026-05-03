@@ -3111,6 +3111,28 @@ lotr_confederation_setup_effect = {
 		}
 	}
 
+	### Aukar Confederation ###
+	if = {
+		limit = {
+			game_start_date >= 5345
+			game_start_date <= 5385
+		}
+		title:c_durwal.holder = {
+			create_confederation = {
+				name = CONFEDERATION_NAME_AUKAR
+			}
+			scope:new_confederation = {
+				set_variable = {
+					name = confederation_culture
+					value = culture:aukuag
+				}
+				add_confederation_member = title:c_sarmur.holder
+				add_confederation_member = title:c_tan.holder
+				add_confederation_member = title:c_hafarh.holder
+			}
+		}
+	}
+
 	### Bellanarûd Confederation ###
 	if = { #With Bellakars authority weakened, the tribes of the hinterlands have to organize themselves
 		limit = {

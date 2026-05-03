@@ -7385,6 +7385,80 @@ arsasan_mints_01 = { # Arsasan Mints
 
 }
 
+# The Blue Palace of Qarsa #
+wonder_qarsa_palace_01 = { # Blue Palace
+	type_icon = "ep3_meteora.dds"
+
+	construction_time = slow_construction_time
+	cost_gold = 3000
+	can_construct = {
+		building_requirement_castle_city_church = { LEVEL = 01 }
+		NOT = { is_orc = yes }
+		scope:holder ?= {
+			culture = {
+				has_innovation = innovation_hoardings
+			}
+		}
+	}
+
+	province_modifier = {
+		monthly_income = 1
+		stationed_light_cavalry_pursuit_mult = 0.1
+		stationed_light_cavalry_damage_mult = 0.2
+	}
+
+	county_holder_character_modifier = {
+		diplomacy = 1
+		monthly_prestige = 0.5
+		monthly_dynasty_prestige = 0.05
+	}
+
+	ai_value = {
+		base = 100
+	}
+
+	type = special
+	flag = travel_point_of_interest_diplomatic
+	next_building = wonder_qarsa_palace_02
+}
+
+wonder_qarsa_palace_02 = { # Royal Barracks
+	type_icon = "ep3_meteora.dds"
+
+	construction_time = slow_construction_time
+	cost_gold = 1000
+	can_construct = {
+		building_requirement_castle_city_church = { LEVEL = 02 }
+		NOT = { is_orc = yes }
+		scope:holder ?= {
+			culture = {
+				has_innovation = innovation_hoardings
+			}
+		}
+	}
+
+	province_modifier = {
+		monthly_income = 1.75
+		stationed_light_cavalry_pursuit_mult = 0.2
+		stationed_light_cavalry_damage_mult = 0.3
+		stationed_light_cavalry_toughness_mult = 0.2
+	}
+
+	county_holder_character_modifier = {
+		diplomacy = 1
+		monthly_prestige = 1
+		monthly_dynasty_prestige = 0.1
+	}
+
+	ai_value = {
+		base = 100
+	}
+
+	type = special
+	flag = travel_point_of_interest_diplomatic
+	flag = fully_upgraded
+}
+
 ### THE ANDUIN VALE ###
 
 # The Hall of Beorn #
