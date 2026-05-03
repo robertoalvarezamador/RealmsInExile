@@ -1906,7 +1906,7 @@ fire_intro_events_3000 = {
 				id = lotr_intro_events.6012
 				days = 1
 			}
-			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = story_content }
+			# lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = story_content } #Already bookmarked character
 		}
 	}
 
@@ -2501,7 +2501,35 @@ fire_intro_events_3000 = {
 		}
 	}
 
+	character:lineofwaldan6 = { # Waldandings
+		if = {
+			limit = {
+				is_alive = yes
+				is_landed = yes
+			}
+			trigger_event = {
+				id = lotr_intro_events.6605
+				days = 1
+			}
+			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
+		}
+	}
+
 	character:lineofwaldan8 = { # Waldandings
+		if = {
+			limit = {
+				is_alive = yes
+				is_landed = yes
+			}
+			trigger_event = {
+				id = lotr_intro_events.6605
+				days = 1
+			}
+			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
+		}
+	}
+
+	character:lineofwaldan11 = { # Waldandings
 		if = {
 			limit = {
 				is_alive = yes
