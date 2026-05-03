@@ -1,0 +1,76 @@
+#################################
+### No Horns + Maille = 01_lo ###
+#################################
+
+pdxmesh = {
+	name = "f_headgear_adunaic_war_01_lo_mesh"
+	file = "f_headgear_adunaic_war_01_lo.mesh"
+
+	blend_shape = { id = "f_headgear_adunaic_war_01_lo_bs_fat"			type = "f_headgear_adunaic_war_01_lo_bs_fat.mesh" }
+	blend_shape = { id = "f_headgear_adunaic_war_01_lo_bs_gaunt"		type = "f_headgear_adunaic_war_01_lo_bs_gaunt.mesh" }
+	blend_shape = { id = "f_headgear_adunaic_war_01_lo_bs_dwarf"		type = "f_headgear_adunaic_war_01_lo_bs_dwarf.mesh" }
+	blend_shape = { id = "f_headgear_adunaic_war_01_lo_bs_muscular"		type = "f_headgear_adunaic_war_01_lo_bs_muscular.mesh" }
+
+	meshsettings = {
+		name = "f_headgear_adunaic_war_01_lo"
+		index = 0
+		texture_diffuse = "umbar_headgear_war_01_lo_diffuse.dds"
+		texture_normal = "adunaic_headgear_war_01_normal.dds"
+		texture_specular = "adunaic_headgear_war_01_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "f_headgear_umbar_war_01_lo_entity"
+	pdxmesh = "f_headgear_adunaic_war_01_lo_mesh"
+
+	attribute = { name = "bs_fat_1"									blend_shape = "f_headgear_adunaic_war_01_lo_bs_fat" }
+	attribute = { name = "bs_gaunt_1"								blend_shape = "f_headgear_adunaic_war_01_lo_bs_gaunt" }
+	attribute = { name = "bs_dwarf_1"								blend_shape = "f_headgear_adunaic_war_01_lo_bs_dwarf" }
+	attribute = { name = "bs_muscular_1"							blend_shape = "f_headgear_adunaic_war_01_lo_bs_muscular" }
+
+}
+
+entity = {
+	name = "f_headgear_bellakari_war_01_lo_entity"
+	pdxmesh = "f_headgear_adunaic_war_01_lo_mesh"
+
+	meshsettings = {
+		name = "f_headgear_adunaic_war_01_lo"
+		index = 0
+		texture_diffuse = "bellakari_headgear_war_01_lo_diffuse.dds"
+		texture_normal = "adunaic_headgear_war_01_normal.dds"
+		texture_specular = "adunaic_headgear_war_01_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+
+	attribute = { name = "bs_fat_1"									blend_shape = "f_headgear_adunaic_war_01_lo_bs_fat" }
+	attribute = { name = "bs_gaunt_1"								blend_shape = "f_headgear_adunaic_war_01_lo_bs_gaunt" }
+	attribute = { name = "bs_dwarf_1"								blend_shape = "f_headgear_adunaic_war_01_lo_bs_dwarf" }
+	attribute = { name = "bs_muscular_1"							blend_shape = "f_headgear_adunaic_war_01_lo_bs_muscular" }
+
+}
+
+entity = {
+	name = "f_headgear_kharadunaim_war_01_lo_entity"
+	pdxmesh = "f_headgear_adunaic_war_01_lo_mesh"
+
+	meshsettings = {
+		name = "f_headgear_adunaic_war_01_lo"
+		index = 0
+		texture_diffuse = "kharadunaim_headgear_war_01_lo_diffuse.dds"
+		texture_normal = "adunaic_headgear_war_01_normal.dds"
+		texture_specular = "adunaic_headgear_war_01_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+
+	attribute = { name = "bs_fat_1"									blend_shape = "f_headgear_adunaic_war_01_lo_bs_fat" }
+	attribute = { name = "bs_gaunt_1"								blend_shape = "f_headgear_adunaic_war_01_lo_bs_gaunt" }
+	attribute = { name = "bs_dwarf_1"								blend_shape = "f_headgear_adunaic_war_01_lo_bs_dwarf" }
+	attribute = { name = "bs_muscular_1"							blend_shape = "f_headgear_adunaic_war_01_lo_bs_muscular" }
+
+}
