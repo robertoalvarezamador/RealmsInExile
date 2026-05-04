@@ -35,7 +35,7 @@ dynasty_haleth = { # Line of Haleth
 }
 
 ### NUMENOREAN DYNASTIES ###
-dynasty_elros = { # Line of Elros
+dynasty_elros = { # Line of Elros, CoA by AresOrion
 	pattern="pattern_solid.tga"
 	color1=black
 	color2=black
@@ -169,8 +169,8 @@ dynasty_elros = { # Line of Elros
 dynasty_elendil = {
 	pattern="pattern_solid.dds"
 	color1=rgb { 0 31 61 }
-	color2=white
-	color3=red
+	color2=rgb { 0 31 61 }
+	color3=white
 	colored_emblem={
 		color1=white
 		texture="ce_cc_edain_border_28.dds"
@@ -407,30 +407,55 @@ house_ereinion_lindefirion = {
 
 # Anorien
 dynasty_anarion = { # Line of Anarion
-	pattern = "pattern_diamond_01.dds"
-	color1 = "gondor_blue"
-	color2 = "white"
-	color3 = "gondor_blue"
-	colored_emblem = {
-		texture = "ce_pattern_square_01.dds"
-		color1 = "gondor_blue"
-		color2 = "white"
+	pattern="pattern_solid.dds"
+	color1=gondor_blue
+	color2=gondor_blue
+	color3=white
+	colored_emblem={
+		color1=gondor_blue
+		color2=white
+		texture="ce_pattern_square_01.dds"
+		instance={
+			depth=2.010000
+		}
+
 	}
-	colored_emblem = {
-		texture = "ce_gondor_06.dds"
-		color1 = "white"
-		instance = { scale = { 0.65 0.65 } }
+
+	colored_emblem={
+		color1=rgb { 1 40 106 }
+		color2=white
+		texture="ce_pattern_diamond_01.dds"
+		instance={
+			depth=3.010000
+		}
+
 	}
-	colored_emblem = {
-		texture = "ce_edain_stars_01.dds"
-		color1 = "white"
-		instance = { scale = { 0.65 0.65 } position = { 0.5 0.47 } }
+
+	colored_emblem={
+		color1=white
+		texture="ce_gondor_06.dds"
+		instance={
+			scale={ 0.650000 0.650000 }
+			depth=1.010000
+		}
+
 	}
+
+	colored_emblem={
+		color1=white
+		texture="ce_edain_stars_01.dds"
+		instance={
+			position={ 0.500000 0.470000 }
+			scale={ 0.650000 0.650000 }
+		}
+
+	}
+
 }
 house_roquendilin={
-	pattern="pattern_diamond_01.dds"
+	pattern="pattern_solid.dds"
 	color1=rgb { 21 49 24 }
-	color2=white
+	color2={ 21 49 24 }
 	color3=rgb { 21 49 24 }
 	colored_emblem={
 		color1=rgb { 13 43 16 }
@@ -440,7 +465,9 @@ house_roquendilin={
 			scale={ 0.900000 0.900000 }
 			depth=6.010000
 		}
+
 	}
+
 	colored_emblem={
 		color1=white
 		texture="ce_rohan_border_02.dds"
@@ -448,7 +475,9 @@ house_roquendilin={
 			scale={ 0.600000 0.600000 }
 			depth=1.010000
 		}
+
 	}
+
 	colored_emblem={
 		color1=white
 		color2=rgb { 21 49 24 }
@@ -459,13 +488,16 @@ house_roquendilin={
 			depth=2.010000
 			rotation=345
 		}
+
 		instance={
 			position={ 0.670000 0.665000 }
 			scale={ 0.200000 0.200000 }
 			depth=3.010000
 			rotation=15
 		}
+
 	}
+
 	colored_emblem={
 		color1=white
 		texture="ce_cc_tree_03.dds"
@@ -474,7 +506,9 @@ house_roquendilin={
 			scale={ 0.400000 0.400000 }
 			depth=5.010000
 		}
+
 	}
+
 	colored_emblem={
 		color1=white
 		texture="ce_cc_edain_stars_06.dds"
@@ -484,19 +518,23 @@ house_roquendilin={
 			depth=8.010000
 			rotation=180
 		}
+
 		instance={
 			position={ 0.125000 0.500000 }
 			scale={ 0.250000 0.250000 }
 			depth=9.010000
 			rotation=270
 		}
+
 		instance={
 			position={ 0.875000 0.500000 }
 			scale={ 0.250000 0.250000 }
 			depth=10.010000
 			rotation=90
 		}
+
 	}
+
 	colored_emblem={
 		color1=white
 		color2=rgb { 162 107 77 }
@@ -506,7 +544,19 @@ house_roquendilin={
 			scale={ 0.500000 0.500000 }
 			depth=4.010000
 		}
+
 	}
+
+	colored_emblem={
+		color1=rgb { 21 49 24 }
+		color2=white
+		texture="ce_pattern_diamond_01.dds"
+		instance={
+			depth=12.010000
+		}
+
+	}
+
 	colored_emblem={
 		color1=white
 		color2=rgb { 197 158 100 }
@@ -516,7 +566,9 @@ house_roquendilin={
 			depth=11.010000
 			rotation=45
 		}
+
 	}
+
 	colored_emblem={
 		color1=white
 		color2=white
@@ -526,7 +578,9 @@ house_roquendilin={
 			scale={ 0.250000 0.250000 }
 			depth=7.010000
 		}
+
 	}
+
 	colored_emblem={
 		color1=white
 		texture="ce_cc_edain_stars_01.dds"
@@ -534,12 +588,14 @@ house_roquendilin={
 			position={ 0.500000 0.450000 }
 			scale={ 0.400000 0.400000 }
 		}
+
 	}
+
 }
 house_orontur={
-	pattern="pattern_diamond_01.dds"
+	pattern="pattern_solid.dds"
 	color1=rgb { 127 20 34 }
-	color2=white
+	color2=rgb { 127 20 34 }
 	color3=rgb { 127 20 34 }
 	colored_emblem={
 		color1=white
@@ -548,15 +604,19 @@ house_orontur={
 			position={ 0.500000 0.325000 }
 			scale={ 0.150000 0.150000 }
 		}
+
 	}
+
 	colored_emblem={
 		color1=white
 		texture="ce_edain_border_01.dds"
 		instance={
 			scale={ 0.675000 0.675000 }
-			depth=4.010000
+			depth=5.010000
 		}
+
 	}
+
 	colored_emblem={
 		color1=white
 		texture="ce_gondor_06.dds"
@@ -564,7 +624,9 @@ house_orontur={
 			scale={ 0.333000 0.333000 }
 			depth=3.010000
 		}
+
 	}
+
 	colored_emblem={
 		color1=white
 		texture="ce_edain_stars_01.dds"
@@ -573,7 +635,9 @@ house_orontur={
 			scale={ 0.400000 0.400000 }
 			depth=2.010000
 		}
+
 	}
+
 	colored_emblem={
 		color1=white
 		color2=rgb { 127 20 34 }
@@ -582,29 +646,56 @@ house_orontur={
 			scale={ 0.800000 0.800000 }
 			depth=1.010000
 		}
+
 	}
+
+	colored_emblem={
+		color1=rgb { 127 20 34 }
+		color2=white
+		texture="ce_pattern_diamond_01.dds"
+		instance={
+			depth=8.010000
+		}
+
+	}
+
+	colored_emblem={
+		color1=rgb { 127 20 34 }
+		texture="ce_pattern_square_00.dds"
+		instance={
+			position={ 0.500000 0.590000 }
+			scale={ 0.715000 0.715000 }
+			depth=4.010000
+		}
+
+	}
+
 	colored_emblem={
 		color1=rgb { 127 20 34 }
 		color2=white
 		texture="ce_pattern_square_01.dds"
 		instance={
-			depth=5.010000
+			depth=6.010000
 		}
+
 	}
+
 	colored_emblem={
 		color1=white
 		color2=rgb { 127 20 34 }
 		texture="ce_pattern_diamond_gondor_03.dds"
 		instance={
 			scale={ 0.905000 0.905000 }
-			depth=6.010000
+			depth=7.010000
 		}
+
 	}
+
 }
 house_ciryaher={
-	pattern="pattern_diamond_01.dds"
+	pattern="pattern_solid.dds"
 	color1=rgb { 0 94 130 }
-	color2=white
+	color2=rgb { 0 94 130 }
 	color3=rgb { 0 94 130 }
 	colored_emblem={
 		color1=rgb { 157 157 157 }
@@ -614,14 +705,18 @@ house_ciryaher={
 			scale={ 0.850000 0.850000 }
 			depth=3.010000
 		}
+
 	}
+
 	colored_emblem={
 		color1=rgb { 0 94 130 }
 		texture="ce_cc_edain_stars_04.dds"
 		instance={
 			scale={ 0.590000 0.590000 }
 		}
+
 	}
+
 	colored_emblem={
 		color1=white
 		texture="ce_gondor_06.dds"
@@ -630,7 +725,9 @@ house_ciryaher={
 			scale={ 0.250000 0.250000 }
 			depth=1.010000
 		}
+
 	}
+
 	colored_emblem={
 		color1=white
 		texture="ce_border_simple_square_double.dds"
@@ -639,7 +736,19 @@ house_ciryaher={
 			depth=5.010000
 			rotation=45
 		}
+
 	}
+
+	colored_emblem={
+		color1=rgb { 0 94 130 }
+		color2=rgb { 204 201 199 }
+		texture="ce_pattern_diamond_01.dds"
+		instance={
+			depth=6.010000
+		}
+
+	}
+
 	colored_emblem={
 		color1=rgb { 0 94 130 }
 		color2=white
@@ -647,7 +756,9 @@ house_ciryaher={
 		instance={
 			depth=4.010000
 		}
+
 	}
+
 	colored_emblem={
 		color1=rgb { 0 94 130 }
 		texture="ce_numenor_sun_01.dds"
@@ -655,7 +766,9 @@ house_ciryaher={
 			scale={ 0.666000 0.666000 }
 			depth=2.010000
 		}
+
 	}
+
 }
 
 house_artari={
@@ -5959,28 +6072,44 @@ dynasty_isilmonir = {
 }
 ### ARNORIAN DYNASTIES ###
 house_isildur = { #Line of Isildur
-	pattern = "pattern_solid.tga"
-	color1 = "black"
-	color2 = "white"
-	pattern = "pattern_diamond_01.dds"
-	color1 = "black"
-	color2 = "white"
-	color3 = "black"
-	colored_emblem = {
-		texture = "ce_pattern_square_01.dds"
-		color1 = "black"
-		color2 = "white"
+	pattern="pattern_solid.dds"
+	color1=black
+	color2=black
+	color3=white
+	colored_emblem={
+		color1=white
+		texture="ce_arnor_02.dds"
+		instance={
+			scale={ 0.650000 0.650000 }
+		}
+
 	}
-	colored_emblem = {
-		texture = "ce_arnor_02.dds"
-		color1 = "white"
-		instance = { scale = { 0.65 0.65 } }
+
+	colored_emblem={
+		color1=black
+		color2=white
+		texture="ce_pattern_diamond_01.dds"
+		instance={
+			depth=2.010000
+		}
+
 	}
+
+	colored_emblem={
+		color1=black
+		color2=white
+		texture="ce_pattern_square_01.dds"
+		instance={
+			depth=1.010000
+		}
+
+	}
+
 }
 house_gilraen={ # Aragorn's mother's family, Alrain CoA
 	pattern="pattern_solid.dds"
 	color1=rgb { 50 49 49 }
-	color2=yellow
+	color1=rgb { 50 49 49 }
 	color3=black
 	colored_emblem={
 		color1=black
@@ -6108,42 +6237,74 @@ dynasty_arthedain_alt = {
 	}
 }
 house_cardolan = { #Line of Cardolan kings
-	pattern = "pattern_solid.tga"
-	color1 = "cardolan_green"
-	color2 = "white"
-	pattern = "pattern_diamond_01.dds"
-	color1 = "cardolan_green"
-	color2 = "white"
-	color3 = "cardolan_green"
-	colored_emblem = {
-		texture = "ce_pattern_square_01.dds"
-		color1 = "cardolan_green"
-		color2 = "white"
+	pattern="pattern_solid.dds"
+	color1=cardolan_green
+	color2=cardolan_green
+	color3=white
+	colored_emblem={
+		color1=white
+		texture="ce_cardolan_01.dds"
+		instance={
+			scale={ 0.650000 0.650000 }
+		}
+
 	}
-	colored_emblem = {
-		texture = "ce_cardolan_01.dds"
-		color1 = "white"
-		instance = { scale = { 0.65 0.65 } }
+
+	colored_emblem={
+		color1=cardolan_green
+		color2=white
+		texture="ce_pattern_square_01.dds"
+		instance={
+			depth=1.010000
+		}
+
 	}
+
+	colored_emblem={
+		color1=rgb { 49 72 33 }
+		color2=white
+		texture="ce_pattern_diamond_01.dds"
+		instance={
+			depth=2.010000
+		}
+
+	}
+
 }
 house_rhudaur = { #Line of Rhudaur kings
-	pattern = "pattern_solid.tga"
-	color1 = "rhudaur_red"
-	color2 = "white"
-	pattern = "pattern_diamond_01.dds"
-	color1 = "rhudaur_red"
-	color2 = "white"
-	color3 = "rhudaur_red"
-	colored_emblem = {
-		texture = "ce_pattern_square_01.dds"
-		color1 = "rhudaur_red"
-		color2 = "white"
+	pattern="pattern_solid.dds"
+	color1=rhudaur_red
+	color2=rhudaur_red
+	color3=white
+	colored_emblem={
+		color1=rgb { 140 0 30 }
+		color2=white
+		texture="ce_pattern_diamond_01.dds"
+		instance={
+			depth=2.010000
+		}
+
 	}
-	colored_emblem = {
-		texture = "ce_rhudaur_01.dds"
-		color1 = "white"
-		instance = { scale = { 0.65 0.65 } }
+
+	colored_emblem={
+		color1=white
+		texture="ce_rhudaur_01.dds"
+		instance={
+			scale={ 0.650000 0.650000 }
+		}
+
 	}
+
+	colored_emblem={
+		color1=rhudaur_red
+		color2=white
+		texture="ce_pattern_square_01.dds"
+		instance={
+			depth=1.010000
+		}
+
+	}
+
 }
 
 house_gilthol={
@@ -13621,8 +13782,8 @@ dynasty_earendur = {
 dynasty_borinionath={ #CoA by AresOrion
 	pattern="pattern__solid_designer.dds"
 	color1=rgb { 32 62 36 }
-	color2=yellow
-	color3=blue
+	color2=rgb { 32 62 36 }
+	color3=black
 	colored_emblem={
 		color1=rgb { 182 182 182 }
 		color2=rgb { 127 127 127 }

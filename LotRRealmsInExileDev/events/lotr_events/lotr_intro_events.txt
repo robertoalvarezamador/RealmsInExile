@@ -1329,6 +1329,58 @@ lotr_intro_events.2013 = { # Introduction to Adunabar, ruler of Thrar's Folk dur
 	}
 }
 
+lotr_intro_events.2014 = { # Introduction to Glóni, ruler of Durin's Folk and Khazad-dûm during RoA
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.2014.t
+	desc = lotr_intro_events.2014.desc
+	theme = dwarven
+	override_background = {
+		reference = throne_room_dwarf
+	}
+	
+	immediate = {
+		play_music_cue = lotr_cue_dwarves
+		character:lineofdurin64 = { save_scope_as = gloni_III }
+		character:lineofdurin641 = { save_scope_as = loni_the_turncoat }
+	}
+	left_portrait = {
+		character = scope:gloni_III
+		animation = map_dismissal
+	}
+	right_portrait = {
+		character = scope:loni_the_turncoat
+		animation = map_rage
+	}
+	
+	option = { 
+		name = lotr_intro_events.2014.a
+	}
+}
+
+lotr_intro_events.2015 = { # Introduction to Glóni, ruler of Durin's Folk and Khazad-dûm during RoA
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.2015.t
+	desc = lotr_intro_events.2015.desc
+	theme = dwarven
+	override_background = {
+		reference = temple_dwarven
+	}
+	
+	immediate = { play_music_cue = lotr_cue_dwarves }
+	
+	right_portrait = {
+		character = root
+		animation = map_rage
+		camera = camera_body_left_slight
+	}
+	
+	option = { 
+		name = lotr_intro_events.2015.a
+	}
+}
+
 ########################
 ###					 ###
 ### Orc Intro Events ###
