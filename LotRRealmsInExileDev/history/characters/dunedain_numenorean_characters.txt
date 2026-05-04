@@ -3525,6 +3525,27 @@ ruxoalendil1 = { # Father of Adûnahil and Adûnazil
 	}
 
 }
+ruxoalendil1wife = { # Mother of Adûnahil and Adûnazil
+	name = Adu_u_nazir
+	female = yes
+
+	religion = faith_numenorean				
+	culture = numenorean		
+
+	trait = shy			
+	trait = greedy
+    trait = impatient	
+	trait = born_on_numenor
+
+	trait = blood_of_numenor_10
+	2177.10.19 = {				
+		birth = yes	
+	}				
+	2475.9.21 = {				
+		death = { death_reason = death_natural_causes } 
+	}
+
+}
 ruxoalendil2 = { # Adûnahil of Forostar, father of the Ard the Silent
 	name = Adu_u_nahil
 	dynasty = dynasty_minorforostar
@@ -3532,7 +3553,7 @@ ruxoalendil2 = { # Adûnahil of Forostar, father of the Ard the Silent
 	culture = numenorean		
 	
 	father = ruxoalendil1
-	
+	mother = ruxoalendil1wife
 			
 	trait = compassionate			
 	trait = lustful
@@ -3604,7 +3625,7 @@ ruxoalendil3 = { # Adûnazil brother of Adûnahil, his murderer
 	culture = numenorean		
 		
 	father = ruxoalendil1
-		
+	mother = ruxoalendil1wife	
 			
 	trait = arrogant			
 	trait = ambitious
