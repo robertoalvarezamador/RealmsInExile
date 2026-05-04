@@ -119,6 +119,20 @@ glorfindel.0003 = { # The Search Begins
 	}
 	after = {
 		custom_tooltip = glorfindel.0003.tt
+		hidden_effect = { #give free caravan master
+			if = {
+				limit = { NOT = { employs_court_position = travel_leader_court_position } }
+				create_character = {
+					template = travel_leader_court_position_template
+					employer = root
+					save_scope_as = caravan_master
+				}
+				appoint_court_position = {
+					recipient = scope:caravan_master
+					court_position = travel_leader_court_position
+				}
+			}
+		}
 		start_travel_plan = {
 			destination = title:c_cameth_brin.title_province
 			on_arrival_event = glorfindel.0004
@@ -177,6 +191,20 @@ glorfindel.0004 = { # Cameth Brin
 	}
 	after = {
 		custom_tooltip = glorfindel.0004.tt
+		hidden_effect = { #give free caravan master
+			if = {
+				limit = { NOT = { employs_court_position = travel_leader_court_position } }
+				create_character = {
+					template = travel_leader_court_position_template
+					employer = root
+					save_scope_as = caravan_master
+				}
+				appoint_court_position = {
+					recipient = scope:caravan_master
+					court_position = travel_leader_court_position
+				}
+			}
+		}
 		start_travel_plan = {
 			destination = title:c_arhud.title_province
 			on_arrival_event = glorfindel.0005
@@ -239,6 +267,20 @@ glorfindel.0005 = { # Weather Hills
 	}
 	after = {
 		custom_tooltip = glorfindel.0005.tt
+		hidden_effect = { #give free caravan master
+			if = {
+				limit = { NOT = { employs_court_position = travel_leader_court_position } }
+				create_character = {
+					template = travel_leader_court_position_template
+					employer = root
+					save_scope_as = caravan_master
+				}
+				appoint_court_position = {
+					recipient = scope:caravan_master
+					court_position = travel_leader_court_position
+				}
+			}
+		}
 		start_travel_plan = {
 			destination = title:c_tyrn_gorthad.title_province
 			on_arrival_event = glorfindel.0006
@@ -276,6 +318,20 @@ glorfindel.0006 = { # Barrow-downs
 			increase_wounds_effect = { REASON = fight }
 		}
 		custom_tooltip = glorfindel.0006.tt
+		hidden_effect = { #give free caravan master
+			if = {
+				limit = { NOT = { employs_court_position = travel_leader_court_position } }
+				create_character = {
+					template = travel_leader_court_position_template
+					employer = root
+					save_scope_as = caravan_master
+				}
+				appoint_court_position = {
+					recipient = scope:caravan_master
+					court_position = travel_leader_court_position
+				}
+			}
+		}
 		start_travel_plan = {
 			destination = title:c_eastfarthing.title_province
 			on_arrival_event = glorfindel.0007
@@ -339,6 +395,20 @@ glorfindel.0007 = { # The Shire
 	}
 	after = {
 		custom_tooltip = glorfindel.0007.tt
+		hidden_effect = { #give free caravan master
+			if = {
+				limit = { NOT = { employs_court_position = travel_leader_court_position } }
+				create_character = {
+					template = travel_leader_court_position_template
+					employer = root
+					save_scope_as = caravan_master
+				}
+				appoint_court_position = {
+					recipient = scope:caravan_master
+					court_position = travel_leader_court_position
+				}
+			}
+		}
 		start_travel_plan = {
 			destination = title:c_mithrhulond.title_province
 			on_arrival_event = glorfindel.0008
@@ -411,6 +481,20 @@ glorfindel.0009 = { # Mithlond
 	}
 	after = {
 		custom_tooltip = glorfindel.0009.tt
+		hidden_effect = { #give free caravan master
+			if = {
+				limit = { NOT = { employs_court_position = travel_leader_court_position } }
+				create_character = {
+					template = travel_leader_court_position_template
+					employer = root
+					save_scope_as = caravan_master
+				}
+				appoint_court_position = {
+					recipient = scope:caravan_master
+					court_position = travel_leader_court_position
+				}
+			}
+		}
 		start_travel_plan = {
 			destination = title:c_ras_toronion.title_province
 			on_arrival_event = glorfindel.0010
@@ -480,6 +564,20 @@ glorfindel.0010 = { # Forlindon
 	}
 	after = {
 		custom_tooltip = glorfindel.0010.tt
+		hidden_effect = { #give free caravan master
+			if = {
+				limit = { NOT = { employs_court_position = travel_leader_court_position } }
+				create_character = {
+					template = travel_leader_court_position_template
+					employer = root
+					save_scope_as = caravan_master
+				}
+				appoint_court_position = {
+					recipient = scope:caravan_master
+					court_position = travel_leader_court_position
+				}
+			}
+		}
 		start_travel_plan = {
 			destination = title:c_helevorn.title_province
 			on_arrival_event = glorfindel.0011
@@ -556,6 +654,20 @@ glorfindel.0011 = { # Helevorn
 	}
 	after = {
 		custom_tooltip = glorfindel.0010.tt
+		hidden_effect = { #give free caravan master
+			if = {
+				limit = { NOT = { employs_court_position = travel_leader_court_position } }
+				create_character = {
+					template = travel_leader_court_position_template
+					employer = root
+					save_scope_as = caravan_master
+				}
+				appoint_court_position = {
+					recipient = scope:caravan_master
+					court_position = travel_leader_court_position
+				}
+			}
+		}
 		start_travel_plan = {
 			destination = title:c_tir_bronadui.title_province
 			on_arrival_event = glorfindel.0012
@@ -621,6 +733,20 @@ glorfindel.0012 = { # Edge of Forodwaith
 	option = { # This is the peril I was meant to find
 		name = glorfindel.0012.a 
 		custom_tooltip = glorfindel.0012.a.tt
+		hidden_effect = { #give free caravan master
+			if = {
+				limit = { NOT = { employs_court_position = travel_leader_court_position } }
+				create_character = {
+					template = travel_leader_court_position_template
+					employer = root
+					save_scope_as = caravan_master
+				}
+				appoint_court_position = {
+					recipient = scope:caravan_master
+					court_position = travel_leader_court_position
+				}
+			}
+		}
 		start_travel_plan = {
 			destination = title:c_talvi_muri.title_province
 			on_arrival_event = glorfindel.0013
@@ -790,6 +916,20 @@ glorfindel.0014 = { # Aftermath & Travel Home
 	option = { # ok time to go home 
 		name = glorfindel.0014.a 
 		custom_tooltip = glorfindel.0014.a.tt 
+		hidden_effect = { #give free caravan master
+			if = {
+				limit = { NOT = { employs_court_position = travel_leader_court_position } }
+				create_character = {
+					template = travel_leader_court_position_template
+					employer = root
+					save_scope_as = caravan_master
+				}
+				appoint_court_position = {
+					recipient = scope:caravan_master
+					court_position = travel_leader_court_position
+				}
+			}
+		}
 		start_travel_plan = { #Travel home
 			destination = root.capital_county.title_province
 			on_arrival_event = glorfindel.0015
