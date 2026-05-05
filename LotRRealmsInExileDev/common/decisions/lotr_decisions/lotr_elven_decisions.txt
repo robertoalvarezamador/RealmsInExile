@@ -1722,10 +1722,16 @@ decision_reclaim_sirgala = {
 	# IS VALID
 	is_valid = {
 		prestige_level >= high_prestige_level
-		has_title = title:d_siragale # Completely controls the old heartland of the Kingdom / Aerien note: changed to holding the title due to Dwarves getting in the way
-		#completely_controls = title:d_sarn_athrad # Completely controls the old heartland of the Kingdom
+		OR = { # Completely controls the old heartland of the Kingdom / Aerien note: changed to holding the title due to Dwarves getting in the way
+			has_title = title:d_siragale
+			any_vassal_or_below = { has_title = title:d_siragale }
+		}
 		# Vector note - Sarn Athrad had slipped out of Sirgala's control by the mid-late Second Age. More fitting to make this an optional objective.
-		has_title = title:d_hyarromenya # Completely controls the old heartland of the Kingdom / Aerien note: changed to holding the title due to Dwarves getting in the way
+		#completely_controls = title:d_sarn_athrad # Completely controls the old heartland of the Kingdom
+		OR = { # Completely controls the old heartland of the Kingdom / Aerien note: changed to holding the title due to Dwarves getting in the way
+			has_title = title:d_hyarromenya
+			any_vassal_or_below = { has_title = title:d_hyarromenya }
+		}
 		has_medium_hope_or_higher = yes
 	}
 
