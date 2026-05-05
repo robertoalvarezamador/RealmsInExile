@@ -192,6 +192,7 @@ castle_01 = {
 			illustration = @holding_illustration_norse
 			soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/nordic_castle" soundparameter = { "Tier" = 0 } }
 			graphical_cultures = { norse_building_gfx }
+			graphical_regions = { graphical_western }
 		}
 		asset = {
 			type = pdxmesh
@@ -289,7 +290,6 @@ castle_01 = {
 		}
 
 		#Steppe fallbacks
-		#For steppe
 		asset = {
 			type = pdxmesh
 			name = "building_mena_castle_01_mesh"
@@ -297,14 +297,6 @@ castle_01 = {
 			soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/mena_castle" soundparameter = { "Tier" = 0 } }
 			graphical_cultures = { steppe_building_gfx }
 			graphical_regions = { graphical_siberia }
-		}
-		asset = {
-			type = pdxmesh
-			name = "building_mena_castle_01_mesh"
-			illustration = @holding_illustration_mena
-			soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/mena_castle" soundparameter = { "Tier" = 0 } }
-			graphical_cultures = { steppe_building_gfx }
-			graphical_regions = { graphical_steppe }
 		}
 		asset = {
 			type = pdxmesh
@@ -325,8 +317,8 @@ castle_01 = {
 			}
 			illustration = @holding_illustration_western
 			soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 0 } }
-			graphical_regions = { graphical_western graphical_thani_hazad }
 			graphical_cultures = { steppe_building_gfx }
+			graphical_regions = { graphical_thani_hazad }
 		}
 		asset = {
 			type = pdxmesh
@@ -540,8 +532,18 @@ castle_01 = {
 				names = { "building_japanese_castle_01_mesh" "building_korean_castle_01_mesh" }
 				illustration = @holding_illustration_india
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/indian_castle" soundparameter = { "Tier" = 0 } }
-				graphical_cultures = { rhun_building_gfx }
+				graphical_cultures = { steppe_building_gfx rhun_building_gfx }
 				graphical_regions = { graphical_western graphical_mena graphical_steppe }
+			}
+			
+		### Lynerian ###
+			asset = {
+				type = pdxmesh
+				name = "building_mena_castle_01_indian_mesh"
+				illustration = @holding_illustration_india
+				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/indian_castle" soundparameter = { "Tier" = 0 } }
+				graphical_cultures = { lynerian_building_gfx }
+				graphical_regions = { graphical_western}
 			}
 
 		### Harshandatt ###
@@ -992,6 +994,7 @@ castle_02 = {
 			illustration = @holding_illustration_norse
 			soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/nordic_castle" soundparameter = { "Tier" = 1 } }
 			graphical_cultures = { norse_building_gfx }
+			graphical_regions = { graphical_western }
 		}
 		asset = {
 			type = pdxmesh
@@ -1090,15 +1093,6 @@ castle_02 = {
 		}
 
 		#Steppe fallbacks
-		#For steppe
-		asset = {
-			type = pdxmesh
-			name = "building_mena_castle_02_mesh"
-			illustration = @holding_illustration_mena
-			soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/mena_castle" soundparameter = { "Tier" = 1 } }
-			graphical_cultures = { steppe_building_gfx }
-			graphical_regions = { graphical_steppe }
-		}
 		asset = {
 			type = pdxmesh
 			name = "building_mena_castle_02_mesh"
@@ -1114,8 +1108,8 @@ castle_02 = {
 			name = "building_western_castle_02_mesh"
 			illustration = @holding_illustration_western
 			soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 1 } }
-			graphical_regions = { graphical_western }
 			graphical_cultures = { steppe_building_gfx }
+			graphical_regions = { graphical_thani_hazad }
 		}
 		asset = {
 			type = pdxmesh
@@ -1337,8 +1331,18 @@ castle_02 = {
 				names = { "building_japanese_castle_02_mesh" "building_korean_castle_02_mesh" }
 				illustration = @holding_illustration_india
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/indian_castle" soundparameter = { "Tier" = 1 } }
-				graphical_cultures = { rhun_building_gfx }
+				graphical_cultures = { steppe_building_gfx rhun_building_gfx }
 				graphical_regions = { graphical_western graphical_mediterranean graphical_mena graphical_india graphical_steppe }
+			}
+			
+		### Lynerian ###
+			asset = {
+				type = pdxmesh
+				name = "building_mena_castle_02_indian_mesh"
+				illustration = @holding_illustration_india
+				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/indian_castle" soundparameter = { "Tier" = 1 } }
+				graphical_cultures = { lynerian_building_gfx }
+				graphical_regions = { graphical_western}
 			}
 
 		### Harshandatt ###
@@ -1741,6 +1745,7 @@ castle_03 = {
 			illustration = @holding_illustration_norse
 			soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/nordic_castle" soundparameter = { "Tier" = 2 } }
 			graphical_cultures = { norse_building_gfx }
+			graphical_regions = { graphical_western }
 		}
 		asset = {
 			type = pdxmesh
@@ -1839,15 +1844,6 @@ castle_03 = {
 		}
 
 		#Steppe fallbacks
-		#For steppe
-		asset = {
-			type = pdxmesh
-			name = "building_mena_castle_03_mesh"
-			illustration = @holding_illustration_mena
-			soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/mena_castle" soundparameter = { "Tier" = 2 } }
-			graphical_cultures = { steppe_building_gfx }
-			graphical_regions = { graphical_steppe }
-		}
 		asset = {
 			type = pdxmesh
 			name = "building_mena_castle_03_mesh"
@@ -1864,7 +1860,7 @@ castle_03 = {
 			illustration = @holding_illustration_western
 			soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 2 } }
 			graphical_cultures = { steppe_building_gfx }
-			graphical_regions = { graphical_western }
+			graphical_regions = { graphical_thani_hazad }
 		}
 		asset = {
 			type = pdxmesh
@@ -2084,8 +2080,18 @@ castle_03 = {
 				names = { building_japanese_castle_03_mesh building_korean_castle_03_mesh }
 				illustration = @holding_illustration_india
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/indian_castle" soundparameter = { "Tier" = 2 } }
-				graphical_cultures = { rhun_building_gfx }
+				graphical_cultures = { steppe_building_gfx rhun_building_gfx }
 				graphical_regions = { graphical_western graphical_mediterranean graphical_mena graphical_india graphical_steppe }
+			}
+			
+		### Lynerian ###
+			asset = {
+				type = pdxmesh
+				name = "building_mena_castle_03_indian_mesh"
+				illustration = @holding_illustration_india
+				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/indian_castle" soundparameter = { "Tier" = 2 } }
+				graphical_cultures = { lynerian_building_gfx }
+				graphical_regions = { graphical_western}
 			}
 
 		### Harshandatt ###
@@ -2478,6 +2484,7 @@ castle_04 = {
 			illustration = @holding_illustration_norse
 			soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/nordic_castle" soundparameter = { "Tier" = 3 } }
 			graphical_cultures = { norse_building_gfx }
+			graphical_regions = { graphical_western }
 		}
 		asset = {
 			type = pdxmesh
@@ -2576,15 +2583,6 @@ castle_04 = {
 		}
 
 		#Steppe fallbacks
-		#For steppe
-		asset = {
-			type = pdxmesh
-			name = "building_mena_castle_04_mesh"
-			illustration = @holding_illustration_mena
-			soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/mena_castle" soundparameter = { "Tier" = 3 } }
-			graphical_cultures = { steppe_building_gfx }
-			graphical_regions = { graphical_steppe }
-		}
 		asset = {
 			type = pdxmesh
 			name = "building_mena_castle_04_mesh"
@@ -2600,8 +2598,8 @@ castle_04 = {
 			name = "building_western_castle_04_mesh"
 			illustration = @holding_illustration_western
 			soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 3 } }
-			graphical_regions = { graphical_western }
 			graphical_cultures = { steppe_building_gfx }
+			graphical_regions = { graphical_thani_hazad }
 		}
 		asset = {
 			type = pdxmesh
@@ -2822,8 +2820,18 @@ castle_04 = {
 				names = { "building_japanese_castle_04_mesh" "building_korean_castle_04_mesh" }
 				illustration = @holding_illustration_india
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/indian_castle" soundparameter = { "Tier" = 3 } }
-				graphical_cultures = { rhun_building_gfx }
+				graphical_cultures = { steppe_building_gfx rhun_building_gfx }
 				graphical_regions = { graphical_western graphical_mediterranean graphical_mena graphical_india graphical_steppe }
+			}
+			
+		### Lynerian ###
+			asset = {
+				type = pdxmesh
+				name = "building_mena_castle_04_indian_mesh"
+				illustration = @holding_illustration_india
+				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/indian_castle" soundparameter = { "Tier" = 3 } }
+				graphical_cultures = { lynerian_building_gfx }
+				graphical_regions = { graphical_western}
 			}
 
 		### Harshandatt ###
