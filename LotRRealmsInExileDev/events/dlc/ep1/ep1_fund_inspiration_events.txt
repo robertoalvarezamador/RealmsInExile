@@ -18912,6 +18912,45 @@ fund_inspiration.5021 = {
 					}
 				}
 				1 = {
+					# Eregion
+					trigger = {
+	  					#There's a county you don't hold there
+	  					any_county_in_region = {
+							region = middleearth_west_eregion
+							holder != root
+						}
+						scope:inspiration_owner = { #Distance check - from where the adventurer is right now.
+							adventurer_potential_destination_distance_check = {
+								REGION = middleearth_west_eregion
+							}
+						}
+						#This was not the original destination of the adventurer
+	  					NOT = { scope:inspiration_owner.var:adventure_destination = flag:eregion }
+					}
+					modifier = {
+						add = 30
+						NOT = {
+							any_county_in_region = {
+								region = middleearth_west_eregion
+								holder = root 
+								count >= 1
+							}
+						}
+					}
+					random_county_in_region = {
+						limit = { NOT = { culture = culture:wastelands } }
+						region = middleearth_west_eregion
+						limit = { 
+							holder != root
+						}
+						save_scope_as = adventuring_location
+					}
+					save_scope_value_as = {
+						name = middleearth_west_eregion_location
+						value = yes
+					}
+				}
+				1 = {
 					# Near Harad 
 					trigger = {
 	  					#There's a county you don't hold there
@@ -19082,7 +19121,7 @@ fund_inspiration.5021 = {
 							}
 						}
 						#This was not the original destination of the adventurer
-	  					NOT = { scope:inspiration_owner.var:adventure_destination = flag:thanihazad }
+	  					NOT = { scope:inspiration_owner.var:adventure_destination = flag:uttersouth_thanihazad }
 					}
 					modifier = {
 						add = 30
@@ -19121,7 +19160,7 @@ fund_inspiration.5021 = {
 							}
 						}
 						#This was not the original destination of the adventurer
-	  					NOT = { scope:inspiration_owner.var:adventure_destination = flag:twinkingdoms }
+	  					NOT = { scope:inspiration_owner.var:adventure_destination = flag:uttersouth_twinkingdoms }
 					}
 					modifier = {
 						add = 30
@@ -19160,7 +19199,7 @@ fund_inspiration.5021 = {
 							}
 						}
 						#This was not the original destination of the adventurer
-	  					NOT = { scope:inspiration_owner.var:adventure_destination = flag:usakan }
+	  					NOT = { scope:inspiration_owner.var:adventure_destination = flag:uttersouth_usakan }
 					}
 					modifier = {
 						add = 30
