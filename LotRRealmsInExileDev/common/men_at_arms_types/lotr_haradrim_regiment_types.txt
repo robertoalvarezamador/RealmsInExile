@@ -388,5 +388,52 @@ guard_of_abrakhan = {
 	icon = guard_of_abrakhan
 }
 
+qarsag_outriders = {
+	access_through_subject = { lotr_orc_can_recruit_from_subject = no } #For orcs
+	can_recruit = {
+		OR = {
+			culture = { has_innovation = innovation_qarsa_warfare }
+			AND = {
+				is_human = yes
+				is_landless_adventurer = yes
+				has_perk = planned_cultivation_perk
+				location.culture ?= { has_innovation = innovation_qarsa_warfare }
+			}
+		}
+	}
+	type = light_cavalry
+	buy_cost = { gold = 75 }
+	low_maintenance_cost = { gold = 0.25 }
+	high_maintenance_cost = { gold = 0.75 }
+	provision_cost = @provisions_cost_cavalry_cheap
+	
+	stack = 100
+	damage = 27
+	toughness = 12
+	pursuit = 45
+	screen = 5
 
+	counters = {
+		archers = 1
+		skirmishers = 1
+		monster = 1
+	}
+
+	terrain_bonus = {
+		plains = { damage = 10 }
+		desert = { damage = 10 toughness = 5 screen = 10 }
+		hills = { damage = 10 toughness = 5 screen = 10 }
+		drylands = { damage = 10 toughness = 5 pursuit = 10 screen = 5 }
+		wetlands = { damage = -10 toughness = -10 pursuit = -10 screen = -5 }
+		halls = { damage = -20 toughness = -10 pursuit = -10 screen = -10 }
+	}
+
+	winter_bonus = {
+		harsh_winter = { damage = -5 toughness = -2 }
+	}
+
+	allowed_in_hired_troops = no
+	ai_quality = { value = @cultural_maa_extra_ai_score }
+	icon = light_cavalry_near_haradrim
+}
 

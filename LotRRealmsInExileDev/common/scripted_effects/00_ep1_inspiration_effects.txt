@@ -1074,7 +1074,9 @@ set_adventure_location_effect = {
 							value = flag:farharad_tulwang
 						}
 					}
-					10 = { # Far Harad - Dune Sea
+
+
+					5 = { #Dune Sea
 
 						trigger = {
 							trigger_if = {
@@ -1090,7 +1092,83 @@ set_adventure_location_effect = {
 						}
 						set_variable = {
 							name = adventure_destination
-							value = flag:farharad_dunesea
+							value = flag:dunesea
+						}
+					}
+					5 = { #Dune Sea - Mirror of Fire
+
+						trigger = {
+							trigger_if = {
+								limit = { exists = location }
+								any_county_in_region = {
+									region = middleearth_harad_dunesea_mirroroffire
+									culture != culture:wastelands
+								}
+								adventurer_potential_destination_distance_check = {
+									REGION = middleearth_harad_dunesea_mirroroffire
+								}
+							}
+						}
+						set_variable = {
+							name = adventure_destination
+							value = flag:dunesea_mirroroffire
+						}
+					}
+					5 = { #Dune Sea - Narak Tedja
+
+						trigger = {
+							trigger_if = {
+								limit = { exists = location }
+								any_county_in_region = {
+									region = middleearth_harad_dunesea_naraktedja
+									culture != culture:wastelands
+								}
+								adventurer_potential_destination_distance_check = {
+									REGION = middleearth_harad_dunesea_naraktedja
+								}
+							}
+						}
+						set_variable = {
+							name = adventure_destination
+							value = flag:dunesea_naraktedja
+						}
+					}
+					5 = { #Dune Sea - Qarsa Aukar
+
+						trigger = {
+							trigger_if = {
+								limit = { exists = location }
+								any_county_in_region = {
+									region = middleearth_harad_dunesea_qarsaaukar
+									culture != culture:wastelands
+								}
+								adventurer_potential_destination_distance_check = {
+									REGION = middleearth_harad_dunesea_qarsaaukar
+								}
+							}
+						}
+						set_variable = {
+							name = adventure_destination
+							value = flag:dunesea_qarsaaukar
+						}
+					}
+					5 = { #Dune Sea - Abrakhan
+
+						trigger = {
+							trigger_if = {
+								limit = { exists = location }
+								any_county_in_region = {
+									region = middleearth_harad_dunesea_abrakhan
+									culture != culture:wastelands
+								}
+								adventurer_potential_destination_distance_check = {
+									REGION = middleearth_harad_dunesea_abrakhan
+								}
+							}
+						}
+						set_variable = {
+							name = adventure_destination
+							value = flag:dunesea_abrakhan
 						}
 					}
 
@@ -1949,10 +2027,45 @@ get_adventure_inspiration_start_location = {
 						title_province = { save_scope_as = location }
 					}
 				}
-				flag:farharad_dunesea = { #Dune Sea
+				flag:dunesea = { #Dune Sea
 					random_county_in_region = {
 						limit = { is_wastelands = no }
 						region = middleearth_harad_dunesea
+						title_province = { save_scope_as = location }
+					}
+				}
+				flag:dunesea_mirroroffire = { #Dune Sea - Mirror of Fire
+					random_county_in_region = {
+						limit = { is_wastelands = no }
+						region = middleearth_harad_dunesea_mirroroffire
+						title_province = { save_scope_as = location }
+					}
+				}
+				flag:dunesea_naraktedja = { #Dune Sea - Narak Tedja
+					random_county_in_region = {
+						limit = { is_wastelands = no }
+						region = middleearth_harad_dunesea_naraktedja
+						title_province = { save_scope_as = location }
+					}
+				}
+				flag:dunesea_qarsaaukar = { #Dune Sea - Qarsa Aukar
+					random_county_in_region = {
+						limit = { is_wastelands = no }
+						region = middleearth_harad_dunesea_qarsaaukar
+						title_province = { save_scope_as = location }
+					}
+				}
+				flag:dunesea_abrakhan = { #Dune Sea - Abrakhan
+					random_county_in_region = {
+						limit = { is_wastelands = no }
+						region = middleearth_harad_dunesea_abrakhan
+						title_province = { save_scope_as = location }
+					}
+				}
+				flag:dunesea_arysis = { #Dune Sea - Arysis
+					random_county_in_region = {
+						limit = { is_wastelands = no }
+						region = middleearth_harad_dunesea_arysis
 						title_province = { save_scope_as = location }
 					}
 				}
@@ -2535,10 +2648,18 @@ inspiration_adventure_create_artifact_effect = {
 									}
 									100 = { #Utter South
 										trigger = {
-											scope:location ?= {
-												geographical_region = middleearth_uttersouth
-												NOT = { geographical_region = adventure_elvenlands }
+											scope:location ?= {	geographical_region = middleearth_uttersouth }
+										}
+										modifier = {
+											NOT = {
+												scope:location ?= {
+													OR  = {
+														culture = { culture = { has_cultural_parameter = heritage_family_haradrim } }
+														culture = culture:wastelands
+													}
+												}
 											}
+											add = -75
 										}
 										random_list = {
 											1 = {

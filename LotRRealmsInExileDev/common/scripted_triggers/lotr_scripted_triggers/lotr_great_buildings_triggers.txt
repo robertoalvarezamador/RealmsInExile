@@ -51,30 +51,27 @@ has_miner_trait_level_trigger = {
 
 dwarven_second_tier_trigger = {
 	has_miner_trait_level_trigger = { TIER = 02 }
-	custom_tooltip = {
-		text = rite_of_mahal_creation_artifacts_t2
-		has_variable = num_commissioned_artifacts_dwarf
-		var:num_commissioned_artifacts_dwarf >= num_creation_dwarven_commissioned_artifacts_t2
-	}
 	trigger_if = {
 		limit = { is_ai = no }
 		gold >= creation_mandala_stashed_gold_t2
+		custom_tooltip = {
+			text = rite_of_mahal_creation_artifacts_t2
+			has_variable = num_commissioned_artifacts_dwarf
+			var:num_commissioned_artifacts_dwarf >= num_creation_dwarven_commissioned_artifacts_t2
+		}
 	}	
 }
 
 dwarven_third_tier_trigger = {
 	has_miner_trait_level_trigger = { TIER = 03 }
-	custom_tooltip = {
-		text = rite_of_mahal_creation_artifacts_t3
-		has_variable = num_commissioned_artifacts_dwarf
-		var:num_commissioned_artifacts_dwarf >= num_creation_dwarven_commissioned_artifacts_t3
-	}
 	trigger_if = {
 		limit = { is_ai = no }
 		gold >= creation_mandala_stashed_gold_t3
-	}
-	trigger_if = {
-		limit = { is_ai = no }
+		custom_tooltip = {
+			text = rite_of_mahal_creation_artifacts_t3
+			has_variable = num_commissioned_artifacts_dwarf
+			var:num_commissioned_artifacts_dwarf >= num_creation_dwarven_commissioned_artifacts_t3
+		}
 		custom_tooltip = {
 			text = rite_of_mahal_landed_dynasty_t3
 			dynasty ?= {
@@ -90,17 +87,14 @@ dwarven_third_tier_trigger = {
 
 dwarven_fourth_tier_trigger = {
 	has_miner_trait_level_trigger = { TIER = 04 }
-	custom_tooltip = {
-		text = rite_of_mahal_creation_artifacts_t4
-		has_variable = num_commissioned_artifacts_dwarf
-		var:num_commissioned_artifacts_dwarf >= num_creation_dwarven_commissioned_artifacts_t4
-	}
 	trigger_if = {
 		limit = { is_ai = no }
 		gold >= creation_mandala_stashed_gold_t4
-	}
-	trigger_if = {
-		limit = { is_ai = no }
+		custom_tooltip = {
+			text = rite_of_mahal_creation_artifacts_t4
+			has_variable = num_commissioned_artifacts_dwarf
+			var:num_commissioned_artifacts_dwarf >= num_creation_dwarven_commissioned_artifacts_t4
+		}
 		custom_tooltip = {
 			text = rite_of_mahal_landed_dynasty_t4
 			dynasty ?= {
@@ -116,17 +110,14 @@ dwarven_fourth_tier_trigger = {
 
 dwarven_fifth_tier_trigger = {
 	has_miner_trait_level_trigger = { TIER = 05 }
-	custom_tooltip = {
-		text = rite_of_mahal_creation_artifacts_t5
-		has_variable = num_commissioned_artifacts_dwarf
-		var:num_commissioned_artifacts_dwarf >= num_creation_dwarven_commissioned_artifacts_t5
-	}
 	trigger_if = {
 		limit = { is_ai = no }
 		gold >= creation_mandala_stashed_gold_t5
-	}
-	trigger_if = {
-		limit = { is_ai = no }
+		custom_tooltip = {
+			text = rite_of_mahal_creation_artifacts_t5
+			has_variable = num_commissioned_artifacts_dwarf
+			var:num_commissioned_artifacts_dwarf >= num_creation_dwarven_commissioned_artifacts_t5
+		}
 		custom_tooltip = {
 			text = rite_of_mahal_landed_dynasty_t5
 			dynasty ?= {

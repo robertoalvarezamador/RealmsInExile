@@ -964,7 +964,7 @@ decision_stabilize_pel = {	# Make your vassals like you
 				save_scope_as = change
 			}
 			title:k_pel = {
-				every_dejure_vassal_title_holder = {
+				every_de_jure_county_holder = {
 					limit = { is_independent_ruler = yes }
 					change_liege ?= {
 						liege = root
@@ -972,6 +972,7 @@ decision_stabilize_pel = {	# Make your vassals like you
 					}
 				}
 			}
+			resolve_title_and_vassal_change = scope:change
 		}
 	}
 }

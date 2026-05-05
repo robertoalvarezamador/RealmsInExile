@@ -683,6 +683,18 @@ is_landed_elf_gui = {
 	}
 }
 
+is_landed_elf_valinor_gui = {
+	is_valid = { 
+		is_elf = yes
+		is_ruler = yes
+		NOT = {
+			root.capital_county = {
+				is_title_in_valinor = yes
+			}
+		}
+	}
+}
+
 landed_elf_in_fading = {
 	is_valid = { has_character_flag = elven_hope_fading_flag }
 }

@@ -2244,8 +2244,16 @@ gondor.0506 = { # A dream from long ago... Will Aragorn marry Arwen?
 	after = {
 		if = {
 			limit = { is_betrothed = yes }
-			add_character_flag = aragorn_gw
-			betrothed = { add_character_flag = aragorn_gw }
+			add_character_flag = {
+				flag = aragorn_gw
+				years = 3
+			}
+			betrothed = { 
+				add_character_flag = {
+					flag = aragorn_gw
+					years = 3
+				}
+			}
 
 			#Opening the Grand Wedding window
 			if = {
@@ -2883,16 +2891,6 @@ gondor.0517 = { #Aragorn wedding-bot if he was too stupid to do it himself
 
 	trigger = {
 		has_character_flag = aragorn_gw #Aragorn hasn't organised his GW yet
-		trigger_if = { #If betrothed to Arwen, check if he still fulfills the conditions
-			limit = { root.betrothed = character:lineofelrond4 }
-			OR = {
-				has_title = title:h_reunited_kingdom
-				AND = {
-					has_title = title:e_gondor
-					has_title = title:e_arnor
-				}
-			}
-		}
 	}
 
 	immediate = {
@@ -2901,50 +2899,59 @@ gondor.0517 = { #Aragorn wedding-bot if he was too stupid to do it himself
 			limit = { is_ai = yes }
 			every_relation = {
 				type = lover
-				limit = { this != root.betrothed }
+				limit = { this != betrothed }
 				remove_relation_lover = root
 			}
 			every_relation = {
 				type = soulmate
-				limit = { this != root.betrothed }
+				limit = { this != betrothed }
 				remove_relation_soulmate = root
 			}
 		}
-		
-		#Aragorn marries his betrothed normally
-		marry = root.betrothed
-		#Aragorn loses his opportunity to hold a free GW
-		remove_character_flag = aragorn_gw
-		#So Aragorn doesn't get married twice to the same person
-		remove_variable = promised_grand_wedding_marriage_countdown
 
 		if = {  #Arwen marriage handling
-			limit = { root.betrothed = character:lineofelrond4 }
-
-			#Set up their relationship
-			set_relation_lover = character:lineofelrond4
-			set_relation_friend = character:lineofelrond4
+			limit = {
+				betrothed = character:lineofelrond4 
+			}
 			if = {
-				limit = { #So the player doesn't end up with 2 soulmates
-					any_relation = {
-						type = soulmate
-						count = 0
+				limit = {
+					OR = {
+						has_title = title:h_reunited_kingdom
+						AND = {
+							has_title = title:e_gondor
+							has_title = title:e_arnor
+						}
 					}
 				}
-				set_relation_soulmate = character:lineofelrond4
-			}
-			
-			character:lineoffinarfin5 = { # Galadriel sends a royal gift
-				trigger_event = {
-					id = elven.0103
-					days = 1
+				#Set up their relationship
+				set_relation_lover = character:lineofelrond4
+				set_relation_friend = character:lineofelrond4
+				if = {
+					limit = { #So the player doesn't end up with 2 soulmates
+						any_relation = {
+							type = soulmate
+							count = 0
+						}
+					}
+					set_relation_soulmate = character:lineofelrond4
+				}
+				
+				character:lineoffinarfin5 = { # Galadriel sends a royal gift
+					trigger_event = {
+						id = elven.0103
+						days = 1
+					}
+				}
+				trigger_event = { #Incepting Eldarion
+					id = gondor.0508
+					days = 100
 				}
 			}
-			trigger_event = { #Incepting Eldarion
-				id = gondor.0508
-				days = 100
-			}
 		}
+		else = { marry = root.betrothed } #Aragorn marries his betrothed normally
+
+		#So Aragorn doesn't get married twice to the same person
+		remove_variable = promised_grand_wedding_marriage_countdown
 	}
 
 	on_trigger_fail = { #If Aragorn doesn't fulfill the conditions, end the betrothal
@@ -7134,6 +7141,10 @@ gondor.2401 = { # Reclaim Calenardhon - Rohan event
 			limit = { exists = title:e_gondor_steward.holder }
 			title:e_gondor_steward.holder = { save_scope_as = gondor_controller }
 		}
+		else_if = {
+			limit = { exists = title:e_castamir.holder }
+			title:e_castamir.holder = { save_scope_as = gondor_controller }
+		}
 	}
 	title = gondor.2401.t
 	desc = gondor.2401.desc
@@ -9342,8 +9353,16 @@ gondor.2801 = { # Gondor elevates Edhellond into a kingdom, maybe add a choice t
 			title:e_gondor.holder = {
 				save_scope_as = high_king_of_gondor
 			}
-		} else = {
+		} 
+		else_if = {
+			limit = { exists = title:e_gondor_steward.holder }
 			title:e_gondor_steward.holder = {
+				save_scope_as = high_king_of_gondor
+			}
+		}
+		else_if = {
+			limit = { exists = title:e_castamir.holder }
+			title:e_castamir.holder = {
 				save_scope_as = high_king_of_gondor
 			}
 		}
@@ -9568,8 +9587,16 @@ gondor.2804 = {
 			title:e_gondor.holder = {
 				save_scope_as = high_king_of_gondor
 			}
-		} else = {
+		} 
+		else_if = {
+			limit = { exists = title:e_gondor_steward.holder }
 			title:e_gondor_steward.holder = {
+				save_scope_as = high_king_of_gondor
+			}
+		}
+		else_if = {
+			limit = { exists = title:e_castamir.holder }
+			title:e_castamir.holder = {
 				save_scope_as = high_king_of_gondor
 			}
 		}
@@ -9785,8 +9812,13 @@ gondor.2950 = { # Bellakar receives message about making alliance with Gondor
 			}
 			title:h_reunited_kingdom = { save_scope_as = gondor_title }
 		}
-		else = {
+		else_if = {
+			limit = { exists = title:e_gondor.holder }
 			title:e_gondor = { save_scope_as = gondor_title }
+		}
+		else_if = {
+			limit = { exists = title:e_castamir.holder }
+			title:e_castamir = { save_scope_as = gondor_title }
 		}
 		scope:gondor_title.holder = { save_scope_as = high_king_of_gondor }
 		play_music_cue = lotr_cue_gondor
@@ -10094,6 +10126,7 @@ gondor.3603 = {   # Solidify the Reunited Kingdom flavour
 	    show_as_tooltip = {
 		    title:e_arnor = { set_de_jure_liege_title = title:h_reunited_kingdom }
 			title:e_gondor = { set_de_jure_liege_title = title:h_reunited_kingdom }
+			title:e_castamir = { set_de_jure_liege_title = title:h_reunited_kingdom }
 		}
 	}
 	option = {

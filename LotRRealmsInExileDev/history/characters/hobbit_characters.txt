@@ -536,6 +536,27 @@ lineofbaggins12 = {
 				track = travel
 				value = 100
 			}
+			# Sort his perk tree out.
+			if = {
+				limit = { NOT = { has_perk = mercenary_contacts_perk } }
+				add_perk = mercenary_contacts_perk
+			}
+			if = {
+				limit = { NOT = { has_perk = power_at_home_perk } }
+				add_perk = power_at_home_perk
+			}
+			if = {
+				limit = { NOT = { has_perk = journey_perk } }
+				add_perk = journey_perk
+			}
+			if = {
+				limit = { NOT = { has_perk = well_prepared_perk } }
+				add_perk = well_prepared_perk
+			}
+			if = {
+				limit = { NOT = { has_perk = roaming_perk } }
+				add_perk = roaming_perk
+			}
 		}
     }
 

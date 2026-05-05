@@ -344,6 +344,23 @@ innovation_dune_sea_warfare = {
 	#custom = unlock_maa_giant_scorpions
 }
 
+innovation_qarsa_warfare = {
+	group = culture_group_regional
+	culture_era = culture_era_tribal
+	icon = @special_maa_01
+
+	potential = {
+		AND = {
+			OR = {
+				this = culture:qarsag
+				any_parent_culture_or_above = { this = culture:qarsag }
+			}
+		}
+	}
+
+	custom = unlock_maa_qarsag_outriders
+}
+
 ### Daen Coentis
 innovation_daen_warfare = {
 	group = culture_group_regional

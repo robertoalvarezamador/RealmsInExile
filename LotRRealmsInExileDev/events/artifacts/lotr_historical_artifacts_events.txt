@@ -984,16 +984,20 @@ lotr_historical_artifacts.0001 = { # Moved to scripted effect
 		## Arnor ##
 
 		if = { # Elendil receives Narsil after Akallabeth
-			limit = { title:e_arnor.holder ?= { is_human = yes } }
-			if = {
-				limit = { current_date < 4033.1.1 } # Day Narsil gets broken
-			}
-			title:e_arnor.holder = { create_artifact_narsil_effect = { OWNER = this } }
-		}
-
-		if = {
 			limit = {
-				current_date < 4894.7.12
+				current_date < 4033.1.1 # Day Narsil gets broken
+				title:e_arnor.holder ?= { is_human = yes } 
+			}
+			title:e_arnor.holder = { 
+				create_artifact_sceptre_of_annuminas_effect = { OWNER = this }
+				create_artifact_elendilmir_elendil_effect = { OWNER = this }
+				create_artifact_ring_barahir_effect = { OWNER = this }
+				create_artifact_narsil_effect = { OWNER = this }
+			}
+		}
+		else_if = {
+			limit = {
+				current_date < 4894.7.12 #Arnor splits
 				title:e_arnor.holder ?= { is_human = yes }
 			}
 			title:e_arnor.holder = { # Ruler of Arnor receives his regalia
@@ -1005,7 +1009,7 @@ lotr_historical_artifacts.0001 = { # Moved to scripted effect
 		}
 		else_if = {
 			limit = {
-				current_date < 6008.12.24
+				current_date < 6008.12.24 #Arthedain is destroyed
 				title:k_arthedain.holder ?= { is_human = yes }
 			}
 			title:k_arthedain.holder = { # Ruler of Arthedain receives his regalia
@@ -1017,7 +1021,32 @@ lotr_historical_artifacts.0001 = { # Moved to scripted effect
 		}
 		else_if = {
 			limit = {
+				title:d_northern_dunedain.holder ?= { is_human = yes }
+				current_date < 7052.5.1 #Aragorn restores RK
+			}
+			title:d_northern_dunedain.holder = { # The Chieftain of Dunedain receives the shards of Narsil and the ring of Barahir
+				create_artifact_ring_barahir_effect = { OWNER = this }
+				create_artifact_shards_of_narsil_effect = { OWNER = this }
+			}
+		}
+		else_if = {
+			limit = {
+				title:d_northern_dunedain.holder ?= { is_human = yes }
+				current_date < 7052.5.1 #Aragorn restores RK
+			}
+			title:h_reunited_kingdom.holder = { # The High King of the RK receives Anduril and all his regalia
+				create_artifact_ring_barahir_effect = { OWNER = this }
+				create_artifact_anduril_effect = { OWNER = this }
+				create_artifact_sceptre_of_annuminas_effect = { OWNER = this }
+				create_artifact_elendilmir_valandil_effect = { OWNER = this }
+				create_artifact_elendilmir_elendil_effect = { OWNER = this }
+			}
+		}
+
+		if = {
+			limit = {
 				current_date > 6008.12.24
+				current_date < 7052.5.1
 				title:k_imladris.holder ?= { is_elf = yes }
 			}
 			title:k_imladris.holder = { # Ruler of Imladris receives the regalia of Arnor
@@ -1026,16 +1055,7 @@ lotr_historical_artifacts.0001 = { # Moved to scripted effect
 			}
 		}
 
-		if = {
-			limit = {
-				title:d_northern_dunedain.holder ?= { is_human = yes }
-				current_date > 6008.12.24
-			}
-			title:d_northern_dunedain.holder = { # The Chieftain of Dunedain receives the shards of Narsil and the ring of Barahir
-				create_artifact_ring_barahir_effect = { OWNER = this }
-				create_artifact_shards_of_narsil_effect = { OWNER = this }
-			}
-		}
+		
 
 		if = {
 			limit = {

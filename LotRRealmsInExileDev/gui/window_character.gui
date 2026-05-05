@@ -168,7 +168,8 @@ window = {
 			portrait_character_view_main = {
 				name = "tutorial_highlight_main_character_button"
 				parentanchor = bottom|left
-				position = { 60 0 } # LotR
+				position = { 60 0 } #LotR
+				allow_outside = yes #LotR
 
 				state = {
 					name = _mouse_hierarchy_enter
@@ -191,6 +192,8 @@ window = {
 					alpha = 1
 					alwaystransparent = no
 					min_width = 35
+					position = { -60 0 } #LotR
+					allow_outside = yes #LotR
 
 					#Character related buttons that appear on hover
 					flowcontainer = {
@@ -1280,17 +1283,17 @@ window = {
 						}
 
 						divider_light = { #LotR
-							visible = "[GetScriptedGui('is_landed_elf_gui').IsValid(GuiScope.SetRoot(Character.MakeScope).End)]"
+							visible = "[GetScriptedGui('is_landed_elf_valinor_gui').IsValid(GuiScope.SetRoot(Character.MakeScope).End)]"
 							layoutpolicy_vertical = expanding
 						}
 						
 						spacer = { #LotR
-							visible = "[GetScriptedGui('is_landed_elf_gui').IsValid(GuiScope.SetRoot(Character.MakeScope).End)]"
+							visible = "[GetScriptedGui('is_landed_elf_valinor_gui').IsValid(GuiScope.SetRoot(Character.MakeScope).End)]"
 							size = { 5 5 }
 						}
 
 						vbox = { #LotR
-							visible = "[GetScriptedGui('is_landed_elf_gui').IsValid(GuiScope.SetRoot(Character.MakeScope).End)]"
+							visible = "[GetScriptedGui('is_landed_elf_valinor_gui').IsValid(GuiScope.SetRoot(Character.MakeScope).End)]"
 							margin_right = 3
 							spacing = -3
 

@@ -2483,10 +2483,20 @@ dynasty_zanabenioni = {
 
 ### BELLAKAR DYNASTIES ###
 dynasty_tumakveh = { # Gondorian Beruthiel
-	pattern="pattern_diamond_03.dds"
+	pattern="pattern_solid.dds"
 	color1=purple
-	color2=yellow
-	color3=black
+	color2=purple
+	color3=rgb { 191 133 47 }
+	colored_emblem={
+		color1=black
+		color2=rgb { 191 133 47 }
+		texture="ce_pattern_diamond_03.dds"
+		instance={
+			depth=9.010000
+		}
+
+	}
+
 	colored_emblem={
 		color1=yellow
 		texture="ce_circle_mask.dds"
@@ -2495,6 +2505,7 @@ dynasty_tumakveh = { # Gondorian Beruthiel
 			scale={ 0.050000 0.050000 }
 			depth=5.010000
 		}
+
 		instance={
 			position={ 0.500000 0.110000 }
 			scale={ 0.050000 0.050000 }
@@ -2506,12 +2517,15 @@ dynasty_tumakveh = { # Gondorian Beruthiel
 			scale={ 0.050000 0.050000 }
 			depth=7.010000
 		}
+
 		instance={
 			position={ 0.110000 0.500000 }
 			scale={ 0.050000 0.050000 }
 			depth=8.010000
 		}
+
 	}
+
 	colored_emblem={
 		color1=black
 		color2=umbar_gold
@@ -2520,7 +2534,9 @@ dynasty_tumakveh = { # Gondorian Beruthiel
 			scale={ 0.850000 0.850000 }
 			depth=3.010000
 		}
+
 	}
+
 	colored_emblem={
 		color1=yellow
 		texture="ce_edain_stars_03.dds"
@@ -2529,14 +2545,18 @@ dynasty_tumakveh = { # Gondorian Beruthiel
 			depth=2.010000
 			rotation=22
 		}
+
 	}
+
 	colored_emblem={
 		color1=black
 		texture="ce_african_star_gurma.dds"
 		instance={
 			scale={ 0.200000 0.200000 }
 		}
+
 	}
+
 	colored_emblem={
 		color1=yellow
 		texture="ce_star_16.dds"
@@ -2544,7 +2564,9 @@ dynasty_tumakveh = { # Gondorian Beruthiel
 			scale={ 0.450000 0.450000 }
 			depth=1.010000
 		}
+
 	}
+
 	colored_emblem={
 		color1=purple
 		color2=umbar_dark_gold
@@ -2552,10 +2574,9 @@ dynasty_tumakveh = { # Gondorian Beruthiel
 		instance={
 			depth=4.010000
 		}
-		instance={
-			depth=9.010000
-		}
+
 	}
+
 }
 house_vatrathor={
 	pattern="pattern_solid.dds"
@@ -6964,7 +6985,7 @@ dynasty_barazoncolonial = {
 dynasty_erimrazor = { #CoA by Jessia, Edited by AresOrion
 	pattern="pattern_solid.dds"
 	color1=rgb { 0 4 48 }
-	color2=yellow
+	color2=rgb { 0 4 48 }
 	color3=black
 	colored_emblem={
 		color1=rgb { 255 255 255 }
@@ -8634,8 +8655,8 @@ dynasty_agathohin = {
 dynasty_alsariastwo = { #CoA by Jessica, Edited by AresOrion
 	pattern="pattern_solid.dds"
 	color1=rgb { 0 0 0 }
-	color2=white
-	color3=green
+	color2=rgb { 0 0 0 }
+	color3=white
 	colored_emblem={
 		color1=rgb { 226 226 226 }
 		texture="ce_cc_edain_stars_04.dds"

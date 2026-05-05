@@ -92464,9 +92464,6 @@ lineofkoronandeinitialmother = { # A grocer by trade but became the diplomat for
     6971.8.3 = {
         birth = yes
     }
-	7030.1.1 = { 
-		employer = lineofmulakanplaceholder
-	}
     7038.1.11 = {
         death = { death_reason = death_natural_causes }
     }    
@@ -158693,13 +158690,15 @@ lineofosikogasek15 = {
 ###         ###
 ###############
 
-lineofmulakanplaceholder = {
+### Line of Vunikan ###
+lineofvunikan1 = {
+    name = kiman
 
-    #dynasty = dynasty_mulakan
-    religion = faith_koronande 
+    dynasty = dynasty_vunikan
+    religion = faith_koronande
     culture = mulamburil
 
-    name = ruuluraka
+    sexuality = asexual
 
     trait = greedy
     trait = stubborn
@@ -158717,6 +158716,11 @@ lineofmulakanplaceholder = {
     6985.1.12 = {
         birth = yes
     }
+
+	7020.4.22 = {
+        add_spouse = lineofvunikan2
+    }
+
     7030.1.1 = {
 		effect = {
             start_tributary = {
@@ -158725,20 +158729,364 @@ lineofmulakanplaceholder = {
 			}
 		}        
     }
-    7052.5.13 = {
-        death = death_natural_causes
-    }    
+
+    7060.5.7 = {
+        death = { death_reason = death_natural_causes }
+    }
 }
 
-lineoftorimukiplaceholder = {
+lineofvunikan2 = {
+    name = kumanur
+    female = yes
 
-    #dynasty = dynasty_torimuki
     religion = faith_koronande
     culture = mulamburil
 
-    name = hilubur
+    sexuality = heterosexual
 
+    trait = greedy
+    trait = callous
+    trait = honest
+
+    diplomacy = 4
+    martial = 9
+    stewardship = 3
+    intrigue = 4
+    learning = 4
+    prowess = 4
+
+    trait = education_martial_2
+
+    7000.3.4 = {
+        birth = yes
+    }
+
+    7051.5.16 = {
+        death = { death_reason = death_plotting  }
+    }
+}
+
+lineofvunikan3 = {
+    name = mamuth
+
+    dynasty = dynasty_vunikan
+    religion = faith_koronande
+    culture = mulamburil
+
+    father = lineofvunikan1
+    mother = lineofvunikan2
+
+    sexuality = bisexual
+
+    7034.7.16 = {
+        birth = yes
+    }
+
+    7057.8.8 = {
+        add_spouse = lineofvunikan4
+    }
+
+    7098.11.27 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofvunikan4 = {
+    name = anlaahr
+    female = yes
+
+    religion = faith_koronande
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    7035.12.14 = {
+        birth = yes
+    }
+
+    7112.4.23 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofvunikan5 = {
+    name = mas
+
+    dynasty = dynasty_vunikan
+    religion = faith_koronande
+    culture = mulamburil
+
+    father = lineofvunikan3
+    mother = lineofvunikan4
+
+    sexuality = heterosexual
+
+    7064.11.10 = {
+        birth = yes
+    }
+
+    7091.11.22 = {
+        add_spouse = lineofvunikan6
+    }
+
+    7128.1.6 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofvunikan6 = {
+    name = mahir
+    female = yes
+
+    religion = faith_koronande
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    7065.5.25 = {
+        birth = yes
+    }
+
+    7154.7.3 = {
+        death = { death_reason = death_leper }
+    }
+}
+
+lineofvunikan7 = {
+    name = seebar
+
+    dynasty = dynasty_vunikan
+    religion = faith_koronande
+    culture = mulamburil
+
+    father = lineofvunikan5
+    mother = lineofvunikan6
+
+    sexuality = heterosexual
+
+    7105.1.11 = {
+        birth = yes
+    }
+
+    7129.5.10 = {
+        add_spouse = lineofvunikan8
+    }
+
+    7167.7.7 = {
+        death = { death_reason = death_typhus }
+    }
+}
+
+lineofvunikan8 = {
+    name = kinih
+    female = yes
+
+    religion = faith_koronande
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    7104.5.2 = {
+        birth = yes
+    }
+
+    7172.4.13 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofvunikan9 = {
+    name = rooiyik
+
+    dynasty = dynasty_vunikan
+    religion = faith_koronande
+    culture = mulamburil
+
+    father = lineofvunikan7
+    mother = lineofvunikan8
+
+    sexuality = heterosexual
+
+    7133.5.25 = {
+        birth = yes
+    }
+
+    7159.7.5 = {
+        add_spouse = lineofvunikan10
+    }
+
+    7210.9.22 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofvunikan10 = {
+    name = rusar
+    female = yes
+
+    religion = faith_koronande
+    culture = mulamburil
+
+    sexuality = bisexual
+
+    7136.3.23 = {
+        birth = yes
+    }
+
+    7224.3.13 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofvunikan11 = {
+    name = hirak
+
+    dynasty = dynasty_vunikan
+    religion = faith_koronande
+    culture = mulamburil
+
+    father = lineofvunikan9
+    mother = lineofvunikan10
+
+    sexuality = heterosexual
+
+    7161.10.12 = {
+        birth = yes
+    }
+
+    7187.1.11 = {
+        add_spouse = lineofvunikan12
+    }
+
+    7221.11.4 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofvunikan12 = {
+    name = kumanur
+    female = yes
+
+    religion = faith_koronande
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    7162.12.20 = {
+        birth = yes
+    }
+
+    7237.1.7 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofvunikan13 = {
+    name = mahir
+    female = yes
+
+	dynasty = dynasty_vunikan
+    religion = faith_koronande
+    culture = mulamburil
+
+    father = lineofvunikan9
+    mother = lineofvunikan10
+
+    sexuality = heterosexual
+
+    7171.3.16 = {
+        birth = yes
+    }
+
+    7260.9.27 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+#################
+### Tori Muki ###
+#################
+
+### Line of Gulakan ###
+lineofgulakan1 = {
+    name = hiramak
+
+    dynasty = dynasty_gulakan
+    religion = faith_koronande
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    trait = ambitious
+    trait = stubborn
+    trait = generous
+
+    diplomacy = 2
+    martial = 5
+    stewardship = 6
+    intrigue = 5
+    learning = 6
+    prowess = 4
+
+    trait = education_stewardship_1
+
+    6920.7.4 = {
+        birth = yes
+    }
+
+    6944.4.6 = {
+        add_spouse = lineofgulakan2
+    }
+
+    7005.1.11 = {
+        death = { death_reason = death_pneumonic }
+    }
+}
+
+lineofgulakan2 = {
+    name = kumanur
+    female = yes
+
+    religion = faith_koronande
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    trait = patient
     trait = forgiving
+    trait = just
+
+    diplomacy = 2
+    martial = 8
+    stewardship = 3
+    intrigue = 7
+    learning = 2
+    prowess = 5
+
+    trait = education_martial_1
+
+    6927.8.7 = {
+        birth = yes
+    }
+
+    7002.12.26 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofgulakan3 = {
+    name = abar
+
+    dynasty = dynasty_gulakan
+    religion = faith_koronande
+    culture = mulamburil
+
+    father = lineofgulakan1
+    mother = lineofgulakan2
+
+    sexuality = heterosexual
+
+	trait = forgiving
     trait = temperate
     trait = just
 
@@ -158749,24 +159097,347 @@ lineoftorimukiplaceholder = {
     learning = 8
     prowess = 12
 
-
     trait = lifestyle_mariner
     trait = education_stewardship_3
 
-    6991.8.2 = {
+    6956.6.23 = {
         birth = yes
     }
-    7030.1.1 = {
+
+    6978.4.10 = {
+        add_spouse = lineofgulakan4
+    }
+
+	7030.1.1 = {
 		effect = {
             start_tributary = {
 				contract_group = tributary_protectorate
 				suzerain = character:lineofkoronandeinitial
 			}
 		}        
-    }    
-    7072.4.3 = {
-        death = death_natural_causes
-    }     
+    } 
+
+    7044.8.24 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofgulakan4 = {
+    name = umimur
+    female = yes
+
+    religion = faith_koronande
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    trait = content
+    trait = callous
+    trait = patient
+
+    diplomacy = 6
+    martial = 3
+    stewardship = 2
+    intrigue = 4
+    learning = 1
+    prowess = 4
+
+    trait = education_diplomacy_4
+
+    6958.10.10 = {
+        birth = yes
+    }
+
+    7030.9.15 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofgulakan5 = {
+    name = burikum
+
+    dynasty = dynasty_gulakan
+    religion = faith_koronande
+    culture = mulamburil
+
+    father = lineofgulakan3
+    mother = lineofgulakan4
+
+    sexuality = heterosexual
+
+    trait = wrathful
+    trait = trusting
+    trait = ambitious
+
+    diplomacy = 5
+    martial = 2
+    stewardship = 5
+    intrigue = 5
+    learning = 7
+    prowess = 3
+
+    trait = education_learning_2
+
+    6997.11.11 = {
+        birth = yes
+    }
+
+    7020.7.8 = {
+        add_spouse = lineofgulakan6
+    }
+
+    7068.12.28 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofgulakan6 = {
+    name = saruub
+    female = yes
+
+    religion = faith_koronande
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    trait = fickle
+    trait = wrathful
+    trait = brave
+
+    diplomacy = 8
+    martial = 6
+    stewardship = 4
+    intrigue = 5
+    learning = 4
+    prowess = 7
+
+    trait = education_diplomacy_2
+
+    6994.8.12 = {
+        birth = yes
+    }
+
+    7073.12.7 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofgulakan7 = {
+    name = maeear
+
+    dynasty = dynasty_gulakan
+    religion = faith_koronande
+    culture = mulamburil
+
+    father = lineofgulakan5
+    mother = lineofgulakan6
+
+    sexuality = heterosexual
+
+	disallow_random_traits = yes
+
+    7032.8.27 = {
+        birth = yes
+    }
+
+    7062.6.21 = {
+        add_spouse = lineofgulakan8
+    }
+
+    7093.8.22 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofgulakan8 = {
+    name = ruubumak
+    female = yes
+
+    religion = faith_koronande
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    7031.5.3 = {
+        birth = yes
+    }
+
+    7108.11.21 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofgulakan9 = {
+    name = tharamur
+
+    dynasty = dynasty_gulakan
+    religion = faith_koronande
+    culture = mulamburil
+
+    father = lineofgulakan7
+    mother = lineofgulakan8
+
+    sexuality = heterosexual
+
+    7067.2.5 = {
+        birth = yes
+    }
+
+    7090.6.13 = {
+        add_spouse = lineofgulakan10
+    }
+
+    7131.11.12 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofgulakan10 = {
+    name = kumak
+    female = yes
+
+    religion = faith_koronande
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    7070.9.24 = {
+        birth = yes
+    }
+
+    7150.12.15 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofgulakan11 = {
+    name = buralik
+
+    dynasty = dynasty_gulakan
+    religion = faith_koronande
+    culture = mulamburil
+
+    father = lineofgulakan9
+    mother = lineofgulakan10
+
+    sexuality = heterosexual
+
+    7109.11.14 = {
+        birth = yes
+    }
+
+    7138.4.18 = {
+        add_spouse = lineofgulakan12
+    }
+
+    7190.7.3 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofgulakan12 = {
+    name = inabur
+    female = yes
+
+    religion = faith_koronande
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    7109.2.8 = {
+        birth = yes
+    }
+
+    7181.6.15 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofgulakan13 = {
+    name = hirak
+    female = yes
+
+	dynasty = dynasty_gulakan
+    religion = faith_koronande
+    culture = mulamburil
+
+    father = lineofgulakan11
+    mother = lineofgulakan12
+
+    sexuality = heterosexual
+
+    7138.8.26 = {
+        birth = yes
+    }
+
+    7203.1.5 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofgulakan14 = {
+    name = ubakuk
+
+    dynasty = dynasty_gulakan
+    religion = faith_koronande
+    culture = mulamburil
+
+    father = lineofgulakan11
+    mother = lineofgulakan12
+
+    sexuality = heterosexual
+
+    7143.7.1 = {
+        birth = yes
+    }
+
+    7166.8.6 = {
+        add_spouse = lineofgulakan15
+    }
+
+    7233.5.12 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofgulakan15 = {
+    name = ruukum
+    female = yes
+
+    religion = faith_koronande
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    7141.8.13 = {
+        birth = yes
+    }
+
+    7226.5.8 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofgulakan16 = {
+    name = umilur
+    female = yes
+
+	dynasty = dynasty_gulakan
+    religion = faith_koronande
+    culture = mulamburil
+
+    father = lineofgulakan11
+    mother = lineofgulakan12
+
+    sexuality = heterosexual
+
+    7145.2.28 = {
+        birth = yes
+    }
+
+    7223.2.26 = {
+        death = { death_reason = death_natural_causes }
+    }
 }
 
 # Dynasty Yikamur 
@@ -165959,15 +166630,86 @@ lineofluus130 = {
 ### Sarasibai ###
 #################
 
-lineofsarasibaiplaceholder = {
+### Line of Zorukan ###
+lineofzorukan1 = {
+    name = kaim
 
-    #dynasty = dynasty_sarasibai
-    religion = faith_koronande 
+    dynasty = dynasty_zorukan
+    religion = faith_koronande
     culture = mulamburil
 
-    name = ruuluraka
+    sexuality = heterosexual
 
-    trait = ambitious
+    trait = calm
+    trait = shy
+    trait = humble
+
+    diplomacy = 4
+    martial = 3
+    stewardship = 2
+    intrigue = 4
+    learning = 10
+    prowess = 6
+
+    trait = education_learning_2
+
+    6950.6.17 = {
+        birth = yes
+    }
+
+    6979.11.3 = {
+        add_spouse = lineofzorukan2
+    }
+
+    7014.3.8 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzorukan2 = {
+    name = mabar
+    female = yes
+
+    religion = faith_koronande
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    trait = calm
+    trait = gregarious
+    trait = greedy
+
+    diplomacy = 7
+    martial = 4
+    stewardship = 2
+    intrigue = 5
+    learning = 3
+    prowess = 5
+
+    trait = education_diplomacy_2
+
+    6962.3.15 = {
+        birth = yes
+    }
+
+    7028.12.13 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzorukan3 = {
+    name = batham
+
+    dynasty = dynasty_zorukan
+    religion = faith_koronande
+    culture = mulamburil
+
+    father = lineofzorukan1
+    mother = lineofzorukan2
+
+    sexuality = heterosexual
+
+	trait = ambitious
     trait = greedy
     trait = honest
 
@@ -165978,25 +166720,667 @@ lineofsarasibaiplaceholder = {
     learning = 5
     prowess = 8
 
-
     trait = lifestyle_mariner
     trait = education_stewardship_4
     trait = intellect_good_1
 
-    6998.1.12 = {
+    6997.1.7 = {
         birth = yes
     }
-    7030.1.1 = {
+
+    7022.12.18 = {
+        add_spouse = lineofzorukan4
+    }
+
+	7030.1.1 = {
 		effect = {
             start_tributary = {
 				contract_group = tributary_protectorate
 				suzerain = character:lineofkoronandeinitial
 			}
 		}        
-    }    
-    7072.5.13 = {
-        death = death_natural_causes
-    }     
+    } 
+
+    7043.8.21 = {
+        death = { death_reason = death_siege }
+    }
+}
+
+lineofzorukan4 = {
+    name = umilur
+    female = yes
+
+    religion = faith_koronande
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    trait = paranoid
+    trait = honest
+    trait = sadistic
+
+    diplomacy = 4
+    martial = 2
+    stewardship = 5
+    intrigue = 4
+    learning = 3
+    prowess = 6
+
+    trait = education_stewardship_2
+
+    6997.6.3 = {
+        birth = yes
+    }
+
+    7046.5.23 = {
+        death = { death_reason = death_accident  }
+    }
+}
+
+lineofzorukan5 = {
+    name = ruulik
+
+    dynasty = dynasty_zorukan
+    religion = faith_koronande
+    culture = mulamburil
+
+    father = lineofzorukan3
+    mother = lineofzorukan4
+
+    sexuality = heterosexual
+
+	disallow_random_traits = yes
+
+    7030.12.8 = {
+        birth = yes
+    }
+
+    7058.12.13 = {
+        add_spouse = lineofzorukan6
+    }
+
+    7068.11.18 = {
+        death = { death_reason = death_drowned  }
+    }
+}
+
+lineofzorukan6 = {
+    name = maabor
+    female = yes
+
+    religion = faith_koronande
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    7027.10.3 = {
+        birth = yes
+    }
+
+    7094.11.3 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzorukan7 = {
+    name = ruur
+
+    dynasty = dynasty_zorukan
+    religion = faith_koronande
+    culture = mulamburil
+
+    father = lineofzorukan5
+    mother = lineofzorukan6
+
+    sexuality = heterosexual
+
+    7063.4.6 = {
+        birth = yes
+    }
+
+    7089.1.21 = {
+        add_spouse = lineofzorukan8
+    }
+
+    7144.2.5 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzorukan8 = {
+    name = tharanar
+    female = yes
+
+    religion = faith_koronande
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    7062.4.18 = {
+        birth = yes
+    }
+
+    7152.11.26 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzorukan9 = {
+    name = kumak
+
+    dynasty = dynasty_zorukan
+    religion = faith_koronande
+    culture = mulamburil
+
+    father = lineofzorukan7
+    mother = lineofzorukan8
+
+    sexuality = heterosexual
+
+    7091.5.14 = {
+        birth = yes
+    }
+
+    7112.5.16 = {
+        add_spouse = lineofzorukan10
+    }
+
+    7162.2.24 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzorukan10 = {
+    name = umimar
+    female = yes
+
+    religion = faith_koronande
+    culture = mulamburil
+
+    sexuality = bisexual
+
+    7089.5.18 = {
+        birth = yes
+    }
+
+    7166.5.4 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzorukan11 = {
+    name = hiluhir
+
+    dynasty = dynasty_zorukan
+    religion = faith_koronande
+    culture = mulamburil
+
+    father = lineofzorukan9
+    mother = lineofzorukan10
+
+    sexuality = heterosexual
+
+    7126.1.14 = {
+        birth = yes
+    }
+
+    7152.7.5 = {
+        add_spouse = lineofzorukan12
+    }
+
+    7188.11.9 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzorukan12 = {
+    name = abik
+    female = yes
+
+    religion = faith_koronande
+    culture = mulamburil
+
+    sexuality = bisexual
+
+    7123.11.9 = {
+        birth = yes
+    }
+
+    7206.7.23 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzorukan13 = {
+    name = kamur
+
+    dynasty = dynasty_zorukan
+    religion = faith_koronande
+    culture = mulamburil
+
+    father = lineofzorukan11
+    mother = lineofzorukan12
+
+    sexuality = heterosexual
+
+    7153.4.25 = {
+        birth = yes
+    }
+
+    7179.7.22 = {
+        add_spouse = lineofzorukan14
+    }
+
+    7217.3.16 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzorukan14 = {
+    name = ruuniny
+    female = yes
+
+    religion = faith_koronande
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    7156.11.2 = {
+        birth = yes
+    }
+
+    7220.8.1 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzorukan15 = {
+    name = baruthuk
+
+    dynasty = dynasty_zorukan
+    religion = faith_koronande
+    culture = mulamburil
+
+    father = lineofzorukan11
+    mother = lineofzorukan12
+
+    sexuality = heterosexual
+
+    7155.8.6 = {
+        birth = yes
+    }
+
+    7178.12.7 = {
+        add_spouse = lineofzorukan16
+    }
+
+    7225.3.12 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzorukan16 = {
+    name = kimar
+    female = yes
+
+    religion = faith_koronande
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    7152.10.7 = {
+        birth = yes
+    }
+
+    7242.4.14 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzorukan17 = {
+    name = kuramar
+
+    dynasty = dynasty_zorukan
+    religion = faith_koronande
+    culture = mulamburil
+
+    father = lineofzorukan7
+    mother = lineofzorukan8
+
+    sexuality = heterosexual
+
+    7095.1.21 = {
+        birth = yes
+    }
+
+    7125.7.2 = {
+        add_spouse = lineofzorukan18
+    }
+
+    7171.4.13 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzorukan18 = {
+    name = anlaaab
+    female = yes
+
+    religion = faith_koronande
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    7097.1.16 = {
+        birth = yes
+    }
+
+    7160.2.12 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzorukan19 = {
+    name = umihath
+    female = yes
+
+	dynasty = dynasty_zorukan
+    religion = faith_koronande
+    culture = mulamburil
+
+    father = lineofzorukan17
+    mother = lineofzorukan18
+
+    sexuality = heterosexual
+
+    7126.4.14 = {
+        birth = yes
+    }
+
+    7215.4.8 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzorukan20 = {
+    name = makak
+    female = yes
+
+	dynasty = dynasty_zorukan
+    religion = faith_koronande
+    culture = mulamburil
+
+    father = lineofzorukan17
+    mother = lineofzorukan18
+
+    sexuality = heterosexual
+
+    7127.12.12 = {
+        birth = yes
+    }
+
+    7206.6.10 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzorukan21 = {
+    name = kumak
+
+    dynasty = dynasty_zorukan
+    religion = faith_koronande
+    culture = mulamburil
+
+    father = lineofzorukan17
+    mother = lineofzorukan18
+
+    sexuality = bisexual
+
+    7131.9.9 = {
+        birth = yes
+    }
+
+    7159.2.18 = {
+        add_spouse = lineofzorukan22
+    }
+
+    7194.9.28 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzorukan22 = {
+    name = hariruub
+    female = yes
+
+    religion = faith_koronande
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    7129.6.16 = {
+        birth = yes
+    }
+
+    7198.2.1 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzorukan23 = {
+    name = lunuyunur
+
+    dynasty = dynasty_zorukan
+    religion = faith_koronande
+    culture = mulamburil
+
+    father = lineofzorukan21
+    mother = lineofzorukan22
+
+    sexuality = heterosexual
+
+    7165.4.8 = {
+        birth = yes
+    }
+
+    7192.2.22 = {
+        add_spouse = lineofzorukan24
+    }
+
+    7242.12.18 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzorukan24 = {
+    name = ruur
+    female = yes
+
+    religion = faith_koronande
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    7168.7.9 = {
+        birth = yes
+    }
+
+    7254.8.16 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzorukan25 = {
+    name = tharathuk
+    female = yes
+
+	dynasty = dynasty_zorukan
+    religion = faith_koronande
+    culture = mulamburil
+
+    father = lineofzorukan21
+    mother = lineofzorukan22
+
+    sexuality = heterosexual
+
+    7166.2.23 = {
+        birth = yes
+    }
+
+    7242.11.12 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzorukan26 = {
+    name = mas
+
+    dynasty = dynasty_zorukan
+    religion = faith_koronande
+    culture = mulamburil
+
+    father = lineofzorukan7
+    mother = lineofzorukan8
+
+    sexuality = heterosexual
+
+    7098.5.13 = {
+        birth = yes
+    }
+
+    7125.8.14 = {
+        add_spouse = lineofzorukan27
+    }
+
+    7159.4.16 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzorukan27 = {
+    name = inabur
+    female = yes
+
+    religion = faith_koronande
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    7097.11.21 = {
+        birth = yes
+    }
+
+    7157.10.3 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzorukan28 = {
+    name = rulik
+
+    dynasty = dynasty_zorukan
+    religion = faith_koronande
+    culture = mulamburil
+
+    father = lineofzorukan26
+    mother = lineofzorukan27
+
+    sexuality = heterosexual
+
+    7135.2.23 = {
+        birth = yes
+    }
+
+    7161.4.19 = {
+        add_spouse = lineofzorukan29
+    }
+
+    7204.11.20 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzorukan29 = {
+    name = tharathuk
+    female = yes
+
+    religion = faith_koronande
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    7135.3.19 = {
+        birth = yes
+    }
+
+    7212.8.13 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzorukan30 = {
+    name = inayik
+    female = yes
+
+	dynasty = dynasty_zorukan
+    religion = faith_koronande
+    culture = mulamburil
+
+    father = lineofzorukan28
+    mother = lineofzorukan29
+
+    sexuality = heterosexual
+
+    7167.5.19 = {
+        birth = yes
+    }
+
+    7257.10.1 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzorukan31 = {
+    name = hiraab
+
+    dynasty = dynasty_zorukan
+    religion = faith_koronande
+    culture = mulamburil
+
+    father = lineofzorukan28
+    mother = lineofzorukan29
+
+    sexuality = heterosexual
+
+    7168.9.20 = {
+        birth = yes
+    }
+
+    7189.8.21 = {
+        add_spouse = lineofzorukan32
+    }
+
+    7239.9.22 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzorukan32 = {
+    name = aniny
+    female = yes
+
+    religion = faith_koronande
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    7167.12.8 = {
+        birth = yes
+    }
+
+    7231.1.4 = {
+        death = { death_reason = death_natural_causes }
+    }
 }
 
 # Dynasty Ruunih
@@ -168027,14 +169411,17 @@ lineofruunih59 = {
 ### Burakan ###
 ###############
 
-lineofburakanplaceholder = {
+### Line of Gamuril ###
+lineofgamuril1 = {
+    name = umihath
 
-    #dynasty = dynasty_burakan
+    dynasty = dynasty_gamuril
     religion = faith_amav
     culture = mulamburil
-	dna = lineofburakanplaceholder_dna
 
-    name = bain
+	dna = lineofgamuril_WOTR_dna
+
+    sexuality = heterosexual
 
     trait = ambitious
     trait = brave
@@ -168047,27 +169434,481 @@ lineofburakanplaceholder = {
     learning = 5
     prowess = 12
 
-
     trait = lifestyle_mariner
     trait = education_martial_3
     trait = intellect_good_1
 
-    6991.8.2 = {
+    7009.6.4 = {
         birth = yes
     }
-    7072.4.3 = {
-        death = death_natural_causes
-    }     
+
+    7033.5.4 = {
+        add_spouse = lineofgamuril2
+    }
+
+    7073.2.11 = {
+        death = { death_reason = death_natural_causes }
+    }
 }
 
-lineofburakanplaceholdersister = {
+lineofgamuril2 = {
+    name = saasiir
+    female = yes
 
-    #dynasty = dynasty_burakan
     religion = faith_amav
     culture = mulamburil
 
-    name = Vale_e_ke
-	female = yes
+    sexuality = heterosexual
+
+    trait = generous
+    trait = ambitious
+    trait = arrogant
+
+    diplomacy = 7
+    martial = 5
+    stewardship = 5
+    intrigue = 9
+    learning = 2
+    prowess = 5
+
+    trait = education_intrigue_2
+
+    7016.8.10 = {
+        birth = yes
+    }
+
+    7082.10.12 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofgamuril3 = {
+    name = basiir
+
+    dynasty = dynasty_gamuril
+    religion = faith_amav
+    culture = mulamburil
+
+    father = lineofgamuril1
+    mother = lineofgamuril2
+
+    sexuality = heterosexual
+
+    7043.8.15 = {
+        birth = yes
+    }
+
+    7066.3.17 = {
+        add_spouse = lineofgamuril4
+    }
+
+    7112.4.23 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofgamuril4 = {
+    name = burilur
+    female = yes
+
+    religion = faith_amav
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    7043.1.10 = {
+        birth = yes
+    }
+
+    7118.3.7 = {
+        death = { death_reason = death_script_cruelty   }
+    }
+}
+
+lineofgamuril5 = {
+    name = saahar
+
+    dynasty = dynasty_gamuril
+    religion = faith_amav
+    culture = mulamburil
+
+    father = lineofgamuril3
+    mother = lineofgamuril4
+
+    sexuality = heterosexual
+
+    7071.12.24 = {
+        birth = yes
+    }
+
+    7097.1.23 = {
+        add_spouse = lineofgamuril6
+    }
+
+    7144.6.3 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofgamuril6 = {
+    name = seebar
+    female = yes
+
+    religion = faith_amav
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    7070.10.16 = {
+        birth = yes
+    }
+
+    7133.9.21 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofgamuril7 = {
+    name = kuunginy
+
+    dynasty = dynasty_gamuril
+    religion = faith_amav
+    culture = mulamburil
+
+    father = lineofgamuril5
+    mother = lineofgamuril6
+
+    sexuality = heterosexual
+
+    7100.3.4 = {
+        birth = yes
+    }
+
+    7128.3.11 = {
+        add_spouse = lineofgamuril8
+    }
+
+    7175.5.19 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofgamuril8 = {
+    name = kiman
+    female = yes
+
+    religion = faith_amav
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    7097.5.21 = {
+        birth = yes
+    }
+
+    7187.9.10 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofgamuril9 = {
+    name = anluh
+
+    dynasty = dynasty_gamuril
+    religion = faith_amav
+    culture = mulamburil
+
+    father = lineofgamuril7
+    mother = lineofgamuril8
+
+    sexuality = heterosexual
+
+    7134.11.26 = {
+        birth = yes
+    }
+
+    7159.3.13 = {
+        add_spouse = lineofgamuril10
+    }
+
+    7219.11.19 = {
+        death = { death_reason = death_attacked }
+    }
+}
+
+lineofgamuril10 = {
+    name = buralik
+    female = yes
+
+    religion = faith_amav
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    7132.10.26 = {
+        birth = yes
+    }
+
+    7169.6.24 = {
+        death = { death_reason = death_murder  }
+    }
+}
+
+lineofgamuril11 = {
+    name = runluh
+    female = yes
+
+	dynasty = dynasty_gamuril
+    religion = faith_amav
+    culture = mulamburil
+
+    father = lineofgamuril7
+    mother = lineofgamuril8
+
+    sexuality = homosexual
+
+    7137.3.18 = {
+        birth = yes
+    }
+
+    7227.9.12 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofgamuril12 = {
+    name = thukuk
+
+    dynasty = dynasty_gamuril
+    religion = faith_amav
+    culture = mulamburil
+
+    father = lineofgamuril5
+    mother = lineofgamuril6
+
+    sexuality = heterosexual
+
+    7103.9.21 = {
+        birth = yes
+    }
+
+    7132.10.20 = {
+        add_spouse = lineofgamuril13
+    }
+
+    7192.8.11 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofgamuril13 = {
+    name = keeam
+    female = yes
+
+    religion = faith_amav
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    7106.4.26 = {
+        birth = yes
+    }
+
+    7177.2.5 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofgamuril14 = {
+    name = hiraab
+
+    dynasty = dynasty_gamuril
+    religion = faith_amav
+    culture = mulamburil
+
+    father = lineofgamuril12
+    mother = lineofgamuril13
+
+    sexuality = bisexual
+
+    7140.6.2 = {
+        birth = yes
+    }
+
+    7167.10.18 = {
+        add_spouse = lineofgamuril15
+    }
+
+    7205.3.13 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofgamuril15 = {
+    name = umeeam
+    female = yes
+
+    religion = faith_amav
+    culture = mulamburil
+
+    sexuality = homosexual
+
+    7142.3.28 = {
+        birth = yes
+    }
+
+    7221.5.5 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofgamuril16 = {
+    name = umihath
+
+    dynasty = dynasty_gamuril
+    religion = faith_amav
+    culture = mulamburil
+
+    father = lineofgamuril12
+    mother = lineofgamuril13
+
+    sexuality = heterosexual
+
+    7142.10.11 = {
+        birth = yes
+    }
+
+    7171.8.23 = {
+        add_spouse = lineofgamuril17
+    }
+
+    7224.3.23 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofgamuril17 = {
+    name = abik
+    female = yes
+
+    religion = faith_amav
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    7144.1.9 = {
+        birth = yes
+    }
+
+    7231.8.17 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofgamuril18 = {
+    name = luhayik
+    female = yes
+
+	dynasty = dynasty_gamuril
+    religion = faith_amav
+    culture = mulamburil
+
+    father = lineofgamuril5
+    mother = lineofgamuril6
+
+    sexuality = heterosexual
+
+    7106.4.18 = {
+        birth = yes
+    }
+
+    7179.4.24 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+##############
+### Sibura ###
+##############
+
+### Line of Tilimakil ###
+lineoftilimakil1 = {
+    name = hiraab
+
+    dynasty = dynasty_tilimakil
+    religion = faith_amav
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    trait = shy
+    trait = temperate
+    trait = craven
+
+    diplomacy = 4
+    martial = 5
+    stewardship = 3
+    intrigue = 6
+    learning = 3
+    prowess = 6
+
+    trait = education_intrigue_4
+
+    6937.12.18 = {
+        birth = yes
+    }
+
+    6958.5.10 = {
+        add_spouse = lineoftilimakil2
+    }
+
+    6993.3.10 = {
+        death = { death_reason = death_cancer }
+    }
+}
+
+lineoftilimakil2 = {
+    name = inaniny
+    female = yes
+
+    religion = faith_amav
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    trait = chaste
+    trait = trusting
+    trait = forgiving
+
+    diplomacy = 5
+    martial = 4
+    stewardship = 4
+    intrigue = 7
+    learning = 3
+    prowess = 4
+
+    trait = education_intrigue_1
+
+    6941.12.5 = {
+        birth = yes
+    }
+
+    7008.3.7 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftilimakil3 = {
+    name = ithir
+
+    dynasty = dynasty_tilimakil
+    religion = faith_amav
+    culture = mulamburil
+
+    father = lineoftilimakil1
+    mother = lineoftilimakil2
+
+    sexuality = heterosexual
 
     trait = content
     trait = gregarious
@@ -168084,20 +169925,347 @@ lineofburakanplaceholdersister = {
     trait = education_stewardship_4
     trait = intellect_good_2
 
-    7003.3.8 = {
+    6985.7.27 = {
         birth = yes
     }
-    7099.9.19 = {
-        death = death_natural_causes
-    }     
+
+    7006.7.23 = {
+        add_spouse = lineoftilimakil4
+    }
+
+    7057.5.5 = {
+        death = { death_reason = death_natural_causes }
+    }
 }
 
-lineofburakanoldplaceholder = {
-    #dynasty = dynasty_burakanold
+lineoftilimakil4 = {
+    name = kumamar
+    female = yes
+
+    religion = faith_amav
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    trait = shy
+    trait = just
+    trait = impatient
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 5
+    intrigue = 11
+    learning = 4
+    prowess = 3
+
+    trait = education_intrigue_3
+
+    6988.7.9 = {
+        birth = yes
+    }
+
+    7063.7.14 = {
+        death = { death_reason = death_smallpox }
+    }
+}
+
+lineoftilimakil5 = {
+    name = maeear
+
+    dynasty = dynasty_tilimakil
+    religion = faith_amav
+    culture = mulamburil
+
+    father = lineoftilimakil3
+    mother = lineoftilimakil4
+
+    sexuality = heterosexual
+
+    7023.8.27 = {
+        birth = yes
+    }
+
+    7053.4.9 = {
+        add_spouse = lineoftilimakil6
+    }
+
+    7094.6.16 = {
+        death = { death_reason = death_cancer }
+    }
+}
+
+lineoftilimakil6 = {
+    name = malalur
+    female = yes
+
+    religion = faith_amav
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    7026.9.12 = {
+        birth = yes
+    }
+
+    7095.5.24 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftilimakil7 = {
+    name = saahar
+
+    dynasty = dynasty_tilimakil
+    religion = faith_amav
+    culture = mulamburil
+
+    father = lineoftilimakil5
+    mother = lineoftilimakil6
+
+    sexuality = heterosexual
+
+    7057.11.2 = {
+        birth = yes
+    }
+
+    7085.12.6 = {
+        add_spouse = lineoftilimakil8
+    }
+
+    7130.4.21 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftilimakil8 = {
+    name = kikum
+    female = yes
+
+    religion = faith_amav
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    7054.10.27 = {
+        birth = yes
+    }
+
+    7123.8.26 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftilimakil9 = {
+    name = ubakuk
+
+    dynasty = dynasty_tilimakil
+    religion = faith_amav
+    culture = mulamburil
+
+    father = lineoftilimakil7
+    mother = lineoftilimakil8
+
+    sexuality = heterosexual
+
+    7096.9.7 = {
+        birth = yes
+    }
+
+    7125.6.10 = {
+        add_spouse = lineoftilimakil10
+    }
+
+    7167.5.7 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftilimakil10 = {
+    name = hiluhath
+    female = yes
+
+    religion = faith_amav
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    7093.5.9 = {
+        birth = yes
+    }
+
+    7166.6.22 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftilimakil11 = {
+    name = kininy
+
+    dynasty = dynasty_tilimakil
+    religion = faith_amav
+    culture = mulamburil
+
+    father = lineoftilimakil9
+    mother = lineoftilimakil10
+
+    sexuality = heterosexual
+
+    7135.1.13 = {
+        birth = yes
+    }
+
+    7155.9.6 = {
+        add_spouse = lineoftilimakil12
+    }
+
+    7214.10.22 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftilimakil12 = {
+    name = seethuk
+    female = yes
+
+    religion = faith_amav
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    7135.7.24 = {
+        birth = yes
+    }
+
+    7220.10.6 = {
+        death = { death_reason = death_smallpox }
+    }
+}
+
+lineoftilimakil13 = {
+    name = kinar
+
+    dynasty = dynasty_tilimakil
+    religion = faith_amav
+    culture = mulamburil
+
+    father = lineoftilimakil11
+    mother = lineoftilimakil12
+
+    sexuality = heterosexual
+
+    7167.7.5 = {
+        birth = yes
+    }
+
+    7196.6.21 = {
+        add_spouse = lineoftilimakil14
+    }
+
+    7209.10.22 = {
+        death = { death_reason = death_siege }
+    }
+}
+
+lineoftilimakil14 = {
+    name = ruuniny
+    female = yes
+
+    religion = faith_amav
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    7168.3.20 = {
+        birth = yes
+    }
+
+    7252.12.15 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+###############
+### Luranda ###
+###############
+
+### Line of Osikokan ###
+lineofosikokan1 = {
+    name = siirinih
+
+    dynasty = dynasty_osikokan
     religion = faith_koronande
     culture = mulamburil
 
-    name = hathulur
+    sexuality = heterosexual
+
+    trait = brave
+    trait = zealous
+    trait = greedy
+
+    diplomacy = 2
+    martial = 3
+    stewardship = 5
+    intrigue = 2
+    learning = 10
+    prowess = 8
+
+    trait = education_learning_4
+
+    6937.4.6 = {
+        birth = yes
+    }
+
+    6961.5.21 = {
+        add_spouse = lineofosikokan2
+    }
+
+    7007.12.9 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofosikokan2 = {
+    name = rulurak
+    female = yes
+
+    religion = faith_koronande
+    culture = mulamburil
+
+    sexuality = homosexual
+
+    trait = vengeful
+    trait = paranoid
+    trait = greedy
+
+    diplomacy = 6
+    martial = 7
+    stewardship = 5
+    intrigue = 5
+    learning = 2
+    prowess = 6
+
+    trait = education_martial_1
+
+    6944.12.19 = {
+        birth = yes
+    }
+
+    7033.9.24 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofosikokan3 = {
+    name = kumamar
+
+    dynasty = dynasty_osikokan
+    religion = faith_koronande
+    culture = mulamburil
+
+    father = lineofosikokan1
+    mother = lineofosikokan2
+
+    sexuality = heterosexual
 
     trait = fickle
     trait = temperate
@@ -168110,25 +170278,410 @@ lineofburakanoldplaceholder = {
     learning = 5
     prowess = 6
 
-
     trait = lifestyle_mariner
     trait = education_martial_3
     trait = intellect_good_1
 
-    6981.8.2 = {
+    6964.4.20 = {
         birth = yes
     }
-    7029.1.1 = { 
+
+    6984.1.18 = {
+        add_spouse = lineofosikokan4
+    }
+
+	7030.1.1 = { 
 		effect = {
             start_tributary = {
 				contract_group = tributary_protectorate
 				suzerain = character:lineofkoronandeinitial
 			}
 		}         
-    }   
-    7062.4.3 = {
-        death = death_natural_causes
-    }      
+    }
+
+    7035.11.23 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofosikokan4 = {
+    name = saahar
+    female = yes
+
+    religion = faith_koronande
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    trait = lazy
+    trait = arbitrary
+    trait = honest
+
+    diplomacy = 7
+    martial = 5
+    stewardship = 5
+    intrigue = 4
+    learning = 2
+    prowess = 2
+
+    trait = education_diplomacy_3
+
+    6966.12.24 = {
+        birth = yes
+    }
+
+    7040.4.18 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofosikokan5 = {
+    name = eear
+
+    dynasty = dynasty_osikokan
+    religion = faith_koronande
+    culture = mulamburil
+
+    father = lineofosikokan3
+    mother = lineofosikokan4
+
+    sexuality = heterosexual
+
+    trait = craven
+    trait = callous
+    trait = humble
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 6
+    intrigue = 6
+    learning = 6
+    prowess = 3
+
+    trait = education_stewardship_1
+
+    7004.7.21 = {
+        birth = yes
+    }
+
+    7032.4.1 = {
+        add_spouse = lineofosikokan6
+    }
+
+    7068.12.18 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofosikokan6 = {
+    name = ruur
+    female = yes
+
+    religion = faith_koronande
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    trait = lustful
+    trait = shy
+    trait = paranoid
+
+    diplomacy = 5
+    martial = 7
+    stewardship = 1
+    intrigue = 4
+    learning = 5
+    prowess = 10
+
+    trait = education_martial_3
+
+    7005.4.10 = {
+        birth = yes
+    }
+
+    7069.6.14 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofosikokan7 = {
+    name = mabar
+
+    dynasty = dynasty_osikokan
+    religion = faith_koronande
+    culture = mulamburil
+
+    father = lineofosikokan5
+    mother = lineofosikokan6
+
+    sexuality = heterosexual
+
+    7050.1.23 = {
+        birth = yes
+    }
+
+    7074.11.13 = {
+        add_spouse = lineofosikokan8
+    }
+
+    7130.9.23 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofosikokan8 = {
+    name = narak
+    female = yes
+
+    religion = faith_koronande
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    7047.3.24 = {
+        birth = yes
+    }
+
+    7110.12.10 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofosikokan9 = {
+    name = anluh
+
+    dynasty = dynasty_osikokan
+    religion = faith_koronande
+    culture = mulamburil
+
+    father = lineofosikokan7
+    mother = lineofosikokan8
+
+    sexuality = heterosexual
+
+    7078.4.14 = {
+        birth = yes
+    }
+
+    7100.6.6 = {
+        add_spouse = lineofosikokan10
+    }
+
+    7141.4.13 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofosikokan10 = {
+    name = kumak
+    female = yes
+
+    religion = faith_koronande
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    7077.6.7 = {
+        birth = yes
+    }
+
+    7151.4.5 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofosikokan11 = {
+    name = mathar
+
+    dynasty = dynasty_osikokan
+    religion = faith_koronande
+    culture = mulamburil
+
+    father = lineofosikokan9
+    mother = lineofosikokan10
+
+    sexuality = heterosexual
+
+    7105.7.23 = {
+        birth = yes
+    }
+
+    7128.7.26 = {
+        add_spouse = lineofosikokan12
+    }
+
+    7187.5.26 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofosikokan12 = {
+    name = nihuhar
+    female = yes
+
+    religion = faith_koronande
+    culture = mulamburil
+
+    sexuality = homosexual
+
+    7104.5.24 = {
+        birth = yes
+    }
+
+    7175.2.15 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofosikokan13 = {
+    name = kik
+
+    dynasty = dynasty_osikokan
+    religion = faith_koronande
+    culture = mulamburil
+
+    father = lineofosikokan11
+    mother = lineofosikokan12
+
+    sexuality = heterosexual
+
+    7132.6.5 = {
+        birth = yes
+    }
+
+    7161.12.24 = {
+        add_spouse = lineofosikokan14
+    }
+
+    7196.9.19 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofosikokan14 = {
+    name = masosok
+    female = yes
+
+    religion = faith_koronande
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    7134.3.2 = {
+        birth = yes
+    }
+
+    7224.3.18 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofosikokan15 = {
+    name = siirik
+    female = yes
+
+	dynasty = dynasty_osikokan
+    religion = faith_koronande
+    culture = mulamburil
+
+    father = lineofosikokan9
+    mother = lineofosikokan10
+
+    sexuality = heterosexual
+
+    7107.4.14 = {
+        birth = yes
+    }
+
+    7197.3.26 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofosikokan16 = {
+    name = kiman
+
+    dynasty = dynasty_osikokan
+    religion = faith_koronande
+    culture = mulamburil
+
+    father = lineofosikokan9
+    mother = lineofosikokan10
+
+    sexuality = heterosexual
+
+    7111.1.13 = {
+        birth = yes
+    }
+
+    7132.3.13 = {
+        add_spouse = lineofosikokan17
+    }
+
+    7196.1.23 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofosikokan17 = {
+    name = kuuhar
+    female = yes
+
+    religion = faith_koronande
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    7109.1.7 = {
+        birth = yes
+    }
+
+    7191.3.5 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofosikokan18 = {
+    name = hirak
+
+    dynasty = dynasty_osikokan
+    religion = faith_koronande
+    culture = mulamburil
+
+    father = lineofosikokan16
+    mother = lineofosikokan17
+
+    sexuality = heterosexual
+
+    7133.3.7 = {
+        birth = yes
+    }
+
+    7154.11.22 = {
+        add_spouse = lineofosikokan19
+    }
+
+    7216.4.26 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofosikokan19 = {
+    name = hathulur
+    female = yes
+
+    religion = faith_koronande
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    7130.5.24 = {
+        birth = yes
+    }
+
+    7209.3.28 = {
+        death = { death_reason = death_natural_causes }
+    }
 }
 
 #Dynasty Likimakil 
@@ -173004,14 +175557,87 @@ lineofthukulur18 = {
 ### Tuse Tori ###
 #################
 
-lineoftusetoriplaceholder = {
+### Line of Bakuluril ###
 
-    #dynasty = dynasty_tusetori
-    religion = faith_amav 
+lineofbakuluril1 = {
+    name = hiraab
+
+    dynasty = dynasty_bakuluril
+    religion = faith_amav
     culture = mulamburil
-	dna = lineoftusetoriplaceholder_dna
 
-    name = luhambur
+    sexuality = heterosexual
+
+    trait = paranoid
+    trait = forgiving
+    trait = wrathful
+
+    diplomacy = 5
+    martial = 7
+    stewardship = 4
+    intrigue = 2
+    learning = 4
+    prowess = 7
+
+    trait = education_martial_3
+
+    6945.3.12 = {
+        birth = yes
+    }
+
+    6966.5.10 = {
+        add_spouse = lineofbakuluril2
+    }
+
+    7024.6.22 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofbakuluril2 = {
+    name = amoyik
+    female = yes
+
+    religion = faith_amav
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    trait = honest
+    trait = zealous
+    trait = forgiving
+
+    diplomacy = 2
+    martial = 3
+    stewardship = 5
+    intrigue = 3
+    learning = 3
+    prowess = 2
+
+    trait = education_stewardship_2
+
+    6949.8.22 = {
+        birth = yes
+    }
+
+    7032.11.21 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofbakuluril3 = {
+    name = aathuk
+
+    dynasty = dynasty_bakuluril
+    religion = faith_amav
+    culture = mulamburil
+
+	dna = lineofbakuluril_WOTR_dna
+
+    father = lineofbakuluril1
+    mother = lineofbakuluril2
+
+    sexuality = heterosexual
 
     trait = ambitious
     trait = sadistic
@@ -173028,23 +175654,272 @@ lineoftusetoriplaceholder = {
     trait = lifestyle_mariner
     trait = education_stewardship_3
 
-    6989.7.12 = {
+    6990.4.16 = {
         birth = yes
     }
-    7062.1.26 = {
-        death = death_natural_causes
-    }     
+
+    7013.2.17 = {
+        add_spouse = lineofbakuluril4
+    }
+
+    7056.4.14 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofbakuluril4 = {
+    name = maabor
+    female = yes
+
+    religion = faith_amav
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    trait = gluttonous
+    trait = gregarious
+    trait = calm
+
+    diplomacy = 3
+    martial = 1
+    stewardship = 3
+    intrigue = 4
+    learning = 4
+    prowess = 7
+
+    trait = education_intrigue_1
+
+    6992.4.9 = {
+        birth = yes
+    }
+
+    7034.5.15 = {
+        death = { death_reason = death_vanished  }
+    }
+}
+
+lineofbakuluril5 = {
+    name = kikum
+
+    dynasty = dynasty_bakuluril
+    religion = faith_amav
+    culture = mulamburil
+
+    father = lineofbakuluril3
+    mother = lineofbakuluril4
+
+    sexuality = heterosexual
+
+    7029.8.1 = {
+        birth = yes
+    }
+
+    7059.3.22 = {
+        add_spouse = lineofbakuluril6
+    }
+
+    7106.10.17 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofbakuluril6 = {
+    name = barusar
+    female = yes
+
+    religion = faith_amav
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    7031.1.7 = {
+        birth = yes
+    }
+
+    7117.8.4 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofbakuluril7 = {
+    name = hiluhir
+
+    dynasty = dynasty_bakuluril
+    religion = faith_amav
+    culture = mulamburil
+
+    father = lineofbakuluril5
+    mother = lineofbakuluril6
+
+    sexuality = heterosexual
+
+    7065.6.1 = {
+        birth = yes
+    }
+
+    7085.9.4 = {
+        add_spouse = lineofbakuluril8
+    }
+
+    7145.5.27 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofbakuluril8 = {
+    name = inalur
+    female = yes
+
+    religion = faith_amav
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    7068.5.12 = {
+        birth = yes
+    }
+
+    7143.7.3 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofbakuluril9 = {
+    name = kimar
+
+    dynasty = dynasty_bakuluril
+    religion = faith_amav
+    culture = mulamburil
+
+    father = lineofbakuluril7
+    mother = lineofbakuluril8
+
+    sexuality = heterosexual
+
+    7112.12.28 = {
+        birth = yes
+    }
+
+    7139.9.26 = {
+        add_spouse = lineofbakuluril10
+    }
+
+    7177.2.14 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofbakuluril10 = {
+    name = kaim
+    female = yes
+
+    religion = faith_amav
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    7110.10.4 = {
+        birth = yes
+    }
+
+    7177.7.4 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofbakuluril11 = {
+    name = makum
+
+    dynasty = dynasty_bakuluril
+    religion = faith_amav
+    culture = mulamburil
+
+    father = lineofbakuluril9
+    mother = lineofbakuluril10
+
+    sexuality = heterosexual
+
+    7148.8.18 = {
+        birth = yes
+    }
+
+    7169.6.7 = {
+        add_spouse = lineofbakuluril12
+    }
+
+    7232.12.7 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofbakuluril12 = {
+    name = seethuk
+    female = yes
+
+    religion = faith_amav
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    7150.8.11 = {
+        birth = yes
+    }
+
+    7214.7.25 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofbakuluril13 = {
+    name = kininy
+
+    dynasty = dynasty_bakuluril
+    religion = faith_amav
+    culture = mulamburil
+
+    father = lineofbakuluril11
+    mother = lineofbakuluril12
+
+    sexuality = heterosexual
+
+    7181.5.23 = {
+        birth = yes
+    }
+
+    7210.1.15 = {
+        add_spouse = lineofbakuluril14
+    }
+
+    7264.6.24 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofbakuluril14 = {
+    name = urooilik
+    female = yes
+
+    religion = faith_amav
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    7178.2.17 = {
+        birth = yes
+    }
+
+    7239.4.20 = {
+        death = { death_reason = death_natural_causes }
+    }
 }
 
 lineoftusetoripirate = {
+	name = abik
+	female = yes
 
     #dynasty = dynasty_tusetoripirate
     religion = faith_amav 
     culture = mulamburil
-
-    female = yes
-
-    name = abik
 
     trait = wrathful
     trait = sadistic
@@ -173057,7 +175932,6 @@ lineoftusetoripirate = {
     learning = 2
     prowess = 12
 
-
     trait = reaver
     trait = education_martial_4
     trait = physique_good_1
@@ -173066,10 +175940,373 @@ lineoftusetoripirate = {
     6989.7.12 = {
         birth = yes
     }
+
+	7030.1.1 = {
+        employer = lineofbakuluril3
+    }
     7062.1.26 = {
         death = death_natural_causes
     }     
 }
+
+##############
+### Amokan ###
+##############
+
+### Line of Makuril ###
+
+lineofmakuril1 = {
+    name = baruthuk
+
+    dynasty = dynasty_makuril
+    religion = faith_amav
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    trait = shy
+    trait = calm
+    trait = fickle
+
+    diplomacy = 7
+    martial = 4
+    stewardship = 8
+    intrigue = 5
+    learning = 8
+    prowess = 8
+
+    trait = reaver
+    trait = education_learning_3
+
+    6978.7.7 = {
+        birth = yes
+    }
+
+    7002.10.17 = {
+        add_spouse = lineofmakuril2
+    }
+
+    7065.4.27 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmakuril2 = {
+    name = kininy
+    female = yes
+
+    religion = faith_amav
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    trait = ambitious
+    trait = humble
+    trait = paranoid
+
+    diplomacy = 4
+    martial = 9
+    stewardship = 4
+    intrigue = 6
+    learning = 2
+    prowess = 6
+
+    trait = education_martial_3
+
+    6985.9.19 = {
+        birth = yes
+    }
+
+    7050.12.4 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmakuril3 = {
+    name = inyak
+
+    dynasty = dynasty_makuril
+    religion = faith_amav
+    culture = mulamburil
+
+    father = lineofmakuril1
+    mother = lineofmakuril2
+
+    sexuality = heterosexual
+
+    trait = lazy
+    trait = greedy
+    trait = humble
+
+    diplomacy = 2
+    martial = 8
+    stewardship = 3
+    intrigue = 7
+    learning = 5
+    prowess = 3
+
+    trait = education_martial_4
+
+    7015.1.6 = {
+        birth = yes
+    }
+
+    7039.5.16 = {
+        add_spouse = lineofmakuril4
+    }
+
+    7089.10.13 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmakuril4 = {
+    name = umimur
+    female = yes
+
+    religion = faith_amav
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    trait = craven
+    trait = greedy
+    trait = stubborn
+
+    diplomacy = 5
+    martial = 4
+    stewardship = 7
+    intrigue = 6
+    learning = 2
+    prowess = 4
+
+    trait = education_stewardship_2
+
+    7015.5.25 = {
+        birth = yes
+    }
+
+    7084.9.11 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmakuril5 = {
+    name = baruthuk
+
+    dynasty = dynasty_makuril
+    religion = faith_amav
+    culture = mulamburil
+
+    father = lineofmakuril3
+    mother = lineofmakuril4
+
+    sexuality = heterosexual
+
+    7046.4.9 = {
+        birth = yes
+    }
+
+    7075.9.25 = {
+        add_spouse = lineofmakuril6
+    }
+
+    7122.12.24 = {
+        death = { death_reason = death_fall  }
+    }
+}
+
+lineofmakuril6 = {
+    name = manur
+    female = yes
+
+    religion = faith_amav
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    7049.10.18 = {
+        birth = yes
+    }
+
+    7139.1.18 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmakuril7 = {
+    name = ubakuk
+
+    dynasty = dynasty_makuril
+    religion = faith_amav
+    culture = mulamburil
+
+    father = lineofmakuril5
+    mother = lineofmakuril6
+
+    sexuality = heterosexual
+
+    7091.10.26 = {
+        birth = yes
+    }
+
+    7116.6.26 = {
+        add_spouse = lineofmakuril8
+    }
+
+    7165.3.5 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmakuril8 = {
+    name = tharasar
+    female = yes
+
+    religion = faith_amav
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    7090.6.5 = {
+        birth = yes
+    }
+
+    7156.5.5 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmakuril9 = {
+    name = leeek
+    female = yes
+
+	dynasty = dynasty_makuril
+    religion = faith_amav
+    culture = mulamburil
+
+    father = lineofmakuril7
+    mother = lineofmakuril8
+
+    sexuality = heterosexual
+
+    7116.1.5 = {
+        birth = yes
+    }
+
+    7192.12.6 = {
+        death = { death_reason = death_pneumonic }
+    }
+}
+
+lineofmakuril10 = {
+    name = kimar
+    female = yes
+
+	dynasty = dynasty_makuril
+    religion = faith_amav
+    culture = mulamburil
+
+    father = lineofmakuril7
+    mother = lineofmakuril8
+
+    sexuality = heterosexual
+
+    7117.2.15 = {
+        birth = yes
+    }
+
+    7188.3.19 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmakuril11 = {
+    name = karuub
+
+    dynasty = dynasty_makuril
+    religion = faith_amav
+    culture = mulamburil
+
+    father = lineofmakuril7
+    mother = lineofmakuril8
+
+    sexuality = heterosexual
+
+    7123.11.17 = {
+        birth = yes
+    }
+
+    7143.2.11 = {
+        add_spouse = lineofmakuril12
+    }
+
+    7185.5.12 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmakuril12 = {
+    name = kuuhar
+    female = yes
+
+    religion = faith_amav
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    7122.7.23 = {
+        birth = yes
+    }
+
+    7212.9.20 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmakuril13 = {
+    name = inaniny
+
+    dynasty = dynasty_makuril
+    religion = faith_amav
+    culture = mulamburil
+
+    father = lineofmakuril11
+    mother = lineofmakuril12
+
+    sexuality = heterosexual
+
+    7165.12.8 = {
+        birth = yes
+    }
+
+    7188.7.13 = {
+        add_spouse = lineofmakuril14
+    }
+
+    7251.6.17 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofmakuril14 = {
+    name = inaniny
+    female = yes
+
+    religion = faith_amav
+    culture = mulamburil
+
+    sexuality = heterosexual
+
+    7162.11.12 = {
+        birth = yes
+    }
+
+    7234.7.4 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
 
 lineoftusetorifishermen = {
 
@@ -325105,10 +328342,6 @@ lineofmaborakim7 = {
 
     sexuality = heterosexual
 
-    trait = gluttonous
-    trait = honest
-    trait = brave
-
     diplomacy = 6
     martial = 4
     stewardship = 7
@@ -325118,8 +328351,16 @@ lineofmaborakim7 = {
 
     trait = education_stewardship_3
 
-    5388.4.19 = {
+	disallow_random_traits = yes
+
+    5381.4.19 = {
         birth = yes
+    }
+
+	5397.4.19 = {
+        trait = gluttonous
+    	trait = honest
+    	trait = brave
     }
 
     5408.6.22 = {
@@ -325508,12 +328749,54 @@ lineofmaborakim18 = {
 }
 
 ### Line of Dogohirim, ROA vassals of Hathor ###
+lineofdogohirim0 = {
+    name = amanur
+
+    religion = faith_koronande
+    culture = koronandi
+
+    sexuality = heterosexual
+
+    5265.6.9 = {
+        birth = yes
+    }
+
+    5299.8.4 = {
+        add_spouse = lineofdogohirim0wife
+    }
+
+    5342.6.21 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofdogohirim0wife = {
+    name = thukudur
+    female = yes
+
+    religion = faith_koronande
+    culture = koronandi
+
+    sexuality = heterosexual
+
+    5275.8.11 = {
+        birth = yes
+    }
+
+    5355.8.20 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
 lineofdogohirim1 = {
     name = kimar
 
     dynasty = dynasty_dogohirim
     religion = faith_hathor
     culture = hathorim
+
+	father = lineofdogohirim0
+	mother = lineofdogohirim0wife
 
     sexuality = asexual
 
@@ -325655,10 +328938,6 @@ lineofdogohirim5 = {
 
     sexuality = heterosexual
 
-    trait = gluttonous
-    trait = patient
-    trait = sadistic
-
     diplomacy = 5
     martial = 4
     stewardship = 4
@@ -325668,8 +328947,16 @@ lineofdogohirim5 = {
 
     trait = education_learning_2
 
-    5385.8.26 = {
+	disallow_random_traits = yes
+
+    5380.8.26 = {
         birth = yes
+    }
+
+	5396.8.26 = {
+        trait = gluttonous
+    	trait = patient
+    	trait = sadistic
     }
 
     5407.5.18 = {
@@ -326232,6 +329519,44 @@ lineofdogohirim21 = {
 }
 
 ### Line of Hirakumim ###
+lineofhirakumim0 = {
+    name = aathuk
+
+    religion = faith_koronande
+    culture = koronandi
+
+    sexuality = heterosexual
+
+    5274.6.9 = {
+        birth = yes
+    }
+
+    5301.8.4 = {
+        add_spouse = lineofhirakumim0wife
+    }
+
+    5362.6.19 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofhirakumim0wife = {
+    name = gibibor
+    female = yes
+
+    religion = faith_koronande
+    culture = koronandi
+
+    sexuality = heterosexual
+
+    5278.8.11 = {
+        birth = yes
+    }
+
+    5377.2.9 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
 
 lineofhirakumim1 = {
     name = hathok
@@ -326239,6 +329564,9 @@ lineofhirakumim1 = {
     dynasty = dynasty_hirakumim
     religion = faith_hathor
     culture = hathorim
+
+	father = lineofhirakumim0
+	mother = lineofhirakumim0wife
 
     sexuality = heterosexual
 
@@ -327943,7 +331271,7 @@ lineofpelopiri9 = {
     learning = 4
     prowess = 6
 
-    trait = education_diplomacy_1
+    trait = education_stewardship_1
 
     5361.7.4 = {
         birth = yes
@@ -327967,28 +331295,40 @@ lineofpelopiri10 = {
     sexuality = heterosexual
 
     trait = ambitious
-    trait = craven
-    trait = diligent
+    trait = brave
+    trait = arrogant
 
-    diplomacy = 5
-    martial = 6
-    stewardship = 7
-    intrigue = 7
+    diplomacy = 7
+    martial = 7
+    stewardship = 6
+    intrigue = 5
     learning = 5
     prowess = 6
 
-    trait = education_stewardship_4
+    trait = education_diplomacy_4
 
     5355.12.22 = {
         birth = yes
+		give_nickname = nick_the_fearless
+        effect = {
+            add_character_flag = {
+                flag = had_nickname_event
+            }
+        }
+		set_relation_grudge = character:nazgul4
+		reverse_add_opinion = {
+			target = character:nazgul4
+			modifier = hate_opinion
+			opinion = -200
+		}
     }
 
     5395.12.7 = {
         add_spouse = lineofpelopiri11
     }
 
-    5451.12.19 = {
-        death = { death_reason = death_natural_causes }
+    5411.12.19 = {
+        death = { death_reason = death_duel killer = nazgul4 }
     }
 }
 
@@ -335754,12 +339094,54 @@ lineofmpeloarugail18 = {
 }
 
 ### Line of Nsaankuuil ###
+lineofnsaankuuil0 = {
+    name = ceejek
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    5280.1.8 = {
+        birth = yes
+    }
+
+    5304.8.4 = {
+        add_spouse = lineofnsaankuuil0wife
+    }
+
+    5367.8.27 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofnsaankuuil0wife = {
+    name = duguk
+    female = yes
+
+    religion = faith_amav
+    culture = inkamakil
+
+    sexuality = heterosexual
+
+    5285.11.8 = {
+        birth = yes
+    }
+
+    5362.6.22 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
 lineofnsaankuuil1 = {
     name = olidul
 
     dynasty = dynasty_nsaankuuil
     religion = faith_amav
     culture = inkamakil
+
+	father = lineofnsaankuuil0
+	mother = lineofnsaankuuil0wife
 
     sexuality = heterosexual
 
@@ -342603,12 +345985,54 @@ lineofmiraruubuil24 = {
 }
 
 ### Line of Gamojekumail ###
+lineofgamojekumail0 = {
+    name = gamomula
+
+    religion = faith_amav
+    culture = mumakanil
+
+    sexuality = heterosexual
+
+    5267.7.9 = {
+        birth = yes
+    }
+
+    5299.8.4 = {
+        add_spouse = lineofgamojekumail0wife
+    }
+
+    5334.5.24 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofgamojekumail0wife = {
+    name = kumaka
+    female = yes
+
+    religion = faith_amav
+    culture = mumakanil
+
+    sexuality = heterosexual
+
+    5266.9.12 = {
+        birth = yes
+    }
+
+    5342.5.19 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
 lineofgamojekumail1 = {
     name = piramaka
 
     dynasty = dynasty_gamojekumail
     religion = faith_amav
     culture = mumakanil
+	
+	father = lineofgamojekumail0
+	mother = lineofgamojekumail0wife
 
     sexuality = heterosexual
 
@@ -345924,12 +349348,54 @@ lineofdhogomulae21 = {
 }
 
 ### Line of Gavikhalae ###
+lineofgavikhalae0 = {
+    name = mashosh
+
+    religion = faith_tyar
+    culture = sharaeke
+
+    sexuality = heterosexual
+
+    5295.1.8 = {
+        birth = yes
+    }
+
+    5319.8.4 = {
+        add_spouse = lineofgavikhalae0wife
+    }
+
+    5367.6.21 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofgavikhalae0wife = {
+    name = bashiili
+    female = yes
+
+    religion = faith_tyar
+    culture = sharaeke
+
+    sexuality = heterosexual
+
+    5291.10.9 = {
+        birth = yes
+    }
+
+    5367.6.19 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
 lineofgavikhalae1 = {
     name = keeuvaku
 
     dynasty = dynasty_gavikhalae
     religion = faith_tyar
     culture = dusherae
+
+	father = lineofgavikhalae0
+	mother = lineofgavikhalae0wife
 
     sexuality = bisexual
 
@@ -347026,12 +350492,54 @@ lineofandhaagavai19 = {
 }
 
 ### Line of Shalanarai ###
+lineofshalanarai0 = {
+    name = gamomula
+
+    religion = faith_amav
+    culture = sharaeke
+
+    sexuality = heterosexual
+
+    5300.1.8 = {
+        birth = yes
+    }
+
+    5337.8.4 = {
+        add_spouse = lineofshalanarai0wife
+    }
+
+    5372.6.21 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofshalanarai0wife = {
+    name = kumaka
+    female = yes
+
+    religion = faith_amav
+    culture = sharaeke
+
+    sexuality = heterosexual
+
+    5311.11.8 = {
+        birth = yes
+    }
+
+    5378.6.22 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
 lineofshalanarai1 = {
     name = tukuvaku
 
     dynasty = dynasty_shalanarai
     religion = faith_amav
     culture = sharaeke
+
+	father = lineofshalanarai0
+	mother = lineofshalanarai0wife
 
     sexuality = heterosexual
 
@@ -347978,12 +351486,54 @@ lineofkaimamuri15 = {
 }
 
 ### Line of Tarasaraki ###
+lineoftarasaraki0 = {
+    name = kumak
+
+    religion = faith_amav
+    culture = tuktani
+
+    sexuality = heterosexual
+
+    5315.6.8 = {
+        birth = yes
+    }
+
+    5341.8.4 = {
+        add_spouse = lineoftarasaraki0wife
+    }
+
+    5387.6.21 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftarasaraki0wife = {
+    name = masosokum
+    female = yes
+
+    religion = faith_amav
+    culture = tuktani
+
+    sexuality = heterosexual
+
+    5321.10.9 = {
+        birth = yes
+    }
+
+    5377.8.20 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
 lineoftarasaraki1 = {
     name = urogipal
 
     dynasty = dynasty_tarasaraki
     religion = faith_amav
     culture = tuktani
+
+	father = lineoftarasaraki0
+    mother = lineoftarasaraki0wife
 
     sexuality = heterosexual
 
@@ -349832,6 +353382,145 @@ lineofmanaakumuri13 = {
     }
 
     5546.9.20 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+#############################################################
+### Ancestors of Ji-Indur Dawndeath, Fourth of the Nazgûl ###
+#############################################################
+
+lineofabarui1 = { # Grandfather of Ji-Indur Dawndeath
+    name = abaru
+
+	dynasty = dynasty_abarui
+    religion = faith_amav
+    culture = kirani
+
+    sexuality = heterosexual
+
+    trait = just
+    trait = honest
+    trait = compassionate
+
+    diplomacy = 7
+    martial = 5
+    stewardship = 4
+    intrigue = 2
+    learning = 6
+    prowess = 4
+
+    trait = education_diplomacy_3
+
+    2465.12.11 = {
+        birth = yes
+    }
+
+	2495.8.10 = {
+        add_spouse = lineofabarui2
+    }
+
+    2539.5.6 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofabarui2 = { # Grandmother of Ji-Indur Dawndeath
+    name = iaruu
+	female = yes
+
+    religion = faith_amav
+    culture = kirani
+
+    sexuality = heterosexual
+
+    trait = lazy
+    trait = deceitful
+    trait = humble
+
+    diplomacy = 4
+    martial = 3
+    stewardship = 6
+    intrigue = 4
+    learning = 4
+    prowess = 4
+
+    trait = education_stewardship_2
+
+    2469.4.6 = {
+        birth = yes
+    }
+
+    2531.9.10 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofabarui3 = { # Father of Ji-Indur Dawndeath
+    name = amuuda
+
+	dynasty = dynasty_abarui
+    religion = faith_amav
+    culture = kirani
+
+	father = lineofabarui1
+	mother = lineofabarui2
+
+    sexuality = heterosexual
+
+    trait = greedy
+    trait = gluttonous
+    trait = callous
+
+    diplomacy = 5
+    martial = 3
+    stewardship = 8
+    intrigue = 1
+    learning = 7
+    prowess = 5
+
+    trait = education_stewardship_4
+
+    2497.9.4 = {
+        birth = yes
+    }
+
+	2545.10.10 = {
+        add_spouse = lineofabarui4
+    }
+
+    2570.12.9 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofabarui4 = { # Mother of Ji-Indur Dawndeath
+    name = amanura
+	female = yes
+
+    religion = faith_amav
+    culture = kirani
+
+    sexuality = heterosexual
+
+    trait = arbitrary
+    trait = callous
+    trait = vengeful
+
+    diplomacy = 7
+    martial = 5
+    stewardship = 4
+    intrigue = 2
+    learning = 6
+    prowess = 4
+
+    trait = education_intrigue_1
+
+    2519.12.8 = {
+        birth = yes
+    }
+
+    2569.5.7 = {
         death = { death_reason = death_natural_causes }
     }
 }

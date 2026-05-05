@@ -1895,6 +1895,35 @@ prince_female_quenya = {
 	}
 }
 
+landless_adventurer_male_quenya_camp = {
+	type = character
+	gender = male
+	flavourization_rules = {
+		spouse_takes_title = no
+	}
+	special = holder
+	tier = duchy
+	domicile_type = camp
+	governments = { landless_adventurer_government }
+	heritages = { heritage_quendi heritage_calaquendi }
+
+	priority = 100
+}
+landless_adventurer_female_quenya_camp = {
+	type = character
+	gender = female
+	flavourization_rules = {
+		spouse_takes_title = no
+	}
+	special = holder
+	tier = duchy
+	domicile_type = camp
+	governments = { landless_adventurer_government }
+	heritages = { heritage_quendi heritage_calaquendi }
+
+	priority = 100
+}
+
 king_feanorian_host = {
 	type = character
 	gender = male
@@ -2050,6 +2079,35 @@ prince_female_sindarin = {
 	flavourization_rules = { 
 		top_liege = no
 	}
+}
+
+landless_adventurer_male_sindarin_camp = {
+	type = character
+	gender = male
+	flavourization_rules = {
+		spouse_takes_title = no
+	}
+	special = holder
+	tier = duchy
+	domicile_type = camp
+	governments = { landless_adventurer_government }
+	heritages = { heritage_lomiquendi heritage_moriquendi }
+
+	priority = 310
+}
+landless_adventurer_female_sindarin_camp = {
+	type = character
+	gender = female
+	flavourization_rules = {
+		spouse_takes_title = no
+	}
+	special = holder
+	tier = duchy
+	domicile_type = camp
+	governments = { landless_adventurer_government }
+	heritages = { heritage_lomiquendi heritage_moriquendi}
+
+	priority = 310
 }
 
 # Falathrim
@@ -4386,56 +4444,13 @@ duchy_goblin_town = {
 }
 
 ### Dwarven ###
-hegemon_dwarf_male = {
-	type = character
-	gender = male
-	flavourization_rules = { 
-		top_liege = no
-		only_holder = yes
-	}
-	special = holder
-	tier = hegemony
-	heritages = {
-		#heritage_khazad
-		heritage_longbeard
-		heritage_firebeard
-		heritage_broadbeam
-		heritage_ironfist
-		heritage_stiffbeard
-		heritage_blacklock
-		heritage_stonefoot
-	}
-	priority = 100
-}
-
-hegemon_dwarf_female = {
-	type = character
-	gender = female
-	flavourization_rules = { 
-		top_liege = no
-		only_holder = yes
-	}
-	special = holder
-	tier = hegemony
-	heritages = {
-		#heritage_khazad
-		heritage_longbeard
-		heritage_firebeard
-		heritage_broadbeam
-		heritage_ironfist
-		heritage_stiffbeard
-		heritage_blacklock
-		heritage_stonefoot
-	}
-	priority = 100
-}
 
 count_dwarf_male = {
 	type = character
 	gender = male
 	flavourization_rules = { 
 		top_liege = no
-		only_holder = yes
+		only_holder = no
 	}
 	special = holder
 	tier = county
@@ -4479,7 +4494,7 @@ duke_dwarf_male = {
 	gender = male
 	flavourization_rules = { 
 		top_liege = no
-		only_holder = yes
+		only_holder = no
 	}
 	special = holder
 	tier = duchy
@@ -4523,7 +4538,7 @@ king_dwarf_male = {
 	gender = male
 	flavourization_rules = { 
 		top_liege = no
-		only_holder = yes
+		only_holder = no
 	}
 	special = holder
 	tier = kingdom
@@ -4562,12 +4577,56 @@ king_dwarf_female = {
 	priority = 110
 }
 
+prince_kingdom_dwarf_male = {
+	type = character
+	gender = male
+	flavourization_rules = { 
+		top_liege = no
+		only_holder = no
+	}
+	special = ruler_child
+	tier = kingdom
+	heritages = {
+		#heritage_khazad
+		heritage_longbeard
+		heritage_firebeard
+		heritage_broadbeam
+		heritage_ironfist
+		heritage_stiffbeard
+		heritage_blacklock
+		heritage_stonefoot
+	}
+	priority = 100
+}
+
+prince_kingdom_dwarf_female = {
+	type = character
+	gender = female
+	flavourization_rules = { 
+		top_liege = no
+		only_holder = no
+	}
+	special = ruler_child
+	tier = kingdom
+	heritages = {
+		#heritage_khazad
+		heritage_longbeard
+		heritage_firebeard
+		heritage_broadbeam
+		heritage_ironfist
+		heritage_stiffbeard
+		heritage_blacklock
+		heritage_stonefoot
+	}
+	priority = 100
+}
+
 emperor_dwarf_male = {
 	type = character
 	gender = male
 	flavourization_rules = { 
 		top_liege = no
-		only_holder = yes
+		only_holder = no
 	}
 	special = holder
 	tier = empire
@@ -4603,7 +4662,205 @@ emperor_dwarf_female = {
 		heritage_blacklock
 		heritage_stonefoot
 	}
+	priority = 120
+}
+
+prince_empire_dwarf_male = {
+	type = character
+	gender = male
+	flavourization_rules = { 
+		top_liege = no
+		only_holder = no
+	}
+	special = ruler_child
+	tier = empire
+	heritages = {
+		#heritage_khazad
+		heritage_longbeard
+		heritage_firebeard
+		heritage_broadbeam
+		heritage_ironfist
+		heritage_stiffbeard
+		heritage_blacklock
+		heritage_stonefoot
+	}
 	priority = 100
+}
+
+prince_empire_dwarf_female = {
+	type = character
+	gender = female
+	flavourization_rules = { 
+		top_liege = no
+		only_holder = no
+	}
+	special = ruler_child
+	tier = empire
+	heritages = {
+		#heritage_khazad
+		heritage_longbeard
+		heritage_firebeard
+		heritage_broadbeam
+		heritage_ironfist
+		heritage_stiffbeard
+		heritage_blacklock
+		heritage_stonefoot
+	}
+	priority = 100
+}
+
+hegemon_dwarf_male = {
+	type = character
+	gender = male
+	flavourization_rules = { 
+		top_liege = no
+		only_holder = no
+	}
+	special = holder
+	tier = hegemony
+	heritages = {
+		#heritage_khazad
+		heritage_longbeard
+		heritage_firebeard
+		heritage_broadbeam
+		heritage_ironfist
+		heritage_stiffbeard
+		heritage_blacklock
+		heritage_stonefoot
+	}
+	priority = 130
+}
+
+hegemon_dwarf_female = {
+	type = character
+	gender = female
+	flavourization_rules = { 
+		top_liege = no
+		only_holder = no
+	}
+	special = holder
+	tier = hegemony
+	heritages = {
+		#heritage_khazad
+		heritage_longbeard
+		heritage_firebeard
+		heritage_broadbeam
+		heritage_ironfist
+		heritage_stiffbeard
+		heritage_blacklock
+		heritage_stonefoot
+	}
+	priority = 130
+}
+
+prince_hegemony_dwarf_male = {
+	type = character
+	gender = male
+	flavourization_rules = { 
+		top_liege = no
+		only_holder = no
+	}
+	special = ruler_child
+	tier = hegemony
+	heritages = {
+		#heritage_khazad
+		heritage_longbeard
+		heritage_firebeard
+		heritage_broadbeam
+		heritage_ironfist
+		heritage_stiffbeard
+		heritage_blacklock
+		heritage_stonefoot
+	}
+	priority = 100
+}
+
+prince_hegemony_dwarf_female = {
+	type = character
+	gender = female
+	flavourization_rules = { 
+		top_liege = no
+		only_holder = no
+	}
+	special = ruler_child
+	tier = hegemony
+	heritages = {
+		#heritage_khazad
+		heritage_longbeard
+		heritage_firebeard
+		heritage_broadbeam
+		heritage_ironfist
+		heritage_stiffbeard
+		heritage_blacklock
+		heritage_stonefoot
+	}
+	priority = 100
+}
+
+queen_mother_dwarf = {
+	type = character
+	gender = female
+	flavourization_rules = { 
+		top_liege = no
+		only_holder = no
+	}
+	special = queen_mother
+	tier = kindgom
+	heritages = {
+		#heritage_khazad
+		heritage_longbeard
+		heritage_firebeard
+		heritage_broadbeam
+		heritage_ironfist
+		heritage_stiffbeard
+		heritage_blacklock
+		heritage_stonefoot
+	}
+	priority = 100
+}
+
+empress_mother_dwarf = {
+	type = character
+	gender = female
+	flavourization_rules = { 
+		top_liege = no
+		only_holder = no
+	}
+	special = queen_mother
+	tier = empire
+	heritages = {
+		#heritage_khazad
+		heritage_longbeard
+		heritage_firebeard
+		heritage_broadbeam
+		heritage_ironfist
+		heritage_stiffbeard
+		heritage_blacklock
+		heritage_stonefoot
+	}
+	priority = 110
+}
+
+hegemoness_mother_dwarf = {
+	type = character
+	gender = female
+	flavourization_rules = { 
+		top_liege = no
+		only_holder = no
+	}
+	special = queen_mother
+	tier = hegemony
+	heritages = {
+		#heritage_khazad
+		heritage_longbeard
+		heritage_firebeard
+		heritage_broadbeam
+		heritage_ironfist
+		heritage_stiffbeard
+		heritage_blacklock
+		heritage_stonefoot
+	}
+	priority = 120
 }
 
 county_dwarf = {
@@ -4623,7 +4880,7 @@ county_dwarf = {
 		heritage_blacklock
 		heritage_stonefoot
 	}
-	priority = 100
+	priority = 130
 }
 
 duchy_dwarf = {
@@ -4954,6 +5211,54 @@ mount_dolmed_dwarf = {
 		heritage_stonefoot
 	}
 	priority = 150
+}
+
+landless_adventurer_dwarf_male_camp = {
+	type = character
+	gender = male
+	flavourization_rules = {
+		spouse_takes_title = no
+	}
+	special = holder
+	tier = duchy
+	domicile_type = camp
+	governments = { landless_adventurer_government }
+	heritages = {
+		#heritage_khazad
+		heritage_longbeard
+		heritage_firebeard
+		heritage_broadbeam
+		heritage_ironfist
+		heritage_stiffbeard
+		heritage_blacklock
+		heritage_stonefoot
+	}
+
+	priority = 110
+}
+
+landless_adventurer_dwarf_female_camp = {
+	type = character
+	gender = female
+	flavourization_rules = {
+		spouse_takes_title = no
+	}
+	special = holder
+	tier = duchy
+	domicile_type = camp
+	governments = { landless_adventurer_government }
+	heritages = {
+		#heritage_khazad
+		heritage_longbeard
+		heritage_firebeard
+		heritage_broadbeam
+		heritage_ironfist
+		heritage_stiffbeard
+		heritage_blacklock
+		heritage_stonefoot
+	}
+
+	priority = 110
 }
 
 ### Easterling ###
