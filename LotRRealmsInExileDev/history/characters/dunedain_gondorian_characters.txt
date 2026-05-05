@@ -1899,6 +1899,10 @@ lineofanarion40 = {
 		}			
 	}
 
+    5815.1.1 = {
+        add_spouse = lineoftelecarcadet12
+    }
+
 	5969.1.1 = {
         make_trait_inactive = equipped_crown_of_gondor
 		death = { death_reason = death_natural_causes }  					
@@ -1913,6 +1917,7 @@ lineofanarion41 = {
 	culture = gondorian
 
 	father = lineofanarion40
+    mother = lineoftelecarcadet12
 
 	trait = generous
     trait = brave
@@ -1940,9 +1945,19 @@ lineofanarion41wife = { # Wife of Ondoher, who (he) married late while she was y
 	name = Hiril
 
 	female = yes
-	religion = faith_edain
-	culture = gondorian
 
+    father = lineofastandurcadet31
+    mother = lineofastandurcadet32
+
+    dynasty_house = house_astandurionath
+    religion = faith_edain
+    culture = gondorian
+
+    trait = diligent
+    trait = just
+    trait = gregarious
+
+    trait = education_diplomacy_3
 
 	trait = beauty_good_2
 
@@ -2025,6 +2040,8 @@ lineofanarion44 = {
 	culture = gondorian
 	female = yes
 
+    sexuality = heterosexual
+
 	father = lineofanarion41
     mother = lineofanarion41wife
 
@@ -2062,6 +2079,7 @@ lineofanarion45 = {
 	female = yes
 
 	father = lineofanarion40
+    mother = lineoftelecarcadet12
 
 
 	trait = blood_of_numenor_6
@@ -2071,6 +2089,10 @@ lineofanarion45 = {
 			learn_language = language_quenya
 		}			
 	}
+
+    5890.1.1 = {
+        add_matrilineal_spouse = lineofelendirpelargir15brother
+    }
 
 	6020.1.1 = { # 192
 		death = { death_reason = death_natural_causes }  					
@@ -2117,7 +2139,7 @@ lineofanarion47 = {
 	culture = gondorian
 
 	father = lineofanarion38
-
+    mother = linelamedon3sister
 	
 
 
@@ -2128,6 +2150,10 @@ lineofanarion47 = {
 			learn_language = language_quenya
 		}			
 	}
+
+    5770.1.1 = {
+        add_spouse = lineofbaranor12sister
+    }
 
 	5925.1.1 = {
 		death = { death_reason = death_natural_causes }  					
@@ -2142,7 +2168,7 @@ lineofanarion48 = {
 	culture = gondorian
 
 	father = lineofanarion47
-
+    mother = lineofbaranor12sister
 
 	trait = blood_of_numenor_6
 	5777.1.1 = {
@@ -2151,6 +2177,10 @@ lineofanarion48 = {
 			learn_language = language_quenya
 		}			
 	}
+
+    5825.1.1 = {
+        add_spouse = lineoflotu13sister
+    }
 
 	5969.1.1 = {
 		death = { death_reason = death_natural_causes }  					
@@ -2165,6 +2195,7 @@ lineofanarion49 = {
 	culture = gondorian
 
 	father = lineofanarion48
+    mother = lineoflotu13sister
 
 	
 
@@ -2177,7 +2208,11 @@ lineofanarion49 = {
 		}			
 	}
 
-	5977.1.1 = { 
+    5890.1.1 = {
+        add_spouse = predolamroth39sister
+    }
+
+	5977.7.12 = { 
 		death = { death_reason = death_battle }  # Disaster at Morannon					
 	}
 }	
@@ -2191,6 +2226,7 @@ lineofanarion50 = {
 	sexuality = heterosexual
 
 	father = lineofanarion49
+    mother = predolamroth39sister
 
 	diplomacy = 9
 	martial = 10
@@ -2216,6 +2252,10 @@ lineofanarion50 = {
 		}			
 	}
 
+    5960.1.1 = {
+        add_spouse = lineoftelemir77
+    }
+
 	6076.1.1 = {
         make_trait_inactive = equipped_crown_of_gondor
 		death = { death_reason = death_natural_causes }  					
@@ -2233,6 +2273,7 @@ lineofanarion51 = {
 	sexuality = asexual
 
 	father = lineofanarion50
+    mother = lineoftelemir77
 
 	diplomacy = 6
 	martial = 8
@@ -19265,6 +19306,32 @@ predolamroth39 = { # A diplomat of some note, travelled extensively before being
 	}
 	5904.8.29 = {				
 		death = { death_reason = death_beaten_by_mob } 			
+	}				
+}
+
+predolamroth39sister = { # Wife of Eärnil II, Father
+	name = Arvaeril
+    female = yes
+
+	dynasty = dynasty_dol_amroth
+	religion = faith_edain
+	culture = belfalathrim
+
+	father = predolamroth38
+
+    trait = just
+    trait = stubborn
+    trait = gregarious
+
+    trait = education_diplomacy_3
+	
+	trait = blood_of_numenor_5
+
+	5846.6.21 = {
+		birth = yes
+	}
+	6020.8.29 = {				
+		death = { death_reason = death_natural_causes } 			
 	}				
 }
 
@@ -73624,6 +73691,43 @@ lineoflotu13 = {
 	5831.2.12 = {
         	add_spouse = lineoflotu13wife 
    	}
+
+	5984.1.28 = {
+		death = {				
+			death_reason = death_natural_causes				
+		}
+	}
+}
+
+lineoflotu13sister = {
+	name = Hariel
+    female = yes
+
+	dynasty = dynasty_morinehtar
+	religion = faith_edain
+	culture = gondorian
+	
+	sexuality = heterosexual
+	
+	father = lineoflotu12
+	mother = lineoflotu12wife
+
+	
+	trait = education_learning_3
+
+	trait = temperate
+	trait = shy
+	trait = patient
+
+	trait = intellect_good_1
+
+	trait = lifestyle_herbalist
+	
+
+	trait = blood_of_numenor_6
+	5790.1.9 = {
+		birth = yes				
+	}
 
 	5984.1.28 = {
 		death = {				
@@ -200060,6 +200164,43 @@ lineofbaranor12 = {
     }
 }
 
+lineofbaranor12sister = { # Wife of Arciryas, Ancestor of Eärnil II
+    name = Rohiriel # TEMP 
+    female = yes
+
+    dynasty = dynasty_baranorionath
+    religion = faith_edain
+    culture = caledhrim
+
+    father = lineofbaranor10
+    mother = lineofbaranor11
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_4
+
+    trait = humble
+    trait = patient
+    trait = temperate
+
+    diplomacy = 5
+    martial = 7
+    stewardship = 5
+    intrigue = 2
+    learning = 4
+    prowess = 7
+
+    trait = education_stewardship_3
+
+    5728.12.19 = {
+        birth = yes
+    }
+
+    5886.9.20 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
 lineofbaranor13 = {
     name = Finvain
     female = yes
@@ -227564,8 +227705,8 @@ lineoftelecarcadet11 = {
     }
 }
 
-lineoftelecarcadet12 = {
-    name = Orothel
+lineoftelecarcadet12 = { # Wife of Calimehtar, King of Gondor
+    name = Aerloth # TEMP
     female = yes
 
     dynasty_house = house_telecarionath
@@ -227579,18 +227720,18 @@ lineoftelecarcadet12 = {
 
     trait = blood_of_numenor_5
 
-    trait = lustful
+    trait = chaste
     trait = stubborn
-    trait = deceitful
+    trait = compassionate
 
-    diplomacy = 3
-    martial = 7
+    diplomacy = 10
+    martial = 4
     stewardship = 5
     intrigue = 6
     learning = 2
     prowess = 2
 
-    trait = education_martial_1
+    trait = education_diplomacy_3
 
     5771.3.20 = {
         birth = yes
@@ -248197,6 +248338,43 @@ lineofelendirpelargir15 = {
         death = { death_reason = death_natural_causes }
     }
 }
+
+lineofelendirpelargir15brother = {
+    name = Anorion
+
+    dynasty = dynasty_elendir
+    religion = faith_edain
+    culture = gondorian
+
+    father = lineofelendirpelargir13
+    mother = lineofelendirpelargir14
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_5
+
+    trait = brave
+    trait = zealous
+    trait = just
+
+    diplomacy = 3
+    martial = 6
+    stewardship = 4
+    intrigue = 6
+    learning = 2
+    prowess = 5
+
+    trait = education_martial_3
+
+    5838.1.19 = {
+        birth = yes
+    }
+
+    6016.10.19 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
 
 lineofelendirpelargir16 = {
     name = Emelin
