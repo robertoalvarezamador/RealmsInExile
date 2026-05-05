@@ -2648,10 +2648,18 @@ inspiration_adventure_create_artifact_effect = {
 									}
 									100 = { #Utter South
 										trigger = {
-											scope:location ?= {
-												geographical_region = middleearth_uttersouth
-												NOT = { geographical_region = adventure_elvenlands }
+											scope:location ?= {	geographical_region = middleearth_uttersouth }
+										}
+										modifier = {
+											NOT = {
+												scope:location ?= {
+													OR  = {
+														culture = { culture = { has_cultural_parameter = heritage_family_haradrim } }
+														culture = culture:wastelands
+													}
+												}
 											}
+											add = -75
 										}
 										random_list = {
 											1 = {

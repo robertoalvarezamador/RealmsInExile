@@ -2910,15 +2910,7 @@ spear_amav_template = {
 
 	# can this character benefit from the full modifiers of the artifact?
 	can_benefit = {
-		OR = {
-			culture = { has_cultural_pillar = heritage_mumakani }
-			culture = { has_cultural_pillar = heritage_geshan }
-			culture = { has_cultural_pillar = heritage_kirani }
-			culture = { has_cultural_pillar = heritage_hathorim }
-			culture = { has_cultural_pillar = heritage_magri }
-			culture = { has_cultural_pillar = heritage_shayn }
-			culture = { has_cultural_pillar = heritage_sare }
-		}
+		culture = { has_cultural_parameter = heritage_family_haradrim }
 	}
 
 	# if a given character does not pass the "can_benefit" trigger then this modifier will be applied instead.
