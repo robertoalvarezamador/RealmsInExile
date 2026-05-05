@@ -1555,7 +1555,7 @@ types LotRAutomatedWastelandsColonisation
 
 		onclick = "[GetScriptedGui('lotr_WAC_effect_button').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('targeted_title',Title.MakeScope).End)]"
 		down = "[Not(GetScriptedGui('lotr_WAC_rotation_button').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('targeted_title',Title.MakeScope).End))]" 
-		enabled = "[GetScriptedGui('lotr_WAC_higher_title_already_selected_tooltip').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('targeted_title',Title.MakeScope).End)]"
+		enabled = "[And(GetScriptedGui('lotr_WAC_no_valid_counties_tooltip').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('targeted_title',TitleViewWindow.GetTitle.MakeScope).End), GetScriptedGui('lotr_WAC_higher_title_already_selected_tooltip').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('targeted_title',Title.MakeScope).End))]"
 		tooltip = "WASTELANDS_AUTOMATION_TOGGLE_TT"
 		using = tooltip_sw
 
