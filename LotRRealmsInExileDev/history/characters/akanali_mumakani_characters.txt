@@ -331315,14 +331315,20 @@ lineofpelopiri10 = {
                 flag = had_nickname_event
             }
         }
+		set_relation_grudge = character:nazgul4
+		reverse_add_opinion = {
+			target = character:nazgul4
+			modifier = hate_opinion
+			opinion = -200
+		}
     }
 
     5395.12.7 = {
         add_spouse = lineofpelopiri11
     }
 
-    5451.12.19 = {
-        death = { death_reason = death_natural_causes }
+    5411.12.19 = {
+        death = { death_reason = death_duel killer = nazgul4 }
     }
 }
 

@@ -6054,6 +6054,28 @@ lotr_intro_events.7958 = { # Introduction to Aykafaak of Ambason
 	}
 }
 
+lotr_intro_events.7959 = { # Introduction to Chamrada Karuchhakar, Lord of Tul Harar, Rise of Angmar
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.7959.t
+	desc = lotr_intro_events.7959.desc
+	theme = faith
+
+	left_portrait = {
+		character = root
+		animation = disgust
+	}
+
+	option = {
+		name = lotr_intro_events.7959.a
+		set_relation_grudge = character:nazgul5
+		add_opinion = {
+			target = character:nazgul5
+			modifier = hate_opinion
+			opinion = -200
+		}		
+	}
+}
 
 ### KHY Rise of Angmar ###
 
