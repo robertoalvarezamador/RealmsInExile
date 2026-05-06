@@ -1641,6 +1641,21 @@ maglor_reclaim_moria = {
 			set_county_culture = $NEW_HOLDER$.culture
 		}
 	}
+	title:d_azanulbizar = {
+		change_title_holder = {
+			holder = $NEW_HOLDER$
+			change = scope:change
+		}
+		every_in_de_jure_hierarchy = {
+			title_province = { set_holding_type = castle_holding }
+			change_title_holder = {
+				holder = $NEW_HOLDER$
+				change = scope:change
+			}
+			set_county_faith = $NEW_HOLDER$.faith
+			set_county_culture = $NEW_HOLDER$.culture
+		}
+	}
 	title:d_barazinbar = {
 		change_title_holder = {
 			holder = $NEW_HOLDER$

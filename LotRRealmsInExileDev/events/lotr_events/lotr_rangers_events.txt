@@ -1436,6 +1436,16 @@ rangers.0388 = { # Win the war
                     make_settlement_county_wilderness = { COUNTY = this }
                 }
             }
+            title:d_azanulbizar = {
+                every_in_de_jure_hierarchy = {
+                    limit = {
+                        #this.title_province = { has_holding_type = dwarven_holding }
+                        tier = tier_county
+                        holder = { faith_is_evil = yes } # don't kick out any dwarves
+                    }
+                    make_settlement_county_wilderness = { COUNTY = this }
+                }
+            }
             title:d_barazinbar = {
                 every_in_de_jure_hierarchy = {
                     limit = {
