@@ -292,14 +292,6 @@ castle_01 = {
 		#Steppe fallbacks
 		asset = {
 			type = pdxmesh
-			name = "building_mena_castle_01_mesh"
-			illustration = @holding_illustration_mena
-			soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/mena_castle" soundparameter = { "Tier" = 0 } }
-			graphical_cultures = { steppe_building_gfx }
-			graphical_regions = { graphical_siberia }
-		}
-		asset = {
-			type = pdxmesh
 			name = "tgp_building_chinese_castle_01_mesh"
 			requires_dlc_flag = all_under_heaven
 			illustration = @holding_illustration_china
@@ -433,7 +425,7 @@ castle_01 = {
 				illustration = @holding_illustration_numenorean
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/mediterranean_castle" soundparameter = { "Tier" = 0 } }
 				graphical_cultures = { arnorian_building_gfx numenorean_building_gfx }
-				graphical_regions = { graphical_western }
+				graphical_regions = { graphical_western graphical_siberia }
 			}
 
 		### Dunedain ###
@@ -494,6 +486,16 @@ castle_01 = {
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 0 } }
 				graphical_cultures = { baradhrim_building_gfx }
 				graphical_regions = { graphical_siberia graphical_western }
+			}
+
+			#Siberian Fallback
+			asset = {
+				type = pdxmesh
+				names = { "slavic_castle_01_mesh" }
+				illustration = @holding_illustration_lossoth
+				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 0 } }
+				graphical_cultures = { mena_building_gfx indian_building_gfx mediterranean_building_gfx western_building_gfx steppe_building_gfx turkic_building_gfx iranian_building_gfx norse_building_gfx }
+				graphical_regions = { graphical_siberia }
 			}
 
 		### Hobbit ###
@@ -1092,15 +1094,6 @@ castle_02 = {
 			graphical_regions = { graphical_mediterranean graphical_mena }
 		}
 
-		#Steppe fallbacks
-		asset = {
-			type = pdxmesh
-			name = "building_mena_castle_02_mesh"
-			illustration = @holding_illustration_mena
-			soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/mena_castle" soundparameter = { "Tier" = 1 } }
-			graphical_cultures = { steppe_building_gfx }
-			graphical_regions = { graphical_siberia }
-		}
 		#Elsewhere
 		### WESTERN ###
 		asset = {
@@ -1232,7 +1225,7 @@ castle_02 = {
 				illustration = @holding_illustration_numenorean
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/mediterranean_castle" soundparameter = { "Tier" = 1 } }
 				graphical_cultures = { arnorian_building_gfx numenorean_building_gfx }
-				graphical_regions = { graphical_western }
+				graphical_regions = { graphical_western graphical_siberia}
 			}
 
 		### Dunedain ###
@@ -1294,6 +1287,16 @@ castle_02 = {
 				graphical_cultures = { baradhrim_building_gfx }
 				graphical_regions = { graphical_siberia graphical_western }
 			}	
+			
+			#Siberian Fallback
+			asset = {
+				type = pdxmesh
+				names = { "slavic_castle_02_mesh" }
+				illustration = @holding_illustration_lossoth
+				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 1 } }
+				graphical_cultures = { mena_building_gfx indian_building_gfx mediterranean_building_gfx western_building_gfx steppe_building_gfx turkic_building_gfx iranian_building_gfx norse_building_gfx }
+				graphical_regions = { graphical_siberia }
+			}
 
 		### Hobbit ###
 			asset = {
@@ -1843,16 +1846,6 @@ castle_03 = {
 			graphical_regions = { graphical_mediterranean graphical_mena } #4
 		}
 
-		#Steppe fallbacks
-		asset = {
-			type = pdxmesh
-			name = "building_mena_castle_03_mesh"
-			illustration = @holding_illustration_mena
-			soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/mena_castle" soundparameter = { "Tier" = 2 } }
-			graphical_cultures = { steppe_building_gfx }
-			graphical_regions = { graphical_siberia }
-		}
-
 		#Elsewhere
 		asset = {
 			type = pdxmesh
@@ -1982,7 +1975,7 @@ castle_03 = {
 				illustration = @holding_illustration_numenorean
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/mediterranean_castle" soundparameter = { "Tier" = 2 } }
 				graphical_cultures = { arnorian_building_gfx numenorean_building_gfx }
-				graphical_regions = { graphical_western }
+				graphical_regions = { graphical_western graphical_siberia }
 			}
 
 		### Dunedain ###
@@ -2044,6 +2037,16 @@ castle_03 = {
 				graphical_cultures = { baradhrim_building_gfx }
 				graphical_regions = { graphical_siberia graphical_western }
 			}	
+			
+			#Siberian Fallback
+			asset = {
+				type = pdxmesh
+				names = { "slavic_castle_03_mesh" }
+				illustration = @holding_illustration_lossoth
+				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 2 } }
+				graphical_cultures = { mena_building_gfx indian_building_gfx mediterranean_building_gfx western_building_gfx steppe_building_gfx turkic_building_gfx iranian_building_gfx norse_building_gfx }
+				graphical_regions = { graphical_siberia }
+			}
 
 		### Hobbit ###
 			asset = {
@@ -2582,16 +2585,6 @@ castle_04 = {
 			graphical_regions = { graphical_mediterranean graphical_mena }
 		}
 
-		#Steppe fallbacks
-		asset = {
-			type = pdxmesh
-			name = "building_mena_castle_04_mesh"
-			illustration = @holding_illustration_mena
-			soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/mena_castle" soundparameter = { "Tier" = 3 } }
-			graphical_cultures = { steppe_building_gfx }
-			graphical_regions = { graphical_siberia }
-		}
-
 		#Elsewhere
 		asset = {
 			type = pdxmesh
@@ -2721,7 +2714,7 @@ castle_04 = {
 				illustration = @holding_illustration_numenorean
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/mediterranean_castle" soundparameter = { "Tier" = 3 } }
 				graphical_cultures = { arnorian_building_gfx numenorean_building_gfx }
-				graphical_regions = { graphical_western }
+				graphical_regions = { graphical_western graphical_siberia }
 			}
 
 		### Dunedain ###
@@ -2783,6 +2776,16 @@ castle_04 = {
 				graphical_cultures = { baradhrim_building_gfx }
 				graphical_regions = { graphical_siberia graphical_western }
 			}	
+			
+			#Siberian Fallback
+			asset = {
+				type = pdxmesh
+				name = "slavic_castle_04_mesh"
+				illustration = @holding_illustration_lossoth
+				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 3 } }
+				graphical_cultures = { mena_building_gfx indian_building_gfx mediterranean_building_gfx western_building_gfx steppe_building_gfx turkic_building_gfx iranian_building_gfx norse_building_gfx }
+				graphical_regions = { graphical_siberia }
+			}
 
 		### Hobbit ### 
 			asset = {
