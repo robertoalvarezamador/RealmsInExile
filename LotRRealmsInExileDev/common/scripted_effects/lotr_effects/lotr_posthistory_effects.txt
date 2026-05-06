@@ -2265,6 +2265,60 @@ lotr_laamp_setup_effect = {
 		}
 	}
 
+	# Rârn of the Exiles of Nargubraz - Last Winter
+	character:lineofnain44 ?= {
+		if = {
+			limit = {
+				is_alive = yes
+				game_start_date >= 7020.1.1
+				has_dlc_feature = roads_to_power
+			}
+			add_realm_law_skip_effects = camp_purpose_mercenaries
+			domicile ?= { change_provisions = minor_provisions_gain }
+		}
+	}
+
+	# Rârn of the Iron Garrison - WotR
+	character:lineofbifur2 ?= {
+		if = {
+			limit = {
+				is_alive = yes
+				game_start_date >= 7030.1.1
+				has_dlc_feature = roads_to_power
+			}
+			add_realm_law_skip_effects = camp_purpose_explorers
+			domicile ?= { change_provisions = minor_provisions_gain }
+		}
+	}
+
+	## Nar of the Dwarf-road Pedlars - WOTR
+	character:lineofnarbilbo ?= {
+		if = {
+			limit = {
+				game_start_date >= 6974.1.4
+				is_alive = yes
+				has_dlc_feature = roads_to_power
+			}
+			add_realm_law_skip_effects = camp_purpose_scholars
+			domicile ?= { change_provisions = minor_provisions_gain }
+		}
+	}
+
+	# Gráin of the Sons of Nain - WotR
+	character:lineofnain44 ?= {
+		if = {
+			limit = {
+				is_alive = yes
+				game_start_date >= 7020.1.1
+				has_dlc_feature = roads_to_power
+			}
+			add_realm_law_skip_effects = camp_purpose_rangers
+			trigger_event = rangers.9401
+			trigger_event = rangers.9200 #Setting up Ranger tax
+			domicile ?= { change_provisions = minor_provisions_gain }
+		}
+	}
+
 	#Kindilár Sword-Clans - 2754TA
 	character:lineunurani1 ?= { #LotR
 		if = {

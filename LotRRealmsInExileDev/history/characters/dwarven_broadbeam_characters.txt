@@ -18680,22 +18680,42 @@ lineofnain44 = {
 
     sexuality = heterosexual
 
-    trait = gregarious
-    trait = lustful
-    trait = zealous
+    trait = just
+    trait = brave
+    trait = ambitious
+
+    trait = rough_terrain_expert
 
     diplomacy = 4
-    martial = 7
-    stewardship = 5
-    intrigue = 8
-    learning = 1
-    prowess = 10
+    martial = 8
+    stewardship = 7
+    intrigue = 4
+    learning = 4
+    prowess = 9
 
-    trait = education_intrigue_4
+    trait = education_martial_3
 
     6980.11.28 = {
         birth = yes
     }
+
+    7020.1.1 = {
+        effect = {
+            if = {
+				limit = {
+					has_dlc_feature = roads_to_power # If you don't have this, he's a courtier
+				}
+				start_tributary = {
+					contract_group = tributary_ranger
+					suzerain = character:lineofdwalin91 # Brokkur III
+				}
+			}
+            add_trait_xp = {
+                trait = rough_terrain_expert
+                value = 34
+            }
+        }
+	}
 
     7273.8.14 = {
         death = { death_reason = death_natural_causes }
@@ -18717,7 +18737,7 @@ lineofnain45 = {
     sexuality = heterosexual
 
     trait = patient
-    trait = deceitful
+    trait = trusting
     trait = forgiving
 
     diplomacy = 5
@@ -18727,14 +18747,14 @@ lineofnain45 = {
     learning = 5
     prowess = 4
 
-    trait = education_martial_4
+    trait = education_stewardship_4
 
     6993.8.4 = {
         birth = yes
     }
 
-    7030.12.27 = {
-        employer = lineofnain43
+    7020.1.1 = {
+        employer = lineofnain44 # Sons of Nain LAAMP
     }
 
     7119.8.9 = {
@@ -18776,7 +18796,20 @@ lineofnain47 = {
     father = lineofnain41
     mother = lineofnain42
 
+    trait = content
+    trait = stubborn
+    trait = wrathful
+
     sexuality = heterosexual
+
+    diplomacy = 6
+    martial = 5
+    stewardship = 5
+    intrigue = 3
+    learning = 8
+    prowess = 6
+
+    trait = education_learning_2
 
     6995.8.3 = {
         birth = yes

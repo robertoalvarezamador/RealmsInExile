@@ -1247,6 +1247,25 @@ fire_intro_events_2754 = {
 		}
 	}
 
+	#############################
+	### Dwarven Introductions ###
+	#############################
+
+	character:lineofbarukodlig4 = { # Rârn of the Exiles of Nargubraz
+		if = {
+			limit = {
+				game_start_date = 6787.1.1
+				is_alive = yes
+			}
+			trigger_event = {
+				id = lotr_intro_events.2016
+				days = 1
+			}
+			create_maa_regiment = { type = blacklock_mercenaries check_can_recruit = no size = 3 }
+			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
+		}
+	}
+
 	## BOZISHA-MIRAZ & THÂNI-HAZÂD ##
 
 	character:lineofdulgu31 = { # Adûnaphazôr, Marshall of the Storm-Host
@@ -3221,6 +3240,45 @@ fire_intro_events_3000 = {
 			}
 			trigger_event = {
 				id = lotr_intro_events.2013
+				days = 1
+			}
+			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
+		}
+	}
+
+	character:lineofbifur2 = { # Bósi of the Iron Garrison
+		if = {
+			limit = {
+				is_alive = yes
+			}
+			trigger_event = {
+				id = lotr_intro_events.2017
+				days = 1
+			}
+			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
+		}
+	}
+
+	character:lineofnarbilbo = { # Nar of the Dwarf-road Pedlars
+		if = {
+			limit = {
+				is_alive = yes
+			}
+			trigger_event = {
+				id = lotr_intro_events.2018
+				days = 1
+			}
+			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
+		}
+	}
+
+	character:lineofnain44 = { # Gráin of the Sons of Náin
+		if = {
+			limit = {
+				is_alive = yes
+			}
+			trigger_event = {
+				id = lotr_intro_events.2019
 				days = 1
 			}
 			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
