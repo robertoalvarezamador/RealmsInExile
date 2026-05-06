@@ -1271,7 +1271,7 @@ headgear = {
 				mode = add
 				gene = headgear
 				template = numenorean_high_headgear
-				range = { 0.51 0.74 } # For the randomness to work correctly
+				range = { 0.51 0.64 } # For the randomness to work correctly
 			}
 		}	
 		weight = {
@@ -1291,7 +1291,7 @@ headgear = {
 				mode = add
 				gene = headgear
 				template = numenorean_high_headgear
-				range = { 0.76 0.99 } # For the randomness to work correctly
+				range = { 0.76 0.89 } # For the randomness to work correctly
 			}
 		}	
 		weight = {
@@ -1301,6 +1301,48 @@ headgear = {
                 portrait_imperial_trigger = {
                     CULTURE_INPUT = numenorean
                 }   
+			}
+		}
+	}
+
+	black_numenorean_kings = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = numenorean_high_headgear
+				range = { 0.66 0.74 } # For the randomness to work correctly
+			}
+		}	
+		weight = {
+			base = 0
+			modifier = {
+				add = 150
+                portrait_royalty_trigger = {
+                    CULTURE_INPUT = numenorean
+                }   
+				scope:culture = culture:black_numenorean
+			}
+		}
+	}
+
+	black_numenorean_emperors = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = numenorean_high_headgear
+				range = { 0.91 0.99 } # For the randomness to work correctly
+			}
+		}	
+		weight = {
+			base = 0
+			modifier = {
+				add = 175
+                portrait_imperial_trigger = {
+                    CULTURE_INPUT = numenorean
+                }  
+				scope:culture = culture:black_numenorean
 			}
 		}
 	}
