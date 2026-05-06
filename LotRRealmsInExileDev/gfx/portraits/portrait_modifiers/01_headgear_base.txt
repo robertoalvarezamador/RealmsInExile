@@ -1320,8 +1320,11 @@ headgear = {
 				add = 150
                 portrait_royalty_trigger = {
                     CULTURE_INPUT = numenorean
-                }   
-				scope:culture = culture:black_numenorean
+                }
+				OR = {
+					scope:culture = culture:black_numenorean
+					scope:culture = culture:tanturaki
+				}
 			}
 		}
 	}
@@ -1342,7 +1345,10 @@ headgear = {
                 portrait_imperial_trigger = {
                     CULTURE_INPUT = numenorean
                 }  
-				scope:culture = culture:black_numenorean
+				OR = {
+					scope:culture = culture:black_numenorean
+					scope:culture = culture:tanturaki
+				}
 			}
 		}
 	}
@@ -1370,6 +1376,9 @@ headgear = {
 					portrait_royalty_trigger = {
 						CULTURE_INPUT = dunedain
 					}
+					portrait_royalty_trigger = {
+						CULTURE_INPUT = uialedain
+					}
 				}
 			}
 		}
@@ -1395,6 +1404,9 @@ headgear = {
 					}
 					portrait_imperial_trigger = {
 						CULTURE_INPUT = dunedain
+					}
+					portrait_imperial_trigger = {
+						CULTURE_INPUT = uialedain
 					}
 				}
 			}
@@ -1488,6 +1500,9 @@ headgear = {
 					portrait_royalty_trigger = {
 						CULTURE_INPUT = dunedain
 					}
+					portrait_royalty_trigger = {
+						CULTURE_INPUT = uialedain
+					}
 				}
 			}
 		}
@@ -1516,6 +1531,9 @@ headgear = {
 					}
 					portrait_royalty_trigger = {
 						CULTURE_INPUT = dunedain
+					}
+					portrait_royalty_trigger = {
+						CULTURE_INPUT = uialedain
 					}
 				}
 			}
@@ -1546,6 +1564,9 @@ headgear = {
 					portrait_royalty_trigger = {
 						CULTURE_INPUT = dunedain
 					}
+					portrait_royalty_trigger = {
+						CULTURE_INPUT = uialedain
+					}
 				}
 			}
 		}
@@ -1575,6 +1596,9 @@ headgear = {
 					portrait_royalty_trigger = {
 						CULTURE_INPUT = dunedain
 					}
+					portrait_royalty_trigger = {
+						CULTURE_INPUT = uialedain
+					}
 				}
 			}
 		}
@@ -1599,6 +1623,9 @@ headgear = {
 					}
 					portrait_imperial_trigger = {
 						CULTURE_INPUT = dunedain
+					}
+					portrait_royalty_trigger = {
+						CULTURE_INPUT = uialedain
 					}
 				}
 			}
@@ -1733,7 +1760,7 @@ headgear = {
 		weight = {
 			base = 0
 			modifier = {
-				add = 100 
+				add = 101
                 portrait_high_nobles_headgear_trigger = {
                     CULTURE_INPUT = uialedain
                 }
@@ -1754,10 +1781,6 @@ headgear = {
 			base = 0
 			modifier = {
 				add = 105
-				AND = {
-					has_ep2_dlc_trigger = yes
-					has_dlc = "Garments of the Holy Roman Empire"
-				}
                 portrait_royalty_trigger = {
                     CULTURE_INPUT = uialedain
                 }   
@@ -1777,11 +1800,7 @@ headgear = {
 		weight = {
 			base = 0
 			modifier = {
-				add = 105
-				AND = {
-					has_ep2_dlc_trigger = yes
-					has_dlc = "Garments of the Holy Roman Empire"
-				}
+				add = 110
                 portrait_imperial_trigger = {
                     CULTURE_INPUT = uialedain
                 }   
