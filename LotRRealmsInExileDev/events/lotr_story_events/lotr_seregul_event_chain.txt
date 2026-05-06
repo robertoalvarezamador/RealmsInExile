@@ -1184,9 +1184,12 @@ seregul.0005 = { #What to do with the defeated?
 				scope:granted_vassal = { 
 					trigger_event = seregul.0007
 				}
-				title:c_shalala.previous_holder = {
-					trigger_event = seregul.0007
-				}
+			}
+		}
+		if = {
+			limit = { title:c_shalala.previous_holder = { is_landed = yes } }
+			title:c_shalala.previous_holder = {
+				trigger_event = seregul.0007
 			}
 		}
 	}
@@ -2625,6 +2628,72 @@ seregul.0255 = { # Seregul has won!
 			imprison = {
 				target ?= this
 				type = dungeon
+			}
+		}
+	}
+}
+seregul.0256 = { # Maintenance for AI Seregul to stabilize Pél
+	hidden = yes
+	immediate = {
+		if = {
+			limit = { any_vassal = { is_at_war_with = root } }
+			every_vassal = {
+				every_character_war = {
+					limit = { any_war_participant = { this = root } }
+					end_war ?= white_peace
+				}
+			}
+		}
+		if = {
+			limit = { exists = title:d_bukumagen }
+			destroy_title = title:d_bukumagen
+		}
+		if = {
+			limit = { character:lineofbukumagen1 = { is_alive = yes } }
+			imprison = {
+				target = character:lineofbukumagen1
+				type = dungeon
+			}
+		}
+		if = {
+			limit = { title:d_barasi.holder = character:lineofzuberi7 }
+			imprison = {
+				target = character:lineofzuberi7
+				type = dungeon
+			}
+			trigger_event = {
+				id = seregul.0005
+				days = 2
+			}
+		}
+		trigger_event = {
+			id = seregul.0257
+			days = 1
+		}
+	}
+}
+
+seregul.0257 = {
+	hidden = yes
+	trigger = {
+		any_prisoner = {
+			OR = {
+				this = character:lineofbukumagen1
+				this = character:lineofzuberi7
+			}
+		}
+	}
+	immediate = {
+		every_prisoner = {
+			limit = {
+				OR = {
+					this = character:lineofbukumagen1
+					this = character:lineofzuberi7
+				}
+			}
+			execute_prisoner_effect = {
+				EXECUTIONER = root
+				VICTIM ?=this
 			}
 		}
 	}

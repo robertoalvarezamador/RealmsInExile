@@ -890,15 +890,35 @@ decision_stabilize_pel = {	# Make your vassals like you
 		barony = 0
 		county = 0
 		duchy = 0
-		kingdom = 1
-		empire = 1
+		kingdom = 4
+		empire = 0
 		hegemony = 0
 	}
 	ai_potential = {
 		always = yes
 	}
 	ai_will_do = {
-		base = 100
+		base = 0
+		modifier = {
+			current_year >= 7038 
+			add = 10
+		}
+		modifier = {
+			current_year >= 7039 
+			add = 10
+		}
+		modifier = {
+			current_year >= 7040
+			add = 40
+		}
+		modifier = {
+			current_year >= 7041
+			add = 20
+		}
+		modifier = {
+			current_year >= 7042
+			add = 20
+		}
 	}
 
 	is_shown = {
@@ -984,7 +1004,10 @@ decision_stabilize_pel = {	# Make your vassals like you
 			}
 			title:k_pel = {
 				every_de_jure_county_holder = {
-					limit = { is_independent_ruler = yes }
+					limit = { 
+						is_independent_ruler = yes
+						this != root
+					}
 					change_liege ?= {
 						liege = root
 						change = scope:change
@@ -992,6 +1015,7 @@ decision_stabilize_pel = {	# Make your vassals like you
 				}
 			}
 			resolve_title_and_vassal_change = scope:change
+			trigger_event = seregul.0256
 		}
 	}
 }
@@ -1015,7 +1039,6 @@ decision_invade_balan_lai = {	# Seregul's folly
 	}
 
 	is_shown = {
-		current_year >= 7000 # Pel has shattered 
 		is_independent_ruler = yes
 		has_title = title:k_pel
 		OR = {
