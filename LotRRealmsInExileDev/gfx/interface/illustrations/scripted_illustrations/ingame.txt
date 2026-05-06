@@ -13653,7 +13653,7 @@ character_view_bg = {
 
 		trigger = {
 			exists = primary_title
-			primary_title.tier >= tier_kingdom
+			#primary_title.tier >= tier_kingdom
 			capital_province = {
 				# geographical_region = custom_greater_ray
 				OR = {
@@ -13663,7 +13663,7 @@ character_view_bg = {
 				}
 			}
 			NOT = { is_elf = yes }
-			# primary_title.tier >= tier_empire #LotR
+			primary_title.tier >= tier_empire 
 			# has_graphical_india_region_trigger = yes
 		}
 	}
@@ -13673,7 +13673,7 @@ character_view_bg = {
 
 		trigger = {
 			exists = primary_title
-			primary_title.tier >= tier_kingdom
+			#primary_title.tier >= tier_kingdom
 			capital_province = {
 				# geographical_region = custom_greater_ray
 				OR = {
@@ -13683,7 +13683,7 @@ character_view_bg = {
 				}
 			}
 			NOT = { is_elf = yes }
-			# primary_title.tier >= tier_empire #LotR
+			primary_title.tier >= tier_empire
 			# has_graphical_india_region_trigger = yes
 		}
 	}
@@ -13697,7 +13697,7 @@ character_view_bg = {
 					exists = primary_spouse
 					primary_spouse = {
 						exists = primary_title
-						primary_title.tier >= tier_kingdom
+						#primary_title.tier >= tier_kingdom
 						capital_province = {
 							# geographical_region = custom_greater_ray
 							OR = {
@@ -13707,7 +13707,7 @@ character_view_bg = {
 							}
 						}
 						NOT = { is_elf = yes }
-						# primary_title.tier >= tier_empire #LotR
+						primary_title.tier >= tier_empire 
 						# has_graphical_india_region_trigger = yes
 					}
 				}
@@ -13725,7 +13725,7 @@ character_view_bg = {
 							}
 						}
 						NOT = { is_elf = yes }
-						# primary_title.tier >= tier_empire #LotR
+						primary_title.tier >= tier_empire
 						# has_graphical_india_region_trigger = yes
 					}
 				}
@@ -13733,7 +13733,7 @@ character_view_bg = {
 					liege.diarch ?= this
 					liege ?= {
 						exists = primary_title
-						primary_title.tier >= tier_kingdom
+						#primary_title.tier >= tier_kingdom
 						capital_province = {
 							# geographical_region = custom_greater_ray
 							OR = {
@@ -13743,7 +13743,7 @@ character_view_bg = {
 							}
 						}
 						NOT = { is_elf = yes }
-						# primary_title.tier >= tier_empire #LotR
+						primary_title.tier >= tier_empire
 						# has_graphical_india_region_trigger = yes
 					}
 				}
