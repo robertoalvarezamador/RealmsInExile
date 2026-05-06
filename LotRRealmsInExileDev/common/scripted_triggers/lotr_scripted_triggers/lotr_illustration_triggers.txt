@@ -325,7 +325,15 @@ lotr_has_graphical_mediterranean_region_trigger = {
 }
 
 lotr_has_graphical_mena_region_trigger = {
-	always = no # LotR
+
+		capital_province = {
+			OR = {
+				geographical_region = middleearth_harad_near
+				geographical_region = middleearth_harad_dunesea
+				geographical_region = middleearth_harad_far
+			}
+	#	}
+	}	
 }
 
 lotr_has_graphical_scandinavia_region_trigger = {

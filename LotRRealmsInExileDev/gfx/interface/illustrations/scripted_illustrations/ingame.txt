@@ -5716,6 +5716,7 @@ character_view_bg = {
 					geographical_region = middleearth_rhun #LotR #world_middle_east_persia
 				}
 			}
+			NOT = { is_elf = yes }
 			NOR = {
 				exists = liege
 				exists = host
@@ -13903,6 +13904,15 @@ character_view_bg = {
 			is_character_window_main_character = no
 		}
 	}
+	
+	# Eastern, regular
+	texture = {
+		reference = "event_scenes/bp1_courtyard_mena.dds"
+
+		trigger = {
+			has_graphical_mena_region_trigger = yes
+		}
+	}
 
 	##########################################
 
@@ -15184,15 +15194,6 @@ character_private = {
 	}
 
 	##########################################
-
-	# Eastern, regular
-	texture = {
-		reference = "event_scenes/bp1_courtyard_mena.dds"
-
-		trigger = {
-			has_graphical_mena_region_trigger = yes
-		}
-	}
 
 	##########################################
 
