@@ -1355,64 +1355,6 @@ headgear = {
 
 	##Arnorian##
 
-	arnorian_kings_no_dlc = {
-		dna_modifiers = {
-			accessory = {
-				mode = add
-				gene = headgear
-				template = dorwinion_high_headgear
-				range = { 0.51 0.74 } # For the randomness to work correctly
-			}
-		}	
-		weight = {
-			base = 0
-			modifier = {
-				add = 125
-				NOT = { has_dlc = "Garments of the Holy Roman Empire" }
-				OR = {
-					portrait_royalty_trigger = {
-						CULTURE_INPUT = arnorian
-					}
-					portrait_royalty_trigger = {
-						CULTURE_INPUT = dunedain
-					}
-					portrait_royalty_trigger = {
-						CULTURE_INPUT = uialedain
-					}
-				}
-			}
-		}
-	}
-
-	arnorian_emperors_no_dlc = {
-		dna_modifiers = {
-			accessory = {
-				mode = add
-				gene = headgear
-				template = dorwinion_high_headgear
-				range = { 0.76 0.99 } # For the randomness to work correctly
-			}
-		}	
-		weight = {
-			base = 0
-			modifier = {
-				add = 125
-                has_ep1_dlc_trigger = no
-				OR = {
-					portrait_imperial_trigger = {
-						CULTURE_INPUT = arnorian
-					}
-					portrait_imperial_trigger = {
-						CULTURE_INPUT = dunedain
-					}
-					portrait_imperial_trigger = {
-						CULTURE_INPUT = uialedain
-					}
-				}
-			}
-		}	
-	}
-
 	arnorian_commoners = {
 		dna_modifiers = {
 			accessory = {
@@ -1471,8 +1413,7 @@ headgear = {
 		weight = {
 			base = 0
 			modifier = {
-				add = 100
-                has_ep2_dlc_trigger = yes
+				add = 105
                 portrait_high_nobles_trigger = {
                     CULTURE_INPUT = arnorian
                 }
@@ -1624,7 +1565,7 @@ headgear = {
 					portrait_imperial_trigger = {
 						CULTURE_INPUT = dunedain
 					}
-					portrait_royalty_trigger = {
+					portrait_imperial_trigger = {
 						CULTURE_INPUT = uialedain
 					}
 				}
