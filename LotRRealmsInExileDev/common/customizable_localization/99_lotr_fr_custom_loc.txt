@@ -1,0 +1,189 @@
+####################################
+#   FRENCH CUSTOM LOCALISATION     #
+#             By Sko               #
+####################################
+
+FR_ActivityShort_template = { 
+	type = activity
+	log_loc_errors = no
+	text = {
+		trigger = { has_activity_type = activity_ancestor_veneration }
+		localization_key = FR_activity_ancestor_veneration # Vénération des ancêtres
+	}
+	text = {
+		trigger = { has_activity_type = activity_expedition }
+		localization_key = FR_activity_expedition # Expédition Naine
+	}
+	text = {
+		trigger = { has_activity_type = activity_explore_history }
+		localization_key = FR_activity_explore_history # Entreprise historique
+	}
+	text = {
+		trigger = { has_activity_type = activity_firstfruits_festival }
+		localization_key = FR_activity_firstfruits_festival # Fête des prémices
+	}
+	text = {
+		trigger = { has_activity_type = activity_lotr_horse_race }
+		localization_key = FR_activity_lotr_horse_race # Grand tournoi équestre
+	}
+	text = {
+		trigger = { has_activity_type = activity_mining }
+		localization_key = FR_activity_mining # Expédition minière
+	}
+	text = {
+		trigger = { has_activity_type = activity_sailing }
+		localization_key = FR_activity_sailing # Odyssée maritime
+	}
+	text = {
+		trigger = { has_activity_type = activity_lotr_visit_vineyard }
+		localization_key = FR_activity_lotr_visit_vineyard # Visite de vignoble
+	}
+	text = {
+		trigger = { has_activity_type = activity_lotr_wine_tasting }
+		localization_key = FR_activity_lotr_wine_tasting # Dégustation de vin
+	}
+	text = {
+		trigger = { has_activity_type = activity_yule }
+		localization_key = FR_activity_yule # Célébrations
+	}
+}
+
+FR_ActivityFull_template = { 
+	type = activity
+	log_loc_errors = no
+	text = {
+		trigger = {
+			activity_host = {
+				is_local_player = yes
+			}
+		 }
+		localization_key = FR_activity_localplayer
+	}
+	text = {
+		trigger = { has_activity_type = activity_ancestor_veneration } # Vénération des ancêtres
+		localization_key = FR_activity_ancestor_veneration
+	}
+	text = {
+		trigger = { has_activity_type = activity_expedition } # Expédition Naine
+		localization_key = FR_activity_expedition
+	}
+	text = {
+		trigger = { has_activity_type = activity_explore_history } # Entreprise historique
+		localization_key = FR_activity_explore_history
+	}
+	text = {
+		trigger = { has_activity_type = activity_firstfruits_festival }
+		localization_key = FR_activity_firstfruits_festival # Fête des prémices
+	}
+	text = {
+		trigger = { has_activity_type = activity_lotr_horse_race } # Grand tournoi équestre
+		localization_key = FR_activity_lotr_horse_race
+	}
+	text = {
+		trigger = { has_activity_type = activity_mining } # Chasse
+		localization_key = FR_activity_mining
+	}
+	text = {
+		trigger = { has_activity_type = activity_sailing } # Odyssée maritime
+		localization_key = FR_activity_sailing
+	}
+	text = {
+		trigger = { has_activity_type = activity_lotr_visit_vineyard } # Visite de vignoble
+		localization_key = FR_activity_lotr_visit_vineyard
+	}
+	text = {
+		trigger = { has_activity_type = activity_lotr_wine_tasting } # Dégustation de vin
+		localization_key = FR_activity_lotr_wine_tasting
+	}
+	text = {
+		trigger = { has_activity_type = activity_yule } # Célébrations
+		localization_key = FR_activity_yule
+	}
+}
+
+FR_ActivityPhase_template = { 
+	type = activity
+	log_loc_errors = no
+
+	text = {
+		trigger = {
+			has_activity_type = activity_ancestor_veneration
+			has_current_phase = ancestor_veneration_phase_reading
+		}
+		localization_key = FR_ancestor_veneration_phase_reading # Vénération des ancêtres
+	}
+	text = {
+		trigger = {
+			has_activity_type = activity_expedition
+			has_current_phase = expedition_phase
+		}
+		localization_key = FR_expedition_phase # Expédition Naine
+	}
+	text = {
+		trigger = {
+			has_activity_type = activity_explore_history
+			has_current_phase = explore_history_phase_reading
+		}
+		localization_key = FR_explore_history_phase_reading # Recherches historiques
+	}
+	text = {
+		trigger = {
+			has_activity_type = activity_explore_history
+			has_current_phase = explore_history_phase_museum_shop
+		}
+		localization_key = FR_explore_history_phase_museum_shop # Archivage
+	}
+	text = {
+		trigger = {
+			has_activity_type = activity_firstfruits_festival
+			has_current_phase = firstfruits_festival_ceremony_phase
+		}
+		localization_key = FR_firstfruits_festival_ceremony_phase # Cérémonie
+	}
+	text = {
+		trigger = {
+			has_activity_type = activity_lotr_horse_race
+			has_current_phase = lotr_horse_race_banner_phase
+		}
+		localization_key = FR_lotr_horse_race_banner_phase # Course
+	}
+	text = {
+		trigger = {
+			has_activity_type = activity_mining
+			has_current_phase = mining_phase
+		}
+		localization_key = FR_mining_phase # Expédition minière
+	}
+	text = {
+		trigger = {
+			has_activity_type = activity_sailing
+			has_current_phase = sailing_phase
+		}
+		localization_key = FR_sailing_phase # Phase de navigation
+	}
+	text = {
+		trigger = {
+			has_activity_type = activity_lotr_visit_vineyard
+			has_current_phase = lotr_visit_vineyard_private_vacation_phase
+		}
+		localization_key = FR_lotr_visit_vineyard_private_vacation_phase # Villégiature
+	}
+	text = {
+		trigger = {
+			has_activity_type = activity_lotr_wine_tasting
+			has_current_phase = lotr_wine_tasting_group_vacation_phase
+		}
+		localization_key = FR_lotr_wine_tasting_group_vacation_phase # Villégiature
+	}
+	text = {
+		trigger = {
+			has_activity_type = activity_yule
+			has_current_phase = lotr_yule_celebration_phase
+		}
+		localization_key = FR_lotr_yule_celebration_phase # Phase des réjouissances
+	}
+	text = {
+		localization_key = FR_activity_phase_fallback
+		fallback = yes
+	}
+}
