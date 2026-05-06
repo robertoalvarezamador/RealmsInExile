@@ -10723,34 +10723,6 @@ coronation_crowns = {
 
     ## LotR Added ##
 
-    portrait_modifier = { # Arnorian Crown No DLC
-		trigger = {
-            trigger_if = {
-				limit = {
-					exists = involved_activity
-				}
-                has_ep1_dlc_trigger = no
-                NOT = { has_dlc = "Garments of the Holy Roman Empire" }
-				involved_activity.activity_host = {
-                    highest_held_title_tier >= tier_kingdom
-                    portrait_arnorian_clothing_spouse_trigger = yes
-                    current_date > 4894.7.12
-                    current_date < 6008.12.24
-				}
-			}
-			trigger_else = {
-                has_ep1_dlc_trigger = no
-                NOT = { has_dlc = "Garments of the Holy Roman Empire" }
-                highest_held_title_tier >= tier_kingdom
-                portrait_arnorian_clothing_spouse_trigger = yes
-                current_date > 4894.7.12
-                current_date < 6008.12.24
-			}
-		}
-		animations_props = male_headgear_secular_western_royalty
-		animations = female_prop_fix_additive
-	}
-
     portrait_modifier = { # North / East Haradrim Crown No DLC
 		trigger = {
 			trigger_if = {
@@ -11023,54 +10995,6 @@ coronation_crowns = {
 		animations = female_prop_fix_additive
 	}
 
-    portrait_modifier = { # Numenorean Crown (Empire)
-		trigger = {
-			trigger_if = {
-				limit = {
-					exists = involved_activity
-				}
-				involved_activity.activity_host = {
-					has_title = title:e_numenor
-					culture = {
-						has_clothing_gfx = numenorean_clothing_gfx
-					}
-				}
-			}
-			trigger_else = {
-				has_title = title:e_numenor
-				culture = {
-					has_clothing_gfx = numenorean_clothing_gfx
-				}
-			}
-		}
-		animations_props = m_headgear_sec_ep2_western_era1_imp
-		animations = female_prop_fix_additive
-	}
-
-    portrait_modifier = { # Numenorean Crown (Royalty)
-		trigger = {
-			trigger_if = {
-				limit = {
-					exists = involved_activity
-				}
-				involved_activity.activity_host = {
-					highest_held_title_tier = tier_kingdom
-					culture = {
-						has_clothing_gfx = numenorean_clothing_gfx
-					}
-				}
-			}
-			trigger_else = {
-				highest_held_title_tier = tier_kingdom
-				culture = {
-					has_clothing_gfx = numenorean_clothing_gfx
-				}
-			}
-		}
-		animations_props = m_headgear_sec_ep2_western_era1_roy
-		animations = female_prop_fix_additive
-	}
-
     portrait_modifier = { # Winged Crown of Gondor
 		trigger = {
             trigger_if = {
@@ -11214,6 +11138,172 @@ coronation_crowns = {
 			}
 		}
 		animations_props = male_western_high_noble_circlet_6
+		animations = female_prop_fix_additive
+	}
+
+    portrait_modifier = { # Numenorean Circlet
+		trigger = {
+            trigger_if = {
+				limit = {
+					exists = involved_activity
+				}
+				involved_activity.activity_host = {
+                    highest_held_title_tier >= kingdom
+                    culture = {
+						has_clothing_gfx = numenorean_clothing_gfx
+					}
+                    NOR = {
+                        culture = culture:black_numenorean
+                        culture = culture:tanturaki
+                    }
+				}
+			}
+			trigger_else = {
+                highest_held_title_tier >= kingdom
+                culture = {
+                    has_clothing_gfx = numenorean_clothing_gfx
+                }
+                NOR = {
+                    culture = culture:black_numenorean
+                    culture = culture:tanturaki
+                }
+			}
+		}
+		animations_props = male_western_high_noble_circlet_numenorean
+		animations = female_prop_fix_additive
+	}
+
+    portrait_modifier = { # Black Numenorean Circlet
+		trigger = {
+            trigger_if = {
+				limit = {
+					exists = involved_activity
+				}
+				involved_activity.activity_host = {
+                    highest_held_title_tier >= kingdom
+                    OR = {
+                        culture = culture:black_numenorean
+                        culture = culture:tanturaki
+                    }
+				}
+			}
+			trigger_else = {
+                highest_held_title_tier >= kingdom
+                OR = {
+                    culture = culture:black_numenorean
+                    culture = culture:tanturaki
+                }
+			}
+		}
+		animations_props = male_western_high_noble_circlet_black_numenorean
+		animations = female_prop_fix_additive
+	}
+
+    portrait_modifier = { # Arnorian Circlet
+		trigger = {
+            trigger_if = {
+				limit = {
+					exists = involved_activity
+				}
+				involved_activity.activity_host = {
+                    highest_held_title_tier >= tier_kingdom
+                    culture = {
+                        has_clothing_gfx = arnorian_clothing_gfx
+                    }
+                    NOT = { has_primary_title = title:k_arthedain }
+                    NOT = { has_primary_title = title:k_rhudaur }
+                    NOT = { has_primary_title = title:k_cardolan }
+				}
+			}
+			trigger_else = {
+                highest_held_title_tier >= tier_kingdom
+                culture = {
+                    has_clothing_gfx = arnorian_clothing_gfx
+                }
+                NOT = { has_primary_title = title:k_arthedain }
+                NOT = { has_primary_title = title:k_rhudaur }
+                NOT = { has_primary_title = title:k_cardolan }
+			}
+		}
+		animations_props = male_arnorian_circlet_white
+		animations = female_prop_fix_additive
+	}
+
+    portrait_modifier = { # Arthedain Circlet
+		trigger = {
+            trigger_if = {
+				limit = {
+					exists = involved_activity
+				}
+				involved_activity.activity_host = {
+                    highest_held_title_tier = tier_kingdom
+                    culture = {
+                        has_clothing_gfx = arnorian_clothing_gfx
+                    }
+                    has_primary_title = title:k_arthedain
+				}
+			}
+			trigger_else = {
+                highest_held_title_tier = tier_kingdom
+                culture = {
+                    has_clothing_gfx = arnorian_clothing_gfx
+                }
+                has_primary_title = title:k_arthedain
+			}
+		}
+		animations_props = male_arnorian_circlet_blue
+		animations = female_prop_fix_additive
+	}
+
+    portrait_modifier = { # Rhudaur Circlet
+		trigger = {
+            trigger_if = {
+				limit = {
+					exists = involved_activity
+				}
+				involved_activity.activity_host = {
+                    highest_held_title_tier = tier_kingdom
+                    culture = {
+                        has_clothing_gfx = arnorian_clothing_gfx
+                    }
+                    has_primary_title = title:k_rhudaur
+				}
+			}
+			trigger_else = {
+                highest_held_title_tier = tier_kingdom
+                culture = {
+                    has_clothing_gfx = arnorian_clothing_gfx
+                }
+                has_primary_title = title:k_rhudaur
+			}
+		}
+		animations_props = male_arnorian_circlet_red
+		animations = female_prop_fix_additive
+	}
+
+    portrait_modifier = { # Cardolan Circlet
+		trigger = {
+            trigger_if = {
+				limit = {
+					exists = involved_activity
+				}
+				involved_activity.activity_host = {
+                    highest_held_title_tier = tier_kingdom
+                    culture = {
+                        has_clothing_gfx = arnorian_clothing_gfx
+                    }
+                    has_primary_title = title:k_cardolan
+				}
+			}
+			trigger_else = {
+                highest_held_title_tier = tier_kingdom
+                culture = {
+                    has_clothing_gfx = arnorian_clothing_gfx
+                }
+                has_primary_title = title:k_cardolan
+			}
+		}
+		animations_props = male_arnorian_circlet_green
 		animations = female_prop_fix_additive
 	}
 
@@ -11955,7 +12045,7 @@ coronation_crowns = {
 
     ## Missing Vanilla ##
 
-    portrait_modifier = { # Arnorian Crown (Royalty)
+    portrait_modifier = { # Unassigned
 		trigger = {
             trigger_if = {
 				limit = {
@@ -11983,7 +12073,7 @@ coronation_crowns = {
 		animations = female_prop_fix_additive
 	}
 
-    portrait_modifier = { # Arnorian Crown (Imperial)
+    portrait_modifier = { # Unassigned
 		trigger = {
             trigger_if = {
 				limit = {
