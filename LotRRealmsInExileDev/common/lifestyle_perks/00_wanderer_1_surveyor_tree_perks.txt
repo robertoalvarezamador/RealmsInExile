@@ -260,11 +260,13 @@ local_arbitration_perk = {
 	parent = know_your_land_know_your_people_perk
 	parent = no_stone_unturned_perk
 
-	government_character_modifier = {
-		OR = { 
-			government_has_flag = government_is_settled
-			government_has_flag = government_is_orcish
-		}
+	government_character_modifier = { 
+		flag = government_is_settled
+		intimidated_vassal_tax_contribution_mult = 0.2
+	}
+	
+	government_character_modifier = { 
+		flag = government_is_orcish
 		intimidated_vassal_tax_contribution_mult = 0.2
 	}
 
