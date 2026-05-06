@@ -2405,7 +2405,7 @@ linemenacing1 = {
 	trait = sadistic
 	trait = intellect_bad_1
 	trait = beauty_good_2
-	trait = education_diplomacy_2
+	trait = education_diplomacy_3
 
 	diplomacy = 8
 	stewardship = 3
@@ -2631,6 +2631,41 @@ linegutsmasher1 = {
 	}
 	6812.3.28 = {
 		death = { death_reason = death_chopped_to_pieces }
+	}
+}
+
+linegrogstealer = {
+	name = Bok
+
+	religion = faith_goblin_town
+	culture = towndweller_goblin
+	dynasty = dynasty_grogstealer
+
+	trait = greedy
+	trait = fickle
+	trait = paranoid
+	trait = drunkard
+	trait = education_stewardship_2
+
+	diplomacy = 5
+	stewardship = 7
+	martial = 6
+	learning = 2
+	intrigue = 3
+	prowess = 6
+
+	6739.9.9 = {
+		birth = yes
+	}
+	6771.3.5 = {
+		give_nickname = nick_grogstealer
+		effect = {
+			add_character_flag = had_nickname_event
+			add_character_flag = no_auto_family
+		}
+	}
+	6809.9.29 = {
+		death = { death_reason = death_vanished }
 	}
 }
 
