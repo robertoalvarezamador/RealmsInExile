@@ -654,7 +654,7 @@ c_east_hall = {
 	3722.2.2 = { 
 		holder = linemardin0a #Dari
 		change_development_level = 7
-		liege = d_zirakzigil
+		liege = d_azanulbizar
 	}
 	3901.3.16 = { #Realms-in-exile start date ruler
 		holder = linemardin0c #Andwar
@@ -707,6 +707,9 @@ c_east_hall = {
     5975.5.3 = {
 		holder = linemardin32 #Hanar
 	}
+	5930.7.11 = { # The Longbeards of Khazad-dûm continue to retreat inward has the Mardin's as lords of the East Hall
+		liege = k_khazad_dum
+    }
 	6014.1.1 = { # T.A. 1980 Durin's Bane awakens
 		holder = k_wastelands_holder
 		change_development_level = -100
@@ -1564,11 +1567,150 @@ c_zirin_kuk = {
 	}
 }
 
+d_azanulbizar = {
+	3722.2.2 = { 
+		holder = linemardin0a #Dari
+		liege = k_khazad_dum
+	}
+	3901.3.16 = { #Realms-in-exile start date ruler
+		holder = linemardin0c #Andwar
+	}
+	4055.9.5 = {
+        holder = linemardin1 #Atwar
+    }
+    4207.9.24 = {
+        holder = linemardin3 #Falin
+    }
+    4433.1.28 = {
+        holder = linemardin5 #F_alar
+    }
+    4517.8.3 = {
+        holder = linemardin7 #Thur_or
+    }
+    4718.12.2 = {
+        holder = linemardin9 #Motar
+    }
+    4807.11.18 = {
+        holder = linemardin11 #Eikar
+    }
+    4987.3.28 = {
+        holder = linemardin13 #_An
+    }
+    5049.8.23 = {
+        holder = linemardin15 #Lofar
+    }
+    5214.11.26 = {
+        holder = linemardin17 #Berling
+    }
+    5359.5.27 = { #Angmar start date ruler
+        holder = linemardin19 #Ginar
+    }
+    5458.2.18 = {
+        holder = linemardin21 #_Anar
+    }
+    5548.3.28 = {
+        holder = linemardin23 #Berling
+    }
+    5737.5.13 = {
+        holder = linemardin25 #Rekkur
+    }
+    5858.12.9 = {
+        holder = linemardin27 #Morgrim
+    }
+	5930.7.11 = { # The Longbeards of Khazad-dûm continue to retreat inward
+		holder = 0
+		liege = 0
+    }
+    #5930.7.11 = { 
+    #    holder = linemardin29 #Thur_or
+    #}
+    #5975.5.3 = {
+	#	holder = linemardin32 #Hanar
+	#}
+	#6013.1.1 = { # T.A. 1980 Durin's Bane awakens
+	#	holder = k_wastelands_holder
+	#	change_development_level = -100
+	#	government = wastelands_government
+	#	liege = 0
+    #}
+}
+
 c_dimrill_dale = {
 	3722.2.2 = { 
 		holder = linemardin0a #Dari
 		change_development_level = 7
-		liege = d_zirakzigil
+		liege = d_azanulbizar
+	}
+	3901.3.16 = { #Realms-in-exile start date ruler
+		holder = linemardin0c #Andwar
+	}
+	4055.9.5 = {
+        holder = linemardin1 #Atwar
+    }
+    4207.9.24 = {
+        holder = linemardin3 #Falin
+    }
+    4433.1.28 = {
+        holder = linemardin5 #F_alar
+    }
+    4517.8.3 = {
+        holder = linemardin7 #Thur_or
+    }
+    4718.12.2 = {
+        holder = linemardin9 #Motar
+    }
+    4807.11.18 = {
+        holder = linemardin11 #Eikar
+    }
+    4987.3.28 = {
+        holder = linemardin13 #_An
+    }
+    5049.8.23 = {
+        holder = linemardin15 #Lofar
+    }
+    5214.11.26 = {
+        holder = linemardin17 #Berling
+    }
+    5359.5.27 = { #Angmar start date ruler
+        holder = linemardin19 #Ginar
+    }
+    5458.2.18 = {
+        holder = linemardin21 #_Anar
+    }
+    5548.3.28 = {
+        holder = linemardin23 #Berling
+    }
+    5737.5.13 = {
+        holder = linemardin25 #Rekkur
+    }
+    5858.12.9 = {
+        holder = linemardin27 #Morgrim
+    }
+	5930.7.11 = { # The Longbeards of Khazad-dûm continue to retreat inward
+		holder = k_wastelands_holder
+		change_development_level = -100
+		government = wastelands_government
+		liege = 0
+    }
+    #5930.7.11 = { 
+    #    holder = linemardin29 #Thur_or
+    #}
+    #5975.5.3 = {
+	#	holder = linemardin32 #Hanar
+	#}
+	#6013.1.1 = { # T.A. 1980 Durin's Bane awakens
+	#	holder = k_wastelands_holder
+	#	change_development_level = -100
+	#	government = wastelands_government
+	#	liege = 0
+    #}
+}
+
+c_caradhras_pass = {
+	3722.2.2 = { 
+		holder = linemardin0a #Dari
+		change_development_level = 7
+		liege = d_azanulbizar
 	}
 	3901.3.16 = { #Realms-in-exile start date ruler
 		holder = linemardin0c #Andwar
@@ -2388,66 +2530,6 @@ c_dufhuzrak = {
 		government = wastelands_government
 		liege = 0
 	}
-}
-c_caradhras_pass = {
-	3800.3.22 = {
-		holder = linebrogur01 #Brogur
-		change_development_level = 5
-		liege = d_barazinbar
-	}
-	3899.6.1 = { #Realms-in-exile start date ruler
-        holder = linebrogur1 #Morgrim
-	}
-    4126.8.28 = {
-        holder = linebrogur3 #Morgrim
-    }
-    4296.5.3 = {
-        holder = linebrogur5 #Wili
-    }
-    4468.5.14 = {
-        holder = linebrogur7 #Rekkur
-    }
-    4579.11.26 = {
-        holder = linebrogur9 #Hor
-    }
-    4797.4.22 = {
-        holder = linebrogur11 #_Anar
-    }
-    4854.9.7 = {
-        holder = linebrogur13 #Br_uni
-    }
-    5064.11.23 = {
-        holder = linebrogur15 #Eil_if
-    }
-    5213.3.7 = {
-        holder = linebrogur17 #Bafur
-    }
-    5288.1.24 = {
-        holder = linebrogur19 #F_alar
-    }
-    5369.8.6 = { #Angmar start date ruler
-        holder = linebrogur21 #F_ain
-    }
-    5499.10.22 = {
-        holder = linebrogur23 #Morgrim
-    }
-    5709.10.2 = {
-        holder = linebrogur25 #Lofar
-    }
-    5715.4.22 = {
-        holder = linebrogur27 #_An
-    }
-    5771.8.4 = {
-        holder = linebrogur29 #Eil_if
-    }
-    5991.2.4 = {
-        holder = linebrogur31 #F_orwi
-    }
-	6013.1.1 = { # T.A. 1980 Durin's Bane awakens
-		holder = k_wastelands_holder
-		change_development_level = -100
-		government = wastelands_government
-    }
 }
 
 ## d_bundushathur
