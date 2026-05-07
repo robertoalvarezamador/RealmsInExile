@@ -205,18 +205,25 @@ has_hadorim_court_illustration_trigger = {
 }
 
 has_middlemen_court_illustration_trigger = {
-	capital_county.culture = {
-		OR = {
-			has_cultural_pillar = heritage_hillmen
-			has_cultural_pillar = heritage_northron
-			has_cultural_pillar = heritage_eriadorim
-			has_cultural_pillar = heritage_old_daen
-			has_cultural_pillar = heritage_daen_lintis
-			has_cultural_pillar = heritage_daen_coentis
-			has_cultural_pillar = heritage_danan_lin
-		}
-		NOR = {
-			has_cultural_tradition = tradition_dorwinion_vineyards
+	OR = {
+		capital_county.culture = {
+			OR = {
+				has_cultural_pillar = heritage_hillmen
+				has_cultural_pillar = heritage_northron
+				has_cultural_pillar = heritage_eriadorim
+				has_cultural_pillar = heritage_old_daen
+				has_cultural_pillar = heritage_daen_lintis
+				has_cultural_pillar = heritage_daen_coentis
+				has_cultural_pillar = heritage_danan_lin
+				has_cultural_tradition = tradition_the_people_of_the_plains_old
+				this = culture:sagath
+				any_parent_culture_or_above = { this = culture:sagath }
+				this = culture:logath
+				any_parent_culture_or_above = { this = culture:logath }
+			}
+			NOR = {
+				has_cultural_tradition = tradition_dorwinion_vineyards
+			}
 		}
 	}
 }
