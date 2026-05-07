@@ -316,6 +316,18 @@ ai_colonisation_effect = {
 			}
 			set_county_culture = culture:morlughai
 		}
+		else_if = { # If evil Istar settles
+			limit = {
+				scope:new_holder = { is_evil_istari = yes }
+			}
+			set_county_culture = culture:morlughai
+		}
+		else_if = { # If good Istar settles # not tying this to Gandalf in case it gets changed for him
+			limit = {
+				scope:new_holder = { is_istari = yes }
+			}
+			set_county_culture = culture:dunedain_ranger
+		}
 		else = { # Otherwise set to root culture
 			set_county_culture = scope:new_holder.culture
 		}
