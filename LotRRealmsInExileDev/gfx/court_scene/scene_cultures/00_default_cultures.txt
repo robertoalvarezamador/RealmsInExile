@@ -167,6 +167,12 @@ mena = {
 							# 	prev.religion = religion:islam_religion
 							# }
 						}
+						NOR = { #LotR
+							this = culture:sagath
+							any_parent_culture_or_above = { this = culture:sagath }
+							this = culture:logath
+							any_parent_culture_or_above = { this = culture:logath }
+						}
 					}
 					AND = {
 						culture = {
@@ -211,11 +217,17 @@ mena = {
 					OR = {
 						has_graphical_mena_culture_group_trigger = yes
 						has_graphical_iranian_culture_group_trigger = yes
-						has_graphical_african_culture_group_trigger = yes               
+						has_graphical_african_culture_group_trigger = yes       
 						# AND = { #LotR
 						# 	has_graphical_iberian_culture_group_trigger  = yes
 						# 	prev.religion = religion:islam_religion
 						# }
+					}
+					NOR = { #LotR
+						this = culture:sagath
+						any_parent_culture_or_above = { this = culture:sagath }
+						this = culture:logath
+						any_parent_culture_or_above = { this = culture:logath }
 					}
 				}
 			}
@@ -273,6 +285,15 @@ western = {
 				culture = { has_graphical_western_culture_group_trigger = yes }
 				culture = { has_graphical_norse_culture_group_trigger = yes }
 				title_province = { steppe_building_gfx_use_western_trigger = yes }
+			}
+			culture = { #LotR
+				NOR = {
+					has_cultural_tradition = tradition_the_people_of_the_plains_old
+					this = culture:sagath
+					any_parent_culture_or_above = { this = culture:sagath }
+					this = culture:logath
+					any_parent_culture_or_above = { this = culture:logath }
+				}
 			}
 		}
 		# trigger_if = { #LotR
