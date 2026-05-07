@@ -1305,6 +1305,13 @@ negotiate_settlement_interaction = {
 		scope:actor = { #LotR
 			lotr_tolerance_trigger = { CHARACTER = scope:recipient } #Basic compatibility triggers
 		}
+		OR = {
+			AND = {
+				scope:actor = { is_elf = yes }
+				scope:recipient = { is_elf = yes }
+			}
+			scope:recipient = { is_elf = no }
+		}
 	}
 
 	can_be_picked_title = {
