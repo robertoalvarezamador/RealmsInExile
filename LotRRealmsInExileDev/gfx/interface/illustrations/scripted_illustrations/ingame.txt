@@ -64,6 +64,28 @@ character_view_bg = {
 	}
 
 	environment = {
+		reference = "environment_durins_door"
+
+		trigger = {
+			and = {
+				is_alive = no
+				is_dwarf = yes
+			}
+		}
+	}
+
+	environment = {
+		reference = "environment_mandos_halls"
+
+		trigger = {
+			and = {
+				is_alive = no
+				is_elf = yes
+			}
+		}
+	}
+
+	environment = {
 		reference = "environment_event_temple"
 
 		trigger = {
