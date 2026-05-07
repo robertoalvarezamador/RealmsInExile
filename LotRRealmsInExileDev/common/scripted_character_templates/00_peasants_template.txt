@@ -2002,6 +2002,10 @@ criminal_thief_bandit_character = {
 			XP_MAX = gallowsbait_xp_massive_gain
 			XP_MIN = gallowsbait_xp_major_gain
 		}
+		lotr_character_template_age_traits_effect = { #LOTR trait/lifespan fixes
+			MAX = middle_age
+			MIN = young_age
+		}
 	}
 }
 
@@ -2045,6 +2049,10 @@ generic_peasant_character_no_rags = {
 		if = { #LotR
 			limit = { is_wastelands = yes }
 			lotr_character_template_wilderness_effect = yes
+		}
+		lotr_character_template_age_traits_effect = { #LOTR trait/lifespan fixes
+			MAX = middle_age
+			MIN = young_age
 		}
 		random_list = {
 			200 = {
@@ -2172,6 +2180,10 @@ opposite_gender_peasant_template = {
 	
 	after_creation = {
 		add_character_flag = created
+		lotr_character_template_age_traits_effect = { #LOTR trait/lifespan fixes
+			MAX = middle_age
+			MIN = young_age
+		}
 		if = {
 			limit = {
 				has_trait = chaste
@@ -2279,6 +2291,10 @@ local_noble_character = {
 				change_current_weight = 200
 			}
 		}
+		lotr_character_template_age_traits_effect = { #LOTR trait/lifespan fixes
+			MAX = middle_age
+			MIN = young_age
+		}
 		if = { #LotR
 			limit = { is_wastelands = yes }
 			lotr_character_template_wilderness_effect = yes
@@ -2375,6 +2391,10 @@ mediocre_spouse = {
 			# }
 		}
 		set_interesting_traits_and_modifiers_effect = yes
+		lotr_character_template_age_traits_effect = { #LOTR trait/lifespan fixes
+			MAX = middle_age
+			MIN = young_age
+		}
 		if = { #LotR
 			limit = { is_wastelands = yes }
 			lotr_character_template_wilderness_effect = yes
