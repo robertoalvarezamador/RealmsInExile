@@ -25607,18 +25607,70 @@
 		}
 	}
 
-	lineofganaseeyim4_portrait = { #Elyar
+	lineofganaseeyim0_portrait = { # Aaraaram
 		dna_modifiers = {
 			accessory = {
 				mode = add
 				gene = hairstyles
-				template = shayn_hairstyles_wavy
+				template = all_hairstyles
+				accessory = male_hair_northern_01
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = all_beards
+				accessory = male_beard_fp1_05
+			}
+		}   
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				exists = this
+				exists = character:lineofganaseeyim0
+				this = character:lineofganaseeyim0
+			}
+		}
+	}
+
+	lineofganaseeyim1_portrait = { #Enaama, Eye of the Majari
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = male_hair_mena_04
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = all_beards
+				accessory =	m_beard_ep3_byzantine_04		
+			}
+		}   
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				exists = this
+				exists = character:lineofganaseeyim1
+				this = character:lineofganaseeyim1
+			}
+		}
+	}
+
+	lineofganaseeyim4_portrait = { #Elyaar Uraaka
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
 				accessory = male_hair_fp2_iberian_muslim_02
 			}
 			accessory = {
 				mode = add
 				gene = beards
-				template = haradrim_beards_curly
+				template = all_beards
 				accessory =	male_beard_indian_02			
 			}
 		}   
@@ -25631,9 +25683,35 @@
 				this = character:lineofganaseeyim4
 			}
 		}
-	}		
+	}	
 
-	### Khyan ### i couldnt find a single Khyan modifier so i am putting this here
+	lineofganaseeyim4a_portrait = { #Haayaar Deadeye
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = male_hair_western_03
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = all_beards
+				accessory =	male_beard_mena_02			
+			}
+		}   
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				exists = this
+				exists = character:lineofganaseeyim4a
+				this = character:lineofganaseeyim4a
+			}
+		}
+	}
+
+	### Khyan ###
 	
 	serfraz_tirdahan_portrait = { 
 		dna_modifiers = {
