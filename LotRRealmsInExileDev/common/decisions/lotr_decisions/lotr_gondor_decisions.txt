@@ -3151,8 +3151,8 @@ decision_new_capital = {
 
 						has_primary_title = title:e_umbar
 						has_primary_title = title:e_adunaim
-						has_primary_title = title:h_pharazain
 						has_primary_title = title:e_bellakar
+						has_primary_title = title:h_pharazain
 					}
 				}
 				desc = decision_new_capital.t.king
@@ -3241,8 +3241,10 @@ decision_new_capital = {
 			show_cameth_brin_capital_trigger = yes
 			show_nilulonde_capital_trigger = yes
 			show_korlea_capital_trigger = yes
-			show_tariketh_an_kharat_capital_trigger = yes
 			show_khorsaj_capital_trigger = yes
+			show_tariketh_an_kharat_capital_trigger = yes
+			show_mispir_capital_trigger = yes
+			show_uruloni_capital_trigger = yes
 			show_tol_uialgaer_capital_trigger = yes
 		}
 	}
@@ -3320,12 +3322,20 @@ decision_new_capital = {
 				valid_korlea_capital_trigger = yes
 			}
 			trigger_if = {
+				limit = { show_khorsaj_capital_trigger = yes }
+				valid_khorsaj_capital_trigger = yes
+			}
+			trigger_if = {
 				limit = { show_tariketh_an_kharat_capital_trigger = yes }
 				valid_tariketh_an_kharat_capital_trigger = yes
 			}
 			trigger_if = {
-				limit = { show_khorsaj_capital_trigger = yes }
-				valid_khorsaj_capital_trigger = yes
+				limit = { show_mispir_capital_trigger = yes }
+				valid_mispir_capital_trigger = yes
+			}
+			trigger_if = {
+				limit = { show_uruloni_capital_trigger = yes }
+				valid_uruloni_capital_trigger = yes
 			}
 			trigger_if = {
 				limit = { show_tol_uialgaer_capital_trigger = yes }
@@ -3491,6 +3501,14 @@ decision_new_capital = {
 			is_valid = { valid_korlea_capital_trigger = yes }
 			ai_chance = { value = 100 }
 		}
+		item = {	# Khorsaj
+			value = new_capital_khorsaj
+			localization = decision_new_capital.tt.new_capital_khorsaj
+			icon = "gfx/interface/icons/message_feed/titles.dds"
+			is_shown = { show_khorsaj_capital_trigger = yes }
+			is_valid = { valid_khorsaj_capital_trigger = yes }
+			ai_chance = { value = 100 }
+		}
 		item = {	# Tariketh an Kharat
 			value = new_capital_tariketh_an_kharat
 			localization = decision_new_capital.tt.new_capital_tariketh_an_kharat
@@ -3499,9 +3517,17 @@ decision_new_capital = {
 			is_valid = { valid_tariketh_an_kharat_capital_trigger = yes }
 			ai_chance = { value = 100 }
 		}
-		item = {	# Khorsaj
-			value = new_capital_khorsaj
-			localization = decision_new_capital.tt.new_capital_khorsaj
+		item = {	# Mispír
+			value = new_capital_mispir
+			localization = decision_new_capital.tt.new_capital_mispir
+			icon = "gfx/interface/icons/message_feed/titles.dds"
+			is_shown = { show_mispir_capital_trigger = yes }
+			is_valid = { valid_mispir_capital_trigger = yes }
+			ai_chance = { value = 100 }
+		}
+		item = {	# Ûrulôni
+			value = new_capital_uruloni
+			localization = decision_new_capital.tt.new_capital_uruloni
 			icon = "gfx/interface/icons/message_feed/titles.dds"
 			is_shown = { show_khorsaj_capital_trigger = yes }
 			is_valid = { valid_khorsaj_capital_trigger = yes }
@@ -3649,15 +3675,25 @@ decision_new_capital = {
 			set_realm_capital = title:c_korlea
 			primary_title = { set_capital_county = title:c_korlea }
 		}
+		else_if = {	# Khorsaj
+			limit = { scope:new_capital_khorsaj = yes }
+			set_realm_capital = title:c_khorsaj
+			primary_title = { set_capital_county = title:c_khorsaj }
+		}
 		else_if = {	# Tariketh an Kharat
 			limit = { scope:new_capital_tariketh_an_kharat = yes }
 			set_realm_capital = title:c_tariketh_an_kharat
 			primary_title = { set_capital_county = title:c_tariketh_an_kharat }
 		}
-		else_if = {	# Khorsaj
-			limit = { scope:new_capital_khorsaj = yes }
-			set_realm_capital = title:c_khorsaj
-			primary_title = { set_capital_county = title:c_khorsaj }
+		else_if = {	# Mispír
+			limit = { scope:new_capital_mispir = yes }
+			set_realm_capital = title:c_mispir
+			primary_title = { set_capital_county = title:c_mispir }
+		}
+		else_if = {	# Ûrulôni
+			limit = { scope:new_capital_uruloni = yes }
+			set_realm_capital = title:c_uruloni
+			primary_title = { set_capital_county = title:c_uruloni }
 		}
 		else_if = {	# Tol Uialgaer
 			limit = { scope:new_capital_tol_uialgaer = yes }
