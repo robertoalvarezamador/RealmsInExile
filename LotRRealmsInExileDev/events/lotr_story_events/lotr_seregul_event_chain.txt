@@ -3074,7 +3074,8 @@ seregul.0304 = { # Bring the Issue to the Balan Lai
 	option = { # Let's unite against the stormhost - with me in charge
 		trigger = { is_ai = no }
 		name = seregul.0304.a 
-		add_prestige = 500
+		add_prestige = 1000
+		add_legitimacy = major_legitimacy_gain
 		reverse_add_opinion = {
 			target = title:d_holzoreth.holder
 			modifier = grateful_opinion
@@ -3104,12 +3105,13 @@ seregul.0304 = { # Bring the Issue to the Balan Lai
 	option = { # You're welcome, see you!
 		name = seregul.0304.b 
 		custom_tooltip = seregul.0304.b.tt
-		add_prestige = 400
+		add_prestige = 600
+		add_legitimacy = major_legitimacy_gain
 		confederation = {
 			every_confederation_member = {
 				add_opinion = {
 					modifier = grateful_opinion
-					opinion = 40
+					opinion = 50
 					target = root
 				}
 			}
@@ -5041,12 +5043,24 @@ seregul.0417 = { # A new Prince of Pél, probably a placeholder event until we c
 		scope:fallback_prince = { add_trait = balan_lai_member }
 	}
 	after = {
-		title:d_balan_lai_leader.holder.confederation = {
-			add_confederation_member = title:k_pel.holder
+		title:k_pel.holder = {
+			trigger_event = {
+				id = seregul.0420
+				days = 1
+			}
 		}
 		add_hook = {
 			type = strong_obligation_hook
 			target = title:k_pel.holder
+		}
+	}
+}
+
+seregul.0420 = {
+	hidden = yes
+	immediate = {
+		title:d_balan_lai_leader.holder.confederation = {
+			add_confederation_member = root
 		}
 	}
 }
