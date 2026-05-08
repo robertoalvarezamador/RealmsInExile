@@ -4618,7 +4618,7 @@ elven_racial.1228 = { # Morning chorus
 	option = { # How many songs can I recognize?
 		name = elven_racial.1228.b 
 		add_elven_hope_effect = { VALUE = medium_elven_hope_gain HOPE_EFFECT = effect_elven_hope_positive_event_choice }
-		add_learning_lifestyle_xp = 150
+		add_diplomacy_lifestyle_xp = 150
 	}
 }
 
@@ -4635,7 +4635,7 @@ elven_racial.1229 = { # A Vagrant Bird
 	}
 	option = { # How odd, but interesting
 		name = elven_racial.1229.a
-		add_learning_lifestyle_xp = 50
+		add_learning_lifestyle_xp = 150
 		stress_impact = {
 			compassionate = major_stress_impact_gain
 			callous = medium_stress_impact_loss
@@ -4644,12 +4644,11 @@ elven_racial.1229 = { # A Vagrant Bird
 	option = { # Let us at least feed it
 		name = elven_racial.1229.b
 		add_elven_hope_effect = { VALUE = minimal_elven_hope_gain HOPE_EFFECT = effect_elven_hope_positive_event_choice }
-		add_piety = minor_piety_gain
+		add_piety = major_piety_gain
 	}
 	option = { # Let's take him back, he's clearly shaken!
 		name = elven_racial.1229.c 
-		add_elven_hope_effect = { VALUE = medium_elven_hope_gain HOPE_EFFECT = effect_elven_hope_positive_event_choice }
-		add_piety = medium_piety_gain
+		add_elven_hope_effect = { VALUE = minor_elven_hope_gain HOPE_EFFECT = effect_elven_hope_positive_event_choice }
 		add_prestige = medium_prestige_gain
 	}
 }
@@ -4665,13 +4664,15 @@ elven_racial.1230 = { # Dead Fox
 		character = root
 		animation = sad
 	}
+	immediate = {
+		add_elven_hope_effect = { VALUE = minimal_elven_hope_loss HOPE_EFFECT = effect_elven_hope_negative_event_choice }
+	}
 	option = { # That sucks
-		name = elven_racial.1230.a
-		add_elven_hope_effect = { VALUE = minor_elven_hope_loss HOPE_EFFECT = effect_elven_hope_negative_event_choice }
+		name = elven_racial.1230.a 
+		add_elven_hope_effect = { VALUE = minimal_elven_hope_gain HOPE_EFFECT = effect_elven_hope_negative_event_choice }
 	}
 	option = { # Let's bury him
 		name = elven_racial.1230.b
-		add_elven_hope_effect = { VALUE = minimal_elven_hope_loss HOPE_EFFECT = effect_elven_hope_negative_event_choice }
 		add_piety = medium_piety_gain
 	}
 }
