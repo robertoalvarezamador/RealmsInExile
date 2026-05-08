@@ -1062,6 +1062,10 @@ maglor_event_chain.0026 = { # Event for Eregion | If Eregion already occupied, g
 			limit = { title:c_ost_in_edhil.holder = character:k_wastelands_holder }
 			trigger_event = maglor_event_chain.0023
 		}
+		else_if = {
+			limit = { title:c_ost_in_edhil.holder = character:lineoffeanor2 }
+			trigger_event = maglor_event_chain.0050
+		}
 		else = { trigger_event = maglor_event_chain.0027 }
 	}
 }
