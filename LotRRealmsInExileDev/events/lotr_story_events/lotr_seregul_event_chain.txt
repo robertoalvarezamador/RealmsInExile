@@ -39,12 +39,6 @@ seregul.9996 = { # Seregul became leader on the canon path
 		character = title:e_thon_an_kharlokh.holder
 		animation = anger
 	}
-	immediate = {
-		add_secret = {
-			type = secret_coup_plotter
-			target = character:lineofagathohin173
-		}
-	}
 	
 	option = {
 		name = seregul.9996.a
@@ -84,10 +78,20 @@ seregul.9997 = { # Stormhost event when Seregul becomes leader
 		animation = anger
 	}
 	immediate = {
-		character:lineofagathohin173 = {
-			random_secret = {
-				type = secret_coup_plotter
-				save_scope_as = seregul_secret
+		if = {
+			limit = { character:lineofagathohin173 = { any_secret = { type = secret_murder } } }
+			character:lineofagathohin173 = {
+				random_secret = {
+					type = secret_murder
+					save_scope_as = seregul_secret
+				}
+			}
+		}
+		else = {
+			character:lineofagathohin173 = {
+				random_secret = {
+					save_scope_as = seregul_secret
+				}
 			}
 		}
 		title:d_balan_lai_leader.holder.confederation = {
@@ -1745,7 +1749,7 @@ seregul.0103 = { # How to tackle the Mag?
 						}
 					}
 				}
-				holder = { save_scope_as = mag_ruler }
+				save_scope_as = mag_ruler
 			}
 		}
 		
