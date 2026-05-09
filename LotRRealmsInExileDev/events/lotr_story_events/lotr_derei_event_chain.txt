@@ -1915,11 +1915,13 @@ derei.1027 = { # Terilaen comes to congratulate Derei
     content_source = realms_dlc
     title = derei.1027.t
     desc = {
-        triggered_desc = {
-            trigger = { character:lineofmeglasul3 = title:k_drel.holder }
-            desc = derei.1027.desc
+        first_valid = {
+            triggered_desc = {
+                trigger = { character:lineofmeglasul3 = title:k_drel.holder }
+                desc = derei.1027.desc
+            }
+            desc = derei.1027.trigger.desc
         }
-        desc = derei.1027.trigger.desc
     }
     theme = elven
     override_background = { reference = docks_adunai }
@@ -1972,7 +1974,7 @@ derei.1028 = {
             title = derei.1028.toast
             left_icon = root
             right_icon = character:lineofgimilethtwo107
-            add_elven_hope_effect = { VALUE = massive_elven_hope_value HOPE_EFFECT = effect_elven_hope_global_evil_decreased }
+            root = { add_elven_hope_effect = { VALUE = massive_elven_hope_value HOPE_EFFECT = effect_elven_hope_global_evil_decreased } }
         }
     }
 }

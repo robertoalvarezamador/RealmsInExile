@@ -1733,11 +1733,11 @@ seregul.0103 = { # How to tackle the Mag?
 
 	immediate = {
 		title:k_pel = {
-			random_in_de_jure_hierarchy = {
+			random_de_jure_county_holder = {
 				limit = {
 					AND = {
-						holder = { is_independent_ruler = yes }
-						holder.culture ?= {
+						is_independent_ruler = yes 
+						culture ?= {
 							OR = {
 								this = culture:mag
 								any_parent_culture_or_above = { this = culture:mag }
@@ -4266,6 +4266,7 @@ seregul.0410 = { # Time's up
 			}
 		}
 	}
+	after = { remove_character_flag = end_of_gifts }
 }
 
 seregul.0411 = { # Seregul has betrayed us! 
@@ -4327,7 +4328,7 @@ seregul.0412 = { # DOW on the Balan Lai
 							name = unavailable_unique_decisions
 							target = flag:decision_murder_bellakar
 						}
-						is_at_war = no
+						NOT = { is_at_war_with = title:e_bellakar.holder }
 					}
 				}
 				desc = seregul.0412.desc.a
@@ -4402,7 +4403,7 @@ seregul.0412 = { # DOW on the Balan Lai
 					name = unavailable_unique_decisions
 					target = flag:decision_murder_bellakar
 				}
-				is_at_war = no
+				NOT = { is_at_war_with = title:e_bellakar.holder }
 			}
 		}
 		name = seregul.0412.b
@@ -4438,6 +4439,7 @@ seregul.0412 = { # DOW on the Balan Lai
 			}
 		}
 	}
+	after = { remove_character_flag = end_of_gifts }
 }
 
 seregul.0413 = { # SH event, Seregul calls for aid
@@ -4530,8 +4532,8 @@ seregul.0414 = { # War over - Victory for Seregul!
 		name = seregul.0414.a
 		every_prisoner = {
 			limit = {
+				this = scope:defender
 				OR = {
-					this = scope:defender
 					this = { has_relation_rival = root }
 					this = { has_relation_nemesis = root }
 					this = { has_relation_grudge = root }
@@ -4540,7 +4542,7 @@ seregul.0414 = { # War over - Victory for Seregul!
 			root = {
 				execute_prisoner_effect ?= {
 					VICTIM ?= prev
-					EXECUTIONER = this
+					EXECUTIONER = root
 				}
 			}
 		}
