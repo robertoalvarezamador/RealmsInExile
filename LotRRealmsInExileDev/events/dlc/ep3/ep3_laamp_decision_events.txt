@@ -16348,8 +16348,31 @@ ep3_laamp_decision_event.1045 = {
 				first_valid = {
 					#Convert to faith
 					triggered_desc = {
-						trigger = { 
+						trigger = {
 							faith != scope:visiting_location.faith
+							OR = { #LotR
+								AND = {
+									faith.religion = { is_in_family = rf_eruhini }
+									faith.religion = religion:elven_religion
+									scope:visiting_location.faith.religion = religion:elven_religion
+								}
+								AND = {
+									faith.religion = { is_in_family = rf_eruhini }
+									faith.religion = religion:dwarven_religion
+									scope:visiting_location.faith.religion = religion:dwarven_religion
+								}
+								AND = {
+									faith.religion = { is_in_family = rf_eruhini }
+									NOR = { 
+										faith.religion = religion:elven_religion
+										faith.religion = religion:dwarven_religion 
+									}
+									NOR = { 
+										scope:visiting_location.faith.religion = religion:elven_religion
+										scope:visiting_location.faith.religion = religion:dwarven_religion 
+									}
+								}
+							}
 						}
 						desc = ep3_laamp_decision_event.1045.a_convert
 					}
@@ -16362,13 +16385,36 @@ ep3_laamp_decision_event.1045 = {
 			custom_tooltip = {
 				text = ep3_laamp_decision_event.1045.a.cooldown.tt
 				NOT = { has_variable = 1045_contemplated_garden_recently }
-			}	
+			}
 		}
 		show_as_unavailable = { always = yes }
 		#Convert
 		if = {
 			limit = {
 				faith != scope:visiting_location.faith
+				OR = { #LotR
+					AND = {
+						faith.religion = { is_in_family = rf_eruhini }
+						faith.religion = religion:elven_religion
+						scope:visiting_location.faith.religion = religion:elven_religion
+					}
+					AND = {
+						faith.religion = { is_in_family = rf_eruhini }
+						faith.religion = religion:dwarven_religion
+						scope:visiting_location.faith.religion = religion:dwarven_religion
+					}
+					AND = {
+						faith.religion = { is_in_family = rf_eruhini }
+						NOR = { 
+							faith.religion = religion:elven_religion
+							faith.religion = religion:dwarven_religion 
+						}
+						NOR = { 
+							scope:visiting_location.faith.religion = religion:elven_religion
+							scope:visiting_location.faith.religion = religion:dwarven_religion 
+						}
+					}
+				}
 			}
 			set_character_faith = scope:visiting_location.faith
 			if = {
