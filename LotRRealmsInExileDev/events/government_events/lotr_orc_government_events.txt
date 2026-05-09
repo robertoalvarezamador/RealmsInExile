@@ -109,9 +109,12 @@ scripted_effect proceed_to_next_orc_challenger_fight = {
 			limit = { this = scope:orc_challenger }
 			save_scope_as = orc_to_be_removed
 		}
-		remove_list_variable = {
-			name = final_orc_challengers
-			target = scope:orc_to_be_removed
+		if = {
+			limit = { exists = scope:orc_to_be_removed }
+			remove_list_variable = {
+				name = final_orc_challengers
+				target = scope:orc_to_be_removed
+			}
 		}
 		grab_scariest_orc_from_challenger_list_effect = {
 			ORC_CHALLENGER = scope:orc_challenger
