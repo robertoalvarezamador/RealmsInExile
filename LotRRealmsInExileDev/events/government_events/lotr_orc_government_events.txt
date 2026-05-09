@@ -89,6 +89,39 @@ scripted_effect clear_orc_challenger_variable_list_effect = {
 	clear_variable_list = orc_challengers
 }
 
+scripted_effect proceed_to_next_orc_challenger_fight = {
+	$DEFENDING_RULER$ = { save_scope_as = defending_ruler }
+	$ORC_CHALLENGER$ = { save_scope_as = orc_challenger }
+	scope:defending_ruler = {
+		if = {
+			limit = { has_variable = orc_challenger_persuaded }
+			remove_variable = orc_challenger_persuaded
+		}
+		send_interface_toast = {
+			type = event_toast_effect_good
+			title = orc_succession_duel_toast.title
+			desc = orc_succession_duel_toast.desc
+			left_icon = scope:defending_ruler
+			right_icon = scope:orc_challenger
+		}
+		random_in_list = {
+			variable = final_orc_challengers
+			limit = { this = scope:orc_challenger }
+			save_scope_as = orc_to_be_removed
+		}
+		remove_list_variable = {
+			name = final_orc_challengers
+			target = scope:orc_to_be_removed
+		}
+		grab_scariest_orc_from_challenger_list_effect = {
+			ORC_CHALLENGER = scope:orc_challenger
+			ORC_RULER = scope:defending_ruler
+		}
+
+		trigger_event = { on_action = lotr_orc_government_persaude_challenger_events }
+	}
+}
+
 scripted_effect start_orc_duel_effect = {
 	scope:defending_ruler = { 
 		if = {
@@ -129,44 +162,24 @@ scripted_effect start_orc_duel_effect = {
 			duel_edge_debuff_30_modifier = { remove_character_modifier = duel_edge_debuff_30_modifier }
 		}
 	}
-	lotr_orc_government_succession_single_combat_effect = {
-		SC_INITIATOR = scope:orc_fighting_ruler
-		SC_ATTACKER = scope:orc_fighting_ruler
-		SC_DEFENDER = scope:defending_ruler
-		FATALITY = always
-		FIXED = no
-		LOCALE = terrain_scope
-		OUTPUT_EVENT = lotr_orc_government_single_combat.1006
-		INVALIDATION_EVENT = lotr_orc_government_single_combat.1006
+	if = {
+		limit = { scope:defending_ruler != scope:orc_fighting_ruler }
+		lotr_orc_government_succession_single_combat_effect = {
+			SC_INITIATOR = scope:orc_fighting_ruler
+			SC_ATTACKER = scope:orc_fighting_ruler
+			SC_DEFENDER = scope:defending_ruler
+			FATALITY = always
+			FIXED = no
+			LOCALE = terrain_scope
+			OUTPUT_EVENT = lotr_orc_government_single_combat.1006
+			INVALIDATION_EVENT = lotr_orc_government_single_combat.1006
+		}
 	}
-}
-
-scripted_effect proceed_to_next_orc_challenger_fight = {
-	$DEFENDING_RULER$ = {
-		if = {
-			limit = { has_variable = orc_challenger_persuaded }
-			remove_variable = orc_challenger_persuaded
+	else = {
+		proceed_to_next_orc_challenger_fight = { 
+			DEFENDING_RULER = scope:defending_ruler
+			ORC_CHALLENGER = scope:orc_fighting_ruler
 		}
-		send_interface_toast = {
-			type = event_toast_effect_good
-			title = orc_succession_duel_toast.title
-			desc = orc_succession_duel_toast.desc
-			left_icon = $DEFENDING_RULER$
-			right_icon = $ORC_CHALLENGER$
-		}
-		random_in_list = {
-			variable = final_orc_challengers
-			limit = { this = $ORC_CHALLENGER$ }
-			save_scope_as = orc_to_be_removed
-		}
-		remove_list_variable = {
-			name = final_orc_challengers
-			target = scope:orc_to_be_removed
-		}
-
-		grab_scariest_orc_from_challenger_list_effect = yes
-
-		trigger_event = { on_action = lotr_orc_government_persaude_challenger_events }
 	}
 }
 
@@ -1074,8 +1087,10 @@ orc_government_events.0004 = {
 		sort_final_orc_challenger_list_effect = yes
 
 		#Grab the strongest orc from the challenger list
-		grab_scariest_orc_from_challenger_list_effect = yes #Saved as `orc_fighting_ruler`
-
+		grab_scariest_orc_from_challenger_list_effect = { #ORC_CHALLENGER / ORC_RULER having the same input parameters is not a mistake
+			ORC_CHALLENGER = scope:defending_ruler
+			ORC_RULER = scope:defending_ruler
+		}
 		#Grab cheering orcs on the sidelines
 		grab_cheering_orcs_effect = yes
 	}
