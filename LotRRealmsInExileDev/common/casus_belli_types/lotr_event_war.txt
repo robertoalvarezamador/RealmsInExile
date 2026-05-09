@@ -6523,7 +6523,10 @@ invade_bellakar_cb = {
 		}
 		if = {
 			limit = { exists = global_var:bellakar_defensive_allies }
-			title:d_balan_lai_leader.holder.confederation = { every_confederation_member = { trigger_event = seregul.0314 } }
+			random_confederation = {
+				limit = { has_variable = balan_lai_confderation } 
+				every_confederation_member = { trigger_event = seregul.0314 } 
+			}
 		}
 		if = {
 			limit = { exists = global_var:ab_rallied_to_war }

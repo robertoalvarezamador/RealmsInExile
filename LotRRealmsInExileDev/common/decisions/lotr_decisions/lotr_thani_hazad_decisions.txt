@@ -1070,7 +1070,8 @@ decision_invade_balan_lai = {	# Seregul's folly
 		prestige = 2500
 	}
 	effect = {
-		title:d_balan_lai_leader.holder.confederation = {
+		random_confederation = {
+			limit = { has_variable = balan_lai_confderation }
 			remove_confederation_member = character:lineofagathohin173
 		}
 		custom_tooltip = {

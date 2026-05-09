@@ -94,7 +94,8 @@ seregul.9997 = { # Stormhost event when Seregul becomes leader
 				}
 			}
 		}
-		title:d_balan_lai_leader.holder.confederation = {
+		random_confederation = {
+			limit = { has_variable = balan_lai_confderation }
 			every_confederation_member = {
 				limit = { this != character:lineofagathohin173 }
 				add_to_temporary_list = balan_lai
@@ -2585,7 +2586,10 @@ seregul.0254 = { # Seregul has lost Pél!
 				highest_held_title_tier > tier_county 
 				is_landed = yes
 			}
-			title:d_balan_lai_leader.holder.confederation = { add_confederation_member = root }
+			random_confederation = {
+				limit = { has_variable = balan_lai_confderation } 
+				add_confederation_member = root
+			}
 		}
 	}
 	option = { 
@@ -2620,7 +2624,10 @@ seregul.0255 = { # Seregul has won!
 		animation = celebrate_sword
 	}
 	immediate = {
-		title:d_balan_lai_leader.holder.confederation = { add_confederation_member = root }
+		random_confederation = {
+			limit = { has_variable = balan_lai_confderation } 
+			add_confederation_member = root 
+		}
 		hidden_effect = { add_trait = balan_lai_member }
 	}
 	option = {
@@ -3885,7 +3892,8 @@ seregul.0315 = { # AB event when the Bellakar war starts
 			opinion = 75
 			modifier = pleased_opinion
 		}
-		title:d_balan_lai_leader.holder.confederation = {
+		random_confederation = {
+			limit = { has_variable = balan_lai_confderation }
 			every_confederation_member = {
 				add_opinion = {
 					target = title:k_an_balkumagan.holder
@@ -4194,7 +4202,8 @@ seregul.0409 = {
 				}
 				character:lineofagathohin173 = { highest_held_title_tier >= tier_duchy }
 			}
-			title:d_balan_lai_leader.holder.confederation = {
+			random_confederation = {
+				limit = { has_variable = balan_lai_confderation }
 				remove_confederation_member = character:lineofagathohin173
 			}
 			character:lineofagathohin173 = { remove_trait = balan_lai_member }
@@ -4231,7 +4240,8 @@ seregul.0410 = { # Time's up
 		}
 		title:d_balan_lai_leader.holder = { add_unpressed_claim = root.primary_title }
 		
-		title:d_balan_lai_leader.holder.confederation = {
+		random_confederation = {
+			limit = { has_variable = balan_lai_confderation }
 			every_confederation_member = {
 				limit = {
 					this != character:lineofagathohin173
@@ -4303,7 +4313,8 @@ seregul.0411 = { # Seregul has betrayed us!
 	option = { # @&#$?&! 
 		name = seregul.0411.a
 		custom_tooltip = seregul.0411.a.tt
-		confederation = {
+		random_confederation = {
+			limit = { has_variable = balan_lai_confderation }
 			every_confederation_member = {
 				limit = { this != root }
 				send_interface_toast = {
@@ -4362,7 +4373,8 @@ seregul.0412 = { # DOW on the Balan Lai
 			limit = { using_cb = seregul_invasion_cb }
 			save_scope_as = join_war
 		}
-		title:d_balan_lai_leader.holder.confederation = {
+		random_confederation = {
+			limit = { has_variable = balan_lai_confderation }
 			every_confederation_member = { 
 				limit = { this != title:d_balan_lai_leader.holder }
 				add_to_list = join_defenders 
@@ -4625,12 +4637,28 @@ seregul.0415 = { # War over - Seregul defeated!
 		}
 	}
 	after = {
-		title:d_balan_lai_leader.holder.confederation = {
-			every_confederation_member = {
-				add_opinion = {
-					target = scope:seregul
-					opinion = -200
-					modifier = outraged_opinion
+		if = {
+			limit = { scope:seregul = { is_alive = yes } }
+			random_confederation = {
+			limit = { has_variable = balan_lai_confderation }
+				every_confederation_member = {
+					add_opinion = {
+						target = scope:seregul
+						opinion = -200
+						modifier = outraged_opinion
+					}
+				}
+			}
+		}
+		else = {
+			random_confederation = {
+			limit = { has_variable = balan_lai_confderation }
+				every_confederation_member = {
+					add_opinion = {
+						target = scope:seregul.player_heir
+						opinion = -200
+						modifier = outraged_opinion
+					}
 				}
 			}
 		}
@@ -5065,7 +5093,8 @@ seregul.0417 = { # A new Prince of Pél, probably a placeholder event until we c
 seregul.0420 = {
 	hidden = yes
 	immediate = {
-		title:d_balan_lai_leader.holder.confederation = {
+		random_confederation = {
+			limit = { has_variable = balan_lai_confderation }
 			add_confederation_member = root
 		}
 	}
