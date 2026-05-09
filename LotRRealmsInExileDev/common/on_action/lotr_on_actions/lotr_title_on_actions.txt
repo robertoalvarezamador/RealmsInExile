@@ -1570,7 +1570,10 @@ lotr_on_title_gain = {
 							is_maiar = yes
 						}
 					}
-					generate_new_good_faith = yes
+					generate_new_good_faith = {
+						CHAR_SCOPE = flag:yes
+						TITLE_SCOPE = flag:no
+					}
 					generate_new_good_culture = yes
 					scope:title ?= {
 						set_county_culture = scope:new_culture
