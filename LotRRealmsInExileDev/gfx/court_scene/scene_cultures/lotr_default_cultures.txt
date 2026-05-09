@@ -196,11 +196,18 @@ pentos_court = { # Thani-Hazad courtroom, courtesy of White Wolf of the Whills f
 		exists = capital_county
 		has_ep3_dlc_trigger = yes
 		OR = {
-			culture = culture:kharadunaim
-			culture = culture:south_adunai_colonial
-			culture = culture:east_adunai_colonial
+			culture = culture:anarikean
+			culture = { any_parent_culture_or_above = { this = culture:anarikean } }
+			AND = {
+				has_adunai_court_illustration_trigger = yes
+				OR = {
+					culture = culture:kharadunaim
+					culture = { any_parent_culture_or_above = { this = culture:kharadunaim } }
+					culture = culture:south_adunai_colonial
+					culture = culture:east_adunai_colonial
+				}
+			}
 		}
-		has_adunai_court_illustration_trigger = yes
 	}
 }
 
@@ -230,7 +237,10 @@ myr_court = { # Tanturaki courtroom, courtesy of White Wolf of the Whills from A
 		NOT = { government_has_flag = government_is_nomadic }
 		exists = capital_county
 		has_ep3_dlc_trigger = yes
-		culture = culture:tanturaki
+		OR = {
+			culture = culture:tanturaki
+			culture = { any_parent_culture_or_above = { this = culture:tanturaki } }
+		}
 		has_adunai_court_illustration_trigger = yes
 	}
 }
@@ -256,7 +266,10 @@ braavos_court = { # Anbalukkhori courtroom, courtesy of White Wolf of the Whills
 		NOT = { government_has_flag = government_is_nomadic }
 		exists = capital_county
 		has_ep3_dlc_trigger = yes
-		culture = culture:anbalukkhori
+		OR = {
+			culture = culture:anbalukkhori
+			culture = { any_parent_culture_or_above = { this = culture:anbalukkhori } }
+		}
 		has_adunai_court_illustration_trigger = yes
 	}
 }
