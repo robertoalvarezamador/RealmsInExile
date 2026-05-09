@@ -661,7 +661,10 @@ is_elf_culture = {
 is_good_undying = {
 	OR = {
 		is_elf = yes
-		is_istari = yes 
+		AND = {
+			is_maiar = yes 
+			faith_is_good = yes 
+		}
 	}
 }
 
