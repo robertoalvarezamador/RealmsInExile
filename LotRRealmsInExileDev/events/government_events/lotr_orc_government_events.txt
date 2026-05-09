@@ -123,7 +123,9 @@ scripted_effect proceed_to_next_orc_challenger_fight = {
 }
 
 scripted_effect start_orc_duel_effect = {
-	scope:defending_ruler = { 
+	$DEFENDING_RULER$ = { save_scope_as = defender }
+	$ORC_FIGHTING_RULER$ = { save_scope_as = attacker }
+	scope:defender = { 
 		if = {
 			limit = { has_variable = sc_finished }
 			remove_variable = sc_finished
@@ -163,11 +165,15 @@ scripted_effect start_orc_duel_effect = {
 		}
 	}
 	if = {
-		limit = { scope:defending_ruler != scope:orc_fighting_ruler }
+		limit = {
+			exists = scope:defender
+			exists = scope:attacker
+			scope:defender != scope:attacker
+		}
 		lotr_orc_government_succession_single_combat_effect = {
-			SC_INITIATOR = scope:orc_fighting_ruler
-			SC_ATTACKER = scope:orc_fighting_ruler
-			SC_DEFENDER = scope:defending_ruler
+			SC_INITIATOR = scope:attacker
+			SC_ATTACKER = scope:attacker
+			SC_DEFENDER = scope:defender
 			FATALITY = always
 			FIXED = no
 			LOCALE = terrain_scope
@@ -177,8 +183,8 @@ scripted_effect start_orc_duel_effect = {
 	}
 	else = {
 		proceed_to_next_orc_challenger_fight = { 
-			DEFENDING_RULER = scope:defending_ruler
-			ORC_CHALLENGER = scope:orc_fighting_ruler
+			DEFENDING_RULER = scope:defender
+			ORC_CHALLENGER = scope:attacker
 		}
 	}
 }
@@ -2186,7 +2192,10 @@ orc_government_events.0050 = {
 	after = {
 		if = {
 			limit = { scope:defending_ruler = { NOT = { has_variable = orc_challenger_persuaded } } }
-			start_orc_duel_effect = yes
+			start_orc_duel_effect = {
+				DEFENDING_RULER = scope:defending_ruler
+				ORC_FIGHTING_RULER = scope:orc_fighting_ruler
+			}
 		} 
 		else = {
 			proceed_to_next_orc_challenger_fight = { 
@@ -2368,7 +2377,10 @@ orc_government_events.0051 = {
 	after = {
 		if = {
 			limit = { scope:defending_ruler = { NOT = { has_variable = orc_challenger_persuaded } } }
-			start_orc_duel_effect = yes
+			start_orc_duel_effect = {
+				DEFENDING_RULER = scope:defending_ruler
+				ORC_FIGHTING_RULER = scope:orc_fighting_ruler
+			}
 		} 
 		else = {
 			proceed_to_next_orc_challenger_fight = { 
@@ -2500,7 +2512,10 @@ orc_government_events.0052 = {
 	after = {
 		if = {
 			limit = { scope:defending_ruler = { NOT = { has_variable = orc_challenger_persuaded } } }
-			start_orc_duel_effect = yes
+			start_orc_duel_effect = {
+				DEFENDING_RULER = scope:defending_ruler
+				ORC_FIGHTING_RULER = scope:orc_fighting_ruler
+			}
 		} 
 		else = {
 			proceed_to_next_orc_challenger_fight = { 
@@ -2830,7 +2845,10 @@ orc_government_events.1050 = {
 	after = {
 		if = {
 			limit = { scope:defending_ruler = { NOT = { has_variable = orc_challenger_persuaded } } }
-			start_orc_duel_effect = yes
+			start_orc_duel_effect = {
+				DEFENDING_RULER = scope:defending_ruler
+				ORC_FIGHTING_RULER = scope:orc_fighting_ruler
+			}
 		} 
 		else = {
 			proceed_to_next_orc_challenger_fight = { 
@@ -3002,7 +3020,10 @@ orc_government_events.1051 = {
 	after = {
 		if = {
 			limit = { scope:defending_ruler = { NOT = { has_variable = orc_challenger_persuaded } } }
-			start_orc_duel_effect = yes
+			start_orc_duel_effect = {
+				DEFENDING_RULER = scope:defending_ruler
+				ORC_FIGHTING_RULER = scope:orc_fighting_ruler
+			}
 		} 
 		else = {
 			proceed_to_next_orc_challenger_fight = { 
@@ -3123,7 +3144,10 @@ orc_government_events.1052 = {
 	after = {
 		if = {
 			limit = { scope:defending_ruler = { NOT = { has_variable = orc_challenger_persuaded } } }
-			start_orc_duel_effect = yes
+			start_orc_duel_effect = {
+				DEFENDING_RULER = scope:defending_ruler
+				ORC_FIGHTING_RULER = scope:orc_fighting_ruler
+			}
 		} else = {
 			proceed_to_next_orc_challenger_fight = { 
 				DEFENDING_RULER = scope:defending_ruler
@@ -3213,7 +3237,12 @@ orc_government_events.1500 = {
 # No persuasion events fired. Skip immediately to fight
 orc_government_events.1999 = {
 	hidden = yes
-	immediate = { start_orc_duel_effect = yes }
+	immediate = {
+		start_orc_duel_effect = {
+			DEFENDING_RULER = scope:defending_ruler
+			ORC_FIGHTING_RULER = scope:orc_fighting_ruler
+		}
+	}
 }
 ############################
 ###		Debug Events	 ###
