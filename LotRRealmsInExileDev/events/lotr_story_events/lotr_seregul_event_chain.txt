@@ -5097,5 +5097,14 @@ seregul.0420 = {
 			limit = { has_variable = balan_lai_confederation }
 			add_confederation_member = root
 		}
+		if = {
+			limit = {
+				AND = {
+					title:c_shalala.holder = { has_government = feudal_government }
+					title:c_shalala.title_province = { has_holding_type = city_holding }
+				}
+			}
+			title:c_shalala.holder = { change_government = oligarchy_government }
+		}
 	}
 }
