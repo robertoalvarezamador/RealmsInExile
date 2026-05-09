@@ -687,6 +687,8 @@ lotr_orc_government_succession_single_combat_effect = {
 	if = {
 		limit = {
 			scope:sc_attacker != scope:sc_defender
+			scope:sc_attacker = { is_alive = yes }
+			scope:sc_defender = { is_alive = yes }
 		}
 		# Make sure they're clean for setup.
 		hidden_effect = { remove_single_combat_info_effect = yes }
@@ -841,6 +843,7 @@ grab_scariest_orc_from_challenger_list_effect = {
 				limit = { 
 					exists = scope:orc_fighting_for_throne
 					scope:orc_fighting_for_throne = { is_alive = yes }
+					scope:orc_fighting_for_throne != scope:orc_holding_throne
 				}
 				NOT = {
 					is_target_in_variable_list = {
