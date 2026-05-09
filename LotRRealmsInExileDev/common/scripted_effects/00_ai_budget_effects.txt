@@ -86,7 +86,10 @@ ai_budget_manipulation_effect = {
 						title_province = { has_holding_type = castle_holding }
 						this != root.primary_title.title_capital_county
 						trigger_if = { #LotR
-							limit = { exists = duchy }
+							limit = {
+								exists = duchy
+								exists = root.primary_title.title_capital_county.duchy
+							}
 							duchy = root.primary_title.title_capital_county.duchy
 						}
 						holder = {

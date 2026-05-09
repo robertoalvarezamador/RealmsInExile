@@ -10335,8 +10335,13 @@ accolade_create_squire_effect = {
 			add_courtier = scope:chosen_knight
 		}
 		
-		scope:chosen_knight = {
-			set_knight_status = force
+		if = { #LotR
+			limit = { 
+				scope:chosen_knight = { is_knight_permitted = scope:owner }
+			}
+			scope:chosen_knight = {
+				set_knight_status = force
+			}
 		}
 		
 		scope:accolade_in_need = {
