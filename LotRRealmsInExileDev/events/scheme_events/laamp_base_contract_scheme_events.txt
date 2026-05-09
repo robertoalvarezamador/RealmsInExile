@@ -11129,7 +11129,7 @@ laamp_base_contract_schemes.1782 = {
 			every_in_global_list = {
 				variable = laamps_tally
 				limit = {
-					domicile = {
+					domicile ?= { #LotR
 						domicile_location.duchy = root.location.duchy
 						# Laamps with defences can't be ambushed — partially for verisimilitude, partially just to keep loc variants down.
 						NOT = { has_domicile_building_or_higher = camp_perimeter_01 }
