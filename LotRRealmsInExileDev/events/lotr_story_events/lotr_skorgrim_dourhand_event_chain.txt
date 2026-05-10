@@ -852,7 +852,7 @@ skorgrim_dourhand.1001 = { # The Dark Throne of Carn Dum
 
 	left_portrait = {
 		character = scope:skorgrim_dourhand
-		animation = personality_compassionate
+		animation = shame
 	}
 
 	right_portrait = {
@@ -927,7 +927,7 @@ skorgrim_dourhand.1002 = { # A Pawn's Recompense
 
 	right_portrait = {
 		character = scope:skorgrim_dourhand
-		animation = personality_compassionate
+		animation = shame
 	}
 
 	left_portrait = {
@@ -982,15 +982,15 @@ skorgrim_dourhand.1002 = { # A Pawn's Recompense
 		}
 	}
 
-	option = { # Offer vassalage via Gundabad/Nogrod?
+	option = { # Offer vassalage via Gundabad/Nogrod
 		name =  skorgrim_dourhand.1002.b
 		custom_tooltip = skorgrim_dourhand_pact_wk
-		#scope:skorgrim_dourhand = {
-		#	trigger_event = {
-		#		id = skorgrim_dourhand.1004 # A deal fulfilled
-        #	 	days = 0
-		#	}	
-		#}
+		scope:skorgrim_dourhand = {
+			trigger_event = {
+				id = skorgrim_dourhand.1004 # A Throne of Shadows
+        	 	days = 0
+			}	
+		}
 		scope:witch_king = {
 			add_hook = {
 				target = scope:skorgrim_dourhand
@@ -1058,6 +1058,188 @@ skorgrim_dourhand.1003 = { # Earning Immortality
 		}
 		ai_chance = {
 			base = 100
+		}
+	}
+}
+
+skorgrim_dourhand.1004 = { # A Throne of Shadows
+	content_source = realms_dlc
+	type = character_event
+	title = skorgrim_dourhand.1004.t
+	desc = skorgrim_dourhand.1004.desc
+	theme = intrigue_intimidation_focus
+
+	override_background = {
+		reference = throne_room_evil
+	}
+
+	right_portrait = {
+		character = scope:skorgrim_dourhand
+		animation = schadenfreude
+	}
+
+	left_portrait = {
+		character = scope:witch_king
+		animation = personality_rational
+	}
+
+	immediate = {
+		play_music_cue = lotr_cue_nazgul
+		character:lineofdourhand17 = { save_scope_as = skorgrim_dourhand }
+		character:nazgul1 = { save_scope_as = witch_king }
+		random_artifact = {
+			limit = { has_variable = ring_of_firebeards }
+			save_scope_as = ring_of_firebeards
+		}
+		random_artifact = {
+			limit = { has_variable = ring_of_broadbeams }
+			save_scope_as = ring_of_broadbeams
+		}
+	}
+
+	artifact = {
+		target = scope:ring_of_firebeards
+		position = lower_right_portrait
+		trigger = { exists = scope:ring_of_firebeards }
+	}
+	artifact = {
+		target = scope:ring_of_broadbeams
+		position = lower_left_portrait
+		trigger = { exists = scope:ring_of_broadbeams }
+	}
+
+	option = { # Choose Gundabad
+		name =  skorgrim_dourhand.1004.a
+		#custom_tooltip = skorgrim_dourhand_pact_gundabad
+		scope:skorgrim_dourhand = {
+			set_character_faith_with_conversion = faith:faith_angmar_evil
+			get_title = title:k_gundabad
+			title:d_gundabad = {
+				every_in_de_jure_hierarchy = { # Every county held by orcs, take it
+					limit = {
+						tier = tier_county
+						holder = { is_orc = yes }
+					}
+					create_title_and_vassal_change = {
+						type = conquest
+						save_scope_as = change
+						add_claim_on_loss = yes
+					}
+					change_title_holder = {
+						holder = root
+						change = scope:change
+					}
+					resolve_title_and_vassal_change = scope:change
+					# add_county_modifier = {
+					# 	modifier = puppet_ruler_modifier
+					# 	years = 25
+					# }
+				}
+				every_in_de_jure_hierarchy = { # Every wastelands county, make a colony
+					limit = {
+						tier = tier_county
+						holder = { is_wastelands = yes }
+					}
+					ai_colonisation_effect = { WASTELANDS = this.title_province ROOT_SCOPE = root }
+					# add_county_modifier = {
+					# 	modifier = puppet_ruler_modifier
+					# 	years = 25
+					# }
+				}
+			}
+			if = {
+				limit = {
+					NOT = { capital_county = title:c_mattugard }
+				}
+				set_realm_capital = title:c_mattugard
+			}
+			start_tributary = {
+				contract_group = tributary_subjugated
+				suzerain = scope:witch_king
+			}
+		}
+		title:d_gundalok.holder = {
+			change_liege = {
+				liege = title:k_gundabad.holder
+				change = scope:title_change
+			}
+		}
+		title:d_gunduz_mahab.holder = {
+			change_liege = {
+				liege = title:k_gundabad.holder
+				change = scope:title_change
+			}
+		}
+		ai_chance = {
+			base = 50 # Needs modifiers
+		}
+	}
+
+	option = { # Choose Nogrod
+		name =  skorgrim_dourhand.1004.b
+		#custom_tooltip = skorgrim_dourhand_pact_nogrod
+		scope:skorgrim_dourhand = {
+			set_character_faith_with_conversion = faith:faith_angmar_evil
+			get_title = title:k_nogrod
+			title:d_nogrod = {
+				every_in_de_jure_hierarchy = { # Every pass county held by orcs, take it
+					limit = {
+						tier = tier_county
+						holder = { is_orc = yes }
+					}
+					create_title_and_vassal_change = {
+						type = conquest
+						save_scope_as = change
+						add_claim_on_loss = yes
+					}
+					change_title_holder = {
+						holder = root
+						change = scope:change
+					}
+					resolve_title_and_vassal_change = scope:change
+					# add_county_modifier = {
+					# 	modifier = puppet_ruler_modifier
+					# 	years = 25
+					# }
+				}
+				every_in_de_jure_hierarchy = { # Every pass wastelands county, make a colony
+					limit = {
+						tier = tier_county
+						holder = { is_wastelands = yes }
+					}
+					ai_colonisation_effect = { WASTELANDS = this.title_province ROOT_SCOPE = root }
+					# add_county_modifier = {
+					# 	modifier = puppet_ruler_modifier
+					# 	years = 25
+					# }
+				}
+			}
+			if = {
+				limit = {
+					NOT = { capital_county = title:c_luznakuz }
+				}
+				set_realm_capital = title:c_luznakuz
+			}
+			start_tributary = {
+				contract_group = tributary_subjugated
+				suzerain = scope:witch_king
+			}
+		}
+		
+		ai_chance = {
+			base = 50 # Needs modifiers
+		}
+	}
+	after = {
+		hidden_effect = {
+			scope:skorgrim_dourhand = {
+				every_held_title = { # Distribute excess non-capital counties to new characters
+					limit = { # For every non-capital county
+						tier = tier_county
+					}
+					set_county_faith = faith:faith_angmar_evil
+				}
+			}
 		}
 	}
 }
