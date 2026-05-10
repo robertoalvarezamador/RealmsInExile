@@ -679,13 +679,17 @@ decision_beat_bandits = {
 				}
 				custom_tooltip = {
 					text = focused_east
-					has_character_flag = seregul_focusing_east
-					has_character_flag = east_event
+					AND ={
+						has_character_flag = seregul_focusing_east
+						has_character_flag = east_event
+					}
 				}
 				custom_tooltip = {
 					text = focused_everywhere
-					has_character_flag = seregul_focusing_everywhere
-					has_character_flag = east_event
+					AND = {
+						has_character_flag = seregul_focusing_everywhere
+						has_character_flag = east_event
+					}
 				}
 			}
 			NOT = { has_truce = title:c_obishamba.holder }
@@ -836,13 +840,17 @@ decision_beat_elves = {
 				}
 				custom_tooltip = {
 					text = focused_west
-					has_character_flag = seregul_focusing_west
-					has_character_flag = west_event
+					AND = {
+						has_character_flag = seregul_focusing_west
+						has_character_flag = west_event
+					}
 				}
 				custom_tooltip = {
 					text = focused_everywhere
-					has_character_flag = seregul_focusing_everywhere
-					has_character_flag = west_event
+					AND = {
+						has_character_flag = seregul_focusing_everywhere
+						has_character_flag = west_event
+					}
 				}
 			}
 			NOT = { has_truce = title:c_mokuba.holder }
