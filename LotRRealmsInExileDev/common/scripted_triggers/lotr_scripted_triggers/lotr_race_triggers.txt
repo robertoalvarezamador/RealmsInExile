@@ -497,17 +497,7 @@ is_evil_istari = {
 }
 
 is_wastelands = {
-	OR = {
-		culture = culture:wastelands
-		trigger_if = { #Juke note: fallback, in case tom converts his culture somehow
-			limit = {
-				exists = primary_title
-			}
-			is_landed = yes
-			government_has_flag = government_is_wastelands
-		}
-
-	}
+	culture = culture:wastelands
 }
 
 is_wastelands_culture = { 
@@ -671,7 +661,10 @@ is_elf_culture = {
 is_good_undying = {
 	OR = {
 		is_elf = yes
-		is_istari = yes 
+		AND = {
+			is_maiar = yes 
+			faith_is_good = yes 
+		}
 	}
 }
 

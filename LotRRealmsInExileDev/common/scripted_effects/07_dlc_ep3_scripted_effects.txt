@@ -983,28 +983,29 @@ ep3_become_landed_transfer_effect = {
 			}
 		}
 	}
-	scope:new_primary_title ?= {
-		every_de_jure_county = {
-			limit = {
-				#LOTR Modified
-				#NOT = { is_in_list = $TITLE_LIST$ }
-				NOT = {
-					is_in_list = $TITLE_LIST$
-					holder = { is_wastelands = yes }
+	if = {
+		limit = {
+			NOT = { scope:ascended_throne_value = flag:purchased }
+		}
+		scope:new_primary_title ?= {
+			every_de_jure_county = {
+				limit = {
+					NOT = { is_in_list = $TITLE_LIST$ }
+					holder = { is_wastelands = no } #LotR
+					trigger_if = {
+						limit = { exists = scope:defender }
+						holder.top_liege ?= scope:defender.top_liege
+					}
+					trigger_if = {
+						limit = { exists = scope:new_liege }
+						holder.top_liege ?= scope:new_liege.top_liege
+					}
 				}
-				trigger_if = {
-					limit = { exists = scope:defender }
-					holder.top_liege ?= scope:defender.top_liege
+				change_title_holder_include_vassals = {
+					holder = $TITLE_RECEIVER$
+					change = scope:title_change
+					take_baronies = no
 				}
-				trigger_if = {
-					limit = { exists = scope:new_liege }
-					holder.top_liege ?= scope:new_liege.top_liege
-				}
-			}
-			change_title_holder_include_vassals = {
-				holder = $TITLE_RECEIVER$
-				change = scope:title_change
-				take_baronies = no
 			}
 		}
 	}
@@ -1069,6 +1070,28 @@ ep3_become_landed_transfer_effect = {
 		becomes_independent = { change = scope:title_change }
 	}
 	resolve_title_and_vassal_change = scope:title_change
+	if = {
+		limit = {
+			$REASON$ = flag:purchased
+			any_in_list = {
+				list = purchase_land_vassals_taken
+				always = yes
+			}
+		}
+		create_title_and_vassal_change = {
+			type = $TYPE$
+			add_claim_on_loss = yes
+			save_scope_as = purchase_land_vassal_change
+		}
+		every_in_list = {
+			list = purchase_land_vassals_taken
+			change_liege = {
+				liege = $TITLE_RECEIVER$
+				change = scope:purchase_land_vassal_change
+			}
+		}
+		resolve_title_and_vassal_change = scope:purchase_land_vassal_change
+	}
 	# Because target may be either a title or a character, we check if a scope value has been set up in advance if this is being called from the Seize Realm scheme specifically
 	if = {
 		limit = { exists = scope:old_government_type }
@@ -13434,15 +13457,13 @@ ep3_hasan_advance_radicalism = {
 	if = {
 		limit = {
 			any_owned_story = {
-				story_type = story_hasan
+				type = story_hasan
 			}
 		}
 		custom_tooltip = {
 			text = advance_to_the_assassins_tt
 			random_owned_story = {
-				limit = {
-					story_type = story_hasan
-				}
+				type = story_hasan
 				if = {
 					limit = {
 						exists = var:radical_points
@@ -13820,12 +13841,12 @@ hasan_sabbah_end_war = {
 			if = {
 				limit = {
 					any_owned_story = {
-						story_type = story_hasan
+						type = story_hasan
 						exists = var:preferred_caliph
 					}
 				}
 				random_owned_story = {
-					limit = { story_type = story_hasan }
+					type = story_hasan
 					var:preferred_caliph = { save_scope_as = caliph }
 				}
 			}
@@ -13882,7 +13903,7 @@ hasan_sabbah_end_war = {
 			limit = {
 				tier >= tier_duchy
 				is_head_of_faith = no
-				NOT = { this = $SELJUK$.capital_county.duchy }		
+				NOT = { this = $SELJUK$.capital_county.duchy }
 			}
 			add_to_temporary_list = titles_to_destroy
 		}
@@ -13909,13 +13930,11 @@ hasan_sabbah_end_war = {
 			if = {
 				limit = {
 					any_owned_story = {
-						story_type = story_hasan
+						type = story_hasan
 					}
 				}
 				random_owned_story = {
-					limit = {
-						story_type = story_hasan
-					}
+					type = story_hasan
 					end_story = yes
 				}
 			}
@@ -14110,7 +14129,7 @@ fire_governor_long_war_response_events = {
 		limit = {
 			scope:defender = {
 				government_has_flag = government_is_administrative
-				is_independent_ruler = yes
+				top_liege = this
 				any_vassal = {
 					is_governor = yes
 					NOR = {
@@ -14236,7 +14255,7 @@ fire_governor_long_war_response_events = {
 		limit = {
 			scope:attacker = {
 				government_has_flag = government_is_administrative
-				is_independent_ruler = yes
+				top_liege = this
 				any_vassal = {
 					is_governor = yes
 					NOR = {
@@ -14375,7 +14394,7 @@ ep3_governor_yearly_3010_war_aid_effect = {
 		scope:war = {
 			add_attacker = scope:governor
 		}
-		
+
 	}
 	if = {
 		limit = {
@@ -14519,60 +14538,60 @@ add_randomised_double_moon_modifier_effect = {
 	hidden_effect = {
 		scope:double_moon_book = {
 			random_list = {
-				1 = { 
-					add_artifact_modifier = artifact_prowess_2_modifier 
+				1 = {
+					add_artifact_modifier = artifact_prowess_2_modifier
 					set_artifact_description = double_moon_tome_desc_1
 				}
-				1 = { 
-					add_artifact_modifier = artifact_knight_effectiveness_4_modifier 
+				1 = {
+					add_artifact_modifier = artifact_knight_effectiveness_4_modifier
 					set_artifact_description = double_moon_tome_desc_2
 				}
-				1 = { 
-					add_artifact_modifier = artifact_stewardship_1_modifier 
+				1 = {
+					add_artifact_modifier = artifact_stewardship_1_modifier
 					set_artifact_description = double_moon_tome_desc_3
 				}
-				1 = { 
-					add_artifact_modifier = artifact_diplomacy_1_modifier 
+				1 = {
+					add_artifact_modifier = artifact_diplomacy_1_modifier
 					set_artifact_description = double_moon_tome_desc_4
 				}
-				1 = { 
-					add_artifact_modifier = artifact_health_gain_1_modifier 
+				1 = {
+					add_artifact_modifier = artifact_health_gain_1_modifier
 					set_artifact_description = double_moon_tome_desc_5
 				}
-				1 = { 
-					add_artifact_modifier = artifact_monthly_minor_prestige_3_modifier 
+				1 = {
+					add_artifact_modifier = artifact_monthly_minor_prestige_3_modifier
 					set_artifact_description = double_moon_tome_desc_6
 				}
-				1 = { 
-					add_artifact_modifier = artifact_monthly_prestige_3_modifier 
+				1 = {
+					add_artifact_modifier = artifact_monthly_prestige_3_modifier
 					set_artifact_description = double_moon_tome_desc_7
 				}
-				1 = { 
-					add_artifact_modifier = artifact_dynasty_opinion_2_modifier 
+				1 = {
+					add_artifact_modifier = artifact_dynasty_opinion_2_modifier
 					set_artifact_description = double_moon_tome_desc_8
 				}
-				1 = { 
-					add_artifact_modifier = artifact_learn_language_scheme_phase_duration_add_2_modifier 
+				1 = {
+					add_artifact_modifier = artifact_learn_language_scheme_phase_duration_add_2_modifier
 					set_artifact_description = double_moon_tome_desc_9
 				}
-				1 = { 
-					add_artifact_modifier = artifact_diplomacy_per_prestige_level_modifier 
+				1 = {
+					add_artifact_modifier = artifact_diplomacy_per_prestige_level_modifier
 					set_artifact_description = double_moon_tome_desc_10
 				}
-				1 = { 
-					add_artifact_modifier = artifact_mercenary_hire_cost_mult_2_modifier 
+				1 = {
+					add_artifact_modifier = artifact_mercenary_hire_cost_mult_2_modifier
 					set_artifact_description = double_moon_tome_desc_11
 				}
-				1 = { 
-					add_artifact_modifier = artifact_general_opinion_1_modifier 
+				1 = {
+					add_artifact_modifier = artifact_general_opinion_1_modifier
 					set_artifact_description = double_moon_tome_desc_12
 				}
-				1 = { 
-					add_artifact_modifier = artifact_independent_ruler_opinion_2_modifier 
+				1 = {
+					add_artifact_modifier = artifact_independent_ruler_opinion_2_modifier
 					set_artifact_description = double_moon_tome_desc_13
 				}
-				1 = { 
-					add_artifact_modifier = artifact_clergy_opinion_2_modifier 
+				1 = {
+					add_artifact_modifier = artifact_clergy_opinion_2_modifier
 					set_artifact_description = double_moon_tome_desc_14
 				}
 			}

@@ -10736,7 +10736,7 @@ lineyamiran1 = { #Long winter start date ruler
     learning = 4
     prowess = 6
 
-    trait = education_intrigue_2
+    trait = education_intrigue_3
 
     6744.8.28 = {
         birth = yes
@@ -15120,7 +15120,7 @@ linegumahar1 = {
     learning = 7
     prowess = 7
 
-    trait = education_diplomacy_2
+    trait = education_diplomacy_3
 
     6720.5.7 = {
         birth = yes
@@ -15366,12 +15366,80 @@ linetamskahanan16 = {
 
 # Mag Invasion force
 
+lineofbukumagen0 = { # Opeyemi's father
+    name = Adiza
+
+    religion = faith_tamska_ogeda
+    culture = mag
+
+    sexuality = heterosexual
+
+    trait = gluttonous
+    trait = impatient
+    trait = arrogant
+
+    diplomacy = 5
+    martial = 8
+    stewardship = 4
+    intrigue = 2
+    learning = 2
+    prowess = 6
+
+    trait = education_martial_3
+
+    6966.8.8 = {
+        birth = yes
+    }
+
+    6994.10.10 = {
+        add_spouse = lineofbukumagen0wife
+    }
+
+    7045.1.6 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofbukumagen0wife = { # Opeyemi's mother
+    name = Onyegwa
+    female = yes
+
+    religion = faith_tamska_ogeda
+    culture = mag
+
+    sexuality = heterosexual
+
+    trait = honest
+    trait = greedy
+    trait = callous
+
+    diplomacy = 7
+    martial = 3
+    stewardship = 4
+    intrigue = 4
+    learning = 5
+    prowess = 5
+
+    trait = education_diplomacy_1
+
+    6964.5.12 = {
+        birth = yes
+    }
+
+    7032.1.6 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
 lineofbukumagen1 = {
     name = Opeyemi
 
     religion = faith_tamska_ogeda
     culture = mag
 	dna = opeyemi_dna
+
+    father = lineofbukumagen0
+    mother = lineofbukumagen0wife
 
     sexuality = heterosexual
 

@@ -1098,19 +1098,25 @@ ai_agent_join_chance_hostile_general_suite_modifier = {
 	### Intimidated
 	modifier = {
 		add = intimidated_scheme_reason_value
-		target_is_liege_or_above = scope:owner
-		has_dread_level_towards = {
-			target = scope:owner
-			level = 1
+		trigger_if = { #LotR
+			limit = { exists = scope:owner }
+			target_is_liege_or_above = scope:owner
+			has_dread_level_towards = {
+				target = scope:owner
+				level = 1
+			}
 		}
 		desc = INTIMIDATED_REASON
 	}
 	modifier = {
 		add = intimidated_scheme_external_reason_value
-		NOT = { target_is_liege_or_above = scope:owner }
-		has_dread_level_towards = {
-			target = scope:owner
-			level = 1
+		trigger_if = { #LotR
+			limit = { exists = scope:owner }
+			NOT = { target_is_liege_or_above = scope:owner }
+			has_dread_level_towards = {
+				target = scope:owner
+				level = 1
+			}
 		}
 		desc = INTIMIDATED_REASON
 	}
@@ -1126,10 +1132,13 @@ ai_agent_join_chance_hostile_general_suite_modifier = {
 	}
 	modifier = {
 		add = cowed_scheme_external_reason_value
-		NOT = { target_is_liege_or_above = scope:owner }
-		has_dread_level_towards = {
-			target = scope:owner
-			level = 2
+		trigger_if = { #LotR
+			limit = { exists = scope:owner }
+			NOT = { target_is_liege_or_above = scope:owner }
+			has_dread_level_towards = {
+				target = scope:owner
+				level = 2
+			}
 		}
 		desc = COWED_REASON
 	}
@@ -1242,7 +1251,10 @@ ai_agent_join_chance_hostile_general_suite_modifier = {
 	## Conniving Puppetmaster
 	modifier = {
 		add = 25
-		scope:owner = { has_trait_with_flag = agent_acceptance_25 }
+		trigger_if = { #LotR
+			limit = { exists = scope:owner }
+			scope:owner = { has_trait_with_flag = agent_acceptance_25 }
+		}
 		desc = INTRIGUE_EDUCATION_5_BONUS
 	}
 	# Royal Courts
@@ -1250,11 +1262,14 @@ ai_agent_join_chance_hostile_general_suite_modifier = {
 	### Intrigue above CGV level 7.
 	modifier = {
 		add = 20
-		scope:owner = {
-			has_royal_court = yes
-			has_dlc_feature = royal_court
-			has_court_type = court_intrigue
-			court_grandeur_current_level >= 7
+		trigger_if = { #LotR
+			limit = { exists = scope:owner }
+			scope:owner = {
+				has_royal_court = yes
+				has_dlc_feature = royal_court
+				has_court_type = court_intrigue
+				court_grandeur_current_level >= 7
+			}
 		}
 		desc = INTRIGUE_COURT_AGENT_ACCEPTANCE_REASON
 	}
@@ -1262,48 +1277,60 @@ ai_agent_join_chance_hostile_general_suite_modifier = {
 	### Lodgings
 	modifier = {
 		add = 5
-		is_pool_guest_of = scope:owner
-		scope:owner = {
-			has_royal_court = yes
-			has_dlc_feature = royal_court
-			court_owner = {
-				amenity_level = { target = court_lodging_standards value = medium_amenity_level }
+		trigger_if = { #LotR
+			limit = { exists = scope:owner }
+			is_pool_guest_of = scope:owner
+			scope:owner = {
+				has_royal_court = yes
+				has_dlc_feature = royal_court
+				court_owner = {
+					amenity_level = { target = court_lodging_standards value = medium_amenity_level }
+				}
 			}
 		}
 		desc = BONUS_TO_AGENT_RECRUITMENT_FROM_AMENITIES
 	}
 	modifier = {
 		add = 10
-		is_pool_guest_of = scope:owner
-		scope:owner = {
-			has_royal_court = yes
-			has_dlc_feature = royal_court
-			court_owner = {
-				amenity_level = { target = court_lodging_standards value = high_amenity_level }
+		trigger_if = { #LotR
+			limit = { exists = scope:owner }
+			is_pool_guest_of = scope:owner
+			scope:owner = {
+				has_royal_court = yes
+				has_dlc_feature = royal_court
+				court_owner = {
+					amenity_level = { target = court_lodging_standards value = high_amenity_level }
+				}
 			}
 		}
 		desc = BONUS_TO_AGENT_RECRUITMENT_FROM_AMENITIES
 	}
 	modifier = {
 		add = 15
-		is_pool_guest_of = scope:owner
-		scope:owner = {
-			has_royal_court = yes
-			has_dlc_feature = royal_court
-			court_owner = {
-				amenity_level = { target = court_lodging_standards value = very_high_amenity_level }
+		trigger_if = { #LotR
+			limit = { exists = scope:owner }
+			is_pool_guest_of = scope:owner
+			scope:owner = {
+				has_royal_court = yes
+				has_dlc_feature = royal_court
+				court_owner = {
+					amenity_level = { target = court_lodging_standards value = very_high_amenity_level }
+				}
 			}
 		}
 		desc = BONUS_TO_AGENT_RECRUITMENT_FROM_AMENITIES
 	}
 	modifier = {
 		add = 20
-		is_pool_guest_of = scope:owner
-		scope:owner = {
-			has_royal_court = yes
-			has_dlc_feature = royal_court
-			court_owner = {
-				amenity_level = { target = court_lodging_standards value = max_amenity_level }
+		trigger_if = { #LotR
+			limit = { exists = scope:owner }
+			is_pool_guest_of = scope:owner
+			scope:owner = {
+				has_royal_court = yes
+				has_dlc_feature = royal_court
+				court_owner = {
+					amenity_level = { target = court_lodging_standards value = max_amenity_level }
+				}
 			}
 		}
 		desc = BONUS_TO_AGENT_RECRUITMENT_FROM_AMENITIES
@@ -1311,7 +1338,10 @@ ai_agent_join_chance_hostile_general_suite_modifier = {
 	# Lifestyles
 	## Skulduggery Focus
 	modifier = {
-		scope:owner = { has_focus = intrigue_skulduggery_focus }
+		trigger_if = { #LotR
+			limit = { exists = scope:owner }
+			scope:owner = { has_focus = intrigue_skulduggery_focus }
+		}
 		add = 10
 		desc = SCHEME_SKULDUGGERY_FOCUS
 	}
@@ -1335,17 +1365,23 @@ ai_agent_join_chance_hostile_general_suite_modifier = {
 	## Generic bonus modifier.
 	modifier = {
 		add = 20
-		scope:owner = { has_character_modifier = event_bonus_to_agent_invite }
+		trigger_if = { #LotR
+			limit = { exists = scope:owner }
+			scope:owner = { has_character_modifier = event_bonus_to_agent_invite }
+		}
 		desc = BONUS_TO_AGENT_RECRUITMENT
 	}
 	## Family stressed duty to family.
 	modifier = {
 		add = 20
-		OR = {
-			is_close_family_of = scope:owner
-			is_spouse_of = scope:owner
+		trigger_if = { #LotR
+			limit = { exists = scope:owner }
+			OR = {
+				is_close_family_of = scope:owner
+				is_spouse_of = scope:owner
+			}
+			scope:owner = { has_character_modifier = united_family_modifier }
 		}
-		scope:owner = { has_character_modifier = united_family_modifier }
 		desc = SCHEME_DUTIOUS_FAMILY
 	}
 	## Hostage learnt behaviour due to being rewarded for acting as an agent for their family.
@@ -1360,7 +1396,10 @@ ai_agent_join_chance_hostile_general_suite_modifier = {
 	## court_events.3060
 	modifier = {
 		add = 25
-		scope:owner = { has_character_modifier = spies_behind_every_corner_modifier }
+		trigger_if = { #LotR
+			limit = { exists = scope:owner }
+			scope:owner = { has_character_modifier = spies_behind_every_corner_modifier }
+		}
 		desc = scheme.owner.spies_behind_every_corner_modifier.value_desc
 	}
 	modifier = {

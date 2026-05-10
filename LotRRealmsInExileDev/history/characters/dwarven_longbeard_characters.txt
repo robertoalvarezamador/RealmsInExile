@@ -3458,18 +3458,18 @@ lineofdurin62 = {
 
     sexuality = heterosexual
 
-    trait = arrogant
-    trait = content
-    trait = wrathful
+    trait = stubborn
+    trait = diligent
+    trait = callous
 
-    diplomacy = 6
-    martial = 6
-    stewardship = 6
+    diplomacy = 8
+    martial = 7
+    stewardship = 9
     intrigue = 4
-    learning = 2
+    learning = 6
     prowess = 8
 
-    trait = education_diplomacy_3
+    trait = education_stewardship_3
 
     5100.9.7 = {
         birth = yes
@@ -3529,18 +3529,18 @@ lineofdurin64 = { #Angmar start date ruler
 
     sexuality = heterosexual
 
-    trait = gluttonous
-    trait = ambitious
-    trait = vengeful
+    trait = just
+    trait = content
+    trait = impatient
 
-    diplomacy = 3
+    diplomacy = 9
     martial = 7
-    stewardship = 3
-    intrigue = 3
-    learning = 8
-    prowess = 8
+    stewardship = 5
+    intrigue = 8
+    learning = 10
+    prowess = 6
 
-    trait = education_learning_2
+    trait = education_diplomacy_2
 
     5279.3.26 = {
         birth = yes
@@ -3579,14 +3579,15 @@ lineofdurin641 = {
     trait = brave
     trait = wrathful
 
-    diplomacy = 3
+    diplomacy = 4
     martial = 8
     stewardship = 8
-    intrigue = 7
-    learning = 2
+    intrigue = 6
+    learning = 3
     prowess = 9
 
     trait = education_martial_3
+    trait = reckless
 
     5292.12.3 = {
         birth = yes
@@ -3597,6 +3598,11 @@ lineofdurin641 = {
 		effect = {
 			add_character_flag = had_nickname_event
 		}
+        add_trait_xp ={
+            trait = reckless
+			value = 10
+        }
+        trait = cannot_marry
 	}
     5481.9.21 = {
         death = { death_reason = death_mysterious }
@@ -5385,6 +5391,12 @@ lineofdurin100 = { #Gimli of the Nine Walkers
     7174.2.5 = {
 		add_trait = sailed_west
         employer = lineofingwe4
+        character:lineofdurin100.dynasty = {
+            set_variable = {
+			    name = sailed_west_date
+			    value = current_year
+		    }
+        }
 	}
 	7224.6.7 = {
 		death = { death_reason = death_natural_causes }
@@ -5759,6 +5771,14 @@ lineofdurin107 = {
 		birth = yes
         lotr_set_signature_weapon_history_effect = { WEAPON = flag:hammer } # wields a mattock in LOTRO
     }
+    6953.4.4 = {
+		effect = {
+            set_relation_friend = {
+                reason = friend_matters_of_culture
+                target = character:lineofdurin91
+            }
+        }
+    }
     6974.11.30 = { # The Battle of Five Armies
         trait = scarred
         trait = one_eyed
@@ -5773,6 +5793,22 @@ lineofdurin107 = {
             }
         }
 	}
+    7000.1.1 = {
+		effect = {
+			appoint_court_position = { # LOTRO, Advisor to Náin the Slakeless
+                recipient = character:lineoffeli
+				court_position = travel_leader_court_position
+			}
+            appoint_court_position = { # LOTRO, Advisor to Náin the Slakeless
+				recipient = character:lineofaldin
+				court_position = seneschal_court_position
+			}
+            appoint_court_position = { # LOTRO, Advisor to Náin the Slakeless
+				recipient = character:lineofhogur
+				court_position = first_axe_court_position
+			}
+		}
+    }
     7045.8.11 = {
 		add_spouse = lineoffalna49
     }
@@ -13656,9 +13692,9 @@ linegorin18 = {
         employer = linegorin7
     }
 
-    7026.9.6 = {
-		employer = lineofaugurtheoldtemp
-	}
+    # 7026.9.6 = { # re-enable when new Firebeards Khathza-zul courtier family is in @AresOrion
+	# 	employer = lineofaugurtheoldtemp
+	# }
 
     7210.5.19 = {
         death = { death_reason = death_natural_causes }
@@ -17298,6 +17334,94 @@ lineofeskil3 = { # Reference to Fastrith Hawkfeast from LOTRO
         employer = lineofdurin99
     }
 	7257.5.10 = {
+		death = { death_reason = death_natural_causes }
+	}
+}
+
+lineoffeli = { # LOTRO, Advisor to Náin the Slakeless
+	name = F_eli
+
+	religion = faith_khazad
+	culture = iron_hills
+
+    dna = feli_dna
+
+	sexuality = heterosexual
+
+    trait = patient
+    trait = compassionate
+    trait = trusting
+
+    trait = education_diplomacy_3
+
+    trait = diplomat
+
+	6921.7.21 = {
+		birth = yes
+	}
+    7000.1.1 = {
+		employer = lineofdurin107
+	}
+	7187.8.21 = {
+		death = { death_reason = death_natural_causes }
+	}
+}
+
+lineofaldin = { # LOTRO, Advisor to Náin the Slakeless
+	name = Aldin
+
+	religion = faith_khazad
+	culture = iron_hills
+
+    dna = aldin_dna
+
+	sexuality = heterosexual
+
+    trait = just
+    trait = diligent
+    trait = stubborn
+
+    trait = education_stewardship_4
+
+    trait = administrator
+
+	6930.7.10 = {
+		birth = yes
+	}
+    7000.1.1 = {
+		employer = lineofdurin107
+	}
+	7198.4.18 = {
+		death = { death_reason = death_natural_causes }
+	}
+}
+
+lineofhogur = { # LOTRO, Advisor to Náin the Slakeless
+	name = H_ogur
+
+	religion = faith_khazad
+	culture = iron_hills
+
+    dna = hogur_dna
+
+	sexuality = heterosexual
+
+    trait = ambitious
+    trait = generous
+    trait = brave
+
+    trait = education_martial_3
+
+    trait = strategist
+    trait = logistician
+
+	6895.9.14 = {
+		birth = yes
+	}
+    7000.1.1 = {
+		employer = lineofdurin107
+	}
+	7178.9.19 = {
 		death = { death_reason = death_natural_causes }
 	}
 }
@@ -31752,7 +31876,7 @@ lineofmorthain42 = {
     }
 }
 
-lineofmorthain43 = {
+lineofmorthain43 = { # Realms in Exile ruler
     name =  L_oin
 
     dynasty = dynasty_morthain
@@ -31782,6 +31906,15 @@ lineofmorthain43 = {
     3805.1.19 = {
         add_spouse = lineofmorthain44
     }
+
+    3912.1.1 = {
+		effect = {
+            start_tributary = {
+				contract_group = tributary_protectorate
+				suzerain = character:lineofdurinIV
+			}
+		}
+	}
 
     3989.3.25 = {
         death = { death_reason = death_natural_causes }
@@ -31817,7 +31950,7 @@ lineofmorthain44 = {
     }
 }
 
-lineofmorthain45 = {
+lineofmorthain45 = { # War of the Last Alliance ruler
     name =  _Iwaldi
 
     dynasty = dynasty_morthain
@@ -31847,6 +31980,15 @@ lineofmorthain45 = {
     4012.7.6 = {
         add_spouse = lineofmorthain46
     }
+
+    4022.1.1 = {
+		effect = {
+            start_tributary = {
+				contract_group = tributary_protectorate
+				suzerain = character:lineofdurinIV
+			}
+		}
+	}
 
     4137.5.13 = {
         death = { death_reason = death_natural_causes }
@@ -32142,7 +32284,7 @@ lineofmorthain54 = {
     }
 }
 
-lineofmorthain55 = {
+lineofmorthain55 = { # Arnor Broken ruler
     name =  Suthri
 
     dynasty = dynasty_morthain
@@ -32172,6 +32314,15 @@ lineofmorthain55 = {
     4868.9.17 = {
         add_spouse = lineofmorthain56
     }
+
+    4894.1.1 = {
+		effect = {
+            start_tributary = {
+				contract_group = tributary_protectorate
+				suzerain = character:lineofdurin58
+			}
+		}
+	}
 
     5041.10.2 = {
         death = { death_reason = death_wounds }
@@ -32373,7 +32524,7 @@ lineofmorthain61 = { #Angmar start date ruler
 	5382.1.1 = {
 		effect = {
             start_tributary = {
-				contract_group = tributary_subjugated
+				contract_group = tributary_protectorate
 				suzerain = character:lineofdurin64
 			}
 		}
@@ -42489,11 +42640,20 @@ linewili5 = { # Vighar Roadwalker, Angmar start date ruler
 
     5308.2.16 = {
         add_spouse = linewili6
-		give_nickname = nick_roadwalker
+    }
+    5382.1.1 = {
+		effect = {
+            start_tributary = {
+				contract_group = tributary_protectorate
+				suzerain = character:lineofdurin64
+			}
+		}
+        give_nickname = nick_roadwalker
 		effect = {
 			add_character_flag = had_nickname_event
 		}
-    }
+	}
+
 
     5463.3.3 = {
         death = { death_reason = death_natural_causes }
@@ -45124,7 +45284,7 @@ lineofnarin44 = {
     }
 }
 
-lineofnarin45 = {
+lineofnarin45 = { # Realms in Exile ruler
     name = _Alvur
 
     dynasty = dynasty_narin
@@ -45156,6 +45316,15 @@ lineofnarin45 = {
     3787.1.26 = {
         add_spouse = lineofnarin46
     }
+
+    3912.1.1 = {
+		effect = {
+            start_tributary = {
+				contract_group = tributary_protectorate
+				suzerain = character:lineofdurinIV
+			}
+		}
+	}
 
     3974.8.3 = {
         death = { death_reason = death_natural_causes }
@@ -45193,7 +45362,7 @@ lineofnarin46 = {
     }
 }
 
-lineofnarin47 = {
+lineofnarin47 = { # War of the Last Alliance ruler
     name = Narin
 
     dynasty = dynasty_narin
@@ -45225,6 +45394,15 @@ lineofnarin47 = {
     3883.3.23 = {
         add_spouse = lineofnarin48
     }
+
+    4022.1.1 = {
+		effect = {
+            start_tributary = {
+				contract_group = tributary_protectorate
+				suzerain = character:lineofdurinIV
+			}
+		}
+	}
 
     4069.5.8 = {
         death = { death_reason = death_natural_causes }
@@ -45916,7 +46094,7 @@ lineofgruni2 = {
     }
 }
 
-lineofgruni3 = {
+lineofgruni3 = { # Arnor Broken ruler
     name = F_ain
 
     dynasty = dynasty_gruni
@@ -45948,6 +46126,15 @@ lineofgruni3 = {
     4800.3.13 = {
         add_spouse = lineofgruni4
     }
+
+    4894.1.1 = {
+		effect = {
+            start_tributary = {
+				contract_group = tributary_protectorate
+				suzerain = character:lineofdurin58
+			}
+		}
+	}
 
     4935.8.5 = {
         death = { death_reason = death_natural_causes }
@@ -46230,7 +46417,7 @@ lineofgruni11 = { #Angmar start date ruler
 	5382.1.1 = {
 		effect = {
             start_tributary = {
-				contract_group = tributary_subjugated
+				contract_group = tributary_protectorate
 				suzerain = character:lineofdurin64
 			}
 		}

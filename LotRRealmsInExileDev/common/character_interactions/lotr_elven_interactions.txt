@@ -1363,7 +1363,12 @@ demand_good_faith_conversion = {
 		scope:actor = {
 			trigger_event = religious_interaction.2002
 		}
-		scope:recipient.capital_county = { generate_new_good_faith = yes }
+		scope:recipient.capital_county = { 
+			generate_new_good_faith = {
+				CHAR_SCOPE = flag:no
+				TITLE_SCOPE = flag:yes
+			}
+		}
 		scope:new_faith ?= { save_scope_as = conversion_faith }
 		hidden_effect = {
 			if = {
@@ -1850,8 +1855,8 @@ convince_evil_neighbor_interaction = {
 			scope:actor = {
 				start_travel_plan = {
 					destination = scope:recipient.capital_province
-					on_start_on_action = petition_liege_start
-					on_travel_planner_cancel_on_action = petition_liege_travel_planner_exit 
+					#on_start_on_action = petition_liege_start
+					#on_travel_planner_cancel_on_action = petition_liege_travel_planner_exit 
 					on_arrival_event = elven_racial.0320
 					on_arrival_destinations = all_but_last
 				}

@@ -349,22 +349,11 @@ bellakar_story.0106 = { # Bellakar receives replies
 			
 			if = {
 				limit = {
-					has_character_flag = urud_udil_rights
-				}
-				vassal_contract_set_obligation_level = {
-					type = title_revocation_rights
-					level = 1
-				}
-				vassal_contract_set_obligation_level = {
-					type = religious_rights
-					level = 1
-				}				
-			}
-			
-			else_if = {
-				limit = {
 					has_character_flag = urud_udil_vassal_feudalise
 				}
+				capital_province = {
+					set_holding_type = castle_holding
+				}				
 				change_government = feudal_government
 				scope:bellakar_emperor = {
 					pay_short_term_gold = {
@@ -415,6 +404,30 @@ bellakar_story.0106 = { # Bellakar receives replies
 		ai_chance = {
 			base = 100
 		}		
+	}
+	after = {
+		scope:urud_udil = {
+			if = {
+				limit = {
+					has_character_flag = urud_udil_rights
+				}
+				trigger_event = bellakar_story.1062
+			}			
+		}
+	}
+}
+
+bellakar_story.1062 = {
+	hidden = yes
+	immediate = {
+		vassal_contract_set_obligation_level = {
+			type = title_revocation_rights
+			level = 1
+		}
+		vassal_contract_set_obligation_level = {
+			type = religious_rights
+			level = 1
+		}			
 	}
 }
 

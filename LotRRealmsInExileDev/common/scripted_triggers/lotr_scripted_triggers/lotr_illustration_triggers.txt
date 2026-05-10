@@ -25,6 +25,7 @@ lotr_has_graphical_india_culture_group_trigger = {
 		has_building_gfx = indian_building_gfx
 		has_building_gfx = ray_building_gfx
 		has_building_gfx = sirayni_building_gfx
+		has_building_gfx = lynerian_building_gfx
 	}
 }
 
@@ -324,7 +325,59 @@ lotr_has_graphical_mediterranean_region_trigger = {
 }
 
 lotr_has_graphical_mena_region_trigger = {
-	always = no # LotR
+	trigger_if = {
+		limit = {
+			exists = capital_province
+		}
+		capital_province = {
+			OR = {
+				geographical_region = middleearth_harad_near
+				geographical_region = middleearth_harad_dunesea
+				geographical_region = middleearth_harad_far
+			}
+		}
+	}
+	trigger_else_if = {
+		limit = {
+			NOT = { exists = capital_province }
+		}
+		trigger_if = { 
+			limit = { exists = host.capital_province }
+			host.capital_province = {
+				OR = {
+					geographical_region = middleearth_harad_near
+					geographical_region = middleearth_harad_dunesea
+					geographical_region = middleearth_harad_far
+				}
+			}
+		}
+		trigger_else_if = {
+			limit = {
+				exists = liege.capital_province
+			}
+			liege.capital_province = {
+				OR = {
+					geographical_region = middleearth_harad_near
+					geographical_region = middleearth_harad_dunesea
+					geographical_region = middleearth_harad_far
+				}
+			}
+		}
+		trigger_else_if = {
+			limit = {
+				exists = location.province_owner.capital_province
+			}
+			location.province_owner.capital_province = {
+				OR = {
+					geographical_region = middleearth_harad_near
+					geographical_region = middleearth_harad_dunesea
+					geographical_region = middleearth_harad_far
+				}
+			}
+		}
+		trigger_else = { always = yes }
+	}
+	trigger_else = { always = yes }
 }
 
 lotr_has_graphical_scandinavia_region_trigger = {

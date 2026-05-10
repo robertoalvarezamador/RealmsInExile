@@ -1329,6 +1329,223 @@ lotr_intro_events.2013 = { # Introduction to Adunabar, ruler of Thrar's Folk dur
 	}
 }
 
+lotr_intro_events.2014 = { # Introduction to Glóni, ruler of Durin's Folk and Khazad-dûm during RoA
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.2014.t
+	desc = lotr_intro_events.2014.desc
+	theme = dwarven
+	override_background = {
+		reference = throne_room_dwarf
+	}
+	
+	immediate = {
+		play_music_cue = lotr_cue_dwarves
+		character:lineofdurin64 = { save_scope_as = gloni_III }
+		character:lineofdurin641 = { save_scope_as = loni_the_turncoat }
+	}
+	left_portrait = {
+		character = scope:gloni_III
+		animation = map_dismissal
+	}
+	right_portrait = {
+		character = scope:loni_the_turncoat
+		animation = map_rage
+	}
+	
+	option = { 
+		name = lotr_intro_events.2014.a
+	}
+}
+
+lotr_intro_events.2015 = { # Introduction to Lóni 'the Turncoat'
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.2015.t
+	desc = lotr_intro_events.2015.desc
+	theme = dwarven
+	override_background = {
+		reference = temple_dwarven
+	}
+	
+	immediate = { play_music_cue = lotr_cue_dwarves }
+	
+	right_portrait = {
+		character = root
+		animation = map_rage
+		camera = camera_body_left_slight
+	}
+	
+	option = { 
+		name = lotr_intro_events.2015.a
+	}
+}
+
+lotr_intro_events.2016 = { # Introduction to Rârn of the Exiles of Nargubraz ~ Long Winter
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.2016.t
+	desc = lotr_intro_events.2016.desc
+	theme = dwarven
+	override_background = { reference = bp1_courtyard_indian }
+	
+	immediate = { play_music_cue = lotr_cue_dwarves }
+	
+	right_portrait = {
+		character = root
+		animation = personality_vengeful
+	}
+
+	lower_left_portrait = {
+		character = character:lineofbarukodlig1
+	}
+
+	lower_center_portrait = {
+		character = character:lineofsauron
+	}
+
+	lower_right_portrait = {
+		character = character:secondlineofthrar77
+	}
+	
+	option = { 
+		name = lotr_intro_events.2016.a
+	}
+}
+
+lotr_intro_events.2017 = { # Introduction to the Bósi of the Iron Garrison (LOTRO) ~ War of the Ring
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.2017.t
+	desc = lotr_intro_events.2017.desc
+	theme = dwarven
+	override_background = { reference = durins_door }
+	
+	immediate = { play_music_cue = lotr_cue_dwarves }
+	
+	right_portrait = {
+		character = root
+		animation = personality_callous
+	}
+
+	lower_left_portrait = {
+		character = character:lineofbifur3
+	}
+
+	lower_center_portrait = {
+		character = character:lineofbomfur3
+	}
+
+	lower_right_portrait = {
+		character = character:lineofbomfur4
+	}
+	
+	option = { 
+		name = lotr_intro_events.2017.a
+	}
+}
+
+lotr_intro_events.2018 = { # Introduction to Nar of the Dwarf-road Pedlars ~ War of the Ring
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.2018.t
+	desc = lotr_intro_events.2018.desc
+	theme = dwarven
+	override_background = { reference = daen_tavern }
+	
+	immediate = { play_music_cue = lotr_cue_dwarves }
+	
+	right_portrait = {
+		character = root
+		animation = toast
+	}
+
+	lower_left_portrait = {
+		character = character:lineofanarbilbo
+	}
+
+	lower_center_portrait = {
+		character = character:lineofhannarbilbo
+	}
+
+	lower_right_portrait = {
+		character = character:lineoflofarbilbo
+	}
+	
+	option = { 
+		name = lotr_intro_events.2018.a
+	}
+}
+
+lotr_intro_events.2019 = { # Introduction to Gráin of the Sons of Náin ~ War of the Ring
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.2019.t
+	desc = lotr_intro_events.2019.desc
+	theme = dwarven
+	override_background = { reference = throne_room_dwarf }
+	
+	immediate = { play_music_cue = lotr_cue_dwarves }
+	
+	right_portrait = {
+		character = root
+		animation = war_defender
+	}
+
+	left_portrait = {
+		character = character:lineofdwalin91
+		animation = personality_content
+	}
+
+	lower_left_portrait = {
+		character = character:lineofnain45
+	}
+
+	lower_center_portrait = {
+		character = character:lineofnain43
+	}
+
+	lower_right_portrait = {
+		character = character:lineofnain47
+	}
+	
+	option = { 
+		name = lotr_intro_events.2019.a
+	}
+}
+
+lotr_intro_events.2020 = { # Introduction to Náin the Slakeless of Azanulinbar-dum ~ War of the Ring
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.2020.t
+	desc = lotr_intro_events.2020.desc
+	theme = dwarven
+	override_background = { reference = throne_room_dwarf }
+	
+	immediate = { play_music_cue = lotr_cue_dwarves }
+	
+	right_portrait = {
+		character = root
+		animation = personality_vengeful
+	}
+
+	lower_left_portrait = {
+		character = character:lineofdurin90
+	}
+
+	lower_center_portrait = {
+		character = character:lineofazog6
+	}
+
+	lower_right_portrait = {
+		character = character:lineofdurin91
+	}
+	
+	option = { 
+		name = lotr_intro_events.2020.a
+	}
+}
+
 ########################
 ###					 ###
 ### Orc Intro Events ###
@@ -4624,7 +4841,7 @@ lotr_intro_events.7512 = { # Introduction to Szoranh the dragon at world's end
 	}
 
 	right_portrait = {
-		character = character:lineofszoranh2
+		character = character:lineofbhalrimscarletsword
 		animation = personality_callous
 	}
 
@@ -6002,6 +6219,28 @@ lotr_intro_events.7958 = { # Introduction to Aykafaak of Ambason
 	}
 }
 
+lotr_intro_events.7959 = { # Introduction to Chamrada Karuchhakar, Lord of Tul Harar, Rise of Angmar
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.7959.t
+	desc = lotr_intro_events.7959.desc
+	theme = faith
+
+	left_portrait = {
+		character = root
+		animation = disgust
+	}
+
+	option = {
+		name = lotr_intro_events.7959.a
+		set_relation_grudge = character:nazgul5
+		add_opinion = {
+			target = character:nazgul5
+			modifier = hate_opinion
+			opinion = -200
+		}		
+	}
+}
 
 ### KHY Rise of Angmar ###
 

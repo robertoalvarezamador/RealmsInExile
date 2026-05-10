@@ -18,6 +18,7 @@
 	}
 	effect_group = { # Remove blockers - WAI
 		months = 3
+		# days = 5
 		trigger = { 
 			has_variable = title_to_colonise
 		}
@@ -25,6 +26,7 @@
 			effect = {
 				story_owner = { save_scope_as = original_title_holder }
 				create_character = {
+					name = "temp_holder"
 					employer = root.story_owner
 					culture = root.story_owner.culture
 					faith = root.story_owner.faith
@@ -74,6 +76,7 @@
 	
 	effect_group = { # Colonise a wastelands county + Upgrade holding
 		months = 6
+		# days = 5
 		triggered_effect = { #Colonise wastelands county - WAI
 			trigger = {
 				story_owner = {
@@ -174,6 +177,7 @@
 
 	effect_group = { #Settlement Buildings - WAI
 		years = 1
+		# days = 5
 		trigger = {
 			story_owner = {
 				any_owned_story = {
@@ -771,6 +775,7 @@
 						story_owner.faith = { save_scope_as = holder_faith }
 						create_character = {
 							age = { 20 30 }
+							name = "temp_holder"
 							location = root.story_owner.capital_province
 							gender_female_chance = holder_faith_dominant_gender_female_chance
 							culture = root.story_owner.culture

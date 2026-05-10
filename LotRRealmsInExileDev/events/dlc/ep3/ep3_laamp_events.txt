@@ -1146,7 +1146,10 @@ ep3_laamps.0030 = {
 			}
 		}
 		scope:old_liege ?= { trigger_event = ep3_laamps.0032 }
-		adventurer_prestige_reset_effect = yes
+		if = { # LotR - Glorfindel does not lose his prestige 
+			limit = { NOT = { has_trait = twotreeslight } }
+			adventurer_prestige_reset_effect = yes
+		}
 		hidden_effect = {
 			every_held_title = {
 				limit = {

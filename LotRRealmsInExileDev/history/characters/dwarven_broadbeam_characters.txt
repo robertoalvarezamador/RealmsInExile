@@ -7831,6 +7831,8 @@ lineofeldran43 = {
     religion = faith_khazad
     culture = broadbeams
 
+    dna = ain_of_mount_dolmed_ROA_dna
+
     father = lineofeldran41
     mother = lineofeldran42
 
@@ -12531,6 +12533,8 @@ lineofmazdul67 = {
     religion = faith_khazad
     culture = broadbeams
 
+    dna = far_of_tagakhgershad_ROA_dna
+
     father = lineofmazdul65
     mother = lineofmazdul66
 
@@ -16962,6 +16966,8 @@ linekharol51 = { #Angmar start date ruler
     religion = faith_broadbeams
     culture = broadbeams
 
+    dna = hanar_II_of_fahamgathol_ROA_dna
+
     father = linekharol49
     mother = linekharol50
 
@@ -17008,6 +17014,8 @@ linekharol52 = {
     dynasty = dynasty_kharol
     religion = faith_broadbeams
     culture = broadbeams
+
+    dna = rokur_of_fahamgathol_ROA_dna
 
     father = linekharol49
     mother = linekharol50
@@ -17807,6 +17815,8 @@ lineofnain21 = {
     religion = faith_broadbeams
     culture = broadbeams
 
+    dna = fain_III_of_akhtathol_ROA_dna
+
     father = lineofnain19
     mother = lineofnain20
 
@@ -18551,6 +18561,8 @@ lineofnain41 = {
     religion = faith_broadbeams
     culture = broadbeams
 
+    dna = nain_IX_of_akhtathol_dna
+
     father = lineofnain39
     mother = lineofnain40
 
@@ -18660,28 +18672,50 @@ lineofnain44 = {
     religion = faith_broadbeams
     culture = broadbeams
 
+    dna = grain_brother_of_nain_X_dna
+
     dynasty = dynasty_nain
     father = lineofnain41
     mother = lineofnain42
 
     sexuality = heterosexual
 
-    trait = gregarious
-    trait = lustful
-    trait = zealous
+    trait = just
+    trait = brave
+    trait = ambitious
+
+    trait = rough_terrain_expert
 
     diplomacy = 4
-    martial = 7
-    stewardship = 5
-    intrigue = 8
-    learning = 1
-    prowess = 10
+    martial = 8
+    stewardship = 7
+    intrigue = 4
+    learning = 4
+    prowess = 9
 
-    trait = education_intrigue_4
+    trait = education_martial_3
 
     6980.11.28 = {
         birth = yes
     }
+
+    7020.1.1 = {
+        effect = {
+            if = {
+				limit = {
+					has_dlc_feature = roads_to_power # If you don't have this, he's a courtier
+				}
+				start_tributary = {
+					contract_group = tributary_ranger
+					suzerain = character:lineofdwalin91 # Brokkur III
+				}
+			}
+            add_trait_xp = {
+                trait = rough_terrain_expert
+                value = 34
+            }
+        }
+	}
 
     7273.8.14 = {
         death = { death_reason = death_natural_causes }
@@ -18695,13 +18729,15 @@ lineofnain45 = {
     religion = faith_broadbeams
     culture = broadbeams
 
+    dna = fain_brother_of_nain_X_dna
+
     father = lineofnain41
     mother = lineofnain42
 
     sexuality = heterosexual
 
     trait = patient
-    trait = deceitful
+    trait = trusting
     trait = forgiving
 
     diplomacy = 5
@@ -18711,14 +18747,14 @@ lineofnain45 = {
     learning = 5
     prowess = 4
 
-    trait = education_martial_4
+    trait = education_stewardship_4
 
     6993.8.4 = {
         birth = yes
     }
 
-    7030.12.27 = {
-        employer = lineofnain43
+    7020.1.1 = {
+        employer = lineofnain44 # Sons of Nain LAAMP
     }
 
     7119.8.9 = {
@@ -18755,10 +18791,25 @@ lineofnain47 = {
     religion = faith_broadbeams
     culture = broadbeams
 
+    dna = dain_brother_of_nain_X_dna
+
     father = lineofnain41
     mother = lineofnain42
 
+    trait = content
+    trait = stubborn
+    trait = wrathful
+
     sexuality = heterosexual
+
+    diplomacy = 6
+    martial = 5
+    stewardship = 5
+    intrigue = 3
+    learning = 8
+    prowess = 6
+
+    trait = education_learning_2
 
     6995.8.3 = {
         birth = yes
@@ -19451,6 +19502,8 @@ lineofdourhand24 = {
     religion = faith_khazad
     culture = broadbeams
 
+    dna = brunin_III_of_kairshadig_ROA_dna
+
     father = lineofdourhand22
     mother = lineofdourhand23
 
@@ -19592,6 +19645,8 @@ lineofdourhand28 = {
     dynasty = dynasty_dourhand
     religion = faith_khazad
     culture = broadbeams
+
+    dna = rogvi_of_kairshadig_ROA_dna
 
     father = lineofdourhand22
     mother = lineofdourhand23

@@ -546,6 +546,12 @@ on_county_auto_granted_to_liege_culture = {
 					}
 				}
 			}
+			scope:recipient = { 
+				lotr_character_template_age_traits_effect = { #LOTR trait/lifespan fixes
+					MAX = middle_age
+					MIN = young_age
+				}
+			}
 		}
 	}
 }
@@ -688,6 +694,12 @@ on_county_auto_granted_to_local_culture = {
 			target = scope:actor.culture
 			value =	auto_grant_county_cultural_acceptance_impact
 			desc = cultural_acceptance_gain_auto_granted_county
+		}
+		scope:recipient = {
+			lotr_character_template_age_traits_effect = { #LOTR trait/lifespan fixes
+				MAX = middle_age
+				MIN = young_age
+			}
 		}
 	}
 }

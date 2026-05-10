@@ -2458,7 +2458,6 @@ create_artifact_palantir_orthanc_effect = {
 	}
 
 	scope:newly_created_artifact ?= {
-		equip_artifact_to_owner_replace = yes
 		set_variable = { name = historical_unique_artifact value = yes }
 		set_variable = palantir_orthanc
 		set_variable = palantir
@@ -11338,7 +11337,6 @@ create_artifact_shield_malador_effect = {
 	}
 
 	scope:newly_created_artifact ?= {
-		equip_artifact_to_owner_replace = yes
 		set_variable = { name = historical_unique_artifact value = yes }
 		set_variable = shield_malador
 		set_variable = relic 
@@ -12769,6 +12767,7 @@ create_artifact_amba_bow_effect = {
 		history = {
 			type = discovered
 			date = 6872.07.16
+			actor = character:lineofamba1 #Thathaayak
 			recipient = character:lineofamba1 #Thathaayak
 			location = province:7852 #Ambason
 		}
@@ -12835,6 +12834,7 @@ create_artifact_eriador_rune_stone_effect = {
 		history = {
 			type = discovered
 			date = 6765.04.10
+			actor = character:lineofamuudim16
 			recipient = character:lineofamuudim16
 			location = province:7443 #Tanith
 		}
@@ -16093,6 +16093,11 @@ create_artifact_galvorn_armour_effect = {
 		visuals = galvorn_armour
 		wealth = scope:wealth
 		quality = scope:quality
+		history = {
+			type = created
+			date = 400.1.1
+			recipient = character:lineoffingolfin4 #Eöl
+		}
 		modifier = galvorn_armour_modifier
 		template = galvorn_armour_template
 		save_scope_as = newly_created_artifact

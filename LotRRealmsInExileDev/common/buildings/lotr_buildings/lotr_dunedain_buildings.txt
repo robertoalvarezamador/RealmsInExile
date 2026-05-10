@@ -12,10 +12,7 @@ garrison_tower_01 = { # Dúnedain Garrison Tower
 		building_hill_forts_requirement_terrain = yes
 		building_requirement_castle_city_church = { LEVEL = 01 }
 		scope:holder = {
-			culture = {
-				has_innovation = innovation_burhs
-				has_innovation = innovation_numenorean_architecture_01
-			}
+			culture = { has_innovation = innovation_numenorean_architecture_01 }
 		}
 	}
 
@@ -78,10 +75,7 @@ garrison_tower_02 = { # Dúnedain Garrison Tower
 		building_hill_forts_requirement_terrain = yes
 		building_requirement_castle_city_church = { LEVEL = 02 }
 		scope:holder = {
-			culture = {
-				has_innovation = innovation_castle_baileys
-				has_innovation = innovation_numenorean_architecture_01
-			}
+			culture = { has_innovation = innovation_numenorean_architecture_01 }
 		}
 	}
 
@@ -144,10 +138,7 @@ garrison_tower_03 = { # Dúnedain Garrison Tower
 		building_hill_forts_requirement_terrain = yes
 		building_requirement_castle_city_church = { LEVEL = 03 }
 		scope:holder = {
-			culture = {
-				has_innovation = innovation_knighthood
-				has_innovation = innovation_numenorean_architecture_01
-			}
+			culture = { has_innovation = innovation_numenorean_architecture_02 }
 		}
 	}
 
@@ -212,10 +203,7 @@ garrison_tower_04 = { # Dúnedain Garrison Tower
 		building_hill_forts_requirement_terrain = yes
 		building_requirement_castle_city_church = { LEVEL = 04 }
 		scope:holder = {
-			culture = {
-				has_innovation = innovation_royal_armory
-				has_innovation = innovation_numenorean_architecture_01
-			}
+			culture = { has_innovation = innovation_numenorean_architecture_03 }
 		}
 	}
 
@@ -282,10 +270,7 @@ courier_stables_01 = { # Dúnedain Messenger Stables. Increases diplomacy stat.
 		building_cereal_fields_requirement_terrain = yes
 		building_requirement_castle_city_church = { LEVEL = 01 }
 		scope:holder = {
-			culture = {
-				has_innovation = innovation_burhs
-				has_innovation = innovation_numenorean_architecture_01
-			}
+			culture = { has_innovation = innovation_numenorean_architecture_01 }
 		}
 	}
 	can_construct_showing_failures_only = { building_requirement_tribal = no }
@@ -319,10 +304,7 @@ courier_stables_02 = {
 		building_cereal_fields_requirement_terrain = yes
 		building_requirement_castle_city_church = { LEVEL = 02 }
 		scope:holder = {
-			culture = {
-				has_innovation = innovation_castle_baileys
-				has_innovation = innovation_numenorean_architecture_01
-			}
+			culture = { has_innovation = innovation_numenorean_architecture_01 }
 		}
 	}
 	can_construct_showing_failures_only = { building_requirement_tribal = no }
@@ -356,10 +338,7 @@ courier_stables_03 = {
 		building_cereal_fields_requirement_terrain = yes
 		building_requirement_castle_city_church = { LEVEL = 03 }
 		scope:holder = {
-			culture = {
-				has_innovation = innovation_knighthood
-				has_innovation = innovation_numenorean_architecture_01
-			}
+			culture = { has_innovation = innovation_numenorean_architecture_02 }
 		}
 	}
 	can_construct_showing_failures_only = { building_requirement_tribal = no }
@@ -393,10 +372,7 @@ courier_stables_04 = {
 		building_cereal_fields_requirement_terrain = yes
 		building_requirement_castle_city_church = { LEVEL = 04 }
 		scope:holder = {
-			culture = {
-				has_innovation = innovation_royal_armory
-				has_innovation = innovation_numenorean_architecture_01
-			}
+			culture = { has_innovation = innovation_numenorean_architecture_03 }
 		}
 	}
 	can_construct_showing_failures_only = { building_requirement_tribal = no }
@@ -429,10 +405,7 @@ trebuchet_tower_01 = { # Dúnedain Trebuchet Tower. Anti seige. (Make this a req
 		building_hill_forts_requirement_terrain = yes
 		building_requirement_castle_city_church = { LEVEL = 03 }
 		scope:holder = {
-			culture = {
-				has_innovation = innovation_castle_baileys
-				has_innovation = innovation_numenorean_architecture_02
-			}
+			culture = { has_innovation = innovation_numenorean_architecture_01 }
 		}
 	}
 	can_construct_showing_failures_only = { building_requirement_tribal = no }
@@ -466,9 +439,7 @@ trebuchet_tower_02 = {
 		building_hill_forts_requirement_terrain = yes
 		building_requirement_castle_city_church = { LEVEL = 04 }
 		scope:holder = {
-			culture = {
-				has_innovation = innovation_numenorean_architecture_02
-			}
+			culture = { has_innovation = innovation_numenorean_architecture_01 }
 		}
 	}
 	can_construct_showing_failures_only = { building_requirement_tribal = no }
@@ -502,10 +473,7 @@ trebuchet_tower_03 = {
 		building_hill_forts_requirement_terrain = yes
 		building_requirement_castle_city_church = { LEVEL = 04 }
 		scope:holder = {
-			culture = {
-				has_innovation = innovation_numenorean_architecture_02
-				has_innovation = innovation_numenorean_architecture_03
-			}
+			culture = { has_innovation = innovation_numenorean_architecture_02 }
 		}
 	}
 	can_construct_showing_failures_only = { building_requirement_tribal = no }
@@ -542,10 +510,7 @@ trebuchet_tower_04 = {
 		building_hill_forts_requirement_terrain = yes
 		building_requirement_castle_city_church = { LEVEL = 04 }
 		scope:holder = {
-			culture = {
-				has_innovation = innovation_numenorean_architecture_02
-				has_innovation = innovation_numenorean_architecture_03
-			}
+			culture = { has_innovation = innovation_numenorean_architecture_03 }
 		}
 	}
 	can_construct_showing_failures_only = { building_requirement_tribal = no }
@@ -580,15 +545,16 @@ citadel_01 = { # Dúnedain Citadel. Super castle.
 	is_enabled = {
 	}
 	can_construct_potential = {
-		scope:holder = { NOT  = { lotr_orc_buildings = yes } }
-		building_citadel_requirement_terrain = yes
-		building_requirement_castle_city_church = { LEVEL = 04 }
-		scope:holder = {
-			culture = {
-				has_innovation = innovation_burhs
-				has_innovation = innovation_numenorean_architecture_02
-			}
-		}
+		always = no
+		# scope:holder = { NOT  = { lotr_orc_buildings = yes } }
+		# building_citadel_requirement_terrain = yes
+		# building_requirement_castle_city_church = { LEVEL = 04 }
+		# scope:holder = {
+		# 	culture = {
+		# 		has_innovation = innovation_burhs
+		# 		has_innovation = innovation_numenorean_architecture_02
+		# 	}
+		# }
 	}
 	can_construct_showing_failures_only = { building_requirement_tribal = no }
 	
@@ -648,15 +614,16 @@ citadel_02 = {
 	is_enabled = {
 	}
 	can_construct_potential = {
-		scope:holder = { NOT  = { lotr_orc_buildings = yes } }
-		building_citadel_requirement_terrain = yes
-		building_requirement_castle_city_church = { LEVEL = 04 }
-		scope:holder = {
-			culture = {
-				has_innovation = innovation_castle_baileys
-				has_innovation = innovation_numenorean_architecture_02
-			}
-		}
+		always = no
+		# scope:holder = { NOT  = { lotr_orc_buildings = yes } }
+		# building_citadel_requirement_terrain = yes
+		# building_requirement_castle_city_church = { LEVEL = 04 }
+		# scope:holder = {
+		# 	culture = {
+		# 		has_innovation = innovation_castle_baileys
+		# 		has_innovation = innovation_numenorean_architecture_02
+		# 	}
+		# }
 	}
 	can_construct_showing_failures_only = { building_requirement_tribal = no }
 	
@@ -716,15 +683,16 @@ citadel_03 = {
 	is_enabled = {
 	}
 	can_construct_potential = {
-		scope:holder = { NOT  = { lotr_orc_buildings = yes } }
-		building_citadel_requirement_terrain = yes
-		building_requirement_castle_city_church = { LEVEL = 04 }
-		scope:holder = {
-			culture = {
-				has_innovation = innovation_knighthood
-				has_innovation = innovation_numenorean_architecture_02
-			}
-		}
+		always = no
+		# scope:holder = { NOT  = { lotr_orc_buildings = yes } }
+		# building_citadel_requirement_terrain = yes
+		# building_requirement_castle_city_church = { LEVEL = 04 }
+		# scope:holder = {
+		# 	culture = {
+		# 		has_innovation = innovation_knighthood
+		# 		has_innovation = innovation_numenorean_architecture_02
+		# 	}
+		# }
 	}
 	can_construct_showing_failures_only = { building_requirement_tribal = no }
 	
@@ -787,15 +755,16 @@ citadel_04 = {
 	is_enabled = {
 	}
 	can_construct_potential = {
-		scope:holder = { NOT  = { lotr_orc_buildings = yes } }
-		building_citadel_requirement_terrain = yes
-		building_requirement_castle_city_church = { LEVEL = 04 }
-		scope:holder = {
-			culture = {
-				has_innovation = innovation_royal_armory
-				has_innovation = innovation_numenorean_architecture_02
-			}
-		}
+		always = no
+		# scope:holder = { NOT  = { lotr_orc_buildings = yes } }
+		# building_citadel_requirement_terrain = yes
+		# building_requirement_castle_city_church = { LEVEL = 04 }
+		# scope:holder = {
+		# 	culture = {
+		# 		has_innovation = innovation_royal_armory
+		# 		has_innovation = innovation_numenorean_architecture_02
+		# 	}
+		# }
 	}
 	can_construct_showing_failures_only = { building_requirement_tribal = no }
 	
@@ -858,15 +827,16 @@ citadel_05 = {
 	is_enabled = {
 	}
 	can_construct_potential = {
-		scope:holder = { NOT  = { lotr_orc_buildings = yes } }
-		building_citadel_requirement_terrain = yes
-		building_requirement_castle_city_church = { LEVEL = 04 }
-		scope:holder = {
-			culture = {
-				has_innovation = innovation_numenorean_architecture_02
-				has_innovation = innovation_numenorean_architecture_03
-			}
-		}
+		always = no
+		# scope:holder = { NOT  = { lotr_orc_buildings = yes } }
+		# building_citadel_requirement_terrain = yes
+		# building_requirement_castle_city_church = { LEVEL = 04 }
+		# scope:holder = {
+		# 	culture = {
+		# 		has_innovation = innovation_numenorean_architecture_02
+		# 		has_innovation = innovation_numenorean_architecture_03
+		# 	}
+		# }
 	}
 	can_construct_showing_failures_only = { building_requirement_tribal = no }
 	
@@ -929,15 +899,16 @@ citadel_06 = {
 	is_enabled = {
 	}
 	can_construct_potential = {
-		scope:holder = { NOT  = { lotr_orc_buildings = yes } }
-		building_citadel_requirement_terrain = yes
-		building_requirement_castle_city_church = { LEVEL = 04 }
-		scope:holder = {
-			culture = {
-				has_innovation = innovation_numenorean_architecture_02
-				has_innovation = innovation_numenorean_architecture_03
-			}
-		}
+		always = no
+		# scope:holder = { NOT  = { lotr_orc_buildings = yes } }
+		# building_citadel_requirement_terrain = yes
+		# building_requirement_castle_city_church = { LEVEL = 04 }
+		# scope:holder = {
+		# 	culture = {
+		# 		has_innovation = innovation_numenorean_architecture_02
+		# 		has_innovation = innovation_numenorean_architecture_03
+		# 	}
+		# }
 	}
 	can_construct_showing_failures_only = { building_requirement_tribal = no }
 	
@@ -1000,15 +971,16 @@ citadel_07 = {
 	is_enabled = {
 	}
 	can_construct_potential = {
-		scope:holder = { NOT  = { lotr_orc_buildings = yes } }
-		building_citadel_requirement_terrain = yes
-		building_requirement_castle_city_church = { LEVEL = 04 }
-		scope:holder = {
-			culture = {
-				has_innovation = innovation_numenorean_architecture_02
-				has_innovation = innovation_numenorean_architecture_03
-			}
-		}
+		always = no
+		# scope:holder = { NOT  = { lotr_orc_buildings = yes } }
+		# building_citadel_requirement_terrain = yes
+		# building_requirement_castle_city_church = { LEVEL = 04 }
+		# scope:holder = {
+		# 	culture = {
+		# 		has_innovation = innovation_numenorean_architecture_02
+		# 		has_innovation = innovation_numenorean_architecture_03
+		# 	}
+		# }
 	}
 	can_construct_showing_failures_only = { building_requirement_tribal = no }
 	
@@ -1076,15 +1048,16 @@ citadel_08 = {
 	is_enabled = {
 	}
 	can_construct_potential = {
-		scope:holder = { NOT  = { lotr_orc_buildings = yes } }
-		building_citadel_requirement_terrain = yes
-		building_requirement_castle_city_church = { LEVEL = 04 }
-		scope:holder = {
-			culture = {
-				has_innovation = innovation_numenorean_architecture_02
-				has_innovation = innovation_numenorean_architecture_03
-			}
-		}
+		always = no
+		# scope:holder = { NOT  = { lotr_orc_buildings = yes } }
+		# building_citadel_requirement_terrain = yes
+		# building_requirement_castle_city_church = { LEVEL = 04 }
+		# scope:holder = {
+		# 	culture = {
+		# 		has_innovation = innovation_numenorean_architecture_02
+		# 		has_innovation = innovation_numenorean_architecture_03
+		# 	}
+		# }
 	}
 	can_construct_showing_failures_only = { building_requirement_tribal = no }
 	

@@ -60,24 +60,24 @@ d_laamp_iron_garrison = { # Iron Garrison, reference to LOTRO
 	}
 }
 
-d_laamp_watchers_wardens = { # Watcher's Wardens
-	6882.9.6 = { # Khathza-zul adherent and protector of Khathza the Watcher's legacy
-		liege = 0
-		holder = lineofaugurtheoldtemp # replace with proper Augur the Old when new Firebeards Khathza-zul courtier family is in @AresOrion
-		government = landless_adventurer_government
-		succession_laws = { landless_adventurer_succession_law }
-		effect = {
-			if = {
-				limit = {
-					NOT = { has_dlc_feature = roads_to_power }
-				}
-				holder = { destroy_title = prev }
-			}
-			create_landless_adventurer_title_history_effect = yes
-			set_variable = { name = adventurer_creation_reason value = flag:historical }
-		}
-	}
-}
+# d_laamp_watchers_wardens = { # Watcher's Wardens # re-enable when new Firebeards Khathza-zul courtier family is in @AresOrion
+# 	6882.9.6 = { # Khathza-zul adherent and protector of Khathza the Watcher's legacy
+# 		liege = 0
+# 		holder = lineofaugurtheoldtemp # replace with proper Augur the Old when new Firebeards Khathza-zul courtier family is in @AresOrion
+# 		government = landless_adventurer_government
+# 		succession_laws = { landless_adventurer_succession_law }
+# 		effect = {
+# 			if = {
+# 				limit = {
+# 					NOT = { has_dlc_feature = roads_to_power }
+# 				}
+# 				holder = { destroy_title = prev }
+# 			}
+# 			create_landless_adventurer_title_history_effect = yes
+# 			set_variable = { name = adventurer_creation_reason value = flag:historical }
+# 		}
+# 	}
+# }
 
 d_laamp_sons_of_nain = { # Sons of Nain
 	7020.1.1 = { # Defenders of the Blue Mountains
@@ -98,8 +98,8 @@ d_laamp_sons_of_nain = { # Sons of Nain
 	}
 }
 
-d_laamp_axes_of_nargubraz = { # Iron Garrison, reference to LOTRO
-	6473.5.29 = { # Axes of Nargubraz initial band formation
+d_laamp_exiles_of_nargubraz = { # Exiles of Nargubraz founded by Rôn the Exile
+	6473.5.29 = { # Exiles of Nargubraz initial band formation
 		liege = 0
 		holder = lineofbarukodlig1 # Ron the Exile
 		government = landless_adventurer_government

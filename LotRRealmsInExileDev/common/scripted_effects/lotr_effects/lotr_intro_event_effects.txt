@@ -495,16 +495,6 @@ fire_intro_events_1349 = {
 		lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
 	}
 
-	## BLUE MOUNTAINS ##
-
-	character:lineofdourhand17 = { #Skorgrím Dourhand
-		trigger_event = {
-			id = lotr_intro_events.2011
-			days = 1
-		}
-		lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = story_content }
-	}
-
 	## GONDOR ##
 	character:lineofanarion24 = { # Romendacil II of Gondor 
 		trigger_event = {
@@ -647,6 +637,13 @@ fire_intro_events_1349 = {
 		}
 		# lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event } #Already bookmarked character
 	}
+	character:lineofkaruchhakar21 = { #Chamrada Karuchhakar, Lord of Tul Harar, Rise of Angmar
+		trigger_event = {
+			id = lotr_intro_events.7959
+			days = 1
+		}
+		lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
+	}	
 	## YELLOW MOUNTAINS ##
 	character:lineofulkhash6 = {
 		if = {
@@ -689,6 +686,7 @@ fire_intro_events_1349 = {
 			}
 		}		
 		lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = story_content }	
+		#set_dynasty = dynasty_azulzirioni
 		add_trait = blood_of_numenor_5				
 	}
 	character:lineofziranihin3 = {
@@ -717,6 +715,31 @@ fire_intro_events_1349 = {
 			}
 			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
 		}
+	}
+
+	## Dwarves ##
+	character:lineofdourhand17 = { #Skorgrím Dourhand
+		trigger_event = {
+			id = lotr_intro_events.2011
+			days = 1
+		}
+		lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = story_content }
+	}
+
+	character:lineofdurin64 = { #Glóni of Durin's Folk
+		trigger_event = {
+			id = lotr_intro_events.2014
+			days = 1
+		}
+		lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
+	}
+
+	character:lineofdurin641 = { #Lóni 'the Turncoat'
+		trigger_event = {
+			id = lotr_intro_events.2015
+			days = 1
+		}
+		lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
 	}
 }
 
@@ -1220,6 +1243,25 @@ fire_intro_events_2754 = {
 				id = lotr_intro_events.7806
 				days = 1
 			}
+			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
+		}
+	}
+
+	#############################
+	### Dwarven Introductions ###
+	#############################
+
+	character:lineofbarukodlig4 = { # Rârn of the Exiles of Nargubraz
+		if = {
+			limit = {
+				game_start_date = 6787.1.1
+				is_alive = yes
+			}
+			trigger_event = {
+				id = lotr_intro_events.2016
+				days = 1
+			}
+			create_maa_regiment = { type = blacklock_mercenaries check_can_recruit = no size = 3 }
 			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
 		}
 	}
@@ -1906,7 +1948,7 @@ fire_intro_events_3000 = {
 				id = lotr_intro_events.6012
 				days = 1
 			}
-			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = story_content }
+			# lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = story_content } #Already bookmarked character
 		}
 	}
 
@@ -2501,7 +2543,59 @@ fire_intro_events_3000 = {
 		}
 	}
 
+	character:lineofwaldan6 = { # Waldandings
+		if = {
+			limit = {
+				is_alive = yes
+				is_landed = yes
+			}
+			trigger_event = {
+				id = lotr_intro_events.6605
+				days = 1
+			}
+			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
+		}
+	}
 	character:lineofwaldan8 = { # Waldandings
+		if = {
+			limit = {
+				is_alive = yes
+				is_landed = yes
+			}
+			trigger_event = {
+				id = lotr_intro_events.6605
+				days = 1
+			}
+			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
+		}
+	}
+	character:lineofwaldan9 = { # Waldandings
+		if = {
+			limit = {
+				is_alive = yes
+				is_landed = yes
+			}
+			trigger_event = {
+				id = lotr_intro_events.6605
+				days = 1
+			}
+			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
+		}
+	}
+	character:lineofwaldan10 = { # Waldandings
+		if = {
+			limit = {
+				is_alive = yes
+				is_landed = yes
+			}
+			trigger_event = {
+				id = lotr_intro_events.6605
+				days = 1
+			}
+			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
+		}
+	}
+	character:lineofwaldan11 = { # Waldandings
 		if = {
 			limit = {
 				is_alive = yes
@@ -2691,7 +2785,7 @@ fire_intro_events_3000 = {
 		}
 	}
 
-	character:lineofbukumagen1 = { # The invading force of meg marching on pel (the special military operation)
+	character:lineofbukumagen1 = { # The invading force of Mag marching on Pel (the special military operation)
 		if = {
 			limit = {
 				is_alive = yes
@@ -2716,8 +2810,9 @@ fire_intro_events_3000 = {
 			}
 			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = story_content }	
 			set_age = 24
+			set_house = character:lineofazulzirioninew20.house
 			set_father = character:lineofazulzirioninew20
-			set_mother = character:lineofazulzirioninew21
+			set_mother = character:lineofazulzirioninew23
 			add_trait = blood_of_numenor_1
 		}				
 	}
@@ -2736,7 +2831,7 @@ fire_intro_events_3000 = {
 				id = lotr_intro_events.7514
 				days = 1
 			}
-			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = story_content }
+			# lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = story_content } # Already bookmarked character
 		}
 	}
 
@@ -2750,7 +2845,7 @@ fire_intro_events_3000 = {
 				id = lotr_intro_events.7600
 				days = 1
 			}
-			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = story_content }
+			# lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = story_content } # Already bookmarked character
 		}
 	}
 	
@@ -2778,7 +2873,7 @@ fire_intro_events_3000 = {
 				id = lotr_intro_events.7602
 				days = 1
 			}
-			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
+			# lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = story_content } # Already bookmarked character
 		}
 	}
 
@@ -2793,7 +2888,7 @@ fire_intro_events_3000 = {
 				id = lotr_intro_events.7604
 				days = 1
 			}			
-			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
+			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = story_content }
 		}
 	}	
 
@@ -2962,7 +3057,7 @@ fire_intro_events_3000 = {
 				id = lotr_intro_events.0012
 				days = 1
 			}
-			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = story_content }
+			#lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = story_content } #Already bookmarked character
 			every_maa_regiment = { destroy_maa_regiment = yes }
 			create_maa_regiment = { type = kinnlai_skirmishers check_can_recruit = no size = 10 }
 			create_maa_regiment = { type = annammon_kin check_can_recruit = no size = 3 }
@@ -3043,6 +3138,32 @@ fire_intro_events_3000 = {
 				days = 1
 			}
 			# lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event } #Already bookmarked character
+		}
+	}
+
+	character:lineofdurin107 = { # Náin the Slakeless of Azanulinbar-dûm
+		if = {
+			limit = {
+				is_alive = yes
+				is_landed = yes
+			}
+			trigger_event = {
+				id = lotr_intro_events.2020
+				days = 1
+			}
+			set_relation_grudge = character:lineofazog6
+			set_relation_grudge = character:lineofazog9
+			add_opinion = {
+				target = character:lineofazog6
+				modifier = hate_opinion
+				opinion = -200
+			}	
+			add_opinion = {
+				target = character:lineofazog9
+				modifier = hate_opinion
+				opinion = -200
+			}	
+			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event } 
 		}
 	}
 
@@ -3157,7 +3278,7 @@ fire_intro_events_3000 = {
 				id = lotr_intro_events.2012
 				days = 1
 			}
-			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = story_content }
+			#lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = story_content } #Already bookmarked character
 		}
 	}
 
@@ -3169,6 +3290,45 @@ fire_intro_events_3000 = {
 			}
 			trigger_event = {
 				id = lotr_intro_events.2013
+				days = 1
+			}
+			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
+		}
+	}
+
+	character:lineofbifur2 = { # Bósi of the Iron Garrison
+		if = {
+			limit = {
+				is_alive = yes
+			}
+			trigger_event = {
+				id = lotr_intro_events.2017
+				days = 1
+			}
+			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
+		}
+	}
+
+	character:lineofnarbilbo = { # Nar of the Dwarf-road Pedlars
+		if = {
+			limit = {
+				is_alive = yes
+			}
+			trigger_event = {
+				id = lotr_intro_events.2018
+				days = 1
+			}
+			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
+		}
+	}
+
+	character:lineofnain44 = { # Gráin of the Sons of Náin
+		if = {
+			limit = {
+				is_alive = yes
+			}
+			trigger_event = {
+				id = lotr_intro_events.2019
 				days = 1
 			}
 			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
@@ -3724,7 +3884,7 @@ fire_intro_events_3000 = {
 				id = lotr_intro_events.7957
 				days = 1
 			}
-			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
+			# lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = story_content } # Already bookmarked character
 		}		
 	}
 	character:lineofkoronandeinitial = {

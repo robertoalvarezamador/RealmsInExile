@@ -16,8 +16,10 @@
  sail_to_valinor_tt: "Vous vous embarquez pour un voyage vers l'ouest, vers Valinor.\n\nVous serez déposé à l'arrivée et votre personnage précédent deviendra injouable"
  trait_sailed_west: "A Navigué vers l'Ouest"
  trait_sailed_west_desc: "Ce personnage a emprunté la Voie Droite cachée, quittant les Sphères d'[ardaconcept|E] pour rejoindre son peuple dans les [undyinglands|E]."
- trait_sailed_west_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] a emprunté la Voie Droite cachée, quittant les Sphères d'Arda pour rejoindre son peuple dans les Terres Immortelles."
- 
+ trait_sailed_west_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] a emprunté la Voie Droite cachée, quittant les Sphères d'Arda pour rejoindre son peuple dans les Terres Immortelles. [ROOT.Char.GetSheHe|U] s’en alla en [Select_CFixedPoint(And(GreaterThan_CFixedPoint(ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, EmptyScope.ScriptValue('era_4_year')),EqualTo_CFixedPoint('(CFixedPoint)1', EmptyScope.ScriptValue('fourth_age_sauron_defeated'))), Subtract_CFixedPoint( ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, EmptyScope.ScriptValue('era_4_year') ),Select_CFixedPoint( GreaterThan_CFixedPoint( ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)4033'), Subtract_CFixedPoint( ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)4033' ) , Select_CFixedPoint( GreaterThan_CFixedPoint( ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)592'), Subtract_CFixedPoint( ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)592' ) , Select_CFixedPoint( GreaterThan_CFixedPoint( ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)2'), Subtract_CFixedPoint( ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)2' ) , Max_CFixedPoint( Select_CFixedPoint( GreaterThan_CFixedPoint( ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)1'), Subtract_CFixedPoint( ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)1' ) , ROOT.Char.MakeScope.Var('sailed_west_date').GetValue ) , '(CFixedPoint)1' ) ) ) ) )] [Localize( Select_CString(And(GreaterThan_CFixedPoint(ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, EmptyScope.ScriptValue('era_4_year')),EqualTo_CFixedPoint('(CFixedPoint)1', EmptyScope.ScriptValue('fourth_age_sauron_defeated'))), 'lotr_fourth_age',Select_CString( GreaterThan_CFixedPoint( ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)4033'), 'lotr_third_age', Select_CString( GreaterThan_CFixedPoint( ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)592'), 'lotr_second_age', Select_CString( GreaterThan_CFixedPoint( ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)2' ), 'lotr_first_age', Select_CString( GreaterThan_CFixedPoint( ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)1' ), 'lotr_year_of_the_trees', 'Y.L.' ) ) ) ) ) )]"
+ trait_sailed_west_character_mortal_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] a emprunté la Voie Droite, cachée aux regards mortels, quittant les cercles d’Arda pour rejoindre son peuple dans les Terres Immortelles. [ROOT.Char.GetSheHe|U] s’en alla en [Select_CFixedPoint(And(GreaterThan_CFixedPoint(ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, EmptyScope.ScriptValue('era_4_year')),EqualTo_CFixedPoint('(CFixedPoint)1', EmptyScope.ScriptValue('fourth_age_sauron_defeated'))), Subtract_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, EmptyScope.ScriptValue('era_4_year') ),Select_CFixedPoint( GreaterThan_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)4033'), Subtract_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)4033' ) , Select_CFixedPoint( GreaterThan_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)592'), Subtract_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)592' ) , Select_CFixedPoint( GreaterThan_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)2'), Subtract_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)2' ) , Max_CFixedPoint( Select_CFixedPoint( GreaterThan_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)1'), Subtract_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)1' ) , ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue ) , '(CFixedPoint)1' ) ) ) ) )] [Localize( Select_CString(And(GreaterThan_CFixedPoint(ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, EmptyScope.ScriptValue('era_4_year')),EqualTo_CFixedPoint('(CFixedPoint)1', EmptyScope.ScriptValue('fourth_age_sauron_defeated'))), 'lotr_fourth_age',Select_CString( GreaterThan_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)4033'), 'lotr_third_age', Select_CString( GreaterThan_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)592'), 'lotr_second_age', Select_CString( GreaterThan_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)2' ), 'lotr_first_age', Select_CString( GreaterThan_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)1' ), 'lotr_year_of_the_trees', 'Y.L.' ) ) ) ) ) )]."
+ trait_sailed_west_character_historical_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] emprunta la Voie Droite, dissimulée aux regards du monde, quittant les cercles d’Arda pour gagner les Terres Immortelles et rejoindre son peuple. [ROOT.Char.GetSheHe|U] s’en alla en [ROOT.Char.Custom('sailed_west_date_dead')]."
+
  decision_wander_the_forests: "Errer dans les forêts"
  decision_wander_the_forests_tooltip: "Parcourir les bois ancestraux de votre domaine"
  decision_wander_the_forests_desc: "La plupart des [elves|E] de la [middleearth|E] entretiennent un lien profond et millénaire avec les forêts. Souvent établissent-ils leur demeure à l'orée ou au cœur même des sylves du vaste monde.\nMême pour un souverain, il n'est point inhabituel d'abandonner sa résidence pour aller passer quelque temps sous les ramures des forêts environnantes, renouant ainsi avec l'essence même de leur nature."
@@ -121,7 +123,7 @@
  decision_noldor_anduin_tooltip: "Établir la suprématie Noldorine sur le Val d'Anduin"
  no_independent_rulers_in_lorien: "Il n'existe aucun [independent_rulers|El] dans [GetGeographicalRegion('middleearth_west_rhovanion_lothlorien').GetName]"
  no_evil_rulers_in_misty_mountains_tt: "Il n'y a aucun souverain avec une [faith|El] Maléfique dans [GetGeographicalRegion('middleearth_mountains_misty').GetName]"
- no_evil_rulers_in_anduin_tt: "Il n'y a aucun souverain avec une [faith|El] Maléfique dans [GetGeographicalRegion('middleearth_west_rhovanion_anduin').GetName]"
+ no_evil_rulers_in_anduin_tt: "Il n'y a aucun souverain avec une [faith|El] Maléfique dans le [GetGeographicalRegion('middleearth_west_rhovanion_anduin').GetName]"
 
  decision_restore_suza_sumar_elven: "Restaurer le royaume elfique de Sûmarieth"
  decision_restore_suza_sumar_elven_desc: "Jadis, les Cuind [avari|E] s'établirent dans les terres de Sûza-Sûmar, y résidant un temps et enseignant aux peuples Honnin maintes connaissances sur les voies du monde, avant de partir lorsque le soleil dessécha les terres environnantes, ne devenant plus que légende dans la région. Aujourd'hui, après des milliers d'années d'absence, les [elves|E] reviennent enfin vers les jungles méridionales."
@@ -980,12 +982,18 @@
  decision_new_capital.tt.new_capital_korlea: "[GetTitleByKey('c_korlea').GetNameNoTier]" 
  new_capital_korlea_tooltip: "La Grande Cité de Korlea est l'un des plus anciens ports [numenorean|E]. Les Korléens ont toujours été traditionalistes, cherchant à maintenir l'héritage de [numenor|E] après la [downfall|E]."
  
+ decision_new_capital.tt.new_capital_khorsaj: "[GetTitleByKey('c_khorsaj').GetNameNoTier]"
+ new_capital_khorsaj_tooltip: "Khorsâj est une grande forteresse des [adunai|E] du sud et la capitale traditionnelle de l'Hôte des Tempêtes. Elle se situe au centre de la [bayoftulwang|E] et a servi de bastion contre les autochtones indisciplinés pendant de nombreux siècles."
+
  decision_new_capital.tt.new_capital_tariketh_an_kharat: "[GetTitleByKey('c_tariketh_an_kharat').GetNameNoTier]" 
  new_capital_tariketh_an_kharat_tooltip: "Târikêth an-Kharat est le centre traditionnel d'[anbalkumagan|E] et en son centre se dresse Marath Kharadûnê. La grande tour s'élève au-dessus de la cité et pourrait servir de capitale imposante si elle était convenablement rénovée."
  
- decision_new_capital.tt.new_capital_khorsaj: "[GetTitleByKey('c_khorsaj').GetNameNoTier]"
- new_capital_khorsaj_tooltip: "Khorsâj est une grande forteresse des [adunai|E] du sud et la capitale traditionnelle de l'Hôte des Tempêtes. Elle se situe au centre de la [bayoftulwang|E] et a servi de bastion contre les autochtones indisciplinés pendant de nombreux siècles."
- 
+ decision_new_capital.tt.new_capital_mispir: "[GetTitleByKey('c_mispir').GetNameNoTier]"
+ new_capital_mispir_tooltip: "Mispír, le siège du [balan_lai|E] et le centre de la diplomatie et de la culture kharadûnaïque au [thanihazad|E]. C'est la cité que la plupart désigneraient comme la capitale du [thanihazad|E]."
+
+ decision_new_capital.tt.new_capital_uruloni: "[GetTitleByKey('c_uruloni').GetNameNoTier]"
+ new_capital_uruloni_tooltip: "Ûrulôni est une cité ancienne et puissante du [thanihazad|E]. Dominant le faubourg inférieur d'Ûrulômik, Ûrulôni est véritablement une cité [Concept( 'numenorean', 'númenóréenne' )|E] d'autrefois, imitant l'architecture d'Ondostar."
+
  decision_new_capital.tt.new_capital_tol_uialgaer: "[GetTitleByKey('c_tol_uialgaer').GetNameNoTier]" 
  new_capital_tol_uialgaer_tooltip: "L'archipel d'Anagzâyan a été complètement englouti par la grande cité d'Arminalêthôr. La prospérité de la forteresse [Concept('black_numenoreans','númenóréenne noire')|E] construite par les Ar-Adûnâim est alimentée par des milliers d'esclaves et elle ne peut être que la seule capitale digne de l'[anadune|E] reconstruit."
  
@@ -1648,7 +1656,7 @@
  decision_bellakar_umbar_invasion_desc: "[GetTitleByKey('k_umbar').GetNameNoTier], depuis longtemps fléau de tous sur les rivages de [belegaer_sea|e], est le plus grand obstacle qui se dresse sur la route de la reprise du contact avec [gondor|e]. Tant qu'il subsistera, toute tentative de restaurer nos liens ancestraux avec le Nord est vouée à l'échec.\n\nUne fois la longue route terrestre depuis [GetTitleByKey('k_mardruak').GetNameNoTier] sécurisée, j'engagerai l'invasion du sombre royaume de [GetTitleByKey('k_umbar').GetNameNoTier]. Bientôt, je l'espère, le monde sera débarrassé de l'éternelle menace corsaire, et la voie du Nord sera ouverte."
  decision_bellakar_umbar_invasion_confirm: "Je raserai cet infâme repaire !"
  umbar_must_not_be_good: "Le [ruler|e] de #V [GetTitleByKey('k_umbar').GetNameNoTier]#! ne doit #italic pas#! suivre une [faith|el] d'alignement bon"
- you_or_tributary_must_control_greater_mardruak: "#V Vous#! ou vos #V tributaires#! [Concept('completely_control','contrôlez complètement'|e] #V [GetGeographicalRegion('special_region_greater_mardruak').GetName]#!"
+ you_or_tributary_must_control_greater_mardruak: "#V Vous#! ou vos #V tributaires#! [Concept('completely_control','contrôlez complètement')|e] #V [GetGeographicalRegion('special_region_greater_mardruak').GetName]#!"
  bellakar_kingdom_cb: "Invasion"
 
  decision_bellakar_gondorian_ties: "Restaurer les liens avec Gondor"
@@ -2172,7 +2180,7 @@
  you_border_mordor: "Votre domaine est limitrophe [de_jure|El] du [GetTitleByKey('e_mordor').GetNameNoTier]"
  destroy_mordor_bellakar_gondor_alliance: "Vous avez formé une [alliance|el] avec le dirigeant du [gondor|e]"
  destroy_mordor_bellakar_stormhost_gone: "[GetTitleByKey('e_thon_an_kharlokh').GetName] a été détruit"
- destroy_mordor_bellakar_harnen_requierment: "Vous [Concept('completely_control','contrôlez complètement'|e] la [region|el] de [GetGeographicalRegion('custom_harnendor').GetName]"
+ destroy_mordor_bellakar_harnen_requierment: "Vous ou le dirigeant du [gondor|E] [Concept('completely_control','contrôlez complètement')|e] la [region|el] de [GetGeographicalRegion('custom_harnendor').GetName]"
 
  decision_invade_gondor: "Envahir le Gondor"
  decision_invade_gondor_tooltip: "Lancer une invasion qui, si elle réussit, détruira le Royaume du Sud une fois pour toutes"
@@ -2188,7 +2196,7 @@
 
  tooltip_rk_nie_not_formed: "[GetTitleByKey('h_reunited_kingdom').GetName] n'a pas été établi et [GetTitleByKey('h_numenor_in_exile').GetNameNoTier] n'existe pas"
  tooltip_gondor_has_fallen: "[gondor|E] n'existe pas"
- you_or_subject_hold_minas_tirith: "Vous ou vos [subject|El] détenez [GetTitleByKey('c_minas_tirith');GetName]"
+ you_or_subject_hold_minas_tirith: "Vous ou vos [subject|El] détenez [GetTitleByKey('c_minas_tirith').GetName]"
 
  decision_dark_lord_hegemony_saruman: "Le Troisième Seigneur Sombre"
  decision_dark_lord_hegemony_saruman_desc: "Maintenant que j'ai trahi [sauroncharacter|E], il ne peut y avoir qu'un seul dessein : le renverser de son trône de Seigneur Sombre et lui succéder en tant que maître de la [middleearth|E]."
@@ -2786,7 +2794,7 @@
  decision_kultamieli_raid_taurau_negative: "#N Ils pourraient toutefois échouer, vous coûtant de précieuses ressources.#!"
 
  decision_integrate_gundalok: "Pacifier le défilé de Gundabad"
- decision_integrate_gundalok_desc: "Trop longtemps les [orcs|E] de [gundabad|E] sont descendus des [mistymountains|E] pour [Concept('raid','piller'|E] et ravager le [anduinvale|E]. Cela suffit. Marchons jusqu'aux portes mêmes de Gundabad et purgeons de tout orque le défilé qui mène en [eriador|E] ! Et lorsque ce sera fait, que des fortifications y soient établies afin que cette racaille ne puisse jamais y revenir."
+ decision_integrate_gundalok_desc: "Trop longtemps les [orcs|E] de [gundabad|E] sont descendus des [mistymountains|E] pour [Concept('raid','piller')|E] et ravager le [anduinvale|E]. Cela suffit. Marchons jusqu'aux portes mêmes de Gundabad et purgeons de tout orque le défilé qui mène en [eriador|E] ! Et lorsque ce sera fait, que des fortifications y soient établies afin que cette racaille ne puisse jamais y revenir."
  decision_integrate_gundalok_tooltip: "S'emparer du défilé de Gundalok"
  decision_integrate_gundalok_confirm: "Le Val connaîtra enfin la paix."
  gundabad_kingdom_doesn t_exist_or_is_dwarven: "Il n'existe aucun [kingdom|El] [orcish|El] à [gundabad|E]"
@@ -4803,3 +4811,5 @@
  decision_zantaka_civil_war_desc: "À travers [GetTitleByKey('k_lyneria').GetNameNoTier], j'ai rassemblé dans l'ombre de grandes forces dont la loyauté envers ma cause est incontestable. En secret, elles se sont entraînées et ont organisé leurs rangs, se préparant pour le jour où je déclarerais ouvertement ma guerre contre l'ordre pourri de la Ligue. \n\nMes réformes ont rendu mes terres plus riches et plus grandes que toutes autres et m'ont portée vers des sommets jamais atteints par aucun souverain au-delà des trois grandes cités. La Ligue demeure forte, cependant, et la guerre à venir sera assurément âprement disputée."
  decision_zantaka_civil_war_confirm: "Voici venir mon épreuve finale."
  decision_zantaka_civil_war_effect_tt: "#P En déclenchant votre guerre pour unifier [GetTitleByKey('k_lyneria').GetNameNoTier] sous votre règne, vous recevrez une armée de #italic #bold 6 000 hommes.#!#! #N La guerre sera menée contre la puissance combinée de toute la Ligue Lynérienne. Assurez-vous d'être prête avant de tenter ce coup de dés, il n'y aura pas de seconde chance.#!"
+
+

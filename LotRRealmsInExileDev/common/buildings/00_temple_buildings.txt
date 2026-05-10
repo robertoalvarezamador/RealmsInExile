@@ -481,7 +481,7 @@ temple_01 = {
 			name = "mpo_mongol_temple_01_entity"
 			illustration = @illustration_tengri
 			soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Temples/pagan_temple" soundparameter = { "Tier" = 0 } } 
-			graphical_faiths = { "tengrism_gfx" "pagan_gfx"} #+1
+			graphical_faiths = { "tengrism_gfx" } #+1 #LOTR
 			graphical_cultures = { steppe_building_gfx } #+2
 			graphical_regions = { graphical_western graphical_mena graphical_india graphical_mediterranean graphical_steppe graphical_east_asia graphical_siberia } #+4
 		}
@@ -518,6 +518,18 @@ temple_01 = {
 			}
 			graphical_regions = { graphical_western graphical_mena graphical_india graphical_mediterranean graphical_steppe graphical_east_asia graphical_siberia } #+4
 		}
+		
+		#Moved so it overwrites below pagan_gfx
+		### Orcs ###
+			asset = {
+				type = pdxmesh
+				name = building_orc_shrine_01_mesh
+				illustration = @illustration_northern_pagan
+				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Temples/pagan_temple" soundparameter = { "Tier" = 0 } }
+				graphical_faiths = { zoroastrian_gfx pagan_gfx dharmic_gfx orthodox_gfx catholic_gfx islamic_gfx }
+				graphical_cultures = { orc_building_gfx }
+				graphical_regions = { graphical_western graphical_steppe graphical_underground graphical_siberia }
+			}
 
 		### Non-European pagan
 		asset = {
@@ -745,8 +757,8 @@ temple_01 = {
 				illustration = @illustration_numenorean
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Temples/pagan_temple" soundparameter = { "Tier" = 0 } }
 				graphical_faiths = { catholic_gfx }
-				graphical_cultures = { numenorean_building_gfx kharadunaic_building_gfx }
-				graphical_regions = { graphical_western }
+				graphical_cultures = { numenorean_building_gfx kharadunaic_building_gfx elven_building_gfx }
+				graphical_regions = { graphical_western graphical_siberia graphical_underground }
 			}
 		### Umbarian ###
 			asset = {
@@ -769,17 +781,6 @@ temple_01 = {
 				graphical_regions = { graphical_thani_hazad }
 			}
 
-		### Orcs ###
-			asset = {
-				type = pdxmesh
-				name = building_orc_shrine_01_mesh
-				illustration = @illustration_northern_pagan
-				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Temples/pagan_temple" soundparameter = { "Tier" = 0 } }
-				graphical_faiths = { zoroastrian_gfx pagan_gfx dharmic_gfx orthodox_gfx catholic_gfx islamic_gfx }
-				graphical_cultures = { orc_building_gfx }
-				graphical_regions = { graphical_western graphical_steppe graphical_underground }
-			}
-
 		### Rohirrim ###
 			asset = {
 				type = pdxmesh
@@ -799,6 +800,17 @@ temple_01 = {
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Temples/pagan_temple" soundparameter = { "Tier" = 0 } }
 				graphical_faiths = { pagan_gfx }
 				graphical_cultures = { baradhrim_building_gfx }
+				graphical_regions = { graphical_siberia }
+			}
+			
+			#Siberian Fallback
+			asset = {
+				type = pdxmesh
+				name = slavic_temple_01_svarog_mesh
+				illustration = @illustration_lossoth
+				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Temples/pagan_temple" soundparameter = { "Tier" = 0 } }
+				graphical_faiths = { pagan_gfx }
+				graphical_cultures = { mena_building_gfx indian_building_gfx mediterranean_building_gfx western_building_gfx steppe_building_gfx iranian_building_gfx norse_building_gfx }
 				graphical_regions = { graphical_siberia }
 			}
 
@@ -1683,7 +1695,7 @@ temple_02 = {
 			name = "mpo_mongol_temple_01_entity"
 			illustration = @illustration_tengri
 			soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Temples/pagan_temple" soundparameter = { "Tier" = 0 } } 
-			graphical_faiths = { "tengrism_gfx" "pagan_gfx"} #+1
+			graphical_faiths = { "tengrism_gfx" } #+1 #LOTR
 			graphical_cultures = { steppe_building_gfx } #+2
 			graphical_regions = { graphical_western graphical_mena graphical_india graphical_mediterranean graphical_steppe graphical_east_asia graphical_siberia } #+4
 		}
@@ -1716,6 +1728,18 @@ temple_02 = {
 			}
 			graphical_regions = { graphical_western graphical_mena graphical_india graphical_mediterranean graphical_steppe graphical_east_asia } #+4
 		}
+		
+		#Moved so it overwrites below pagan_gfx
+		### Orcs ###
+			asset = {
+				type = pdxmesh
+				name = building_orc_shrine_01_mesh
+				illustration = @illustration_northern_pagan
+				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Temples/pagan_temple" soundparameter = { "Tier" = 0 } }
+				graphical_faiths = { zoroastrian_gfx pagan_gfx dharmic_gfx orthodox_gfx catholic_gfx islamic_gfx }
+				graphical_cultures = { orc_building_gfx }
+				graphical_regions = { graphical_western graphical_steppe graphical_underground graphical_siberia }
+			}
 
 		### Non-European pagan
 		asset = {
@@ -1936,8 +1960,8 @@ temple_02 = {
 				illustration = @illustration_numenorean
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Temples/pagan_temple" soundparameter = { "Tier" = 0 } }
 				graphical_faiths = { catholic_gfx }
-				graphical_cultures = { numenorean_building_gfx kharadunaic_building_gfx }
-				graphical_regions = { graphical_western  }
+				graphical_cultures = { numenorean_building_gfx kharadunaic_building_gfx elven_building_gfx }
+				graphical_regions = { graphical_western graphical_siberia graphical_underground }
 			}
 		### Umbarian ###
 			asset = {
@@ -1958,17 +1982,6 @@ temple_02 = {
 				graphical_faiths = { catholic_gfx }
 				graphical_cultures = { numenorean_building_gfx kharadunaic_building_gfx }
 				graphical_regions = { graphical_thani_hazad }
-			}
-
-		### Orcs ###
-			asset = {
-				type = pdxmesh
-				name = building_orc_shrine_01_mesh
-				illustration = @illustration_northern_pagan
-				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Temples/pagan_temple" soundparameter = { "Tier" = 0 } }
-				graphical_faiths = { zoroastrian_gfx pagan_gfx dharmic_gfx orthodox_gfx catholic_gfx islamic_gfx }
-				graphical_cultures = { orc_building_gfx }
-				graphical_regions = { graphical_western graphical_steppe graphical_underground }
 			}
 
 		### Rohirrim ###
@@ -1992,6 +2005,17 @@ temple_02 = {
 				graphical_cultures = { baradhrim_building_gfx }
 				graphical_regions = { graphical_siberia }
 			}	
+			
+			#Siberian Fallback
+			asset = {
+				type = pdxmesh
+				name = slavic_temple_01_svarog_mesh
+				illustration = @illustration_lossoth
+				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Temples/pagan_temple" soundparameter = { "Tier" = 0 } }
+				graphical_faiths = { pagan_gfx }
+				graphical_cultures = { mena_building_gfx indian_building_gfx mediterranean_building_gfx western_building_gfx steppe_building_gfx iranian_building_gfx norse_building_gfx }
+				graphical_regions = { graphical_siberia }
+			}
 
 		### Hobbit ###
 			asset = {
@@ -2711,7 +2735,7 @@ temple_03 = {
 			name = "mpo_mongol_temple_01_entity"
 			illustration = @illustration_tengri
 			soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Temples/pagan_temple" soundparameter = { "Tier" = 0 } } 
-			graphical_faiths = { "tengrism_gfx" "pagan_gfx"} #+1
+			graphical_faiths = { "tengrism_gfx" } #+1 #LOTR
 			graphical_cultures = { steppe_building_gfx } #+2
 			graphical_regions = { graphical_western graphical_mena graphical_india graphical_mediterranean graphical_steppe graphical_east_asia graphical_siberia } #+4
 		}
@@ -2744,6 +2768,19 @@ temple_03 = {
 			}
 			graphical_regions = { graphical_western graphical_mena graphical_india graphical_mediterranean graphical_steppe graphical_east_asia } #+4
 		}
+		
+		#Moved so it overwrites below pagan_gfx
+		### Orcs ###
+			asset = {
+				type = pdxmesh
+				name = building_orc_temple_01_mesh
+				illustration = @illustration_northern_pagan
+				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Temples/pagan_temple" soundparameter = { "Tier" = 1 } }
+				graphical_faiths = { zoroastrian_gfx pagan_gfx dharmic_gfx orthodox_gfx catholic_gfx islamic_gfx }
+				graphical_cultures = { orc_building_gfx }
+				graphical_regions = { graphical_western graphical_steppe graphical_underground graphical_siberia }
+			}
+		
 		### Non-European pagan
 		asset = {
 			type = pdxmesh
@@ -2963,8 +3000,8 @@ temple_03 = {
 				illustration = @illustration_numenorean
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Temples/pagan_temple" soundparameter = { "Tier" = 1 } }
 				graphical_faiths = { catholic_gfx }
-				graphical_cultures = { numenorean_building_gfx kharadunaic_building_gfx }
-				graphical_regions = { graphical_western  }
+				graphical_cultures = { numenorean_building_gfx kharadunaic_building_gfx elven_building_gfx }
+				graphical_regions = { graphical_western graphical_siberia graphical_underground }
 			}
 		### Umbarian ###
 			asset = {
@@ -2987,17 +3024,6 @@ temple_03 = {
 				graphical_regions = { graphical_thani_hazad }
 			}
 
-		### Orcs ###
-			asset = {
-				type = pdxmesh
-				name = building_orc_temple_01_mesh
-				illustration = @illustration_northern_pagan
-				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Temples/pagan_temple" soundparameter = { "Tier" = 1 } }
-				graphical_faiths = { zoroastrian_gfx pagan_gfx dharmic_gfx orthodox_gfx catholic_gfx islamic_gfx }
-				graphical_cultures = { orc_building_gfx }
-				graphical_regions = { graphical_western graphical_steppe graphical_underground }
-			}
-
 		### Rohirrim ###
 			asset = {
 				type = pdxmesh
@@ -3006,7 +3032,7 @@ temple_03 = {
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Temples/pagan_temple" soundparameter = { "Tier" = 1 } }
 				graphical_faiths = { zoroastrian_gfx pagan_gfx dharmic_gfx orthodox_gfx catholic_gfx islamic_gfx }
 				graphical_cultures = { rohirrim_building_gfx }
-				graphical_regions = { graphical_western }
+				graphical_regions = { graphical_western graphical_underground }
 			}
 
 		### Baradhrim ###
@@ -3017,6 +3043,17 @@ temple_03 = {
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Temples/pagan_temple" soundparameter = { "Tier" = 1 } }
 				graphical_faiths = { pagan_gfx }
 				graphical_cultures = { baradhrim_building_gfx }
+				graphical_regions = { graphical_siberia }
+			}
+			
+			#Siberian Fallback
+			asset = {
+				type = pdxmesh
+				name = slavic_temple_01_svarog_mesh
+				illustration = @illustration_lossoth
+				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Temples/pagan_temple" soundparameter = { "Tier" = 1 } }
+				graphical_faiths = { pagan_gfx }
+				graphical_cultures = { mena_building_gfx indian_building_gfx mediterranean_building_gfx western_building_gfx steppe_building_gfx iranian_building_gfx norse_building_gfx }
 				graphical_regions = { graphical_siberia }
 			}
 
@@ -3728,7 +3765,7 @@ temple_04 = {
 			name = "mpo_mongol_temple_01_entity"
 			illustration = @illustration_tengri
 			soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Temples/pagan_temple" soundparameter = { "Tier" = 0 } } 
-			graphical_faiths = { "tengrism_gfx" "pagan_gfx"} #+1
+			graphical_faiths = { "tengrism_gfx" } #+1 #LOTR
 			graphical_cultures = { steppe_building_gfx } #+2
 			graphical_regions = { graphical_western graphical_mena graphical_india graphical_mediterranean graphical_steppe graphical_east_asia graphical_siberia } #+4
 		}
@@ -3761,7 +3798,18 @@ temple_04 = {
 			}
 			graphical_regions = { graphical_western graphical_mena graphical_india graphical_mediterranean graphical_steppe graphical_east_asia } #+4
 		}
-
+		
+		#Moved so it overwrites below pagan_gfx
+		### Orcs ###
+			asset = {
+				type = pdxmesh
+				name = building_orc_temple_01_mesh
+				illustration = @illustration_northern_pagan
+				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Temples/pagan_temple" soundparameter = { "Tier" = 1 } }
+				graphical_faiths = { zoroastrian_gfx pagan_gfx dharmic_gfx orthodox_gfx catholic_gfx islamic_gfx }
+				graphical_cultures = { orc_building_gfx }
+				graphical_regions = { graphical_western graphical_steppe graphical_underground graphical_siberia }
+			}
 
 		### Non-European pagan
 		asset = {
@@ -3982,8 +4030,8 @@ temple_04 = {
 				illustration = @illustration_numenorean
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Temples/pagan_temple" soundparameter = { "Tier" = 1 } }
 				graphical_faiths = { catholic_gfx }
-				graphical_cultures = { numenorean_building_gfx kharadunaic_building_gfx }
-				graphical_regions = { graphical_western }
+				graphical_cultures = { numenorean_building_gfx kharadunaic_building_gfx elven_building_gfx }
+				graphical_regions = { graphical_western graphical_siberia graphical_underground }
 			}
 		### Umbarian ###
 			asset = {
@@ -4004,17 +4052,6 @@ temple_04 = {
 				graphical_faiths = { catholic_gfx }
 				graphical_cultures = { numenorean_building_gfx kharadunaic_building_gfx }
 				graphical_regions = { graphical_thani_hazad }
-			}
-
-		### Orcs ###
-			asset = {
-				type = pdxmesh
-				name = building_orc_temple_01_mesh
-				illustration = @illustration_northern_pagan
-				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Temples/pagan_temple" soundparameter = { "Tier" = 1 } }
-				graphical_faiths = { zoroastrian_gfx pagan_gfx dharmic_gfx orthodox_gfx catholic_gfx islamic_gfx }
-				graphical_cultures = { orc_building_gfx }
-				graphical_regions = { graphical_western graphical_steppe graphical_underground }
 			}
 
 		### Rohirrim ###
@@ -4038,6 +4075,17 @@ temple_04 = {
 				graphical_cultures = { baradhrim_building_gfx }
 				graphical_regions = { graphical_siberia }
 			}	
+			
+			#Siberian Fallback
+			asset = {
+				type = pdxmesh
+				name = slavic_temple_01_svarog_mesh
+				illustration = @illustration_lossoth
+				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Temples/pagan_temple" soundparameter = { "Tier" = 1 } }
+				graphical_faiths = { pagan_gfx }
+				graphical_cultures = { mena_building_gfx indian_building_gfx mediterranean_building_gfx western_building_gfx steppe_building_gfx iranian_building_gfx norse_building_gfx }
+				graphical_regions = { graphical_siberia }
+			}
 
 		### Hobbit ###
 			asset = {

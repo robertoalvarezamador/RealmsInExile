@@ -5240,7 +5240,13 @@ vanquish_darkness_duchy_cb = {
 		
 		every_in_list = {
 			list = target_titles
-			vanquish_darkness_generate_new_holder_culture_and_faith = yes
+			every_in_de_jure_hierarchy = {
+				limit = {
+					tier = tier_county
+					holder = { faith_is_evil = yes }
+				}
+				vanquish_darkness_generate_new_holder_culture_and_faith = yes
+			}
 			save_scope_as = target_duchy
 			
 			if = {
@@ -5915,7 +5921,13 @@ vanquish_darkness_kingdom_cb = {
 		
 		every_in_list = {
 			list = target_titles
-			vanquish_darkness_generate_new_holder_culture_and_faith = yes
+			every_in_de_jure_hierarchy = {
+				limit = {
+					tier = tier_county
+					holder = { faith_is_evil = yes }
+				}
+				vanquish_darkness_generate_new_holder_culture_and_faith = yes
+			}
 			save_scope_as = target_kingdom
 			
 			if = {

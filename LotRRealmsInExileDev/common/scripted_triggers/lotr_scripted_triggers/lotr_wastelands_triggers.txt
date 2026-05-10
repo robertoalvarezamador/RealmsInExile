@@ -273,6 +273,19 @@ can_construct_tribal_settlement_building = {
 	}
 }
 
+lotr_grant_settlement_away_with_ambitious_trait_trigger = {
+	trigger_if = {
+		limit = {
+			any_in_list = {
+				list = target_titles
+				tier <= tier_county
+				title_province = { has_holding_type = settlement_holding }
+			}
+		}
+		above_settlement_limit = no
+	}
+}
+
 #############################
 # Wastelands Story Triggers #
 #############################

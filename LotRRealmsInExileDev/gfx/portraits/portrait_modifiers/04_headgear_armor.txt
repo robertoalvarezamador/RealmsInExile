@@ -757,6 +757,7 @@
 						CULTURE_INPUT = numenorean
 					}
 				}
+				NOT = { scope:culture = culture:tanturaki }
 			}
 		}
 	}
@@ -774,7 +775,7 @@
 		weight = {
 			base = 0
 			modifier = {
-				add = 150
+				add = 175
 				portrait_wear_helmet_trigger = yes
 				OR = {
 					portrait_high_nobles_armor_trigger = { 
@@ -784,6 +785,7 @@
 						CULTURE_INPUT = numenorean
 					}
 				}
+				NOT = { scope:culture = culture:tanturaki }
 			}
 		}
 	}
@@ -797,7 +799,7 @@
 				range = { 0 0.33 } # For the randomness to work correctly
 			}
 		}
-        outfit_tags = { military_outfit black_numenorean_war_prince umbar_war_prince southern_adunai_war_prince }		
+        outfit_tags = { military_outfit black_numenorean_war_prince }		
 		weight = {
 			base = 0
 			modifier = {
@@ -805,6 +807,7 @@
                 portrait_war_nobles_helmet_trigger = {
                     CULTURE_INPUT = numenorean
                 }
+				NOT = { scope:culture = culture:tanturaki }
 			}
 		}
 	}
@@ -1321,6 +1324,172 @@
         }
     }
 
+	## ADUNAI EVIL ##
+
+	adunai_evil_war_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = anbalukkhori_war_headgear
+				range = { 0.01 0.24 } # For the randomness to work correctly
+			}
+		}	
+		weight = {
+			base = 0
+            modifier = {
+                add = 200
+				portrait_wear_helmet_trigger = yes				
+                OR = {
+					religion = { is_in_family = rf_forcesofevil }
+				}
+                OR = {
+                    portrait_commoner_armor_trigger = { 
+                        CULTURE_INPUT = anbalukkhori
+                    }
+                    portrait_commoner_armor_trigger = {
+                        CULTURE_INPUT = bellakari
+                    }
+                    portrait_commoner_armor_trigger = { 
+                        CULTURE_INPUT = thani_hazad
+                    }
+                    portrait_commoner_armor_trigger = {
+                        CULTURE_INPUT = umbar
+                    }
+                    AND = {
+                        portrait_commoner_armor_trigger = { 
+                            CULTURE_INPUT = numenorean
+                        }
+                        scope:culture = culture:tanturaki
+                    }
+                }
+            }
+		}
+	}
+
+	adunai_evil_war_low_nobility = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = anbalukkhori_war_headgear
+				range = { 0.26 0.49 } # For the randomness to work correctly
+			}
+		}	
+		weight = {
+			base = 0
+            modifier = {
+                add = 225
+				portrait_wear_helmet_trigger = yes				
+                OR = {
+					religion = { is_in_family = rf_forcesofevil }
+				}
+                OR = {
+                    portrait_low_nobles_armor_trigger = { 
+                        CULTURE_INPUT = anbalukkhori
+                    }
+                    portrait_low_nobles_armor_trigger = {
+                        CULTURE_INPUT = bellakari
+                    }
+                    portrait_low_nobles_armor_trigger = { 
+                        CULTURE_INPUT = thani_hazad
+                    }
+                    portrait_low_nobles_armor_trigger = {
+                        CULTURE_INPUT = umbar
+                    }
+                    AND = {
+                        portrait_low_nobles_armor_trigger = { 
+                            CULTURE_INPUT = numenorean
+                        }
+                        scope:culture = culture:tanturaki
+                    }
+                }					
+            }
+		}
+	}
+	
+	adunai_evil_war_high_nobility = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = anbalukkhori_war_headgear
+				range = { 0.51 0.74 } # For the randomness to work correctly
+			}
+		}
+		weight = {
+			base = 0
+            modifier = {
+                add = 250
+				portrait_wear_helmet_trigger = yes			
+                OR = {
+					religion = { is_in_family = rf_forcesofevil }
+				}
+                OR = {
+                    portrait_high_nobles_armor_trigger = { 
+                        CULTURE_INPUT = anbalukkhori
+                    }
+                    portrait_high_nobles_armor_trigger = {
+                        CULTURE_INPUT = bellakari
+                    }
+                    portrait_high_nobles_armor_trigger = { 
+                        CULTURE_INPUT = thani_hazad
+                    }
+                    portrait_high_nobles_armor_trigger = {
+                        CULTURE_INPUT = umbar
+                    }
+                    AND = {
+                        portrait_high_nobles_armor_trigger = { 
+                            CULTURE_INPUT = numenorean
+                        }
+                        scope:culture = culture:tanturaki
+                    }
+                }
+            }
+		}
+	}
+	
+	adunai_evil_war_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = anbalukkhori_war_headgear
+				range = { 0.76 0.99 } # For the randomness to work correctly
+			}
+		}	
+		weight = {
+			base = 0
+			modifier = {
+				add = 300
+				portrait_wear_helmet_trigger = yes
+				OR = {
+					religion = { is_in_family = rf_forcesofevil }
+				}
+                OR = {
+                    portrait_royalty_armor_trigger = { 
+                        CULTURE_INPUT = anbalukkhori
+                    }
+                    portrait_royalty_armor_trigger = {
+                        CULTURE_INPUT = bellakari
+                    }
+                    portrait_royalty_armor_trigger = { 
+                        CULTURE_INPUT = thani_hazad
+                    }
+                    portrait_royalty_armor_trigger = {
+                        CULTURE_INPUT = umbar
+                    }
+                    AND = {
+                        portrait_royalty_armor_trigger = { 
+                            CULTURE_INPUT = numenorean
+                        }
+                        scope:culture = culture:tanturaki
+                    }
+                }
+			}
+		}
+	}
+
 	## UMBAREAN ##
 
     umbar_war_commoners = {
@@ -1332,16 +1501,16 @@
 				range = { 0.01 0.24 } # For the randomness to work correctly
 			}
 		}
-        outfit_tags = { military_outfit umbar_war_commoners }		
+        outfit_tags = { military_outfit umbar_war_commoner }		
 		weight = {
 			base = 0
 			modifier = {
-				add = 120
-                has_ep2_dlc_trigger = yes				
+				add = 120			
 				portrait_wear_helmet_trigger = yes
                 portrait_commoner_armor_trigger = {
                     CULTURE_INPUT = umbar
                 }
+				NOT = { scope:culture = culture:umbaredain }
 			}
 		}
 	}
@@ -1355,16 +1524,16 @@
 				range = { 0.26 0.49 } # For the randomness to work correctly
 			}
 		}
-        outfit_tags = { military_outfit umbar_war_low_nobility }		
+        outfit_tags = { military_outfit umbar_war_low }		
 		weight = {
 			base = 0
 			modifier = {
-				add = 120
-                has_ep3_dlc_trigger = yes				
+				add = 125		
 				portrait_wear_helmet_trigger = yes
 				portrait_low_nobles_armor_trigger = {
 					CULTURE_INPUT = umbar
 				}
+				NOT = { scope:culture = culture:umbaredain }
 			}
 		}
 	}
@@ -1378,16 +1547,16 @@
 				range = { 0.51 0.74 } # For the randomness to work correctly
 			}
 		}
-        outfit_tags = { military_outfit umbar_war_high_nobility }		
+        outfit_tags = { military_outfit umbar_war_high }		
 		weight = {
 			base = 0
 			modifier = {
-				add = 130
-                has_ep3_dlc_trigger = yes				
+				add = 130				
 				portrait_wear_helmet_trigger = yes
                 portrait_high_nobles_armor_trigger = {
                     CULTURE_INPUT = umbar
                 }
+				NOT = { scope:culture = culture:umbaredain }
 			}
 		}
 	}
@@ -1401,23 +1570,139 @@
 				range = { 0.75 0.99 } # For the randomness to work correctly
 			}
 		}
-        outfit_tags = { military_outfit umbar_war_royalty }		
+        outfit_tags = { military_outfit umbar_war_prince }		
 		weight = {
 			base = 0
 			modifier = {
-				add = 140
-                has_ep2_dlc_trigger = yes				
+				add = 140			
 				portrait_wear_helmet_trigger = yes
 				OR = {
 					portrait_royalty_armor_trigger = {
 						CULTURE_INPUT = umbar
 					}
 				}	
+				NOT = { scope:culture = culture:umbaredain }
+			}
+		}
+	}
+
+	tanturaki_war_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = anbalukkhori_war_headgear
+				range = { 0.01 0.24 } # For the randomness to work correctly
+			}
+		}
+        outfit_tags = { military_outfit tanturaki_war_low }		
+		weight = {
+			base = 0
+            modifier = {
+                add = 225
+				portrait_wear_helmet_trigger = yes				
+                portrait_commoner_armor_trigger = {
+                    CULTURE_INPUT = numenorean
+                }
+				scope:culture = culture:tanturaki
+            }
+		}
+	}
+
+	tanturaki_war_low_nobility = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = anbalukkhori_war_headgear
+				range = { 0.26 0.49 } # For the randomness to work correctly
+			}
+		}
+        outfit_tags = { military_outfit tanturaki_war_low }		
+		weight = {
+			base = 0
+            modifier = {
+                add = 250
+				portrait_wear_helmet_trigger = yes				
+                portrait_low_nobles_armor_trigger = {
+                    CULTURE_INPUT = numenorean
+				}
+				scope:culture = culture:tanturaki			
+            }
+		}
+	}
+	
+	tanturaki_war_high_nobility = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = anbalukkhori_war_headgear
+				range = { 0.51 0.74 } # For the randomness to work correctly
+			}
+		}
+        outfit_tags = { military_outfit tanturaki_war_high }		
+		weight = {
+			base = 0
+            modifier = {
+                add = 300
+				portrait_wear_helmet_trigger = yes			
+                portrait_high_nobles_armor_trigger = {
+                    CULTURE_INPUT = numenorean
+                }
+				scope:culture = culture:tanturaki
+            }
+		}
+	}
+	
+	tanturaki_war_royalty = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = anbalukkhori_war_headgear
+				range = { 0.76 0.99 } # For the randomness to work correctly
+			}
+		}
+        outfit_tags = { military_outfit tanturaki_war_prince }		
+		weight = {
+			base = 0
+			modifier = {
+				add = 350
+				portrait_wear_helmet_trigger = yes
+				OR = {
+					portrait_royalty_armor_trigger = {
+						CULTURE_INPUT = numenorean
+					}
+				}
+				scope:culture = culture:tanturaki
 			}
 		}
 	}
 
 	## ANBALUKKHORI ##
+
+	anbalukkhori_war_commoners = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = anbalukkhori_war_headgear
+				range = { 0.01 0.24 } # For the randomness to work correctly
+			}
+		}
+        outfit_tags = { military_outfit anbalukkhori_war_commoner }		
+		weight = {
+			base = 0
+            modifier = {
+                add = 120
+				portrait_wear_helmet_trigger = yes				
+                portrait_commoner_armor_trigger = {
+                    CULTURE_INPUT = anbalukkhori
+                }
+            }
+		}
+	}
 
 	anbalukkhori_war_low_nobility = {
 		dna_modifiers = {
@@ -1425,23 +1710,18 @@
 				mode = add
 				gene = headgear
 				template = anbalukkhori_war_headgear
-				range = { 0.01 0.49 } # For the randomness to work correctly
+				range = { 0.26 0.49 } # For the randomness to work correctly
 			}
 		}
-        outfit_tags = { military_outfit anbalukkhori_war_low_nobility }		
+        outfit_tags = { military_outfit anbalukkhori_war_low }	
 		weight = {
 			base = 0
             modifier = {
-                add = 120
+                add = 125
 				portrait_wear_helmet_trigger = yes				
-                OR = {
-                    portrait_commoner_armor_trigger = {
-                        CULTURE_INPUT = anbalukkhori
-                    }
-                    portrait_low_nobles_armor_trigger = {
-                        CULTURE_INPUT = anbalukkhori
-                    }					
-                }
+                portrait_low_nobles_armor_trigger = {
+                    CULTURE_INPUT = anbalukkhori
+                }					
             }
 		}
 	}
@@ -1455,12 +1735,12 @@
 				range = { 0.51 0.74 } # For the randomness to work correctly
 			}
 		}
-        outfit_tags = { military_outfit anbalukkhori_war_high_nobility }		
+        outfit_tags = { military_outfit anbalukkhori_war_high }		
 		weight = {
 			base = 0
             modifier = {
                 add = 130
-				portrait_wear_helmet_trigger = yes				
+				portrait_wear_helmet_trigger = yes			
                 portrait_high_nobles_armor_trigger = {
                     CULTURE_INPUT = anbalukkhori
                 }
@@ -1477,7 +1757,7 @@
 				range = { 0.76 0.99 } # For the randomness to work correctly
 			}
 		}
-        outfit_tags = { military_outfit anbalukkhori_war_royalty }		
+        outfit_tags = { military_outfit anbalukkhori_war_prince }		
 		weight = {
 			base = 0
 			modifier = {
@@ -1502,19 +1782,18 @@
 				template = bellakari_war_headgear
 				range = { 0.01 0.24 } # For the randomness to work correctly
 			}
-		}	
+		}
+		outfit_tags = { military_outfit bellakari_war_commoner }		
 		weight = {
 			base = 0
 			modifier = {
-				add = 120
-                has_ep3_dlc_trigger = yes				
+				add = 120		
 				portrait_wear_helmet_trigger = yes
                 portrait_commoner_armor_trigger = {
                     CULTURE_INPUT = bellakari
                 }
 			}
 		}
-		outfit_tags = { military_outfit bellakari_war_commoner }
 		weight = {
 			base = 0
 			modifier = {
@@ -1529,7 +1808,7 @@
 		}
 	}
 
-	bellakari_war_nobility = {
+	bellakari_war_low_nobility = {
 		dna_modifiers = {
 			accessory = {
 				mode = add
@@ -1538,34 +1817,60 @@
 				range = { 0.26 0.49 } # For the randomness to work correctly
 			}
 		}
-        outfit_tags = { military_outfit bellakari_war_nobility }		
+        outfit_tags = { military_outfit bellakari_war_low }		
 		weight = {
 			base = 0
             modifier = {
-                add = 130
+                add = 130			
+				portrait_wear_helmet_trigger = yes				
+                portrait_low_nobles_armor_trigger = {
+                        CULTURE_INPUT = bellakari
+                }		
+            }
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 110			
+				portrait_wear_helmet_trigger = yes
+				highest_held_title_tier = tier_county
+ 				exists = liege				
+				liege.culture = {
+					has_clothing_gfx = bellakari_clothing_gfx
+				}			
+			}	 
+		}
+	}
+
+	bellakari_war_high_nobility = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = bellakari_war_headgear
+				range = { 0.51 0.74 } # For the randomness to work correctly
+			}
+		}
+        outfit_tags = { military_outfit bellakari_war_high }		
+		weight = {
+			base = 0
+            modifier = {
+                add = 140
                 has_ep3_dlc_trigger = yes				
 				portrait_wear_helmet_trigger = yes				
-                OR = {
-                    portrait_low_nobles_armor_trigger = {
+                portrait_high_nobles_armor_trigger = {
                         CULTURE_INPUT = bellakari
-                    }
-                    portrait_high_nobles_armor_trigger = {
-                        CULTURE_INPUT = bellakari
-                    }					
                 }
             }
 		}
 		weight = {
 			base = 0
 			modifier = {
-				add = 110
+				add = 120
                 has_ep3_dlc_trigger = yes				
 				portrait_wear_helmet_trigger = yes
-				OR = {
-					highest_held_title_tier = tier_duchy
-					highest_held_title_tier = tier_county
-				}					
- 				exists = liege				
+			    highest_held_title_tier = tier_duchy
+				exists = liege				
 				liege.culture = {
 					has_clothing_gfx = bellakari_clothing_gfx
 				}			
@@ -1579,14 +1884,14 @@
 				mode = add
 				gene = headgear
 				template = bellakari_war_headgear
-				range = { 0.51 0.99 } # For the randomness to work correctly
+				range = { 0.76 0.99 } # For the randomness to work correctly
 			}
 		}
         outfit_tags = { military_outfit bellakari_war_prince }		
 		weight = {
 			base = 0
 			modifier = {
-				add = 140
+				add = 150
                 has_ep2_dlc_trigger = yes				
 				portrait_wear_helmet_trigger = yes
 				OR = {
@@ -2911,13 +3216,36 @@
 
 	## THANI-HAZAD ##
 
+	thani_hazad_war_commoners = {
+        dna_modifiers = {
+            accessory = {
+                mode = add
+                gene = headgear
+                template = thani_hazad_war_headgear
+				range = { 0.01 0.19 } # For the randomness to work correctly
+            }
+        }
+        outfit_tags = { military_outfit thani_hazad_war_commoner }
+        weight = {
+            base = 0
+            modifier = {
+                add = 110 # larger than the western war headgear
+                has_fp2_dlc_trigger = yes 
+				portrait_wear_helmet_trigger = yes
+                portrait_commoner_armor_trigger = { 
+					CULTURE_INPUT = thani_hazad
+				}
+            }
+        }
+    }
+
     thani_hazad_war_low_nobles = {
         dna_modifiers = {
             accessory = {
                 mode = add
                 gene = headgear
                 template = thani_hazad_war_headgear
-				range = { 0.01 0.49 } # For the randomness to work correctly
+				range = { 0.21 0.49 } # For the randomness to work correctly
             }
         }
         outfit_tags = { military_outfit thani_hazad_war_low }
@@ -2925,16 +3253,11 @@
             base = 0
             modifier = {
                 add = 120 # larger than the western war headgear
-                has_fp2_dlc_trigger = yes 
+
 				portrait_wear_helmet_trigger = yes
-                OR = {
-                    portrait_commoner_armor_trigger = { 
-                        CULTURE_INPUT = thani_hazad
-                    }
-                    portrait_low_nobles_armor_trigger = { 
-                        CULTURE_INPUT = thani_hazad
-                    }
-                }
+                portrait_low_nobles_armor_trigger = { 
+					CULTURE_INPUT = thani_hazad
+				}
             }
         }
     }
@@ -2948,12 +3271,11 @@
 				range = { 0.51 0.99 } # For the randomness to work correctly
             }
         }
-        outfit_tags = { military_outfit thani_hazad_war_high }
+        outfit_tags = { military_outfit thani_hazad_war_high thani_hazad_war_prince }
         weight = {
             base = 0
 			modifier = {
-                add = 130
-                has_fp2_dlc_trigger = yes 				
+                add = 130				
 				portrait_wear_helmet_trigger = yes
                 portrait_high_nobles_armor_trigger = {
                     CULTURE_INPUT = thani_hazad
@@ -4038,7 +4360,7 @@
 			accessory = {
 				mode = add
 				gene = headgear
-				template = anbalukkhori_war_headgear
+				template = adunai_war_headgear
 				range = { 0 1 } # For the randomness to work correctly
 			}
 		}

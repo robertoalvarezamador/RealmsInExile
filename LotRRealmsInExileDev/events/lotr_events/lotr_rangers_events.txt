@@ -208,8 +208,11 @@ rangers.0200 = { # Death of Gilraen
 
     option = { # Farewell, Mother
         name = rangers.0200.a
-        character:linegilraen1 = {
-            death = { death_reason = death_natural_causes }
+        if = {
+            limit = { character:linegilraen1 = { is_alive = yes } }
+            character:linegilraen1 = {
+                death = { death_reason = death_natural_causes }
+            }
         }
     }
 }
@@ -261,6 +264,7 @@ rangers.0300 = { # Growing Orc Activity
     window = visit_settlement_window
     cooldown = { years = 150 }
     override_background = { reference = wilderness_forest }
+    trigger = { title:c_durins_hall.holder.top_liege = { is_orc = yes } }
     left_portrait = {
         character = root
         animation = worry
@@ -1427,6 +1431,16 @@ rangers.0388 = { # Win the war
         title:c_durins_hall.holder.top_liege = { save_scope_as = azog }
         hidden_effect = {
             title:d_zirakzigil = {
+                every_in_de_jure_hierarchy = {
+                    limit = {
+                        #this.title_province = { has_holding_type = dwarven_holding }
+                        tier = tier_county
+                        holder = { faith_is_evil = yes } # don't kick out any dwarves
+                    }
+                    make_settlement_county_wilderness = { COUNTY = this }
+                }
+            }
+            title:d_azanulbizar = {
                 every_in_de_jure_hierarchy = {
                     limit = {
                         #this.title_province = { has_holding_type = dwarven_holding }

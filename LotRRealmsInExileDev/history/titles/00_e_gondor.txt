@@ -5703,8 +5703,9 @@ d_emyn_arnen = { # Emyn Arnen
 	6776.1.1 = {
 		holder = linesteward31 # Beren 
 	}
-	6796.1.1 = {
+	6780.1.1 = { # LW ruler 
 		holder = linesteward32 # Beregond 
+		liege = e_gondor_steward
 	}
 	6844.1.1 = {
 		holder = linesteward33 # Belecthor II 
@@ -5910,7 +5911,7 @@ c_emyn_arnen = { #Emyn Arnen
 	6776.1.1 = {
 		holder = linesteward31 # Beren 
 	}
-	6796.1.1 = {
+	6780.1.1 = {
 		holder = linesteward32 # Beregond 
 	}
 	6844.1.1 = {
@@ -6328,7 +6329,7 @@ c_rian = { #Rian
 	6776.1.1 = {
 		holder = linesteward31 # Beren 
 	}
-	6796.1.1 = {
+	6780.1.1 = {
 		holder = linesteward32 # Beregond 
 	}
 	6844.1.1 = {
@@ -7341,15 +7342,14 @@ d_pelargir = { # Pelargir
 		holder = lineofanarion27
 	}
 	5481.4.15 = {
-		holder = lineofeletan69
+		holder = lineofelendir78
 		effect = {
 			set_administrative_themes_type = { LEVEL = 5 } # Naval
 		}
 	}
-	5525.12.6 = { # Elured is given the title of Pelargir 40 years after Kinstrife when his father Resigns the office
-		holder = lineofelured1
-		liege = e_gondor
-	}
+    5550.1.1 = { # Retires after his sons come of age, He is Traumatized good boi
+	    holder = lineofelured1 #Orleg
+    }
 	5667.4.1 = {
         holder = lineofelured3 #Gelmir
     }
@@ -7534,11 +7534,11 @@ c_pelargir = { #Pelargir
 		liege = e_gondor
 	}
 	5481.3.15 = {
-		holder = lineofanarion27
-	}	
-	5525.12.6 = { # Elured is given the title of Pelargir 40 years after Kinstrife
-		holder = lineofelured1
+		holder = lineofelendir78
 	}
+    5550.1.1 = { # Retires after his sons come of age, He is Traumatized good boi
+	    holder = lineofelured1 #Orleg
+    }
 	5667.4.1 = {
         holder = lineofelured3 #Gelmir
     }
@@ -7741,11 +7741,12 @@ c_landor = { #Landor
 		holder = lineofcastamir2
 		liege = e_gondor
 	}
-	5481.1.1 = {
+	5481.3.15 = {
 		holder = lineofelendir78
 	}
-    5652.7.17 = {
+    5550.1.1 = { # Retires after his sons come of age, He is Traumatized good boi
 	    holder = lineofelendirpelargir1 #Orleg
+		liege = d_pelargir
     }
     5691.2.19 = {
         holder = lineofelendirpelargir3 #Turgon
@@ -7980,9 +7981,12 @@ c_calimir = { #Calimir
 	5481.1.1 = {
 		holder = lineofanarion27
 	}
-	5525.12.6 = { # Elured is given the title of Pelargir 40 years after Kinstrife
-		holder = lineofelured1
+	5481.3.15 = {
+		holder = lineofelendir78
 	}
+    5550.1.1 = { # Retires after his sons come of age, He is Traumatized good boi
+	    holder = lineofelured1 #Orleg
+    }
 	5667.4.1 = {
         holder = lineofelured3 #Gelmir
     }
@@ -8177,11 +8181,12 @@ c_erui = { #Erui
 		holder = lineofcastamir2
 		liege = e_gondor
 	}
-	5481.1.1 = {
+	5481.3.15 = {
 		holder = lineofelendir78
 	}
-    5652.7.17 = {
+    5550.1.1 = { # Retires after his sons come of age, He is Traumatized good boi
 	    holder = lineofelendirpelargir1 #Orleg
+		liege = d_pelargir
     }
     5691.2.19 = {
         holder = lineofelendirpelargir3 #Turgon
@@ -8422,6 +8427,12 @@ d_lebennimeth = { # Lebennimeth
     5475.4.4 = {
         holder = lineofelaran59 #Boromir
     }
+	5481.3.15 = {
+		holder = lineofgaerion1 #Gaerion
+	}
+	5675.12.1 = {
+		holder = lineofgaerion2 #Gaerchir
+	}
 	5700.1.1 = {
 		government = feudal_government
 	}
@@ -8570,6 +8581,12 @@ c_fanuilond = { #Fanuilond
     5475.4.4 = {
         holder = lineofelaran59 #Boromir
     }
+	5481.3.15 = {
+		holder = lineofgaerion1 #Gaerion
+	}
+	5675.12.1 = {
+		holder = lineofgaerion2 #Gaerchir
+	}
 	6781.5.23 = {
         holder = lineofduneglan55
 		liege = d_lebennimeth
@@ -8703,6 +8720,12 @@ c_serni = { #Serni
     5475.4.4 = {
         holder = lineofelaran59 #Boromir
     }
+	5481.3.15 = {
+		holder = lineofgaerion1 #Gaerion
+	}
+	5675.12.1 = {
+		holder = lineofgaerion2 #Gaerchir
+	}
     6634.1.1 = {
 		holder = linearphenian1 # Mormegil			
 		liege = d_lebennimeth
@@ -8853,6 +8876,12 @@ c_lindor = { #Lindor
     5444.2.8 = {
         holder = lineofhardang25
     }
+	5481.3.15 = {
+		holder = lineofgaerion1 #Gaerion
+	}
+	5675.12.1 = {
+		holder = lineofgaerion2 #Gaerchir
+	}
     6634.1.1 = {
 		holder = linearphenian1 # Mormegil	
 		government = feudal_government		
@@ -9000,6 +9029,12 @@ c_ethir_anduin = { #The Ethir Anduin
     5475.4.4 = {
         holder = lineofelaran59 #Boromir
     }
+	5481.3.15 = {
+		holder = lineofgaerion1 #Gaerion
+	}
+	5675.12.1 = {
+		holder = lineofgaerion2 #Gaerchir
+	}
 	6781.5.23 = { # Long Winter Start Date Ruler	
         holder = lineofduneglan55
 		liege = d_lebennimeth
@@ -9828,8 +9863,11 @@ d_celosien = { # Celosien
         holder = lineofalatar55 #Berelach
     }
     5481.3.7 = {
-        holder = 0
+        holder = lineofervegil1 
     }
+	5605.6.1 = {
+		holder = lineofervegil2
+	}
 	5700.1.1 = {
 		government = feudal_government
 	}
@@ -9952,9 +9990,12 @@ c_tumladen = { #Tumladen
     5480.8.22 = {
         holder = lineofalatar55 #Berelach
     }
-    # 5481.3.7 = {
-    #     holder = 0
-    # }	
+    5481.3.7 = {
+        holder = lineofervegil1 
+    }
+	5605.6.1 = {
+		holder = lineofervegil2
+	}
     6740.1.1 = { # Long Winter Start Date Ruler
 		holder = linecelebhatol1 # Celepharn			
 		liege = d_celosien
@@ -10075,9 +10116,12 @@ c_orchaldor = { #Orchaldor
     5480.8.22 = {
         holder = lineofalatar55 #Berelach
     }
-    # 5481.3.7 = {
-    #     holder = 0
-    # }
+    5481.3.7 = {
+        holder = lineofervegil1 
+    }
+	5605.6.1 = {
+		holder = lineofervegil2
+	}
 	6740.1.1 = { # Long Winter Start Date Ruler
 		holder = linecelebhatol1 # Celepharn			
 		liege = d_celosien
@@ -10196,9 +10240,12 @@ c_enedhir = { #Enedhir
     5480.8.22 = {
         holder = lineofalatar55 #Berelach
     }
-    # 5481.3.7 = {
-    #     holder = 0
-    # }
+    5481.3.7 = {
+        holder = lineofervegil1 
+    }
+	5605.6.1 = {
+		holder = lineofervegil2
+	}
 	6740.1.1 = { # Long Winter Start Date Ruler
 		holder = linecelebhatol1 # Celepharn			
 		liege = d_celosien
@@ -10318,9 +10365,12 @@ c_caragost = { #Caragost
     5400.7.23 = {
         holder = lineofborlach25
     }
-	# 5544.2.28 = {
-	# 	holder = 0
-	# }
+	5481.3.7 = {
+        holder = lineofervegil1 
+    }
+	5605.6.1 = {
+		holder = lineofervegil2
+	}
 	6653.8.7 = {
 		government = feudal_government
         holder = lineofmiryanar51
@@ -14375,7 +14425,7 @@ d_glandhir = {
     5536.3.16 = {
         holder = lineofbarahir26 #Hallatan
     }
-	5640.7.28 = {
+	5610.7.28 = {
         holder = lineofbarahir28 #Cail
     }
     5666.9.15 = {
@@ -14527,7 +14577,7 @@ c_glanhir = { #Glanhir
     5536.3.16 = {
         holder = lineofbarahir26 #Hallatan
     }
-	5640.7.28 = {
+	5610.7.28 = {
         holder = lineofbarahir28 #Cail
     }
     5666.9.15 = {
@@ -14653,7 +14703,7 @@ c_andhen = { # Andhen
     5536.3.16 = {
         holder = lineofbarahir26 #Hallatan
     }
-	5640.7.28 = {
+	5610.7.28 = {
         holder = lineofbarahir28 #Cail
     }
     5666.9.15 = {
@@ -24843,7 +24893,7 @@ d_nf_eremir = {
     5174.2.25 = {
         holder = lineoferemir29 #Saeros
     }
-    5351.8.21 = {
+    5336.8.21 = {
         holder = lineoferemir31 #Laurendur
     }
     5381.8.12 = {
@@ -25277,7 +25327,7 @@ d_nf_barahir = {
     5536.3.16 = {
         holder = lineofbarahir26 #Hallatan
     }
-	5640.7.28 = {
+	5610.7.28 = {
         holder = lineofbarahir28 #Cail
     }
     5666.9.15 = {

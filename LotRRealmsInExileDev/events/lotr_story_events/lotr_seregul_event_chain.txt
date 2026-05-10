@@ -39,12 +39,6 @@ seregul.9996 = { # Seregul became leader on the canon path
 		character = title:e_thon_an_kharlokh.holder
 		animation = anger
 	}
-	immediate = {
-		add_secret = {
-			type = secret_coup_plotter
-			target = character:lineofagathohin173
-		}
-	}
 	
 	option = {
 		name = seregul.9996.a
@@ -84,13 +78,24 @@ seregul.9997 = { # Stormhost event when Seregul becomes leader
 		animation = anger
 	}
 	immediate = {
-		character:lineofagathohin173 = {
-			random_secret = {
-				type = secret_coup_plotter
-				save_scope_as = seregul_secret
+		if = {
+			limit = { character:lineofagathohin173 = { any_secret = { type = secret_murder } } }
+			character:lineofagathohin173 = {
+				random_secret = {
+					type = secret_murder
+					save_scope_as = seregul_secret
+				}
 			}
 		}
-		title:d_balan_lai_leader.holder.confederation = {
+		else = {
+			character:lineofagathohin173 = {
+				random_secret = {
+					save_scope_as = seregul_secret
+				}
+			}
+		}
+		random_confederation = {
+			limit = { has_variable = balan_lai_confederation }
 			every_confederation_member = {
 				limit = { this != character:lineofagathohin173 }
 				add_to_temporary_list = balan_lai
@@ -1184,9 +1189,12 @@ seregul.0005 = { #What to do with the defeated?
 				scope:granted_vassal = { 
 					trigger_event = seregul.0007
 				}
-				title:c_shalala.previous_holder = {
-					trigger_event = seregul.0007
-				}
+			}
+		}
+		if = {
+			limit = { title:c_shalala.previous_holder = { is_landed = yes } }
+			title:c_shalala.previous_holder = {
+				trigger_event = seregul.0007
 			}
 		}
 	}
@@ -1730,11 +1738,11 @@ seregul.0103 = { # How to tackle the Mag?
 
 	immediate = {
 		title:k_pel = {
-			random_in_de_jure_hierarchy = {
+			random_de_jure_county_holder = {
 				limit = {
 					AND = {
-						holder = { is_independent_ruler = yes }
-						holder.culture ?= {
+						is_independent_ruler = yes 
+						culture ?= {
 							OR = {
 								this = culture:mag
 								any_parent_culture_or_above = { this = culture:mag }
@@ -1742,7 +1750,7 @@ seregul.0103 = { # How to tackle the Mag?
 						}
 					}
 				}
-				holder = { save_scope_as = mag_ruler }
+				save_scope_as = mag_ruler
 			}
 		}
 		
@@ -2578,7 +2586,10 @@ seregul.0254 = { # Seregul has lost Pél!
 				highest_held_title_tier > tier_county 
 				is_landed = yes
 			}
-			title:d_balan_lai_leader.holder.confederation = { add_confederation_member = root }
+			random_confederation = {
+				limit = { has_variable = balan_lai_confederation } 
+				add_confederation_member = root
+			}
 		}
 	}
 	option = { 
@@ -2613,7 +2624,10 @@ seregul.0255 = { # Seregul has won!
 		animation = celebrate_sword
 	}
 	immediate = {
-		title:d_balan_lai_leader.holder.confederation = { add_confederation_member = root }
+		random_confederation = {
+			limit = { has_variable = balan_lai_confederation } 
+			add_confederation_member = root 
+		}
 		hidden_effect = { add_trait = balan_lai_member }
 	}
 	option = {
@@ -2625,6 +2639,94 @@ seregul.0255 = { # Seregul has won!
 			imprison = {
 				target ?= this
 				type = dungeon
+			}
+		}
+	}
+}
+seregul.0256 = { # Maintenance for AI Seregul to stabilize Pél
+	hidden = yes
+	immediate = {
+		if = {
+			limit = { any_vassal = { is_at_war_with = root } }
+			every_vassal = {
+				every_character_war = {
+					limit = { any_war_participant = { this = root } }
+					end_war ?= white_peace
+				}
+			}
+		}
+		if = {
+			limit = { exists = title:d_bukumagen }
+			destroy_title = title:d_bukumagen
+		}
+		if = {
+			limit = { 
+				character:lineofbukumagen1 = { 
+					is_alive = yes
+					is_ai = yes
+				} 
+			}
+			imprison = {
+				target = character:lineofbukumagen1
+				type = dungeon
+			}
+		}
+		if = {
+			limit = { 
+				title:d_barasi.holder = {
+					this = character:lineofzuberi7
+					is_ai = yes
+				}
+			}
+			imprison = {
+				target = character:lineofzuberi7
+				type = dungeon
+			}
+			title:d_barasi = {
+				create_title_and_vassal_change = {
+					type = usurped
+					save_scope_as = title_change
+					add_claim_on_loss = no
+				}
+				change_title_holder_include_vassals = {
+					holder = root
+					change = scope:title_change
+				}
+				resolve_title_and_vassal_change = scope:title_change
+			}
+			trigger_event = {
+				id = seregul.0005
+				days = 1
+			}
+		}
+		trigger_event = {
+			id = seregul.0257
+			days = 2
+		}
+	}
+}
+
+seregul.0257 = {
+	hidden = yes
+	trigger = {
+		any_prisoner = {
+			OR = {
+				this = character:lineofbukumagen1
+				this = character:lineofzuberi7
+			}
+		}
+	}
+	immediate = {
+		every_prisoner = {
+			limit = {
+				OR = {
+					this = character:lineofbukumagen1
+					this = character:lineofzuberi7
+				}
+			}
+			execute_prisoner_effect = {
+				EXECUTIONER = root
+				VICTIM ?=this
 			}
 		}
 	}
@@ -2983,7 +3085,8 @@ seregul.0304 = { # Bring the Issue to the Balan Lai
 	option = { # Let's unite against the stormhost - with me in charge
 		trigger = { is_ai = no }
 		name = seregul.0304.a 
-		add_prestige = 500
+		add_prestige = 1000
+		add_legitimacy = major_legitimacy_gain
 		reverse_add_opinion = {
 			target = title:d_holzoreth.holder
 			modifier = grateful_opinion
@@ -3013,12 +3116,13 @@ seregul.0304 = { # Bring the Issue to the Balan Lai
 	option = { # You're welcome, see you!
 		name = seregul.0304.b 
 		custom_tooltip = seregul.0304.b.tt
-		add_prestige = 400
+		add_prestige = 600
+		add_legitimacy = major_legitimacy_gain
 		confederation = {
 			every_confederation_member = {
 				add_opinion = {
 					modifier = grateful_opinion
-					opinion = 40
+					opinion = 50
 					target = root
 				}
 			}
@@ -3788,7 +3892,8 @@ seregul.0315 = { # AB event when the Bellakar war starts
 			opinion = 75
 			modifier = pleased_opinion
 		}
-		title:d_balan_lai_leader.holder.confederation = {
+		random_confederation = {
+			limit = { has_variable = balan_lai_confederation }
 			every_confederation_member = {
 				add_opinion = {
 					target = title:k_an_balkumagan.holder
@@ -4097,7 +4202,8 @@ seregul.0409 = {
 				}
 				character:lineofagathohin173 = { highest_held_title_tier >= tier_duchy }
 			}
-			title:d_balan_lai_leader.holder.confederation = {
+			random_confederation = {
+				limit = { has_variable = balan_lai_confederation }
 				remove_confederation_member = character:lineofagathohin173
 			}
 			character:lineofagathohin173 = { remove_trait = balan_lai_member }
@@ -4134,7 +4240,8 @@ seregul.0410 = { # Time's up
 		}
 		title:d_balan_lai_leader.holder = { add_unpressed_claim = root.primary_title }
 		
-		title:d_balan_lai_leader.holder.confederation = {
+		random_confederation = {
+			limit = { has_variable = balan_lai_confederation }
 			every_confederation_member = {
 				limit = {
 					this != character:lineofagathohin173
@@ -4173,6 +4280,7 @@ seregul.0410 = { # Time's up
 			}
 		}
 	}
+	after = { remove_character_flag = end_of_gifts }
 }
 
 seregul.0411 = { # Seregul has betrayed us! 
@@ -4205,7 +4313,8 @@ seregul.0411 = { # Seregul has betrayed us!
 	option = { # @&#$?&! 
 		name = seregul.0411.a
 		custom_tooltip = seregul.0411.a.tt
-		confederation = {
+		random_confederation = {
+			limit = { has_variable = balan_lai_confederation }
 			every_confederation_member = {
 				limit = { this != root }
 				send_interface_toast = {
@@ -4234,7 +4343,7 @@ seregul.0412 = { # DOW on the Balan Lai
 							name = unavailable_unique_decisions
 							target = flag:decision_murder_bellakar
 						}
-						is_at_war = no
+						NOT = { is_at_war_with = title:e_bellakar.holder }
 					}
 				}
 				desc = seregul.0412.desc.a
@@ -4264,7 +4373,8 @@ seregul.0412 = { # DOW on the Balan Lai
 			limit = { using_cb = seregul_invasion_cb }
 			save_scope_as = join_war
 		}
-		title:d_balan_lai_leader.holder.confederation = {
+		random_confederation = {
+			limit = { has_variable = balan_lai_confederation }
 			every_confederation_member = { 
 				limit = { this != title:d_balan_lai_leader.holder }
 				add_to_list = join_defenders 
@@ -4309,7 +4419,7 @@ seregul.0412 = { # DOW on the Balan Lai
 					name = unavailable_unique_decisions
 					target = flag:decision_murder_bellakar
 				}
-				is_at_war = no
+				NOT = { is_at_war_with = title:e_bellakar.holder }
 			}
 		}
 		name = seregul.0412.b
@@ -4345,6 +4455,7 @@ seregul.0412 = { # DOW on the Balan Lai
 			}
 		}
 	}
+	after = { remove_character_flag = end_of_gifts }
 }
 
 seregul.0413 = { # SH event, Seregul calls for aid
@@ -4437,8 +4548,8 @@ seregul.0414 = { # War over - Victory for Seregul!
 		name = seregul.0414.a
 		every_prisoner = {
 			limit = {
+				this = scope:defender
 				OR = {
-					this = scope:defender
 					this = { has_relation_rival = root }
 					this = { has_relation_nemesis = root }
 					this = { has_relation_grudge = root }
@@ -4447,7 +4558,7 @@ seregul.0414 = { # War over - Victory for Seregul!
 			root = {
 				execute_prisoner_effect ?= {
 					VICTIM ?= prev
-					EXECUTIONER = this
+					EXECUTIONER = root
 				}
 			}
 		}
@@ -4526,12 +4637,28 @@ seregul.0415 = { # War over - Seregul defeated!
 		}
 	}
 	after = {
-		title:d_balan_lai_leader.holder.confederation = {
-			every_confederation_member = {
-				add_opinion = {
-					target = scope:seregul
-					opinion = -200
-					modifier = outraged_opinion
+		if = {
+			limit = { scope:seregul = { is_alive = yes } }
+			random_confederation = {
+			limit = { has_variable = balan_lai_confederation }
+				every_confederation_member = {
+					add_opinion = {
+						target = scope:seregul
+						opinion = -200
+						modifier = outraged_opinion
+					}
+				}
+			}
+		}
+		else = {
+			random_confederation = {
+			limit = { has_variable = balan_lai_confederation }
+				every_confederation_member = {
+					add_opinion = {
+						target = scope:seregul.player_heir
+						opinion = -200
+						modifier = outraged_opinion
+					}
 				}
 			}
 		}
@@ -4950,8 +5077,34 @@ seregul.0417 = { # A new Prince of Pél, probably a placeholder event until we c
 		scope:fallback_prince = { add_trait = balan_lai_member }
 	}
 	after = {
-		title:d_balan_lai_leader.holder.confederation = {
-			add_confederation_member = title:k_pel.holder
+		title:k_pel.holder = {
+			trigger_event = {
+				id = seregul.0420
+				days = 1
+			}
+		}
+		add_hook = {
+			type = strong_obligation_hook
+			target = title:k_pel.holder
+		}
+	}
+}
+
+seregul.0420 = {
+	hidden = yes
+	immediate = {
+		random_confederation = {
+			limit = { has_variable = balan_lai_confederation }
+			add_confederation_member = root
+		}
+		if = {
+			limit = {
+				AND = {
+					title:c_shalala.holder = { has_government = feudal_government }
+					title:c_shalala.title_province = { has_holding_type = city_holding }
+				}
+			}
+			title:c_shalala.holder = { change_government = oligarchy_government }
 		}
 	}
 }

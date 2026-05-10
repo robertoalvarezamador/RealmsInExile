@@ -221,6 +221,7 @@ NCharacter = {
 		16 #exc
 		68 #nice
 		69 #exc
+		99 #godlike
 	}
 	SKILL_LEVELS_TEXTS = {
 		"SKILL_TERRIBLE"
@@ -230,6 +231,7 @@ NCharacter = {
 		"SKILL_EXCELLENT"
 		"SKILL_NICE"
 		"SKILL_EXCELLENT"
+		"SKILL_GODLIKE"
 	}
 
 	SKILL_MODIFIER_OFFSET = -8	# skill modifiers with offset add this from skill value (see common/modifiers/00_basic_modifiers.txt)
@@ -572,11 +574,11 @@ NGovernment = {
 		"wanua_government"
 		"meritocratic_government"
 		"steppe_admin_government"
-		"wastelands_government"
-		"elven_government"
-		"hobbit_government"
-		"oligarchy_government"
-		"orcish_government"
+		"wastelands_government" #LotR
+		"elven_government" #LotR
+		"hobbit_government" #LotR
+		"oligarchy_government" #LotR
+		"orcish_government" #LotR
 	}
 }
 
@@ -1008,7 +1010,7 @@ NProvince = {
 	WINTER_SEVERITY_RANDOM_MIN = 0.5			# Sets the lower bound of the random value that is used when determining the next winter severity
 	WINTER_SEVERITY_RANDOM_MAX = 1.0			# Sets the upper bound of the random value that is used when determining the next winter severity
 	RAZE_HOLDING_COOLDOWN_YEARS = 5 			# Sets the cooldown perid in years for nomads razing holdings that they completely control
-	MAX_BUILDINGS = 15 							# Maximum number of building slots that a province can have
+	MAX_BUILDINGS = 15 							# Maximum number of building slots that a province can have #LotR
 }
 
 NText = {
@@ -1321,7 +1323,7 @@ NGUI = {
 	VALUE_LIMIT_SHOW_K = 100000 # army values greater that this will be shown as 50K
 	WAR_OVERVIEW_MAIN_PARTICIPANTS = 2 # how many participants show as separate portraits
 	TUTORIAL_STEP_INSTRUCTION_BUTTON_ID = "next"
-	RENAME_MAX_LENGTH = 9999 # How long can names and such be when renaming things (E.G., characters, titles, dynasties)
+	RENAME_MAX_LENGTH = 9999 # How long can names and such be when renaming things (E.G., characters, titles, dynasties) #LotR
 	EXIT_SAVE_NAME = "autosave_exit"
 	MAX_BREAKDOWN_ENTRIES = 10	# Used to limit the number of entries in some breakdowns (E.G., tax from vassals)
 	BATTLE_SUMMARY_MINOR_BATTLE = 1000  # max soldiers for a battle to be skirmish
@@ -1339,7 +1341,7 @@ NSuggestions = {
 }
 
 NModifier = {
-	HEALTH_VALUE_FORMAT_THRESHOLDS = { -6 -4.5 -3 -1 -0.75 -0.5 -0.25 0 0.25 0.5 0.75 1 2 }	# Thresholds to select the key in HEALTH_VALUE_FORMAT_KEYS
+	HEALTH_VALUE_FORMAT_THRESHOLDS = { -6 -4.5 -3 -1 -0.75 -0.5 -0.25 0 0.09 0.25 0.5 0.75 1 2 }	# Thresholds to select the key in HEALTH_VALUE_FORMAT_KEYS
 	HEALTH_VALUE_FORMAT_KEYS = {
 		"HEALTH_VALUE_FORMAT_ALREADY_DEAD"
 		"HEALTH_VALUE_FORMAT_CATASTROPHIC_PENALTY"
@@ -1358,7 +1360,7 @@ NModifier = {
 		"HEALTH_VALUE_FORMAT_GODLIKE_BOOST"
 	}
 	STANDARD_MINIMUM_VALUE = 0.1 # Some modifiers are not allowed to reduce whatever they're affecting to below 10%
-	AVERAGE_PROWESS_VALUE = 15   # Used by character_opinion_from_high_prowess_add and character_opinion_from_low_prowess_add modifiers to determine what's high and low
+	AVERAGE_PROWESS_VALUE = 15   # Used by character_opinion_from_high_prowess_add and character_opinion_from_low_prowess_add modifiers to determine what's high and low #LotR
 }
 NPortrait = {
 	GENE_DATABASE_VERSION = 5	# If the version saved in a file does not match this number, the portrait DNAs will get regenerated. Increase this number when making gene database changed that would break old portraits.

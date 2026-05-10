@@ -1,5 +1,29 @@
 ﻿l_french: 
 
+ lotr_laamp_0001_contract: "Répandre la lumière"
+ lotr_laamp_0001_request: "Ce [task_contract|E] vous demande de voyager vers un [ruler|E] voisin du royaume de [TaskContract.GetEmployer.GetName] qui suit une foi hostile ou néfaste"
+ lotr_laamp_0001_desc: "[TaskContract.GetEmployer.GetTitleAsNameNoTooltip] de [TaskContract.GetEmployer.GetPrimaryTitle.GetNameNoTier] est profondément inquiet de voir des [men|El] hostiles résider à proximité et cherche quelqu'un prêt à essayer de convaincre ces voisins hostiles de s'écarter de la voie du mal."
+ lotr_laamp_0001_desc_title: "Orateurs talentueux,"
+ 
+ lotr_laamp_contract_schemes.0001.t: "$lotr_laamp_0001_contract$"
+ lotr_laamp_contract_schemes.0001.desc: "Arrivant à [employer.GetCapitalLocation.GetName], nous sommes rapidement reçus par [employer.GetTitledFirstName], dont le visage trahit sa profonde inquiétude sa profonde inquiétude. « Je suis heureux de voir que quelqu'un a répondu à mon appel, » déclare [employer.GetTitleAsNameNoTooltip]. « Hors des frontières du [realm|E], à [conversion_target_county.GetNameNoTier], résident des [men|E] qui nous verraient détruits si leurs dieux sombres l'exigeaient. Êtes-vous prêt à aller vers eux et à tenter de les convaincre de quitter le chemin de la destruction pour le bien de nos deux peuples ? »"
+ lotr_laamp_contract_schemes.0001.a: "Je n'échouerai pas."
+ lotr_laamp_contract_schemes.0001.a.tt: "Vous voyagerez vers [conversion_target_county.GetNameNoTier]"
+
+ lotr_laamp_contract_schemes.0002.t: "$lotr_laamp_0001_contract$: Succès !"
+ lotr_laamp_contract_schemes.0002.desc: "La lumière sur nos visages, nous retournons dans la salle de [employer.GetName]. [employer.GetTitleAsNameNoTooltip] nous attend avec impatience et nous fait entrer. « Je vois que vous avez réussi, mes amis, » déclare [employer.GetFirstName] avec un regard satisfait sur son visage.\n\n« En effet, » Je réponds. « Les [men|E] voisins de votre royaume ne vous menaceront plus désormais. » [employer.GetFirstName] me remercie, avant de récupérer ma paie auprès de son intendant pour me la remettre."
+ lotr_laamp_contract_schemes.0002.a: "$laamp_base_contract_schemes.0000.generic_option.proceed.neutral$"
+
+ lotr_laamp_contract_schemes.0003.t: "$lotr_laamp_0001_contract$: Échec !"
+ lotr_laamp_contract_schemes.0003.desc: "C'est le cœur lourd que nous retournons dans la salle de [employer.GetName]. Peu de mots sont échangés entre nous, mais [employer.GetTitledFirstName] nous remercie néanmoins. « Peu ont eu le courage de tenter au moins d'utiliser les mots avant que la faiblesse des [men|E] ne donne lieu à de nouvelles effusions de sang. Et pourtant, il semble que nous devions maintenant laisser les épées et les cordes d'arcs parler pour nous, si nos voisins cherchent à nous détruire... »"
+ lotr_laamp_base_contract_schemes.0003.a: "$laamp_base_contract_schemes.0000.generic_option.proceed.negative.light$"
+ 
+ lotr_laamp_0001_contract_scheme: "$lotr_laamp_0001_contract$"
+ lotr_laamp_0001_contract_scheme_action: "Répandre la lumière"
+ lotr_laamp_0001_contract_scheme_desc: "Les [elves|E] tentent de détourner leurs voisins des voies sombres.$laamp_contract_scheme_desc_general_boilerplate$"
+ lotr_laamp_0001_contract_scheme_desc_general: "$lotr_laamp_0001_contract_scheme_desc$"
+ lotr_laamp_0001_contract_scheme_desc_success: "$laamp_contract_scheme_desc_success_boilerplate$"
+
  lotr_laamp_1001_contract: "Traquer les maraudeurs"
  lotr_laamp_1001_desc_title: "Guerriers de renom,"
  lotr_laamp_1001_desc: "[TaskContract.GetTarget.GetPrimaryTitle.GetNameNoTierNoTooltip] souffre de la présence de maraudeurs ennemis rescapés qui sèment terreur et chaos. Quiconque les exterminera jusqu'au dernier sera généreusement récompensé."
@@ -75,7 +99,7 @@
  lotr_laamp_2001_contract_scheme_desc: "On dit qu'une armée marche sur son ventre. Pillez un dépôt de ravitaillement ennemi, coupez leurs vivres, et la moitié de la bataille est déjà gagnée.$laamp_contract_scheme_desc_general_boilerplate$"
  lotr_laamp_2001_contract_scheme_desc_general: "$lotr_laamp_2001_contract_scheme_desc$"
  lotr_laamp_2001_contract_scheme_desc_success: "$laamp_contract_scheme_desc_success_boilerplate$"
- lotr_v_desc_title: "Prenez garde aux vagabonds et aux bons-à-rien,"
+ lotr_laamp_2001_desc_title: "Prenez garde aux vagabonds et aux bons-à-rien,"
  lotr_laamp_2001_desc: "[TaskContract.GetEmployer.GetTitleAsNameNoTooltip] de [TaskContract.GetEmployer.GetPrimaryTitle.GetNameNoTier] met en garde tout bandit ou ruffian mal intentionné contre toute entrave au transport de ses convois militaires."
  lotr_laamp_2001_contract: "$lotr_laamp_2001_contract_scheme$"
  lotr_laamp_2001_request: "$laamp_request_boilerplate_stewardship_scheme$"
@@ -111,8 +135,6 @@
  lotr_laamp_contract_schemes.2004.t: "$lotr_laamp_contract_schemes.2001.t$ : Échec !"
  lotr_laamp_contract_schemes.2004.desc: "[officer.GetFirstName] revient de l'expédition, le visage tuméfié et rouge de honte.\n\n« Je n'arrive pas à y croire... Tout était prêt, notre plan était parfait, et nous avons échoué lamentablement ! Nous avons été repoussés et sommes revenus blessés, les mains vides. »"
  lotr_laamp_contract_schemes.2004.a: "Quelle honte."
-
-
 
  lotr_laamp_3011_contract: "$lotr_laamp_3011_contract_scheme$"
  lotr_laamp_3011_request: "$laamp_request_boilerplate_intrigue_scheme$"
@@ -272,7 +294,7 @@
  lotr_laamp_contract_schemes.6000.tt_2: "[knight2.GetName] rejoint votre patrouille"
 
  lotr_laamp_contract_schemes.6001.t: "$lotr_laamp_contract_schemes.6000.t$ : Succès !"
- lotr_laamp_contract_schemes.6001.desc: "De retour à la cour de [employer.GetName], [employer.GetTitleAsNameNoTooltip] nous attend dans sa grande salle. « J'apprends que tout va bien aux frontières », dit [employer.GetFirstName] avec une quiétude sereine.\n\n« En effet », réponds-je. « Les [elves|E] de votre royaume demeureront en sécurité dans un avenir prévisible. » [employer.GetFirstName] me remercie, puis récupère ma paie auprès de son intendant et me la remet."
+ lotr_laamp_contract_schemes.6001.desc: "De retour à la cour de [employer.GetName], [employer.GetTitleAsNameNoTooltip] nous attend dans sa grande salle. « J'apprends que tout va bien aux frontières », dit [employer.GetFirstName] avec une quiétude sereine dans sa voix.\n\n« En effet », réponds-je. « Les [elves|E] de votre royaume demeureront en sécurité dans un avenir prévisible. » [employer.GetFirstName] me remercie, puis récupère ma paie auprès de son intendant et me la remet."
  lotr_laamp_contract_schemes.6001.a: "$laamp_base_contract_schemes.0000.generic_option.proceed.neutral$"
 
  lotr_laamp_contract_schemes.6002.t: "$lotr_laamp_contract_schemes.3051.t$ : Échec !"

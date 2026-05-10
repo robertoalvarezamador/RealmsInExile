@@ -536,6 +536,27 @@ lineofbaggins12 = {
 				track = travel
 				value = 100
 			}
+			# Sort his perk tree out.
+			if = {
+				limit = { NOT = { has_perk = mercenary_contacts_perk } }
+				add_perk = mercenary_contacts_perk
+			}
+			if = {
+				limit = { NOT = { has_perk = power_at_home_perk } }
+				add_perk = power_at_home_perk
+			}
+			if = {
+				limit = { NOT = { has_perk = journey_perk } }
+				add_perk = journey_perk
+			}
+			if = {
+				limit = { NOT = { has_perk = well_prepared_perk } }
+				add_perk = well_prepared_perk
+			}
+			if = {
+				limit = { NOT = { has_perk = roaming_perk } }
+				add_perk = roaming_perk
+			}
 		}
     }
 
@@ -556,7 +577,14 @@ lineofbaggins12 = {
     }
 
     7054.9.29 = {
-        death = { death_reason = death_sailed_west }
+        add_trait = sailed_west
+        employer = lineofingwe4
+        character:lineofbaggins12.dynasty = {
+            set_variable = {
+			    name = sailed_west_date
+			    value = current_year
+		    }
+        }
     }
 }
 
@@ -1066,7 +1094,14 @@ lineofbaggins29 = {
     }
 
     7054.9.29 = {
-        death = { death_reason = death_sailed_west }
+        add_trait = sailed_west
+        employer = lineofingwe4
+        character:lineofbaggins29.dynasty = {
+            set_variable = {
+			    name = sailed_west_date
+			    value = current_year
+		    }
+        }
     }
 }
 
@@ -11844,7 +11879,14 @@ lineofgamgee10 = {
 
 
     7115.9.22 = {
-        death = { death_reason = death_sailed_west }
+        add_trait = sailed_west
+        employer = lineofingwe4
+        character:lineofgamgee10.dynasty = {
+            set_variable = {
+			    name = sailed_west_date
+			    value = current_year
+		    }
+        }
     }
 }
 

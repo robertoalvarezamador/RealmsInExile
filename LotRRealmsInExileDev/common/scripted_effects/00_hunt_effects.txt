@@ -311,7 +311,10 @@ end_hunt_mystical_animal_story_cycle_effect = {
 		}
 	}
 	add_prestige = major_prestige_gain
-	give_nickname = nick_the_venator
+	if = { #LotR
+		limit = { NOT = { has_character_flag = had_nickname_event } }
+		give_nickname = nick_the_venator
+	}
 	add_trait_xp = {
 		trait = lifestyle_hunter
 		track = hunter

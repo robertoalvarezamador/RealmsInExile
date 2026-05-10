@@ -419,6 +419,7 @@ destination_events.40 = { # Remember the language of <X>?
 			variable = visited_poi
 			exists = culture.culture_head
 			root = {
+				NOT = { opposite_alignment = { TARGET = culture.culture_head } }
 				NOT = { knows_language_of_culture = prev.culture }
 				can_start_scheme = {
 					type = learn_language

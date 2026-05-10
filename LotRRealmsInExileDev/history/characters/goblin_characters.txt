@@ -1655,6 +1655,15 @@ linegrolfig1 = { #Angmar start date ruler of the Rhûn Mountains
         }
 	}
 
+	5375.5.5 = {
+        give_nickname = nick_the_excavator
+        effect = {
+            add_character_flag = {
+                flag = had_nickname_event
+            }
+        }
+    }
+
 	5444.4.4 = {
 		death = { death_reason = death_chopped_to_pieces }
 	}
@@ -1682,6 +1691,15 @@ linekurolg1 = { #Long Winter start date ruler of the Rhûn Mountains
             }
         }
 	}
+
+	6785.5.5 = {
+        give_nickname = nick_the_stalker
+        effect = {
+            add_character_flag = {
+                flag = had_nickname_event
+            }
+        }
+    }
 
 	6822.2.2 = {
 		death = { death_reason = death_spider }
@@ -1839,6 +1857,15 @@ linegazdukh1 = {
 	6932.8.12 = {
 		birth = yes
 	}
+
+	6955.3.11 = {
+        give_nickname = nick_the_dreamer
+        effect = {
+            add_character_flag = {
+                flag = had_nickname_event
+            }
+        }
+    }
 
 	7034.4.12 = {
 		death = {
@@ -2378,7 +2405,7 @@ linemenacing1 = {
 	trait = sadistic
 	trait = intellect_bad_1
 	trait = beauty_good_2
-	trait = education_diplomacy_2
+	trait = education_diplomacy_3
 
 	diplomacy = 8
 	stewardship = 3
@@ -2604,6 +2631,41 @@ linegutsmasher1 = {
 	}
 	6812.3.28 = {
 		death = { death_reason = death_chopped_to_pieces }
+	}
+}
+
+linegrogstealer = {
+	name = Bok
+
+	religion = faith_goblin_town
+	culture = towndweller_goblin
+	dynasty = dynasty_grogstealer
+
+	trait = greedy
+	trait = fickle
+	trait = paranoid
+	trait = drunkard
+	trait = education_stewardship_2
+
+	diplomacy = 5
+	stewardship = 7
+	martial = 6
+	learning = 2
+	intrigue = 3
+	prowess = 6
+
+	6739.9.9 = {
+		birth = yes
+	}
+	6771.3.5 = {
+		give_nickname = nick_grogstealer
+		effect = {
+			add_character_flag = had_nickname_event
+			add_character_flag = no_auto_family
+		}
+	}
+	6809.9.29 = {
+		death = { death_reason = death_vanished }
 	}
 }
 

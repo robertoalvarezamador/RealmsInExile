@@ -25,8 +25,7 @@
 		# 	}
 		# 	NOT = { primary_title ?= title:h_china }
 		# }
-		NOR = {
-			# LOTR Added
+		NOR = { #LotR
 			culture = culture:kharadunaim
 			culture = { any_parent_culture_or_above = { this = culture:kharadunaim } }
 			culture = culture:bellanarud
@@ -45,6 +44,7 @@
   			culture = { any_parent_culture_or_above = { this = culture:umbarean } }
 			culture = culture:anbalukkhori
   			culture = { any_parent_culture_or_above = { this = culture:anbalukkhori } }
+			culture = culture:black_numenorean
 		}
 		has_adunai_court_illustration_trigger = yes #LotR
 	}
@@ -167,6 +167,26 @@ mena = {
 							# 	prev.religion = religion:islam_religion
 							# }
 						}
+						NOR = { #LotR
+							AND = {
+								has_ep3_dlc_trigger = yes
+								OR = {
+									this = culture:tanturaki
+									this = { any_parent_culture_or_above = { this = culture:tanturaki } }
+									this = culture:kharadunaim
+									this = { any_parent_culture_or_above = { this = culture:kharadunaim } }
+									this = culture:anarikean
+									this = { any_parent_culture_or_above = { this = culture:anarikean } }
+									this = culture:south_adunai_colonial
+									this = culture:east_adunai_colonial
+									this = culture:black_numenorean
+								}
+							}
+							this = culture:sagath
+							this = { any_parent_culture_or_above = { this = culture:sagath } }
+							this = culture:logath
+							this = { any_parent_culture_or_above = { this = culture:logath } }
+						}
 					}
 					AND = {
 						culture = {
@@ -191,7 +211,29 @@ mena = {
 			exists = capital_county
 			OR = {
 				capital_county = {
-					culture = { has_graphical_steppe_culture_group_trigger = yes }
+					culture = { 
+						has_graphical_steppe_culture_group_trigger = yes 
+						NOR = { #LotR
+							AND = {
+								has_ep3_dlc_trigger = yes
+								OR = {
+									this = culture:tanturaki
+									this = { any_parent_culture_or_above = { this = culture:tanturaki } }
+									this = culture:kharadunaim
+									this = { any_parent_culture_or_above = { this = culture:kharadunaim } }
+									this = culture:anarikean
+									this = { any_parent_culture_or_above = { this = culture:anarikean } }
+									this = culture:south_adunai_colonial
+									this = culture:east_adunai_colonial
+									this = culture:black_numenorean
+								}
+							}
+							this = culture:sagath
+							this = { any_parent_culture_or_above = { this = culture:sagath } }
+							this = culture:logath
+							this = { any_parent_culture_or_above = { this = culture:logath } }
+						}
+					}
 					title_province = {
 						steppe_building_gfx_use_mediterranean_trigger = no
 						steppe_building_gfx_use_indian_trigger = no
@@ -211,11 +253,31 @@ mena = {
 					OR = {
 						has_graphical_mena_culture_group_trigger = yes
 						has_graphical_iranian_culture_group_trigger = yes
-						has_graphical_african_culture_group_trigger = yes               
+						has_graphical_african_culture_group_trigger = yes       
 						# AND = { #LotR
 						# 	has_graphical_iberian_culture_group_trigger  = yes
 						# 	prev.religion = religion:islam_religion
 						# }
+					}
+					NOR = { #LotR
+						AND = {
+							has_ep3_dlc_trigger = yes
+							OR = {
+								this = culture:tanturaki
+								this = { any_parent_culture_or_above = { this = culture:tanturaki } }
+								this = culture:kharadunaim
+								this = { any_parent_culture_or_above = { this = culture:kharadunaim } }
+								this = culture:anarikean
+								this = { any_parent_culture_or_above = { this = culture:anarikean } }
+								this = culture:south_adunai_colonial
+								this = culture:east_adunai_colonial
+								this = culture:black_numenorean
+							}
+						}
+						this = culture:sagath
+						this = { any_parent_culture_or_above = { this = culture:sagath } }
+						this = culture:logath
+						this = { any_parent_culture_or_above = { this = culture:logath } }
 					}
 				}
 			}

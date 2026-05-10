@@ -59,6 +59,7 @@ saruman_event_chain.0001 = { # My Search for the One
 		random_character_artifact = {
 			limit = { has_variable = palantir_orthanc }
 			save_scope_as = palantir_orthanc
+			equip_artifact_to_owner_replace = yes
 		}
 		remove_character_flag = saruman_undecided
 	}
@@ -3515,6 +3516,9 @@ saruman_event_chain.2050 = { # The Question of the Horselords
 	}
 
 	option = { # Gather the Dunlendings and Uruk-hai. We shall subjugate the Rohirrim in a single swoop
+		trigger = {
+			NOT = { root = { is_at_war_with = title:k_rohan.holder } }
+		}
 		name = saruman_event_chain.2050.b
 		debug_log = "Isengard: The Question of Rohan... Blitzkrieg"
 		custom_tooltip = saruman_event_chain.2050.b.tt
@@ -3592,6 +3596,9 @@ saruman_event_chain.2051 = { # An Ultimatum from Isengard
 	}
 
 	option = { # How can we hope to defeat such evil?
+		trigger = {
+			NOT = { root = { is_at_war_with = title:k_isengard.holder } }
+		}
 		name = saruman_event_chain.2051.b
 		debug_log = "Isengard: Rohan Surrenders without a Fight"
 		## An imperial Rohan would never submit

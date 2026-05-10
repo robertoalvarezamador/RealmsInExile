@@ -587,6 +587,10 @@ palantir.0104 = { # The Palantir - Horselords
 				trigger = {
 					sauron_has_palantir = yes
 					game_start_date >= 7033.1.1 # WotR BM
+					or = {
+						title:k_rohan.holder.culture = { has_cultural_pillar = heritage_daen_lintis }
+						title:k_rohan.holder.liege.culture = { has_cultural_pillar = heritage_daen_lintis }
+					}
 				}
 				desc = palantir.0104.desc.sauron
 			}
@@ -594,6 +598,10 @@ palantir.0104 = { # The Palantir - Horselords
 				trigger = {
 					sauron_has_palantir = no
 					game_start_date >= 7033.1.1 # WotR BM
+					or = {
+						title:k_rohan.holder.culture = { has_cultural_pillar = heritage_daen_lintis }
+						title:k_rohan.holder.liege.culture = { has_cultural_pillar = heritage_daen_lintis }
+					}
 				}
 				desc = palantir.0104.desc.sauronless
 			}
@@ -622,6 +630,7 @@ palantir.0104 = { # The Palantir - Horselords
 				}
 				desc = palantir.0104.desc.post_LW
 			}
+			desc = palantir.0104.desc.neutral
 		}
 	}
 	theme = mental_break

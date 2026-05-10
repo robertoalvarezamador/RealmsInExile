@@ -271,14 +271,12 @@ enticing_opportunity_perk = {
 
 	culture_character_modifier = { #LOTR
 		parameter = is_elven_heritage
-		seduce_scheme_phase_duration_add = 20  #Counteract vanilla __landed__ buffs
+		seduce_scheme_phase_duration_add = 120  #Counteract vanilla buffs
 		hostile_scheme_phase_duration_add = -10
 	}
 	government_character_modifier = {
 		flag = government_is_elven
-		#Dont think this is needed? - Quonton
-		#invert_check = yes
-		seduce_scheme_phase_duration_add = 100  #Counteract vanilla __landless__ buffs
+		seduce_scheme_phase_duration_add = -100  #Counteract vanilla __landless__ buffs
 	}
 }
 

@@ -38,7 +38,7 @@ namespace = hunt
 #hunt.4015 - You walk in (out?) on lovers
 #hunt.4016 - You fake a catch
 #hunt.4018 - You get another glimpse of the mystical white animal
-#lotr_hunt.0151 - Rally your clan to fell a large beast
+#hunt.4020 - Rally your clan to fell a large beast
 #hunt.5001 - You get the urge to pick herbs and flowers
 #hunt.5002 - Someone in your hunting party gets the urge to pick herbs and
 #hunt.5060 - Find an eyas
@@ -46,11 +46,6 @@ namespace = hunt
 #hunt.7020 - Boulder jumping
 #hunt.7100 - Seduce intent convo
 #hunt.7200 - Falconry Practice
-
-############################
-## LotR: Realms in Exile - additional random hunting events
-## 4019-4041
-############################
 
 ############################
 ## Choose your artifact events 
@@ -2090,6 +2085,20 @@ hunt.0510 = {
 	option = { # We'll chase it!
 		name = hunt.0510.a
 		custom_tooltip = hunt_seek_current_legendary_tt
+		if = {
+			limit = {
+				this = scope:host
+				is_ai = no
+				NOT = { has_character_flag = had_mystical_animal_story }
+				NOT = { any_owned_story = { type = story_cycle_hunt_mystical_animal } }
+				exists = scope:activity.var:animal_type
+			}
+			set_variable = {
+				name = animal_type
+				value = scope:activity.var:animal_type
+			}
+			start_hunt_mystical_animal_story_cycle_effect = yes
+		}
 		ai_chance = {
 			base = 10
 		}

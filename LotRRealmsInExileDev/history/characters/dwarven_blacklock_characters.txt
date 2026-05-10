@@ -9578,7 +9578,7 @@ lineofbarukodlig4 = { # Rarn, grandson of Ron the Exile, LW Axes of Nargubraz LA
     religion = faith_blacklocks
     culture = blacklocks_nargubraz
 
-    #dna = LW_rarn_son_of_rhanzi_dna
+    dna = rarn_son_of_rhanzi_dna
     
     father = lineofbarukodlig3
     mother = secondlineofthrar77
@@ -9650,7 +9650,7 @@ lineofargan1 = {
          }
     }
 
-    7000.12.21 = {
+    6921.12.21 = {
         death = { death_reason = death_cloven_in_half }
     }
 }
@@ -14964,6 +14964,69 @@ lineofbruni28 = {
 }
 
 # Line of Burkkharat, 'South-Axe', Dwarf mercs under Holzoreth
+lineofburkkharat0 = {
+    name = Dinyar
+
+    religion = faith_blacklocks
+    culture = blacklocks_nargubraz
+
+    sexuality = heterosexual
+
+    diplomacy = 7
+    martial = 3
+    learning = 5
+    stewardship = 5
+    intrigue = 3
+    
+    trait = greedy
+    trait = humble
+    trait = gregarious
+
+    trait = education_diplomacy_2
+
+    6800.2.18 = {
+        birth = yes
+    }
+
+    6920.1.10 = {
+		add_spouse = lineofburkkharat0wife
+	}
+
+    7027.1.28 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofburkkharat0wife = {
+    name = Khurmand
+    female = yes
+
+    religion = faith_blacklocks
+    culture = blacklocks_nargubraz
+
+    sexuality = heterosexual
+
+    diplomacy = 3
+    martial = 6
+    learning = 6
+    stewardship = 5
+    intrigue = 3
+    
+    trait = sadistic
+    trait = chaste
+    trait = deceitful
+
+    trait = education_martial_2
+
+    6804.3.21 = {
+        birth = yes
+    }
+
+    7017.7.19 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
 lineofburkkharat1 = {
     name = Shirvanshah
 
@@ -14971,6 +15034,9 @@ lineofburkkharat1 = {
     culture = blacklocks_nargubraz
 
     dna = shirvanshah_south_axe_dna
+
+    father = lineofburkkharat0
+    mother = lineofburkkharat0wife
 
     sexuality = heterosexual
 

@@ -64,6 +64,28 @@ character_view_bg = {
 	}
 
 	environment = {
+		reference = "environment_durins_door"
+
+		trigger = {
+			and = {
+				is_alive = no
+				is_dwarf = yes
+			}
+		}
+	}
+
+	environment = {
+		reference = "environment_mandos_halls"
+
+		trigger = {
+			and = {
+				is_alive = no
+				is_elf = yes
+			}
+		}
+	}
+
+	environment = {
 		reference = "environment_event_temple"
 
 		trigger = {
@@ -5716,6 +5738,7 @@ character_view_bg = {
 					geographical_region = middleearth_rhun #LotR #world_middle_east_persia
 				}
 			}
+			NOT = { is_elf = yes }
 			NOR = {
 				exists = liege
 				exists = host
@@ -7600,11 +7623,8 @@ character_view_bg = {
 						culture = { has_cultural_pillar = heritage_dunedain }
 						culture = { has_cultural_pillar = heritage_northern_adunaic }
 					}
-					NOR = {
-						OR = {
-							has_culture = culture:dunedain_ranger
-							has_culture = culture:uialedain
-						}
+					NOT = {
+						has_culture = culture:dunedain_ranger
 					}
 				}
 				AND = {
@@ -7621,9 +7641,8 @@ character_view_bg = {
 								culture = { has_cultural_pillar = heritage_dunedain }
 								culture = { has_cultural_pillar = heritage_northern_adunaic }
 							}
-							NOR = {
+							NOT = {
 								has_culture = culture:dunedain_ranger
-								has_culture = culture:uialedain
 							}
 						}
 					}
@@ -7648,11 +7667,8 @@ character_view_bg = {
 						culture = { has_cultural_pillar = heritage_dunedain }
 						culture = { has_cultural_pillar = heritage_northern_adunaic }
 					}
-					NOR = {
-						OR = {
-							has_culture = culture:dunedain_ranger
-							has_culture = culture:uialedain
-						}
+					NOT = {
+						has_culture = culture:dunedain_ranger
 					}
 				}
 				AND = {
@@ -7669,9 +7685,8 @@ character_view_bg = {
 								culture = { has_cultural_pillar = heritage_dunedain }
 								culture = { has_cultural_pillar = heritage_northern_adunaic }
 							}
-							NOR = {
+							NOT = {
 								has_culture = culture:dunedain_ranger
-								has_culture = culture:uialedain
 							}
 						}
 					}
@@ -7697,11 +7712,8 @@ character_view_bg = {
 						culture = { has_cultural_pillar = heritage_dunedain }
 						culture = { has_cultural_pillar = heritage_northern_adunaic }
 					}
-					NOR = {
-						OR = {
-							has_culture = culture:dunedain_ranger
-							has_culture = culture:uialedain
-						}
+					NOT = {
+						has_culture = culture:dunedain_ranger
 					}
 				}
 				AND = {
@@ -7718,9 +7730,8 @@ character_view_bg = {
 								culture = { has_cultural_pillar = heritage_dunedain }
 								culture = { has_cultural_pillar = heritage_northern_adunaic }
 							}
-							NOR = {
+							NOT = {
 								has_culture = culture:dunedain_ranger
-								has_culture = culture:uialedain
 							}
 						}
 					}
@@ -7745,11 +7756,8 @@ character_view_bg = {
 						culture = { has_cultural_pillar = heritage_dunedain }
 						culture = { has_cultural_pillar = heritage_northern_adunaic }
 					}
-					NOR = {
-						OR = {
-							has_culture = culture:dunedain_ranger
-							has_culture = culture:uialedain
-						}
+					NOT = {
+						has_culture = culture:dunedain_ranger
 					}
 				}
 				AND = {
@@ -7766,9 +7774,8 @@ character_view_bg = {
 								culture = { has_cultural_pillar = heritage_dunedain }
 								culture = { has_cultural_pillar = heritage_northern_adunaic }
 							}
-							NOR = {
+							NOT = {
 								has_culture = culture:dunedain_ranger
-								has_culture = culture:uialedain
 							}
 						}
 					}
@@ -7794,11 +7801,8 @@ character_view_bg = {
 						culture = { has_cultural_pillar = heritage_dunedain }
 						culture = { has_cultural_pillar = heritage_northern_adunaic }
 					}
-					NOR = {
-						OR = {
-							has_culture = culture:dunedain_ranger
-							has_culture = culture:uialedain
-						}
+					NOT = {
+						has_culture = culture:dunedain_ranger
 					}
 				}
 				AND = {
@@ -7815,9 +7819,8 @@ character_view_bg = {
 								culture = { has_cultural_pillar = heritage_dunedain }
 								culture = { has_cultural_pillar = heritage_northern_adunaic }
 							}
-							NOR = {
+							NOT = {
 								has_culture = culture:dunedain_ranger
-								has_culture = culture:uialedain
 							}
 						}
 					}
@@ -7842,11 +7845,8 @@ character_view_bg = {
 						culture = { has_cultural_pillar = heritage_dunedain }
 						culture = { has_cultural_pillar = heritage_northern_adunaic }
 					}
-					NOR = {
-						OR = {
-							has_culture = culture:dunedain_ranger
-							has_culture = culture:uialedain
-						}
+					NOT = {
+						has_culture = culture:dunedain_ranger
 					}
 				}
 				AND = {
@@ -7863,9 +7863,8 @@ character_view_bg = {
 								culture = { has_cultural_pillar = heritage_dunedain }
 								culture = { has_cultural_pillar = heritage_northern_adunaic }
 							}
-							NOR = {
+							NOT = {
 								has_culture = culture:dunedain_ranger
-								has_culture = culture:uialedain
 							}
 						}
 					}
@@ -7886,10 +7885,7 @@ character_view_bg = {
 					capital_province = {
 						geographical_region = middleearth_west_arnor
 					}
-					OR = {
-						has_culture = culture:dunedain_ranger
-						has_culture = culture:uialedain
-					}
+					has_culture = culture:dunedain_ranger
 				}
 				AND = {
 					exists = primary_spouse
@@ -7899,10 +7895,7 @@ character_view_bg = {
 							capital_province = {
 								geographical_region = middleearth_west_arnor
 							}
-							OR = {
-								has_culture = culture:dunedain_ranger
-								has_culture = culture:uialedain
-							}
+							has_culture = culture:dunedain_ranger
 						}
 					}
 				}
@@ -7914,10 +7907,7 @@ character_view_bg = {
 							capital_province = {
 								geographical_region = middleearth_west_arnor
 							}
-							OR = {
-								has_culture = culture:dunedain_ranger
-								has_culture = culture:uialedain
-							}
+							has_culture = culture:dunedain_ranger
 						}
 					}
 				}
@@ -7929,10 +7919,7 @@ character_view_bg = {
 							capital_province = {
 								geographical_region = middleearth_west_arnor
 							}
-							OR = {
-								has_culture = culture:dunedain_ranger
-								has_culture = culture:uialedain
-							}
+							has_culture = culture:dunedain_ranger
 						}
 					}
 				}
@@ -7950,10 +7937,7 @@ character_view_bg = {
 					capital_province = {
 						geographical_region = middleearth_west_arnor
 					}
-					OR = {
-						has_culture = culture:dunedain_ranger
-						has_culture = culture:uialedain
-					}
+					has_culture = culture:dunedain_ranger
 				}
 				AND = {
 					exists = primary_spouse
@@ -7963,10 +7947,7 @@ character_view_bg = {
 							capital_province = {
 								geographical_region = middleearth_west_arnor
 							}
-							OR = {
-								has_culture = culture:dunedain_ranger
-								has_culture = culture:uialedain
-							}
+							has_culture = culture:dunedain_ranger
 						}
 					}
 				}
@@ -7978,10 +7959,7 @@ character_view_bg = {
 							capital_province = {
 								geographical_region = middleearth_west_arnor
 							}
-							OR = {
-								has_culture = culture:dunedain_ranger
-								has_culture = culture:uialedain
-							}
+							has_culture = culture:dunedain_ranger
 						}
 					}
 				}
@@ -7993,10 +7971,7 @@ character_view_bg = {
 							capital_province = {
 								geographical_region = middleearth_west_arnor
 							}
-							OR = {
-								has_culture = culture:dunedain_ranger
-								has_culture = culture:uialedain
-							}
+							has_culture = culture:dunedain_ranger
 						}
 					}
 				}
@@ -8295,6 +8270,237 @@ character_view_bg = {
 				}
 	 		}
 	 	}
+	}
+
+	# Harshandatt High
+	texture = {
+		reference = "character_view/throneroom_harshandatt_high_ai.dds"
+
+		trigger = {
+			OR = {
+				AND = {
+				 	exists = primary_title
+					primary_title.tier > tier_duchy
+					culture = { has_cultural_pillar = heritage_harshandatt }
+				}
+				AND = {
+					exists = primary_spouse
+					primary_spouse = {
+						exists = primary_title
+						primary_title.tier > tier_duchy
+						culture = { has_cultural_pillar = heritage_harshandatt }
+					}
+				}
+				AND = {
+					exists = betrothed
+					betrothed = {
+						exists = primary_title
+						primary_title.tier > tier_duchy
+						culture = { has_cultural_pillar = heritage_harshandatt }
+					}
+				}
+				AND = {
+					exists = host
+					host = {
+						exists = primary_title
+						primary_title.tier > tier_duchy
+						culture = { has_cultural_pillar = heritage_harshandatt }
+					}
+				}
+			}
+		}
+	}
+	
+	environment = {
+		reference = "environment_cw_fp2_iberian_throneroom_main"
+
+		trigger = {
+			OR = {
+				AND = {
+				 	exists = primary_title
+					primary_title.tier > tier_duchy
+					culture = { has_cultural_pillar = heritage_harshandatt }
+				}
+				AND = {
+					exists = primary_spouse
+					primary_spouse = {
+						exists = primary_title
+						primary_title.tier > tier_duchy
+						culture = { has_cultural_pillar = heritage_harshandatt }
+					}
+				}
+				AND = {
+					exists = betrothed
+					betrothed = {
+						exists = primary_title
+						primary_title.tier > tier_duchy
+						culture = { has_cultural_pillar = heritage_harshandatt }
+					}
+				}
+				AND = {
+					exists = host
+					host = {
+						exists = primary_title
+						primary_title.tier > tier_duchy
+						culture = { has_cultural_pillar = heritage_harshandatt }
+					}
+				}
+			}
+		}
+	}
+
+	# Harshandatt Mid
+	texture = {
+		reference = "character_view/throneroom_harshandatt_mid_ai.dds"
+
+		trigger = {
+			OR = {
+				AND = {
+				 	exists = primary_title
+					primary_title.tier = tier_duchy
+					culture = { has_cultural_pillar = heritage_harshandatt }
+				}
+				AND = {
+					exists = primary_spouse
+					primary_spouse = {
+						exists = primary_title
+						primary_title.tier = tier_duchy
+						culture = { has_cultural_pillar = heritage_harshandatt }
+					}
+				}
+				AND = {
+					exists = betrothed
+					betrothed = {
+						exists = primary_title
+						primary_title.tier = tier_duchy
+						culture = { has_cultural_pillar = heritage_harshandatt }
+					}
+				}
+				AND = {
+					exists = host
+					host = {
+						exists = primary_title
+						primary_title.tier = tier_duchy
+						culture = { has_cultural_pillar = heritage_harshandatt }
+					}
+				}
+			}
+		}
+	}
+	
+	environment = {
+		reference = "environment_cw_fp2_iberian_throneroom_main"
+
+		trigger = {
+			OR = {
+				AND = {
+				 	exists = primary_title
+					primary_title.tier = tier_duchy
+					culture = { has_cultural_pillar = heritage_harshandatt }
+				}
+				AND = {
+					exists = primary_spouse
+					primary_spouse = {
+						exists = primary_title
+						primary_title.tier = tier_duchy
+						culture = { has_cultural_pillar = heritage_harshandatt }
+					}
+				}
+				AND = {
+					exists = betrothed
+					betrothed = {
+						exists = primary_title
+						primary_title.tier = tier_duchy
+						culture = { has_cultural_pillar = heritage_harshandatt }
+					}
+				}
+				AND = {
+					exists = host
+					host = {
+						exists = primary_title
+						primary_title.tier = tier_duchy
+						culture = { has_cultural_pillar = heritage_harshandatt }
+					}
+				}
+			}
+		}
+	}
+
+	# Harshandatt Low
+	texture = {
+		reference = "character_view/throneroom_harshandatt_low_ai.dds"
+
+		trigger = {
+			OR = {
+				AND = {
+				 	exists = primary_title
+					primary_title.tier < tier_duchy
+					culture = { has_cultural_pillar = heritage_harshandatt }
+				}
+				AND = {
+					exists = primary_spouse
+					primary_spouse = {
+						exists = primary_title
+						primary_title.tier < tier_duchy
+						culture = { has_cultural_pillar = heritage_harshandatt }
+					}
+				}
+				AND = {
+					exists = betrothed
+					betrothed = {
+						exists = primary_title
+						primary_title.tier < tier_duchy
+						culture = { has_cultural_pillar = heritage_harshandatt }
+					}
+				}
+				AND = {
+					exists = host
+					host = {
+						exists = primary_title
+						primary_title.tier < tier_duchy
+						culture = { has_cultural_pillar = heritage_harshandatt }
+					}
+				}
+			}
+		}
+	}
+	
+	environment = {
+		reference = "environment_cw_fp2_iberian_throneroom_main"
+
+		trigger = {
+			OR = {
+				AND = {
+				 	exists = primary_title
+					primary_title.tier < tier_duchy
+					culture = { has_cultural_pillar = heritage_harshandatt }
+				}
+				AND = {
+					exists = primary_spouse
+					primary_spouse = {
+						exists = primary_title
+						primary_title.tier < tier_duchy
+						culture = { has_cultural_pillar = heritage_harshandatt }
+					}
+				}
+				AND = {
+					exists = betrothed
+					betrothed = {
+						exists = primary_title
+						primary_title.tier < tier_duchy
+						culture = { has_cultural_pillar = heritage_harshandatt }
+					}
+				}
+				AND = {
+					exists = host
+					host = {
+						exists = primary_title
+						primary_title.tier < tier_duchy
+						culture = { has_cultural_pillar = heritage_harshandatt }
+					}
+				}
+			}
+		}
 	}
 
 
@@ -13421,7 +13627,7 @@ character_view_bg = {
 
 		trigger = {
 			exists = primary_title
-			primary_title.tier >= tier_kingdom
+			#primary_title.tier >= tier_kingdom
 			capital_province = {
 				# geographical_region = custom_greater_ray
 				OR = {
@@ -13431,7 +13637,7 @@ character_view_bg = {
 				}
 			}
 			NOT = { is_elf = yes }
-			# primary_title.tier >= tier_empire #LotR
+			primary_title.tier >= tier_empire 
 			# has_graphical_india_region_trigger = yes
 		}
 	}
@@ -13441,7 +13647,7 @@ character_view_bg = {
 
 		trigger = {
 			exists = primary_title
-			primary_title.tier >= tier_kingdom
+			#primary_title.tier >= tier_kingdom
 			capital_province = {
 				# geographical_region = custom_greater_ray
 				OR = {
@@ -13451,7 +13657,7 @@ character_view_bg = {
 				}
 			}
 			NOT = { is_elf = yes }
-			# primary_title.tier >= tier_empire #LotR
+			primary_title.tier >= tier_empire
 			# has_graphical_india_region_trigger = yes
 		}
 	}
@@ -13465,7 +13671,7 @@ character_view_bg = {
 					exists = primary_spouse
 					primary_spouse = {
 						exists = primary_title
-						primary_title.tier >= tier_kingdom
+						#primary_title.tier >= tier_kingdom
 						capital_province = {
 							# geographical_region = custom_greater_ray
 							OR = {
@@ -13475,7 +13681,7 @@ character_view_bg = {
 							}
 						}
 						NOT = { is_elf = yes }
-						# primary_title.tier >= tier_empire #LotR
+						primary_title.tier >= tier_empire 
 						# has_graphical_india_region_trigger = yes
 					}
 				}
@@ -13493,7 +13699,7 @@ character_view_bg = {
 							}
 						}
 						NOT = { is_elf = yes }
-						# primary_title.tier >= tier_empire #LotR
+						primary_title.tier >= tier_empire
 						# has_graphical_india_region_trigger = yes
 					}
 				}
@@ -13501,7 +13707,7 @@ character_view_bg = {
 					liege.diarch ?= this
 					liege ?= {
 						exists = primary_title
-						primary_title.tier >= tier_kingdom
+						#primary_title.tier >= tier_kingdom
 						capital_province = {
 							# geographical_region = custom_greater_ray
 							OR = {
@@ -13511,7 +13717,7 @@ character_view_bg = {
 							}
 						}
 						NOT = { is_elf = yes }
-						# primary_title.tier >= tier_empire #LotR
+						primary_title.tier >= tier_empire
 						# has_graphical_india_region_trigger = yes
 					}
 				}
@@ -13670,6 +13876,15 @@ character_view_bg = {
 				}
 			}
 			is_character_window_main_character = no
+		}
+	}
+	
+	# Eastern, regular
+	texture = {
+		reference = "event_scenes/bp1_courtyard_mena.dds"
+
+		trigger = {
+			has_graphical_mena_region_trigger = yes
 		}
 	}
 
@@ -14953,15 +15168,6 @@ character_private = {
 	}
 
 	##########################################
-
-	# Eastern, regular
-	texture = {
-		reference = "event_scenes/bp1_courtyard_mena.dds"
-
-		trigger = {
-			has_graphical_mena_region_trigger = yes
-		}
-	}
 
 	##########################################
 
