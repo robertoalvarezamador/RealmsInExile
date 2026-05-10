@@ -11777,12 +11777,19 @@ wastelands.9999 = {
 		exists = scope:scoped_county
 	}
 	immediate = {
+		scope:scoped_county.holder = { save_scope_as = original_title_holder }
+
+		error_log = "[original_title_holder.GetLogName] | WAC | Original Title Holder"
+		error_log = "[temporary_title_holder.GetLogName] | WAC | Temporary Title Holder"
+		error_log = "[scoped_county.GetLogName] | WAC | Title To Transfer"
+
 		lotr_WAC_transfer_titles_effect = {
 			COUNTY = scope:scoped_county
 			HOLDER = scope:temporary_title_holder
 		}
 		if = {
 			limit = { scope:temporary_title_holder = { is_ruler = yes highest_held_title_tier >= tier_county } }
+			error_log = "WAC | Set government of [original_title_holder.GetLogName]"
 			scope:original_title_holder = {
 				switch = {
 					trigger = government_has_flag
@@ -11798,6 +11805,7 @@ wastelands.9999 = {
 				}
 			}
 		}
+		error_log = "WAC | Government Change Complete"
 	}
 	option = {
 		name = LOREM_IPSUM_TITLE
