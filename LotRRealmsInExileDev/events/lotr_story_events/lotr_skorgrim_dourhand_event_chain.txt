@@ -914,7 +914,7 @@ skorgrim_dourhand.1001 = { # The Dark Throne of Carn Dum
 	}
 }
 
-skorgrim_dourhand.1002 = { # A consideration
+skorgrim_dourhand.1002 = { # A Pawn's Recompense
 	content_source = realms_dlc
 	type = character_event
 	title = skorgrim_dourhand.1002.t
@@ -935,10 +935,15 @@ skorgrim_dourhand.1002 = { # A consideration
 		animation = personality_rational
 	}
 
+	lower_center_portrait = {
+		character = scope:sauron
+	}
+
 	immediate = {
 		play_music_cue = lotr_cue_nazgul
 		character:lineofdourhand17 = { save_scope_as = skorgrim_dourhand }
 		character:nazgul1 = { save_scope_as = witch_king }
+		character:lineofsauron = { save_scope_as = sauron }
 		random_artifact = {
 			limit = { has_variable = ring_of_firebeards }
 			save_scope_as = ring_of_firebeards
@@ -956,25 +961,21 @@ skorgrim_dourhand.1002 = { # A consideration
 	}
 	artifact = {
 		target = scope:ring_of_broadbeams
-		position = lower_center_portrait
+		position = lower_left_portrait
 		trigger = { exists = scope:ring_of_broadbeams }
 	}
 
-	option = { # Here is the immortality!
+	option = { # Your service has come to an end, Skorgrim...
 		name =  skorgrim_dourhand.1002.a
 		custom_tooltip = skorgrim_dourhand_death_wk
 		scope:witch_king = {
-			add_dread = 30 #He technically gains 52 due modifiers (at game start, event triggered via console)
+			add_dread = 30 #He technically gains 52 due to modifiers (at game start, event triggered via console)
 		}
 		scope:skorgrim_dourhand = {
 			trigger_event = {
 				id = skorgrim_dourhand.1003 # Skorgrim's death
         	 	days = 0
 			}	
-		}
-		imprison_character_effect = {
-			TARGET = scope:skorgrim_dourhand
-			IMPRISONER = scope:witch_king
 		}
 		ai_chance = {
 			base = 100 # Needs modifiers
@@ -986,7 +987,7 @@ skorgrim_dourhand.1002 = { # A consideration
 		custom_tooltip = skorgrim_dourhand_pact_wk
 		#scope:skorgrim_dourhand = {
 		#	trigger_event = {
-		#		id = skorgrim_dourhand.1004 # A deal Fulfilled
+		#		id = skorgrim_dourhand.1004 # A deal fulfilled
         #	 	days = 0
 		#	}	
 		#}
@@ -1003,7 +1004,7 @@ skorgrim_dourhand.1002 = { # A consideration
 	}
 }
 
-skorgrim_dourhand.1003 = { #Skorgrim's Death
+skorgrim_dourhand.1003 = { # Earning Immortality
 	content_source = realms_dlc
 	type = character_event
 	title = skorgrim_dourhand.1003.t
