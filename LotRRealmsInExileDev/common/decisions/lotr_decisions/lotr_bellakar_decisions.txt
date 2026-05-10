@@ -89,7 +89,6 @@ decision_reclaim_mardruak = {
 	}
 }
 
-
 ## The Korlean League ##
 decision_restore_korlean_league = {
 	title = decision_restore_korlean_league_title
@@ -129,9 +128,10 @@ decision_restore_korlean_league = {
 			OR = {
 				has_doctrine = tenet_adunaic_birthright
 				has_doctrine = tenet_adunaic_mandate 
+				has_doctrine = tenet_memory_of_akallabeth
 			}
 		}
-				
+
 		highest_held_title_tier < tier_kingdom
 
 		NOT = { exists = title:k_korlea.holder }
@@ -1497,7 +1497,7 @@ decision_tame_desert = {
 decision_subdue_sarwa = {
 	title = decision_subdue_sarwa
 	picture = {
-		reference = "gfx/interface/illustrations/decisions/decision_numenorean_ship.dds"
+		reference = "gfx/interface/illustrations/decisions/decision_control_trade_in_the_bay_of_ormal.dds"
 	}
 	
 	sort_order = 500
@@ -1929,6 +1929,69 @@ decision_bellakar_tulwang_annexation = {
 		}
 	}
 	
+}
+
+decision_launch_korlean_expedition = { # Rise of Angmar Korlea story content start
+	title = decision_launch_korlean_expedition
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_numenorean_ship.dds"
+	}
+
+	sort_order = 500
+	
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 0
+		empire = 24
+		hegemony = 24
+	}
+	ai_potential = {
+		always = yes
+	}
+
+	selection_tooltip = decision_launch_korlean_expedition_tooltip
+	desc = decision_launch_korlean_expedition_desc
+	confirm_text = decision_launch_korlean_expedition_confirm
+	
+	decision_group_type = realms_in_exile_minor
+	
+	is_shown = {
+		has_title = title:d_korlea
+		has_character_flag = korlea_expedition_ready
+		NOT = {
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:decision_launch_korlean_expedition
+			}
+		}
+		
+	}
+	is_valid = {
+		has_title = title:d_korlea
+	}
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_available_adult = yes
+		is_at_war = no
+	}
+	
+	effect = {
+		custom_tooltip = decision_launch_korlean_expedition_tt 
+		remove_character_flag = korlea_expedition_ready
+		add_to_global_variable_list = {
+			name = unavailable_unique_decisions
+			target = flag:decision_launch_korlean_expedition
+		}
+		if = {
+			limit = { has_dlc_feature = roads_to_power }
+			trigger_event = korlea.0001
+		}
+		else = {
+			trigger_event = korlea.0002 # Poor people version of the event (no laamps, sorry Cameron)
+		}
+	}
 }
 
 ### Minor Flavor Decisions ###

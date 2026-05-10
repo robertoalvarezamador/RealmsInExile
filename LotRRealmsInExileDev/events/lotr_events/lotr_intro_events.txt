@@ -3843,7 +3843,6 @@ lotr_intro_events.6805 = { # Introduction to Mardat of Sûza-Rîy
 	}
 }
 
-
 lotr_intro_events.6806 = { #Introduction to Fariyin/Gusar/Tandi rulers
 	content_source = realms_dlc
 	type = character_event
@@ -3889,6 +3888,41 @@ lotr_intro_events.6807 = { # Introduction to King Bogho of Darsalan ~ LW
 	
 	option = { # There is a tempest in me...
 		name = lotr_intro_events.6807.a
+	}
+}
+
+lotr_intro_events.6809 = { # Introduction to Sakalkhad of Korlea - Rise of Angmar
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.6809.t
+	desc = lotr_intro_events.6809.desc
+	theme = sailing_activity
+	override_background = { reference = docks_adunai }
+	window = visit_settlement_window
+	left_portrait = {
+		character = scope:belphegor
+		animation = personality_callous
+	}
+	center_portrait = {
+		character = scope:lominzil
+		animation = storyteller
+	}
+	right_portrait = {
+		character = scope:nimruzir
+		animation = writing
+	}
+	lower_left_portrait = {
+		character = root
+	}
+	immediate = {
+		character:lineofnilubel25littlebrother = { save_scope_as = belphegor }
+		character:lineofostiohincadet23littlesister = { save_scope_as = lominzil }
+		character:lineborodiriath96brother = { save_scope_as = nimruzir }
+	}
+	option = { # A new Expedition shall be launched
+		name = lotr_intro_events.6809.a
+		add_character_flag = korlea_expedition_ready
+		custom_tooltip = lotr_intro_events.6809.a.tt
 	}
 }
 
