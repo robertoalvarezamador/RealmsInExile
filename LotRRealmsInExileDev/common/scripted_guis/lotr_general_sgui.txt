@@ -683,14 +683,18 @@ is_landed_elf_gui = {
 	}
 }
 
-is_landed_elf_valinor_gui = {
+is_landed_elf_hope_icon_gui = {
 	is_valid = { 
 		is_elf = yes
 		is_ruler = yes
 		NOT = {
-			root.capital_county = {
-				is_title_in_valinor = yes
+			OR = {
+				root.capital_county = {
+					is_title_in_valinor = yes
+				}
+				government_has_flag = government_is_holy_order
 			}
+			
 		}
 	}
 }
