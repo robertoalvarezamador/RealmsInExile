@@ -1,0 +1,182 @@
+﻿namespace = korlea
+
+korlea.0001 = { # Expedition Start! Select your fighter!
+	content_source = realms_dlc
+	type = character_event	
+	title = korlea.0001.t
+	desc = korlea.0001.desc
+	theme = sailing_activity
+
+	override_background = {
+		reference = docks
+	}
+
+	right_portrait = {
+		character = root
+		animation = thinking
+	}
+	lower_left_portrait = {
+		character = scope:belphegor
+	}
+    lower_center_portrait = {
+		character = scope:lominzil
+	}
+    lower_right_portrait = {
+		character = scope:nimruzir
+	}
+	immediate = {
+		character:lineofnilubel25littlebrother = { save_scope_as = belphegor }
+		character:lineofostiohincadet23littlesister = { save_scope_as = lominzil }
+		character:lineborodiriath96brother = { save_scope_as = nimruzir }
+	}
+	option = { # Select Belphegor (and play as him)
+		name = korlea.0001.a
+		show_as_tooltip = { set_player_character = scope:belphegor }
+		scope:belphegor = {
+			create_landless_adventurer_title_effect = {
+				REASON = flag:voluntary
+				FLAVOR_CHAR = root
+			}
+			trigger_event = { id = ep3_laamps.0030 days = 2 }
+			save_scope_as = selected_expeditionary
+		}
+		scope:lominzil = { save_scope_as = korlea_first_mate }
+		scope:nimruzir = { save_scope_as = korlea_helmsman }
+		trigger_event = korlea.0003
+	}
+	option = { # Select Lominzil (and play as her)
+		name = korlea.0001.b
+		show_as_tooltip = { set_player_character = scope:lominzil }
+		scope:lominzil = {
+			create_landless_adventurer_title_effect = {
+				REASON = flag:voluntary
+				FLAVOR_CHAR = root
+			}
+			trigger_event = { id = ep3_laamps.0030 days = 2 }
+			save_scope_as = selected_expeditionary
+		}
+		scope:belphegor = { save_scope_as = korlea_first_mate }
+		scope:nimruzir = { save_scope_as = korlea_helmsman }
+		trigger_event = korlea.0003
+	}
+	option = { # Select Nimruzir (and play as him)
+		name = korlea.0001.c
+		show_as_tooltip = { set_player_character = scope:nimruzir }
+		scope:nimruzir = {
+			create_landless_adventurer_title_effect = {
+				REASON = flag:voluntary
+				FLAVOR_CHAR = root
+			}
+			trigger_event = { id = ep3_laamps.0030 days = 2 }
+			save_scope_as = selected_expeditionary
+		}
+		scope:lominzil = { save_scope_as = korlea_first_mate }
+		scope:belphegor = { save_scope_as = korlea_helmsman }
+		trigger_event = korlea.0003
+	}
+	option = { # This is but a dream. (Opt out of story content)
+		name = korlea.0001.d
+		custom_tooltip = korlea.0001.d.tt 
+		ai_chance = { # AI skips the story content due to MP issues
+			base = 100 
+		}
+	}
+}
+
+korlea.0002 = { # Expedition Start! (Poor people version)
+	content_source = realms_dlc
+	type = character_event	
+	title = korlea.0002.t
+	desc = korlea.0002.desc
+	theme = sailing_activity
+
+	override_background = {
+		reference = docks
+	}
+
+	right_portrait = {
+		character = root
+		animation = thinking
+	}
+	lower_left_portrait = {
+		character = scope:belphegor
+	}
+    lower_center_portrait = {
+		character = scope:lominzil
+	}
+    lower_right_portrait = {
+		character = scope:nimruzir
+	}
+	immediate = {
+		character:lineofnilubel25littlebrother = { save_scope_as = belphegor }
+		character:lineofostiohincadet23littlesister = { save_scope_as = lominzil }
+		character:lineborodiriath96brother = { save_scope_as = nimruzir }
+	}
+	option = { # Select Belphegor (and play as him)
+		name = korlea.0002.a
+		show_as_tooltip = { set_player_character = scope:belphegor }
+		scope:belphegor = {
+			get_title = title:c_kaltos
+			save_scope_as = selected_expeditionary
+		}
+		scope:lominzil = { save_scope_as = korlea_first_mate }
+		scope:nimruzir = { save_scope_as = korlea_helmsman }
+		trigger_event = korlea.0003
+	}
+	option = { # Select Lominzil (and play as her)
+		name = korlea.0002.b
+		show_as_tooltip = { set_player_character = scope:lominzil }
+		scope:lominzil = {
+			get_title = title:c_kaltos
+			save_scope_as = selected_expeditionary
+		}
+		scope:belphegor = { save_scope_as = korlea_first_mate }
+		scope:nimruzir = { save_scope_as = korlea_helmsman }
+		trigger_event = korlea.0003
+	}
+	option = { # Select Nimruzir (and play as him)
+		name = korlea.0002.c
+		show_as_tooltip = { set_player_character = scope:nimruzir }
+		scope:nimruzir = {
+			get_title = title:c_kaltos
+			save_scope_as = selected_expeditionary
+		}
+		scope:belphegor = { save_scope_as = korlea_first_mate }
+		scope:lominzil = { save_scope_as = korlea_helmsman }
+		trigger_event = korlea.0003
+	}
+	option = { # This is but a dream. (Opt out of story content)
+		name = korlea.0002.d
+		custom_tooltip = korlea.0002.d.tt 
+		ai_chance = { # AI skips the story content due to MP issues
+			base = 100 
+		}
+	}
+}
+
+korlea.0003 = { # Hidden: Expedition Set-up event
+	hidden = yes
+	immediate = {
+		set_player_character = scope:selected_expeditionary
+		scope:selected_expeditionary = {
+			trigger_event = {
+				id = korlea.0004
+				days = 1
+			}
+		}
+	}
+}
+
+korlea.0004 = { # Hidden: Add courtiers & give correct camp name if laamp
+	hidden = yes
+	immediate = {
+		add_courtier = scope:korlea_first_mate
+		add_courtier = scope:korlea_helmsman
+		if = {
+			limit = { has_government = landless_adventurer_government }
+			root.primary_title = {
+				set_title_name = korlea_expedition_camp_name
+			}
+		}
+	}
+}

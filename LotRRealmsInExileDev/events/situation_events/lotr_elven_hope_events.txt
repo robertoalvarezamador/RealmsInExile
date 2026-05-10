@@ -2663,8 +2663,16 @@ elven_hope.0110 = { # A Bustling Colony
 	}
 	option = { # Let the good work continue!
 		name = elven_hope.0110.a
-		scope:colony_province = {
-			set_holding_type = elven_holding
+		if = {
+			limit = { is_elf = yes }
+			scope:colony_province = {
+				set_holding_type = elven_holding
+			}
+		}
+		else = {
+			scope:colony_province = {
+				set_holding_type = castle_holding
+			}
 		}
 		hidden_effect = {
 			if = {

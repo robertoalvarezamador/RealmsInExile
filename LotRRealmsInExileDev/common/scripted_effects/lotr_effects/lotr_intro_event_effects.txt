@@ -604,6 +604,20 @@ fire_intro_events_1349 = {
 		set_realm_capital = title:c_zimrenzil
 	}
 	
+	character:lineofisilithor28 = { # Sakalkhâd of Korlea - RoA
+		if = {
+			limit = {
+				is_alive = yes
+				is_landed = yes
+			}
+			trigger_event = {
+				id = lotr_intro_events.6809
+				days = 1
+			}
+			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = story_content }
+		}
+	}
+	
 	## HARAD ##
 	character:lineofadrais3 = { # Pakirh Adraias/Paul Atreides
 		if = {
@@ -2410,6 +2424,20 @@ fire_intro_events_3000 = {
 	}
 
 	character:solardynasty24 = { # Vâtalinar of Ray
+		if = {
+			limit = {
+				is_alive = yes
+				is_landed = yes
+			}
+			trigger_event = {
+				id = lotr_intro_events.6803
+				days = 1
+			}
+			# lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event } #Already bookmarked character
+		}
+	}
+	
+	character:lineofisilithor28 = { # Sakalkhâd of Korlea - RoA
 		if = {
 			limit = {
 				is_alive = yes
