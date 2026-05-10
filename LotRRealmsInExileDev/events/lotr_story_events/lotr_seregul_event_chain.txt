@@ -2441,8 +2441,25 @@ seregul.0251 = { # Five years to stabilize Pél!
 	}
 	after = {
 		trigger_event = {
-			id = seregul.0252
+			id = seregul.0257
 			years = 5
+		}
+	}
+}
+
+seregul.0257 = { # Balan-Lai is not helping this guy
+	hidden = yes
+	immediate = {
+		hidden_effect = {
+			random_confederation = {
+				limit = { has_variable = balan_lai_confederation }
+				remove_confederation_member = root
+			}
+			remove_trait = balan_lai_member
+		}
+		trigger_event = {
+			id = seregul.0252
+			days = 1
 		}
 	}
 }
@@ -2515,10 +2532,6 @@ seregul.0252 = { # Time's up, the heartlands of Pél revolt!
 				}
 				save_scope_as = join_war
 			}
-		}
-		hidden_effect = {
-			confederation = { remove_confederation_member = root } 
-			remove_trait = balan_lai_member
 		}
 	}
    
