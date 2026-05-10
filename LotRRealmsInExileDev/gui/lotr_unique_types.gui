@@ -1400,7 +1400,7 @@ types LotRWindowCountyViewTypes
 
 	type LotROpenAutomatedColonisationWindow = widget {
 		size = { 30 30 }
-		visible = "[HoldingView.HasHolder]"
+		visible = "[And(HoldingView.HasHolder, Not(IsObserver))]"
 		parentanchor = left
 		button_standard = {
 			size = { 30 30 }
@@ -1535,6 +1535,7 @@ types LotRAutomatedWastelandsColonisation
 {
 	type LotRAutomatedColonisationWidget = widget {
 		size = { 150 36 }
+		visible = "[Not(IsObserver)]"
 		text_multi = {
 			parentanchor = right
 			max_width = 80

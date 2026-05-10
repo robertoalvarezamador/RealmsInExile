@@ -11775,6 +11775,7 @@ wastelands.9999 = {
 	theme = diplomacy
 	trigger = {
 		exists = scope:scoped_county
+		exists = scope:scoped_county.holder
 	}
 	immediate = {
 		scope:scoped_county.holder = { save_scope_as = original_title_holder }
@@ -11788,7 +11789,10 @@ wastelands.9999 = {
 			HOLDER = scope:temporary_title_holder
 		}
 		if = {
-			limit = { scope:temporary_title_holder = { is_ruler = yes highest_held_title_tier >= tier_county } }
+			limit = {
+				scope:temporary_title_holder = { is_ruler = yes highest_held_title_tier >= tier_county }
+				scope:original_title_holder = { is_ruler = yes highest_held_title_tier >= tier_county }
+			}
 			error_log = "WAC | Set government of [original_title_holder.GetLogName]"
 			scope:original_title_holder = {
 				switch = {
@@ -11806,6 +11810,7 @@ wastelands.9999 = {
 			}
 		}
 		error_log = "WAC | Government Change Complete"
+		error_log_scopes = yes
 	}
 	option = {
 		name = LOREM_IPSUM_TITLE
@@ -11817,48 +11822,48 @@ wastelands.9999 = {
 			limit = { has_variable = prestige_to_add }
 			add_prestige = var:prestige_to_add
 		}
-		if = {
-			limit = { scope:scoped_county.title_province = { has_ongoing_construction = no } }
-			debug_log = "AI BUILD BLOCKER"
-			debug_log_scopes = yes
-			ai_attempt_to_build_building_effect = yes
-		}
+		# if = {
+		# 	limit = { scope:scoped_county.title_province = { has_ongoing_construction = no } }
+		# 	error_log = "AI BUILD BLOCKER"
+		# 	error_log_scopes = yes
+		# 	ai_attempt_to_build_building_effect = yes
+		# }
 	}
 	after = {
-		if = {
-			limit = { scope:scoped_county.title_province = { has_ongoing_construction = no } }
-			debug_log = "AI BUILD BLOCKER V2"
-			debug_log_scopes = yes
-			ai_attempt_to_build_building_effect = yes
-		}
-		if = {
-			limit = { scope:scoped_county.title_province = { has_ongoing_construction = no } }
-			debug_log = "AI BUILD BLOCKER V3"
-			debug_log_scopes = yes
-			ai_attempt_to_build_building_effect = yes
-		}
-		if = {
-			limit = { scope:scoped_county.title_province = { has_ongoing_construction = no } }
-			debug_log = "AI BUILD BLOCKER V4"
-			debug_log_scopes = yes
-			ai_attempt_to_build_building_effect = yes
-		}
-		if = {
-			limit = { scope:scoped_county.title_province = { has_ongoing_construction = no } }
-			debug_log = "AI BUILD BLOCKER V5"
-			debug_log_scopes = yes
-			ai_attempt_to_build_building_effect = yes
-		}
-		if = {
-			limit = { scope:scoped_county.title_province = { has_ongoing_construction = no } }
-			debug_log = "AI BUILD BLOCKER V6"
-			debug_log_scopes = yes
-			ai_attempt_to_build_building_effect = yes
-		}
+		# if = {
+		# 	limit = { scope:scoped_county.title_province = { has_ongoing_construction = no } }
+		# 	error_log = "AI BUILD BLOCKER V2"
+		# 	error_log_scopes = yes
+		# 	ai_attempt_to_build_building_effect = yes
+		# }
+		# if = {
+		# 	limit = { scope:scoped_county.title_province = { has_ongoing_construction = no } }
+		# 	error_log = "AI BUILD BLOCKER V3"
+		# 	error_log_scopes = yes
+		# 	ai_attempt_to_build_building_effect = yes
+		# }
+		# if = {
+		# 	limit = { scope:scoped_county.title_province = { has_ongoing_construction = no } }
+		# 	error_log = "AI BUILD BLOCKER V4"
+		# 	error_log_scopes = yes
+		# 	ai_attempt_to_build_building_effect = yes
+		# }
+		# if = {
+		# 	limit = { scope:scoped_county.title_province = { has_ongoing_construction = no } }
+		# 	v = "AI BUILD BLOCKER V5"
+		# 	error_log_scopes = yes
+		# 	ai_attempt_to_build_building_effect = yes
+		# }
+		# if = {
+		# 	limit = { scope:scoped_county.title_province = { has_ongoing_construction = no } }
+		# 	error_log = "AI BUILD BLOCKER V6"
+		# 	error_log_scopes = yes
+		# 	ai_attempt_to_build_building_effect = yes
+		# }
 
-		lotr_WAC_transfer_titles_effect = {
-			COUNTY = scope:scoped_county
-			HOLDER = scope:original_title_holder
-		}
+		# lotr_WAC_transfer_titles_effect = {
+		# 	COUNTY = scope:scoped_county
+		# 	HOLDER = scope:original_title_holder
+		# }
 	}
 }
