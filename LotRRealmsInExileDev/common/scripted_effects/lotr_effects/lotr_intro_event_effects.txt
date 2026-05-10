@@ -3141,6 +3141,32 @@ fire_intro_events_3000 = {
 		}
 	}
 
+	character:lineofdurin107 = { # Náin the Slakeless of Azanulinbar-dûm
+		if = {
+			limit = {
+				is_alive = yes
+				is_landed = yes
+			}
+			trigger_event = {
+				id = lotr_intro_events.2020
+				days = 1
+			}
+			set_relation_grudge = character:lineofazog6
+			set_relation_grudge = character:lineofazog9
+			add_opinion = {
+				target = character:lineofazog6
+				modifier = hate_opinion
+				opinion = -200
+			}	
+			add_opinion = {
+				target = character:lineofazog9
+				modifier = hate_opinion
+				opinion = -200
+			}	
+			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event } 
+		}
+	}
+
 	character:linegorin7 = { # Gorin of Nordinbad
 		if = {
 			limit = {
