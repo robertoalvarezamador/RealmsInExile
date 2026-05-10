@@ -67,11 +67,13 @@
 					list = settlement_counties
 					save_scope_as = scoped_county
 					scope:temporary_title_holder = { trigger_event = wastelands.9999 }
+					
+					lotr_WAC_transfer_titles_effect = {
+						COUNTY = scope:scoped_county
+						HOLDER = scope:original_title_holder
+					}
 				}
-				scope:temporary_title_holder = {
-					trigger_event = { id = wastelands.9997 days = 1 }
-					trigger_event = { id = wastelands.9998 days = 2 }
-				}
+				scope:temporary_title_holder = { trigger_event = wastelands.9998 }
 			}
 		}
 	}

@@ -11761,27 +11761,6 @@ wastelands.3305 = {
 	}
 }
 
-wastelands.9997 = {
-	title = LOREM_IPSUM_TITLE
-	desc = LOREM_IPSUM_DESCRIPTION
-	theme = diplomacy
-
-	option = {
-		name = LOREM_IPSUM_TITLE
-		every_held_county = {
-			limit = { title_province = { has_ongoing_construction = no } }
-			save_scope_as = scoped_county_ai
-			if = {
-				limit = { scope:scoped_county_ai.title_province = { has_ongoing_construction = no } }
-				# error_log = "AI BUILD BLOCKER V2"
-				# error_log_scopes = yes
-				ai_attempt_to_build_building_effect = yes
-			}
-		}
-	}
-}
-
-
 wastelands.9998 = {
 	hidden = yes
 
@@ -11844,16 +11823,10 @@ wastelands.9999 = {
 			add_prestige = var:prestige_to_add
 		}
 		if = {
-			limit = { scope:scoped_county.title_province = { barony_controller = scope:temporary_title_holder has_ongoing_construction = no } }
+			limit = { scope:scoped_county.title_province = { has_ongoing_construction = no } }
 			# error_log = "AI BUILD BLOCKER"
 			# error_log_scopes = yes
 			ai_attempt_to_build_building_effect = yes
-		}
-	}
-	after = {
-		lotr_WAC_transfer_titles_effect = {
-			COUNTY = scope:scoped_county
-			HOLDER = scope:original_title_holder
 		}
 	}
 }
