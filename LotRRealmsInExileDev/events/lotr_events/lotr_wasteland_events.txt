@@ -11773,8 +11773,8 @@ wastelands.9997 = {
 			save_scope_as = scoped_county_ai
 			if = {
 				limit = { scope:scoped_county_ai.title_province = { has_ongoing_construction = no } }
-				# error_log = "AI BUILD BLOCKER V2"
-				# error_log_scopes = yes
+				error_log = "AI BUILD BLOCKER V2"
+				error_log_scopes = yes
 				ai_attempt_to_build_building_effect = yes
 			}
 		}
@@ -11801,9 +11801,9 @@ wastelands.9999 = {
 	immediate = {
 		scope:scoped_county.holder = { save_scope_as = original_title_holder }
 
-		# error_log = "[original_title_holder.GetLogName] | WAC | Original Title Holder"
-		# error_log = "[temporary_title_holder.GetLogName] | WAC | Temporary Title Holder"
-		# error_log = "[scoped_county.GetLogName] | WAC | Title To Transfer"
+		error_log = "[original_title_holder.GetLogName] | WAC | Original Title Holder"
+		error_log = "[temporary_title_holder.GetLogName] | WAC | Temporary Title Holder"
+		error_log = "[scoped_county.GetLogName] | WAC | Title To Transfer"
 
 		lotr_WAC_transfer_titles_effect = {
 			COUNTY = scope:scoped_county
@@ -11814,7 +11814,7 @@ wastelands.9999 = {
 				scope:temporary_title_holder = { is_ruler = yes highest_held_title_tier >= tier_county }
 				scope:original_title_holder = { is_ruler = yes highest_held_title_tier >= tier_county }
 			}
-			# error_log = "WAC | Set government of [original_title_holder.GetLogName]"
+			error_log = "WAC | Set government of [original_title_holder.GetLogName]"
 			scope:original_title_holder = {
 				switch = {
 					trigger = government_has_flag
@@ -11830,8 +11830,8 @@ wastelands.9999 = {
 				}
 			}
 		}
-		# error_log = "WAC | Government Change Complete"
-		# error_log_scopes = yes
+		error_log = "WAC | Government Change Complete"
+		error_log_scopes = yes
 	}
 	option = {
 		name = LOREM_IPSUM_TITLE
@@ -11845,8 +11845,8 @@ wastelands.9999 = {
 		}
 		if = {
 			limit = { scope:scoped_county.title_province = { barony_controller = scope:temporary_title_holder has_ongoing_construction = no } }
-			# error_log = "AI BUILD BLOCKER"
-			# error_log_scopes = yes
+			error_log = "AI BUILD BLOCKER"
+			error_log_scopes = yes
 			ai_attempt_to_build_building_effect = yes
 		}
 	}
