@@ -17,14 +17,13 @@
 		}
 	}
 	effect_group = { # Remove blockers - WAI
-		months = 3
-		# days = 5
+		# months = 3
+		days = 5
 		trigger = { 
 			has_variable = title_to_colonise
 		}
 		triggered_effect = {
 			effect = {
-				story_owner = { save_scope_as = original_title_holder }
 				create_character = {
 					name = "temp_holder"
 					employer = root.story_owner
@@ -69,14 +68,14 @@
 					save_scope_as = scoped_county
 					scope:temporary_title_holder = { trigger_event = wastelands.9999 }
 				}
-				scope:temporary_title_holder = { trigger_event = wastelands.9998 }
+				# scope:temporary_title_holder = { trigger_event = { days = 1 id = wastelands.9998 } }
 			}
 		}
 	}
 	
 	effect_group = { # Colonise a wastelands county + Upgrade holding
-		months = 6
-		# days = 5
+		# months = 6
+		days = 5
 		triggered_effect = { #Colonise wastelands county - WAI
 			trigger = {
 				story_owner = {
