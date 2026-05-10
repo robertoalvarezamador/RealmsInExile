@@ -1514,6 +1514,38 @@ lotr_intro_events.2019 = { # Introduction to Gráin of the Sons of Náin ~ War o
 	}
 }
 
+lotr_intro_events.2020 = { # Introduction to Náin the Slakeless of Azanulinbar-dum ~ War of the Ring
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.2020.t
+	desc = lotr_intro_events.2020.desc
+	theme = dwarven
+	override_background = { reference = throne_room_dwarf }
+	
+	immediate = { play_music_cue = lotr_cue_dwarves }
+	
+	right_portrait = {
+		character = root
+		animation = personality_vengeful
+	}
+
+	lower_left_portrait = {
+		character = character:lineofdurin90
+	}
+
+	lower_center_portrait = {
+		character = character:lineofazog6
+	}
+
+	lower_right_portrait = {
+		character = character:lineofdurin91
+	}
+	
+	option = { 
+		name = lotr_intro_events.2020.a
+	}
+}
+
 ########################
 ###					 ###
 ### Orc Intro Events ###
