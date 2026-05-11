@@ -1037,7 +1037,6 @@ seregul.0005 = { #What to do with the defeated?
 			change_title_holder_include_vassals = {
 				holder = title:k_pel.holder
 				change = scope:change
-				take_baronies = yes
 			}
 			random_list = {
 				33 = {
@@ -1094,7 +1093,6 @@ seregul.0005 = { #What to do with the defeated?
 			change_title_holder_include_vassals = {
 				holder = scope:potential_oligarchic_vassal
 				change = scope:change
-				take_baronies = yes
 			}
 		}
 		resolve_title_and_vassal_change = scope:change
@@ -1145,7 +1143,6 @@ seregul.0005 = { #What to do with the defeated?
 			change_title_holder_include_vassals = {
 				holder = scope:local_oligarchic_vassal
 				change = scope:change
-				take_baronies = yes
 			}
 		}
 		resolve_title_and_vassal_change = scope:change
@@ -1910,8 +1907,8 @@ seregul.0104 = { # Conquering the Mag
 		scope:defender = {
 			every_held_title = {
 				limit = { target_is_de_jure_liege_or_above = title:k_pel }
-				title_tier = county
-				add_to_list = revoke_titles
+				title_tier >= county
+				add_to_list ?= revoke_titles
 			}
 		}
 	}
@@ -1927,7 +1924,6 @@ seregul.0104 = { # Conquering the Mag
 			change_title_holder_include_vassals ?= {
 				holder = root
 				change = scope:change
-				take_baronies = yes
 			}
 		}
 		resolve_title_and_vassal_change = scope:change
@@ -1961,14 +1957,13 @@ seregul.0104 = { # Conquering the Mag
 		create_title_and_vassal_change = {
 			type = granted
 			save_scope_as = change
-			add_claim_on_loss = yes
+			add_claim_on_loss = no
 		}
 		every_in_list = {
 			list = revoke_titles
 			change_title_holder_include_vassals ?= {
 				holder = character:lineofbandit1
 				change = scope:change
-				take_baronies = yes
 			}
 		}
 		resolve_title_and_vassal_change = scope:change
@@ -2332,15 +2327,13 @@ seregul.0251 = { # Five years to stabilize Pél!
 	option = { # I have unfinished business in Barasi
 		name = seregul.0251.b
 		trigger = { 
-			NOT = { 
-				completely_controls = title:d_barasi
-				title:d_barasi = { 
-					any_de_jure_county_holder = { 
-						is_independent_ruler = yes
-						NOT = { is_at_war_with = character:lineofagathohin173 } 
-					} 
+			NOT = { completely_controls = title:d_barasi }
+			title:d_barasi = { 
+				any_de_jure_county_holder = { 
+					is_independent_ruler = yes
+					NOT = { is_at_war_with = character:lineofagathohin173 } 
 				}
-			} 
+			}
 		}
 		every_in_list = {
 			list = target_character
@@ -2369,15 +2362,13 @@ seregul.0251 = { # Five years to stabilize Pél!
 	option = { # I have unfinished business in the East
 		name = seregul.0252.c
 		trigger = { 
-			NOT = { 
-				completely_controls = title:d_shanwo
-				title:d_shanwo = { 
-					any_de_jure_county_holder = {
-						is_independent_ruler = yes
-						NOT = { is_at_war_with = character:lineofagathohin173 } 
-					} 
-				}
-			} 
+			NOT = { completely_controls = title:d_shanwo }
+			title:d_shanwo = { 
+				any_de_jure_county_holder = {
+					is_independent_ruler = yes
+					NOT = { is_at_war_with = character:lineofagathohin173 } 
+				} 
+			}
 		}
 		every_in_list = {
 			list = target_character_2
@@ -2406,15 +2397,13 @@ seregul.0251 = { # Five years to stabilize Pél!
 	option = { # I have unfinished business in the West
 		name = seregul.0252.d
 		trigger = { 
-			NOT = { 
-				completely_controls = title:d_pel
-				title:d_pel = {
-					any_de_jure_county_holder = { 
-						is_independent_ruler = yes
-						NOT = { is_at_war_with = character:lineofagathohin173 } 
-					}
+			NOT = { completely_controls = title:d_pel }
+			title:d_pel = {
+				any_de_jure_county_holder = { 
+					is_independent_ruler = yes
+					NOT = { is_at_war_with = character:lineofagathohin173 } 
 				}
-			} 
+			}
 		}
 		every_in_list = {
 			list = target_character_3
@@ -4844,7 +4833,7 @@ seregul.0417 = { # A new Prince of Pél, probably a placeholder event until we c
 				create_title_and_vassal_change = {
 					type = usurped
 					save_scope_as = change2
-					add_claim_on_loss = no
+					add_claim_on_loss = yes
 				}
 				title:c_arpel = {
 					change_title_holder = {
