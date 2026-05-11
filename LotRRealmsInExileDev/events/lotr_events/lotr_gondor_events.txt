@@ -2912,7 +2912,7 @@ gondor.0517 = { #Aragorn wedding-bot if he was too stupid to do it himself
 
 		if = {  #Arwen marriage handling
 			limit = {
-				betrothed = character:lineofelrond4 
+				betrothed = character:lineofelrond4
 			}
 			if = {
 				limit = {
@@ -2943,6 +2943,14 @@ gondor.0517 = { #Aragorn wedding-bot if he was too stupid to do it himself
 					id = gondor.0508
 					days = 100
 				}
+			}
+			else = {
+				# remove promise
+				clean_grand_wedding_betrothal_variables = yes
+				# First of all, the betrothal is broken
+				break_betrothal = character:lineofelrond4
+				# The alliance is broken
+				break_alliance = character:lineofelrond1
 			}
 		}
 		else = { 
