@@ -12937,7 +12937,7 @@ lineofhor45 = {
 ### House Gorin of Nordinbad ###
 ################################
 
-linegorin0 = { # Discoverer of Nordinbad
+linegorin1 = { # Discoverer of Nordinbad
     name = Gorin
 
     dynasty = dynasty_gorin
@@ -12961,73 +12961,6 @@ linegorin0 = { # Discoverer of Nordinbad
     prowess = 6
 
     trait = education_stewardship_4
-
-    6134.2.13 = {
-        birth = yes
-    }
-
-    6256.1.1 = {
-        add_spouse = linegorin0wife
-    }
-
-    6399.8.25 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
-
-linegorin0wife = {
-    name = Bett_i
-    female = yes
-
-    religion = faith_khazad
-    culture = longbeards
-    sexuality = heterosexual
-
-    trait = just
-    trait = diligent
-    trait = fickle
-
-    diplomacy = 4
-    martial = 5
-    stewardship = 3
-    intrigue = 7
-    learning = 5
-    prowess = 4
-
-    trait = education_intrigue_2
-
-    6176.4.21 = {
-        birth = yes
-    }
-
-    6434.8.25 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
-
-linegorin1 = {
-    name = Morgrim
-
-    dynasty = dynasty_gorin
-    religion = faith_khazad
-    culture = longbeards
-    sexuality = heterosexual
-
-    father = linegorin0
-    mother = linegorin0wife
-
-    trait = content
-    trait = gregarious
-    trait = calm
-
-    diplomacy = 5
-    martial = 3
-    stewardship = 6
-    intrigue = 7
-    learning = 4
-    prowess = 3
-
-    trait = education_diplomacy_3
 
     6259.9.3 = {
         birth = yes
@@ -67030,10 +66963,19 @@ lineofgundri1 = { # Gundri, Veteran of Nordinbad, from WitN
 
     sexuality = heterosexual
 
-    trait = education_martial_3
 	trait = brave
 	trait = just
 	trait = honest
+
+    diplomacy = 2
+	martial = 10
+	stewardship = 5
+	intrigue = 4
+	learning = 6
+	prowess = 11
+
+    trait = education_martial_3
+
     trait = loyal
     trait = education_martial_prowess_3
 
@@ -67050,6 +66992,52 @@ lineofgundri1 = { # Gundri, Veteran of Nordinbad, from WitN
 	}
 	7057.5.17 = { # Dies in the defence of Nordinbad
 		death = { death_reason = death_battle }
+	}
+}
+
+lineofburi = { # Buri, Blacksmith of Nordinbad, from WitN
+	name = Buri
+
+	religion = faith_khazad
+	culture = longbeards
+
+    dna = buri_of_nordinbad_dna
+
+    sexuality = heterosexual
+
+	trait = diligent
+	trait = greedy
+	trait = ambitious
+
+	diplomacy = 4
+	martial = 6
+	stewardship = 7
+	intrigue = 3
+	learning = 9
+	prowess = 8
+
+    trait = education_learning_4
+
+    trait = lifestyle_artifact_crafting
+
+    trait = physique_good_2
+
+	6845.2.20 = {
+		birth = yes
+		employer = linegorin7 # Gorin of Nordinbad
+	}
+    6945.2.20 = {
+        effect = {
+            add_trait_xp = {
+                trait = lifestyle_artifact_crafting
+                track = weapon_smith
+                value = 67
+            }
+        }
+	}
+    
+	7128.2.21 = {
+		death = { death_reason = death_natural_causes }
 	}
 }
 
