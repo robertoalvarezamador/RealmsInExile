@@ -8613,6 +8613,32 @@
 		}
 	}
 
+	buri_of_nordinbad_portrait = { # Buri the Blacksmith of Nordinbad from the War in the North game
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = male_hair_mountain_orc_01
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = all_beards
+				accessory = male_beard_fp2_iberian_muslim_01
+			}
+		}   
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				exists = this
+				exists = character:lineofburi
+				this = character:lineofburi
+			}
+		}
+	}
+
 	anar_of_house_gorin_portrait = { # Khathza-zul Longbeard in Ibriz-Garan
 		dna_modifiers = {
 			accessory = {

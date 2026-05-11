@@ -67030,10 +67030,19 @@ lineofgundri1 = { # Gundri, Veteran of Nordinbad, from WitN
 
     sexuality = heterosexual
 
-    trait = education_martial_3
 	trait = brave
 	trait = just
 	trait = honest
+
+    diplomacy = 2
+	martial = 10
+	stewardship = 5
+	intrigue = 4
+	learning = 6
+	prowess = 11
+
+    trait = education_martial_3
+
     trait = loyal
     trait = education_martial_prowess_3
 
@@ -67050,6 +67059,50 @@ lineofgundri1 = { # Gundri, Veteran of Nordinbad, from WitN
 	}
 	7057.5.17 = { # Dies in the defence of Nordinbad
 		death = { death_reason = death_battle }
+	}
+}
+
+lineofburi = { # Buri, Blacksmith of Nordinbad, from WitN
+	name = Buri
+
+	religion = faith_khazad
+	culture = longbeards
+
+    dna = buri_of_nordinbad_dna
+
+    sexuality = heterosexual
+
+	trait = diligent
+	trait = greedy
+	trait = ambitious
+
+	diplomacy = 4
+	martial = 6
+	stewardship = 7
+	intrigue = 3
+	learning = 9
+	prowess = 8
+
+    trait = education_learning_4
+
+    trait = lifestyle_artifact_crafting
+
+	6845.2.20 = {
+		birth = yes
+		employer = linegorin7 # Gorin of Nordinbad
+	}
+    6945.2.20 = {
+        effect = {
+            add_trait_xp = {
+                trait = lifestyle_artifact_crafting
+                track = weapon_smith
+                value = 67
+            }
+        }
+	}
+    
+	7128.2.21 = {
+		death = { death_reason = death_natural_causes }
 	}
 }
 
