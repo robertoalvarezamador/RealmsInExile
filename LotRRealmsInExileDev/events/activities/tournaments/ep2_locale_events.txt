@@ -5487,11 +5487,14 @@ ep2_locale_events.3002 = {
 			}
 			add_character_flag = is_naked
 		}
-		scope:lech2 ?= { #LotR
+		scope:lech2 ?= {
 			hidden_effect = {
-				had_sex_with_effect = {
-					CHARACTER = scope:lech3
-					PREGNANCY_CHANCE = 50
+				if = { #LotR
+					limit = { exists = scope:lech3 }
+					had_sex_with_effect = {
+						CHARACTER = scope:lech3
+						PREGNANCY_CHANCE = 50
+					}
 				}
 			}
 			random_secret = {
