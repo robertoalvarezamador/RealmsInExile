@@ -1,5 +1,7 @@
 ﻿namespace = korlea
 
+### Set up Arc ###
+
 korlea.0001 = { # Expedition Start! Select your fighter!
 	content_source = realms_dlc
 	type = character_event	
@@ -172,11 +174,470 @@ korlea.0004 = { # Hidden: Add courtiers & give correct camp name if laamp
 	immediate = {
 		add_courtier = scope:korlea_first_mate
 		add_courtier = scope:korlea_helmsman
+		add_gold = 300
+		domicile ?= { 
+			change_provisions = major_provisions_gain 
+			add_domicile_building = camp_main_02
+			add_domicile_building = baggage_train_01
+			add_domicile_building = barber_tent_01
+			add_domicile_building = baggage_train_02
+			add_domicile_building = barber_tent_02						
+		}
 		if = {
 			limit = { has_government = landless_adventurer_government }
 			root.primary_title = {
 				set_title_name = korlea_expedition_camp_name
 			}
 		}
+		trigger_event = korlea.0005
+	}
+}
+
+korlea.0005 = { # Setting Sail
+	content_source = realms_dlc
+	type = character_event	
+	title = korlea.0005.t
+	desc = korlea.0005.desc
+	theme = sailing_activity
+
+	override_background = {
+		reference = docks
+	}
+
+	left_portrait = {
+		character = root
+		animation = survey
+	}
+	right_portrait = {
+		character = scope:korlea_first_mate
+		animation = throne_room_conversation_1
+	}
+
+	immediate = {
+		character:lineofnilubel25littlebrother = { save_scope_as = belphegor }
+		character:lineofostiohincadet23littlesister = { save_scope_as = lominzil }
+		character:lineborodiriath96brother = { save_scope_as = nimruzir }
+		hidden_effect = { #give free caravan master
+			if = {
+				limit = { NOT = { employs_court_position = travel_leader_court_position } }
+				create_character = {
+					template = travel_leader_court_position_template
+					employer = root
+					save_scope_as = caravan_master
+				}
+				appoint_court_position = {
+					recipient = scope:caravan_master
+					court_position = travel_leader_court_position
+				}
+			}
+		}
+		if = {
+			limit = { root = character:lineofostiohincadet23littlesister }
+			scope:belphegor = { save_scope_as = korlea_first_mate }
+		}
+		else = {
+			scope:lominzil = { save_scope_as = korlea_first_mate }
+		}
+	}
+	option = { # Travel to Bozisha-Dar before continueing south
+		name = korlea.0005.a 
+		custom_tooltip = korlea.0005.a.tt
+		start_travel_plan = { #Travel to the border
+			destination = title:c_bozisha_dar.title_province
+			players_use_planner = no
+			on_arrival_event = korlea.0006
+		}
+	}
+	option = { # Go directly south, skip Bozisha-Dar
+		name = korlea.0005.b
+		custom_tooltip = korlea.0005.b.tt
+		start_travel_plan = { #Travel to the border
+			destination = title:c_sunira.title_province
+			players_use_planner = no
+			on_arrival_event = korlea.0050
+		}
+	}
+	after = { 
+		trigger_event = { # Get the first crew event
+			id = korlea.0020
+			days = 7
+		}
+	}
+}
+
+### Bozisha-Dar Arc ###
+
+korlea.0006 = { # Arrival at Bozisha-Dar - we present the letter from Sakalkhad
+	content_source = realms_dlc
+	type = character_event	
+	title = korlea.0006.t
+	desc = korlea.0006.desc
+	theme = travel
+
+	override_background = {
+		reference = tgp_docks_asia
+	}
+
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	right_portrait = {
+		character = scope:korlea_first_mate
+		animation = personality_callous
+	}
+
+	immediate = {
+		character:lineofnilubel25littlebrother = { save_scope_as = belphegor }
+		character:lineofostiohincadet23littlesister = { save_scope_as = lominzil }
+		character:lineborodiriath96brother = { save_scope_as = nimruzir }
+		if = {
+			limit = { root = character:lineofostiohincadet23littlesister }
+			scope:belphegor = { save_scope_as = korlea_first_mate }
+		}
+		else = {
+			scope:lominzil = { save_scope_as = korlea_first_mate }
+		}
+		current_travel_plan = { cancel_travel_plan = yes }
+	}
+	option = { # Just stock up on provisions and then continue the expedition
+		name = korlea.0006.a 
+		custom_tooltip = korlea.0006.a.tt
+		if = {
+			limit = { has_government = landless_adventurer_government }
+			domicile ?= { change_provisions = minor_provisions_gain }
+		}
+		else = {
+			add_gold = 15 
+		}
+		start_travel_plan = { #Travel to the border
+			destination = title:c_sunira.title_province
+			players_use_planner = no
+			on_arrival_event = korlea.0050
+		}
+	}
+	option = { # Explore the city
+		name = korlea.0006.b
+		custom_tooltip = korlea.0006.b.tt
+		trigger_event = korlea.0007
+	}
+}
+
+korlea.0007 = { # Bozisha-Dar - the Markets
+	content_source = realms_dlc
+	type = character_event	
+	title = korlea.0007.t
+	desc = korlea.0007.desc
+	theme = stewardship
+
+	override_background = {
+		reference = market
+	}
+
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:ray_merchant
+		animation = personality_greedy
+	}
+
+	immediate = {
+		character:lineofnilubel25littlebrother = { save_scope_as = belphegor }
+		character:lineofostiohincadet23littlesister = { save_scope_as = lominzil }
+		character:lineborodiriath96brother = { save_scope_as = nimruzir }
+		create_character = { 
+			location = root.location
+			culture = culture:bozishnarud
+			faith = faith:faith_ray
+			gender_female_chance = 0
+			after_creation = {
+				save_scope_as = ray_merchant
+			}
+		}
+	}
+	option = { # Buy something 
+		name = korlea.0007.a 
+		custom_tooltip = korlea.0006.a.tt
+		remove_short_term_gold = 20
+		random_list = {
+			20 = { # You buy food 
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = korlea.0007.a.food
+					left_icon = root
+					right_icon = scope:ray_merchant
+					add_character_modifier = {
+						modifier = ate_good_meal
+						years = 3
+					}
+				}
+			}
+			20 = { # You buy a warfare book 
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = korlea.0007.a.martial
+					left_icon = root
+					right_icon = scope:ray_merchant
+					add_martial_lifestyle_xp = medium_lifestyle_xp
+				}
+			}
+			20 = { # You listen to a story about Ray
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = korlea.0007.a.diplo
+					left_icon = root
+					right_icon = scope:ray_merchant
+					add_diplomacy_lifestyle_xp = medium_lifestyle_xp
+				}
+			}
+			20 = { # You buy a Ring	
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = korlea.0007.a.ring
+					left_icon = root
+					right_icon = scope:ray_merchant
+					create_artifact_ring_effect = {
+						OWNER = root
+						SMITH = scope:ray_merchant
+					}
+					if = {
+						limit = { exists = scope:newly_created_artifact }
+						scope:newly_created_artifact = {
+							set_artifact_name = house_founder_ring_name
+							set_artifact_description = house_founder_ring_desc
+						}
+					}
+				}
+			}
+			20 = { # You get scammed
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = korlea.0007.a.scam
+					left_icon = root
+					right_icon = scope:ray_merchant
+					add_opinion = {
+						modifier = insulted_opinion
+						target = scope:ray_merchant
+						opinion = -15
+					}
+				}
+			}
+		}
+	}
+	option = { # Don't buy anything, just look around
+		name = korlea.0007.b
+		custom_tooltip = korlea.0007.b.tt
+		add_learning_lifestyle_xp = medium_lifestyle_xp
+	}
+	after = {
+		trigger_event = korlea.0008
+	}
+}
+
+korlea.0008 = { # Bozisha-Dar - An Invitation from the Kralyi
+	content_source = realms_dlc
+	type = character_event	
+	title = korlea.0008.t
+	desc = korlea.0008.desc
+	theme = crown
+
+	override_background = {
+		reference = market
+	}
+
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+	right_portrait = {
+		character = scope:bozisha_dar_guard
+		animation = marshal_shield
+	}
+	lower_center_portrait = {
+		character = scope:rayholder 
+	}
+
+	immediate = {
+		character:lineofnilubel25littlebrother = { save_scope_as = belphegor }
+		character:lineofostiohincadet23littlesister = { save_scope_as = lominzil }
+		character:lineborodiriath96brother = { save_scope_as = nimruzir }
+		title:c_bozisha_dar.holder = { save_scope_as = rayholder }
+		create_character = { 
+			location = root.location
+			culture = culture:bozishnarud
+			faith = faith:faith_ray
+			gender_female_chance = 0
+			after_creation = {
+				save_scope_as = bozisha_dar_guard
+			}
+		}
+	}
+	
+	option = { # Aye we'll go see him 
+		name = korlea.0008.a
+		custom_tooltip = korlea.0008.a.tt
+		trigger_event = korlea.0009
+		add_prestige = minor_prestige_gain
+	}
+	option = { # Nah we're outta here
+		name = korlea.0008.b
+		custom_tooltip = korlea.0008.b.tt
+		scope:rayholder = {
+			add_opinion = {
+				modifier = insulted_opinion
+				target = root
+				opinion = -25
+			}
+		}
+		start_travel_plan = { #Travel to the border
+			destination = title:c_sunira.title_province
+			players_use_planner = no
+			on_arrival_event = korlea.0050
+		}
+	}
+}
+
+korlea.0009 = { # Bozisha-Dar - In the Palace of the Kralyi
+	content_source = realms_dlc
+	type = character_event	
+	title = korlea.0009.t
+	desc = korlea.0009.desc
+	theme = diplomacy
+
+	override_background = {
+		reference = throne_room_east
+	}
+
+	left_portrait = {
+		character = root
+		animation = throne_room_conversation_1
+	}
+	right_portrait = {
+		character = scope:rayholder
+		animation = personality_compassionate
+	}
+
+	immediate = {
+		character:lineofnilubel25littlebrother = { save_scope_as = belphegor }
+		character:lineofostiohincadet23littlesister = { save_scope_as = lominzil }
+		character:lineborodiriath96brother = { save_scope_as = nimruzir }
+		title:c_bozisha_dar.holder = { save_scope_as = rayholder }
+		add_gold = 100
+	}
+	option = { # Wow thank you!
+		name = korlea.0009.a
+		scope:rayholder = {
+			add_opinion = {
+				modifier = pleased_opinion
+				target = root
+				opinion = 15
+			}
+		}
+		start_travel_plan = { #Travel to the border
+			destination = title:c_sunira.title_province
+			players_use_planner = no
+			on_arrival_event = korlea.0050
+		}
+	}
+}
+
+### Crew events, part 1 ###
+korlea.0020 = { # Crew of the Dream-chaser #1 - Life at Sea
+	content_source = realms_dlc
+	type = character_event	
+	title = korlea.0020.t
+	desc = korlea.0020.desc
+	theme = sailing_activity
+
+	override_background = {
+		reference = ocean
+	}
+
+	left_portrait = {
+		character = root
+		animation = throne_room_conversation_1
+	}
+	right_portrait = {
+		character = scope:korlea_first_mate
+		animation = thinking
+	}
+
+	immediate = {
+		character:lineofnilubel25littlebrother = { save_scope_as = belphegor }
+		character:lineofostiohincadet23littlesister = { save_scope_as = lominzil }
+		character:lineborodiriath96brother = { save_scope_as = nimruzir }
+		if = {
+			limit = { root = character:lineofostiohincadet23littlesister }
+			scope:belphegor = { save_scope_as = korlea_first_mate }
+		}
+		else = {
+			scope:lominzil = { save_scope_as = korlea_first_mate }
+		}
+	}
+	option = { # The ocean has a certain charm, doesn't it?
+		name = korlea.0020.a
+		progress_towards_friend_effect = {
+			REASON = friend_hunt_conversation_impressed
+			CHARACTER = scope:korlea_first_mate
+			OPINION = default_friend_opinion
+		}
+	}
+	option = { # Ugh, stop questioning my decisions
+		name = korlea.0020.b
+		progress_towards_rival_effect = {
+			CHARACTER = scope:korlea_first_mate
+			OPINION = default_rival_opinion
+			REASON = rival_humiliated
+		}
+	}
+	option = { # I really enjoy your company...
+		name = korlea.0020.c
+		progress_towards_lover_effect = {
+			REASON = lover_feast_crush
+			CHARACTER = scope:korlea_first_mate
+			OPINION = default_lover_opinion
+		}
+	}
+}
+
+### Tulwang Arc ###
+korlea.0050 = { # An island of corsairs?
+	content_source = realms_dlc
+	type = character_event	
+	title = korlea.0050.t
+	desc = korlea.0050.desc
+	theme = raid
+
+	override_background = {
+		reference = docks_tribal
+	}
+
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	right_portrait = {
+		character = scope:korlea_first_mate
+		animation = marshal
+	}
+
+	immediate = {
+		character:lineofnilubel25littlebrother = { save_scope_as = belphegor }
+		character:lineofostiohincadet23littlesister = { save_scope_as = lominzil }
+		character:lineborodiriath96brother = { save_scope_as = nimruzir }
+		current_travel_plan = { cancel_travel_plan = yes }
+		if = {
+			limit = { root = character:lineofostiohincadet23littlesister }
+			scope:belphegor = { save_scope_as = korlea_first_mate }
+		}
+		else = {
+			scope:lominzil = { save_scope_as = korlea_first_mate }
+		}
+	}
+	option = { # Scary, we should move on
+		name = korlea.0050.a
+		#custom_tooltip = korlea.0050.a.tt 
 	}
 }
