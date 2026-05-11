@@ -4757,6 +4757,10 @@ lotr_travel_events_cities.1050 = {
 						limit = {
 							NOT = { has_trait = lifestyle_mariner }
 							lotr_can_sail = yes
+							NAND = {
+								is_ai = yes
+								number_of_lifestyle_traits <= 2
+							}
 						}
 						add_trait = lifestyle_mariner
 						add_martial_lifestyle_xp = massive_lifestyle_experience
@@ -4799,6 +4803,10 @@ lotr_travel_events_cities.1050 = {
 							OR = {
 								culture = { has_cultural_parameter = sailing_traits_more_common }
 								faith = { has_doctrine_parameter = sailing_traits_more_common_faith }
+							}
+							NAND = {
+								is_ai = yes
+								number_of_lifestyle_traits <= 2
 							}
 						}
 						add_trait = lifestyle_mariner
