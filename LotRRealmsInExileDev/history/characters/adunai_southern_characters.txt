@@ -379,7 +379,7 @@ lineofanballukkhorohin3wife = { # make noble later, you know the drill
 		}	
 	}
 }
-lineofanballukkhorohin4 = { # Brother of Pharazbâr, Sakulbâr the Daring
+lineofanballukkhorohin4 = { # Son (yes Alran, Son!) of Pharazbâr, Sakulbâr the Daring
 	name = Sakulba_a_r
     dna = sakulbar_anbaluk_roa_dna
 
@@ -387,8 +387,8 @@ lineofanballukkhorohin4 = { # Brother of Pharazbâr, Sakulbâr the Daring
 	religion = faith_anballukhor
 	culture = anbalukkhori
 	
-	father = lineofanballukkhorohin2
-	mother = lineofanballukkhorohin2wife
+	father = lineofanballukkhorohin3
+	mother = lineofanballukkhorohin3wife
 	
 	trait = physique_good_2
 	trait = education_martial_4	
@@ -405,7 +405,7 @@ lineofanballukkhorohin4 = { # Brother of Pharazbâr, Sakulbâr the Daring
 	learning = 6
 	prowess = 8
 
-	5301.8.11 = {
+	5341.8.11 = {
 		birth = yes		
 		give_nickname = nick_the_daring
 		effect = {		
@@ -436,7 +436,7 @@ lineofanballukkhorohin5 = { # Balkazîr the Shipwright, inventor of many naval i
 	trait = gregarious
 	trait = diligent
 	trait = stubborn
-	trait = blood_of_numenor_5
+	trait = blood_of_numenor_4
 	trait = lifestyle_mariner
 				
 	5442.4.22 = {
@@ -471,7 +471,7 @@ lineofanballukkhorohin6 = { # Zimrikhâz	the Resplendent, who lived off the weal
 	trait = generous
 	trait = lazy
 	trait = content
-	trait = blood_of_numenor_5
+	trait = blood_of_numenor_4
 				
 	5552.4.19 = {
 		birth = yes	
@@ -505,7 +505,7 @@ lineofanballukkhorohin7 = { # Lômizîr the Mystic
 	trait = content
 	trait = vengeful
 	trait = lifestyle_mystic
-	trait = blood_of_numenor_5
+	trait = blood_of_numenor_4
 				
 	5631.12.30 = {
 		birth = yes		
@@ -541,7 +541,7 @@ lineofanballukkhorohin8 = { # Mûrazôr the Long-Lived
 	trait = lifestyle_mystic
 				
 
-	trait = blood_of_numenor_5
+	trait = blood_of_numenor_4
 	5747.7.21 = {
 		birth = yes	
 	}
@@ -567,7 +567,7 @@ lineofanballukkhorohin9 = {
 	trait = brave
 				
 
-	trait = blood_of_numenor_5
+	trait = blood_of_numenor_4
 	5802.6.29 = {
 		birth = yes		
 	}
@@ -33314,26 +33314,6 @@ lineofarunnardu1a3a1a1 = {
     }
 }
 
-lineofarunnarduANGMARTEMP = { # Rise of Angmar Ruler
-    name = Sirkuphursa_a_n
-    
-    dynasty = dynasty_arunnardu # Cadet, AERIEN NOTE FROM ALRAIN: bastard founder or wild oat founder
-    religion = faith_anballukhor
-    culture = anbalukkhori
-
-    trait = blood_of_numenor_5
-
-    5254.1.19 = {
-        birth = yes
-    }
-
-    5439.12.1 = {
-        death = {
-            death_reason = death_natural_causes
-        }
-    }
-}
-
 lineofarunnardu1a3a1b1 = {
     name = Bala_a_kho_o_ri_i_
     female = yes
@@ -33664,7 +33644,2053 @@ lineofimrathorohil2a1b1 = {
 	}
 }
 
-# Other
+### House Zôrnitîr - Bastard-founded cadet 
+lineofarunnarducadet1 = {
+    name = Inzilzu_u_r
+
+    dynasty_house = house_zornitir
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    sexuality = heterosexual
+	father = lineofarunnardu1a3a1a1
+
+    trait = blood_of_numenor_4
+	trait = wild_oat
+    trait = greedy
+    trait = fickle
+    trait = ambitious
+
+    diplomacy = 5
+    martial = 7
+    stewardship = 5
+    intrigue = 2
+    learning = 4
+    prowess = 7
+
+    trait = education_martial_3
+
+    4000.11.26 = {
+        birth = yes
+    }
+
+    4030.10.7 = {
+        add_spouse = lineofarunnarducadet2
+    }
+
+    4152.12.7 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofarunnarducadet2 = {
+    name = Arkha_a_de_e_th
+    female = yes
+
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_4
+
+    trait = craven
+    trait = callous
+    trait = forgiving
+
+    diplomacy = 4
+    martial = 6
+    stewardship = 1
+    intrigue = 6
+    learning = 4
+    prowess = 4
+
+    trait = education_martial_3
+
+    4013.2.21 = {
+        birth = yes
+    }
+
+    4165.3.12 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofarunnarducadet3 = {
+    name = Tamarzi_i_r
+
+    dynasty_house = house_zornitir
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    father = lineofarunnarducadet1
+    mother = lineofarunnarducadet2
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_4
+
+    trait = paranoid
+    trait = humble
+    trait = sadistic
+
+    diplomacy = 3
+    martial = 6
+    stewardship = 9
+    intrigue = 4
+    learning = 4
+    prowess = 3
+
+    trait = education_stewardship_4
+
+    4076.10.1 = {
+        birth = yes
+    }
+
+    4136.4.8 = {
+        add_spouse = lineofarunnarducadet4
+    }
+
+    4227.9.1 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofarunnarducadet4 = {
+    name = Mu_u_re_e_th
+    female = yes
+
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_4
+
+    trait = wrathful
+    trait = gluttonous
+    trait = lazy
+
+    diplomacy = 1
+    martial = 4
+    stewardship = 4
+    intrigue = 4
+    learning = 8
+    prowess = 9
+
+    trait = education_learning_2
+
+    4066.4.15 = {
+        birth = yes
+    }
+
+    4183.11.12 = {
+        death = { death_reason = death_cancer }
+    }
+}
+
+lineofarunnarducadet5 = {
+    name = Zimrikha_a_z
+
+    dynasty_house = house_zornitir
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    father = lineofarunnarducadet3
+    mother = lineofarunnarducadet4
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_4
+
+    trait = generous
+    trait = patient
+    trait = stubborn
+
+    diplomacy = 3
+    martial = 3
+    stewardship = 5
+    intrigue = 2
+    learning = 4
+    prowess = 8
+
+    trait = education_stewardship_2
+
+    4136.11.7 = {
+        birth = yes
+    }
+
+    4169.12.9 = {
+        add_spouse = lineofarunnarducadet6
+    }
+
+    4179.1.3 = {
+        death = { death_reason = death_smallpox }
+    }
+}
+
+lineofarunnarducadet6 = {
+    name = Marme_e_phe_e_l
+    female = yes
+
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_4
+
+    trait = compassionate
+    trait = just
+    trait = arrogant
+
+    diplomacy = 4
+    martial = 3
+    stewardship = 4
+    intrigue = 6
+    learning = 7
+    prowess = 7
+
+    trait = education_learning_1
+
+    4126.4.23 = {
+        birth = yes
+    }
+
+    4285.4.6 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofarunnarducadet7 = {
+    name = Alukho_o_r
+
+    dynasty_house = house_zornitir
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    father = lineofarunnarducadet5
+    mother = lineofarunnarducadet6
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_4
+
+    trait = arbitrary
+    trait = shy
+    trait = forgiving
+
+    diplomacy = 3
+    martial = 2
+    stewardship = 3
+    intrigue = 9
+    learning = 1
+    prowess = 5
+
+    trait = education_intrigue_2
+
+    4169.3.19 = {
+        birth = yes
+    }
+
+    4204.11.21 = {
+        add_spouse = lineofarunnarducadet8
+    }
+
+    4297.5.8 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofarunnarducadet8 = {
+    name = Naldu_u_re_e_th
+    female = yes
+
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_4
+
+    trait = lazy
+    trait = just
+    trait = honest
+
+    diplomacy = 2
+    martial = 8
+    stewardship = 5
+    intrigue = 5
+    learning = 4
+    prowess = 3
+
+    trait = education_martial_3
+
+    4161.12.15 = {
+        birth = yes
+    }
+
+    4290.12.11 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofarunnarducadet9 = {
+    name = Marme_e_do_o_n
+
+    dynasty_house = house_zornitir
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    father = lineofarunnarducadet7
+    mother = lineofarunnarducadet8
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_4
+
+    trait = paranoid
+    trait = brave
+    trait = ambitious
+
+    diplomacy = 2
+    martial = 4
+    stewardship = 2
+    intrigue = 1
+    learning = 4
+    prowess = 6
+
+    trait = education_martial_2
+
+    4230.7.11 = {
+        birth = yes
+    }
+
+    4263.3.8 = {
+        add_spouse = lineofarunnarducadet10
+    }
+
+    4380.10.26 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofarunnarducadet10 = {
+    name = Lo_o_miphe_e_l
+    female = yes
+
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_4
+
+    trait = greedy
+    trait = forgiving
+    trait = lustful
+
+    diplomacy = 5
+    martial = 8
+    stewardship = 4
+    intrigue = 2
+    learning = 5
+    prowess = 5
+
+    trait = education_martial_2
+
+    4220.5.3 = {
+        birth = yes
+    }
+
+    4355.5.23 = {
+        death = { death_reason = death_smallpox }
+    }
+}
+
+lineofarunnarducadet11 = {
+    name = Be_e_lphaza_a_n
+
+    dynasty_house = house_zornitir
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    father = lineofarunnarducadet9
+    mother = lineofarunnarducadet10
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_4
+
+    trait = humble
+    trait = lustful
+    trait = compassionate
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 6
+    intrigue = 6
+    learning = 3
+    prowess = 6
+
+    trait = education_stewardship_2
+
+    4278.12.16 = {
+        birth = yes
+    }
+
+    4310.3.26 = {
+        add_spouse = lineofarunnarducadet12
+    }
+
+    4387.10.3 = {
+        death = { death_reason = death_murder  }
+    }
+}
+
+lineofarunnarducadet12 = {
+    name = Imra_a_be_e_th
+    female = yes
+
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_4
+
+    trait = fickle
+    trait = diligent
+    trait = gregarious
+
+    diplomacy = 3
+    martial = 4
+    stewardship = 1
+    intrigue = 5
+    learning = 3
+    prowess = 7
+
+    trait = education_intrigue_3
+
+    4269.5.9 = {
+        birth = yes
+    }
+
+    4320.11.20 = {
+        death = { death_reason = death_typhus }
+    }
+}
+
+lineofarunnarducadet13 = {
+    name = Kadarzagar
+
+    dynasty_house = house_zornitir
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    father = lineofarunnarducadet11
+    mother = lineofarunnarducadet12
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_4
+
+    trait = deceitful
+    trait = calm
+    trait = just
+
+    diplomacy = 8
+    martial = 3
+    stewardship = 7
+    intrigue = 6
+    learning = 3
+    prowess = 3
+
+    trait = education_diplomacy_2
+
+    4319.3.6 = {
+        birth = yes
+    }
+
+    4366.1.16 = {
+        add_spouse = lineofarunnarducadet14
+    }
+
+    4469.7.16 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofarunnarducadet14 = {
+    name = Izinduphe_e_l
+    female = yes
+
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_4
+
+    trait = craven
+    trait = forgiving
+    trait = deceitful
+
+    diplomacy = 7
+    martial = 5
+    stewardship = 4
+    intrigue = 7
+    learning = 6
+    prowess = 6
+
+    trait = education_diplomacy_3
+
+    4313.6.2 = {
+        birth = yes
+    }
+
+    4445.5.18 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofarunnarducadet15 = {
+    name = Kadarzagar
+
+    dynasty_house = house_zornitir
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    father = lineofarunnarducadet13
+    mother = lineofarunnarducadet14
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_4
+
+    trait = generous
+    trait = patient
+    trait = content
+
+    diplomacy = 4
+    martial = 7
+    stewardship = 4
+    intrigue = 5
+    learning = 4
+    prowess = 4
+
+    trait = education_martial_3
+
+    4370.1.21 = {
+        birth = yes
+    }
+
+    4418.5.24 = {
+        add_spouse = lineofarunnarducadet16
+    }
+
+    4491.10.9 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofarunnarducadet16 = {
+    name = Avale_e_phe_e_l
+    female = yes
+
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_4
+
+    trait = forgiving
+    trait = fickle
+    trait = lustful
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 5
+    intrigue = 4
+    learning = 6
+    prowess = 5
+
+    trait = education_learning_2
+
+    4361.2.5 = {
+        birth = yes
+    }
+
+    4481.6.28 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofarunnarducadet17 = {
+    name = Be_e_lphaza_a_n
+
+    dynasty_house = house_zornitir
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    father = lineofarunnarducadet15
+    mother = lineofarunnarducadet16
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_4
+
+    trait = gluttonous
+    trait = lustful
+    trait = trusting
+
+    diplomacy = 8
+    martial = 2
+    stewardship = 1
+    intrigue = 7
+    learning = 4
+    prowess = 5
+
+    trait = education_diplomacy_1
+
+    4431.7.27 = {
+        birth = yes
+    }
+
+    4487.11.28 = {
+        add_spouse = lineofarunnarducadet18
+    }
+
+    4591.12.25 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofarunnarducadet18 = {
+    name = Naldu_u_re_e_th
+    female = yes
+
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_4
+
+    trait = impatient
+    trait = honest
+    trait = ambitious
+
+    diplomacy = 4
+    martial = 6
+    stewardship = 5
+    intrigue = 5
+    learning = 7
+    prowess = 6
+
+    trait = education_learning_1
+
+    4424.10.20 = {
+        birth = yes
+    }
+
+    4568.5.27 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofarunnarducadet19 = {
+    name = Inzilurud
+
+    dynasty_house = house_zornitir
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    father = lineofarunnarducadet17
+    mother = lineofarunnarducadet18
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_4
+
+    trait = greedy
+    trait = lazy
+    trait = sadistic
+
+    diplomacy = 5
+    martial = 5
+    stewardship = 5
+    intrigue = 4
+    learning = 3
+    prowess = 5
+
+    trait = education_diplomacy_4
+
+    4488.10.21 = {
+        birth = yes
+    }
+
+    4535.3.15 = {
+        add_spouse = lineofarunnarducadet20
+    }
+
+    4621.4.7 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofarunnarducadet20 = {
+    name = Arkha_a_de_e_th
+    female = yes
+
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_4
+
+    trait = wrathful
+    trait = content
+    trait = greedy
+
+    diplomacy = 8
+    martial = 5
+    stewardship = 4
+    intrigue = 9
+    learning = 3
+    prowess = 4
+
+    trait = education_intrigue_2
+
+    4482.11.11 = {
+        birth = yes
+    }
+
+    4610.3.7 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofarunnarducadet21 = {
+    name = Adu_u_naba_a_r
+
+    dynasty_house = house_zornitir
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    father = lineofarunnarducadet19
+    mother = lineofarunnarducadet20
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_4
+
+    trait = honest
+    trait = callous
+    trait = cynical
+
+    diplomacy = 4
+    martial = 6
+    stewardship = 2
+    intrigue = 6
+    learning = 5
+    prowess = 5
+
+    trait = education_martial_1
+
+    4545.4.5 = {
+        birth = yes
+    }
+
+    4593.6.5 = {
+        add_spouse = lineofarunnarducadet22
+    }
+
+    4700.7.17 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofarunnarducadet22 = {
+    name = Arphaze_e_ne_e_th
+    female = yes
+
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_4
+
+    trait = craven
+    trait = honest
+    trait = temperate
+
+    diplomacy = 6
+    martial = 4
+    stewardship = 8
+    intrigue = 7
+    learning = 5
+    prowess = 8
+
+    trait = education_stewardship_4
+
+    4535.4.4 = {
+        birth = yes
+    }
+
+    4660.11.6 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofarunnarducadet23 = {
+    name = Minulzo_o_r
+
+    dynasty_house = house_zornitir
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    father = lineofarunnarducadet21
+    mother = lineofarunnarducadet22
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_4
+
+    trait = patient
+    trait = generous
+    trait = brave
+
+    diplomacy = 2
+    martial = 5
+    stewardship = 4
+    intrigue = 3
+    learning = 3
+    prowess = 6
+
+    trait = education_martial_4
+
+    4595.12.23 = {
+        birth = yes
+    }
+
+    4655.10.11 = {
+        add_spouse = lineofarunnarducadet24
+    }
+
+    4665.5.18 = {
+        death = { death_reason = death_treatment }
+    }
+}
+
+lineofarunnarducadet24 = {
+    name = Azrune_e_th
+    female = yes
+
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_4
+
+    trait = vengeful
+    trait = stubborn
+    trait = temperate
+
+    diplomacy = 3
+    martial = 5
+    stewardship = 3
+    intrigue = 7
+    learning = 5
+    prowess = 4
+
+    trait = education_intrigue_2
+
+    4589.8.14 = {
+        birth = yes
+    }
+
+    4740.2.11 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofarunnarducadet25 = {
+    name = Zabatha_a_n
+
+    dynasty_house = house_zornitir
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    father = lineofarunnarducadet23
+    mother = lineofarunnarducadet24
+
+    sexuality = homosexual
+
+    trait = blood_of_numenor_4
+
+    trait = honest
+    trait = stubborn
+    trait = zealous
+
+    diplomacy = 3
+    martial = 3
+    stewardship = 3
+    intrigue = 1
+    learning = 5
+    prowess = 7
+
+    trait = education_learning_2
+
+    4655.8.23 = {
+        birth = yes
+    }
+
+    4715.5.10 = {
+        add_spouse = lineofarunnarducadet26
+    }
+
+    4814.7.23 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofarunnarducadet26 = {
+    name = Imra_a_be_e_th
+    female = yes
+
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_4
+
+    trait = impatient
+    trait = greedy
+    trait = calm
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 5
+    intrigue = 4
+    learning = 6
+    prowess = 3
+
+    trait = education_learning_3
+
+    4647.7.5 = {
+        birth = yes
+    }
+
+    4802.9.6 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofarunnarducadet27 = {
+    name = Nimrukha_a_z
+
+    dynasty_house = house_zornitir
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    father = lineofarunnarducadet25
+    mother = lineofarunnarducadet26
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_3
+
+    trait = sadistic
+    trait = just
+    trait = humble
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 6
+    intrigue = 2
+    learning = 4
+    prowess = 6
+
+    trait = education_stewardship_2
+
+    4717.2.9 = {
+        birth = yes
+    }
+
+    4751.6.9 = {
+        add_spouse = lineofarunnarducadet28
+    }
+
+    4830.7.17 = {
+        death = { death_reason = death_fall  }
+    }
+}
+
+lineofarunnarducadet28 = {
+    name = Ga_a_lare_e_th
+    female = yes
+
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_3
+
+    trait = lazy
+    trait = humble
+    trait = ambitious
+
+    diplomacy = 2
+    martial = 8
+    stewardship = 2
+    intrigue = 6
+    learning = 7
+    prowess = 4
+
+    trait = education_martial_4
+
+    4708.6.18 = {
+        birth = yes
+    }
+
+    4859.6.17 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofarunnarducadet29 = {
+    name = Aba_a_ragar
+
+    dynasty_house = house_zornitir
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    father = lineofarunnarducadet27
+    mother = lineofarunnarducadet28
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_3
+
+    trait = temperate
+    trait = paranoid
+    trait = vengeful
+
+    diplomacy = 3
+    martial = 5
+    stewardship = 2
+    intrigue = 6
+    learning = 2
+    prowess = 3
+
+    trait = education_intrigue_3
+
+    4756.3.21 = {
+        birth = yes
+    }
+
+    4812.12.24 = {
+        add_spouse = lineofarunnarducadet30
+    }
+
+    4915.5.20 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofarunnarducadet30 = {
+    name = Arkha_a_de_e_th
+    female = yes
+
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    sexuality = asexual
+
+    trait = blood_of_numenor_3
+
+    trait = gregarious
+    trait = brave
+    trait = generous
+
+    diplomacy = 3
+    martial = 6
+    stewardship = 7
+    intrigue = 7
+    learning = 2
+    prowess = 3
+
+    trait = education_stewardship_1
+
+    4749.10.19 = {
+        birth = yes
+    }
+
+    4880.2.3 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofarunnarducadet31 = {
+    name = Tamarzi_i_r
+
+    dynasty_house = house_zornitir
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    father = lineofarunnarducadet29
+    mother = lineofarunnarducadet30
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_3
+
+    trait = sadistic
+    trait = zealous
+    trait = humble
+
+    diplomacy = 2
+    martial = 4
+    stewardship = 1
+    intrigue = 7
+    learning = 6
+    prowess = 7
+
+    trait = education_intrigue_2
+
+    4814.5.15 = {
+        birth = yes
+    }
+
+    4852.7.23 = {
+        add_spouse = lineofarunnarducadet32
+    }
+
+    4945.8.17 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofarunnarducadet32 = {
+    name = Avale_e_phe_e_l
+    female = yes
+
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_3
+
+    trait = deceitful
+    trait = ambitious
+    trait = forgiving
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 4
+    intrigue = 5
+    learning = 4
+    prowess = 2
+
+    trait = education_intrigue_3
+
+    4805.12.14 = {
+        birth = yes
+    }
+
+    4945.11.19 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofarunnarducadet33 = {
+    name = Imruzi_i_r
+
+    dynasty_house = house_zornitir
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    father = lineofarunnarducadet31
+    mother = lineofarunnarducadet32
+
+    sexuality = homosexual
+
+    trait = blood_of_numenor_3
+
+    trait = sadistic
+    trait = paranoid
+    trait = generous
+
+    diplomacy = 9
+    martial = 4
+    stewardship = 2
+    intrigue = 6
+    learning = 1
+    prowess = 4
+
+    trait = education_diplomacy_3
+
+    4857.7.13 = {
+        birth = yes
+    }
+
+    4906.10.9 = {
+        add_spouse = lineofarunnarducadet34
+    }
+
+    4977.9.3 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofarunnarducadet34 = {
+    name = Izindahil
+    female = yes
+
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_3
+
+    trait = deceitful
+    trait = fickle
+    trait = trusting
+
+    diplomacy = 3
+    martial = 4
+    stewardship = 4
+    intrigue = 7
+    learning = 4
+    prowess = 6
+
+    trait = education_intrigue_3
+
+    4849.11.17 = {
+        birth = yes
+    }
+
+    4960.12.15 = {
+        death = { death_reason = death_dungeon  }
+    }
+}
+
+lineofarunnarducadet35 = {
+    name = Bana_a_thin
+
+    dynasty_house = house_zornitir
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    father = lineofarunnarducadet33
+    mother = lineofarunnarducadet34
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_3
+
+    trait = honest
+    trait = ambitious
+    trait = humble
+
+    diplomacy = 4
+    martial = 8
+    stewardship = 3
+    intrigue = 6
+    learning = 7
+    prowess = 4
+
+    trait = education_martial_2
+
+    4913.6.12 = {
+        birth = yes
+    }
+
+    4972.10.3 = {
+        add_spouse = lineofarunnarducadet36
+    }
+
+    5043.8.2 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofarunnarducadet36 = {
+    name = Nardu_u_phe_e_l
+    female = yes
+
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    sexuality = asexual
+
+    trait = blood_of_numenor_3
+
+    trait = temperate
+    trait = humble
+    trait = lazy
+
+    diplomacy = 4
+    martial = 7
+    stewardship = 6
+    intrigue = 3
+    learning = 4
+    prowess = 5
+
+    trait = education_martial_1
+
+    4904.7.14 = {
+        birth = yes
+    }
+
+    5025.7.3 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofarunnarducadet37 = {
+    name = Zimrikha_a_z
+
+    dynasty_house = house_zornitir
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    father = lineofarunnarducadet35
+    mother = lineofarunnarducadet36
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_3
+
+    trait = generous
+    trait = callous
+    trait = humble
+
+    diplomacy = 5
+    martial = 2
+    stewardship = 2
+    intrigue = 4
+    learning = 1
+    prowess = 3
+
+    trait = education_diplomacy_2
+
+    4972.11.24 = {
+        birth = yes
+    }
+
+    5013.8.24 = {
+        add_spouse = lineofarunnarducadet38
+    }
+
+    5099.3.13 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofarunnarducadet38 = {
+    name = Azruphe_e_l
+    female = yes
+
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_3
+
+    trait = craven
+    trait = generous
+    trait = calm
+
+    diplomacy = 3
+    martial = 6
+    stewardship = 4
+    intrigue = 6
+    learning = 3
+    prowess = 8
+
+    trait = education_martial_3
+
+    4965.12.11 = {
+        birth = yes
+    }
+
+    5121.8.28 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofarunnarducadet39 = {
+    name = Bala_a_kha_a_n
+
+    dynasty_house = house_zornitir
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    father = lineofarunnarducadet37
+    mother = lineofarunnarducadet38
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_3
+
+    trait = lustful
+    trait = calm
+    trait = diligent
+
+    diplomacy = 8
+    martial = 4
+    stewardship = 5
+    intrigue = 7
+    learning = 1
+    prowess = 7
+
+    trait = education_diplomacy_2
+
+    5019.10.18 = {
+        birth = yes
+    }
+
+    5055.3.1 = {
+        add_spouse = lineofarunnarducadet40
+    }
+
+    5164.1.1 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofarunnarducadet40 = {
+    name = Azrune_e_th
+    female = yes
+
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_3
+
+    trait = callous
+    trait = just
+    trait = brave
+
+    diplomacy = 5
+    martial = 9
+    stewardship = 1
+    intrigue = 9
+    learning = 2
+    prowess = 4
+
+    trait = education_martial_3
+
+    5010.8.15 = {
+        birth = yes
+    }
+
+    5146.3.22 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofarunnarducadet41 = {
+    name = Azgarzi_i_r
+
+    dynasty_house = house_zornitir
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    father = lineofarunnarducadet39
+    mother = lineofarunnarducadet40
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_3
+
+    trait = stubborn
+    trait = generous
+    trait = shy
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 2
+    intrigue = 5
+    learning = 4
+    prowess = 6
+
+    trait = education_intrigue_3
+
+    5061.12.20 = {
+        birth = yes
+    }
+
+    5101.11.22 = {
+        add_spouse = lineofarunnarducadet42
+    }
+
+    5182.3.5 = {
+        death = { death_reason = death_battle }
+    }
+}
+
+lineofarunnarducadet42 = {
+    name = Naldu_u_re_e_th
+    female = yes
+
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_3
+
+    trait = gluttonous
+    trait = impatient
+    trait = content
+
+    diplomacy = 6
+    martial = 2
+    stewardship = 3
+    intrigue = 9
+    learning = 6
+    prowess = 4
+
+    trait = education_intrigue_2
+
+    5053.8.28 = {
+        birth = yes
+    }
+
+    5200.1.21 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofarunnarducadet43 = {
+    name = Minuli_i_th
+    female = yes
+
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    father = lineofarunnarducadet41
+    mother = lineofarunnarducadet42
+	dynasty_house = house_zornitir
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_3
+
+    trait = diligent
+    trait = impatient
+    trait = arbitrary
+
+    diplomacy = 6
+    martial = 6
+    stewardship = 3
+    intrigue = 7
+    learning = 5
+    prowess = 8
+
+    trait = education_intrigue_2
+
+    5104.6.23 = {
+        birth = yes
+    }
+
+    5246.3.1 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofarunnarducadet44 = {
+    name = Azrukhali_i_
+    female = yes
+
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    father = lineofarunnarducadet41
+    mother = lineofarunnarducadet42
+	dynasty_house = house_zornitir
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_3
+
+    trait = ambitious
+    trait = humble
+    trait = just
+
+    diplomacy = 2
+    martial = 2
+    stewardship = 5
+    intrigue = 7
+    learning = 5
+    prowess = 5
+
+    trait = education_intrigue_2
+
+    5107.10.7 = {
+        birth = yes
+    }
+
+    5240.7.18 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofarunnarducadet45 = {
+    name = Khara_a_hil
+    female = yes
+
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    father = lineofarunnarducadet41
+    mother = lineofarunnarducadet42
+	dynasty_house = house_zornitir
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_3
+
+    trait = vengeful
+    trait = gregarious
+    trait = deceitful
+
+    diplomacy = 5
+    martial = 2
+    stewardship = 5
+    intrigue = 8
+    learning = 3
+    prowess = 3
+
+    trait = education_intrigue_2
+
+    5111.4.3 = {
+        birth = yes
+    }
+
+    5234.3.18 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofarunnarducadet46 = {
+    name = Be_e_lzagar
+
+    dynasty_house = house_zornitir
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    father = lineofarunnarducadet41
+    mother = lineofarunnarducadet42
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_3
+
+    trait = temperate
+    trait = greedy
+    trait = impatient
+
+    diplomacy = 2
+    martial = 4
+    stewardship = 2
+    intrigue = 9
+    learning = 3
+    prowess = 6
+
+    trait = education_intrigue_2
+
+    5112.10.15 = {
+        birth = yes
+    }
+
+    5142.2.6 = {
+        add_spouse = lineofarunnarducadet47
+    }
+
+    5251.8.25 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofarunnarducadet47 = {
+    name = Tamre_e_th
+    female = yes
+
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_3
+
+    trait = content
+    trait = fickle
+    trait = calm
+
+    diplomacy = 4
+    martial = 5
+    stewardship = 5
+    intrigue = 2
+    learning = 3
+    prowess = 3
+
+    trait = education_martial_2
+
+    5103.7.27 = {
+        birth = yes
+    }
+
+    5257.2.27 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofarunnarducadet48 = {
+    name = I_I_bal
+
+    dynasty_house = house_zornitir
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    father = lineofarunnarducadet46
+    mother = lineofarunnarducadet47
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_3
+
+    trait = trusting
+    trait = deceitful
+    trait = arrogant
+
+    diplomacy = 7
+    martial = 4
+    stewardship = 5
+    intrigue = 6
+    learning = 6
+    prowess = 6
+
+    trait = education_diplomacy_3
+
+    5146.12.16 = {
+        birth = yes
+    }
+
+    5184.5.10 = {
+        add_spouse = lineofarunnarducadet49
+    }
+
+    5283.6.2 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofarunnarducadet49 = {
+    name = Sarazili_i_
+    female = yes
+
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_3
+
+    trait = shy
+    trait = deceitful
+    trait = lazy
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 8
+    intrigue = 5
+    learning = 5
+    prowess = 5
+
+    trait = education_stewardship_1
+
+    5140.10.24 = {
+        birth = yes
+    }
+
+    5295.10.7 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofarunnarducadet50 = {
+    name = Minule_e_th
+    female = yes
+
+    religion = faith_anballukhor
+    culture = anbalukkhori
+	dynasty_house = house_zornitir
+
+    father = lineofarunnarducadet48
+    mother = lineofarunnarducadet49
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_3
+
+    trait = content
+    trait = vengeful
+    trait = wrathful
+
+    diplomacy = 5
+    martial = 6
+    stewardship = 4
+    intrigue = 5
+    learning = 3
+    prowess = 6
+
+    trait = education_martial_2
+
+    5206.12.8 = {
+        birth = yes
+    }
+
+    5235.5.6 = {
+        death = { death_reason = death_hunting_accident  }
+    }
+}
+
+lineofarunnarducadet51 = {
+    name = Mu_u_razor
+
+    dynasty_house = house_zornitir
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    father = lineofarunnarducadet48
+    mother = lineofarunnarducadet49
+
+    sexuality = bisexual
+
+    trait = blood_of_numenor_3
+
+    trait = trusting
+    trait = just
+    trait = brave
+
+    diplomacy = 7
+    martial = 4
+    stewardship = 5
+    intrigue = 6
+    learning = 6
+    prowess = 6
+
+    trait = education_diplomacy_3
+
+    5190.5.15 = {
+        birth = yes
+    }
+
+    5254.5.10 = {
+        add_spouse = lineofarunnarducadet52
+    }
+
+    5333.6.2 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofarunnarducadet52 = { # Make noble later
+    name = Azrune_e_th
+    female = yes
+
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_3
+
+    trait = gregarious
+    trait = impatient
+    trait = temperate
+
+    diplomacy = 6
+    martial = 3
+    stewardship = 4
+    intrigue = 7
+    learning = 6
+    prowess = 5
+
+    trait = education_intrigue_2
+
+    5199.5.12 = {
+        birth = yes
+    }
+
+    5358.11.18 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofarunnarducadet55 = {
+    name = Lo_o_mine_e_th
+    female = yes
+
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    father = lineofarunnarducadet51
+    mother = lineofarunnarducadet52
+	dynasty_house = house_zornitir
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_3
+
+    trait = deceitful
+    trait = arrogant
+    trait = wrathful
+
+    diplomacy = 5
+    martial = 4
+    stewardship = 1
+    intrigue = 4
+    learning = 8
+    prowess = 4
+
+    trait = education_learning_3
+
+    5265.9.22 = {
+        birth = yes
+    }
+
+    5406.11.5 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofarunnarducadet53 = { # Rise of Angmar Ruler
+    name = Sirkuphursa_a_n
+    
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    father = lineofarunnarducadet51
+    mother = lineofarunnarducadet52
+	dynasty_house = house_zornitir
+	
+	sexuality = heterosexual
+
+    trait = blood_of_numenor_3
+    trait = paranoid
+    trait = arrogant
+    trait = ambitious
+	trait = education_diplomacy_3
+
+    diplomacy = 6
+    martial = 4
+    stewardship = 3
+    intrigue = 3
+    learning = 5
+    prowess = 7
+
+    5256.1.19 = {
+        birth = yes
+    }
+	
+	5320.5.2 = {
+		add_spouse = lineofarunnarducadet53wife
+	}
+
+    5399.12.1 = {
+        death = {
+            death_reason = death_natural_causes
+        }
+    }
+}
+
+lineofarunnarducadet53wife = { # make noble later
+    name = Khe_e_re_e_kkali_i_
+	female = yes
+    
+    religion = faith_anballukhor
+    culture = anbalukkhori
+	
+	sexuality = heterosexual
+
+    trait = blood_of_numenor_3
+    trait = fickle
+    trait = arrogant
+    trait = cynical
+	trait = education_stewardship_3
+
+    diplomacy = 5
+    martial = 2
+    stewardship = 6
+    intrigue = 5
+    learning = 6
+    prowess = 3
+
+    5277.7.17 = {
+        birth = yes
+    }
+	
+    5409.3.12 = {
+        death = {
+            death_reason = death_natural_causes
+        }
+    }
+}
+
+lineofarunnarducadet54 = {
+    name = Azrubari_i_
+	female = yes
+    
+    religion = faith_anballukhor
+    culture = anbalukkhori
+
+    father = lineofarunnarducadet53
+    mother = lineofarunnarducadet53wife
+	dynasty_house = house_zornitir
+	
+	sexuality = heterosexual
+
+    trait = blood_of_numenor_3
+    trait = generous
+    trait = brave
+    trait = ambitious
+	trait = education_martial_4
+
+    diplomacy = 6
+    martial = 7
+    stewardship = 4
+    intrigue = 2
+    learning = 5
+    prowess = 2
+
+    5330.3.13 = {
+        birth = yes
+    }
+
+    5455.4.15 = {
+        death = {
+            death_reason = death_natural_causes
+        }
+    }
+}
+
+### Other
 
 lotr_vanity_jerman = { # Jerman vanity char - captain who got REALLY lost
 	name = Kathuphazga_a_n
