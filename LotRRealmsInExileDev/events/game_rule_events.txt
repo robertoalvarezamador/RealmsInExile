@@ -121,7 +121,15 @@ game_rule.1001 = { #by Mathilda Bjarnehed
 		is_eunuch_trigger = no
 		NOT = { has_trait = celibate }
 		NOT = { has_trait_with_flag = can_not_marry }
-		age > nubile_age #Because you need ~1 year of pregnancy
+		#LotR
+		trigger_if = {
+			limit = { is_elf = yes }
+			NOT = { has_character_modifier = elf_child_limit_modifier }
+			age_minus_10 > nubile_age #Because you need ~10 year of pregnancy
+		}
+		trigger_else = {
+			age_minus_1 > nubile_age #Because you need ~1 year of pregnancy
+		}
 		is_playable_character = yes
 		primary_title = {
 			is_mercenary_company = no
@@ -133,7 +141,6 @@ game_rule.1001 = { #by Mathilda Bjarnehed
 			has_character_flag = do_not_generate_starting_family
 			government_has_flag = government_is_herder
 			has_culture = culture:wastelands #LotR
-			is_elf = yes #LotR
 			has_character_flag = no_auto_family
 		}
 	}
@@ -150,11 +157,13 @@ game_rule.1001 = { #by Mathilda Bjarnehed
 		#In case your children are very old
 		if = {
 			limit = {
-				age >= 55
+				# age >= 55
+				health_age_equivalent >= 55
 			}
 			every_child = {
 				limit = {
-					age >= 35
+					# age >= 35
+					health_age_equivalent >= 35
 				}
 				save_scope_as = childless_heir
 				game_rule_create_spouse_and_children = { CHARACTER = scope:childless_heir LOCATION = scope:location_scope }
@@ -162,7 +171,8 @@ game_rule.1001 = { #by Mathilda Bjarnehed
 				#In case your grandchildren are very old
 				every_child = {
 					limit = {
-						age >= 35
+						# age >= 35
+						health_age_equivalent >= 35
 					}
 					save_scope_as = childless_heir
 					game_rule_create_spouse_and_children = { CHARACTER = scope:childless_heir LOCATION = scope:location_scope }
@@ -170,7 +180,8 @@ game_rule.1001 = { #by Mathilda Bjarnehed
 					#In case your great-grandchildren are very old
 					every_child = {
 						limit = {
-							age >= 35
+							# age >= 35
+							health_age_equivalent >= 35
 						}
 						save_scope_as = childless_heir
 						game_rule_create_spouse_and_children = { CHARACTER = scope:childless_heir LOCATION = scope:location_scope }
