@@ -138,6 +138,7 @@ one_handed_axe = {
                 portrait_arnorian_clothing_spouse_trigger = yes                   
             }
             NOT = { culture = culture:tanturaki }
+            NOT = { culture = culture:black_numenorean }
         }
         animations_props = artifact_axe_equipped_prop
         animations = council_marshal_decal
@@ -614,6 +615,7 @@ one_handed_axe_shield = {
                 portrait_arnorian_clothing_spouse_trigger = yes                   
             }
             NOT = { culture = culture:tanturaki }
+            NOT = { culture = culture:black_numenorean }
         }
         animations_props = artifact_axe_equipped_prop
         animations_props = numenor_shield_01
@@ -1069,6 +1071,7 @@ two_handed_longaxe = {
                 portrait_arnorian_clothing_spouse_trigger = yes         
             }
             NOT = { culture = culture:tanturaki }
+            NOT = { culture = culture:black_numenorean }
         }			
         animations_props = dunedain_longaxe_01_prop_right_hand
         animations = AI_vengeful_decal
@@ -1480,6 +1483,7 @@ one_handed_mace = {
                 portrait_arnorian_clothing_spouse_trigger = yes                   
             }
             NOT = { culture = culture:tanturaki }
+            NOT = { culture = culture:black_numenorean }
         }
         animations_props = artisan_mace_western_prop
         animations = council_marshal_decal
@@ -1996,6 +2000,7 @@ one_handed_mace_shield = {
                 portrait_arnorian_clothing_spouse_trigger = yes                   
             }
             NOT = { culture = culture:tanturaki }
+            NOT = { culture = culture:black_numenorean }
         }
         animations_props = artisan_mace_western_prop
         animations_props = numenor_shield_01
@@ -2492,6 +2497,7 @@ one_handed_mace_no_additives = {
                 portrait_arnorian_clothing_spouse_trigger = yes                   
             }
             NOT = { culture = culture:tanturaki }
+            NOT = { culture = culture:black_numenorean }
         }
         animations_props = artisan_mace_western_prop
         animations = council_marshal_decal
@@ -2844,6 +2850,7 @@ one_handed_sword = {
                 portrait_arnorian_clothing_spouse_trigger = yes         
             }
             NOT = { culture = culture:tanturaki }
+            NOT = { culture = culture:black_numenorean }
         }
         animations_props = marshal_prop_gondor
         animations = council_marshal_decal
@@ -2853,6 +2860,7 @@ one_handed_sword = {
 
     portrait_modifier = { # Black Numenorean
         trigger = {
+            NOT = { any_equipped_character_artifact = { artifact_type = sword } }
             OR = {
                 portrait_black_numenorean_clothing_spouse_trigger = yes
                 portrait_anbalukkhori_clothing_spouse_trigger = yes
@@ -2868,7 +2876,7 @@ one_handed_sword = {
     portrait_modifier = { # Rohirrim
         trigger = {
             NOT = { any_equipped_character_artifact = { artifact_type = sword } }
-           portrait_rohirrim_clothing_spouse_trigger = yes
+            portrait_rohirrim_clothing_spouse_trigger = yes
         }
         animations_props = marshal_prop_rohan
         animations = council_marshal_decal
@@ -3427,6 +3435,7 @@ one_handed_dagger = {
                 portrait_byzantine_proxy_clothing_spouse_trigger = yes
             }
             NOT = { culture = culture:tanturaki }
+            NOT = { culture = culture:black_numenorean }
         }
         animations_props = gondor_dagger_prop
         animations = AI_vengeful_decal
@@ -3665,6 +3674,7 @@ two_handed_spear = {
                 portrait_arnorian_clothing_spouse_trigger = yes         
             }
             NOT = { culture = culture:tanturaki }
+            NOT = { culture = culture:black_numenorean }
         }			
         animations_props = gondor_spear_prop_right_hand
         animations = AI_vengeful_decal
@@ -4108,15 +4118,391 @@ two_handed_hammer = {
 lefthanded_one_handed_sword = {
 
 	portrait_modifier = { # Equipped
-		trigger = {
-			any_equipped_character_artifact = { artifact_type = sword }
-		}
-		animations_props = artifact_sword_equipped_prop_left
+        trigger = {
+            any_equipped_character_artifact = { artifact_type = sword }
+            portrait_mordor_uruk_clothing_spouse_trigger = no
+            portrait_burgulhai_clothing_spouse_trigger = no
+            portrait_moria_orc_clothing_spouse_trigger = no
+            portrait_dolguldur_orc_clothing_spouse_trigger = no
+            portrait_mountain_orc_clothing_spouse_trigger = no
+            portrait_goblin_clothing_spouse_trigger = no
+            portrait_isengard_uruk_clothing_spouse_trigger = no
+            portrait_uruk_clothing_spouse_trigger = no
+            portrait_southern_orc_clothing_spouse_trigger = no
+        }
+        animations_props = artifact_sword_equipped_prop_left
+        animations = council_marshal_decal
+        animations = fat_additive
+        animations = dwarf_additive
+        animations = female_prop_fix_additive
+    }
+
+    ############
+    ### LotR ###
+    ############
+
+    ### UNIQUE WEAPON EQUIPPED ###
+
+    portrait_modifier = { # Ulairi
+        trigger = {
+            NOT = { any_equipped_character_artifact = { artifact_type = sword } }
+            culture = culture:ringwraith
+        }			
+        animations_props = ulairi_longsword_01_prop_left_hand
+        animations = council_marshal_decal
+        animations = fat_additive
+        animations = dwarf_additive
+        animations = female_prop_fix_additive
+    }
+
+    portrait_modifier = { # Narsil, Sword of Elendil
+        trigger = {
+            animation_elendil_trigger = yes
+        }
+        animations_props = narsil_sword_left_hand
 		animations = council_marshal_decal
-		animations = fat_additive
-		animations = dwarf_additive
-		animations = female_prop_fix_additive
-	}
+        animations = fat_additive
+        animations = dwarf_additive
+    }
+
+    portrait_modifier = { # Niluzagar, Ancestral Sword of the Tumakveh, Dornish Sabre AGOT Asset by Swordsman
+        trigger = {
+            OR = {
+                any_equipped_character_artifact = { has_variable = niluzagar }
+                animation_tumakveh_trigger = yes
+            }
+        }
+        animations_props = niluzagar_left_hand
+		animations = council_marshal_decal
+        animations = fat_additive
+        animations = dwarf_additive
+    }
+
+    portrait_modifier = { # Orcrist, sword of Thorin II Oakenshield
+        trigger = {
+            animation_thorin_oakenshield_trigger = yes
+        }
+        animations_props = orcrist_sword_left_hand
+		animations = council_marshal_decal
+        animations = fat_additive
+        animations = dwarf_additive
+    }
+
+     portrait_modifier = { # Glamdring
+        trigger = {
+            any_equipped_character_artifact = { has_variable = glamdring }
+        }			
+        animations_props = glamdring_left_hand
+        animations = council_marshal_decal
+        animations = fat_additive
+        animations = dwarf_additive
+        animations = female_prop_fix_additive
+    }
+
+    portrait_modifier = { # Hadhafang, Sword of Elrond
+        trigger = {
+            any_equipped_character_artifact = { has_variable = hadhafang }
+        }
+        animations_props = hadhafang_sword_left_hand
+		animations = council_marshal_decal
+        animations = fat_additive
+        animations = dwarf_additive
+    }
+
+    portrait_modifier = { # Grismaîkh
+        trigger = {
+            any_equipped_character_artifact = { has_variable = grismaikh }
+        }
+        animations_props = orc_sword_01_prop_left_hand
+        animations = council_marshal_decal
+        animations = fat_additive
+        animations = dwarf_additive
+    }
+
+    ### Humans ###
+	
+	portrait_modifier = { # Gondorian
+        trigger = {
+            NOT = { any_equipped_character_artifact = { artifact_type = sword } }
+            OR = {
+                portrait_dunedain_clothing_spouse_trigger = yes
+                portrait_gondorian_clothing_spouse_trigger = yes
+                portrait_belfalathrim_clothing_spouse_trigger = yes
+                portrait_uialedain_clothing_spouse_trigger = yes
+                portrait_numenorean_clothing_spouse_trigger = yes
+                portrait_arnorian_clothing_spouse_trigger = yes         
+            }
+            NOT = { culture = culture:tanturaki }
+            NOT = { culture = culture:black_numenorean }
+        }
+        animations_props = marshal_prop_gondor_left_hand
+        animations = council_marshal_decal
+        animations = fat_additive
+        animations = dwarf_additive
+    }	
+
+    portrait_modifier = { # Black Numenorean
+        trigger = {
+            NOT = { any_equipped_character_artifact = { artifact_type = sword } }
+            OR = {
+                portrait_black_numenorean_clothing_spouse_trigger = yes
+                portrait_anbalukkhori_clothing_spouse_trigger = yes
+                culture = culture:tanturaki
+            }
+        }			
+        animations_props = black_numenorean_longsword_01_prop_left_hand
+        animations = council_marshal_decal
+        animations = fat_additive
+        animations = dwarf_additive
+    }
+    
+    portrait_modifier = { # Rohirrim
+        trigger = {
+            NOT = { any_equipped_character_artifact = { artifact_type = sword } }
+           portrait_rohirrim_clothing_spouse_trigger = yes
+        }
+        animations_props = rohan_sword_01_prop_left_hand
+        animations = council_marshal_decal
+        animations = fat_additive
+        animations = dwarf_additive
+    }
+
+    portrait_modifier = { # Northron
+        trigger = {
+            NOT = { any_equipped_character_artifact = { artifact_type = sword } }
+            portrait_vale_woodmen_clothing_spouse_trigger = yes
+        }
+        animations_props = marshal_fp1_prop_left
+        animations = council_marshal_decal
+        animations = fat_additive
+        animations = dwarf_additive
+    }
+
+    portrait_modifier = { # Gwathiurim
+        trigger = {
+            NOT = { any_equipped_character_artifact = { artifact_type = sword } }
+            portrait_gwathiurim_clothing_spouse_trigger = yes
+        }
+        animations_props = marshal_fp1_prop_left
+        animations = council_marshal_decal
+        animations = fat_additive
+        animations = dwarf_additive
+    }
+
+    portrait_modifier = { # Umbaruz
+        trigger = {
+            NOT = { any_equipped_character_artifact = { artifact_type = sword } }
+            portrait_umbar_clothing_spouse_trigger = yes
+        }
+        animations_props = umbaruz_sword_prop_left_hand
+        animations = council_marshal_decal
+        animations = fat_additive
+        animations = dwarf_additive
+    }
+
+    portrait_modifier = { # Sirayni
+        trigger = {
+            NOT = { any_equipped_character_artifact = { artifact_type = sword } }
+            OR = {
+                culture = culture:ambason
+                portrait_sirayni_clothing_spouse_trigger = yes
+                portrait_rayan_clothing_spouse_trigger = yes
+            }
+        }
+        animations_props = artisan_sword_indian_prop_left
+        animations = council_marshal_decal
+        animations = fat_additive
+        animations = dwarf_additive
+        animations = female_prop_fix_additive
+    }
+	
+    portrait_modifier = { # Womarin
+        trigger = {
+            NOT = { any_equipped_character_artifact = { artifact_type = sword } }
+            portrait_womaw_clothing_spouse_trigger = yes
+        }			
+        animations_props = womaw_sword_01_prop_left_hand
+        animations = council_marshal_decal
+        animations = fat_additive
+        animations = dwarf_additive
+    }
+
+    ### Elves ###
+
+    portrait_modifier = { # Noldor
+        trigger = {
+            NOT = { any_equipped_character_artifact = { artifact_type = sword } }
+            OR = {
+                portrait_noldor_clothing_spouse_trigger = yes
+                portrait_falathrim_clothing_spouse_trigger = yes
+                portrait_sindar_clothing_contents_trigger = yes
+                portrait_galadhrim_clothing_spouse_trigger = yes
+            }
+        }
+        animations_props = noldor_sword_prop_left_hand
+        animations = council_marshal_decal
+        animations = fat_additive
+        animations = dwarf_additive
+    }
+
+    portrait_modifier = { # Silvan
+        trigger = {
+            NOT = { any_equipped_character_artifact = { artifact_type = sword } }
+            portrait_lasgalendrim_clothing_spouse_trigger = yes
+        }
+        animations_props = lasgalen_sword_prop_left_hand
+        animations = council_marshal_decal
+        animations = fat_additive
+        animations = dwarf_additive
+    }
+
+    portrait_modifier = { # Elven
+        trigger = {
+            NOT = { any_equipped_character_artifact = { artifact_type = sword } }
+            portrait_elven_clothing_spouse_trigger = yes
+        }
+        animations_props = marshal_prop_elven_left_hand
+        animations = council_marshal_decal
+        animations = fat_additive
+        animations = dwarf_additive
+    }
+
+    ### Dwarves ###
+
+    portrait_modifier = { # Longbeard
+        trigger = {
+            NOT = { any_equipped_character_artifact = { artifact_type = sword } }
+            animation_longbeard_trigger = yes
+        }
+        animations_props = dwarven_sword_04_prop_left_hand
+        animations = council_marshal_decal
+        animations = fat_additive
+        animations = dwarf_additive
+    }
+
+    portrait_modifier = { # Firebeard/Broadbeam
+        trigger = {
+            NOT = { any_equipped_character_artifact = { artifact_type = sword } }
+            OR = {
+                animation_firebeard_trigger = yes
+                animation_broadbeam_trigger = yes
+            } 
+        }
+        animations_props = dwarven_sword_03_prop_left_hand
+        animations = council_marshal_decal
+        animations = fat_additive
+        animations = dwarf_additive
+    }
+
+    portrait_modifier = { # Ironfist/Stiffbeard
+        trigger = {
+            NOT = { any_equipped_character_artifact = { artifact_type = sword } }
+            OR = {
+                animation_ironfist_trigger = yes
+                animation_stiffbeard_trigger = yes
+            }
+        }
+        animations_props = dwarven_sword_02_prop_left_hand
+        animations = council_marshal_decal
+        animations = fat_additive
+        animations = dwarf_additive
+    }
+
+    portrait_modifier = { # Blacklock/Stonefoot
+        trigger = {
+            NOT = { any_equipped_character_artifact = { artifact_type = sword } }
+            OR = {
+                animation_blacklock_trigger = yes
+                animation_stonefoot_trigger = yes
+            }
+        }
+        animations_props = dwarven_sword_01_prop_left_hand
+        animations = council_marshal_decal
+        animations = fat_additive
+        animations = dwarf_additive
+    }
+
+    ### Orcs ###
+
+     portrait_modifier = { # Uruk-hai --> one-handed
+        trigger = {
+            NOT = { any_equipped_character_artifact = { artifact_type = sword } }
+            OR = {
+                portrait_mordor_uruk_clothing_spouse_trigger = yes
+                portrait_isengard_uruk_clothing_spouse_trigger = yes
+                portrait_uruk_clothing_spouse_trigger = yes
+            }            
+        }
+        animations_props = isengard_sword_prop_left_hand
+        animations = council_marshal_decal
+        animations = fat_additive
+        animations = dwarf_additive
+    }
+
+    portrait_modifier = { # Moria Orc
+        trigger = {
+            NOT = { any_equipped_character_artifact = { artifact_type = sword } }
+            portrait_moria_orc_clothing_spouse_trigger = yes
+        }
+        animations_props = moria_sword_prop_left_hand
+        animations = council_marshal_decal
+        animations = fat_additive
+        animations = dwarf_additive
+    }
+
+    portrait_modifier = { # Generic Orc --> one-handed
+        trigger = {
+            NOT = { any_equipped_character_artifact = { artifact_type = sword } }
+            OR = {
+                portrait_burgulhai_clothing_spouse_trigger = yes
+                portrait_dolguldur_orc_clothing_spouse_trigger = yes
+                portrait_southern_orc_clothing_spouse_trigger = yes
+            }
+        }
+        animations_props = orc_sword_01_prop_left_hand
+        animations = council_marshal_decal
+        animations = fat_additive
+        animations = dwarf_additive
+    }
+
+    portrait_modifier = { # Mountain Orc --> one-handed
+        trigger = {
+            NOT = { any_equipped_character_artifact = { artifact_type = sword } }
+            OR = {
+                portrait_mountain_orc_clothing_spouse_trigger = yes
+                portrait_goblin_clothing_spouse_trigger = yes
+            }
+        }
+        animations_props = goblin_sword_prop_left_hand
+        animations = council_marshal_decal
+        animations = fat_additive
+        animations = dwarf_additive
+    }
+
+    portrait_modifier = { # Orcish --> two-handed
+        trigger = {
+            NOT = { any_equipped_character_artifact = { artifact_type = sword } }
+            OR = {
+                portrait_mordor_uruk_clothing_spouse_trigger = yes
+                portrait_burgulhai_clothing_spouse_trigger = yes
+                portrait_moria_orc_clothing_spouse_trigger = yes
+                portrait_dolguldur_orc_clothing_spouse_trigger = yes
+                portrait_mountain_orc_clothing_spouse_trigger = yes
+                portrait_goblin_clothing_spouse_trigger = yes
+                portrait_isengard_uruk_clothing_spouse_trigger = yes
+                portrait_uruk_clothing_spouse_trigger = yes
+                portrait_southern_orc_clothing_spouse_trigger = yes
+            }
+        }
+        animations_props = isengard_longsword_prop_left_hand
+        animations = council_marshal_decal
+        animations = fat_additive
+        animations = dwarf_additive
+    }
+
+    ###############
+    ### Vanilla ###
+    ###############
 	
 	portrait_modifier = {   # CCP5
 		trigger = {
@@ -4451,6 +4837,7 @@ horse_sword_shield = {
                 portrait_arnorian_clothing_spouse_trigger = yes                   
             }
             NOT = { culture = culture:tanturaki }
+            NOT = { culture = culture:black_numenorean }
         }
         animations_props = ep2_horse_01_cgallop
         animations_props = artifact_sword_equipped_prop
@@ -4768,6 +5155,7 @@ horse_sword_shield = {
                 portrait_arnorian_clothing_spouse_trigger = yes                
             }
             NOT = { culture = culture:tanturaki }
+            NOT = { culture = culture:black_numenorean }
         }
         animations_props = ep2_horse_01_cgallop
         animations_props = marshal_prop_gondor
@@ -5609,6 +5997,7 @@ council_spymaster = {
                 portrait_arnorian_clothing_spouse_trigger = yes         
             }
             NOT = { culture = culture:tanturaki }
+            NOT = { culture = culture:black_numenorean }
         }
         animations_props = gondor_dagger_prop
         animations = AI_vengeful_decal
@@ -5917,6 +6306,7 @@ council_marshal = {
 
 	portrait_modifier = { # Gondorian
         trigger = {
+            NOT = { any_equipped_character_artifact = { artifact_type = sword } }
             OR = {
                 portrait_dunedain_clothing_spouse_trigger = yes
                 portrait_gondorian_clothing_spouse_trigger = yes
@@ -5926,12 +6316,14 @@ council_marshal = {
                 portrait_arnorian_clothing_spouse_trigger = yes
             }
             NOT = { culture = culture:tanturaki }
+            NOT = { culture = culture:black_numenorean }
         }
         animations_props = marshal_prop_gondor
     }
 	
     portrait_modifier = { # Rohirrim
         trigger = {
+            NOT = { any_equipped_character_artifact = { artifact_type = sword } }
             portrait_rohirrim_clothing_spouse_trigger = yes
         }			
         animations_props = rohan_sword_01_prop_right_hand
@@ -5939,6 +6331,7 @@ council_marshal = {
 	
     portrait_modifier = { # Umbaruz
         trigger = {
+            NOT = { any_equipped_character_artifact = { artifact_type = sword } }
             portrait_umbar_clothing_spouse_trigger = yes
         }			
         animations_props = umbaruz_sword_prop_right_hand
@@ -5946,6 +6339,7 @@ council_marshal = {
 	
     portrait_modifier = { # Black Numenorean
         trigger = {
+            NOT = { any_equipped_character_artifact = { artifact_type = sword } }
             OR = {
                 portrait_black_numenorean_clothing_spouse_trigger = yes
                 portrait_anbalukkhori_clothing_spouse_trigger = yes
@@ -6000,6 +6394,7 @@ council_marshal = {
 	
     portrait_modifier = { # Noldor
         trigger = {
+            NOT = { any_equipped_character_artifact = { artifact_type = sword } }
             OR = {
                 portrait_falathrim_clothing_spouse_trigger = yes
                 portrait_sindar_clothing_contents_trigger = yes
@@ -6012,6 +6407,7 @@ council_marshal = {
 	
     portrait_modifier = { # Silvan
         trigger = {
+            NOT = { any_equipped_character_artifact = { artifact_type = sword } }
             portrait_lasgalendrim_clothing_spouse_trigger = yes
         }			
         animations_props = lasgalen_sword_prop_right_hand
@@ -6019,7 +6415,8 @@ council_marshal = {
 
     portrait_modifier = { # Elven
         trigger = {
-           portrait_elven_clothing_spouse_trigger = yes
+            NOT = { any_equipped_character_artifact = { artifact_type = sword } }
+            portrait_elven_clothing_spouse_trigger = yes
         }
         animations_props = marshal_prop_elven
     }
@@ -6027,6 +6424,7 @@ council_marshal = {
     ### Orcs ###
 	portrait_modifier = { # Moria Orc
         trigger = {
+            NOT = { any_equipped_character_artifact = { artifact_type = sword } }
             portrait_moria_orc_clothing_spouse_trigger = yes
         }
         animations_props = moria_sword_prop_right_hand
@@ -6034,6 +6432,7 @@ council_marshal = {
 
     portrait_modifier = { # Mountain Orc
         trigger = {
+            NOT = { any_equipped_character_artifact = { artifact_type = sword } }
             OR = {
                 portrait_mountain_orc_clothing_spouse_trigger = yes
                 portrait_goblin_clothing_spouse_trigger = yes
@@ -6044,6 +6443,7 @@ council_marshal = {
 
     portrait_modifier = { # Generic Orc
         trigger = {
+            NOT = { any_equipped_character_artifact = { artifact_type = sword } }
             OR = {
                 portrait_burgulhai_clothing_spouse_trigger = yes
                 portrait_dolguldur_orc_clothing_spouse_trigger = yes
@@ -6057,6 +6457,7 @@ council_marshal = {
 	
     portrait_modifier = { # Uruk-hai
         trigger = {
+            NOT = { any_equipped_character_artifact = { artifact_type = sword } }
             OR = {
                 portrait_mordor_uruk_clothing_spouse_trigger = yes
                 portrait_isengard_uruk_clothing_spouse_trigger = yes
@@ -6637,6 +7038,7 @@ council_marshal_shield = {
                 portrait_arnorian_clothing_spouse_trigger = yes                   
             }
             NOT = { culture = culture:tanturaki }
+            NOT = { culture = culture:black_numenorean }
         }
         animations_props = artifact_sword_equipped_prop
         animations_props = numenor_shield_01
@@ -6995,6 +7397,7 @@ council_marshal_shield = {
                 portrait_arnorian_clothing_spouse_trigger = yes                
             }
             NOT = { culture = culture:tanturaki }
+            NOT = { culture = culture:black_numenorean }
         }
         animations_props = marshal_prop_gondor
         animations_props = numenor_shield_01
@@ -7869,6 +8272,7 @@ throneRoom_one_handed_passive_1 = {
                 portrait_arnorian_clothing_spouse_trigger = yes         
             }
             NOT = { culture = culture:tanturaki }
+            NOT = { culture = culture:black_numenorean }
         }
         animations_props = marshal_prop_gondor
         animations = council_marshal_decal
@@ -8658,6 +9062,7 @@ throneRoom_two_handed_passive_1 = {
                 portrait_arnorian_clothing_spouse_trigger = yes
             }
             NOT = { culture = culture:tanturaki }
+            NOT = { culture = culture:black_numenorean }
         }			
         animations_props = gondor_spear_prop_left_hand
         animations = council_marshal_decal
@@ -8984,6 +9389,7 @@ throneRoom_two_handed_passive_2 = {
                 portrait_arnorian_clothing_spouse_trigger = yes         
             }
             NOT = { culture = culture:tanturaki }
+            NOT = { culture = culture:black_numenorean }
         }			
         animations_props = dunedain_longaxe_01_prop_right_hand
         animations = AI_vengeful_decal
@@ -9244,6 +9650,7 @@ throneRoom_two_handed_passive_shield = {
                 portrait_arnorian_clothing_spouse_trigger = yes         
             }
             NOT = { culture = culture:tanturaki }
+            NOT = { culture = culture:black_numenorean }
         }
         animations_props = gondor_spear_prop_left_hand
         animations = council_marshal_decal
