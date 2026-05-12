@@ -532,6 +532,21 @@
 			scope:secondary_actor = { is_nubile = yes }
 			scope:secondary_recipient = { is_nubile = yes }
 		}
+
+		trigger_if = {
+			limit = {
+				scope:actor = {
+					is_ai = yes
+					culture = {
+						has_cultural_parameter = dislikes_marrying_outside_adunai_heritage
+					}
+				}
+			}
+			OR = {
+				scope:recipient.culture = { lotr_culture_has_adunaic_supremacy_tradition = yes }
+				scope:secondary_recipient.culture = { lotr_culture_has_adunaic_supremacy_tradition = yes }
+			}
+		}
 	}
 	
 	on_send = {
