@@ -1581,11 +1581,17 @@
  ### WIP ### issue #228 -> The Last Alliance of the Númenórean Realms decision
  decision_bellakar_x_gondor: "Envoyer des émissaires au Gondor"
  decision_bellakar_x_gondor_tooltip: "Chercher à restaurer l'ancienne alliance avec le Gondor"
- decision_bellakar_x_gondor_desc: "De longues années se sont écoulées depuis que Bellakar a reçu des nouvelles des Fidèles du nord. Pourtant, en des jours anciens, Zagarthôr de Nîlûlôni apporta l'aide de Bellakar au Gondor durant les jours les plus sombres de la Guerre de la Dernière Alliance. Et durant les années des Rois-Marins, les deux royaumes bâtirent sur les serments prêtés en ces temps, et s'aidèrent mutuellement dans leurs campagnes à Umbar, Mardurak, et sur le Harnen.\n\nMaintenant que Felaya et Mardruak sont à nouveau entre les mains de Bellakar, les communications peuvent être rétablies avec les Rois Elendili à Minas Tirith. Assurément, le temps est venu de restaurer l'ancienne alliance, et d'œuvrer ensemble contre le Grand Ennemi ? Pourtant, après tant d'années, qui sait comment le Gondor répondra..."
+ decision_bellakar_x_gondor_desc: "De longues années se sont écoulées depuis que Bellakar a reçu des nouvelles des Fidèles du nord. Pourtant, en des jours anciens, Zagarthôr de Nîlûlôni apporta l'aide de Bellakar au Gondor durant les jours les plus sombres de la Guerre de la Dernière Alliance. Et durant les années des Rois-Marins, les deux royaumes bâtirent sur les serments prêtés en ces temps, et s'aidèrent mutuellement dans leurs campagnes à Umbar, Mardrûak, et sur le Harnen.\n\nMaintenant que Felaya et Mardruak sont à nouveau entre les mains de Bellakar, les communications peuvent être rétablies avec les Rois Elendili à Minas Tirith. Assurément, le temps est venu de restaurer l'ancienne alliance, et d'œuvrer ensemble contre le Grand Ennemi ? Pourtant, après tant d'années, qui sait comment le Gondor répondra..."
  decision_bellakar_x_gondor_confirm: "Dépêchez les émissaires"
  decision_bellakar_x_gondor_custom_tooltip_a: "Vous avez réintégré Mardruak dans votre royaume" # Feel free to replace @ Red/Vector
  decision_bellakar_x_gondor_custom_tooltip_b: "Vous vous êtes réconcilié avec Felaya" # Feel free to replace @ Red/Vector
  
+ decision_launch_korlean_expedition: "Lancer l'expédition korléenne"
+ decision_launch_korlean_expedition_desc: "Les préparatifs de cette ambitieuse expédition vers l'Extrême-Sud sont achevés. Il ne reste plus qu'à choisir parmi les trois candidats les plus prometteurs qui souhaitent mener ce voyage..."
+ decision_launch_korlean_expedition_tooltip: "Commencer une expédition vers l'Extrême-Sud"
+ decision_launch_korlean_expedition_confirm: "Qu'on les amène devant moi."
+ decision_launch_korlean_expedition_tt: "Vous choisirez un candidat pour mener votre expédition à votre place"
+
  #Adopt a Cat
  decision_lotr_adopt_cat: "Adopter un chat"
  decision_lotr_adopt_cat_desc: "J'ai souvent rêvé d'avoir un chat à moi. Il est peut-être temps d'en avoir un."
@@ -1594,7 +1600,7 @@
  decision_lotr_adopt_cat_confirm: "Un chat !"
 
  #Restore Korlean League Localization##
- decision_restore_korlean_league: "Restaurer la ligue Korléenne"
+ decision_restore_korlean_league: "Restaurer la Ligue Korléenne"
  decision_restore_korlean_league_tooltip: "Vous rétablissez Korlea en tant que puissance prééminente dans la Baie de Tûlwang."
  decision_restore_korlean_league_desc: "Autrefois, Korlea était la plus grande des villes de [bellakar|E], le centre du commerce sur la [bayoftulwang|E], et le cœur des [adunai] du Sud. Pourtant, son pouvoir ne dura pas, car frappée par les puissantes vagues de la [downfall|E], Korlea fut noyée comme [anadune|E] elle-même, et notre emprise sur les peuples de ces terres fut brisée. Mais contrairement à [westernesse|E], nous avons reconstruit et grandi plus forts, et maintenant le temps est venu de reproclamer ce que nous n'avons jamais oublié. Nous allons revenir à notre leadership de ces terres, et une fois de plus le port de Korlea sera le plus riche du sud."
  decision_restore_korlean_league_confirm: "Que Korlea retourne à sa place légitime !"
@@ -1649,7 +1655,7 @@
  decision_bellakar_mardruak_corsairs_desc: "Les infâmes seigneurs-corsaires de [GetTitleByKey('k_mardruak').GetNameNoTier] harcèlent depuis longtemps les côtes de [bellakar|e] : leurs pillards causant d'importants dégâts aux cités septentrionales comme aux routes maritimes. Tant qu'ils demeureront, ils seront assurément une épine dans mon flanc lors de ma campagne vers le nord.\n\nAvec ces hommes perfides, je sais qu'il n'y aura nulle négociation, ou du moins aucune qui ne se réduise à de simples mots sur le papier. Le moment venu, ce sera la guerre et la ruine. Les corsaires ne connaissent pas d'autre voie."
  decision_bellakar_mardruak_corsairs_confirm: "Enfin, je porte la guerre jusqu'à eux !"
  bellakar_mardruak_corsairs_effects_tt: "Vous déclarerez #V guerre#! à tous les souverains indépendants de #V [GetTitleByKey('k_mardruak').GetNameNoTier]#! qui suivent la #V [GetFaithByKey('faith_corsair').GetName]#!."
- mardurak_corsairs_must_exist: "Tout souverain de #V [GetTitleByKey('k_mardruak').GetNameNoTier]#! suit la #V [GetFaithByKey('faith_corsair').GetName]#!"
+ mardruak_corsairs_must_exist: "Tout souverain de #V [GetTitleByKey('k_mardruak').GetNameNoTier]#! suit la #V [GetFaithByKey('faith_corsair').GetName]#!"
 
  decision_bellakar_umbar_invasion: "Détruire Umbar"
  decision_bellakar_umbar_invasion_tooltip: "Lancer l'invasion de [GetTitleByKey('k_umbar').GetNameNoTier] pour atteindre enfin [gondor|e]."
@@ -3481,7 +3487,7 @@
 
  decision_send_for_thorins_artifacts: "Rechercher les artefacts de Thorin"
  decision_send_for_thorins_artifacts_tooltip: "Organiser une expédition pour localiser les artefacts de Thorin"
- decision_send_for_thorins_artifacts_desc: "Thorin repose sous la Montagne depuis sa mort lors de la [battle_of_the_five_armies|E], serrant contre sa poitrine la Pierre Arcane et l'épée [Glossary('Orcrist','orcrist_gloss')] ; jusqu'à ce que son repos fût troublé et sa tombe profanée. Nous devons dépêcher des émissaires au loin pour les récupérer."
+ decision_send_for_thorins_artifacts_desc: "Thorin repose sous la Montagne depuis sa mort lors de la [battle_of_the_five_armies|E], serrant la [arkenstone|E] et l'épée [Glossary('Orcrist','orcrist_gloss')] contre sa poitrine jusqu'à ce que son repos soit troublé et son tombeau profané. Nous devrions envoyer des émissaires aux quatre coins du monde pour les récupérer."
  decision_send_for_thorins_artifacts_confirm: "Convoquer mes conseillers"
 
  decision_unify_durins_folk: "Unifier le peuple de Durin"
@@ -3492,10 +3498,10 @@
  control_percentage_of_iron_desc: "Contrôler au moins #V 90%#! des [counties|El] des [GetTitleByKey('e_iron_mountains').GetName]"
 
  decision_restore_thakalgund: "Restaurer Thakalgund"
- decision_restore_thakalgund_tooltip: "Reconstruire la Forteresse Naine dans les Montagnes Grises"
- decision_restore_thakalgund_desc: "Par le feu et la guerre, Thakalgund fut perdue. Après la Guerre des Nains et des Dragons, les Montagnes Grises furent largement abandonnées et Thakalgund laissée en ruine. Plus tard infestée par des Gobelins, tout espoir de restauration semblait perdu. Pourtant maintenant, avec la forteresse enfin en notre possession, nous pouvons envisager de restaurer cette demeure jadis glorieuse."
- decision_restore_thakalgund_confirm: "Restaurer notre Foyer"
- decision_restore_thakalgund_tt: "Thakalgund restauré"
+ decision_restore_thakalgund_tooltip: "Reconstruire la forteresse naine dans les Montagnes Grises"
+ decision_restore_thakalgund_desc: "Par le feu et la guerre, Thakalgund fut perdue. Après la [warofdwarvesanddragons|E], les [greymountains|E] furent largement abandonnées et Thakalgund laissée en ruine. Plus tard infestée par des [goblins|El], tout espoir de restauration semblait perdu. Pourtant maintenant, avec la forteresse enfin en notre possession, nous pouvons envisager de restaurer cette forteresse jadis glorieuse."
+ decision_restore_thakalgund_confirm: "Restaurer notre foyer"
+ decision_restore_thakalgund_tt: "Thakalgund restaurée"
 
  decision_restore_durin_throne: "Restaurer le trône de Durin"
  decision_restore_durin_throne_desc: "Le trône original de Durin était simple, taillé dans la montagne même lorsque la grande salle fut excavée. La légende dit que sur celui-ci, Durin pouvait communier avec Zirakzigil et même Mahal lui-même.\n\nComme les Longues-Barbes grandissaient en nombre et en prospérité, le Trône aussi grandissait, devenant toujours plus large et plus majestueux, placé sur une grande estrade. Sous lui se trouvaient des trônes pour la Reine, ainsi que pour les Princes du Peuple de Durin. Il était orné des joyaux les plus splendides, de mithril, de bois ancien des profondeurs de la Forêt Verte, et de merveilleuses pierres colorées des confins du monde.\n\nCe glorieux trône fut détruit lors de l'éveil du Balrog, qui ne tolérerait aucun lieu d'autorité dans son royaume. Pourtant la légende dit que le trône original a perduré, roussi et dépouillé d'ostentation. Attendant le jour où Durin y reviendrait."
@@ -3879,6 +3885,7 @@
  focused_south: "Vous avez concentré vos efforts au sud"
  focused_west: "Vous avez concentré vos efforts à l'ouest"
  focused_east: "Vous avez concentré vos efforts à l'est"
+ seregul_had_event: "Vous avez effectué votre geste"
  focused_everywhere: "Vous n'avez pas encore fixé de priorité"
 
  decision_beat_mag: "Repousser les Mag"
