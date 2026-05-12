@@ -507,24 +507,6 @@ firstfruits_festival_completed_log_entry_effect = {
 						}
 					}
 				}
-				# Artifact Bonuses
-				if = {
-					limit = {
-						scope:manuscript_artifact ?= { has_variable = kathasaptha_artifact_urenanvale_variable }
-					}
-					custom_description_no_bullet = {
-						text = activity_firstfruits_because_of_artifact_urenanvale
-					}
-					every_attending_character = {
-						limit = { NOT = { this = scope:host } }
-						custom = EVERY_ACTIVITY_PARTICIPANT_EFFECT	
-						add_opinion = {
-							modifier = impressed_opinion
-							target = scope:host
-							opinion = 10
-						}
-					}
-				}
 				if = {
 					limit = {
 						scope:manuscript_artifact ?= { has_variable = kathasaptha_artifact_missingmountain_variable }
@@ -573,8 +555,21 @@ firstfruits_festival_completed_log_entry_effect = {
 					    stress_impact = {
 						    base = minor_stress_impact_loss
 						}
+						if = {
+							limit = {
+								scope:manuscript_artifact ?= { has_variable = kathasaptha_artifact_urenanvale_variable }
+							}
+							custom_description_no_bullet = {
+								text = activity_firstfruits_because_of_artifact_urenanvale
+							}
+							add_opinion = {
+								modifier = impressed_opinion
+								target = scope:host
+								opinion = 10
+							}
+						}
 					}
-				}	
+				}
 			}
 		}
 	}
