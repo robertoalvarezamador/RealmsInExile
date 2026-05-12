@@ -4859,12 +4859,13 @@ seregul.0417 = { # A new Prince of Pél, probably a placeholder event until we c
 			limit = { exists = scope:potential_prince_1 }
 			ordered_in_list = {
 				list = potential_prince
+				limit = { this.house != scope:potential_prince_1.house }
 				order_by = {
 					value = 0
 					add = diplomacy
 					add = intrigue
 				}
-				position = 2
+				position = 1
 				check_range_bounds = no
 				save_scope_as ?= potential_prince_2
 			}
@@ -4873,12 +4874,16 @@ seregul.0417 = { # A new Prince of Pél, probably a placeholder event until we c
 			limit = { exists = scope:potential_prince_2 }
 			ordered_in_list = {
 				list = potential_prince
+				limit = { 
+					this.house != scope:potential_prince_1.house
+					this.house != scope:potential_prince_2.house 
+				}
 				order_by = {
 					value = 0
 					add = diplomacy
 					add = intrigue
 				}
-				position = 3
+				position = 1
 				check_range_bounds = no
 				save_scope_as ?= potential_prince_3
 			}
@@ -4887,12 +4892,17 @@ seregul.0417 = { # A new Prince of Pél, probably a placeholder event until we c
 			limit = { exists = scope:potential_prince_3 }
 			ordered_in_list = {
 				list = potential_prince
+				limit = { 
+					this.house != scope:potential_prince_1.house
+					this.house != scope:potential_prince_2.house
+					this.house != scope:potential_prince_3.house 
+				}
 				order_by = {
 					value = 0
 					add = diplomacy
 					add = intrigue
 				}
-				position = 4
+				position = 1
 				check_range_bounds = no
 				save_scope_as ?= potential_prince_4
 			}

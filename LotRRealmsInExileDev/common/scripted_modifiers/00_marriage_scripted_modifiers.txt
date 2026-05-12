@@ -2099,7 +2099,7 @@ marriage_ai_accept_modifier = { ###MARRIAGE SCRIPTED MODIFIERS###
 
 	modifier = { # No Adunaic outsider marriage
 		## Actual modifier
-		add = -1000
+		add = -250
 
 		## Triggers
 		scope:recipient.culture = { has_cultural_parameter = dislikes_marrying_outside_adunai_heritage }
@@ -2111,6 +2111,27 @@ marriage_ai_accept_modifier = { ###MARRIAGE SCRIPTED MODIFIERS###
 		
 		## Description
 		desc = TRADITION_PENALTY_BLACKNUMENOREAN
+	}
+
+	modifier = { # Further malus if the Adunai in question is a Prince of the Balan-Lai
+		## Actual modifier
+		add = -250
+
+		## Triggers
+		scope:recipient = {
+			AND = {
+				culture = { has_cultural_parameter = dislikes_marrying_outside_adunai_heritage }
+				has_trait = balan_lai_member
+			}
+		}
+		NOT = {
+			scope:actor.culture = { 
+				lotr_culture_has_adunaic_supremacy_tradition = yes
+			}
+		}
+		
+		## Description
+		desc = BALAN_LAI_ADUNAIC
 	}
 
 #	modifier = {
