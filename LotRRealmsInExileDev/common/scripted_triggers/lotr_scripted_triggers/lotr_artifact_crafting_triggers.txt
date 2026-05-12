@@ -1,8 +1,12 @@
 ﻿contains_prospecting_modifier = {
-	any_sub_realm_county = {
-#		any_county_province = { title_province ?= { has_province_modifier = $PROSPECTING_MODIFIER$ } }
-		any_county_province = { has_province_modifier = $PROSPECTING_MODIFIER$ }
+	trigger_if = {
+		limit = { is_landed = yes }
+		any_sub_realm_county = {
+	#		any_county_province = { title_province ?= { has_province_modifier = $PROSPECTING_MODIFIER$ } }
+			any_county_province = { has_province_modifier = $PROSPECTING_MODIFIER$ }
+		}
 	}
+	trigger_else = { always = no }
 }
 
 valid_increase_base_stat_modifier = {
