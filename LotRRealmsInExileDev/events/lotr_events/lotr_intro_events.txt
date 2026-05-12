@@ -3918,6 +3918,11 @@ lotr_intro_events.6809 = { # Introduction to Sakalkhad of Korlea - Rise of Angma
 		character:lineofnilubel25littlebrother = { save_scope_as = belphegor }
 		character:lineofostiohincadet23littlesister = { save_scope_as = lominzil }
 		character:lineborodiriath96brother = { save_scope_as = nimruzir }
+		hidden_effect = { # Make sure these three idiots are actually in Korlea when the expedition starts
+			add_courtier = scope:belphegor
+			add_courtier = scope:lominzil
+			add_courtier = scope:nimruzir
+		}
 	}
 	option = { # A new Expedition shall be launched
 		name = lotr_intro_events.6809.a

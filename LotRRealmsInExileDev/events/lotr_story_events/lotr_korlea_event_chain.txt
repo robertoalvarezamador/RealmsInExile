@@ -239,13 +239,16 @@ korlea.0005 = { # Setting Sail
 			scope:lominzil = { save_scope_as = korlea_first_mate }
 		}
 	}
-	option = { # Travel to Bozisha-Dar before continueing south
+	option = { # Travel to Bozisha-Dar before continuing south
 		name = korlea.0005.a 
 		custom_tooltip = korlea.0005.a.tt
-		start_travel_plan = { #Travel to the border
+		start_travel_plan = { #Travel to Rây
+			destination = province:1156 # Bay of Tulwang
+			destination = province:1157 # Bay of Tulwang
+			destination = province:1161 # Bay of Tulwang
 			destination = title:c_bozisha_dar.title_province
 			players_use_planner = no
-			on_arrival_event = korlea.0006
+			on_arrival_on_action = korlea_ray_on_action
 		}
 	}
 	option = { # Go directly south, skip Bozisha-Dar
@@ -260,7 +263,7 @@ korlea.0005 = { # Setting Sail
 	after = { 
 		trigger_event = { # Get the first crew event
 			id = korlea.0020
-			days = 7
+			days = 15
 		}
 	}
 }
@@ -298,7 +301,7 @@ korlea.0006 = { # Arrival at Bozisha-Dar - we present the letter from Sakalkhad
 		else = {
 			scope:lominzil = { save_scope_as = korlea_first_mate }
 		}
-		current_travel_plan = { cancel_travel_plan = yes }
+		hidden_effect = { current_travel_plan = { cancel_travel_plan = yes } }
 	}
 	option = { # Just stock up on provisions and then continue the expedition
 		name = korlea.0006.a 
@@ -627,7 +630,7 @@ korlea.0050 = { # An island of corsairs?
 		character:lineofnilubel25littlebrother = { save_scope_as = belphegor }
 		character:lineofostiohincadet23littlesister = { save_scope_as = lominzil }
 		character:lineborodiriath96brother = { save_scope_as = nimruzir }
-		current_travel_plan = { cancel_travel_plan = yes }
+		current_travel_plan ?= { abort_travel_plan = yes }
 		if = {
 			limit = { root = character:lineofostiohincadet23littlesister }
 			scope:belphegor = { save_scope_as = korlea_first_mate }
@@ -638,6 +641,21 @@ korlea.0050 = { # An island of corsairs?
 	}
 	option = { # Scary, we should move on
 		name = korlea.0050.a
-		#custom_tooltip = korlea.0050.a.tt 
+		custom_tooltip = korlea.0050.a.tt 
+	}
+	option = { # Let's dock the ship here for a while
+		name = korlea.0050.b
+		custom_tooltip = korlea.0050.b.tt
+		if = {
+			limit = { has_government = landless_adventurer_government }
+			domicile ?= {
+				move_domicile = title:c_sunira.title_province
+			}
+		}
 	}
 }
+
+### Ab-Balkumagan Arc ###
+#province:3092 Belegaer Coast
+#province:3094 Anballukhor Coast
+#c_adunazain

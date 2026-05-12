@@ -103,6 +103,15 @@ terilaen_library_on_action = {
 	}
 }
 
+korlea_ray_on_action = {
+	effect = {
+		if = {
+			limit = { current_travel_plan ?= { current_location = title:c_bozisha_dar.title_province } } 
+			trigger_event = korlea.0006
+		}
+	}
+}
+
 lotr_on_travel_plan_movement = {
 	effect = {
 		if = { #LotR
