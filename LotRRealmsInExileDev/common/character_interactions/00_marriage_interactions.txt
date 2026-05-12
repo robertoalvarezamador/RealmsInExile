@@ -690,6 +690,21 @@ arrange_marriage_interaction = {
 				scope:actor.culture = { has_same_culture_heritage = scope:secondary_recipient.culture }
 			}
 		}
+		
+		trigger_if = {
+			limit = {
+				scope:actor = {
+					is_ai = yes
+					culture = {
+						has_cultural_parameter = dislikes_marrying_outside_adunai_heritage
+					}
+				}
+			}
+			OR = {
+				scope:recipient.culture = { lotr_culture_has_adunaic_supremacy_tradition = yes }
+				scope:secondary_recipient.culture = { lotr_culture_has_adunaic_supremacy_tradition = yes }
+			}
+		}
 	}
 
 	pre_auto_accept = {
