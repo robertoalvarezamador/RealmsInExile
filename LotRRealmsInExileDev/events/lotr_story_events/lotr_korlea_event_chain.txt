@@ -207,10 +207,12 @@ korlea.0005 = { # Setting Sail
 	left_portrait = {
 		character = root
 		animation = survey
+		camera = camera_event_left
 	}
 	right_portrait = {
 		character = scope:korlea_first_mate
 		animation = throne_room_conversation_1
+		camera = camera_event_right_pointing_right_scheme
 	}
 
 	immediate = {
@@ -263,7 +265,7 @@ korlea.0005 = { # Setting Sail
 	after = { 
 		trigger_event = { # Get the first crew event
 			id = korlea.0020
-			days = 15
+			days = 20
 		}
 	}
 }
@@ -313,7 +315,7 @@ korlea.0006 = { # Arrival at Bozisha-Dar - we present the letter from Sakalkhad
 		else = {
 			add_gold = 15 
 		}
-		start_travel_plan = { #Travel to the border
+		start_travel_plan = { #Travel to Sunira
 			destination = title:c_sunira.title_province
 			players_use_planner = no
 			on_arrival_event = korlea.0050
@@ -474,6 +476,7 @@ korlea.0008 = { # Bozisha-Dar - An Invitation from the Kralyi
 			gender_female_chance = 0
 			after_creation = {
 				save_scope_as = bozisha_dar_guard
+				add_character_flag = wear_armor
 			}
 		}
 	}
@@ -494,11 +497,14 @@ korlea.0008 = { # Bozisha-Dar - An Invitation from the Kralyi
 				opinion = -25
 			}
 		}
-		start_travel_plan = { #Travel to the border
+		start_travel_plan = { #Travel to Sunira
 			destination = title:c_sunira.title_province
 			players_use_planner = no
 			on_arrival_event = korlea.0050
 		}
+	}
+	after = {
+		scope:bozisha_dar_guard = { silent_disappearance_effect = yes }
 	}
 }
 
@@ -538,7 +544,7 @@ korlea.0009 = { # Bozisha-Dar - In the Palace of the Kralyi
 				opinion = 15
 			}
 		}
-		start_travel_plan = { #Travel to the border
+		start_travel_plan = { #Travel to Sunira
 			destination = title:c_sunira.title_province
 			players_use_planner = no
 			on_arrival_event = korlea.0050
@@ -587,12 +593,12 @@ korlea.0020 = { # Crew of the Dream-chaser #1 - Life at Sea
 			OPINION = default_friend_opinion
 		}
 	}
-	option = { # Ugh, stop questioning my decisions
+	option = { # You ought to follow my lead
 		name = korlea.0020.b
 		progress_towards_rival_effect = {
 			CHARACTER = scope:korlea_first_mate
 			OPINION = default_rival_opinion
-			REASON = rival_humiliated
+			REASON = rival_bickering
 		}
 	}
 	option = { # I really enjoy your company...
@@ -601,6 +607,67 @@ korlea.0020 = { # Crew of the Dream-chaser #1 - Life at Sea
 			REASON = lover_feast_crush
 			CHARACTER = scope:korlea_first_mate
 			OPINION = default_lover_opinion
+		}
+	}
+}
+
+korlea.0021 = { # Crew of the Dream-chaser #1 - Challenge of Leadership
+	content_source = realms_dlc
+	type = character_event	
+	title = korlea.0021.t
+	desc = korlea.0021.desc
+	theme = sailing_activity
+
+	override_background = {
+		reference = ocean
+	}
+
+	left_portrait = {
+		character = root
+		animation = personality_callous
+	}
+	right_portrait = {
+		character = scope:korlea_first_mate
+		animation = anger
+	}
+
+	immediate = {
+		character:lineofnilubel25littlebrother = { save_scope_as = belphegor }
+		character:lineofostiohincadet23littlesister = { save_scope_as = lominzil }
+		character:lineborodiriath96brother = { save_scope_as = nimruzir }
+		if = {
+			limit = { root = character:lineborodiriath96brother }
+			scope:belphegor = { save_scope_as = korlea_second_mate }
+		}
+		else = {
+			scope:nimruzir = { save_scope_as = korlea_second_mate }
+		}
+	}
+	option = { # Let's talk this through (addres their concerns)
+		name = korlea.0021.a
+		progress_towards_friend_effect = {
+			REASON = friend_took_side_in_dispute
+			CHARACTER = scope:korlea_second_mate
+			OPINION = default_friend_opinion
+		}
+	}
+	option = { # I give the orders here, not you
+		name = korlea.0021.b
+		progress_towards_rival_effect = {
+			CHARACTER = scope:korlea_second_mate
+			OPINION = default_rival_opinion
+			REASON = rival_bickering
+		}
+	}
+	option = { # I could have you thrown off the ship
+		name = korlea.0021.c
+		add_dread = medium_dread_gain
+		scope:korlea_second_mate = {
+			add_opinion = {
+				target = root
+				opinion = -30
+				modifier = fp3_mildly_terrified_opinion
+			}
 		}
 	}
 }
@@ -630,7 +697,7 @@ korlea.0050 = { # An island of corsairs?
 		character:lineofnilubel25littlebrother = { save_scope_as = belphegor }
 		character:lineofostiohincadet23littlesister = { save_scope_as = lominzil }
 		character:lineborodiriath96brother = { save_scope_as = nimruzir }
-		current_travel_plan ?= { abort_travel_plan = yes }
+		hidden_effect = { current_travel_plan ?= { abort_travel_plan = yes } }
 		if = {
 			limit = { root = character:lineofostiohincadet23littlesister }
 			scope:belphegor = { save_scope_as = korlea_first_mate }
@@ -642,20 +709,287 @@ korlea.0050 = { # An island of corsairs?
 	option = { # Scary, we should move on
 		name = korlea.0050.a
 		custom_tooltip = korlea.0050.a.tt 
+		start_travel_plan = { #Travel to An-Balkumagan
+			destination = province:3092 # Belegaer Coast 
+			destination = province:3094 # Anballukhor Coast
+			destination = title:c_adunazain.title_province
+			players_use_planner = no
+			on_arrival_on_action = korlea_anbalkumagan_on_action
+		}
+		trigger_event = {
+			id = korlea.0021 # Crew event #2
+			days = 15
+		}
 	}
 	option = { # Let's dock the ship here for a while
 		name = korlea.0050.b
-		custom_tooltip = korlea.0050.b.tt
+		custom_tooltip = korlea.0050.b.tt # Unlocks "Explore Sunira" decision
+		add_character_flag = korlea_expedition_sunira
 		if = {
 			limit = { has_government = landless_adventurer_government }
 			domicile ?= {
 				move_domicile = title:c_sunira.title_province
+				change_provisions = minor_provisions_gain 
 			}
+		}
+		else = {
+			hidden_effect = { current_travel_plan ?= { delay_travel_plan = { years = 99 } } }
 		}
 	}
 }
 
-### Ab-Balkumagan Arc ###
-#province:3092 Belegaer Coast
-#province:3094 Anballukhor Coast
-#c_adunazain
+korlea.0051 = { # A drink at the tavern
+	content_source = realms_dlc
+	type = character_event	
+	title = korlea.0051.t
+	desc = korlea.0051.desc
+	theme = friendly
+
+	override_background = {
+		reference = tavern
+	}
+
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	right_portrait = {
+		character = scope:corsair_lady
+		animation = drink
+	}
+
+	immediate = {
+		character:lineofnilubel25littlebrother = { save_scope_as = belphegor }
+		character:lineofostiohincadet23littlesister = { save_scope_as = lominzil }
+		character:lineborodiriath96brother = { save_scope_as = nimruzir }
+		if = {
+			limit = { root = character:lineofostiohincadet23littlesister }
+			scope:belphegor = { save_scope_as = korlea_first_mate }
+		}
+		else = {
+			scope:lominzil = { save_scope_as = korlea_first_mate }
+		}
+		create_character = {
+			template = new_warrior_character
+			location = root.location
+			culture = culture:soriyan
+			faith = faith:faith_corsair
+			gender_female_chance = 100
+			save_scope_as = corsair_lady
+			after_creation = {	
+				add_trait = shrewd
+				add_trait = lifestyle_mariner
+			}
+		}
+	}
+	option = { # Tell us about the isle
+		name = korlea.0051.a
+		add_learning_lifestyle_xp = 250 
+	}
+	option = { # Tell us about the Corsairs
+		name = korlea.0051.b
+		add_martial_lifestyle_xp = 250 
+	}
+	option = { # Join the crew!
+		name = korlea.0051.c
+		add_courtier = scope:corsair_lady
+	}
+	after = {
+		trigger_event = korlea.0052
+	}
+}
+
+korlea.0052 = { # The treasure map
+	content_source = realms_dlc
+	type = character_event	
+	title = korlea.0052.t
+	desc = korlea.0052.desc
+	theme = stewardship_wealth_focus
+
+	override_background = {
+		reference = tavern
+	}
+
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	right_portrait = {
+		character = scope:corsair_lady
+		animation = storyteller
+	}
+	
+	option = { # Treasure! Treasure!
+		name = korlea.0052.a
+		custom_tooltip = korlea.0052.a.tt 
+		remove_short_term_gold = 20
+	}
+	option = { # What nonsense! 
+		name = korlea.0052.b
+		add_character_modifier = {
+			modifier = korlea_well_supplied_modifier
+			years = 2 
+		}
+	}
+	after = {
+		trigger_event = korlea.0053
+	}
+}
+
+korlea.0053 = { # The bar fight
+	content_source = realms_dlc
+	type = character_event	
+	title = korlea.0053.t
+	desc = korlea.0053.desc
+	theme = battle
+
+	override_background = {
+		reference = tavern
+	}
+
+	left_portrait = {
+		character = root
+		animation = throne_room_one_handed_passive
+	}
+	right_portrait = {
+		character = scope:corsair_lady
+		animation = aggressive_sword
+	}
+	
+	option = { # Attempt to quietly slip out
+		name = korlea.0053.a
+		random = {
+			chance = 10
+			increase_wounds_no_death_effect = { REASON = fight }
+		}
+	}
+	option = { # Fight back!
+		name = korlea.0053.b
+		add_prestige = 25
+		random = {
+			chance = 30 
+			add_prowess_skill = 1
+		}
+		random = {
+			chance = 30
+			increase_wounds_no_death_effect = { REASON = fight }
+		}
+	}
+}
+
+korlea.0099 = { # Leave for An-Balkumagan
+	content_source = realms_dlc
+	type = character_event	
+	title = korlea.0099.t
+	desc = korlea.0099.desc
+	theme = sailing_activity
+
+	override_background = {
+		reference = docks_tribal
+	}
+
+	left_portrait = {
+		character = root
+		animation = survey
+	}
+	right_portrait = {
+		character = scope:korlea_first_mate
+		animation = personality_rational
+	}
+
+	immediate = {
+		character:lineofnilubel25littlebrother = { save_scope_as = belphegor }
+		character:lineofostiohincadet23littlesister = { save_scope_as = lominzil }
+		character:lineborodiriath96brother = { save_scope_as = nimruzir }
+		hidden_effect = { current_travel_plan ?= { abort_travel_plan = yes } }
+		if = {
+			limit = { root = character:lineofostiohincadet23littlesister }
+			scope:belphegor = { save_scope_as = korlea_first_mate }
+		}
+		else = {
+			scope:lominzil = { save_scope_as = korlea_first_mate }
+		}
+	}
+	option = { # Time to set sail once again
+		name = korlea.0099.a
+		custom_tooltip = korlea.0099.a.tt 
+		remove_character_flag = korlea_expedition_sunira
+		start_travel_plan = { #Travel to An-Balkumagan
+			destination = province:3092 # Belegaer Coast 
+			destination = province:3094 # Anballukhor Coast
+			destination = title:c_adunazain.title_province
+			players_use_planner = no
+			on_arrival_on_action = korlea_anbalkumagan_on_action
+		}
+		trigger_event = {
+			id = korlea.0021 # Crew event #2
+			days = 15
+		}
+	}
+}
+
+### An-Balkumagan Arc ###
+korlea.0100 = { # The Black Port
+	content_source = realms_dlc
+	type = character_event	
+	title = korlea.0100.t
+	desc = korlea.0100.desc
+	theme = martial
+
+	override_background = {
+		reference = docks_adunai
+	}
+
+	left_portrait = {
+		character = root
+		animation = personality_callous
+	}
+	right_portrait = {
+		character = scope:korlea_first_mate
+		animation = survey
+	}
+
+	immediate = {
+		character:lineofnilubel25littlebrother = { save_scope_as = belphegor }
+		character:lineofostiohincadet23littlesister = { save_scope_as = lominzil }
+		character:lineborodiriath96brother = { save_scope_as = nimruzir }
+		hidden_effect = { current_travel_plan ?= { abort_travel_plan = yes } }
+		if = {
+			limit = { root = character:lineofostiohincadet23littlesister }
+			scope:belphegor = { save_scope_as = korlea_first_mate }
+		}
+		else = {
+			scope:lominzil = { save_scope_as = korlea_first_mate }
+		}
+	}
+	option = { # Don't like this place, let's sail on
+		name = korlea.0100.a
+		custom_tooltip = korlea.0100.a.tt 
+		# start_travel_plan = { #Travel to An-Balkumagan
+			# destination = province:3092 # Belegaer Coast 
+			# destination = province:3094 # Anballukhor Coast
+			# destination = title:c_adunazain.title_province
+			# players_use_planner = no
+			# on_arrival_on_action = korlea_anbalkumagan_on_action
+		# }
+		# trigger_event = {
+			# id = korlea.0021 # Crew event #2
+			# days = 15
+		# }
+	}
+	option = { # Let's dock the ship here for a while
+		name = korlea.0100.b
+		custom_tooltip = korlea.0100.b.tt # Unlocks "Explore Anballukhor" decision
+		#add_character_flag = korlea_expedition_anballukhor
+		if = {
+			limit = { has_government = landless_adventurer_government }
+			domicile ?= {
+				move_domicile = title:c_adunazain.title_province
+				change_provisions = minor_provisions_gain 
+			}
+		}
+		else = {
+			hidden_effect = { current_travel_plan ?= { delay_travel_plan = { years = 99 } } }
+		}
+	}
+}

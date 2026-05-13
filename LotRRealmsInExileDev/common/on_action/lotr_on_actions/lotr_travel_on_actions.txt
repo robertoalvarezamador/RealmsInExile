@@ -112,6 +112,16 @@ korlea_ray_on_action = {
 	}
 }
 
+korlea_anbalkumagan_on_action = {
+	effect = {
+		if = {
+			limit = { current_travel_plan ?= { current_location = title:c_adunazain.title_province } } 
+			trigger_event = korlea.0100
+		}
+	}
+}
+
+
 lotr_on_travel_plan_movement = {
 	effect = {
 		if = { #LotR
