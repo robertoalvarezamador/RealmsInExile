@@ -507,6 +507,20 @@ lotr_on_death = {
 			save_scope_as = killed_character
 			scope:killer = { trigger_event = { id = elven_racial.0009 days = 1 } }
 		}
+
+		if = { # Derei event to become widower when Amali dies
+			limit = {
+				OR = {
+					this = character:lineofamali1
+					this.culture = culture:drel
+				}
+				character:lineofgimilethtwo107 = { is_alive = yes }
+				is_spouse_of = character:lineofgimilethtwo107
+				has_relation_soulmate = character:lineofgimilethtwo107
+			}
+			save_scope_as = amali
+			character:lineofgimilethtwo107 = { trigger_event = derei.1029 }
+		}
 	}
 
     events = {
