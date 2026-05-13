@@ -126,6 +126,7 @@ lotr_on_death = {
         if = { #Ensure that we hand off Leader of Balan-lai before death to avoid swearing fealty issues when title tier of old holder > new holder
 			limit = {
 				has_title = title:d_balan_lai_leader
+				title:d_balan_lai_leader.current_heir = { is_landed = yes }
 			}
 			create_title_and_vassal_change = {
 				type = election
