@@ -2985,6 +2985,14 @@ lineoffinwe8 = {
 		add_character_modifier = elf_child_limit_modifier
 	}
 
+	597.3.8 = { # Sailed back west after the War of Wrath
+		add_trait = sailed_west
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+	}
+
 	# 3000.1.1 = { #Throws an error
 	# 	assign_councillor_type = {
 	# 		type = councillor_marshal
@@ -4276,16 +4284,20 @@ lineoffinarfin1 = { # Finrod
 		}
     }
 
-	467.1.1 = {
+	# 467.1.1 = {
+	# 	death = { death_reason = death_battle killer = lineofsauron } # Slain at Tol-in-Gaurhoth
+	# }
+	
+	487.1.1 = { #Finrod walks with his father beneath the trees in Eldamar
+		employer = lineoffinwe8
+	}
+
+	597.3.8 = { # Sailed back west after the War of Wrath
 		add_trait = sailed_west
 		set_variable = {
 			name = sailed_west_date
 			value = current_year
-		} # death = { death_reason = death_battle killer = lineofsauron } # Slain at Tol-in-Gaurhoth
-	}
-	
-	487.1.1 = { #Finrod walks with his father beneath the trees in Eldamar
-		employer = lineoffinwe8
+		}
 	}
 
 	650.6.12 = { # Married to his beloved
