@@ -269,6 +269,10 @@ is_human = { #all other races and species should be added here
 	custom_description = {
 		text = is_human
 		culture ?= { has_cultural_parameter = is_human_heritage }
+		trigger_if = { #Check to ensure it's a character
+			limit = { is_alive = yes }
+			NOT = { has_trait = doom_sundered }
+		}
 	}
 }
 
