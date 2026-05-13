@@ -74,6 +74,7 @@
 # Nos Oropher, King of the Greenwood
 
 ## Non-Royals
+# Eol
 # Daeron
 # Nos Mablung
 # Cuthalion
@@ -3699,8 +3700,7 @@ lineoffingolfin3 = { # Aredhel
     }
 
 	318.1.1 = {
-		add_spouse = lineoffingolfin4 # Eol
-		set_relation_soulmate = character:lineoffingolfin4
+		add_spouse = lineofeol # Never make them soulmates. Ever.
 	}
 
 	402.1.1 = { # Killed by her husband Eol when he tried to kill their son
@@ -3708,43 +3708,7 @@ lineoffingolfin3 = { # Aredhel
 	}
 }
 
-lineoffingolfin4 = { # Eol
-	name = E_o_ol
-
-	religion = faith_eldar
-	culture = sindar
-	dna = eol_dna
-
-	sexuality = heterosexual
-
-	trait = callous
-	trait = deceitful
-	trait = cynical
-
-	diplomacy = 7
-	martial = 7
-	stewardship = 13
-	intrigue = 10
-	learning = 8
-	prowess = 24
-
-	trait = education_intrigue_3
-	trait = beauty_good_2
-	trait = lifestyle_artifact_crafting
-
-	2.1.1 = {	#-3795.1.1
-		birth = yes
-	}
-
-	402.1.1 = {
-		death = { # Executed by Turgon for killing his own wife, Turgon's sister
-			death_reason = death_execution
-			killer = lineoffingolfin2
-		}
-	}
-}
-
-lineoffingolfin5 = { # Argon the fourth son of Fingolfin
+lineoffingolfin4 = { # Argon the fourth son of Fingolfin
 	name = Arak_Ano
 
 	dynasty_house = house_fingolfin
@@ -3788,7 +3752,7 @@ lineoffingolfin5 = { # Argon the fourth son of Fingolfin
 	}
 }
 
-lineoffingolfin6 = { # Idril, daughter of Turgon, wife of Tuor
+lineoffingolfin5 = { # Idril, daughter of Turgon, wife of Tuor
 	name = Itarill_e_e
 	female = yes
 
@@ -3841,7 +3805,7 @@ lineoffingolfin6 = { # Idril, daughter of Turgon, wife of Tuor
 	}
 }
 
-lineoffingolfin7 = {
+lineoffingolfin6 = {
 	name = Maeglin
 
 	dynasty_house = house_fingolfin
@@ -3849,7 +3813,7 @@ lineoffingolfin7 = {
 	culture = noldor
 	dna = maeglin_dna_2
 
-	father = lineoffingolfin4
+	father = lineofeol
 	mother = lineoffingolfin3
 
 	sexuality = heterosexual
@@ -3882,7 +3846,7 @@ lineoffingolfin7 = {
 	}
 }
 
-lineoffingolfin8 = {
+lineoffingolfin7 = {
 	name = E_a_arendil
 
 	dynasty_house = house_fingolfin
@@ -3891,7 +3855,7 @@ lineoffingolfin8 = {
 	dna = earendil_dna_2
 
 	father = lineofhador10
-	mother = lineoffingolfin6
+	mother = lineoffingolfin5
 
 	sexuality = heterosexual
 
@@ -3952,7 +3916,7 @@ lineofelrond1 = {
 	culture = noldor
 	dna = elrond_dna
 
-	father = lineoffingolfin8
+	father = lineoffingolfin7
 	mother = lineofelwe6
 
 	sexuality = heterosexual
@@ -10032,6 +9996,45 @@ lineoforopher6 = { # Legolas of the Nine Walkers
 		set_variable = {
 			name = sailed_west_date
 			value = current_year
+		}
+	}
+}
+
+### Eol ###
+
+lineofeol = { # Eol
+	name = E_o_ol
+
+	dynasty = dynasty_eol
+	religion = faith_eldar
+	culture = sindar
+	dna = eol_dna
+
+	sexuality = heterosexual
+
+	trait = callous
+	trait = deceitful
+	trait = cynical
+
+	diplomacy = 7
+	martial = 7
+	stewardship = 13
+	intrigue = 10
+	learning = 8
+	prowess = 24
+
+	trait = education_intrigue_3
+	trait = beauty_good_2
+	trait = lifestyle_artifact_crafting
+
+	2.1.1 = {	#-3795.1.1
+		birth = yes
+	}
+
+	402.1.1 = {
+		death = { # Executed by Turgon for killing his own wife, Turgon's sister
+			death_reason = death_execution
+			killer = lineoffingolfin2
 		}
 	}
 }
