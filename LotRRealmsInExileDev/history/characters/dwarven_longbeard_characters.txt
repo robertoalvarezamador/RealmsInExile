@@ -13139,6 +13139,7 @@ linegorin9 = { # Ruler of Nordinbad in Fourth Age
 
     trait = education_martial_4
     trait = unyielding_defender
+    trait = lifestyle_miner
 
     6935.3.3 = {
         birth = yes
@@ -13149,6 +13150,11 @@ linegorin9 = { # Ruler of Nordinbad in Fourth Age
             add_trait_xp = {
 				trait = unyielding_defender
 				value = 34
+			}
+            add_trait_xp = {
+				trait = lifestyle_miner
+				track = prospector
+				value = 50
 			}
         }
     }
@@ -66928,6 +66934,7 @@ lineofburi = { # Buri, Blacksmith of Nordinbad, from WitN
 		employer = linegorin7 # Gorin of Nordinbad
 	}
     6945.2.20 = {
+        give_nickname = nick_burntbeard
         effect = {
             add_trait_xp = {
                 trait = lifestyle_artifact_crafting
@@ -66938,6 +66945,9 @@ lineofburi = { # Buri, Blacksmith of Nordinbad, from WitN
                 trait = lifestyle_artifact_crafting
                 track = armour_smith
                 value = 67
+            }
+            add_character_flag = {
+                flag = had_nickname_event
             }
         }
 	}
