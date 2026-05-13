@@ -270,7 +270,7 @@ is_human = { #all other races and species should be added here
 		text = is_human
 		culture ?= { has_cultural_parameter = is_human_heritage }
 		trigger_if = { #Check to ensure it's a character
-			limit = { is_alive = yes }
+			limit = { exists = location }
 			NOT = { has_trait = doom_sundered }
 		}
 	}
@@ -637,7 +637,7 @@ is_elf = {
 		OR = {
 			culture ?= { has_cultural_parameter = is_elven_heritage }
 			trigger_if = { #Check to ensure it's a character
-				limit = { is_alive = yes }
+				limit = { exists = location }
 				has_trait = doom_sundered
 			}
 		}
