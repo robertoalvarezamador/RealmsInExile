@@ -1256,6 +1256,8 @@ linearamir1 = {
 	religion = faith_hillmen
 	culture = hillmen
 
+    dna = aramir_dna # Feel free to change, added to show relation to his father Elenthorn the Strong of Rhudaur
+
 	father = linerhudaur3
 	mother = linebraighir8
 
@@ -1849,6 +1851,8 @@ linearamir23 = {
     religion = faith_hillmen
     culture = hillmen
 
+    dna = cen_the_tactician_dna
+
     father = linearamir21
     mother = linearamir22
 
@@ -1956,6 +1960,8 @@ linearamir27 = { # Dunedain loyalist hillmen chieftain, slaughtered during invas
     religion = faith_hillmen
     culture = hillmen
 
+    dna = duinfinn_dna
+
     father = linearamir23
     mother = linearamir24
 
@@ -2007,6 +2013,8 @@ linearamir28 = {
     dynasty = dynasty_aramirach
     religion = faith_hillmen
     culture = hillmen
+
+    dna = gaidiar_dna
 
     father = linearamir23
     mother = linearamir24
@@ -2141,6 +2149,8 @@ linearamir33 = { # Dunedain loyalist hillman, slaughtered during invasion of the
     religion = faith_hillmen
     culture = hillmen
 
+    dna = culainn_dna
+
     father = linearamir27
     mother = linedaurich33b
 
@@ -2149,6 +2159,8 @@ linearamir33 = { # Dunedain loyalist hillman, slaughtered during invasion of the
     trait = stubborn
     trait = just
     trait = vengeful
+
+    trait = cannot_marry # Can marry an Isildurioni and re-adopt the house of Galadhion
 
     diplomacy = 7
 	martial = 3
@@ -2165,6 +2177,40 @@ linearamir33 = { # Dunedain loyalist hillman, slaughtered during invasion of the
 
     5383.9.22 = { # Hwaldar seizes the angle, slaughtering remaining Dunedain
         death = { death_reason = death_duel killer = lineormoch5 }
+    }
+}
+
+linearamir34 = { # Dunedain loyalist hillman
+    name = Magmor
+
+    dynasty = dynasty_aramirach
+    religion = faith_hillmen
+    culture = hillmen
+
+    father = linearamir28
+    mother = linearamir29
+
+    sexuality = heterosexual
+
+    trait = brave
+    trait = greedy
+    trait = wrathful
+
+    diplomacy = 7
+	martial = 3
+	stewardship = 8
+	intrigue = 4
+	learning = 5
+	prowess = 7
+
+	trait = education_martial_1
+
+    5340.6.17 = {
+        birth = yes
+    }
+
+    5381.3.20 = {
+        death = { death_reason = death_attacked }
     }
 }
 
