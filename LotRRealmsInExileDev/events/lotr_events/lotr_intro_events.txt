@@ -2917,6 +2917,58 @@ lotr_intro_events.6013 = { # Introduction to Thorondor Orodhoth Warden of Rhudau
 	}
 }
 
+lotr_intro_events.6014 = { # Introduction to Duinfinn Aramirach, descendant of Aramir, bastard son of Elenthorn the Strong of Rhudaur
+    content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.6014.t
+	desc = lotr_intro_events.6014.desc
+	theme = dread
+	window = visit_settlement_window
+	override_background = {
+		reference = carrock
+    }
+	left_portrait = {
+		character = scope:elenthorn
+		animation = dead
+	}
+	center_portrait = {
+		character = root
+		animation = war_defender
+	}
+	right_portrait = {
+		character = scope:hwaldar
+		animation = war_attacker
+	}
+
+	lower_left_portrait = {
+		character = scope:aramir
+	}
+	lower_center_portrait = {
+		character = scope:culainn
+	}
+	lower_right_portrait = {
+		character = scope:ruadcara
+	}
+	
+	immediate = {
+		character:linerhudaur3 = { save_scope_as = elenthorn }
+		character:linerhudaur5 = { save_scope_as = forodagnir }
+		character:linerhudaur6 = { save_scope_as = elwen }
+		character:linerhudaur7 = { save_scope_as = aldor }
+		character:linearamir10 = { save_scope_as = ruadcara }
+		character:linearamir1 = { save_scope_as = aramir }  
+		character:linearamir27 = { save_scope_as = duinfinn } 
+		character:linebroccach = { save_scope_as = hwaldar }  
+	}
+    option = { 
+		name = lotr_intro_events.6014.a
+		set_relation_grudge = {
+            target = character:linebroccach
+            reason = rival_covetted_claim
+        }
+	}
+}
+
 ### Gondor ###
 
 lotr_intro_events.6201 = { # Introduction to Denethor

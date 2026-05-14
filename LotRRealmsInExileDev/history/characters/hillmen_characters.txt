@@ -1475,7 +1475,7 @@ linearamir9 = {
     }
 }
 
-linearamir10 = { # Usurper-King of Rhudaur, Ruadcara was of part-Dúnedain descent, claiming he was descended from king Elenethron and seizing the throne from the indolent Forodagnir
+linearamir10 = { # Usurper-King of Rhudaur, Ruadcara was of part-Dúnedain descent, claiming he was descended from king Elenthorn and seizing the throne from the indolent Forodagnir
 	name = R_uadcara
 
 	dynasty = dynasty_aramirach
@@ -1959,6 +1959,8 @@ linearamir27 = { # Dunedain loyalist hillmen chieftain, slaughtered during invas
     father = linearamir23
     mother = linearamir24
 
+    sexuality = heterosexual
+
     trait = brave
     trait = trusting
     trait = temperate
@@ -1976,11 +1978,23 @@ linearamir27 = { # Dunedain loyalist hillmen chieftain, slaughtered during invas
 
     5310.8.13 = {
         birth = yes
+        effect = {	
+            lotr_set_signature_weapon_history_effect = { WEAPON = flag:spear }
+		}
     }
 
     5356.7.8 = {
         add_spouse = linedaurich33b
     }
+
+    5367.10.18 = {
+		give_nickname = nick_the_honorable
+        effect = {
+            add_character_flag = {
+                flag = had_nickname_event
+            }
+        }
+	}
 
     5383.9.22 = { # Hwaldar seizes the angle, slaughtering remaining Dunedain
         death = { death_reason = death_duel killer = lineormoch5 }
@@ -2120,7 +2134,7 @@ linearamir32 = {
     }
 }
 
-linearamir33 = { # Dunedain loyalist hillmen chieftain, slaughtered during invasion of the Angle
+linearamir33 = { # Dunedain loyalist hillman, slaughtered during invasion of the Angle
     name = Culainn
 
     dynasty = dynasty_aramirach
@@ -2129,6 +2143,8 @@ linearamir33 = { # Dunedain loyalist hillmen chieftain, slaughtered during invas
 
     father = linearamir27
     mother = linedaurich33b
+
+    sexuality = heterosexual
 
     trait = stubborn
     trait = just
