@@ -235,8 +235,8 @@ lineofimin1 = { # Head of the Minyar of Cuivienen
 		set_relation_soulmate = character:lineofimin2
 	}
 
-	2.3.1 = { # TEMP DEATH
-		death = { death_reason = death_sailed_west }
+	2.3.1 = { #-3670.1.1 Disappeared shortly after Tol Eressea arrived in Aman for the Vanyar and Noldor
+		death = { death_reason = death_disappearance }
 	}
 }
 
@@ -271,8 +271,8 @@ lineofimin2 = {
 		birth = yes
 	}
 
-	2.3.1 = { # TEMP DEATH
-		death = { death_reason = death_sailed_west }
+	2.3.1 = { #-3670.1.1 Disappeared shortly after Tol Eressea arrived in Aman for the Vanyar and Noldor
+		death = { death_reason = death_disappearance }
 	}
 }
 
@@ -1576,8 +1576,8 @@ lineofingwe1 = {
 		set_relation_soulmate = character:lineofgilmandur3
 	}
 
-	2.3.1 = { # TEMP DEATH
-		death = { death_reason = death_sailed_west }
+	2.3.1 = { #-3670.1.1 Disappeared shortly after Tol Eressea arrived in Aman for the Vanyar and Noldor
+		death = { death_reason = death_disappearance }
 	}
 }
 
@@ -1614,7 +1614,7 @@ lineofingwe2 = {
 		birth = yes
 	}
 
-	2.2.1 = {	#-3515.1.1
+	2.2.1 = {	#-3962.1.1
 		add_spouse = lineofmalantur3
 		set_relation_soulmate = character:lineofmalantur3
 		give_nickname = nick_ingweron
@@ -1707,6 +1707,7 @@ lineofingwe4 = {
 	trait = beauty_good_3
 	trait = physique_good_2
 	trait = lifestyle_blademaster
+	trait = sailed_west
 	trait = twotreeslight
 
 	2.1.2 = {	#-3952.1.1
@@ -1716,6 +1717,9 @@ lineofingwe4 = {
 			add_character_flag = no_auto_family
 			add_character_flag = had_nickname_event
 			
+		}
+		create_character_memory = {
+			type = sailed_west_memory
 		}
 	}
 }
@@ -2217,7 +2221,6 @@ lineofmalantur6 = {
 	trait = beauty_good_1
 	trait = physique_good_3
 	trait = lifestyle_blademaster
-	trait = sailed_west
 	trait = twotreeslight
 
 	2.1.1 = { #-3600.1.1
@@ -2263,7 +2266,6 @@ lineofmalantur7 = {
 	trait = education_stewardship_3
 	trait = beauty_good_3
 	trait = physique_bad_1
-	trait = sailed_west
 	trait = twotreeslight
 
 	2.1.1 = { #-3340.1.1
@@ -2272,9 +2274,6 @@ lineofmalantur7 = {
 
 	3.1.1 = {
 		employer = lineofingwe2
-		create_character_memory = {
-			type = sailed_west_memory
-		}
 	}
 }
 
@@ -2305,7 +2304,6 @@ lineofmalantur8 = {
 	trait = logistician
 	trait = beauty_good_2
 	trait = physique_good_2
-	trait = sailed_west
 	trait = twotreeslight
 
 	2.1.1 = { #-2824.1.1
@@ -2326,9 +2324,6 @@ lineofmalantur8 = {
 
 	3.1.1 = {
 		employer = lineofingwe2
-		create_character_memory = {
-			type = sailed_west_memory
-		}
 	}
 }
 
@@ -2353,7 +2348,6 @@ lineofmalantur9 = {
 	# prowess = 
 
 	trait = education_martial_2
-	trait = sailed_west
 	trait = twotreeslight
 
 	2.1.1 = { #-2440.1.1
@@ -2394,7 +2388,6 @@ lineofmalantur10 = {
 	trait = beauty_good_1
 	trait = physique_good_1
 	trait = lifestyle_mystic
-	trait = sailed_west
 	trait = twotreeslight
 
 	2.1.1 = { #-1990.1.1
@@ -2403,9 +2396,6 @@ lineofmalantur10 = {
 
 	3.1.1 = {
 		employer = lineofingwe2
-		create_character_memory = {
-			type = sailed_west_memory
-		}
 	}
 }
 
@@ -2595,7 +2585,6 @@ lineofamarie = {
 
 	trait = education_learning_4
 	trait = beauty_good_3
-	trait = sailed_west
 	trait = twotreeslight
 
 	2.1.1 = { #-2106.1.1
@@ -2604,9 +2593,6 @@ lineofamarie = {
 
 	3.1.1 = {
 		employer = lineofingwe2
-		create_character_memory = {
-			type = sailed_west_memory
-		}
 	}	
 
 	650.6.12 = { # Married her beloved, Finrod Felagund
@@ -2648,6 +2634,7 @@ lineoffinwe1 = {
 	trait = education_diplomacy_4
 	trait = beauty_good_3
 	trait = physique_good_3
+	trait = sailed_west
 	trait = twotreeslight
 
 	2.1.1 = {	#-3979.1.1
@@ -2793,7 +2780,6 @@ lineoffinwe4 = {
 
 	trait = education_learning_3
 	trait = beauty_good_3
-	trait = sailed_west
 	trait = twotreeslight
 
 	2.1.2 = {	#-3016.1.1
@@ -2803,9 +2789,6 @@ lineoffinwe4 = {
 
 	2289.1.1 = {
 		employer = lineoffinwe8
-		create_character_memory = {
-			type = sailed_west_memory
-		}
 	}
 }
 
@@ -2986,7 +2969,7 @@ lineoffinwe8 = {
 	}
 
 	597.3.8 = { # Sailed back west after the War of Wrath
-		add_trait = sailed_west
+		trait = sailed_west
 		set_variable = {
 			name = sailed_west_date
 			value = current_year
@@ -3390,7 +3373,7 @@ lineoffeanor7 = { # Wife of Curufin
 	}
 
 	2289.1.1 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
@@ -3790,7 +3773,7 @@ lineoffingolfin5 = { # Idril, daughter of Turgon, wife of Tuor
 	}
 
 	2289.1.1 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
@@ -3894,7 +3877,7 @@ lineoffingolfin7 = {
 	}
 
 	538.9.10 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
@@ -4047,7 +4030,7 @@ lineofelrond1 = {
 	}
 
 	7054.9.29 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
@@ -4109,7 +4092,7 @@ lineofelrond2 = {
 	}
 
 	7154.9.29 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
@@ -4171,7 +4154,7 @@ lineofelrond3 = {
 	}
 
 	7154.9.29 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
@@ -4314,7 +4297,7 @@ lineoffinarfin1 = { # Finrod
 	}
 
 	597.3.8 = { # Sailed back west after the War of Wrath
-		add_trait = sailed_west
+		trait = sailed_west
 		set_variable = {
 			name = sailed_west_date
 			value = current_year
@@ -4573,7 +4556,7 @@ lineoffinarfin5 = { # Galadriel
 	7054.9.29 = {
 		remove_character_modifier = valar_ban_modifier
 		culture = noldor
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
@@ -4638,7 +4621,7 @@ lineoffinarfin6 = { # Celebrian
 	}
 
 	6543.1.1 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
@@ -4976,7 +4959,7 @@ lineoffalgond1 = { # Falgond "Telpemaite" Ambano aka Brice Underhill vanity char
 	}
 
 	7154.9.29 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
@@ -5033,7 +5016,7 @@ lineoffalgond2 = { # Elena Heledhen, wife of Falgond
 	}
 
 	7154.9.29 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
@@ -5070,7 +5053,7 @@ lineoffalgond3 = { # Basilion, son of Falgond
 	}
 
 	7154.9.29 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
@@ -5115,6 +5098,9 @@ lineofmahtan1 = {
 		birth = yes
 		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 		give_nickname = nick_urundil
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 
 	2.2.1 = {
@@ -5134,9 +5120,6 @@ lineofmahtan1 = {
 
 	2289.1.1 = {
 		employer = lineoffinwe8
-		create_character_memory = {
-			type = sailed_west_memory
-		}
 	}
 }
 
@@ -5167,13 +5150,13 @@ lineofmahtan2 = {
 	2.1.1 = { #-3799.1.1
 		birth = yes
 		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 
 	2289.1.1 = {
 		employer = lineoffinwe8
-		create_character_memory = {
-			type = sailed_west_memory
-		}
 	}
 }
 
@@ -5370,7 +5353,7 @@ lineofguilin1 = {
 	}
 
 	500.1.1 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
@@ -5514,7 +5497,7 @@ lineofglorfindel = { # Glorfindel of Gondolin, Lord of the House of the Golden F
 	}
 
 	7154.9.29 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
@@ -5699,7 +5682,7 @@ lineofgaldortree = { # Galdor of Gondolin, Lord of the House of the Tree
 	}
 	
 	588.4.22 = { # dwells now in Tol Eressea
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofingwe4
 		set_variable = {
 			name = sailed_west_date
@@ -6098,7 +6081,7 @@ lineofamonnil2 = {
 	}
 
 	597.3.8 = { # Sailed west after the War of Wrath, stopped off in Tol Eressea and stayed there
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofingwe4
 		set_variable = {
 			name = sailed_west_date
@@ -6150,7 +6133,7 @@ lineofamonnil3 = { # Pengolodh, Loremaster of the Noldor and Author of the Annal
 	}
 
 	2292.5.1 = { # dwells now in Tol Eressea
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofingwe4
 		set_variable = {
 			name = sailed_west_date
@@ -6197,7 +6180,7 @@ lineofaranwe1 = {
 	}
 
 	588.4.22 = { # dwells now in Tirion
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
@@ -6243,7 +6226,7 @@ lineofaranwe2 = {
 	}
 
 	2289.1.1 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
@@ -6355,7 +6338,7 @@ lineoflindir = { # Lindir, court minstrel of Rivendell
 	}
 
 	7154.9.29 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
@@ -6451,7 +6434,7 @@ lineofandriel = { # Andriel of Rivendell - War in the North
 	}
 
 	7562.8.14 = {
-		add_trait = sailed_west 
+		trait = sailed_west 
 		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
@@ -6499,7 +6482,7 @@ lineoflumiel = {
 	}
 
 	7100.1.1 = {
-		add_trait = sailed_west 
+		trait = sailed_west 
 		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
@@ -6558,7 +6541,7 @@ lineofestarien = { # Estarien
 	}
 
 	7124.11.24 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
@@ -6758,7 +6741,7 @@ lineofainarion5 = {
 	}
 
 	7120.8.20 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
@@ -6812,7 +6795,7 @@ lineofainarion6 = { # Findobar
 	}
 
 	7120.8.20 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
@@ -6860,7 +6843,7 @@ lineofainarion7 = { # Tyrion
 	}
 
 	7120.8.20 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
@@ -6996,7 +6979,7 @@ lineoffaelivrin3 = { # Lachglin
 	}
 
 	4034.2.3 = { #leaves for the West after the death of Gil-galad
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
@@ -7037,7 +7020,7 @@ lineoffaelivrin4 = {
 	}
 
 	4034.2.3 = { #accompanied her husband
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
@@ -7312,7 +7295,7 @@ lineoffaelivrin10 = { # Silamer
 	}
 
 	7124.11.24 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
@@ -7354,7 +7337,7 @@ lineoffaelivrin11 = {
 	}
 
 	7124.11.24 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
@@ -7399,7 +7382,7 @@ lineoffaelivrin12 = {
 	}
 
 	7120.8.20 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
@@ -7586,7 +7569,7 @@ lineoffaelivrin16 = { # Veandir
 	}
 
 	7124.11.24 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
@@ -7648,7 +7631,7 @@ lineoffaelivrin17 = { # Amrith
 	}
 
 	7124.11.24 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
@@ -7703,7 +7686,7 @@ lineoffaelivrin18 = { # Endolin
 	}
 
 	7124.11.24 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
@@ -7744,7 +7727,7 @@ lineoffaelivrin19 = {
 	}
 
 	7124.11.24 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
@@ -7796,7 +7779,7 @@ lineoffaelivrin20 = { # Emelduin
 	}
 
 	7124.11.24 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
@@ -8090,7 +8073,7 @@ lineofsarisse = { # Formerly of Gondolin, now a lady in north Lindon
 	}
 
 	7132.6.1 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofingwe4
 		set_variable = {
 			name = sailed_west_date
@@ -8140,7 +8123,7 @@ lineoflauriel = { # A former compatriot of Maglor, who took up leadership of wha
 	}
 
 	7087.11.2 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofingwe4
 		set_variable = {
 			name = sailed_west_date
@@ -8222,7 +8205,7 @@ lineofmithrimion2 = {
 
 	4026.2.30 = {
 		employer = lineoffinwe8
-		add_trait = sailed_west
+		trait = sailed_west
 		set_variable = {
 			name = sailed_west_date
 			value = current_year
@@ -8305,7 +8288,7 @@ lineofmithrimion4 = {
 	}
 
 	7099.8.24 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
@@ -8351,7 +8334,7 @@ lineofmithrimion5 = {
 	}
 
 	7099.8.24 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
@@ -8397,7 +8380,7 @@ lineofmithrimion6 = {
 	}
 
 	7078.3.19 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
@@ -8522,7 +8505,7 @@ lineofilinsor2 = {
 	}
 
 	4069.8.1 = {
-		add_trait = sailed_west 
+		trait = sailed_west 
 		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
@@ -8623,7 +8606,7 @@ lineofsulimo = {
 
 	6471.5.16 = {
 		culture = noldor
-		add_trait = sailed_west 
+		trait = sailed_west 
 		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
@@ -8919,7 +8902,7 @@ lineofelwe6 = { # Elwing
 		birth = yes
 	}
 	538.9.10 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
@@ -9164,6 +9147,9 @@ lineofolwe5 = { # Eärwen, daughter of Olwe and wife of Finarfin
 		add_trait_xp = {
 			trait = lifestyle_mariner
 			value = 80
+		}
+		create_character_memory = {
+			type = sailed_west_memory
 		}
 	}
 }
@@ -9620,7 +9606,7 @@ lineofamdir2 = { # Queen of Lorinand
 	}
 
 	4039.1.1 = { # Sailed west shortly after Amdir's demise
-		add_trait = sailed_west 
+		trait = sailed_west 
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -10100,7 +10086,7 @@ lineoforopher6 = { # Legolas of the Nine Walkers
 	}
 
 	7174.2.5 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofingwe4
 		set_variable = {
 			name = sailed_west_date
@@ -10293,7 +10279,7 @@ lineofnellas1 = { #Nellas of Doriath
 	}
 
 	2071.2.3 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -10343,7 +10329,7 @@ lineofnellas2 = {
 	}
 
 	2071.2.3 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -10430,7 +10416,7 @@ lineofnellas4 = {
 	}
 
 	3885.2.4 = {
-		add_trait = sailed_west 
+		trait = sailed_west 
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -10637,7 +10623,7 @@ lineofaearwen = { # Keeper of Tol Galen
 	}
 
 	7079.8.20 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -10714,7 +10700,7 @@ lineoflamril2 = {
 	}
 
 	4099.2.6 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -10761,7 +10747,7 @@ lineoflamril3 = {
 	}
 
 	7099.12.31 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -10800,7 +10786,7 @@ lineoflamril4 = {
 	}
 
 	7099.12.31 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -10844,7 +10830,7 @@ lineoflamril5 = {
 	}
 
 	7099.12.31 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -10886,7 +10872,7 @@ lineoflamril6 = {
 	}
 
 	7099.12.31 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -11016,7 +11002,7 @@ lineofalwedon3 = {
 	}
 
 	7128.4.16 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -11057,7 +11043,7 @@ lineofalwedon4 = {
 	}
 
 	7128.4.16 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -11133,7 +11119,7 @@ lineofbarthuron = { # A Thindron of Doriath, moved south after the War of Wrath 
 	}
 
 	4899.4.3 = { # Sails west as the Gondorians continue to encroach more on his lands.
-		add_trait = sailed_west 
+		trait = sailed_west 
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -11211,7 +11197,7 @@ lineoftalanthir2 = {
 	}
 
 	4039.5.19 = {
-		add_trait = sailed_west 
+		trait = sailed_west 
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -11255,7 +11241,7 @@ lineoftalanthir3 = { # Friend of Nimrodel, remained with Amroth's company and wa
 	}
 
 	6014.7.9 = { # Sailed west with Amroth
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -11304,7 +11290,7 @@ lineofmeldir1 = {
 	}
 
 	6784.6.19 = { # Sailed west to go be with his wife
-		add_trait = sailed_west 
+		trait = sailed_west 
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -11347,7 +11333,7 @@ lineofmeldir2 = {
 	}
 
 	7136.9.3 = {
-		add_trait = sailed_west 
+		trait = sailed_west 
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -11552,7 +11538,7 @@ lineofurindo4 = {
 	}
 
 	588.4.22 = { # dwells now in Tirion
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
@@ -11594,7 +11580,7 @@ lineofcethlond = { # Led three ships of the Falathrim south from the Sack of Bri
 	}
 
 	2291.4.3 = {
-		add_trait = sailed_west # Fled west after Sauron's strength grew on the coasts
+		trait = sailed_west # Fled west after Sauron's strength grew on the coasts
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -11837,7 +11823,7 @@ lineofbornmir2 = {
 	}
 
 	4322.3.21 = { # Sailed west after the death of her son in the Last Alliance and her grandchildren were secure in their leadership
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -11915,7 +11901,7 @@ lineofbornmir4 = { # Lady of the Sîrrandrai, wife of Merethorn. Half Sindar and
 	}
 
 	4322.3.21 = { # Sailed west after the death of her husband in the Last Alliance and her children were secure in their leadership
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -11960,7 +11946,7 @@ lineofbornmir5 = { # Warden of the Tower Hills, Lord of the Sîrrandrai, son of 
 	}
 
 	7069.12.25 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -12008,7 +11994,7 @@ lineofbornmir6 = { # Daughter of Merethorn and Eliniel
 	}
 
 	7069.12.25 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -12159,7 +12145,7 @@ lineofmenelrana1 = {
 	}
 
 	7102.4.14 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -12198,7 +12184,7 @@ lineofmenelrana2 = {
 	}
 
 	7102.4.14 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -12317,7 +12303,7 @@ lineofmenelrana5 = {
 	}
 
 	7102.4.14 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -12363,7 +12349,7 @@ lineofmegilhir1 = {
 	}
 
 	7102.10.15 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -12402,7 +12388,7 @@ lineofmegilhir2 = {
 	}
 
 	7102.10.15 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -12444,7 +12430,7 @@ lineofmegilhir3 = {
 	}
 
 	7102.10.15 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -12550,7 +12536,7 @@ lineoflhachglin = {
 	}
 
 	6756.4.23 = {
-		add_trait = sailed_west 
+		trait = sailed_west 
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -12638,7 +12624,7 @@ lineofnathir = {
 	}
 
 	6354.10.12 = {
-		add_trait = sailed_west 
+		trait = sailed_west 
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -12746,7 +12732,7 @@ lineofeltariel = { # Eltariel, Blade of Galadriel
 	}
 
 	7136.9.3 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
@@ -12816,7 +12802,7 @@ lineofrumilien = { # Rumilien, a Warrior of the Galadhrim
 		employer = lineofmeldir2
 	}
 	7136.9.3 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
@@ -12884,7 +12870,7 @@ lineofmirwen = { # Mirwen, a Warrior of the Galadhrim
 		employer = lineofmeldir2
 	}
 	7136.9.3 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
@@ -12951,8 +12937,9 @@ lineofcuilebeth = { # Cuilebeth, a Warrior of the Galadhrim
 	6784.6.19 = {
 		employer = lineofmeldir2
 	}
+
 	7136.9.3 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
@@ -13044,7 +13031,7 @@ lineoftirneldor2 = { # Celebtîn, wife of Tirneldor
 	}
 
 	7094.10.30 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -13115,7 +13102,7 @@ lineoftirneldor3 = { # Haldir, Marchwarden of Lorien
 	}
 
 	7094.10.30 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -13203,7 +13190,7 @@ lineoftirneldor5 = { # Orophin
 	}
 
 	7094.10.30 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -13250,7 +13237,7 @@ lineoftirneldor6 = { # Rumil of Lorien
 	}
 
 	7094.10.30 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -13298,7 +13285,7 @@ lineoftirneldor7 = { # Uruviel of Lorien, handmaiden of Arhendhiril (LOTR TCG, 2
 	}
 
 	7094.10.30 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -13561,7 +13548,7 @@ lineofcobastiron = { # Elf of Lothlorien, moved south in the second age and took
 	}
 
 	6014.9.21 = { # Sailed west with(out) Amroth
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -14008,7 +13995,7 @@ lineoflothwen = {
 	}
 
 	6559.12.21 = {
-		add_trait = sailed_west 
+		trait = sailed_west 
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -14593,7 +14580,7 @@ lineofindossa5 = { # The Dark-Haired, named for his pitch-black hair. Has often 
 	}
 
 	7114.8.21 = { #Finally gave in to what he desired, travelling to Lindon, and then west
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -14877,7 +14864,7 @@ lineofgwendil1 = {
 	}
 
 	5450.4.11 = {
-		add_trait = sailed_west 
+		trait = sailed_west 
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -14916,7 +14903,7 @@ lineofgwendil2 = {
 	}
 
 	5450.4.11 = {
-		add_trait = sailed_west 
+		trait = sailed_west 
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -15034,7 +15021,7 @@ lineoflaerdan1 = {
 	}
 
 	5033.4.12 = {
-		add_trait = sailed_west 
+		trait = sailed_west 
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -15074,7 +15061,7 @@ lineoflaerdan2 = {
 	}
 
 	5033.4.12 = {
-		add_trait = sailed_west 
+		trait = sailed_west 
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -15353,7 +15340,7 @@ lineofelan = {
 	}
 
 	6093.10.12 = {
-		add_trait = sailed_west 
+		trait = sailed_west 
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -16047,7 +16034,7 @@ lineoftoril = {
 
 	6233.6.27 = { # An eccentric among the Avari, chose to travel to the west and take up the Valar's invitation after a long time pondering the idea for herself.
 		religion = faith_eldar
-		add_trait = sailed_west 
+		trait = sailed_west 
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -17321,7 +17308,7 @@ lineofethetariel = {
 	}
 
 	5003.1.7 = { # After long-suffering a plague of the mind, Ethetariel chose to travel, seeking a way to the uttermost-west, like what was once offered to her ancestors, hoping for the healing of Este, the patron of her people.
-		add_trait = sailed_west 
+		trait = sailed_west 
 		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
