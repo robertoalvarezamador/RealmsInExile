@@ -1062,6 +1062,8 @@ lineisildur18brother = {
 	father = lineisildur17			
 	mother = lineoftarmea291
 	
+    sexuality = heterosexual
+
 	diplomacy = 5 
 	martial = 9
 	stewardship = 4
@@ -1076,13 +1078,17 @@ lineisildur18brother = {
 	trait = cavalry_leader
 	trait = blood_of_numenor_7
 	
-	5300.3.11 = {
+	5280.3.11 = {
 		birth = yes	
 		effect = {
 			learn_language = language_sindarin
 		}		
 	}
 	
+    5330.6.1 = {
+        add_spouse = lineofciryon5sister
+    }
+
 	5372.1.5 = {
 		effect = {
 			add_trait_xp = {
@@ -1095,6 +1101,56 @@ lineisildur18brother = {
 	5389.7.5 = { # fell in the first cavalry charge against Rhudaur and Angmar when hit by a stray arrow
 		death = {
 			death_reason = death_battle
+		}
+	}
+}
+
+lineisildur18niece = { # Marriage candidate for Victorious Arnor, Aramirach Loyal to Isildur rule Rhudaur
+	name = Elweth # Niece of Argeleb I
+    female = yes
+ 
+	dynasty_house = house_isildur			
+	religion = faith_edain
+	culture = arnorian
+
+	father = lineisildur18brother		
+	mother = lineofciryon5sister
+	
+    sexuality = heterosexual
+
+	diplomacy = 5 
+	martial = 9
+	stewardship = 4
+	intrigue = 2 
+	learning = 3 
+	prowess = 10
+	
+	trait = humble
+	trait = brave
+	trait = just
+
+    trait = beauty_good_1
+
+    trait = cannot_marry
+
+	trait = education_martial_2
+
+	trait = blood_of_numenor_7
+	
+	5332.4.1 = {
+		birth = yes	
+		effect = {
+			learn_language = language_sindarin
+		}		
+	}
+ 
+    5382.5.1 = {
+        employer = lineisildur18
+    }
+
+	5542.11.5 = { # fell in the first cavalry charge against Rhudaur and Angmar when hit by a stray arrow
+		death = {
+			death_reason = death_natural_causes
 		}
 	}
 }
@@ -6349,7 +6405,7 @@ lineoftarmea33 = {
     trait = education_learning_4
 	trait = blood_of_numenor_7
 	
-    5372.7.19 = {
+    5382.7.19 = {
         birth = yes
     }
 
@@ -13252,6 +13308,10 @@ linecardolan2 = {
 		}
 	}
 
+    4885.1.1 = {
+        add_spouse = lineofgirithlin47sister
+    }
+
     4900.1.1 = {
         dynasty_house = house_cardolan
     }
@@ -13339,6 +13399,7 @@ linecardolan3 = {
 	culture = arnorian	
 
 	father = linecardolan2	
+    mother = lineofgirithlin47sister
 
 	trait = blood_of_numenor_7
 
@@ -13351,6 +13412,10 @@ linecardolan3 = {
 
     4900.1.1 = {
         dynasty_house = house_cardolan
+    }
+    
+    4950.1.1 = {
+        add_spouse = lineoferuthimar33sister
     }
 
 	5112.1.1 = {
@@ -13367,6 +13432,7 @@ linecardolan4 = {
 	culture = arnorian	
 
 	father = linecardolan3	
+    mother = lineoferuthimar33sister
 
 	trait = blood_of_numenor_7
 
@@ -13376,6 +13442,10 @@ linecardolan4 = {
 			learn_language = language_sindarin
 		}
 	}
+
+    5035.6.1 = {
+        add_spouse = linearastil3sister
+    }
 
 	5186.1.1 = {
 		death = {
@@ -13393,6 +13463,7 @@ linecardolan5 = {
 	culture = arnorian	
 
 	father = linecardolan4	
+    mother = linearastil3sister
 
 	trait = blood_of_numenor_6
 
@@ -13402,6 +13473,10 @@ linecardolan5 = {
 			learn_language = language_sindarin
 		}
 	}
+
+    5120.5.1 = {
+        add_spouse = lineofcerentir33sister
+    }
 
 	5268.1.1 = {
 		death = {
@@ -13419,6 +13494,7 @@ linecardolan6 = { # Victorious claimant of the Cardolani succession crisis due t
 	culture = arnorian	
 		
 	father = linecardolan5	
+    mother = lineofcerentir33sister
 
     trait = ambitious
     trait = impatient
@@ -13455,6 +13531,7 @@ linecardolan7 = { # Sister of King Targon of Cardolan, the family of her husband
 	culture = arnorian	
 
 	father = linecardolan5	
+    mother = lineofcerentir33sister	
 
 	trait = blood_of_numenor_6
 
@@ -13480,12 +13557,17 @@ linecardolan8 = { # Second brother of Targon, claimant to the throne of Cardolan
 	culture = arnorian	
 		
 	father = linecardolan5	
+    mother = lineofcerentir33sister	
 
 	trait = blood_of_numenor_6
 
 	5138.1.12 = {
 		birth = yes
 	}
+
+    5200.6.6 = {
+        add_spouse = linetulion7sister
+    }
 		
 	5275.1.1 = {
 		death = { # Dies in the Cardolani wars of succession
@@ -13502,6 +13584,7 @@ linecardolan9 = { # Third brother of Targon, claimant to the throne of Cardolan,
 	culture = arnorian	
 		
 	father = linecardolan5	
+    mother = lineofcerentir33sister	
 
 	trait = blood_of_numenor_6
 
@@ -13545,6 +13628,10 @@ linecardolan10 = { # Tarastor of Cardolan, last King thereof.
 		}
 	}
 
+    5270.6.1 = {
+        add_spouse = lineofemeraya33sister
+    }
+
 	5333.1.1 = { # Tarastor's death brings an end to the direct line of Thorondor and the Kings of Cardolan. His aunt's son takes over the title of 'Prince of Cardolan'
 		death = {
             death_reason = death_horse_riding_accident
@@ -13561,6 +13648,7 @@ linecardolan11 = { # Daughter of Maeron
 	culture = arnorian
 	
 	father = linecardolan8	
+    mother = linetulion7sister
 
 	trait = beauty_good_1
 
@@ -13586,6 +13674,7 @@ linecardolan12 = { # Minaglar, the King who might have been
 	sexuality = heterosexual
 		
 	father = linecardolan10	
+    mother = lineofemeraya33sister
 	
 	trait = education_stewardship_3
 	trait = diligent
@@ -13618,6 +13707,7 @@ linecardolan13 = { # Sister of Minaglar
 	female = yes
 		
 	father = linecardolan10	
+    mother = lineofemeraya33sister
 	
 	trait = education_stewardship_3
 	trait = diligent
@@ -20435,6 +20525,43 @@ lineoferuthimar33 = {
     }
 }
 
+lineoferuthimar33sister = { # Queen of Cardolan, Wife of Cirion
+    name = Andril # TEMP
+    female = yes
+
+    dynasty = dynasty_eruthimar
+    religion = faith_edain
+    culture = arnorian
+
+    father = lineoferuthimar31
+    mother = lineoferuthimar32
+
+    sexuality = heterosexual
+
+    trait = diligent
+    trait = chaste
+    trait = patient
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 5
+    intrigue = 4
+    learning = 5
+    prowess = 4
+
+    trait = education_learning_3
+
+
+	trait = blood_of_numenor_7
+    4895.5.6 = {
+        birth = yes
+    }
+
+    5100.4.15 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
 lineoferuthimar34 = {
     name = Eilwen
     female = yes
@@ -22541,6 +22668,42 @@ lineofcerentir33 = {
     }
 }
 
+lineofcerentir33sister = { # Queen of Cardolan, Wife of Calemennil
+    name = Noreth # TEMP
+    female = yes
+
+    dynasty = dynasty_cerentir
+    religion = faith_edain
+    culture = arnorian
+
+    father = lineofcerentir31
+    mother = lineofcerentir32
+
+    sexuality = heterosexual
+
+    trait = compassionate
+    trait = forgiving
+    trait = trusting
+
+    diplomacy = 5
+    martial = 6
+    stewardship = 3
+    intrigue = 5
+    learning = 7
+    prowess = 6
+
+    trait = education_diplomacy_3
+
+	trait = blood_of_numenor_7
+    5066.6.12 = {
+        birth = yes
+    }
+
+    5281.9.21 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
 lineofcerentir35 = {
     name = Ceren
 
@@ -23337,7 +23500,11 @@ linerhudaur2 = {
 			learn_language = language_sindarin
 		}
 	}
-	
+
+    4890.12.1 = {
+        add_spouse = lineendril29sister
+    }
+
     4900.1.1 = {
         dynasty_house = house_rhudaur
     }
@@ -23430,6 +23597,7 @@ linerhudaur3 = { # Elenthorn the Strong, who led the Rhudaurim against both Card
     dna = elenthorn_dna # Feel free to change, added to show relation to his bastard son Aramir
 	
 	father = linerhudaur2	
+    mother = lineendril29sister
 
 	trait = brave
 	trait = ambitious
@@ -23449,6 +23617,10 @@ linerhudaur3 = { # Elenthorn the Strong, who led the Rhudaurim against both Card
 
     4900.1.1 = {
         dynasty_house = house_rhudaur
+    }
+
+    4930.6.1 = {
+        add_spouse = lineofsulmacil5sister
     }
 
     5021.6.5 = {
@@ -23474,6 +23646,7 @@ linerhudaur4 = { # Edhelion the Scholar, he was renowned for spending more time 
 	culture = arnorian	
 
 	father = linerhudaur3	
+    mother = lineofsulmacil5sister
 
 	trait = shy
 	trait = temperate
@@ -23490,6 +23663,10 @@ linerhudaur4 = { # Edhelion the Scholar, he was renowned for spending more time 
 			learn_language = language_sindarin
 		}
 	}
+
+    5000.1.1 = {
+        add_spouse = lineeldanar24sister
+    }
 
     5064.7.30 = {
         give_nickname = nick_the_scholar
@@ -23516,6 +23693,7 @@ linerhudaur5 = { # Elamarth the Indulgent, a weak king of Rhudaur who focused mo
 	culture = arnorian	
 
 	father = linerhudaur4
+    mother = lineeldanar24sister
 
 	trait = lazy
 	trait = gluttonous
@@ -23533,6 +23711,10 @@ linerhudaur5 = { # Elamarth the Indulgent, a weak king of Rhudaur who focused mo
 	5188.4.22 = { # Names himself 'North-Victor' after driving off encroaching Angmarin on the northern border and the Trollshaws. This self-aggrandizement infuriates many Hillmen chiefs, who feel he did little while they fought off the invaders.
 		name = Forodagnir # North-Victor
 	}
+
+    5190.1.1 = { # Married very late
+        add_spouse = linemelosse29sister
+    }
 
 	5209.1.1 = { # 1176 - Ruadcara the Hill-King claims the throne of Rhudaur, slaying Forodagnir
 		death = { 
@@ -23552,6 +23734,7 @@ linerhudaur6 = { # Queen of Rhudaur, she went into hiding upon the death of her 
 	culture = arnorian	
 
 	father = linerhudaur5
+    mother = linemelosse29sister
 
     trait = sadistic
 	trait = vengeful
@@ -23571,6 +23754,10 @@ linerhudaur6 = { # Queen of Rhudaur, she went into hiding upon the death of her 
 		}
 	}
 
+    5230.6.1 = { # Marries unusually young to Secure a Alliance possibly?
+        add_matrilineal_spouse = linehunen31brother
+    }
+
 	5340.1.1 = {
 		death = {
 			death_reason = death_poison
@@ -23586,6 +23773,7 @@ linerhudaur7 = { # Last Dúnedain King of Rhudaur, Aldor attempted to atone for 
 	religion = faith_edain	
 	culture = arnorian
 
+    father = linehunen31brother
 	mother = linerhudaur6	
 
 	trait = gregarious
@@ -29895,6 +30083,43 @@ linehunen31 = {
     5309.6.11 = {
         death = { death_reason = death_battle }
     }
+}
+
+linehunen31brother = { # King Consort of Rhudaur, Husband of Queen Elwen, Military commander of Elven
+    name = Formegil # TEMP
+
+    dynasty = dynasty_hunen
+    religion = faith_edain
+    culture = arnorian
+
+    father = linehunen29
+    mother = lineofsulmacil9
+
+    sexuality = heterosexual
+
+    trait = brave
+    trait = wrathful
+    trait = zealous
+
+    diplomacy = 5
+    martial = 10
+    stewardship = 3
+    intrigue = 1
+    learning = 6
+    prowess = 7
+
+    trait = education_martial_4
+
+	trait = blood_of_numenor_6
+    5204.5.10 = {
+        birth = yes
+    }
+
+    5340.1.1 = {
+		death = {
+			death_reason = death_murder
+		}
+	}
 }
 
 linehunen31sister = {
@@ -41467,6 +41692,34 @@ linemelosse29 = {
 	}
 }
 
+linemelosse29sister = { # Queen of Rhudaur, Wife of Forodagnir, Goes into hiding with young Elwen
+	name = Sidhwen # TEMP
+    female = yes
+	
+	dynasty = dynasty_melosse
+	religion = faith_edain
+	culture = arnorian
+	
+	father = linemelosse27
+	mother = linemelosse28
+	
+    trait = brave
+    trait = diligent
+    trait = zealous
+
+    trait = education_martial_4
+	
+
+	trait = blood_of_numenor_6
+	5120.7.30 = {
+		birth = yes
+	}
+
+	5320.6.5 = {
+		death = { death_reason = death_natural_causes }
+	}
+}
+
 linemelosse30 = {
 	name = Earnisse
 	female = yes
@@ -44929,7 +45182,7 @@ lineeldanar24 = {
 
 
 	trait = blood_of_numenor_6
-    5007.1.6 = {
+    4980.1.6 = {
         birth = yes
     }
 
@@ -44939,6 +45192,42 @@ lineeldanar24 = {
 
     5111.3.25 = {
         death = { death_reason = death_battle }
+    }
+}
+
+lineeldanar24sister = { # Queen of Rhudaur, Wife of Edhelion the Scholar
+    name = Mallien # TEMP
+    female = yes
+
+    dynasty = dynasty_eldanar
+    religion = faith_edain
+    culture = arnorian
+
+    father = lineeldanar23
+    mother = lineeldanar22
+
+    sexuality = heterosexual
+
+    trait = temperate
+    trait = trusting
+    trait = just
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 3
+    intrigue = 7
+    learning = 6
+    prowess = 8
+
+    trait = education_stewardship_3
+
+	trait = blood_of_numenor_6
+    4970.1.6 = {
+        birth = yes
+    }
+
+    5140.2.25 = {
+        death = { death_reason = death_natural_causes }
     }
 }
 
@@ -45499,6 +45788,43 @@ lineofsulmacil5 = {
 
     5052.10.12 = {
         death = { death_reason = death_consumption }
+    }
+}
+
+lineofsulmacil5sister = { # Queen of Rhudaur, Wife of Elenthorn Strong
+    name = Nadhr_ian # TEMP
+    female = yes
+
+    dynasty_house = house_sulmacilionath
+    religion = faith_edain
+    culture = arnorian
+
+    father = lineofsulmacil3
+    mother = lineofsulmacil4
+
+    sexuality = heterosexual
+
+    trait = honest
+    trait = calm
+    trait = chaste
+
+    diplomacy = 6
+    martial = 6
+    stewardship = 9
+    intrigue = 2
+    learning = 6
+    prowess = 4
+
+    trait = education_learning_3
+
+
+	trait = blood_of_numenor_5
+    4890.6.12 = {
+        birth = yes
+    }
+
+    4933.2.30 = {
+        death = { death_reason = death_childbirth }
     }
 }
 
@@ -51243,6 +51569,43 @@ lineofgirithlin47 = {
 
     4978.9.17 = {
         death = { death_reason = death_great_pox }
+    }
+}
+
+lineofgirithlin47sister = { # Queen of Cardolan, wife of Turamarth
+    name = D_unel # TEMP
+    female = yes 
+
+    dynasty = dynasty_girithlin
+    religion = faith_edain
+    culture = arnorian
+
+    father = lineofgirithlin45
+    mother = lineofgirithlin46
+
+    sexuality = heterosexual    
+
+    trait = temperate
+    trait = brave
+    trait = diligent
+
+    diplomacy = 2
+    martial = 7
+    stewardship = 4
+    intrigue = 4
+    learning = 5
+    prowess = 3
+
+    trait = education_stewardship_3
+
+
+	trait = blood_of_numenor_7
+    4834.2.9 = {
+        birth = yes
+    }
+
+    5050.9.17 = {
+        death = { death_reason = death_natural_causes }
     }
 }
 
@@ -60674,7 +61037,7 @@ lineoftarmacilin37 = {
 
     trait = education_diplomacy_3
 
-    5350.2.6 = {
+    5337.2.6 = {
         birth = yes
     }
 
@@ -60715,7 +61078,7 @@ lineoftarmacilin38 = {
 
     trait = education_stewardship_2
 
-    5350.2.6 = {
+    5337.2.6 = {
         birth = yes
     }
 
@@ -63893,6 +64256,8 @@ lineofemeraya33 = {
     trait = arrogant
     trait = forgiving
 
+    trait = intellect_good_1
+
     diplomacy = 5
     martial = 5
     stewardship = 4
@@ -63913,6 +64278,47 @@ lineofemeraya33 = {
 
     5392.10.13 = {
         death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofemeraya33sister = { # Queen of Cardolan, Wife of Tarastor Last king of Cardolan
+    name = Lestien # TEMP
+    female = yes
+
+    dynasty = dynasty_emeraya
+    religion = faith_edain
+    culture = arnorian
+
+    father = lineofemeraya31
+    mother = lineofemeraya32
+
+    sexuality = heterosexual
+
+    trait = patient
+    trait = content
+    trait = forgiving
+
+    trait = beauty_good_2
+
+    diplomacy = 5
+    martial = 5
+    stewardship = 4
+    intrigue = 4
+    learning = 2
+    prowess = 7
+
+    trait = education_learning_3
+
+	trait = blood_of_numenor_6
+	
+    5208.5.17 = {
+        birth = yes
+    }
+
+    5328.7.22 = { # Lestien is assassinated along with her children during a tour of the countryside
+		death = {
+            death_reason = death_assassination
+        }
     }
 }
 
@@ -80554,6 +80960,43 @@ lineofciryon5 = { #Angmar start date ruler
 
     5321.7.8 = {
         add_spouse = lineofluthcelos6sister2
+    }
+
+    5429.11.13 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofciryon5sister = {
+    name = T_urel
+    female = yes
+
+    dynasty_house = house_ciryon
+    religion = faith_edain
+    culture = arnorian
+
+    father = lineofciryon3
+    mother = lineofciryon4
+
+    sexuality = heterosexual
+
+    trait = gregarious
+    trait = compassionate
+    trait = trusting
+
+    diplomacy = 5
+    martial = 5
+    stewardship = 4
+    intrigue = 4
+    learning = 6
+    prowess = 2
+
+    trait = education_learning_2
+
+	trait = blood_of_numenor_6
+	
+    5285.1.25 = {
+        birth = yes
     }
 
     5429.11.13 = {
@@ -97551,6 +97994,43 @@ lineendril29 = {
     }
 
     5054.4.1 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineendril29sister = { # Queen of Rhudaur
+    name = Orodien # TEMP
+    female = yes
+
+    dynasty = dynasty_endril
+    religion = faith_edain
+    culture = arnorian
+
+    father = lineendril28
+    mother = lineendril27
+
+    sexuality = heterosexual
+
+    trait = gregarious
+    trait = just
+    trait = diligent
+
+    diplomacy = 2
+    martial = 1
+    stewardship = 2
+    intrigue = 4
+    learning = 3
+    prowess = 9
+
+    trait = education_diplomacy_3
+
+
+	trait = blood_of_numenor_7
+    4838.1.27 = {
+        birth = yes
+    }
+
+    5050.4.1 = {
         death = { death_reason = death_natural_causes }
     }
 }
