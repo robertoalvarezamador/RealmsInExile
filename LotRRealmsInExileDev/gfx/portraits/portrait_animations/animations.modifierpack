@@ -2906,9 +2906,21 @@ one_handed_sword = {
         animations = dwarf_additive
     }
 
+    portrait_modifier = { # Umbarean
+        trigger = {
+            NOT = { any_equipped_character_artifact = { artifact_type = sword } }
+            culture = culture:umbarean
+        }
+        animations_props = umbarean_sword_prop_right_hand
+        animations = council_marshal_decal
+        animations = fat_additive
+        animations = dwarf_additive
+    }
+
     portrait_modifier = { # Umbaruz
         trigger = {
             NOT = { any_equipped_character_artifact = { artifact_type = sword } }
+            NOT = { culture = culture:umbarean }
             portrait_umbar_clothing_spouse_trigger = yes
         }
         animations_props = umbaruz_sword_prop_right_hand
@@ -4298,9 +4310,21 @@ lefthanded_one_handed_sword = {
         animations = dwarf_additive
     }
 
+    portrait_modifier = { # Umbarean
+        trigger = {
+            NOT = { any_equipped_character_artifact = { artifact_type = sword } }
+            culture = culture:umbarean
+        }
+        animations_props = umbarean_sword_prop_left_hand
+        animations = council_marshal_decal
+        animations = fat_additive
+        animations = dwarf_additive
+    }
+
     portrait_modifier = { # Umbaruz
         trigger = {
             NOT = { any_equipped_character_artifact = { artifact_type = sword } }
+            NOT = { culture = culture:umbarean }
             portrait_umbar_clothing_spouse_trigger = yes
         }
         animations_props = umbaruz_sword_prop_left_hand
@@ -5087,9 +5111,25 @@ horse_sword_shield = {
         animations = female_prop_fix_additive
     }
 
-    portrait_modifier = { # Umbaruz
+    portrait_modifier = { # Umbarean
         trigger = {
-            any_equipped_character_artifact = { artifact_type = sword }
+            NOT = { any_equipped_character_artifact = { artifact_type = sword } }
+            culture = culture:umbarean
+        }
+        animations_props = ep2_horse_01_cgallop
+        animations_props = umbarean_sword_prop_right_hand
+        animations_props = numenor_shield_02
+        animations = council_marshal_decal
+        animations = no_cloak
+        animations = fat_additive
+        animations = dwarf_additive
+        animations = female_prop_fix_additive
+    }
+
+    portrait_modifier = { # Umbaruz
+         trigger = {
+            NOT = { any_equipped_character_artifact = { artifact_type = sword } }
+            NOT = { culture = culture:umbarean }
             portrait_umbar_clothing_spouse_trigger = yes
         }
         animations_props = ep2_horse_01_cgallop
@@ -6338,9 +6378,18 @@ council_marshal = {
         animations_props = rohan_sword_01_prop_right_hand
     }
 	
+    portrait_modifier = { # Umbarean
+        trigger = {
+            NOT = { any_equipped_character_artifact = { artifact_type = sword } }
+            culture = culture:umbarean
+        }			
+        animations_props = umbarean_sword_prop_right_hand
+    }
+	
     portrait_modifier = { # Umbaruz
         trigger = {
             NOT = { any_equipped_character_artifact = { artifact_type = sword } }
+            NOT = { culture = culture:umbarean }
             portrait_umbar_clothing_spouse_trigger = yes
         }			
         animations_props = umbaruz_sword_prop_right_hand
@@ -7337,9 +7386,23 @@ council_marshal_shield = {
         animations = female_prop_fix_additive
     }
 
-    portrait_modifier = { # Umbaruz
+    portrait_modifier = { # Umbarean
         trigger = {
             NOT = { any_equipped_character_artifact = { artifact_type = sword } }
+            culture = culture:umbarean
+        }
+        animations_props = umbarean_sword_prop_right_hand
+        animations_props = numenor_shield_02
+        animations = council_marshal_decal
+        animations = fat_additive
+        animations = dwarf_additive
+        animations = female_prop_fix_additive
+    }
+
+    portrait_modifier = { # Umbaruz
+         trigger = {
+            NOT = { any_equipped_character_artifact = { artifact_type = sword } }
+            NOT = { culture = culture:umbarean }
             portrait_umbar_clothing_spouse_trigger = yes
         }
         animations_props = umbaruz_sword_prop_right_hand
@@ -8302,11 +8365,24 @@ throneRoom_one_handed_passive_1 = {
         animations = female_prop_fix_additive
     }
 	
+    portrait_modifier = { # Umbarean
+        trigger = {
+            NOT = { any_equipped_character_artifact = { artifact_type = sword } }
+            culture = culture:umbarean
+        }			
+        animations_props = umbarean_sword_prop_right_hand
+        animations = council_marshal_decal
+        animations = fat_additive
+        animations = dwarf_additive
+        animations = female_prop_fix_additive
+    }
+	
     portrait_modifier = { # Umbaruz
         trigger = {
             NOT = { any_equipped_character_artifact = { artifact_type = sword } }
+            NOT = { culture = culture:umbarean }
             portrait_umbar_clothing_spouse_trigger = yes
-        }			
+        }		
         animations_props = umbaruz_sword_prop_right_hand
         animations = council_marshal_decal
         animations = fat_additive

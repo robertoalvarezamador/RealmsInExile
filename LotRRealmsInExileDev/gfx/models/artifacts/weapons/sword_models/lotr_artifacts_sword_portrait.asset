@@ -33,6 +33,21 @@
 		}
 	}
 
+	pdxmesh = { #umbarean_sword_01_portrait
+		name = "umbarean_sword_01_portrait_mesh"
+		file = "umbarean_sword_01_portrait.mesh"
+
+		meshsettings = {
+			name = "umbarean_sword_01_portrait_LOD0Shape"
+			index = 0
+			texture_diffuse = "umbarean_sword_01_diffuse.dds"
+			texture_normal = "umbarean_sword_01_normal.dds"
+			texture_specular = "umbarean_sword_01_properties.dds"
+			shader = "portrait_attachment"
+			shader_file = "gfx/FX/jomini/portrait.shader"
+		}
+	}
+
 	pdxmesh = { #umbaruz_sword_01_portrait
 		name = "umbaruz_sword_01_portrait_mesh"
 		file = "umbaruz_sword_01_portrait.mesh"
@@ -322,9 +337,14 @@
 ### Human ###
 #############
 
-	entity = { #Amducious
+	entity = { #Vandrad
 		name = "gondor_sword_01_portrait_entity"
 		pdxmesh = "gondor_sword_01_portrait_mesh"
+	}
+
+	entity = { #Vandrad
+		name = "umbarean_sword_01_portrait_entity"
+		pdxmesh = "umbarean_sword_01_portrait_mesh"
 	}
 
 	entity = { #Vandrad
@@ -414,12 +434,12 @@
 		pdxmesh = "ulairi_longsword_01_portrait_mesh"
 	}
 	
-	entity = {
+	entity = { #Vandrad
 		name = "orc_sword_01_portrait_entity"
 		pdxmesh = "orc_sword_01_portrait_mesh"
 	}
 
-	entity = {
+	entity = { #Vandrad
 		name = "moria_sword_01_portrait_entity"
 		pdxmesh = "moria_sword_01_portrait_mesh"
 	}
