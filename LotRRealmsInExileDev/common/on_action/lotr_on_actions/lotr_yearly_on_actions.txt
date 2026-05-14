@@ -13,7 +13,7 @@
 		every_settlement_county = {
 			limit = { holder = { is_ai = yes } }
 			if = {
-				limit = { 
+				limit = {
 					title_province ?= { has_building = settlement_03 }
 					development_level >= 3
 				}
@@ -22,7 +22,7 @@
 					title_province = { set_holding_type = dwarven_holding }
 				}
 				if = {
-					limit = { 
+					limit = {
 						OR = {
 							holder = { government_has_flag = government_is_feudal }
 							holder = { government_has_flag = government_is_clan }
@@ -73,7 +73,7 @@
 				}
 			}
 		}
-		
+
 		every_independent_ruler = {
 			limit = {
 				any_realm_county = {
@@ -85,9 +85,9 @@
 				years = 1
 			}
 		}
-		
+
 		# Foundations of Stone / Deepest Darkness Stress events
-		every_ruler = { 
+		every_ruler = {
 			every_held_county = {
 				limit = {
 					has_county_modifier = foundations_of_stone_county_modifier
@@ -111,7 +111,7 @@
 				}
 			}
 		}
-		
+
 		every_independent_ruler = {
 			limit = {
 				any_realm_province = {
@@ -119,7 +119,7 @@
 				}
 			}
 			if = {
-				limit = { 
+				limit = {
 					any_realm_province = {
 						count = 53
 						has_province_modifier = rhun_road_province_modifier
@@ -131,7 +131,7 @@
 				}
 			}
 			else_if = {
-				limit = { 
+				limit = {
 					any_realm_province = {
 						count > 45
 						has_province_modifier = rhun_road_province_modifier
@@ -143,7 +143,7 @@
 				}
 			}
 			else_if = {
-				limit = { 
+				limit = {
 					any_realm_province = {
 						count > 40
 						has_province_modifier = rhun_road_province_modifier
@@ -155,7 +155,7 @@
 				}
 			}
 			else_if = {
-				limit = { 
+				limit = {
 					any_realm_province = {
 						count > 35
 						has_province_modifier = rhun_road_province_modifier
@@ -167,7 +167,7 @@
 				}
 			}
 			else_if = {
-				limit = { 
+				limit = {
 					any_realm_province = {
 						count > 30
 						has_province_modifier = rhun_road_province_modifier
@@ -179,7 +179,7 @@
 				}
 			}
 			else_if = {
-				limit = { 
+				limit = {
 					any_realm_province = {
 						count > 25
 						has_province_modifier = rhun_road_province_modifier
@@ -191,7 +191,7 @@
 				}
 			}
 			else_if = {
-				limit = { 
+				limit = {
 					any_realm_province = {
 						count > 20
 						has_province_modifier = rhun_road_province_modifier
@@ -203,7 +203,7 @@
 				}
 			}
 			else_if = {
-				limit = { 
+				limit = {
 					any_realm_province = {
 						count > 15
 						has_province_modifier = rhun_road_province_modifier
@@ -215,7 +215,7 @@
 				}
 			}
 			else_if = {
-				limit = { 
+				limit = {
 					any_realm_province = {
 						count > 10
 						has_province_modifier = rhun_road_province_modifier
@@ -227,7 +227,7 @@
 				}
 			}
 			else_if = {
-				limit = { 
+				limit = {
 					any_realm_province = {
 						count > 5
 						has_province_modifier = rhun_road_province_modifier
@@ -304,7 +304,7 @@ lotr_yearly_playable_pulse = {
 					}
 				}
 			}
-		}	
+		}
 
 		if = { # Struggle Catalyst
 			limit = {
@@ -335,7 +335,7 @@ lotr_yearly_playable_pulse = {
 		}
 
 
-		
+
 		### Thani-Hazad Struggle Catalysts ###
 		if = { # Struggle Catalyst
 			limit = {
@@ -349,13 +349,13 @@ lotr_yearly_playable_pulse = {
 						holder = {
 							any_character_struggle = {
 								involvement = interloper
-								phase_has_catalyst = catalyst_controls_too_large_area 
+								phase_has_catalyst = catalyst_controls_too_large_area
 							}
 						}
 						holder = {
 							any_character_struggle = {
 								involvement = involved
-								phase_has_catalyst = catalyst_controls_too_large_area 
+								phase_has_catalyst = catalyst_controls_too_large_area
 							}
 						}
 					}
@@ -434,7 +434,7 @@ lotr_yearly_playable_pulse = {
 		# 	remove_upkeep_modifier = yes
 		# 	trigger_event = wastelands.0007
 		# }
-		# else_if = { # Remove the upkeep modifier in-case 
+		# else_if = { # Remove the upkeep modifier in-case
 		# 	limit = {
 		# 		has_variable = num_settled_wilderness
 		# 		NOT = {
@@ -466,12 +466,12 @@ lotr_five_year_playable_pulse = {
 			every_held_county = {
 				limit = { development_level >= 3 }
 				every_county_province = {
-					limit = { 
+					limit = {
 						has_holding_type = settlement_holding
 						has_building = settlement_03
-						has_building_with_flag = { 
-							flag = obstacle 
-							count = 0 
+						has_building_with_flag = {
+							flag = obstacle
+							count = 0
 						}
 					}
 					if = {
@@ -488,7 +488,7 @@ lotr_five_year_playable_pulse = {
 					}
 					else = { set_holding_type = castle_holding }
 				}
-				if = { 
+				if = {
 					limit = { root = { var:num_settled_wilderness > 0 } }
 					root = {
 						decrease_variable = {
@@ -573,7 +573,7 @@ lotr_five_year_everyone_pulse = {
 					primary_spouse = { is_elf = yes }
 					sex_opposite_of = primary_spouse
 					primary_spouse = { is_ai = yes }
-					NOR = { 
+					NOR = {
 						has_character_flag = elf_childbirth_ongoing
 						has_character_modifier = elf_child_limit_modifier
 						primary_spouse = { has_character_modifier = elf_child_limit_modifier }
@@ -602,17 +602,22 @@ lotr_five_year_everyone_pulse = {
 				realms_achievements_enabled = yes
 			}
 			if = { # All’s Well that Ends Well. | Achievement
-				limit = { 
+				limit = {
 					NOT = { exists = global_var:lotr_achievement_50 }
-					NOT = { any_independent_ruler = { faith_is_evil = yes } }
+					NOT = {
+						any_independent_ruler = {
+							is_landed = yes
+							faith_is_evil = yes
+						}
+					}
 				}
 				set_global_variable = lotr_achievement_50
 			}
 			if = { # One Ringbearer to rule them all | Achievement
-				limit = { 
+				limit = {
 					NOT = { exists = global_var:lotr_achievement_51 }
 					dynasty = dynasty:dynasty_baggins
-					any_held_title = { 
+					any_held_title = {
 						tier = tier_empire
 						count > 2
 					}
@@ -620,7 +625,7 @@ lotr_five_year_everyone_pulse = {
 				set_global_variable = lotr_achievement_51
 			}
 			if = { # Dragonsickness | Achievement
-				limit = { 
+				limit = {
 					NOT = { exists = global_var:lotr_achievement_39 }
 					is_dwarf = yes
 					has_title = title:e_iron_mountains
@@ -628,7 +633,7 @@ lotr_five_year_everyone_pulse = {
 				set_global_variable = lotr_achievement_39
 			}
 			if = { # As it was written | Achievement
-				limit = { 
+				limit = {
 					NOT = { exists = global_var:lotr_achievement_28 }
 					root = character:lineofezarkia18
 					has_title = title:e_dune_sea
@@ -636,7 +641,7 @@ lotr_five_year_everyone_pulse = {
 				set_global_variable = lotr_achievement_28
 			}
 			if = { # Music of Nelornieth | Achievement
-				limit = { 
+				limit = {
 					NOT = { exists = global_var:lotr_achievement_56 }
 					root = character:lineoflanthir1
 					any_neighboring_top_liege_realm = {
@@ -650,7 +655,7 @@ lotr_five_year_everyone_pulse = {
 				set_global_variable = lotr_achievement_56
 			}
 			if = { # Pretenders Out! | Achievement
-				limit = { 
+				limit = {
 					NOT = { exists = global_var:lotr_achievement_73 }
 					game_start_date >= 7033
 					NOT = { dynasty:dynasty_pharazon = { any_dynasty_member = { is_alive = yes } } }
@@ -658,7 +663,7 @@ lotr_five_year_everyone_pulse = {
 				set_global_variable = lotr_achievement_73
 			}
 			if = { # To the King! | Achievement
-				limit = { 
+				limit = {
 					NOT = { exists = global_var:lotr_achievement_74 }
 					game_start_date >= 7033
 					root = character:lineofdurin90
@@ -669,7 +674,7 @@ lotr_five_year_everyone_pulse = {
 				set_global_variable = lotr_achievement_74
 			}
 			if = { # All shall love me and despair! | Achievement
-				limit = { 
+				limit = {
 					NOT = { exists = global_var:lotr_achievement_06 }
 					game_start_date >= 7033
 					root = character:lineoffinarfin5
@@ -679,14 +684,14 @@ lotr_five_year_everyone_pulse = {
 				set_global_variable = lotr_achievement_06
 			}
 			if = { # The Adunaim Strike Back | Achievement
-				limit = { 
+				limit = {
 					NOT = { exists = global_var:lotr_achievement_22 }
 					dynasty = dynasty:dynasty_pharazon
 					dynasty:dynasty_pharazon = {
 						any_dynasty_member = {
 							is_alive = yes
 							OR = {
-								has_trait = blood_of_numenor_3 
+								has_trait = blood_of_numenor_3
 								has_trait = blood_of_numenor_4
 								has_trait = blood_of_numenor_5
 								has_trait = blood_of_numenor_6
@@ -705,7 +710,7 @@ lotr_five_year_everyone_pulse = {
 				set_global_variable = lotr_achievement_22
 			}
 			if = { # Lord of the Rings, Lord of the Earth! | Achievement
-				limit = { 
+				limit = {
 					NOT = { exists = global_var:lotr_achievement_44 }
 					root = character:lineofsauron
 					NOT = {
@@ -720,7 +725,7 @@ lotr_five_year_everyone_pulse = {
 				set_global_variable = lotr_achievement_44
 			}
 			if = { # The Finest Inn in the Land | Achievement
-				limit = { 
+				limit = {
 					NOT = { exists = global_var:lotr_achievement_66 }
 					culture = culture:breemen
 					realm_size <= 10
@@ -729,7 +734,7 @@ lotr_five_year_everyone_pulse = {
 				set_global_variable = lotr_achievement_66
 			}
 			if = { # The First Shirereich | Achievement
-				limit = { 
+				limit = {
 					NOT = { exists = global_var:lotr_achievement_36 }
 					culture = culture:hobbit
 					completely_controls = title:e_arnor
@@ -743,7 +748,7 @@ lotr_five_year_everyone_pulse = {
 				set_global_variable = lotr_achievement_36
 			}
 			if = { # But my lord, there is no such force | Achievement
-				limit = { 
+				limit = {
 					NOT = { exists = global_var:lotr_achievement_37 }
 					root = character:lineofsaruman
 					current_military_strength >= 10000
@@ -751,7 +756,7 @@ lotr_five_year_everyone_pulse = {
 				set_global_variable = lotr_achievement_37
 			}
 			if = { # Finrod and Beor | Achievement
-				limit = { 
+				limit = {
 					NOT = { exists = global_var:lotr_achievement_63 }
 					culture = culture:noldor
 					OR = {
@@ -759,22 +764,22 @@ lotr_five_year_everyone_pulse = {
 							type = friend
 							highest_held_title_tier >= tier_kingdom
 							is_vassal_or_below_of = root
-							culture = { has_cultural_pillar = heritage_dunedain } 
+							culture = { has_cultural_pillar = heritage_dunedain }
 						}
 						any_relation = {
 							type = best_friend
 							highest_held_title_tier >= tier_kingdom
 							is_vassal_or_below_of = root
-							culture = { has_cultural_pillar = heritage_dunedain } 
+							culture = { has_cultural_pillar = heritage_dunedain }
 						}
 					}
 				}
 				set_global_variable = lotr_achievement_63
 			}
 			if = { # The Finest Fish and Chips | Achievement
-				limit = { 
+				limit = {
 					NOT = { exists = global_var:lotr_achievement_64 }
-					OR = {	
+					OR = {
 						has_title = title:k_nogrod
 						has_primary_title = title:k_nogrod
 					}
@@ -801,42 +806,42 @@ lotr_five_year_everyone_pulse = {
 
 lotr_three_year_pool_pulse = {
 	effect = {
-		
+
 	}
 }
 
 lotr_prison_maintenance_pulse = {
 	effect = {
-		
+
 	}
 }
 
 lotr_ai_character_pulse = {
 	effect = {
-		
+
 	}
 }
 
 lotr_culture_hybridization_emergence_events = {
 	effect = {
-		
+
 	}
 }
 
 lotr_culture_divergence_emergence_events = {
 	effect = {
-		
+
 	}
 }
 
 lotr_on_yearly_common_events = {
 	effect = {
-		
+
 	}
 	random_events = {
 		chance_to_happen = 65
 
-		#Rohan events 
+		#Rohan events
 		100 = rohan.2100 # King in the Golden Hall event chain
 
 		### Khyan Flavour Events ###
@@ -854,11 +859,11 @@ lotr_on_yearly_common_events = {
 		100 = lotr_khy.0012 #Salt in the Citadel
 		# 100 = lotr_khy.0013 #TBD
 		100 = lotr_khy.0014 #The Sun’s Reflection
-		
+
 		### Arnor Flavor Events ###
 		100 = arnor.2001 #Orc Raid
 		100 = arnor.2002 #Bandit Raid
-		
+
 		### Abrakhan Flavor Events ###
 		100 = abrakhan.0010 # The Mirror of Fire
 		100 = abrakhan.0011 # The Pust Tribes
@@ -868,13 +873,13 @@ lotr_on_yearly_common_events = {
 
 lotr_accolades_three_year_playable_pulse = {
 	effect = {
-		
+
 	}
 }
 
 lotr_on_yearly_invisible_events = {
 	effect = {
-		
+
 	}
 }
 
@@ -887,7 +892,7 @@ lotr_on_yearly_events = {
 		# gondor.2950
 	}
 	effect = {
-		
+
 	}
 }
 
@@ -903,9 +908,9 @@ trans_haradric_trade_yearly_pulse = { # Trans-Saharan merchant system adapted fr
 		chance_of_no_event = {
 			value = 30
 		}
-		
+
 		1000 = 0
-		
+
 		# Trans-Haradric Merchant offers services
 		50 = harad.0601		# Near Harad Merchant
 		50 = harad.0602		# Far Harad Merchant
@@ -915,7 +920,7 @@ trans_haradric_trade_yearly_pulse = { # Trans-Saharan merchant system adapted fr
 }
 
 lotr_orc_rivalry_and_nemesis_additional_events = {
-	trigger = { 
+	trigger = {
 		is_orc = yes
 		is_landed = yes
 	}
@@ -923,7 +928,7 @@ lotr_orc_rivalry_and_nemesis_additional_events = {
 		chance_of_no_event = { value = 50 }
 
 		200 = 0
-		
+
 		### Events to start a rivalry between orcs ###
 		200 = goblin_yearly.0100 # Broken Spoils
 		200 = goblin_yearly.0101 # Feast Insult
@@ -936,7 +941,7 @@ lotr_orc_rivalry_and_nemesis_additional_events = {
 		200 = goblin_yearly.0108 # Tribute Refusal
 		200 = goblin_yearly.0109 # Training Humiliation
 
-		
+
 		### Events to start a nemesis relation between orcs ###
 		50 = goblin_yearly.0131 # Bloodied Banner
 		50 = goblin_yearly.0132 # Insult at the Feast
