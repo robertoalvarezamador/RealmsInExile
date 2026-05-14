@@ -2069,6 +2069,14 @@ elven_homelands_county_conquest_cb = {
 		scope:defender = {
 			NOT = { is_elf = yes }
 		}
+		trigger_if = {
+			limit = {
+				scope:defender = {
+					is_ai = no
+				}
+			}
+			lotr_fi_elf_can_declare_war = yes
+		}
 	}
 	
 	allowed_against_character_display_regardless = {}
@@ -2492,6 +2500,14 @@ elven_homelands_duchy_conquest_cb = {
 			NOT = { is_elf = yes }
 		}
 		scope:defender = { lotr_can_declare_war = yes } # LOTR
+		trigger_if = {
+			limit = {
+				scope:defender = {
+					is_ai = no
+				}
+			}
+			lotr_fi_elf_can_declare_war = yes
+		}
 	}
 	
 	allowed_against_character_display_regardless = {}
@@ -3090,6 +3106,14 @@ elven_homelands_kingdom_conquest_cb = {
 			NOT = { is_elf = yes }
 		}
 		scope:defender = { lotr_can_declare_war = yes } # LOTR
+		trigger_if = {
+			limit = {
+				scope:defender = {
+					is_ai = no
+				}
+			}
+			lotr_fi_elf_can_declare_war = yes
+		}
 	}
 	
 	allowed_against_character_display_regardless = {}
