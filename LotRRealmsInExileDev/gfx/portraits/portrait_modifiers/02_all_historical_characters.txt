@@ -1588,8 +1588,8 @@
 			modifier = {
 				add = 999
 				exists = this
-				exists = character:lineoffingolfin4
-				this = character:lineoffingolfin4
+				exists = character:lineofeol
+				this = character:lineofeol
 			}
 		}
 	}
@@ -1613,8 +1613,8 @@
 			modifier = {
 				add = 999
 				exists = this
-				exists = character:lineoffingolfin7
-				this = character:lineoffingolfin7
+				exists = character:lineoffingolfin6
+				this = character:lineoffingolfin6
 			}
 		}
 	}
@@ -1790,8 +1790,8 @@
 			modifier = {
 				add = 999
 				exists = this
-				exists = character:lineoffingolfin5
-				this = character:lineoffingolfin5
+				exists = character:lineoffingolfin4
+				this = character:lineoffingolfin4
 			}
 		}
 	}
@@ -1870,8 +1870,8 @@
 			modifier = {
 				add = 999
 				exists = this
-				exists = character:lineoffingolfin6
-				this = character:lineoffingolfin6
+				exists = character:lineoffingolfin5
+				this = character:lineoffingolfin5
 			}
 		}
 	}
@@ -1895,8 +1895,8 @@
 			modifier = {
 				add = 999
 				exists = this
-				exists = character:lineoffingolfin8
-				this = character:lineoffingolfin8
+				exists = character:lineoffingolfin7
+				this = character:lineoffingolfin7
 			}
 		}
 	}
@@ -5557,6 +5557,32 @@
 		}
 	}
 
+	gurer_of_ibriz_idzab_portrait = { 
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = male_hair_fp1_08
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = all_beards
+				accessory = male_beard_fp1_05
+			}
+		}   
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				exists = this
+				exists = character:lineofmorthain82
+				this = character:lineofmorthain82
+			}
+		}
+	}
+
 	mondul_of_ibriz_idzab_portrait = { 
 		dna_modifiers = {
 			accessory = {
@@ -5579,6 +5605,64 @@
 				exists = this
 				exists = character:lineofmorthain84
 				this = character:lineofmorthain84
+			}
+		}
+	}
+
+	regar_son_of_mondul_portrait = { 
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = male_hair_western_06
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = all_beards
+				accessory = male_beard_fp2_iberian_muslim_01
+			}	
+		}   
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				exists = this
+				exists = character:lineofmorthain86
+				this = character:lineofmorthain86
+			}
+		}
+	}
+
+	litar_son_of_mondul_portrait = { 
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = male_hair_northern_01
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = all_beards
+				accessory = male_beard_indian_03
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				value = 1.0
+			}
+		}   
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				exists = this
+				exists = character:lineofmorthain89
+				this = character:lineofmorthain89
 			}
 		}
 	}
@@ -8523,6 +8607,12 @@
 				template = all_beards
 				accessory = male_beard_fp1_05
 			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				range = { 0 1 } # For the randomness to work correctly
+			}
 		}   
 		weight = {
 			base = 0
@@ -8609,6 +8699,70 @@
 				exists = this
 				exists = character:lineofgundri1
 				this = character:lineofgundri1
+			}
+		}
+	}
+
+	buri_of_nordinbad_portrait = { # Buri the Blacksmith of Nordinbad from the War in the North game
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = male_hair_mountain_orc_01
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = all_beards
+				accessory = male_beard_fp2_iberian_muslim_01
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = western_dwarf_low_headgear
+				accessory = male_headgear_secular_byzantine_common_01
+			}
+		}   
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				exists = this
+				exists = character:lineofburi
+				this = character:lineofburi
+			}
+		}
+	}
+
+	galar_of_nordinbad_portrait = { # Galar, Trader of Nordinbad, from the War in the North game: Speak up, time's a wasting!
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = male_hair_fp1_05
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = all_beards
+				accessory = male_beard_indian_03
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = western_dwarf_low_headgear
+				accessory = male_headgear_secular_byzantine_common_01
+			}
+		}   
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				exists = this
+				exists = character:lineofgalar
+				this = character:lineofgalar
 			}
 		}
 	}

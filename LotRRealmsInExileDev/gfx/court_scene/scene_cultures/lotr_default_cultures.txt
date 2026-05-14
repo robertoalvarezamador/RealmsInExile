@@ -47,6 +47,16 @@ middlemen = {
 	}
 }
 
+reach_1 = { # Dorwinion courtroom, courtesy of Mohsen & White Wolf of the Whills from AGOT
+	trigger = {
+		NOT = { government_has_flag = government_is_nomadic }
+		exists = capital_county
+		culture = {
+			has_cultural_tradition = tradition_dorwinion_vineyards
+		}
+	}
+}
+
 dwarven = {
 	trigger = {
 		NOT = { government_has_flag = government_is_nomadic }

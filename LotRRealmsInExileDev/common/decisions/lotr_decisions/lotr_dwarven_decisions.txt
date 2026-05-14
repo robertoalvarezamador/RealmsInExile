@@ -2747,8 +2747,20 @@ decision_moria_war_thror_heir = {
 		}
 	}
 	cost = {
-		prestige = 500
-		piety = 500
+		prestige = {
+			value = 0
+			if = {
+				limit = { is_ai = no }
+				add = 500
+			}
+		}
+		gold = {
+			value = 0
+			if = {
+				limit = { is_ai = no }
+				add = 500
+			}
+		}
 	}
 
 	# AI value

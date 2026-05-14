@@ -478,6 +478,32 @@ headgear = {
 		}
 	}
 
+	arwen_queen_reunitedkingdom = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = elven_high_headgear
+				range = { 0.66 0.69 } # For the randomness to work correctly
+			}
+		}	
+		outfit_tags = { elven_flower_circlet }
+		weight = {
+			base = 0
+			modifier = {
+				add = 200
+				any_spouse = {
+					OR = {
+						has_primary_title = title:e_arnor
+						has_primary_title = title:e_gondor
+						has_primary_title = title:h_reunited_kingdom
+					}
+				}
+				this = character:lineofelrond4 #Arwen Undomiel
+			}
+		}
+	}
+
 	#DWARVES#
 
 	dwarf_western_commoner = {

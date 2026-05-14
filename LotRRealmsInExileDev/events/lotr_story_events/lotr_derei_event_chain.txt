@@ -1978,3 +1978,86 @@ derei.1028 = {
         }
     }
 }
+
+derei.1029 = { # Derei grieves for Amali if she dies
+    content_source = realms_dlc
+    title = derei.1029.t
+    desc = derei.1029.desc
+    theme = death
+    left_portrait = {
+        character = root
+        animation = wailing
+    }
+    right_portrait = {
+        character = scope:amali
+        animation = dead
+    }
+    option = { # Become a widower
+        name = derei.1029.a
+        add_trait = widowed
+        add_piety = major_piety_gain
+        every_child = {
+            limit = { this.mother = scope:amali }
+            add_opinion = {
+                modifier = pleased_opinion
+                opinion = 50
+                target = root
+            }
+        }
+        ai_chance = {
+            base = 0
+            modifier = {
+                add = 100
+                any_child = {
+                    count >= 3
+                }
+            }
+            modifier = {
+                add = 50
+                any_child = {
+                    count = 2
+                }
+            }
+        }
+    }
+    option = { # Still much to live for
+        name = derei.1029.b
+        add_prestige = minor_prestige_gain
+        random_list = {
+            65 = { 
+                add_trait = depressed_1
+                add_stress = minor_stress_gain
+            }
+            25 = {
+                add_stress = major_stress_gain
+            }
+            10 = {
+                remove_trait = forgiving
+                add_trait = callous
+            }
+        }
+        every_child = {
+            limit = { this.mother = scope:amali }
+            add_opinion = {
+                modifier = disappointed_opinion
+                opinion = -50
+                target = root
+            }
+        }
+        ai_chance = {
+            base = 0
+            modifier = {
+                add = 100
+                any_child = {
+                    count < 2
+                }
+            }
+            modifier = {
+                add = 50
+                any_child = {
+                    count = 2
+                }
+            }
+        }
+    }
+}

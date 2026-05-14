@@ -1208,10 +1208,10 @@ elven_racial.0100 = { #Correct historical elf ages
 		### The Elf-Fathers ###
 		# Nos Imin
 		character:lineofimin1 = { # Imin, first-awoken of the Elves
-			change_age = 4310
+			change_age = 640
 		}
 		character:lineofimin2 = { # Iminye, wife of Imin
-			change_age = 4307
+			change_age = 637
 		}
 		character:lineofimin3 = { # Indoglaure
 			change_age = 4260
@@ -1324,7 +1324,7 @@ elven_racial.0100 = { #Correct historical elf ages
 		### The Vanyar ###
 		# Nos Ingwe
 		character:lineofingwe1 = { # Ilion, Father of Ingwe
-			change_age = 4058
+			change_age = 388
 		}
 		character:lineofingwe2 = { # Ingwe, King of the Vanyar
 			change_age = 4005
@@ -1511,13 +1511,10 @@ elven_racial.0100 = { #Correct historical elf ages
 		character:lineoffingolfin3 = { # Aredhel
 			change_age = 1320
 		}
-		character:lineoffingolfin4 = { # Eol
-			change_age = 3795
-		}
-		character:lineoffingolfin5 = { # Argon
+		character:lineoffingolfin4 = { # Argon
 			change_age = 1110
 		}
-		character:lineoffingolfin6 = { # Idril
+		character:lineoffingolfin5 = { # Idril
 			change_age = 201
 		}
 		# Nos Finarfin
@@ -1714,9 +1711,9 @@ elven_racial.0100 = { #Correct historical elf ages
 		character:lineoforopher2 = { # Nemireth, wife of Oropher
 			change_age = 942
 		}
-		# Nos Bornmir
-		character:lineofbornmir1 = { # Bornmir, King of the Sirrandrai
-			change_age = 3100
+		# Nos Eol
+		character:lineofeol = { # Eol
+			change_age = 3795
 		}
 		# Daeron
 		character:lineofdaeron = { # Daeron, chief minstrel of Doriath
@@ -1772,6 +1769,10 @@ elven_racial.0100 = { #Correct historical elf ages
 		}
 		character:lineoflenwe3 = { # Denethor, King of the Laiquendi
 			change_age = 3820
+		}
+		# Nos Bornmir
+		character:lineofbornmir1 = { # Bornmir, King of the Sirrandrai
+			change_age = 3100
 		}
 		# Nos Ithilbor
 		character:lineofithilbor1 = { # Ithilbor, chief of the Guest-elves
@@ -3203,6 +3204,9 @@ elven_racial.1002 = { # Far Green Country
 			name = sailed_west_date
 			value = current_year
 		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 		#remove_character_flag = departing_for_valinor
 		custom_tooltip = {
 			text = sail_to_valinor
@@ -3356,6 +3360,9 @@ elven_racial.1004 = { # Elven lieges get a last chance to try to stop their vass
 						name = sailed_west_date
 						value = current_year
 					}
+					create_character_memory = {
+						type = sailed_west_memory
+					}
 					remove_character_flag = elf_trying_to_sail
 					hidden_effect = {
 						set_employer = title:k_tirion.holder
@@ -3389,6 +3396,9 @@ elven_racial.1004 = { # Elven lieges get a last chance to try to stop their vass
 			set_variable = {
 				name = sailed_west_date
 				value = current_year
+			}
+			create_character_memory = {
+				type = sailed_west_memory
 			}
 			remove_character_flag = elf_trying_to_sail
 			hidden_effect = {

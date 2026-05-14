@@ -1317,7 +1317,7 @@ sb_RandomFacialExpression = {
 	text = {
 		trigger = {
 			OR = {
-				scope:sb_opponent = { has_trait = arrogant }
+				scope:sb_opponent ?= { has_trait = arrogant }
 				sb_cumulative_skill_score_comparison_value <= -20
 			}
 		}

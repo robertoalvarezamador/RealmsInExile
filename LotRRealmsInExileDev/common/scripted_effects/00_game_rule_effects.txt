@@ -64,11 +64,6 @@ game_rule_create_spouse_and_children = {
 				}
 			}
 
-			if = {
-				limit = { $CHARACTER$ = { is_elf = yes } }
-				$CHARACTER$ = { set_relation_soulmate = scope:spouse }
-			}
-
 			#scope:spouse = { #Brice Note - Unnecessary complication the code
 			#	change_age = { value = age multiply = -1 }
 			#	change_age = { value = $CHARACTER$.age add = { integer_range = { min = 0 max = 120 } } }

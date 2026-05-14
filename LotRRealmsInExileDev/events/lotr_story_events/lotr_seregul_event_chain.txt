@@ -1037,7 +1037,6 @@ seregul.0005 = { #What to do with the defeated?
 			change_title_holder_include_vassals = {
 				holder = title:k_pel.holder
 				change = scope:change
-				take_baronies = yes
 			}
 			random_list = {
 				33 = {
@@ -1094,7 +1093,6 @@ seregul.0005 = { #What to do with the defeated?
 			change_title_holder_include_vassals = {
 				holder = scope:potential_oligarchic_vassal
 				change = scope:change
-				take_baronies = yes
 			}
 		}
 		resolve_title_and_vassal_change = scope:change
@@ -1145,7 +1143,6 @@ seregul.0005 = { #What to do with the defeated?
 			change_title_holder_include_vassals = {
 				holder = scope:local_oligarchic_vassal
 				change = scope:change
-				take_baronies = yes
 			}
 		}
 		resolve_title_and_vassal_change = scope:change
@@ -1218,8 +1215,9 @@ seregul.0006 = { #What about the Druedain?
 
 	trigger = {
 		title:k_pel = { #Make sure there ARE chaialla in Pel
-			any_in_de_jure_hierarchy = {
-				holder.culture ?= {
+			any_de_jure_county_holder = {
+				is_independent_ruler = yes
+				culture ?= {
 					OR = {
 						this = culture:chaialla
 						any_parent_culture_or_above = { this = culture:chaialla }
@@ -1231,7 +1229,7 @@ seregul.0006 = { #What about the Druedain?
 
 	immediate = {
 		title:k_pel = { #Make sure there ARE chaialla in Pel
-			random_dejure_vassal_title_holder = {
+			random_de_jure_county_holder = {
 				limit = {
 					is_independent_ruler = yes
 					culture = {
@@ -1909,8 +1907,8 @@ seregul.0104 = { # Conquering the Mag
 		scope:defender = {
 			every_held_title = {
 				limit = { target_is_de_jure_liege_or_above = title:k_pel }
-				title_tier = county
-				add_to_list = revoke_titles
+				title_tier >= county
+				add_to_list ?= revoke_titles
 			}
 		}
 	}
@@ -1926,7 +1924,6 @@ seregul.0104 = { # Conquering the Mag
 			change_title_holder_include_vassals ?= {
 				holder = root
 				change = scope:change
-				take_baronies = yes
 			}
 		}
 		resolve_title_and_vassal_change = scope:change
@@ -1960,14 +1957,13 @@ seregul.0104 = { # Conquering the Mag
 		create_title_and_vassal_change = {
 			type = granted
 			save_scope_as = change
-			add_claim_on_loss = yes
+			add_claim_on_loss = no
 		}
 		every_in_list = {
 			list = revoke_titles
 			change_title_holder_include_vassals ?= {
 				holder = character:lineofbandit1
 				change = scope:change
-				take_baronies = yes
 			}
 		}
 		resolve_title_and_vassal_change = scope:change
@@ -2331,15 +2327,13 @@ seregul.0251 = { # Five years to stabilize Pél!
 	option = { # I have unfinished business in Barasi
 		name = seregul.0251.b
 		trigger = { 
-			NOT = { 
-				completely_controls = title:d_barasi
-				title:d_barasi = { 
-					any_de_jure_county_holder = { 
-						is_independent_ruler = yes
-						NOT = { is_at_war_with = character:lineofagathohin173 } 
-					} 
+			NOT = { completely_controls = title:d_barasi }
+			title:d_barasi = { 
+				any_de_jure_county_holder = { 
+					is_independent_ruler = yes
+					NOT = { is_at_war_with = character:lineofagathohin173 } 
 				}
-			} 
+			}
 		}
 		every_in_list = {
 			list = target_character
@@ -2368,15 +2362,13 @@ seregul.0251 = { # Five years to stabilize Pél!
 	option = { # I have unfinished business in the East
 		name = seregul.0252.c
 		trigger = { 
-			NOT = { 
-				completely_controls = title:d_shanwo
-				title:d_shanwo = { 
-					any_de_jure_county_holder = {
-						is_independent_ruler = yes
-						NOT = { is_at_war_with = character:lineofagathohin173 } 
-					} 
-				}
-			} 
+			NOT = { completely_controls = title:d_shanwo }
+			title:d_shanwo = { 
+				any_de_jure_county_holder = {
+					is_independent_ruler = yes
+					NOT = { is_at_war_with = character:lineofagathohin173 } 
+				} 
+			}
 		}
 		every_in_list = {
 			list = target_character_2
@@ -2405,15 +2397,13 @@ seregul.0251 = { # Five years to stabilize Pél!
 	option = { # I have unfinished business in the West
 		name = seregul.0252.d
 		trigger = { 
-			NOT = { 
-				completely_controls = title:d_pel
-				title:d_pel = {
-					any_de_jure_county_holder = { 
-						is_independent_ruler = yes
-						NOT = { is_at_war_with = character:lineofagathohin173 } 
-					}
+			NOT = { completely_controls = title:d_pel }
+			title:d_pel = {
+				any_de_jure_county_holder = { 
+					is_independent_ruler = yes
+					NOT = { is_at_war_with = character:lineofagathohin173 } 
 				}
-			} 
+			}
 		}
 		every_in_list = {
 			list = target_character_3
@@ -2441,13 +2431,13 @@ seregul.0251 = { # Five years to stabilize Pél!
 	}
 	after = {
 		trigger_event = {
-			id = seregul.0257
+			id = seregul.0258
 			years = 5
 		}
 	}
 }
 
-seregul.0257 = { # Balan-Lai is not helping this guy
+seregul.0258 = { # Balan-Lai is not helping this guy
 	hidden = yes
 	immediate = {
 		hidden_effect = {
@@ -4843,7 +4833,7 @@ seregul.0417 = { # A new Prince of Pél, probably a placeholder event until we c
 				create_title_and_vassal_change = {
 					type = usurped
 					save_scope_as = change2
-					add_claim_on_loss = no
+					add_claim_on_loss = yes
 				}
 				title:c_arpel = {
 					change_title_holder = {
@@ -4869,12 +4859,13 @@ seregul.0417 = { # A new Prince of Pél, probably a placeholder event until we c
 			limit = { exists = scope:potential_prince_1 }
 			ordered_in_list = {
 				list = potential_prince
+				limit = { this.house != scope:potential_prince_1.house }
 				order_by = {
 					value = 0
 					add = diplomacy
 					add = intrigue
 				}
-				position = 2
+				position = 1
 				check_range_bounds = no
 				save_scope_as ?= potential_prince_2
 			}
@@ -4883,12 +4874,16 @@ seregul.0417 = { # A new Prince of Pél, probably a placeholder event until we c
 			limit = { exists = scope:potential_prince_2 }
 			ordered_in_list = {
 				list = potential_prince
+				limit = { 
+					this.house != scope:potential_prince_1.house
+					this.house != scope:potential_prince_2.house 
+				}
 				order_by = {
 					value = 0
 					add = diplomacy
 					add = intrigue
 				}
-				position = 3
+				position = 1
 				check_range_bounds = no
 				save_scope_as ?= potential_prince_3
 			}
@@ -4897,12 +4892,17 @@ seregul.0417 = { # A new Prince of Pél, probably a placeholder event until we c
 			limit = { exists = scope:potential_prince_3 }
 			ordered_in_list = {
 				list = potential_prince
+				limit = { 
+					this.house != scope:potential_prince_1.house
+					this.house != scope:potential_prince_2.house
+					this.house != scope:potential_prince_3.house 
+				}
 				order_by = {
 					value = 0
 					add = diplomacy
 					add = intrigue
 				}
-				position = 4
+				position = 1
 				check_range_bounds = no
 				save_scope_as ?= potential_prince_4
 			}

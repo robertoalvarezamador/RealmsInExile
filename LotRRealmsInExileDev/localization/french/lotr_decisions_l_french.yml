@@ -17,8 +17,8 @@
  trait_sailed_west: "A Navigué vers l'Ouest"
  trait_sailed_west_desc: "Ce personnage a emprunté la Voie Droite cachée, quittant les Sphères d'[ardaconcept|E] pour rejoindre son peuple dans les [undyinglands|E]."
  trait_sailed_west_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] a emprunté la Voie Droite cachée, quittant les Sphères d'Arda pour rejoindre son peuple dans les Terres Immortelles. [ROOT.Char.GetSheHe|U] s’en alla en [Select_CFixedPoint(And(GreaterThan_CFixedPoint(ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, EmptyScope.ScriptValue('era_4_year')),EqualTo_CFixedPoint('(CFixedPoint)1', EmptyScope.ScriptValue('fourth_age_sauron_defeated'))), Subtract_CFixedPoint( ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, EmptyScope.ScriptValue('era_4_year') ),Select_CFixedPoint( GreaterThan_CFixedPoint( ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)4033'), Subtract_CFixedPoint( ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)4033' ) , Select_CFixedPoint( GreaterThan_CFixedPoint( ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)592'), Subtract_CFixedPoint( ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)592' ) , Select_CFixedPoint( GreaterThan_CFixedPoint( ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)2'), Subtract_CFixedPoint( ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)2' ) , Max_CFixedPoint( Select_CFixedPoint( GreaterThan_CFixedPoint( ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)1'), Subtract_CFixedPoint( ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)1' ) , ROOT.Char.MakeScope.Var('sailed_west_date').GetValue ) , '(CFixedPoint)1' ) ) ) ) )] [Localize( Select_CString(And(GreaterThan_CFixedPoint(ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, EmptyScope.ScriptValue('era_4_year')),EqualTo_CFixedPoint('(CFixedPoint)1', EmptyScope.ScriptValue('fourth_age_sauron_defeated'))), 'lotr_fourth_age',Select_CString( GreaterThan_CFixedPoint( ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)4033'), 'lotr_third_age', Select_CString( GreaterThan_CFixedPoint( ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)592'), 'lotr_second_age', Select_CString( GreaterThan_CFixedPoint( ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)2' ), 'lotr_first_age', Select_CString( GreaterThan_CFixedPoint( ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)1' ), 'lotr_year_of_the_trees', 'Y.L.' ) ) ) ) ) )]"
- trait_sailed_west_character_mortal_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] a emprunté la Voie Droite, cachée aux regards mortels, quittant les cercles d’Arda pour rejoindre son peuple dans les Terres Immortelles. [ROOT.Char.GetSheHe|U] s’en alla en [Select_CFixedPoint(And(GreaterThan_CFixedPoint(ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, EmptyScope.ScriptValue('era_4_year')),EqualTo_CFixedPoint('(CFixedPoint)1', EmptyScope.ScriptValue('fourth_age_sauron_defeated'))), Subtract_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, EmptyScope.ScriptValue('era_4_year') ),Select_CFixedPoint( GreaterThan_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)4033'), Subtract_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)4033' ) , Select_CFixedPoint( GreaterThan_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)592'), Subtract_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)592' ) , Select_CFixedPoint( GreaterThan_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)2'), Subtract_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)2' ) , Max_CFixedPoint( Select_CFixedPoint( GreaterThan_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)1'), Subtract_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)1' ) , ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue ) , '(CFixedPoint)1' ) ) ) ) )] [Localize( Select_CString(And(GreaterThan_CFixedPoint(ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, EmptyScope.ScriptValue('era_4_year')),EqualTo_CFixedPoint('(CFixedPoint)1', EmptyScope.ScriptValue('fourth_age_sauron_defeated'))), 'lotr_fourth_age',Select_CString( GreaterThan_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)4033'), 'lotr_third_age', Select_CString( GreaterThan_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)592'), 'lotr_second_age', Select_CString( GreaterThan_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)2' ), 'lotr_first_age', Select_CString( GreaterThan_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)1' ), 'lotr_year_of_the_trees', 'Y.L.' ) ) ) ) ) )]."
- trait_sailed_west_character_historical_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] emprunta la Voie Droite, dissimulée aux regards du monde, quittant les cercles d’Arda pour gagner les Terres Immortelles et rejoindre son peuple. [ROOT.Char.GetSheHe|U] s’en alla en [ROOT.Char.Custom('sailed_west_date_dead')]."
+ trait_sailed_west_character_mortal_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] a emprunté la Voie Droite, cachée aux regards mortels, quittant les sphères d’Arda. Les Terres Immortelles ont toujours été interdites aux races mortelles, mais par la grâce des Valar [ROOT.GetCharacter.GetFirstNameNoTooltip] a été autorisé à pénétrer dans leur royaume sacré. Pour cet exploit suprême, [ROOT.Char.GetSheHe] restera dans les mémoires comme les héros d'antan, à travers les légendes et les chants. [ROOT.Char.GetSheHe|U parta en [Select_CFixedPoint(And(GreaterThan_CFixedPoint(ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, EmptyScope.ScriptValue('era_4_year')),EqualTo_CFixedPoint('(CFixedPoint)1', EmptyScope.ScriptValue('fourth_age_sauron_defeated'))), Subtract_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, EmptyScope.ScriptValue('era_4_year') ),Select_CFixedPoint( GreaterThan_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)4033'), Subtract_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)4033' ) , Select_CFixedPoint( GreaterThan_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)592'), Subtract_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)592' ) , Select_CFixedPoint( GreaterThan_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)2'), Subtract_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)2' ) , Max_CFixedPoint( Select_CFixedPoint( GreaterThan_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)1'), Subtract_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)1' ) , ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue ) , '(CFixedPoint)1' ) ) ) ) )] [Localize( Select_CString(And(GreaterThan_CFixedPoint(ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, EmptyScope.ScriptValue('era_4_year')),EqualTo_CFixedPoint('(CFixedPoint)1', EmptyScope.ScriptValue('fourth_age_sauron_defeated'))), 'lotr_fourth_age',Select_CString( GreaterThan_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)4033'), 'lotr_third_age', Select_CString( GreaterThan_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)592'), 'lotr_second_age', Select_CString( GreaterThan_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)2' ), 'lotr_first_age', Select_CString( GreaterThan_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)1' ), 'lotr_year_of_the_trees', 'Y.L.' ) ) ) ) ) )]."
+ trait_sailed_west_character_historical_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] a entrepris le Grand Voyage et a rejoint les Valar dans les Terres Immortelles. [ROOT.Char.GetSheHe|U] a quitté la Terre du Milieu en [ROOT.Char.Custom('sailed_west_date_dead')]."
 
  decision_wander_the_forests: "Errer dans les forêts"
  decision_wander_the_forests_tooltip: "Parcourir les bois ancestraux de votre domaine"
@@ -204,6 +204,12 @@
  decision_mirror_of_galadriel_tooltip: "Regarder dans le Miroir de Galadriel"
  decision_mirror_of_galadriel_confirm: "Je le veux."
  decision_mirror_of_galadriel_tt: "Vous possédez l'[artifact|El] Miroir de Galadriel"
+
+ decision_temple_training: "S'entraîner au Sanctuaire"
+ decision_temple_training_tooltip: "Augmenter votre [prowess|El]."
+ decision_temple_training_desc: "Le Sanctuaire des Vaillants est un lieu où les fidèles peuvent perfectionner leurs compétences, tant mentales que physiques, en s'entraînant au combat rapproché et en pratiquant la méditation."
+ decision_temple_training_confirm: "Commencer entraînement"
+ decision_temple_training.toast: "Entraînement rigoureux"
 
  decision_delve_ardinak: "Purifier Ardinâk"
  decision_delve_ardinak_tooltip: "Purifier l'île maudite d'Ardinâk."
@@ -1581,11 +1587,29 @@
  ### WIP ### issue #228 -> The Last Alliance of the Númenórean Realms decision
  decision_bellakar_x_gondor: "Envoyer des émissaires au Gondor"
  decision_bellakar_x_gondor_tooltip: "Chercher à restaurer l'ancienne alliance avec le Gondor"
- decision_bellakar_x_gondor_desc: "De longues années se sont écoulées depuis que Bellakar a reçu des nouvelles des Fidèles du nord. Pourtant, en des jours anciens, Zagarthôr de Nîlûlôni apporta l'aide de Bellakar au Gondor durant les jours les plus sombres de la Guerre de la Dernière Alliance. Et durant les années des Rois-Marins, les deux royaumes bâtirent sur les serments prêtés en ces temps, et s'aidèrent mutuellement dans leurs campagnes à Umbar, Mardurak, et sur le Harnen.\n\nMaintenant que Felaya et Mardruak sont à nouveau entre les mains de Bellakar, les communications peuvent être rétablies avec les Rois Elendili à Minas Tirith. Assurément, le temps est venu de restaurer l'ancienne alliance, et d'œuvrer ensemble contre le Grand Ennemi ? Pourtant, après tant d'années, qui sait comment le Gondor répondra..."
+ decision_bellakar_x_gondor_desc: "De longues années se sont écoulées depuis que Bellakar a reçu des nouvelles des Fidèles du nord. Pourtant, en des jours anciens, Zagarthôr de Nîlûlôni apporta l'aide de Bellakar au Gondor durant les jours les plus sombres de la Guerre de la Dernière Alliance. Et durant les années des Rois-Marins, les deux royaumes bâtirent sur les serments prêtés en ces temps, et s'aidèrent mutuellement dans leurs campagnes à Umbar, Mardrûak, et sur le Harnen.\n\nMaintenant que Felaya et Mardruak sont à nouveau entre les mains de Bellakar, les communications peuvent être rétablies avec les Rois Elendili à Minas Tirith. Assurément, le temps est venu de restaurer l'ancienne alliance, et d'œuvrer ensemble contre le Grand Ennemi ? Pourtant, après tant d'années, qui sait comment le Gondor répondra..."
  decision_bellakar_x_gondor_confirm: "Dépêchez les émissaires"
  decision_bellakar_x_gondor_custom_tooltip_a: "Vous avez réintégré Mardruak dans votre royaume" # Feel free to replace @ Red/Vector
  decision_bellakar_x_gondor_custom_tooltip_b: "Vous vous êtes réconcilié avec Felaya" # Feel free to replace @ Red/Vector
  
+ decision_launch_korlean_expedition: "Lancer l'expédition korléenne"
+ decision_launch_korlean_expedition_desc: "Les préparatifs de cette ambitieuse expédition vers l'Extrême-Sud sont achevés. Il ne reste plus qu'à choisir parmi les trois candidats les plus prometteurs qui souhaitent mener ce voyage..."
+ decision_launch_korlean_expedition_tooltip: "Commencer une expédition vers l'Extrême-Sud"
+ decision_launch_korlean_expedition_confirm: "Qu'on les amène devant moi."
+ decision_launch_korlean_expedition_tt: "Vous choisirez un candidat pour mener votre expédition à votre place"
+
+ decision_continue_korlean_expedition: "Poursuivre l'expédition korléenne"
+ decision_continue_korlean_expedition_desc: "Nous sommes restés ici un certain temps. Le moment est-il venu de reprendre notre glorieuse expédition ?"
+ decision_continue_korlean_expedition_tooltip: "Hisser à nouveau les voiles du Chasse-rêve"
+ decision_continue_korlean_expedition_confirm: "En avant vers de nouvelles aventures !"
+ decision_continue_korlean_expedition_anballukhor: "Vous voyagerez ensuite vers [GetTitleByKey('c_adunazain').GetNameNoTier]"
+ 
+ decision_explore_sunira: "Explorer Sunira"
+ decision_explore_sunira_desc: "[GetTitleByKey('c_sunira').GetNameNoTier] est un repaire de corsaires : des pirates sans foi ni loi qui pillent souvent les côtes de Tulwang et Raishoul. Bien que dangereux, une visite dans l'un de leurs ports pourrait révéler des avantages imprévus pour notre expédition."
+ decision_explore_sunira_tooltip: "Passer du temps sur l'île des corsaires"
+ decision_explore_sunira_confirm: "Terre en vue !"
+ decision_explore_sunira_tt: "Vous explorerez l'île de [GetTitleByKey('c_sunira').GetNameNoTier]"
+
  #Adopt a Cat
  decision_lotr_adopt_cat: "Adopter un chat"
  decision_lotr_adopt_cat_desc: "J'ai souvent rêvé d'avoir un chat à moi. Il est peut-être temps d'en avoir un."
@@ -1594,7 +1618,7 @@
  decision_lotr_adopt_cat_confirm: "Un chat !"
 
  #Restore Korlean League Localization##
- decision_restore_korlean_league: "Restaurer la ligue Korléenne"
+ decision_restore_korlean_league: "Restaurer la Ligue Korléenne"
  decision_restore_korlean_league_tooltip: "Vous rétablissez Korlea en tant que puissance prééminente dans la Baie de Tûlwang."
  decision_restore_korlean_league_desc: "Autrefois, Korlea était la plus grande des villes de [bellakar|E], le centre du commerce sur la [bayoftulwang|E], et le cœur des [adunai] du Sud. Pourtant, son pouvoir ne dura pas, car frappée par les puissantes vagues de la [downfall|E], Korlea fut noyée comme [anadune|E] elle-même, et notre emprise sur les peuples de ces terres fut brisée. Mais contrairement à [westernesse|E], nous avons reconstruit et grandi plus forts, et maintenant le temps est venu de reproclamer ce que nous n'avons jamais oublié. Nous allons revenir à notre leadership de ces terres, et une fois de plus le port de Korlea sera le plus riche du sud."
  decision_restore_korlean_league_confirm: "Que Korlea retourne à sa place légitime !"
@@ -1649,7 +1673,7 @@
  decision_bellakar_mardruak_corsairs_desc: "Les infâmes seigneurs-corsaires de [GetTitleByKey('k_mardruak').GetNameNoTier] harcèlent depuis longtemps les côtes de [bellakar|e] : leurs pillards causant d'importants dégâts aux cités septentrionales comme aux routes maritimes. Tant qu'ils demeureront, ils seront assurément une épine dans mon flanc lors de ma campagne vers le nord.\n\nAvec ces hommes perfides, je sais qu'il n'y aura nulle négociation, ou du moins aucune qui ne se réduise à de simples mots sur le papier. Le moment venu, ce sera la guerre et la ruine. Les corsaires ne connaissent pas d'autre voie."
  decision_bellakar_mardruak_corsairs_confirm: "Enfin, je porte la guerre jusqu'à eux !"
  bellakar_mardruak_corsairs_effects_tt: "Vous déclarerez #V guerre#! à tous les souverains indépendants de #V [GetTitleByKey('k_mardruak').GetNameNoTier]#! qui suivent la #V [GetFaithByKey('faith_corsair').GetName]#!."
- mardurak_corsairs_must_exist: "Tout souverain de #V [GetTitleByKey('k_mardruak').GetNameNoTier]#! suit la #V [GetFaithByKey('faith_corsair').GetName]#!"
+ mardruak_corsairs_must_exist: "Tout souverain de #V [GetTitleByKey('k_mardruak').GetNameNoTier]#! suit la #V [GetFaithByKey('faith_corsair').GetName]#!"
 
  decision_bellakar_umbar_invasion: "Détruire Umbar"
  decision_bellakar_umbar_invasion_tooltip: "Lancer l'invasion de [GetTitleByKey('k_umbar').GetNameNoTier] pour atteindre enfin [gondor|e]."
@@ -3481,7 +3505,7 @@
 
  decision_send_for_thorins_artifacts: "Rechercher les artefacts de Thorin"
  decision_send_for_thorins_artifacts_tooltip: "Organiser une expédition pour localiser les artefacts de Thorin"
- decision_send_for_thorins_artifacts_desc: "Thorin repose sous la Montagne depuis sa mort lors de la [battle_of_the_five_armies|E], serrant contre sa poitrine la Pierre Arcane et l'épée [Glossary('Orcrist','orcrist_gloss')] ; jusqu'à ce que son repos fût troublé et sa tombe profanée. Nous devons dépêcher des émissaires au loin pour les récupérer."
+ decision_send_for_thorins_artifacts_desc: "Thorin repose sous la Montagne depuis sa mort lors de la [battle_of_the_five_armies|E], serrant la [arkenstone|E] et l'épée [Glossary('Orcrist','orcrist_gloss')] contre sa poitrine jusqu'à ce que son repos soit troublé et son tombeau profané. Nous devrions envoyer des émissaires aux quatre coins du monde pour les récupérer."
  decision_send_for_thorins_artifacts_confirm: "Convoquer mes conseillers"
 
  decision_unify_durins_folk: "Unifier le peuple de Durin"
@@ -3492,10 +3516,10 @@
  control_percentage_of_iron_desc: "Contrôler au moins #V 90%#! des [counties|El] des [GetTitleByKey('e_iron_mountains').GetName]"
 
  decision_restore_thakalgund: "Restaurer Thakalgund"
- decision_restore_thakalgund_tooltip: "Reconstruire la Forteresse Naine dans les Montagnes Grises"
- decision_restore_thakalgund_desc: "Par le feu et la guerre, Thakalgund fut perdue. Après la Guerre des Nains et des Dragons, les Montagnes Grises furent largement abandonnées et Thakalgund laissée en ruine. Plus tard infestée par des Gobelins, tout espoir de restauration semblait perdu. Pourtant maintenant, avec la forteresse enfin en notre possession, nous pouvons envisager de restaurer cette demeure jadis glorieuse."
- decision_restore_thakalgund_confirm: "Restaurer notre Foyer"
- decision_restore_thakalgund_tt: "Thakalgund restauré"
+ decision_restore_thakalgund_tooltip: "Reconstruire la forteresse naine dans les Montagnes Grises"
+ decision_restore_thakalgund_desc: "Par le feu et la guerre, Thakalgund fut perdue. Après la [warofdwarvesanddragons|E], les [greymountains|E] furent largement abandonnées et Thakalgund laissée en ruine. Plus tard infestée par des [goblins|El], tout espoir de restauration semblait perdu. Pourtant maintenant, avec la forteresse enfin en notre possession, nous pouvons envisager de restaurer cette forteresse jadis glorieuse."
+ decision_restore_thakalgund_confirm: "Restaurer notre foyer"
+ decision_restore_thakalgund_tt: "Thakalgund restaurée"
 
  decision_restore_durin_throne: "Restaurer le trône de Durin"
  decision_restore_durin_throne_desc: "Le trône original de Durin était simple, taillé dans la montagne même lorsque la grande salle fut excavée. La légende dit que sur celui-ci, Durin pouvait communier avec Zirakzigil et même Mahal lui-même.\n\nComme les Longues-Barbes grandissaient en nombre et en prospérité, le Trône aussi grandissait, devenant toujours plus large et plus majestueux, placé sur une grande estrade. Sous lui se trouvaient des trônes pour la Reine, ainsi que pour les Princes du Peuple de Durin. Il était orné des joyaux les plus splendides, de mithril, de bois ancien des profondeurs de la Forêt Verte, et de merveilleuses pierres colorées des confins du monde.\n\nCe glorieux trône fut détruit lors de l'éveil du Balrog, qui ne tolérerait aucun lieu d'autorité dans son royaume. Pourtant la légende dit que le trône original a perduré, roussi et dépouillé d'ostentation. Attendant le jour où Durin y reviendrait."
@@ -3879,6 +3903,7 @@
  focused_south: "Vous avez concentré vos efforts au sud"
  focused_west: "Vous avez concentré vos efforts à l'ouest"
  focused_east: "Vous avez concentré vos efforts à l'est"
+ seregul_had_event: "Vous avez effectué votre geste"
  focused_everywhere: "Vous n'avez pas encore fixé de priorité"
 
  decision_beat_mag: "Repousser les Mag"
@@ -4225,7 +4250,7 @@
  CHOOSE_TAYEE_FAITH: "Sélectionner un nouveau Patron"
  choose_new_tayee_patron_loose_access: "@warning_icon! #X Cette nouvelle foi n'a pas accès à la décision #V Choisir un nouveau patron Tayee#! !#!"
  decision_choose_new_tayee_patron_desc: "Mon ancien patron ne convient plus à la situation dans laquelle je me trouve. Le Tarat Balazayn enseigne que tous les dieux promettent l'entrée dans l'au-delà à leurs serviteurs, s'ils suivent fidèlement leurs commandements. Ma nouvelle foi sera sûrement une meilleure façon d'assurer l'avenir de mon âme ! Il est temps de changer."
- fervor_gain_sirayn_fervor: "Choisi par un dirigeant comme son patron"
+ fervor_gain_sirayn_fervor: "Choisi par un [ruler|El] comme son patron"
  decision_choose_new_tayee_patron_confirm: "Affirmer ma dévotion"
 
  restore_ardacheran_hegemony_decision: "Restaurer l'hégémonie Ardâchérane"

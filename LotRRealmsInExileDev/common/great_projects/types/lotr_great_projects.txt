@@ -3739,7 +3739,7 @@ construct_great_citadel_01 = {
  	is_shown = {
 		highest_held_title_tier >= tier_duchy
 		is_landed = yes
-		culture ?= { has_cultural_pillar = heritage_dunedain }
+		culture = { has_innovation = innovation_numenorean_architecture_01 }
 
 		NOR = {
 			is_planning_great_project = construct_great_citadel_01
@@ -4518,6 +4518,7 @@ construct_great_citadel_03 = {
 
 	can_start_planning = {
 		is_independent_ruler = yes
+		culture = { has_innovation = innovation_numenorean_architecture_03 }
 	}
 
 	is_valid = {

@@ -642,7 +642,6 @@ chancellor_task.1103 = {
 		exists = cp:councillor_chancellor
 		scope:councillor = cp:councillor_chancellor
 		cp:councillor_chancellor = {
-			
 			diplomacy > mediocre_skill_rating
 		}
 		OR = {
@@ -651,6 +650,7 @@ chancellor_task.1103 = {
 				any_neighboring_top_liege_realm = {
 					holder = {
 						chancellor_task_1103_neighbor_trigger = yes
+						lotr_tolerance_trigger = { CHARACTER = root }
 					}
 				}
 			}
@@ -658,6 +658,7 @@ chancellor_task.1103 = {
 				top_liege != this
 				any_neighboring_realm_same_rank_owner = {
 					chancellor_task_1103_neighbor_trigger = yes
+					lotr_tolerance_trigger = { CHARACTER = root }
 				}
 			}
 		}
@@ -697,6 +698,7 @@ chancellor_task.1103 = {
 				limit = {
 					holder = {
 						chancellor_task_1103_neighbor_trigger = yes
+						lotr_tolerance_trigger = { CHARACTER = root }
 					}
 				}
 				holder = {
@@ -708,6 +710,7 @@ chancellor_task.1103 = {
 			random_neighboring_realm_same_rank_owner = {
 				limit = {
 					chancellor_task_1103_neighbor_trigger = yes
+					lotr_tolerance_trigger = { CHARACTER = root }
 				}
 				save_scope_as = neighbor
 			}

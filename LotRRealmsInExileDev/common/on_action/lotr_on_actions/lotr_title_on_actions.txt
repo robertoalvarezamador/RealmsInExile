@@ -2003,7 +2003,7 @@ lotr_on_title_gain = {
 			title:k_pel.holder = { add_character_modifier = pel_destabilized_modifier }
 		}
 		if = { 
-			limit = { is_gondor =yes }
+			limit = { is_gondor = yes }
 			gondor_strength_gamerule_buffs = yes
 		}
 		if = {
@@ -2013,6 +2013,25 @@ lotr_on_title_gain = {
 				scope:previous_holder ?= character:lineoftirdahan7
 			}
 			add_character_modifier = gondor_strengthened_4_modifier
+		}
+		if = { # Passing the Mispir protectorate to whoever is leader of the Balan-Lai
+			limit = {
+				scope:title = title:d_balan_lai_leader
+				title:d_balan_lai_leader.previous_holder.player_heir != title:d_balan_lai_leader.holder
+				title:c_mispir.holder ?= {
+					is_independent_ruler = yes
+					culture = {
+						OR = {
+							this = culture:kharadunaim
+							any_parent_culture_or_above = { this = culture:kharadunaim }
+						}
+					}
+					highest_held_title_tier = tier_duchy
+					is_tributary_of = title:d_balan_lai_leader.previous_holder
+				}
+			}
+			title:c_mispir.holder = { end_tributary = yes }
+			title:c_mispir.holder = { start_tributary = { contract_group = tributary_protectorate suzerain = title:d_balan_lai_leader.holder } }
 		}
 	}
 	events = {

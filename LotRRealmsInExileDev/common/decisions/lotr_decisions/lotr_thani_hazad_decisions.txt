@@ -770,8 +770,21 @@ decision_beat_mag = {
 	}
 
 	is_valid = {
-		completely_controls = title:c_obishamba
-		NOT = { has_truce = title:d_bukumagen.holder }
+		trigger_if = {
+			limit = {
+				OR = {
+					title:c_obishamba.holder = {  
+						is_vassal_of = title:d_bukumagen.holder
+					}
+					title:c_obishamba.holder = title:d_bukumagen.holder
+				}
+			}
+			NOT = { has_truce = title:d_bukumagen.holder }
+		}
+		trigger_else = {
+			completely_controls = title:c_obishamba
+			NOT = { has_truce = title:d_bukumagen.holder }
+		}
 	}
 
 	is_valid_showing_failures_only = {
