@@ -10988,6 +10988,61 @@
 		}
 	}
 
+	gisli_son_of_gloni_III_ROA_portrait = { 
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles_wavy
+				accessory = male_hair_mesofp1_03
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = dwarven_beards
+				accessory = male_beard_western_07
+				type = boy
+			}
+		}   
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				exists = this
+				exists = character:lineofdurin66
+				this = character:lineofdurin66
+				game_start_date <= 5382.5.1
+			}
+		}
+	}
+
+	gisli_son_of_gloni_III_post_ROA_portrait = { 
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles_wavy
+				accessory = male_hair_mesofp1_03
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = all_beards
+				accessory = male_beard_northern_03
+			}
+		}   
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				exists = this
+				exists = character:lineofdurin66
+				this = character:lineofdurin66
+				game_start_date > 5382.5.1
+			}
+		}
+	}
+
 	loni_the_turncoat_portrait = { 
 		dna_modifiers = {
 			accessory = {
