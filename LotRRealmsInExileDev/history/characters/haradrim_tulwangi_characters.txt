@@ -13299,6 +13299,40 @@ lineoflak8b1 = {
 }
 
 # House of Talyazzaj - Counts of Salako
+lineoftalyazzaj4 = {
+    name = Ha_a_rath
+
+    dynasty = dynasty_talyazzaj
+    religion = faith_tulwang
+    culture = tuladen
+
+    5320.4.12 = {
+        birth = yes
+    }
+
+    5360.7.14 = {
+        add_spouse = lineoftalyazzaj5
+    }
+
+    5380.1.19 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+lineoftalyazzaj5 = {
+    name = Ha_a_riyka
+    female = yes
+
+    religion = faith_tulwang
+    culture = tuladen
+
+    5327.2.26 = {
+        birth = yes
+    }
+
+    5399.2.14 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
 
 lineoftalyazzaj6 = { # Rise of Angmar Ruler
     name = Ti_i_mba
@@ -13306,6 +13340,9 @@ lineoftalyazzaj6 = { # Rise of Angmar Ruler
     dynasty = dynasty_talyazzaj
     religion = faith_tulwang
     culture = tuladen
+	
+	father = lineoftalyazzaj4
+	mother = lineoftalyazzaj5
 
     trait = fickle
     trait = ambitious
@@ -13323,6 +13360,10 @@ lineoftalyazzaj6 = { # Rise of Angmar Ruler
     5361.6.7 = {
         birth = yes
     }
+	
+	5382.1.5 = {
+		add_spouse = lineofgulavaz2b1
+	}
 
     5446.7.7 = {
         death = { death_reason = death_natural_causes }
@@ -13469,7 +13510,7 @@ lineofatsutho6 = { # Rise of Angmar Ruler of Khorsaj, defies her father
     learning = 6
     prowess = 7
 
-    5352.6.16 = {
+    5360.6.16 = {
         birth = yes
     }
 	5409.5.3 = { # Sadly, her rule wasn't meant to last...
@@ -13479,12 +13520,50 @@ lineofatsutho6 = { # Rise of Angmar Ruler of Khorsaj, defies her father
 
 # House of Insôrmeyin - Counts of Nashar
 
+lineofinsormeyin3 = {
+    name = Vise_e_lak
+
+    dynasty = dynasty_insormeyin
+    religion = faith_tulwang
+    culture = tuladen
+
+    5284.4.12 = {
+        birth = yes
+    }
+
+    5304.7.14 = {
+        add_spouse = lineofinsormeyin4
+    }
+
+    5354.1.19 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+lineofinsormeyin4 = {
+    name = Rayda
+    female = yes
+
+    religion = faith_tulwang
+    culture = tuladen
+
+    5283.6.6 = {
+        birth = yes
+    }
+
+    5363.2.14 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
 lineofinsormeyin5 = { # Rise of Angmar Ruler
     name = Imu_u_npo_o_
 
     dynasty = dynasty_insormeyin
     religion = faith_tulwang
     culture = tuladen
+	
+	father = lineofinsormeyin3
+	mother = lineofinsormeyin4
 
     trait = honest
     trait = craven
@@ -13502,6 +13581,10 @@ lineofinsormeyin5 = { # Rise of Angmar Ruler
     5314.12.20 = {
         birth = yes
     }
+	
+	5440.3.5 = {
+		add_spouse = lineofinsormeyin7
+	}
 
     5386.7.11 = {
         death = { death_reason = death_natural_causes }
@@ -13515,6 +13598,9 @@ lineofinsormeyin6 = {
     dynasty = dynasty_insormeyin
     religion = faith_tulwang
     culture = tuladen
+	
+	father = lineofinsormeyin3
+	mother = lineofinsormeyin4
 
     trait = honest
     trait = diligent
@@ -13534,6 +13620,68 @@ lineofinsormeyin6 = {
     }
 
     5395.5.1 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofinsormeyin7 = { 
+    name = Ha_a_ra
+	female = yes
+
+    religion = faith_tulwang
+    culture = tuladen
+
+    trait = craven
+    trait = lustful
+    trait = fickle
+	trait = fecund
+
+    trait = education_diplomacy_3
+
+    diplomacy = 7
+    martial = 3
+    stewardship = 5
+    intrigue = 5
+    learning = 5
+    prowess = 3
+
+    5335.6.25 = {
+        birth = yes
+    }
+
+    5399.5.9 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofinsormeyin8 = { # Rise of Angmar Ruler
+    name = Imu_u_npo_o_
+
+    dynasty = dynasty_insormeyin
+    religion = faith_tulwang
+    culture = tuladen
+	
+	father = lineofinsormeyin5
+	mother = lineofinsormeyin7
+
+    trait = impatient
+    trait = craven
+    trait = just
+	trait = fecund
+    trait = education_martial_2
+
+    diplomacy = 1
+    martial = 7
+    stewardship = 1
+    intrigue = 4
+    learning = 5
+    prowess = 6
+
+    5349.3.23 = {
+        birth = yes
+    }
+
+    5422.2.2 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -13845,7 +13993,49 @@ lineofphazwantir8 = {
     }
 }
 
-# House of Irijân - Counts of Rothkadar
+# House of Irijân - Counts of Suraya
+
+lineofirijan6 = { 
+    name = Rado_o_sa_a_n
+
+    dynasty = dynasty_irijan
+    religion = faith_tulwang
+    culture = tuladen
+
+    trait = humble
+    trait = diligent
+    trait = greedy
+
+    trait = education_learning_3
+
+    5275.5.15 = {
+        birth = yes
+    }
+	
+	5305.1.19 = {
+        add_spouse = lineofirijan7
+	}
+
+    5344.4.14 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofirijan7 = { 
+    name = Braika
+	female = yes
+
+    religion = faith_tulwang
+    culture = tuladen
+
+    5280.8.28 = {
+        birth = yes
+    }
+
+    5368.6.12 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
 
 lineofirijan8 = { # Rise of Angmar Ruler
     name = Iriz_a_g
@@ -13853,6 +14043,9 @@ lineofirijan8 = { # Rise of Angmar Ruler
     dynasty = dynasty_irijan
     religion = faith_tulwang
     culture = banadunai
+	
+	father = lineofirijan6
+	mother = lineofirijan7
 
     trait = content
     trait = wrathful
@@ -13870,6 +14063,10 @@ lineofirijan8 = { # Rise of Angmar Ruler
     5321.1.21 = {
         birth = yes
     }
+	
+	5350.6.2 = {
+		add_spouse = lineofirijan9
+	}
 
     5380.1.1 = {
         effect = {
@@ -13886,7 +14083,92 @@ lineofirijan8 = { # Rise of Angmar Ruler
     }
 }
 
+lineofirijan9 = { 
+    name = Ye_e_la
+	female = yes
+
+    religion = faith_tulwang
+    culture = tuladen
+
+    5333.3.23 = {
+        birth = yes
+    }
+
+    5399.6.12 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofirijan10 = { # Rise of Angmar Ruler
+    name = Iriz_a_g
+
+    dynasty = dynasty_irijan
+    religion = faith_tulwang
+    culture = banadunai
+	
+	father = lineofirijan8
+	mother = lineofirijan9
+
+    trait = humble
+    trait = content
+    trait = fickle
+
+    trait = education_martial_4
+
+    diplomacy = 4
+    martial = 9
+    stewardship = 4
+    intrigue = 7
+    learning = 4
+    prowess = 8
+
+    5357.10.21 = {
+        birth = yes
+    }
+	
+    5407.6.12 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
 # House of Shalâlun - Dukes of Kanjar and Bishra
+
+lineofshalalun9 = {
+    name = Bra_a_nko
+
+    dynasty = dynasty_shalalun
+    religion = faith_tulwang
+    culture = tuloriyan
+	
+	trait = blood_of_numenor_1
+
+    5259.4.12 = {
+        birth = yes
+    }
+
+    5388.7.14 = {
+        add_spouse = lineofshalalun10
+    }
+
+    5377.1.19 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+lineofshalalun10 = {
+    name = Dye_e_na
+    female = yes
+
+    religion = faith_tulwang
+    culture = tuloriyan
+
+    5269.6.6 = {
+        birth = yes
+    }
+
+    5355.2.14 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
 
 lineofshalalun11 = { # Rise of Angmar Ruler
     name = Ja_a_kazzo_o_ra
@@ -13894,12 +14176,15 @@ lineofshalalun11 = { # Rise of Angmar Ruler
     dynasty = dynasty_shalalun
     religion = faith_tulwang
     culture = tuloriyan
+	
+	father = lineofshalalun9
+	mother = lineofshalalun10
 
     trait = arbitrary
     trait = lazy
     trait = patient
 
-    trait = education_martial_3
+    trait = education_martial_4
     trait = blood_of_numenor_1
 	trait = education_martial_prowess_2
 
@@ -13908,7 +14193,7 @@ lineofshalalun11 = { # Rise of Angmar Ruler
     stewardship = 5
     intrigue = 5
     learning = 2
-    prowess = 4
+    prowess = 7
 
     5304.6.19 = {
         birth = yes
@@ -13927,6 +14212,522 @@ lineofshalalun11 = { # Rise of Angmar Ruler
 
     5399.5.18 = {
         death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofshalalun12 = { 
+    name = Marme_e_do_o_n
+
+    dynasty = dynasty_shalalun
+    religion = faith_tulwang
+    culture = tuloriyan
+	
+	father = lineofshalalun11
+	mother = lineofphazwantir7
+
+    trait = arbitrary
+    trait = ambitious
+    trait = diligent
+
+    trait = education_martial_4
+    trait = blood_of_numenor_1
+	trait = lifestyle_mariner
+
+    diplomacy = 4
+    martial = 9
+    stewardship = 3
+    intrigue = 3
+    learning = 3
+    prowess = 7
+
+    5344.4.14 = {
+        birth = yes
+    }
+
+    5444.4.14 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+### Dynasty Bogali - Counts of Bishra and Mesarja
+linebogali1 = {
+    name = Terkho
+
+    dynasty = dynasty_bogali
+    religion = faith_tulwang
+    culture = tuladen
+
+    sexuality = heterosexual
+
+    trait = humble
+    trait = fickle
+    trait = gluttonous
+
+    diplomacy = 5
+    martial = 7
+    stewardship = 5
+    intrigue = 2
+    learning = 4
+    prowess = 7
+
+    trait = education_martial_3
+
+    5217.6.11 = {
+        birth = yes
+    }
+
+    5251.12.3 = {
+        add_spouse = linebogali2
+    }
+
+    5298.1.7 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebogali2 = {
+    name = Adina
+    female = yes
+
+    religion = faith_tulwang
+    culture = tuladen
+
+    sexuality = heterosexual
+
+    trait = craven
+    trait = callous
+    trait = forgiving
+
+    diplomacy = 4
+    martial = 6
+    stewardship = 1
+    intrigue = 6
+    learning = 4
+    prowess = 4
+
+    trait = education_martial_3
+
+    5234.9.24 = {
+        birth = yes
+    }
+
+    5316.2.18 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebogali3 = {
+    name = Terkho
+
+    dynasty = dynasty_bogali
+    religion = faith_tulwang
+    culture = tuladen
+
+    father = linebogali1
+    mother = linebogali2
+
+    sexuality = heterosexual
+
+    trait = paranoid
+    trait = humble
+    trait = sadistic
+
+    diplomacy = 3
+    martial = 6
+    stewardship = 9
+    intrigue = 4
+    learning = 4
+    prowess = 3
+
+    trait = education_stewardship_4
+
+    5260.4.18 = {
+        birth = yes
+    }
+
+    5282.8.24 = {
+        add_spouse = linebogali4
+    }
+
+    5339.7.5 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebogali4 = {
+    name = Boze_e_na
+    female = yes
+
+    religion = faith_tulwang
+    culture = tuladen
+
+    sexuality = heterosexual
+
+    trait = wrathful
+    trait = gluttonous
+    trait = lazy
+
+    diplomacy = 1
+    martial = 4
+    stewardship = 4
+    intrigue = 4
+    learning = 8
+    prowess = 9
+
+    trait = education_learning_2
+
+    5259.11.21 = {
+        birth = yes
+    }
+
+    5335.9.8 = {
+        death = { death_reason = death_cancer }
+    }
+}
+
+linebogali5 = {
+    name = Nede_e_lkho
+
+    dynasty = dynasty_bogali
+    religion = faith_tulwang
+    culture = tuladen
+
+    father = linebogali3
+    mother = linebogali4
+
+    sexuality = heterosexual
+
+    trait = generous
+    trait = patient
+    trait = stubborn
+
+    diplomacy = 3
+    martial = 3
+    stewardship = 5
+    intrigue = 2
+    learning = 4
+    prowess = 8
+
+    trait = education_stewardship_2
+
+    5284.6.10 = {
+        birth = yes
+    }
+
+    5314.1.7 = {
+        add_spouse = linebogali6
+    }
+
+    5369.4.6 = {
+        death = { death_reason = death_smallpox }
+    }
+}
+
+linebogali6 = {
+    name = Dje_e_na
+    female = yes
+
+    religion = faith_tulwang
+    culture = tuladen
+
+    sexuality = heterosexual
+
+    trait = compassionate
+    trait = just
+    trait = arrogant
+
+    diplomacy = 4
+    martial = 3
+    stewardship = 4
+    intrigue = 6
+    learning = 7
+    prowess = 7
+
+    trait = education_learning_1
+
+    5284.4.3 = {
+        birth = yes
+    }
+
+    5366.10.11 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebogali7 = { # RoA ruler
+    name = Jerek
+
+    dynasty = dynasty_bogali
+    religion = faith_tulwang
+    culture = tuladen
+
+    father = linebogali5
+    mother = linebogali6
+
+    sexuality = heterosexual
+
+    trait = arbitrary
+    trait = shy
+    trait = forgiving
+
+    diplomacy = 3
+    martial = 2
+    stewardship = 3
+    intrigue = 9
+    learning = 1
+    prowess = 5
+
+    trait = education_intrigue_2
+
+    5316.2.11 = {
+        birth = yes
+    }
+
+    5340.1.23 = {
+        add_spouse = linebogali8
+    }
+
+    5401.12.20 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebogali8 = {
+    name = Ina
+    female = yes
+
+    religion = faith_tulwang
+    culture = tuladen
+
+    sexuality = heterosexual
+
+    trait = lazy
+    trait = just
+    trait = honest
+
+    diplomacy = 2
+    martial = 8
+    stewardship = 5
+    intrigue = 5
+    learning = 4
+    prowess = 3
+
+    trait = education_martial_3
+
+    5316.7.13 = {
+        birth = yes
+    }
+
+    5383.5.6 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebogali9 = {
+    name = De_e_lasimmir
+
+    dynasty = dynasty_bogali
+    religion = faith_tulwang
+    culture = tuladen
+
+    father = linebogali7
+    mother = linebogali8
+
+    sexuality = heterosexual
+
+    trait = paranoid
+    trait = brave
+    trait = ambitious
+
+    diplomacy = 2
+    martial = 4
+    stewardship = 2
+    intrigue = 1
+    learning = 4
+    prowess = 6
+
+    trait = education_martial_2
+
+    5354.2.17 = {
+        birth = yes
+    }
+
+    5382.12.24 = {
+        add_spouse = linebogali10
+    }
+
+    5431.2.21 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebogali10 = {
+    name = A_A_mhara
+    female = yes
+
+    religion = faith_tulwang
+    culture = tuladen
+
+    sexuality = heterosexual
+
+    trait = greedy
+    trait = forgiving
+    trait = lustful
+
+    diplomacy = 5
+    martial = 8
+    stewardship = 4
+    intrigue = 2
+    learning = 5
+    prowess = 5
+
+    trait = education_martial_2
+
+    5357.5.22 = {
+        birth = yes
+    }
+
+    5392.11.28 = {
+        death = { death_reason = death_smallpox }
+    }
+}
+
+linebogali11 = {
+    name = Asina
+    female = yes
+
+    religion = faith_tulwang
+    culture = tuladen
+
+    father = linebogali9
+    mother = linebogali10
+	dynasty = dynasty_bogali
+
+    sexuality = heterosexual
+
+    trait = wrathful
+    trait = humble
+    trait = lustful
+
+    diplomacy = 7
+    martial = 3
+    stewardship = 4
+    intrigue = 4
+    learning = 6
+    prowess = 6
+
+    trait = education_diplomacy_2
+
+    5385.7.25 = {
+        birth = yes
+    }
+
+    5453.11.21 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebogali12 = {
+    name = Bogho
+
+    dynasty = dynasty_bogali
+    religion = faith_tulwang
+    culture = tuladen
+
+    father = linebogali9
+    mother = linebogali10
+
+    sexuality = heterosexual
+
+    trait = craven
+    trait = stubborn
+    trait = gluttonous
+
+    diplomacy = 3
+    martial = 5
+    stewardship = 3
+    intrigue = 4
+    learning = 1
+    prowess = 5
+
+    trait = education_martial_2
+
+    5388.7.23 = {
+        birth = yes
+    }
+
+    5406.10.9 = {
+        add_spouse = linebogali13
+    }
+
+    5467.6.14 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebogali13 = {
+    name = Farisi
+    female = yes
+
+    religion = faith_tulwang
+    culture = tuladen
+
+    sexuality = heterosexual
+
+    trait = compassionate
+    trait = stubborn
+    trait = deceitful
+
+    diplomacy = 2
+    martial = 6
+    stewardship = 4
+    intrigue = 9
+    learning = 2
+    prowess = 8
+
+    trait = education_intrigue_3
+
+    5389.10.25 = {
+        birth = yes
+    }
+
+    5466.5.9 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebogali14 = {
+    name = Dila
+    female = yes
+
+    religion = faith_tulwang
+    culture = tuladen
+
+    father = linebogali9
+    mother = linebogali10
+	dynasty = dynasty_bogali
+
+    sexuality = heterosexual
+
+    trait = sadistic
+    trait = chaste
+    trait = craven
+
+    diplomacy = 3
+    martial = 5
+    stewardship = 7
+    intrigue = 5
+    learning = 4
+    prowess = 7
+
+    trait = education_stewardship_4
+
+    5389.2.22 = {
+        birth = yes
+    }
+
+    5431.5.23 = {
+        death = { death_reason = death_disappearance  }
     }
 }
 

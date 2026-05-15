@@ -86900,12 +86900,54 @@ lineofzabathan77 = {
 ## Lords of Dejka ## - Contributed by Ragumeatsauce from TFE
 
 ### House of Azruzu_u_ro_o_hini_i_, Lords of Dejka ###
+lineofazruzur01 = {
+    name = Lo_o_mihil
+
+    dynasty = dynasty_azruzurohini
+
+    religion = faith_infinite_wisdom
+    culture = bellakaze
+	
+	trait = blood_of_numenor_2
+	
+    5260.4.12 = {
+        birth = yes
+    }
+
+    5300.7.14 = {
+        add_spouse = lineofazruzur02
+    }
+
+    5377.1.19 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+lineofazruzur02 = {
+    name = Sinrafel
+    female = yes
+
+    religion = faith_infinite_wisdom
+    culture = bellakaze
+	
+	trait = blood_of_numenor_3
+
+    5255.6.6 = {
+        birth = yes
+    }
+
+    5375.2.14 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
 lineofazruzur1 = { # Originator of the Azruzu_u_ro_o_hini_i_ line 
     name = Azruzu_u_r
 
     dynasty = dynasty_azruzurohini
     religion = faith_infinite_wisdom
     culture = bellakaze
+	
+	father = lineofazruzur01
+	mother = lineofazruzur02
 
     sexuality = bisexual
 
@@ -86921,7 +86963,7 @@ lineofazruzur1 = { # Originator of the Azruzu_u_ro_o_hini_i_ line
 
     trait = education_martial_3
 
-    trait = blood_of_numenor_1
+    trait = blood_of_numenor_2
 
     diplomacy = 7
     martial = 9
@@ -86947,6 +86989,47 @@ lineofazruzur1 = { # Originator of the Azruzu_u_ro_o_hini_i_ line
         death = { death_reason = death_natural_causes }
     }
 }
+lineofazruzur1brother = { # Corsair brother of Azruzûr
+    name = Bala_a_ka_a_n
+
+    dynasty = dynasty_azruzurohini
+    religion = faith_infinite_wisdom
+    culture = bellakaze
+	
+	father = lineofazruzur01
+	mother = lineofazruzur02
+
+    sexuality = heterosexual
+
+    trait = impatient
+    trait = ambitious
+    trait = greedy
+    trait = reaver
+    trait = beauty_good_1
+    trait = lifestyle_mariner
+
+    trait = education_diplomacy_4
+    trait = blood_of_numenor_2
+
+    diplomacy = 10
+    martial = 7
+    stewardship = 6
+    intrigue = 3
+    learning = 3
+    prowess = 9
+
+    5333.3.3 = {
+        birth = yes
+    }
+	
+	5370.6.1 = { # Leave for Sunira, establishes a corsair-haven
+		religion = faith_corsair
+	}
+
+    5444.4.4 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
 lineofazruzur2 = {
     name = Azruthor #Son of Azru
 
@@ -86966,7 +87049,7 @@ lineofazruzur2 = {
     father = lineofazruzur1
     mother = lineoftumakveh48
 
-    trait = blood_of_numenor_1
+    trait = blood_of_numenor_2
 
     diplomacy = 5
     martial = 4
@@ -87004,7 +87087,7 @@ lineofazruzur3 = {
     father = lineofazruzur1
     mother = lineoftumakveh48
 
-    trait = blood_of_numenor_1
+    trait = blood_of_numenor_2
 
     trait = pensive
 
