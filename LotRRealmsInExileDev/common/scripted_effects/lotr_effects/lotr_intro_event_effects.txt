@@ -651,6 +651,19 @@ fire_intro_events_1349 = {
 			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
 		}
 	}
+	character:lineofatsutho6 = { # Fanaya of Khorsaj - RoA
+		if = {
+			limit = {
+				is_alive = yes
+				is_landed = yes
+			}
+			trigger_event = {
+				id = lotr_intro_events.6808
+				days = 1
+			}
+			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
+		}
+	}
 	## SIRAYN ##
 	character:nazgul5 = { #Khorahil
 		trigger_event = {

@@ -3944,6 +3944,45 @@ lotr_intro_events.6807 = { # Introduction to King Bogho of Darsalan ~ LW
 	}
 }
 
+lotr_intro_events.6808 = { # Introducation to Fanaya of Khorsaj - RoA 
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.6808.t
+	desc = lotr_intro_events.6808.desc
+	theme = sailing_activity
+	override_background = {
+		reference = docks
+	}
+	right_portrait = {
+		character = root
+		animation = marshal_axe
+	}
+	immediate = {
+		add_character_flag = wear_armor
+	}
+	option = { # This will be the greatest corsair haven ever
+		name = lotr_intro_events.6808.a
+		spawn_army = {
+			name = event_troop_default_name
+			men_at_arms = {
+				type = corsair_warriors
+				stacks = 4
+			}
+			men_at_arms = {
+				type = tulwangi_cliffwardens
+				stacks = 4
+			}
+			men_at_arms = {
+				type = abrazanim_halberdiers
+				stacks = 2
+			}
+			location = root.location
+			origin = root.location
+		}
+		remove_character_flag = wear_armor
+	}
+}
+
 lotr_intro_events.6809 = { # Introduction to Sakalkhad of Korlea - Rise of Angmar
 	content_source = realms_dlc
 	type = character_event
