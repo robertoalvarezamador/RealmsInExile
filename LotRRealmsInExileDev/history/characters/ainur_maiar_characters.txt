@@ -6,11 +6,11 @@
 
 ###	MAIAR ###
 
-lineofeonwe = { # Eönwë, standard-bearer of Manwë and head of the Host of Valinor 
+lineofeonwe = { # Eönwë, standard-bearer of Manwë and head of the Host of Valinor
 	name = Eonwe
 
-	religion = faith_ainur			
-	culture = maiar				
+	religion = faith_ainur
+	culture = maiar
 	dynasty = dynasty_eonwe
 	dna = eonwe_dna_2
 
@@ -21,15 +21,15 @@ lineofeonwe = { # Eönwë, standard-bearer of Manwë and head of the Host of Val
 	trait = just
 
 	disallow_random_traits = yes
-	
+
 	diplomacy = 10
 	martial = 25
 	stewardship = 10
 	intrigue = 11
 	learning = 15
 	prowess = 46
-	
-	trait = education_martial_5	
+
+	trait = education_martial_5
 	trait = education_martial_prowess_4
 	trait = holy_warrior
 	trait = beauty_good_3
@@ -37,9 +37,9 @@ lineofeonwe = { # Eönwë, standard-bearer of Manwë and head of the Host of Val
 	trait = strong
 	trait = lifestyle_blademaster
 	trait = maiar
-			
-	1.1.1 = { # Enters into Arda	
-		birth = yes		
+
+	1.1.1 = { # Enters into Arda
+		birth = yes
 		effect = {
 			add_trait_xp = {
 				trait = lifestyle_blademaster
@@ -56,7 +56,7 @@ lineofeonwe = { # Eönwë, standard-bearer of Manwë and head of the Host of Val
 	3000.1.1 = {
 		employer = lineoffinwe8
 		effect = {
-			dynasty = { add_dynasty_prestige_level = 10 } 
+			dynasty = { add_dynasty_prestige_level = 10 }
 			set_variable = recruit_noldor_maa
 		}
 	}
@@ -94,7 +94,7 @@ lineofmelian = { # Melian
 	trait = maiar
 
 	2.1.1 = { # Enters into Arda (she has an extra year in the event as her having a child makes year 1 thrown an error)
-		birth = yes		
+		birth = yes
 	}
 
 	2.3.1 = {
@@ -131,25 +131,25 @@ lineofosse = { # Ossë, Maia of Ulmo, Lord of the Tempest
 	trait = callous
 
 	disallow_random_traits = yes
-	
+
 	diplomacy = 18
 	martial = 16
 	stewardship = 13
 	intrigue = 18 # High because of his experience with Morgoth
 	learning = 17
 	prowess = 24
-	
+
 	trait = education_martial_4
 	trait = forder
 	trait = physique_good_3
 	trait = strong
 	trait = lifestyle_mariner
 	trait = maiar
-			
+
 	1.1.1 = { # Enters into Arda
-		birth = yes		
+		birth = yes
 	}
-	
+
 	1.1.2 = {
 		add_spouse = lineofuinen
 		effect = {
@@ -201,14 +201,14 @@ lineofuinen = { # Uinen, Lady of the Seas
 	trait = lifestyle_mariner
 	trait = maiar
 
-	1.1.1 = { # Enters into Arda	
+	1.1.1 = { # Enters into Arda
 		birth = yes
 		effect = {
 			add_trait_xp = {
 				trait = lifestyle_mariner
 				value = 100
 			}
-		}		
+		}
 	}
 
 	3000.1.1 = {
@@ -250,7 +250,7 @@ lineofmakar = { # Makar, Ainu-Saint of War
 	trait = lifestyle_blademaster
 	trait = maiar
 
-	1.1.1 = { # Enters into Arda	
+	1.1.1 = { # Enters into Arda
 		birth = yes
 		give_nickname = nick_ramandor
 		effect = {
@@ -311,7 +311,7 @@ lineofmeasse = { # Meássë, Ainu-Saintess of War
 	trait = lifestyle_blademaster
 	trait = maiar
 
-	1.1.1 = { # Enters into Arda	
+	1.1.1 = { # Enters into Arda
 		birth = yes
 		give_nickname = nick_ravi
 		effect = {
@@ -328,7 +328,7 @@ lineofmeasse = { # Meássë, Ainu-Saintess of War
 				trait = organizer
 				value = 100
 			}
-		}	
+		}
 	}
 
 	3000.1.1 = {
@@ -338,16 +338,16 @@ lineofmeasse = { # Meássë, Ainu-Saintess of War
 
 ### ISTARI ###
 
-lineofsaruman = { # Saruman the White, aka Curumo					
+lineofsaruman = { # Saruman the White, aka Curumo
 	name = Curumo
 
 	dynasty = dynasty_istari
-	religion = faith_ainur				
+	religion = faith_ainur
 	culture = isengard_dunlending # Switched on game start. This is to populate his holdings with Isengarders.
 	dna = saruman_dna
 
 	sexuality = asexual
-	
+
 	trait = just
 	trait = ambitious
 	trait = arrogant
@@ -380,7 +380,7 @@ lineofsaruman = { # Saruman the White, aka Curumo
 			}
 		}
 	}
-		
+
 	5033.1.1 = { # Istari arrive in Middle-earth
 		name = Saruman
 
@@ -388,11 +388,11 @@ lineofsaruman = { # Saruman the White, aka Curumo
 		give_nickname = nick_the_white_istari
 		remove_trait = maiar
 		trait = istari
-		effect = {			
-			add_character_flag = had_nickname_event		
-			add_character_flag = {		
-				flag = immune_to_disease	
-				years = 9000	
+		effect = {
+			add_character_flag = had_nickname_event
+			add_character_flag = {
+				flag = immune_to_disease
+				years = 9000
 			}
 			add_character_flag = is_saruman
 			learn_language = language_sindarin
@@ -413,7 +413,7 @@ lineofsaruman = { # Saruman the White, aka Curumo
 				track = danger
 				value = 100
 			}
-		}	
+		}
 	}
 
 	6700.1.1 = { # Pipe-weed
@@ -459,7 +459,7 @@ lineofsaruman = { # Saruman the White, aka Curumo
 				value = 20
 			}
 		}
-		save_scope_as = saruman			
+		save_scope_as = saruman
 	}
 
 	7033.1.2 = {
@@ -484,10 +484,10 @@ lineofsaruman = { # Saruman the White, aka Curumo
 			death_reason = death_murder_known
 			killer = linegrima6
 		}
-	}								
+	}
 }
 
-lineofgandalf = { # Gandalf the Grey, aka Olorin					
+lineofgandalf = { # Gandalf the Grey, aka Olorin
 	name = Ol_orin
 
 	dynasty = dynasty_istari
@@ -496,7 +496,7 @@ lineofgandalf = { # Gandalf the Grey, aka Olorin
 	dna = gandalf_dna
 
 	sexuality = asexual
-	
+
 	trait = compassionate
 	trait = content
 	trait = humble
@@ -536,11 +536,11 @@ lineofgandalf = { # Gandalf the Grey, aka Olorin
 		give_nickname = nick_the_grey_istari
 		remove_trait = maiar
 		trait = istari
-		effect = {			
-			add_character_flag = had_nickname_event		
-			add_character_flag = {		
-				flag = immune_to_disease	
-				years = 9000	
+		effect = {
+			add_character_flag = had_nickname_event
+			add_character_flag = {
+				flag = immune_to_disease
+				years = 9000
 			}
 			learn_language = language_sindarin
 			learn_language = language_rohirric
@@ -616,7 +616,7 @@ lineofradagast = { # Radagast the Brown
 	sexuality = asexual
 
 	trait = trusting
-	trait = honest				
+	trait = honest
 	trait = compassionate
 
 	disallow_random_traits = yes
@@ -632,15 +632,15 @@ lineofradagast = { # Radagast the Brown
 	trait = lifestyle_mystic
 	trait = lifestyle_physician
 	trait = lifestyle_traveler
-		
-	1.1.1 = { # Enters into Arda	
+
+	1.1.1 = { # Enters into Arda
 		birth = yes
 		culture = maiar
-		effect = {	
+		effect = {
 			add_character_flag = has_scripted_appearance
 			add_character_flag = ai_immune_to_mental_breaks
-			add_character_flag = radagast	
-			add_character_flag = no_auto_family		
+			add_character_flag = radagast
+			add_character_flag = no_auto_family
 		}
 	}
 
@@ -651,12 +651,12 @@ lineofradagast = { # Radagast the Brown
 		give_nickname = nick_the_brown_istari
 		remove_trait = maiar
 		trait = istari
-		effect = {			
-			add_character_flag = had_nickname_event		
-			#add_character_flag = has_scripted_appearance		
-			add_character_flag = {		
-				flag = immune_to_disease	
-				years = 9000	
+		effect = {
+			add_character_flag = had_nickname_event
+			#add_character_flag = has_scripted_appearance
+			add_character_flag = {
+				flag = immune_to_disease
+				years = 9000
 			}
 			learn_language = language_sindarin
 			# learn_language = language_rhovanic # Already knows the language
@@ -704,15 +704,15 @@ lineofradagast = { # Radagast the Brown
 				years = 40
 			}
 		}
-		save_scope_as = radagast	
+		save_scope_as = radagast
 	}
 
 	7058.6.14 = {
-		effect = { 
+		effect = {
 			start_tributary = {
                 contract_group = tributary_protectorate
                 suzerain = character:lineoftirneldor8
-            }	
+            }
 		}
 	}
 }
@@ -728,7 +728,7 @@ lineofalatar = { # Alatar the Blue
 	sexuality = asexual
 
 	trait = zealous
-	trait = impatient				
+	trait = impatient
 	trait = just
 
 	disallow_random_traits = yes
@@ -746,12 +746,12 @@ lineofalatar = { # Alatar the Blue
 	trait = lifestyle_traveler
 	trait = lifestyle_blademaster
 
-	1.1.1 = { # Enters into Arda	
-		birth = yes	
-		effect = {	
+	1.1.1 = { # Enters into Arda
+		birth = yes
+		effect = {
 			add_character_flag = has_scripted_appearance
 			add_character_flag = ai_immune_to_mental_breaks
-			add_character_flag = no_auto_family		
+			add_character_flag = no_auto_family
 		}
 	}
 
@@ -762,11 +762,11 @@ lineofalatar = { # Alatar the Blue
 		give_nickname = nick_the_blue_istari
 		remove_trait = maiar
 		trait = istari
-		effect = {			
+		effect = {
 			add_character_flag = had_nickname_event
-			add_character_flag = {		
-				flag = immune_to_disease	
-				years = 9000	
+			add_character_flag = {
+				flag = immune_to_disease
+				years = 9000
 			}
 			learn_language = language_sindarin
 			add_trait_xp = {
@@ -826,13 +826,13 @@ lineofpallando = { # Pallando the Blue
 	trait = shrewd
 	trait = lifestyle_mystic
 	trait = lifestyle_traveler
-		
-	1.1.1 = { # Enters into Arda	
-		birth = yes	
-		effect = {	
+
+	1.1.1 = { # Enters into Arda
+		birth = yes
+		effect = {
 			add_character_flag = has_scripted_appearance
 			add_character_flag = ai_immune_to_mental_breaks
-			add_character_flag = no_auto_family		
+			add_character_flag = no_auto_family
 		}
 	}
 
@@ -843,11 +843,11 @@ lineofpallando = { # Pallando the Blue
 		give_nickname = nick_the_blue_istari
 		remove_trait = maiar
 		trait = istari
-		effect = {			
+		effect = {
 			add_character_flag = had_nickname_event
-			add_character_flag = {		
-				flag = immune_to_disease	
-				years = 9000	
+			add_character_flag = {
+				flag = immune_to_disease
+				years = 9000
 			}
 			learn_language = language_sindarin
 			add_trait_xp = {
@@ -874,11 +874,11 @@ lineofpallando = { # Pallando the Blue
 
 ### UMAIAR ###
 
-lineofsauron = {					
-	name = Mairon	
+lineofsauron = {
+	name = Mairon
 
-	dynasty = dynasty_sauron				
-	religion = lidless_eye				
+	dynasty = dynasty_sauron
+	religion = lidless_eye
 	culture = maiar_fallen
 	dna = sauron_dna_5
 
@@ -901,17 +901,17 @@ lineofsauron = {
 	trait = education_intrigue_5
 	trait = physique_good_3
 	trait = intellect_good_3
-	trait = maiar		
-	
-	1.1.1 = { # Enters into Arda	
+	trait = maiar
+
+	1.1.1 = { # Enters into Arda
 		birth = yes
-		effect = {			
+		effect = {
 			add_character_flag = has_scripted_appearance
 			add_character_flag = ai_immune_to_mental_breaks
 			add_character_flag = immune_to_disease
 			add_character_flag = is_sauron
             add_character_flag = no_auto_family
-		}			
+		}
 	}
 
 	1.2.1 = { # Mairon is corrupted by Melkor
@@ -947,12 +947,12 @@ lineofsauron = {
 				value = 60
 			}
 			create_character_memory = {
-				type = nemesis_killed_by_me			
+				type = nemesis_killed_by_me
 				participants = {
 					dead_relation = character:lineoffeanor10
 				}
 			}
-		}	
+		}
 	}
 
 	3853.1.1 = { # Sauron returns to Mordor
@@ -964,16 +964,16 @@ lineofsauron = {
 		}
 	}
 
-	4033.7.12 = { # Slain by Sauron in the Last Alliance			
+	4033.7.12 = { # Slain by Sauron in the Last Alliance
 		effect = {
 			create_character_memory = {
-				type = nemesis_killed_by_me			
+				type = nemesis_killed_by_me
 				participants = {
 					dead_relation = character:lineofelendil
 				}
 			}
 			create_character_memory = {
-				type = nemesis_killed_by_me			
+				type = nemesis_killed_by_me
 				participants = {
 					dead_relation = character:lineoforodreth4
 				}
@@ -982,7 +982,7 @@ lineofsauron = {
 	}
 
 	4034.1.1 = {
-		trait = sauron_ringless		
+		trait = sauron_ringless
 	}
 
 	5033.1.1 = { # Sauron goes to Dol Guldur
@@ -1021,34 +1021,34 @@ lineofsauron = {
 
 	6974.9.1 = { # Sauron goes back to Mordor after the attack of the White Council on Dol Guldur
 		give_nickname = nick_the_deceiver_sauron
-		add_gold = 500			
-		add_prestige = 1500			
-		add_piety = 750			
-		effect = {	
-			remove_character_flag = unknown_sauron_flag		
-			spawn_army = {		
-				name = decision_barad_dur_guard_troops	
-				uses_supply = no	
-				inheritable = no	
-				men_at_arms = {	
+		add_gold = 500
+		add_prestige = 1500
+		add_piety = 750
+		effect = {
+			remove_character_flag = unknown_sauron_flag
+			spawn_army = {
+				name = decision_barad_dur_guard_troops
+				uses_supply = no
+				inheritable = no
+				men_at_arms = {
 					type = abrazanim_legion
 					stacks = 1
 				}
-				men_at_arms = {	
+				men_at_arms = {
 					type = orc_warriors
 					stacks = 2
 				}
-				men_at_arms = {	
+				men_at_arms = {
 					type = orc_archers
 					stacks = 2
 				}
-				location = capital_province	
+				location = capital_province
 			}
 			add_character_modifier = {
 				modifier = fp1_reprieve_from_sa_modifier
 				years = 500
 			}
-		}			
+		}
 	}
 
 	7009.1.1 = {
@@ -1068,7 +1068,7 @@ lineofsauron = {
 		}
     }
 
-	7043.12.2 = { # Sauron imprisions Gollum c. 3009-3017
+	7043.12.2 = { # Sauron imprisons Gollum c. 3009-3017
         effect = {
 			imprison = {
 				target = character:lineofgollum3
@@ -1077,7 +1077,7 @@ lineofsauron = {
 		}
     }
 
-	7052.3.25 = { #Sauron is permanently destroyed with the destruction of the One Ring			
-		death = yes			
+	7052.3.25 = { #Sauron is permanently destroyed with the destruction of the One Ring
+		death = yes
 	}
 }
