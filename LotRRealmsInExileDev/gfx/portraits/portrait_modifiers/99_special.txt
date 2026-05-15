@@ -780,7 +780,7 @@ lotr_special = {
 		}	
 	}
 	
-	haradrim_warpaint = {
+	mumakani_warpaint = {
 		dna_modifiers = {
 			morph = {
 				mode = add
@@ -835,7 +835,7 @@ lotr_special = {
 		}
 	}
 	
-	haradrim_subdermals = {
+	mumakani_subdermals = {
 		dna_modifiers = {
 			morph = {
 				mode = add
@@ -857,6 +857,38 @@ lotr_special = {
             }
 		}
 	}
+	
+	haradrim_eyeliner = {
+		dna_modifiers = {
+			morph = {
+				mode = add
+				gene = gene_haradrim_head_decals
+				value = 1.0
+				template = eyeliner_1
+			}
+		}	
+		weight = {
+			base = 0
+			modifier = {
+				add = 250
+				scope:age > 15								
+				OR = {
+					scope:culture = culture:haruze				
+					scope:culture = culture:pezarsani
+					scope:culture = culture:apysaic
+					scope:culture = culture:arani
+					scope:culture = culture:arysisani
+					scope:culture = culture:qarsag
+					scope:culture = culture:aukuag	
+				}
+				OR = {
+					portrait_north_haradrim_clothing_trigger = yes
+					portrait_south_haradrim_clothing_trigger = yes
+					portrait_east_haradrim_clothing_trigger = yes
+				}
+            }
+		}
+	}	
 
 	elven_children = {
 		dna_modifiers = {
