@@ -87,6 +87,7 @@ wifeofelendil = {
 		}	
 	}
 	4013.3.22 = {
+        make_trait_inactive = equipped_arnorian_circlet
 		death = { death_reason = death_natural_causes }
 	}
 }
@@ -162,6 +163,7 @@ wifeofisildur = {
 	}
  
 	4112.3.12 = {
+        make_trait_inactive = equipped_arnorian_circlet
 		death = { death_reason = death_natural_causes } 		
 	}
 }
@@ -432,6 +434,7 @@ lineisildur9 = {
     }
 
 	4685.4.24 = { # Noted as the only King of Arnor to have died violently other than Isildur before the Angmarin War, but on account of his age I have made this an accident
+        make_trait_inactive = equipped_arnorian_circlet
 		death = { death_reason = death_accident } 	
 	}
 }
@@ -585,6 +588,7 @@ lineisildur13 = { # Oversaw the Twelve Year War shortly after his ascension to t
     }
  
 	5062.12.20 = {
+        make_trait_inactive = equipped_arthedain_circlet
 		death = { death_reason = death_natural_causes } 
 	}
 }
@@ -5187,6 +5191,7 @@ lineoftarmea7sister = { # Queen of Arnor, Wife of King Eldacar of Arnor
     }
 
     4380.4.25 = {
+        make_trait_inactive = equipped_arnorian_circlet
         death = { death_reason = death_natural_causes }
     }
 }
@@ -6330,15 +6335,9 @@ lineoftarmea31sister = {
 		effect = { add_character_flag = had_nickname_event }
 	}
  
-	5551.4.13 = { 
+	5551.4.13 = {
+        make_trait_inactive = equipped_arnorian_circlet
 		death = { death_reason = death_natural_causes }
-	}
-	portrait_override = {
-		portrait_modifier_overrides = {
-			custom_hair=female_hair_custom_16
-			custom_headgear=female_empty
-            custom_clothes=female_clothes_sleeved_bodice_dress_belfalathrim_low_01
-		}
 	}
 }
 
@@ -6720,6 +6719,7 @@ lineoftarmea41sister = { # Queen of Arthedain, Wife of King Araval of Arthedain
     }
 
     5942.12.21 = {
+        make_trait_inactive = equipped_arnorian_circlet
         death = { death_reason = death_natural_causes }
     }
 }
@@ -13232,7 +13232,7 @@ linecardolan1 = {
 	}
 
     4831.7.3 = {
-        add_spouse = lineofcaladir35ister
+        add_spouse = lineofcaladir35sister
     }
 
 	4900.1.1 = { # His self-claimed title as King of Cardolan
@@ -13254,7 +13254,7 @@ linecardolan2 = {
 	culture = arnorian	
 		
 	father = linecardolan1	
-    mother = lineofcaladir35ister
+    mother = lineofcaladir35sister
 		
 	trait = ambitious
     trait = impatient
@@ -13293,7 +13293,7 @@ linecardolan2sister = {
 	culture = arnorian	
 
 	father = linecardolan1	
-    mother = lineofcaladir35ister
+    mother = lineofcaladir35sister
 
 	trait = deceitful
     trait = patient
@@ -13328,7 +13328,7 @@ linecardolan2brother = {
 	culture = arnorian	
 
 	father = linecardolan1	
-    mother = lineofcaladir35ister
+    mother = lineofcaladir35sister
 
 	trait = gregarious
     trait = patient
@@ -14494,6 +14494,7 @@ lineofcaladir21b = { # Finduilas of Arnor, Queen of Valandil
     }
 
     4264.3.12 = {
+        make_trait_inactive = equipped_arnorian_circlet
         death = { death_reason = death_natural_causes }
     }
 }
@@ -14969,7 +14970,7 @@ lineofcaladir34 = {
     }
 }
 
-lineofcaladir35ister = {
+lineofcaladir35sister = {
     name = Rodel
     female = yes
 
@@ -15004,6 +15005,7 @@ lineofcaladir35ister = {
     }
 
     4980.12.2 = {
+        make_trait_inactive = equipped_cardolan_circlet
         death = { death_reason = death_natural_causes }
     }
 }
@@ -15432,46 +15434,11 @@ lineofcaladir45 = { # Last Prince of Cardolan - his daughter is bethrothed and m
     }
 
     5421.7.21 = {
-        add_spouse = lineofcaladir46
+        add_spouse = lineofgalathir45sister
     }
 
     5442.6.8 = { # T.A. 1409 - Dies in the battle of the Barrow-downs
         death = { death_reason = death_battle }
-    }
-}
-
-lineofcaladir46 = {
-    name = Gwelwen
-    female = yes
-
-    religion = faith_edain
-    culture = arnorian
-
-    sexuality = heterosexual
-
-    
-
-    trait = humble
-    trait = shy
-    trait = trusting
-
-    diplomacy = 6
-    martial = 10
-    stewardship = 4
-    intrigue = 7
-    learning = 7
-    prowess = 7
-
-    trait = education_martial_3
-
-
-	trait = blood_of_numenor_6
-    5401.4.14 = {
-        birth = yes
-    }
-
-    5554.4.11 = {
-        death = { death_reason = death_natural_causes }
     }
 }
 
@@ -15484,7 +15451,7 @@ lineofcaladir47 = {
     culture = arnorian
 
     father = lineofcaladir45
-    mother = lineofcaladir46
+    mother = lineofgalathir45sister
 
     sexuality = heterosexual
 
@@ -15510,6 +15477,7 @@ lineofcaladir47 = {
     }
 
     5610.8.15 = {
+        make_trait_inactive = equipped_arnorian_circlet
         death = { death_reason = death_natural_causes }
     }
 }
@@ -20521,6 +20489,7 @@ lineoferuthimar33sister = { # Queen of Cardolan, Wife of Cirion
     }
 
     5100.4.15 = {
+        make_trait_inactive = equipped_cardolan_circlet
         death = { death_reason = death_natural_causes }
     }
 }
@@ -21064,6 +21033,7 @@ lineoferuthimar47sister = { # Queen of Arthedain, Wife of King Argeleb II of Art
     }
 
     5710.5.4 = {
+        make_trait_inactive = equipped_arnorian_circlet
         death = { death_reason = death_natural_causes }
     }
 }
@@ -22663,6 +22633,7 @@ lineofcerentir33sister = { # Queen of Cardolan, Wife of Calemennil
     }
 
     5281.9.21 = {
+        make_trait_inactive = equipped_cardolan_circlet
         death = { death_reason = death_natural_causes }
     }
 }
@@ -25330,7 +25301,6 @@ lineofgalathir45 = {
     female = yes
     disallow_random_traits = yes
 
-
     religion = faith_edain
     culture = arnorian
     dynasty = dynasty_galathir
@@ -25350,7 +25320,6 @@ lineofgalathir45 = {
     trait = education_learning_3
     trait = pensive
 
-
 	trait = blood_of_numenor_6
     5375.7.10 = {
         birth = yes
@@ -25364,6 +25333,46 @@ lineofgalathir45 = {
 
     5436.6.15 = {
         death = { death_reason = death_childbirth }
+    }
+}
+
+lineofgalathir45sister = {
+    name = Culurien
+    female = yes
+    disallow_random_traits = yes
+
+    religion = faith_edain
+    culture = arnorian
+    dynasty = dynasty_galathir
+
+    father = lineofgalathir43
+    mother = lineofgalathir44
+
+    sexuality = heterosexual
+
+    diplomacy = 6
+    martial = 2
+    stewardship = 6
+    intrigue = 3
+    learning = 4
+    prowess = 6
+
+    trait = education_stewardship_2
+    trait = curious
+
+	trait = blood_of_numenor_6
+    5377.4.12 = {
+        birth = yes
+    }
+
+    5400.1.1= {
+        add_trait = greedy
+        add_trait = patient
+        add_trait = callous
+    }
+
+    5541.5.21 = {
+        death = { death_reason = death_natural_causes }
     }
 }
 
@@ -29378,6 +29387,7 @@ linehunen21sister = {
     }
 
     4990.8.8 = {
+        make_trait_inactive = equipped_rhudaur_circlet
         death = { death_reason = death_natural_causes }
     }
 }
@@ -30079,6 +30089,7 @@ linehunen31brother = { # King Consort of Rhudaur, Husband of Queen Elwen, Milita
     }
 
     5340.1.1 = {
+        make_trait_inactive = equipped_rhudaur_circlet
 		death = {
 			death_reason = death_murder
 		}
@@ -41787,6 +41798,7 @@ linemelosse29sister = { # Queen of Rhudaur, Wife of Forodagnir, Goes into hiding
 	}
 
 	5320.6.5 = {
+        make_trait_inactive = equipped_rhudaur_circlet
 		death = { death_reason = death_natural_causes }
 	}
 }
@@ -45298,6 +45310,7 @@ lineeldanar24sister = { # Queen of Rhudaur, Wife of Edhelion the Scholar
     }
 
     5140.2.25 = {
+        make_trait_inactive = equipped_rhudaur_circlet
         death = { death_reason = death_natural_causes }
     }
 }
@@ -45801,6 +45814,7 @@ lineeldanar34 = { #Wife of King Malvegil of Arthedain
     }
 
     5355.3.26 = {
+        make_trait_inactive = equipped_arthedain_circlet
         death = { death_reason = death_natural_causes }
     }
 }
@@ -45979,7 +45993,7 @@ lineofsulmacil5 = {
     }
 }
 
-lineofsulmacil5sister = { # Queen of Rhudaur, Wife of Elenthorn Strong
+lineofsulmacil5sister = { # Queen of Rhudaur, Wife of Elenthorn the Strong
     name = Nadhr_ian # TEMP
     female = yes
 
@@ -46012,6 +46026,7 @@ lineofsulmacil5sister = { # Queen of Rhudaur, Wife of Elenthorn Strong
     }
 
     4933.2.30 = {
+        make_trait_inactive = equipped_rhudaur_circlet
         death = { death_reason = death_childbirth }
     }
 }
@@ -47564,6 +47579,7 @@ lineofgunion19sister = { # Queen of Arnor, Wife of King Tarcil of Arnor
     }
 
     4560.6.10 = {
+        make_trait_inactive = equipped_arnorian_circlet
         death = { death_reason = death_natural_causes }
     }
 }
@@ -51602,6 +51618,7 @@ lineofgirithlin43sister = { # Queen of Arnor, Wife of King Elendur of Arnor
     }
 
     4813.2.23 = {
+        make_trait_inactive = equipped_arnorian_circlet
         death = { death_reason = death_natural_causes }
     }
 }
@@ -51793,6 +51810,7 @@ lineofgirithlin47sister = { # Queen of Cardolan, wife of Turamarth
     }
 
     5050.9.17 = {
+        make_trait_inactive = equipped_cardolan_circlet
         death = { death_reason = death_natural_causes }
     }
 }
@@ -52220,6 +52238,7 @@ lineofgirithlin57sister = {
     }
 
     5465.9.4 = {
+        make_trait_inactive = equipped_cardolan_circlet
         death = { death_reason = death_natural_causes }
     }
 }
@@ -52646,6 +52665,7 @@ lineofgirithlin65sister = { # Queen of Arthedain, Wife of King Arveleg II of Art
     }
 
     5857.7.20 = {
+        make_trait_inactive = equipped_arnorian_circlet
         death = { death_reason = death_natural_causes }
     }
 }
@@ -58597,6 +58617,7 @@ lineofhyarromenyar11sister = { # Queen of Arnor, Wife of King Tarondor of Arnor
     }
 
     4643.4.9 = {
+        make_trait_inactive = equipped_arnorian_circlet
         death = { death_reason = death_natural_causes }
     }
 }
@@ -59432,6 +59453,7 @@ lineofhyarromenyar31sister = {
     }
 
     5334.12.23 = {
+        make_trait_inactive = equipped_arthedain_circlet
         death = { death_reason = death_natural_causes }
     }
 }
@@ -61751,6 +61773,7 @@ lineoftarmacilin51sister = { # Queen of Arthedain, Wife of King Araphant of Arth
     }
 
     6005.10.13 = {
+        make_trait_inactive = equipped_arnorian_circlet
         death = { death_reason = death_natural_causes }
     }
 }
@@ -64504,6 +64527,7 @@ lineofemeraya33sister = { # Queen of Cardolan, Wife of Tarastor Last king of Car
     }
 
     5328.7.22 = { # Lestien is assassinated along with her children during a tour of the countryside
+        make_trait_inactive = equipped_cardolan_circlet
 		death = {
             death_reason = death_assassination
         }
@@ -67479,6 +67503,7 @@ lineoforro27sister = { # Queen of Arthedain, Wife of King Celepharn of Arthedain
     }
 
     5195.5.21 = {
+        make_trait_inactive = equipped_arthedain_circlet
         death = { death_reason = death_natural_causes }
     }
 }
@@ -72453,6 +72478,7 @@ lineforo1131 = { #Wife of King Argeleb I
     }
 
     5509.11.12 = {
+        make_trait_inactive = equipped_arthedain_circlet
         death = { death_reason = death_natural_causes }
     }
 }
@@ -79055,7 +79081,8 @@ lineofeketya45sister = { # Queen of Arnor, Wife of King Arantar of Arnor
         birth = yes
     }
 
-    4470.3.21 = { 
+    4470.3.21 = {
+        make_trait_inactive = equipped_arnorian_circlet
         death = { death_reason = death_natural_causes }
     }
 }
@@ -80679,6 +80706,7 @@ lineofeketya79sister = { # Queen of Arthedain, Wife of King Arvegil of Arthedain
     }
 
     5765.9.24 = {
+        make_trait_inactive = equipped_arnorian_circlet
         death = { death_reason = death_natural_causes  }
     }
 }
@@ -90917,6 +90945,7 @@ lineofsilivnir11sister = { # Queen of Arnor, Wife of King Eärendur
     }
 
     4778.8.4 = {
+        make_trait_inactive = equipped_arnorian_circlet
         death = { death_reason = death_childbirth }
     }
 }
@@ -96541,6 +96570,7 @@ lineofceleberyn12sister  = {
     }
 
     5011.11.11 = {
+        make_trait_inactive = equipped_arthedain_circlet
         death = { death_reason = death_natural_causes }
     }
 }
@@ -98253,6 +98283,7 @@ lineendril29sister = { # Queen of Rhudaur
     }
 
     5050.4.1 = {
+        make_trait_inactive = equipped_rhudaur_circlet
         death = { death_reason = death_natural_causes }
     }
 }
@@ -98515,6 +98546,7 @@ lineendril35b = {
     }
 
     5264.1.1 = {
+        make_trait_inactive = equipped_rhudaur_circlet
         death = { death_reason = death_siege }
     }
 }
@@ -106617,6 +106649,7 @@ lineedhellos43= { #Married Targon, king of Cardolan
     }
 
 	5351.6.30 = { # 1318 (199)
+        make_trait_inactive = equipped_cardolan_circlet
 	   death = { death_reason = death_natural_causes } #Managed to escape the Thorondurionath genocide? 
    }    
 }
@@ -107390,6 +107423,7 @@ linetaure3sister = { # Queen of Arthedain, Wife of King Mallor of Arthedain
     }
 
     5116.2.11 = {
+        make_trait_inactive = equipped_arthedain_circlet
         death = { death_reason = death_natural_causes }
     }
 }

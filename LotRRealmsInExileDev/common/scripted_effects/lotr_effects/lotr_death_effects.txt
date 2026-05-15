@@ -20,6 +20,86 @@
 				exists = this
 				is_alive = no
 				OR = {
+					# Queens of Arnor
+					this = character:wifeofelendil
+					this = character:wifeofisildur
+					this = character:lineofcaladir21b
+					this = character:lineoftarmea7sister
+					this = character:lineofeketya45sister
+					this = character:lineofgunion19sister
+					this = character:lineofhyarromenyar11sister
+					this = character:linemelosse15sister
+					this = character:lineofgirithlin43sister
+					this = character:lineofsilivnir11sister
+					# Queens of Arthedain (empire tier)
+					this = character:lineoftarmea31sister # Aerien vanity
+					this = character:lineofcaladir47
+					this = character:lineoferuthimar47sister
+					this = character:lineofeketya79sister
+					this = character:lineofgirithlin65sister
+					this = character:lineoftarmea41sister
+					this = character:lineoftarmacilin51sister
+					this = character:lineofcastamir8 # Fíriel of Gondor
+				}
+			}
+			make_trait_inactive = equipped_arnorian_circlet
+		}
+		else_if = {
+			limit = {
+				exists = this
+				is_alive = no
+				OR = {
+					this = character:lineofceleberyn12sister
+					this = character:lineoftarmacilin21sister
+					this = character:lineofcastamir3
+					this = character:linetaure3sister
+					this = character:lineofanarion56
+					this = character:lineoforro27sister
+					this = character:lineofhyarromenyar31sister
+					this = character:lineeldanar34
+					this = character:lineforo1131
+				}
+			}
+			make_trait_inactive = equipped_arthedain_circlet
+		}
+		else_if = {
+			limit = {
+				exists = this
+				is_alive = no
+				OR = {
+					this = character:lineofcaladir35sister
+					this = character:lineofgirithlin47sister
+					this = character:lineoferuthimar33sister
+					this = character:linearastil3sister
+					this = character:lineofcerentir33sister
+					this = character:lineedhellos43
+					this = character:lineofemeraya33sister
+					this = character:lineofgirithlin57sister
+				}
+			}
+			make_trait_inactive = equipped_cardolan_circlet
+		}
+		else_if = {
+			limit = {
+				exists = this
+				is_alive = no
+				OR = {
+					this = character:linehunen21sister
+					this = character:lineendril29sister
+					this = character:lineofsulmacil5sister
+					this = character:lineeldanar24sister
+					this = character:linemelosse29sister
+					this = character:lineendril35b
+					this = character:linehunen31brother
+				}
+			}
+			make_trait_inactive = equipped_rhudaur_circlet
+		}
+		else_if = {
+			limit = {
+				exists = this
+				is_alive = no
+				OR = {
 					this = character:lineofanarion53 # Castamir the Usurper
 					this = character:lineofcastamir2 # Castaher
 					this = character:lineofcastamir3 # Castamaitë
@@ -110,7 +190,7 @@
 					this = character:lineofdurin73
 				}
 			}
-			make_trait_inactive = equipped_castamiri_winged_crown
+			make_trait_inactive = equipped_longbeard_crown
 		}
 	}
 }
