@@ -738,6 +738,36 @@ linebraighir27 = {
     }
 }
 
+linebraighir27sister = { # Mother of linehunen29brother, dwells in the lands of the Aramirach
+    name = Ernmas
+    female = yes
+
+    dynasty = dynasty_braighir
+    religion = faith_hillmen
+    culture = hillmen
+
+    father = linebraighir25
+    mother = linebraighir26
+
+    sexuality = heterosexual
+
+    trait = lustful
+    trait = deceitful
+    trait = gregarious
+
+    trait = beauty_good_2
+    trait = education_intrigue_3
+    trait = seducer
+	
+    5232.6.21 = {
+        birth = yes
+    }
+
+    5288.4.19 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
 linebraighir28 = {
     name = Nemainn
     female = yes
@@ -1256,6 +1286,8 @@ linearamir1 = {
 	religion = faith_hillmen
 	culture = hillmen
 
+    dna = aramir_dna # Feel free to change, added to show relation to his father Elenthorn the Strong of Rhudaur
+
 	father = linerhudaur3
 	mother = linebraighir8
 
@@ -1475,7 +1507,7 @@ linearamir9 = {
     }
 }
 
-linearamir10 = { # Usurper-King of Rhudaur, Ruadcara was of part-Dúnedain descent, claiming he was descended from king Elenethron and seizing the throne from the indolent Forodagnir
+linearamir10 = { # Usurper-King of Rhudaur, Ruadcara was of part-Dúnedain descent, claiming he was descended from king Elenthorn and seizing the throne from the indolent Forodagnir
 	name = R_uadcara
 
 	dynasty = dynasty_aramirach
@@ -1730,7 +1762,7 @@ linearamir18 = {
 	trait = education_stewardship_3
     trait = loyal
 
-    trait = blood_of_numenor_2
+    trait = blood_of_numenor_3
 
     5197.12.5 = {
         birth = yes
@@ -1740,7 +1772,7 @@ linearamir18 = {
         add_spouse = linearamir19
     }
 
-    5324.3.9 = {
+    5334.3.9 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -1756,7 +1788,7 @@ linearamir19 = {
     trait = lustful
     trait = gluttonous
 
-    5220.7.28 = {
+    5216.7.28 = {
         birth = yes
     }
 
@@ -1809,11 +1841,11 @@ linearamir21 = {
 	
 	trait = blood_of_numenor_2
 
-    5240.4.24 = {
+    5238.4.24 = {
         birth = yes
     }
 
-    5274.12.18 = {
+    5272.12.18 = {
         add_spouse = linearamir22
     }
 
@@ -1849,6 +1881,8 @@ linearamir23 = {
     religion = faith_hillmen
     culture = hillmen
 
+    dna = cen_the_tactician_dna
+
     father = linearamir21
     mother = linearamir22
 
@@ -1856,9 +1890,9 @@ linearamir23 = {
     trait = callous
     trait = shy
 	
-	trait = blood_of_numenor_1
+	trait = blood_of_numenor_2
 
-    5276.6.19 = {
+    5274.6.19 = {
         birth = yes
     }
 
@@ -1875,7 +1909,7 @@ linearamir23 = {
         add_spouse = linearamir24
     }
 
-    5380.10.18 = {
+    5381.10.18 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -1914,7 +1948,7 @@ linearamir25 = {
     trait = vengeful
     trait = gluttonous
 	
-	trait = blood_of_numenor_1
+	trait = blood_of_numenor_2
 
     5277.5.16 = {
         birth = yes
@@ -1924,8 +1958,8 @@ linearamir25 = {
         add_spouse = linearamir26
     }
 
-    5379.6.4 = {
-        death = { death_reason = death_natural_causes }
+    5373.1.1 = { # Low level conflict breaks out with Hillmen
+        death = { death_reason = death_raid }
     }
 }
 
@@ -1956,18 +1990,22 @@ linearamir27 = { # Dunedain loyalist hillmen chieftain, slaughtered during invas
     religion = faith_hillmen
     culture = hillmen
 
+    dna = duinfinn_dna
+
     father = linearamir23
     mother = linearamir24
+
+    sexuality = heterosexual
 
     trait = brave
     trait = trusting
     trait = temperate
 
-    diplomacy = 4
-	martial = 8
+    diplomacy = 5
+	martial = 10
 	stewardship = 6
 	intrigue = 3
-	learning = 5
+	learning = 6
 	prowess = 9
 	
 	trait = education_martial_2
@@ -1976,11 +2014,32 @@ linearamir27 = { # Dunedain loyalist hillmen chieftain, slaughtered during invas
 
     5310.8.13 = {
         birth = yes
+        effect = {	
+            lotr_set_signature_weapon_history_effect = { WEAPON = flag:spear }
+		}
     }
 
     5356.7.8 = {
         add_spouse = linedaurich33b
     }
+
+    5367.10.18 = {
+		give_nickname = nick_the_honorable
+        effect = {
+            add_character_flag = {
+                flag = had_nickname_event
+            }
+            vassal_contract_set_obligation_level = {
+                type = title_revocation_rights
+                level = 1
+            }
+            vassal_contract_set_obligation_level = {
+                type = religious_rights
+                level = 1
+            }
+        }
+        give_council_position = councillor_marshal
+	}
 
     5383.9.22 = { # Hwaldar seizes the angle, slaughtering remaining Dunedain
         death = { death_reason = death_duel killer = lineormoch5 }
@@ -1994,14 +2053,25 @@ linearamir28 = {
     religion = faith_hillmen
     culture = hillmen
 
+    dna = gaidiar_dna
+
     father = linearamir23
     mother = linearamir24
 
-    trait = lazy
+    trait = gluttonous
     trait = honest
     trait = forgiving
+
+    diplomacy = 4
+	martial = 3
+	stewardship = 9
+	intrigue = 8
+	learning = 3
+	prowess = 4
 	
 	trait = blood_of_numenor_1
+
+    trait = education_stewardship_3
 
     5314.6.17 = {
         birth = yes
@@ -2058,8 +2128,8 @@ linearamir30 = {
         birth = yes
     }
 
-    5417.7.25 = {
-        death = { death_reason = death_natural_causes }
+    5383.9.22 = { # Hwaldar seizes the angle, slaughtering remaining Dunedain
+        death = { death_reason = death_siege }
     }
 }
 
@@ -2087,12 +2157,8 @@ linearamir31 = {
         add_spouse = linearamir32
     }
 
-    5382.5.1 = { # Angmar start date
-		employer = linearamir27
-    }
-
-    5383.9.22 = { # Hwaldar seizes the angle, slaughtering remaining Dunedain
-        death = { death_reason = death_battle }
+    5373.1.1 = { # Low level conflict breaks out with Hillmen
+        death = { death_reason = death_raid }
     }
 }
 
@@ -2120,19 +2186,61 @@ linearamir32 = {
     }
 }
 
-linearamir33 = { # Dunedain loyalist hillmen chieftain, slaughtered during invasion of the Angle
+linearamir33 = { # Dunedain loyalist hillman, slaughtered during invasion of the Angle
     name = Culainn
 
     dynasty = dynasty_aramirach
     religion = faith_hillmen
     culture = hillmen
 
+    dna = culainn_dna
+
     father = linearamir27
     mother = linedaurich33b
 
+    sexuality = heterosexual
+
     trait = stubborn
     trait = just
-    trait = vengeful
+    trait = humble
+
+    diplomacy = 9
+	martial = 4
+	stewardship = 3
+	intrigue = 4
+	learning = 7
+	prowess = 8
+	
+	trait = education_diplomacy_4
+
+    trait = cannot_marry # Can marry an Isildurioni and re-adopt the house of Galadhion
+
+    trait = blood_of_numenor_1
+
+    5359.2.29 = {
+        birth = yes
+    }
+
+    5383.9.22 = { # Hwaldar seizes the angle, slaughtering remaining Dunedain
+        death = { death_reason = death_duel killer = lineormoch5 }
+    }
+}
+
+linearamir34 = { # Dunedain loyalist hillman
+    name = Magmor
+
+    dynasty = dynasty_aramirach
+    religion = faith_hillmen
+    culture = hillmen
+
+    father = linearamir28
+    mother = linearamir29
+
+    sexuality = heterosexual
+
+    trait = brave
+    trait = greedy
+    trait = wrathful
 
     diplomacy = 7
 	martial = 3
@@ -2140,12 +2248,76 @@ linearamir33 = { # Dunedain loyalist hillmen chieftain, slaughtered during invas
 	intrigue = 4
 	learning = 5
 	prowess = 7
-	
-	trait = education_stewardship_2
 
-    5359.2.29 = {
+	trait = education_martial_1
+
+    trait = blood_of_numenor_1
+
+    5340.6.17 = {
         birth = yes
     }
+
+    5373.1.1 = { # Low level conflict breaks out with Hillmen
+        death = { death_reason = death_raid }
+    }
+}
+
+# Bastard son of Rhudaurian noble and Noi-Trevan woman
+
+linehunen29brotherbastard = { # Bastard son of linehunen29brother and linebraighir27sister, not known to his father when he leaves for Cardolan over disagreements with the family
+    name = Midhir
+
+    dynasty = dynasty_braighir
+    religion = faith_hillmen
+    culture = hillmen
+
+    father = linehunen29brother
+    mother = linebraighir27sister
+
+    sexuality = heterosexual
+
+    trait = brave
+    trait = generous
+    trait = compassionate
+
+    diplomacy = 4
+    martial = 9
+    stewardship = 2
+    intrigue = 2
+    learning = 8
+    prowess = 9
+
+    trait = education_martial_3
+
+	trait = blood_of_numenor_5
+    trait = unyielding_defender
+    trait = bastard
+    trait = beauty_good_1
+	
+    5234.6.21 = {
+        birth = yes
+        lotr_set_signature_weapon_history_effect = { WEAPON = flag:axe }
+    }
+
+    5337.6.21 = {
+        give_nickname = nick_the_old
+		effect = {
+			add_character_flag = {
+				flag = had_nickname_event
+			}
+		}
+    }
+
+    5381.10.18 = {
+		employer = linearamir27
+        give_council_position = councillor_marshal
+        effect = {
+            set_relation_friend = {
+                reason = friend_matters_of_culture
+                target = character:linearamir27
+            }
+        }
+	}
 
     5383.9.22 = { # Hwaldar seizes the angle, slaughtering remaining Dunedain
         death = { death_reason = death_duel killer = lineormoch5 }
@@ -2349,8 +2521,8 @@ linedaurich8 = {
         birth = yes
     }
 
-    5401.9.23 = {
-        death = { death_reason = death_natural_causes }
+    5372.6.12 = {
+        death = { death_reason = death_siege }
     }
 }
 
@@ -2726,12 +2898,12 @@ linedaurich27 = {
         birth = yes
     }
 
-    5388.9.25 = {
+    5381.9.25 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-linedaurich28 = { # Leads few remaining tribesmen to the Angle during Hwaldars uprising for a last stand of the Dunedain loyalists
+linedaurich28 = { # Leads few remaining tribesmen to the Angle during Hwaldar's uprising for a last stand of the Dunedain loyalists
     name = Rhagan_gr
 
     dynasty = dynasty_daurich
@@ -2752,6 +2924,19 @@ linedaurich28 = { # Leads few remaining tribesmen to the Angle during Hwaldars u
     5369.2.25 = {
         add_spouse = linedaurich29
     }
+
+    5381.10.18 = {
+        effect = {
+            vassal_contract_set_obligation_level = {
+                type = title_revocation_rights
+                level = 1
+            }
+            vassal_contract_set_obligation_level = {
+                type = religious_rights
+                level = 1
+            }
+        }
+	}
 
     5383.9.22 = { # Hwaldar seizes the angle, slaughtering remaining Dunedain
         death = { death_reason = death_execution killer = linecenndoch1 }
@@ -2861,8 +3046,15 @@ linedaurich33b = { # Intermarried
     mother = linedaurich27
 	
     trait = patient
-    trait = lazy
-    trait = craven
+    trait = diligent
+    trait = zealous
+
+    diplomacy = 7
+	martial = 4
+	stewardship = 7
+	intrigue = 6
+	learning = 6
+	prowess = 2
 	
 	trait = education_diplomacy_2
 

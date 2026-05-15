@@ -13017,7 +13017,7 @@ lineoflak9 = {
     }
 
     5384.12.14 = {
-        death = { death_reason = death_torture killer = lineofzadannasukisuANGMARTEMP }
+        death = { death_reason = death_torture killer = lineofzadannasukisu98 }
     }
 }
 lineoflak9wife = {
@@ -13072,7 +13072,7 @@ lineoflak9a1 = {
     }
 
     5371.12.11 = {
-        set_relation_lover = { reason = lover_hunters_tumble target = character:lineofzadannasukisuANGMARTEMPb1 }
+        set_relation_lover = { reason = lover_hunters_tumble target = character:lineofzadannasukisu98 }
     }
 
     5381.11.21 = {
@@ -13088,7 +13088,7 @@ lineoflak9a2 = {
     female = yes
 
     father = lineoflak9a1
-    mother = lineofzadannasukisuANGMARTEMPb1
+    mother = lineofzadannasukisu98
 
     dynasty = dynasty_lak
     religion = faith_tulwang
@@ -13143,7 +13143,7 @@ lineoflak10 = { # Rise of Angmar Ruler
 
     5373.6.19 = {
         effect = {
-            set_relation_nemesis = { reason = rival_generic_history target = character:lineofzadannasukisuANGMARTEMP }
+            set_relation_nemesis = { reason = rival_generic_history target = character:lineofzadannasukisu98 }
         }
     }
 
@@ -13331,6 +13331,41 @@ lineoftalyazzaj6 = { # Rise of Angmar Ruler
 
 # House of Atsûtho - Counts of Fult
 
+lineofatsutho2 = {
+    name = Safa_a_r
+
+    dynasty = dynasty_uyinrul
+    religion = faith_tulwang
+    culture = tuladen
+
+    5282.4.12 = {
+        birth = yes
+    }
+
+    5301.7.14 = {
+        add_spouse = lineofatsutho3
+    }
+
+    5355.1.19 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+lineofatsutho3 = {
+    name = Dye_e_na
+    female = yes
+
+    religion = faith_tulwang
+    culture = tuladen
+
+    5287.6.6 = {
+        birth = yes
+    }
+
+    5369.2.14 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
 lineofatsutho4 = { # Rise of Angmar Ruler
     name = Atusta_a_
 
@@ -13341,6 +13376,9 @@ lineofatsutho4 = { # Rise of Angmar Ruler
     trait = deceitful
     trait = gregarious
     trait = impatient
+	
+	father = lineofatsutho2
+	mother = lineofatsutho3
 
     trait = education_martial_1
 
@@ -13354,10 +13392,89 @@ lineofatsutho4 = { # Rise of Angmar Ruler
     5312.9.14 = {
         birth = yes
     }
+	
+	5350.5.1 = {
+		add_spouse = lineofatsutho5
+	}
+	
+    5380.1.1 = {
+        effect = {
+            start_tributary = {
+				contract_group = tributary_subjugated
+				suzerain = character:lineofinsormeyin5
+			}
+            tributary_contract_set_obligation_level = { type = suzerain_war_participation_guarantee level = 1 }
+		}
+
+    }
 
     5399.1.14 = {
         death = { death_reason = death_natural_causes }
     }
+}
+
+lineofatsutho5 = { 
+    name = Niya
+	female = yes
+
+    religion = faith_iunast
+    culture = tuloriyan
+
+    trait = deceitful
+    trait = gregarious
+    trait = impatient
+	trait = physique_good_1
+
+    trait = education_stewardship_2
+	trait = blood_of_numenor_2
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 6
+    intrigue = 5
+    learning = 6
+    prowess = 3
+
+    5320.3.23 = {
+        birth = yes
+    }
+	5435.6.2 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofatsutho6 = { # Rise of Angmar Ruler of Khorsaj, defies her father
+    name = Fa_a_naya
+	female = yes
+
+    dynasty = dynasty_atsutho
+    religion = faith_iunast
+    culture = tuloriyan
+	
+	father = lineofatsutho4
+	mother = lineofatsutho5
+
+    trait = ambitious
+    trait = deceitful
+    trait = brave
+	trait = blood_of_numenor_2
+    trait = education_martial_4
+	trait = lifestyle_mariner
+	trait = unyielding_defender
+
+    diplomacy = 4
+    martial = 7
+    stewardship = 4
+    intrigue = 8
+    learning = 6
+    prowess = 7
+
+    5352.6.16 = {
+        birth = yes
+    }
+	5409.5.3 = { # Sadly, her rule wasn't meant to last...
+		death = { death_reason = death_battle }
+	}
 }
 
 # House of Insôrmeyin - Counts of Nashar
@@ -13391,7 +13508,72 @@ lineofinsormeyin5 = { # Rise of Angmar Ruler
     }
 }
 
+lineofinsormeyin6 = { 
+    name = Fa_a_laya
+	female = yes
+
+    dynasty = dynasty_insormeyin
+    religion = faith_tulwang
+    culture = tuladen
+
+    trait = honest
+    trait = diligent
+    trait = just
+
+    trait = education_diplomacy_2
+
+    diplomacy = 6
+    martial = 3
+    stewardship = 5
+    intrigue = 5
+    learning = 5
+    prowess = 2
+
+    5325.6.25 = {
+        birth = yes
+    }
+
+    5395.5.1 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
 # House of Uyinrûl - Counts of Nisur
+
+lineofuyinrul5 = {
+    name = Lasi_i_m
+
+    dynasty = dynasty_uyinrul
+    religion = faith_tulwang
+    culture = tuladen
+
+    5279.4.12 = {
+        birth = yes
+    }
+
+    5300.7.14 = {
+        add_spouse = lineofuyinrul6
+    }
+
+    5357.1.19 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+lineofuyinrul6 = {
+    name = Su_u_nka_a_na
+    female = yes
+
+    religion = faith_tulwang
+    culture = tuloriyan
+
+    5289.6.6 = {
+        birth = yes
+    }
+
+    5365.2.14 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
 
 lineofuyinrul7 = { # Rise of Angmar Ruler
     name = Uyimmor
@@ -13399,6 +13581,9 @@ lineofuyinrul7 = { # Rise of Angmar Ruler
     dynasty = dynasty_uyinrul
     religion = faith_tulwang
     culture = tuladen
+	
+	father = lineofuyinrul5
+	mother = lineofuyinrul6
 
     trait = ambitious
     trait = sadistic
@@ -13417,13 +13602,140 @@ lineofuyinrul7 = { # Rise of Angmar Ruler
     5320.6.11 = {
         birth = yes
     }
+	
+	5340.7.4 = {
+		add_spouse = lineofuyinrul8
+	}
+
+    5380.1.1 = {
+        effect = {
+            start_tributary = {
+				contract_group = tributary_subjugated
+				suzerain = character:lineofphazwantir6
+			}
+            tributary_contract_set_obligation_level = { type = suzerain_war_participation_guarantee level = 1 }
+		}
+
+    }
 
     5401.2.20 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-# House of Phazwantir - Counts of Suraya
+lineofuyinrul8 = { 
+    name = A_A_miya
+	female = yes
+
+    religion = faith_tulwang
+    culture = tuladen
+
+    trait = impatient
+    trait = just
+    trait = generous
+
+    trait = education_stewardship_2
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 8
+    intrigue = 3
+    learning = 6
+    prowess = 2
+
+    5322.2.12 = {
+        birth = yes
+    }
+    5393.8.12 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofphazwantir9 = { 
+    name = Fa_a_risi
+	female = yes
+
+    dynasty = dynasty_uyinrul
+    religion = faith_tulwang
+    culture = tuladen
+	
+	father = lineofuyinrul7
+	mother = lineofuyinrul8
+	
+    trait = ambitious
+    trait = eccentric
+    trait = gregarious
+	trait = intellect_good_1
+
+    trait = education_stewardship_3
+
+    diplomacy = 5
+    martial = 4
+    stewardship = 7
+    intrigue = 5
+    learning = 5
+    prowess = 4
+
+    5352.5.15 = {
+        birth = yes
+    }
+
+    5430.3.13 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+# House of Phazwantir - RoA Dukes of Tuljia
+
+lineofphazwantir4 = { 
+    name = Gyorad
+
+    dynasty = dynasty_phazwantir
+    religion = faith_tulwang
+    culture = tuladen
+
+    trait = humble
+    trait = patient
+    trait = forgiving
+
+    trait = education_learning_3
+	trait = lifestyle_mystic
+
+    diplomacy = 6
+    martial = 5
+    stewardship = 5
+    intrigue = 5
+    learning = 8
+    prowess = 1
+
+    5270.7.17 = {
+        birth = yes
+    }
+	
+	5310.1.19 = {
+        add_spouse = lineofphazwantir5
+	}
+
+    5344.4.14 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofphazwantir5 = { 
+    name = Lari
+	female = yes
+
+    religion = faith_tulwang
+    culture = tuladen
+
+    5277.7.27 = {
+        birth = yes
+    }
+
+    5364.6.16 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
 
 lineofphazwantir6 = { # Rise of Angmar Ruler
     name = Pravak
@@ -13431,25 +13743,104 @@ lineofphazwantir6 = { # Rise of Angmar Ruler
     dynasty = dynasty_phazwantir
     religion = faith_tulwang
     culture = tuladen
-
+	
+	father = lineofphazwantir4
+	mother = lineofphazwantir5
+	
     trait = ambitious
     trait = impatient
     trait = vengeful
 
-    trait = education_intrigue_2
+    trait = education_martial_4
+	trait = lifestyle_hunter
 
     diplomacy = 2
-    martial = 4
+    martial = 10
     stewardship = 6
     intrigue = 7
-    learning = 9
+    learning = 3
     prowess = 10
 
     5314.6.11 = {
         birth = yes
     }
+	
+	5340.7.9 = {
+        add_spouse = lineofinsormeyin6
+        effect = {				
+			create_alliance = {			
+				target = character:lineofinsormeyin5		
+				allied_through_owner = character:lineofphazwantir6		
+				allied_through_target = character:lineofinsormeyin6	
+			}			
+		}
+	}
 
     5395.5.19 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofphazwantir7 = { 
+    name = Pa_a_name_e_
+	female = yes
+
+    dynasty = dynasty_phazwantir
+    religion = faith_tulwang
+    culture = tuladen
+	
+	father = lineofphazwantir4
+	mother = lineofphazwantir5
+
+    trait = patient
+    trait = fickle
+    trait = generous
+
+    trait = education_stewardship_3
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 8
+    intrigue = 3
+    learning = 6
+    prowess = 2
+
+    5320.7.17 = {
+        birth = yes
+    }
+    5398.8.12 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofphazwantir8 = { 
+    name = Da_a_mor
+
+    dynasty = dynasty_phazwantir
+    religion = faith_tulwang
+    culture = tuladen
+	
+	father = lineofphazwantir6
+	mother = lineofinsormeyin6
+	
+    trait = ambitious
+    trait = wrathful
+    trait = trusting
+
+    trait = education_martial_3
+
+    diplomacy = 5
+    martial = 9
+    stewardship = 6
+    intrigue = 5
+    learning = 5
+    prowess = 7
+
+    5350.5.15 = {
+        birth = yes
+    }
+
+    5430.3.13 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -13484,7 +13875,7 @@ lineofirijan8 = { # Rise of Angmar Ruler
         effect = {
             start_tributary = {
 				contract_group = tributary_subjugated
-				suzerain = character:lineofanballukkhorohin3
+				suzerain = character:lineofphazwantir6
 			}
             tributary_contract_set_obligation_level = { type = suzerain_war_participation_guarantee level = 1 }
 		}
@@ -13508,40 +13899,489 @@ lineofshalalun11 = { # Rise of Angmar Ruler
     trait = lazy
     trait = patient
 
-    trait = education_martial_1
+    trait = education_martial_3
     trait = blood_of_numenor_1
+	trait = education_martial_prowess_2
 
     diplomacy = 5
-    martial = 4
+    martial = 9
     stewardship = 5
-    intrigue = 9
+    intrigue = 5
     learning = 2
     prowess = 4
 
     5304.6.19 = {
         birth = yes
     }
+	
+	5340.7.9 = {
+        add_spouse = lineofphazwantir7
+        effect = {				
+			create_alliance = {			
+				target = character:lineofphazwantir6		
+				allied_through_owner = character:lineofshalalun11		
+				allied_through_target = character:lineofphazwantir7	
+			}			
+		}
+	}
 
     5399.5.18 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-# House of Abâraktir - Dukes of Abarrakh
+# House of Abâraktir - Dukes of Abarrakh 
+lineabaraktir1 = {
+    name = Be_e_lnardu_u_
 
-lineofabaraktir5 = { # Rise of Angmar Ruler
+    dynasty = dynasty_abaraktir
+    religion = faith_anballukhor
+    culture = banadunai
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_2
+
+    trait = humble
+    trait = fickle
+    trait = gluttonous
+
+    diplomacy = 5
+    martial = 7
+    stewardship = 5
+    intrigue = 2
+    learning = 4
+    prowess = 7
+
+    trait = education_martial_3
+
+    5010.8.7 = {
+        birth = yes
+    }
+
+    5034.3.27 = {
+        add_spouse = lineabaraktir2
+    }
+
+    5146.3.13 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineabaraktir2 = {
+    name = Azrukhali_i_
+    female = yes
+
+    religion = faith_anballukhor
+    culture = banadunai
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_2
+
+    trait = craven
+    trait = callous
+    trait = forgiving
+
+    diplomacy = 4
+    martial = 6
+    stewardship = 1
+    intrigue = 6
+    learning = 4
+    prowess = 4
+
+    trait = education_martial_3
+
+    5017.4.15 = {
+        birth = yes
+    }
+
+    5121.1.27 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineabaraktir3 = {
+    name = Minulzo_o_r
+
+    dynasty = dynasty_abaraktir
+    religion = faith_anballukhor
+    culture = banadunai
+
+    father = lineabaraktir1
+    mother = lineabaraktir2
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_2
+
+    trait = paranoid
+    trait = humble
+    trait = sadistic
+
+    diplomacy = 3
+    martial = 6
+    stewardship = 9
+    intrigue = 4
+    learning = 4
+    prowess = 3
+
+    trait = education_stewardship_4
+
+    5060.5.5 = {
+        birth = yes
+    }
+
+    5108.2.6 = {
+        add_spouse = lineabaraktir4
+    }
+
+    5173.1.23 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineabaraktir4 = {
+    name = Gimilinzi_i_
+    female = yes
+
+    religion = faith_anballukhor
+    culture = banadunai
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_2
+
+    trait = wrathful
+    trait = gluttonous
+    trait = lazy
+
+    diplomacy = 1
+    martial = 4
+    stewardship = 4
+    intrigue = 4
+    learning = 8
+    prowess = 9
+
+    trait = education_learning_2
+
+    5050.10.7 = {
+        birth = yes
+    }
+
+    5118.8.11 = {
+        death = { death_reason = death_cancer }
+    }
+}
+
+lineabaraktir5 = {
+    name = Sapazi_i_r
+
+    dynasty = dynasty_abaraktir
+    religion = faith_anballukhor
+    culture = banadunai
+
+    father = lineabaraktir3
+    mother = lineabaraktir4
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_2
+
+    trait = generous
+    trait = patient
+    trait = stubborn
+
+    diplomacy = 3
+    martial = 3
+    stewardship = 5
+    intrigue = 2
+    learning = 4
+    prowess = 8
+
+    trait = education_stewardship_2
+
+    5109.5.10 = {
+        birth = yes
+    }
+
+    5143.5.19 = {
+        add_spouse = lineabaraktir6
+    }
+
+    5225.9.4 = {
+        death = { death_reason = death_smallpox }
+    }
+}
+
+lineabaraktir6 = {
+    name = Inzilabe_e_th
+    female = yes
+
+    religion = faith_anballukhor
+    culture = banadunai
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_2
+
+    trait = compassionate
+    trait = just
+    trait = arrogant
+
+    diplomacy = 4
+    martial = 3
+    stewardship = 4
+    intrigue = 6
+    learning = 7
+    prowess = 7
+
+    trait = education_learning_1
+
+    5100.9.6 = {
+        birth = yes
+    }
+
+    5208.2.15 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineabaraktir7 = {
+    name = Marme_e_do_o_n
+
+    dynasty = dynasty_abaraktir
+    religion = faith_anballukhor
+    culture = banadunai
+
+    father = lineabaraktir5
+    mother = lineabaraktir6
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_2
+
+    trait = arbitrary
+    trait = shy
+    trait = forgiving
+
+    diplomacy = 3
+    martial = 2
+    stewardship = 3
+    intrigue = 9
+    learning = 1
+    prowess = 5
+
+    trait = education_intrigue_2
+
+    5158.6.19 = {
+        birth = yes
+    }
+
+    5206.9.13 = {
+        add_spouse = lineabaraktir8
+    }
+
+    5275.5.14 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineabaraktir8 = {
+    name = Khibile_e_th
+    female = yes
+
+    religion = faith_anballukhor
+    culture = banadunai
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_2
+
+    trait = lazy
+    trait = just
+    trait = honest
+
+    diplomacy = 2
+    martial = 8
+    stewardship = 5
+    intrigue = 5
+    learning = 4
+    prowess = 3
+
+    trait = education_martial_3
+
+    5151.7.20 = {
+        birth = yes
+    }
+
+    5263.1.12 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineabaraktir9 = {
+    name = Tamarzi_i_r
+
+    dynasty = dynasty_abaraktir
+    religion = faith_anballukhor
+    culture = banadunai
+
+    father = lineabaraktir7
+    mother = lineabaraktir8
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_2
+
+    trait = paranoid
+    trait = brave
+    trait = ambitious
+
+    diplomacy = 2
+    martial = 4
+    stewardship = 2
+    intrigue = 1
+    learning = 4
+    prowess = 6
+
+    trait = education_martial_2
+
+    5207.10.15 = {
+        birth = yes
+    }
+
+    5227.10.13 = {
+        add_spouse = lineabaraktir10
+    }
+
+    5322.1.17 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineabaraktir10 = {
+    name = Nardu_u_phe_e_l
+    female = yes
+
+    religion = faith_anballukhor
+    culture = banadunai
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_2
+
+    trait = greedy
+    trait = forgiving
+    trait = lustful
+
+    diplomacy = 5
+    martial = 8
+    stewardship = 4
+    intrigue = 2
+    learning = 5
+    prowess = 5
+
+    trait = education_martial_2
+
+    5199.8.9 = {
+        birth = yes
+    }
+
+    5293.12.24 = {
+        death = { death_reason = death_smallpox }
+    }
+}
+
+lineabaraktir11 = {
+    name = Karbazi_i_r
+
+    dynasty = dynasty_abaraktir
+    religion = faith_anballukhor
+    culture = banadunai
+
+    father = lineabaraktir9
+    mother = lineabaraktir10
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_2
+
+    trait = humble
+    trait = lustful
+    trait = compassionate
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 6
+    intrigue = 6
+    learning = 3
+    prowess = 6
+
+    trait = education_stewardship_2
+
+    5254.5.21 = {
+        birth = yes
+    }
+
+    5309.7.19 = {
+        add_spouse = lineabaraktir12
+    }
+
+    5345.6.6 = {
+        death = { death_reason = death_murder  }
+    }
+}
+
+lineabaraktir12 = {
+    name = Khara_a_hil
+    female = yes
+
+    religion = faith_anballukhor
+    culture = banadunai
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_2
+
+    trait = fickle
+    trait = diligent
+    trait = gregarious
+
+    diplomacy = 3
+    martial = 4
+    stewardship = 1
+    intrigue = 5
+    learning = 3
+    prowess = 7
+
+    trait = education_intrigue_3
+
+    5248.7.19 = {
+        birth = yes
+    }
+
+    5355.12.26 = {
+        death = { death_reason = death_typhus }
+    }
+}
+
+lineabaraktir13 = { # RoA ruler
     name = Aba_a_ru_u_n
 
     dynasty = dynasty_abaraktir
     religion = faith_anballukhor
     culture = banadunai
+	
+    father = lineabaraktir11
+    mother = lineabaraktir12
 
     trait = zealous
     trait = forgiving
     trait = gluttonous
 
     trait = education_stewardship_2
-    trait = blood_of_numenor_1
+    trait = blood_of_numenor_2
 
     diplomacy = 6
     martial = 3
@@ -13550,11 +14390,744 @@ lineofabaraktir5 = { # Rise of Angmar Ruler
     learning = 5
     prowess = 3
 
-    5300.1.14 = {
+    5309.2.19 = {
         birth = yes
     }
 
-    5391.2.15 = {
+    5347.6.6 = {
+        add_spouse = lineabaraktir14
+    }
+
+    5444.5.21 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineabaraktir14 = {
+    name = Sarazili_i_
+    female = yes
+
+    religion = faith_anballukhor
+    culture = banadunai
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_2
+
+    trait = craven
+    trait = forgiving
+    trait = deceitful
+
+    diplomacy = 7
+    martial = 5
+    stewardship = 4
+    intrigue = 7
+    learning = 6
+    prowess = 6
+
+    trait = education_diplomacy_3
+
+    5302.6.11 = {
+        birth = yes
+    }
+
+    5446.8.19 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineabaraktir15 = {
+    name = Azu_u_lzi_i_r
+
+    dynasty = dynasty_abaraktir
+    religion = faith_anballukhor
+    culture = banadunai
+
+    father = lineabaraktir13
+    mother = lineabaraktir14
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_2
+
+    trait = generous
+    trait = patient
+    trait = content
+
+    diplomacy = 4
+    martial = 7
+    stewardship = 4
+    intrigue = 5
+    learning = 4
+    prowess = 4
+
+    trait = education_martial_3
+
+    5348.10.2 = {
+        birth = yes
+    }
+
+    5396.9.15 = {
+        add_spouse = lineabaraktir16
+    }
+
+    5477.4.6 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineabaraktir16 = {
+    name = Sarazili_i_
+    female = yes
+
+    religion = faith_anballukhor
+    culture = banadunai
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_2
+
+    trait = forgiving
+    trait = fickle
+    trait = lustful
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 5
+    intrigue = 4
+    learning = 6
+    prowess = 5
+
+    trait = education_learning_2
+
+    5340.5.14 = {
+        birth = yes
+    }
+
+    5453.2.23 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineabaraktir17 = {
+    name = Ni_i_lo_o_zi_i_r
+
+    dynasty = dynasty_abaraktir
+    religion = faith_anballukhor
+    culture = banadunai
+
+    father = lineabaraktir13
+    mother = lineabaraktir14
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_2
+
+    trait = gluttonous
+    trait = lustful
+    trait = trusting
+
+    diplomacy = 8
+    martial = 2
+    stewardship = 1
+    intrigue = 7
+    learning = 4
+    prowess = 5
+
+    trait = education_diplomacy_1
+
+    5350.12.28 = {
+        birth = yes
+    }
+
+    5411.7.5 = {
+        add_spouse = lineabaraktir18
+    }
+
+    5456.9.18 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineabaraktir18 = {
+    name = Arphaze_e_ne_e_th
+    female = yes
+
+    religion = faith_anballukhor
+    culture = banadunai
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_2
+
+    trait = impatient
+    trait = honest
+    trait = ambitious
+
+    diplomacy = 4
+    martial = 6
+    stewardship = 5
+    intrigue = 5
+    learning = 7
+    prowess = 6
+
+    trait = education_learning_1
+
+    5340.12.5 = {
+        birth = yes
+    }
+
+    5440.6.16 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineabaraktir19 = {
+    name = Be_e_lkho_o_r
+
+    dynasty = dynasty_abaraktir
+    religion = faith_anballukhor
+    culture = banadunai
+
+    father = lineabaraktir13
+    mother = lineabaraktir14
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_2
+
+    trait = greedy
+    trait = lazy
+    trait = sadistic
+
+    diplomacy = 5
+    martial = 5
+    stewardship = 5
+    intrigue = 4
+    learning = 3
+    prowess = 5
+
+    trait = education_diplomacy_4
+
+    5352.9.13 = {
+        birth = yes
+    }
+
+    5398.11.26 = {
+        add_spouse = lineabaraktir20
+    }
+
+    5491.1.15 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineabaraktir20 = {
+    name = Sarazili_i_
+    female = yes
+
+    religion = faith_anballukhor
+    culture = banadunai
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_2
+
+    trait = wrathful
+    trait = content
+    trait = greedy
+
+    diplomacy = 8
+    martial = 5
+    stewardship = 4
+    intrigue = 9
+    learning = 3
+    prowess = 4
+
+    trait = education_intrigue_2
+
+    5344.10.18 = {
+        birth = yes
+    }
+
+    5447.10.6 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineabaraktir21 = {
+    name = Avale_e_th
+    female = yes
+
+    religion = faith_anballukhor
+    culture = banadunai
+
+    father = lineabaraktir13
+    mother = lineabaraktir14
+	dynasty = dynasty_abaraktir
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_2
+
+    trait = honest
+    trait = callous
+    trait = cynical
+
+    diplomacy = 5
+    martial = 5
+    stewardship = 5
+    intrigue = 2
+    learning = 5
+    prowess = 6
+
+    trait = education_diplomacy_2
+
+    5354.1.28 = {
+        birth = yes
+    }
+
+    5465.7.15 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineabaraktir22 = {
+    name = Minule_e_th
+    female = yes
+
+    religion = faith_anballukhor
+    culture = banadunai
+
+    father = lineabaraktir13
+    mother = lineabaraktir14
+	dynasty = dynasty_abaraktir
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_2
+
+    trait = gluttonous
+    trait = craven
+    trait = honest
+
+    diplomacy = 5
+    martial = 7
+    stewardship = 3
+    intrigue = 9
+    learning = 6
+    prowess = 6
+
+    trait = education_intrigue_4
+
+    5355.4.6 = {
+        birth = yes
+    }
+
+    5477.3.19 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineabaraktir23 = {
+    name = Do_o_lguzagar
+
+    dynasty = dynasty_abaraktir
+    religion = faith_anballukhor
+    culture = banadunai
+
+    father = lineabaraktir11
+    mother = lineabaraktir12
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_2
+
+    trait = callous
+    trait = gluttonous
+    trait = patient
+
+    diplomacy = 1
+    martial = 3
+    stewardship = 2
+    intrigue = 5
+    learning = 4
+    prowess = 3
+
+    trait = education_intrigue_2
+
+    5310.12.12 = {
+        birth = yes
+    }
+
+    5360.9.17 = {
+        add_spouse = lineabaraktir24
+    }
+
+    5445.8.27 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineabaraktir24 = {
+    name = Do_o_lguphe_e_l
+    female = yes
+
+    religion = faith_anballukhor
+    culture = banadunai
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_2
+
+    trait = content
+    trait = cynical
+    trait = vengeful
+
+    diplomacy = 3
+    martial = 7
+    stewardship = 3
+    intrigue = 5
+    learning = 3
+    prowess = 7
+
+    trait = education_martial_3
+
+    5300.1.3 = {
+        birth = yes
+    }
+
+    5430.4.4 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineabaraktir25 = {
+    name = Azruphe_e_l
+    female = yes
+
+    religion = faith_anballukhor
+    culture = banadunai
+
+    father = lineabaraktir23
+    mother = lineabaraktir24
+	dynasty = dynasty_abaraktir
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_2
+
+    trait = humble
+    trait = compassionate
+    trait = honest
+
+    diplomacy = 3
+    martial = 7
+    stewardship = 3
+    intrigue = 4
+    learning = 2
+    prowess = 4
+
+    trait = education_martial_1
+
+    5360.7.9 = {
+        birth = yes
+    }
+
+    5502.10.11 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineabaraktir26 = {
+    name = Karbuzi_i_r
+
+    dynasty = dynasty_abaraktir
+    religion = faith_anballukhor
+    culture = banadunai
+
+    father = lineabaraktir23
+    mother = lineabaraktir24
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_2
+
+    trait = patient
+    trait = generous
+    trait = trusting
+
+    diplomacy = 4
+    martial = 2
+    stewardship = 4
+    intrigue = 4
+    learning = 5
+    prowess = 4
+
+    trait = education_learning_3
+
+    5361.12.8 = {
+        birth = yes
+    }
+
+    5386.10.6 = {
+        add_spouse = lineabaraktir27
+    }
+
+    5474.4.19 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineabaraktir27 = {
+    name = Minuli_i_th
+    female = yes
+
+    religion = faith_anballukhor
+    culture = banadunai
+
+    sexuality = bisexual
+
+    trait = blood_of_numenor_2
+
+    trait = diligent
+    trait = compassionate
+    trait = chaste
+
+    diplomacy = 9
+    martial = 6
+    stewardship = 5
+    intrigue = 8
+    learning = 4
+    prowess = 4
+
+    trait = education_diplomacy_4
+
+    5352.10.26 = {
+        birth = yes
+    }
+
+    5455.11.15 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineabaraktir28 = {
+    name = Azrubari_i_
+    female = yes
+
+    religion = faith_anballukhor
+    culture = banadunai
+
+    father = lineabaraktir23
+    mother = lineabaraktir24
+	dynasty = dynasty_abaraktir
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_2
+
+    trait = diligent
+    trait = vengeful
+    trait = honest
+
+    diplomacy = 3
+    martial = 5
+    stewardship = 3
+    intrigue = 2
+    learning = 7
+    prowess = 3
+
+    trait = education_learning_3
+
+    5362.7.14 = {
+        birth = yes
+    }
+
+    5505.11.15 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineabaraktir29 = {
+    name = Minulzi_i_r
+
+    dynasty = dynasty_abaraktir
+    religion = faith_anballukhor
+    culture = banadunai
+
+    father = lineabaraktir11
+    mother = lineabaraktir12
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_2
+
+    trait = greedy
+    trait = shy
+    trait = temperate
+
+    diplomacy = 4
+    martial = 3
+    stewardship = 3
+    intrigue = 5
+    learning = 2
+    prowess = 6
+
+    trait = education_intrigue_1
+
+    5311.7.21 = {
+        birth = yes
+    }
+
+    5356.12.18 = {
+        add_spouse = lineabaraktir30
+    }
+
+    5450.5.19 = {
+        death = { death_reason = death_feast_accident  }
+    }
+}
+
+lineabaraktir30 = {
+    name = Khibile_e_th
+    female = yes
+
+    religion = faith_anballukhor
+    culture = banadunai
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_2
+
+    trait = content
+    trait = sadistic
+    trait = gregarious
+
+    diplomacy = 1
+    martial = 5
+    stewardship = 3
+    intrigue = 6
+    learning = 7
+    prowess = 7
+
+    trait = education_learning_1
+
+    5304.12.20 = {
+        birth = yes
+    }
+
+    5442.11.9 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineabaraktir31 = {
+    name = Imraphe_e_l
+    female = yes
+
+    religion = faith_anballukhor
+    culture = banadunai
+	dynasty = dynasty_abaraktir
+
+    father = lineabaraktir29
+    mother = lineabaraktir30
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_2
+
+    trait = content
+    trait = sadistic
+    trait = zealous
+
+    diplomacy = 5
+    martial = 6
+    stewardship = 2
+    intrigue = 4
+    learning = 1
+    prowess = 7
+
+    trait = education_martial_3
+
+    5357.5.28 = {
+        birth = yes
+    }
+
+    5459.11.22 = {
+        death = { death_reason = death_smallpox }
+    }
+}
+
+lineabaraktir32 = {
+    name = Inzilzu_u_r
+
+    dynasty = dynasty_abaraktir
+    religion = faith_anballukhor
+    culture = banadunai
+
+    father = lineabaraktir29
+    mother = lineabaraktir30
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_2
+
+    trait = deceitful
+    trait = trusting
+    trait = ambitious
+
+    diplomacy = 3
+    martial = 5
+    stewardship = 3
+    intrigue = 5
+    learning = 4
+    prowess = 5
+
+    trait = education_martial_1
+
+    5359.6.11 = {
+        birth = yes
+    }
+
+    5416.8.17 = {
+        add_spouse = lineabaraktir33
+    }
+
+    5488.8.12 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineabaraktir33 = {
+    name = Nardu_u_phe_e_l
+    female = yes
+
+    religion = faith_anballukhor
+    culture = banadunai
+
+    sexuality = bisexual
+
+    trait = blood_of_numenor_2
+
+    trait = compassionate
+    trait = diligent
+    trait = paranoid
+
+    diplomacy = 4
+    martial = 7
+    stewardship = 9
+    intrigue = 4
+    learning = 2
+    prowess = 6
+
+    trait = education_stewardship_1
+
+    5350.1.22 = {
+        birth = yes
+    }
+
+    5482.11.3 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -13567,6 +15140,8 @@ lineofmaryan1 = {
     dynasty = dynasty_maryan
     religion = faith_tulwang
     culture = banadunai
+	
+	trait = blood_of_numenor_1
 
     5286.1.11 = {
         birth = yes
@@ -13604,6 +15179,8 @@ lineofmaryan2 = {
     dynasty = dynasty_maryan
     religion = faith_tulwang
     culture = banadunai
+	
+	trait = blood_of_numenor_1
 
     5317.9.18 = {
         birth = yes
@@ -13636,7 +15213,7 @@ lineofmaryan2wife = {
         death = { death_reason = death_natural_causes }
     }
 }
-lineofmaryan2a1 = { # Rise of Angmar Ruler
+lineofmaryan2a1 = { # Ran way from home?
     name = Rayda
 
     father = lineofmaryan2
@@ -13652,6 +15229,7 @@ lineofmaryan2a1 = { # Rise of Angmar Ruler
 
     trait = education_diplomacy_4
     trait = gallivanter
+	trait = blood_of_numenor_1
 
     diplomacy = 8
     martial = 6
@@ -13664,7 +15242,7 @@ lineofmaryan2a1 = { # Rise of Angmar Ruler
         birth = yes
     }
 
-    5404.6.20 = {
+    5414.6.20 = {
         death = { death_reason = death_disappearance }
     }
 }
@@ -13683,6 +15261,7 @@ lineofmaryan3 = { # Rise of Angmar Ruler
     trait = just
 
     trait = education_martial_3
+	trait = blood_of_numenor_1
 
     diplomacy = 6
     martial = 6
@@ -13695,7 +15274,7 @@ lineofmaryan3 = { # Rise of Angmar Ruler
         birth = yes
     }
 
-    5404.6.20 = {
+    5424.6.20 = {
         death = { death_reason = death_disappearance }
     }
 }

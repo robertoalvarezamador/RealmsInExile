@@ -337,5 +337,31 @@ special_makeup = {
 		}
 	}
 
+	haradrim_eyeliner_1 = {
+		dna_modifiers = {
+			morph = {
+				mode = replace
+				gene = gene_haradrim_head_decals
+				template = eyeliner_1
+				range = { 0.98 1.0 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 50
+				age >= 10
+				OR = {
+					portrait_low_nobles_clothing_trigger = {  
+						CULTURE_INPUT = north_haradrim
+					}
+					portrait_high_nobles_clothing_trigger = {  
+						CULTURE_INPUT = north_haradrim
+					}				 
+				}
+			}
+		}
+	}
+
 }
 

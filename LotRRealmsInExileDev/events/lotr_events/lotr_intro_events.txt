@@ -2917,6 +2917,59 @@ lotr_intro_events.6013 = { # Introduction to Thorondor Orodhoth Warden of Rhudau
 	}
 }
 
+lotr_intro_events.6014 = { # Introduction to Duinfinn Aramirach, descendant of Aramir, bastard son of Elenthorn the Strong of Rhudaur
+    content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.6014.t
+	desc = lotr_intro_events.6014.desc
+	theme = dread
+	window = visit_settlement_window
+	override_background = {
+		reference = carrock
+    }
+	left_portrait = {
+		character = scope:elenthorn
+		animation = dead
+	}
+	center_portrait = {
+		character = root
+		animation = war_defender
+	}
+	right_portrait = {
+		character = scope:hwaldar
+		animation = war_attacker
+	}
+
+	lower_left_portrait = {
+		character = scope:aramir
+	}
+	lower_center_portrait = {
+		character = scope:mellondir
+	}
+	lower_right_portrait = {
+		character = scope:ruadcara
+	}
+	
+	immediate = {
+		character:linerhudaur3 = { save_scope_as = elenthorn }
+		character:linerhudaur5 = { save_scope_as = forodagnir }
+		character:linerhudaur6 = { save_scope_as = elwen }
+		character:linerhudaur7 = { save_scope_as = aldor }
+		character:linearamir10 = { save_scope_as = ruadcara }
+		character:linearamir1 = { save_scope_as = aramir }  
+		character:linearamir27 = { save_scope_as = duinfinn } 
+		character:linebroccach = { save_scope_as = hwaldar } 
+		character:linemelosse33 = { save_scope_as = mellondir } 
+	}
+    option = { 
+		name = lotr_intro_events.6014.a
+		set_relation_grudge = {
+            target = character:linebroccach
+            reason = rival_covetted_claim
+        }
+	}
+}
+
 ### Gondor ###
 
 lotr_intro_events.6201 = { # Introduction to Denethor
@@ -3888,6 +3941,51 @@ lotr_intro_events.6807 = { # Introduction to King Bogho of Darsalan ~ LW
 	
 	option = { # There is a tempest in me...
 		name = lotr_intro_events.6807.a
+	}
+}
+
+lotr_intro_events.6808 = { # Introducation to Fanaya of Khorsaj - RoA 
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.6808.t
+	desc = lotr_intro_events.6808.desc
+	theme = sailing_activity
+	override_background = {
+		reference = docks
+	}
+	right_portrait = {
+		character = root
+		animation = marshal_axe
+	}
+	immediate = {
+		add_character_flag = wear_armor
+	}
+	option = { # This will be the greatest corsair haven ever
+		name = lotr_intro_events.6808.a
+		spawn_army = {
+			name = event_troop_default_name
+			men_at_arms = {
+				type = corsair_warriors
+				stacks = 6
+			}
+			men_at_arms = {
+				type = tulwangi_cliffwardens
+				stacks = 4
+			}
+			men_at_arms = {
+				type = abrazanim_warbows
+				stacks = 3
+			}
+			men_at_arms = {
+				type = war_mumak
+				stacks = 1
+			}
+			location = root.location
+			origin = root.location
+		}
+		remove_character_flag = wear_armor
+		get_title = title:c_fult
+		get_title = title:d_khorsaj
 	}
 }
 
@@ -5140,12 +5238,16 @@ lotr_intro_events.7519 = { #Introduction to Lômizîr of the Eight Princedom, T.
 	type = character_event
 	title = lotr_intro_events.7519.t
 	desc = lotr_intro_events.7519.desc
-	theme = migration
-	override_background = { reference = throne_room }
+	theme = stewardship_domain_focus
+	override_background = { reference = docks_adunai }
 
 	left_portrait = {
 		character = root
 		animation = personality_greedy
+	}
+	right_portrait = {
+		character = character:lineofziranihin4
+		animation = survey
 	}
 	option = {
 		name = lotr_intro_events.7519.a 
