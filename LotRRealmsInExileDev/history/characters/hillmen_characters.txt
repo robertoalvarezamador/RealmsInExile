@@ -2308,6 +2308,14 @@ linehunen29brotherbastard = { # Bastard son of linehunen29brother and linebraigh
                 reason = friend_matters_of_culture
                 target = character:linearamir27
             }
+            vassal_contract_set_obligation_level = {
+                type = title_revocation_rights
+                level = 1
+            }
+            vassal_contract_set_obligation_level = {
+                type = religious_rights
+                level = 1
+            }
         }
 	}
 
@@ -2895,7 +2903,7 @@ linedaurich27 = {
     }
 }
 
-linedaurich28 = { # Leads few remaining tribesmen to the Angle during Hwaldars uprising for a last stand of the Dunedain loyalists
+linedaurich28 = { # Leads few remaining tribesmen to the Angle during Hwaldar's uprising for a last stand of the Dunedain loyalists
     name = Rhagan_gr
 
     dynasty = dynasty_daurich
@@ -2916,6 +2924,19 @@ linedaurich28 = { # Leads few remaining tribesmen to the Angle during Hwaldars u
     5369.2.25 = {
         add_spouse = linedaurich29
     }
+
+    5381.10.18 = {
+        effect = {
+            vassal_contract_set_obligation_level = {
+                type = title_revocation_rights
+                level = 1
+            }
+            vassal_contract_set_obligation_level = {
+                type = religious_rights
+                level = 1
+            }
+        }
+	}
 
     5383.9.22 = { # Hwaldar seizes the angle, slaughtering remaining Dunedain
         death = { death_reason = death_execution killer = linecenndoch1 }
