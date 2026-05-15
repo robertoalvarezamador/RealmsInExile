@@ -217,6 +217,7 @@ arnor.7002 = { #Fight or Flight?
 
 	immediate = {
 		character:linebroccach = { save_scope_as = hwaldar }
+		character:linearamir27 = { save_scope_as = duinfinn }
 	}
 	
 	option = { #Stand and fight
@@ -230,11 +231,11 @@ arnor.7002 = { #Fight or Flight?
 			men_at_arms = {
 				type = dunedain_soldiers
 				stacks = 3
-				}
+			}
 			men_at_arms = {
 				type = dunedain_archers
 				stacks = 2
-				}
+			}
 			location = root.location
 		}
 		ai_chance = { #Canonically, Mellondir gets destroyed
@@ -252,7 +253,16 @@ arnor.7002 = { #Fight or Flight?
 		trigger_event = {
 			id = arnor.7003 #Decide if you want to go to Arthedain or Cardolan
 			days = 1
-		}	
+		}
+		hidden_effect = {
+			scope:duinfinn = {
+				trigger_event = {
+					id = arnor.8001 #Mellondir's flight has severe repercussions for the Aramirach
+					days = 1
+				}
+			}
+		}
+		
 	}
 	#option = { #Surrender to Hwaldar
 	#	add_prestige = -250
@@ -727,32 +737,74 @@ arnor.7007 = { #Hidden event, Hwaldar takes titles in the Angle
 			}	
 		}
 		resolve_title_and_vassal_change = scope:fifth_change
-		
+
 		create_title_and_vassal_change = {
-			type = swear_fealty
-			save_scope_as = liege_change
+			type = usurped
+			save_scope_as = sixth_change
 			add_claim_on_loss = yes
 		}
-		scope:duinfinn = {
-			change_liege = {
-				liege = scope:hwaldar
-				change = scope:liege_change
-			}
+		title:c_trowlair = {
+			change_title_holder = {
+				holder = scope:hwaldar
+				change = scope:sixth_change
+				take_baronies = yes
+			}	
 		}
-		resolve_title_and_vassal_change = scope:liege_change
-		
+		resolve_title_and_vassal_change = scope:sixth_change
+
 		create_title_and_vassal_change = {
-			type = swear_fealty
-			save_scope_as = second_liege_change
+			type = usurped
+			save_scope_as = seventh_change
 			add_claim_on_loss = yes
 		}
-		scope:rhagangr = {
-			change_liege = {
-				liege = scope:hwaldar
-				change = scope:second_liege_change
-			}
+		title:c_trowgastal = {
+			change_title_holder = {
+				holder = scope:hwaldar
+				change = scope:seventh_change
+				take_baronies = yes
+			}	
 		}
-		resolve_title_and_vassal_change = scope:second_liege_change
+		resolve_title_and_vassal_change = scope:seventh_change
+
+		create_title_and_vassal_change = {
+			type = usurped
+			save_scope_as = eighth_change
+			add_claim_on_loss = yes
+		}
+		title:c_drum_theas = {
+			change_title_holder = {
+				holder = scope:hwaldar
+				change = scope:eighth_change
+				take_baronies = yes
+			}	
+		}
+		resolve_title_and_vassal_change = scope:eighth_change
+		
+		# create_title_and_vassal_change = {
+		# 	type = swear_fealty
+		# 	save_scope_as = liege_change
+		# 	add_claim_on_loss = yes
+		# }
+		# scope:duinfinn = {
+		# 	change_liege = {
+		# 		liege = scope:hwaldar
+		# 		change = scope:liege_change
+		# 	}
+		# }
+		# resolve_title_and_vassal_change = scope:liege_change
+		
+		# create_title_and_vassal_change = {
+		# 	type = swear_fealty
+		# 	save_scope_as = second_liege_change
+		# 	add_claim_on_loss = yes
+		# }
+		# scope:rhagangr = {
+		# 	change_liege = {
+		# 		liege = scope:hwaldar
+		# 		change = scope:second_liege_change
+		# 	}
+		# }
+		# resolve_title_and_vassal_change = scope:second_liege_change
 
 	}
 }
@@ -990,6 +1042,151 @@ arnor.9100 = { # Colonization of Tharbad
 	option = { #We did it!
 		name = arnor.9100.a
 		add_prestige = minor_prestige_gain
+	}
+}
+
+arnor.8001 = { #Mellondir III has abandoned us, flee to Arthedain with what is left of our kin
+    content_source = realms_dlc
+	type = character_event
+	title = arnor.8001.t
+	desc = arnor.8001.desc
+	theme = travel
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+	immediate = {
+		character:linebroccach = { save_scope_as = hwaldar }
+		character:linemelosse33 = { save_scope_as = mellondir }
+		character:linearamir27 = { save_scope_as = duinfinn }
+		character:linearamir28 = { save_scope_as = gaidiar }
+		character:linearamir29 = { save_scope_as = ethniu }
+		character:linearamir30 = { save_scope_as = emergaid }
+		character:linearamir33 = { save_scope_as = culainn }
+		character:linehunen29brotherbastard = { save_scope_as = midhir }
+		character:linedaurich28 = { save_scope_as = rhagangr }
+		character:linedaurich29 = { save_scope_as = aoife }
+		character:linedaurich30 = { save_scope_as = medb }
+		character:linedaurich31 = { save_scope_as = brogan }
+		character:linedaurich33 = { save_scope_as = liadain }
+		character:linedaurich33b = { save_scope_as = etain }
+		
+		hidden_effect = { #give free caravan master
+			create_character = {
+				template = travel_leader_court_position_template
+				employer = root
+				save_scope_as = caravan_master
+			}
+			if = {
+				limit = { NOT = { employs_court_position = travel_leader_court_position } }
+				appoint_court_position = {
+					recipient = scope:caravan_master
+					court_position = travel_leader_court_position
+				}
+			}
+		}
+	}
+	option = { #Go to Arthedain
+		name = arnor.8001.a
+		custom_tooltip = event_arnor_08001_a
+		set_variable = cannot_cancel_travel
+		start_travel_plan = { #Travel to Fornost
+			destination = title:c_fornost.title_province
+			on_arrival_event = arnor.8002
+			return_trip = no
+			players_use_planner = no
+			on_arrival_destinations = none
+		}
+		scope:duinfinn = { #Making sure Duinfinn's son and friend end up at his new court
+			add_courtier = scope:culainn
+			add_courtier = scope:midhir
+		}
+
+		scope:gaidiar = { death = { death_reason = death_execution killer = scope:hwaldar } }
+		scope:ethniu = { death = { death_reason = death_execution killer = scope:hwaldar } }
+		scope:emergaid = { death = { death_reason = death_execution killer = scope:hwaldar } }
+		scope:rhagangr = { death = { death_reason = death_execution killer = scope:hwaldar } }
+		scope:aoife = { death = { death_reason = death_execution killer = scope:hwaldar } }
+		scope:medb = { death = { death_reason = death_execution killer = scope:hwaldar } }
+		scope:brogan = { death = { death_reason = death_execution killer = scope:hwaldar } }
+		scope:liadain = { death = { death_reason = death_execution killer = scope:hwaldar } }
+		scope:etain = { death = { death_reason = death_execution killer = scope:hwaldar } }
+	}
+}
+
+arnor.8002 = { #Arrive in Fornost, get granted land
+	content_source = realms_dlc
+	type = character_event
+	title = arnor.8002.t
+	desc = arnor.8002.desc
+	theme = realm
+	trigger = { # Keep the event from (somehow) firing twice
+		NOT = {	has_character_flag = had_event_fornost_arrival }
+		NOT = { has_title = title:c_killarbrag }
+	}
+	override_background = {
+		reference = throne_room
+    }
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:argeleb
+		animation = personality_compassionate
+	}
+	
+	immediate = {
+		character:lineisildur18 = { save_scope_as = argeleb }
+		character:linebroccach = { save_scope_as = hwaldar }
+		character:linerhudaur3 = { save_scope_as = elenthorn }
+	}
+	option = { #get a border province, become vassal
+		name = arnor.8002.a
+		custom_tooltip = event_arnor_08002_a
+		add_character_flag = had_event_fornost_arrival
+		scope:argeleb = { # TEMP, adapt for Aramirach
+			trigger_event = arnor.1201 #Argeleb considers your request
+		}
+		add_pressed_claim = title:k_rhudaur
+		ai_chance = {
+			base = 100
+		}
+	}
+	
+	option = { #We shall roam these lands until we can return
+		name = arnor.8002.b
+		#add_prestige = minor_prestige_gain
+		trigger = { has_dlc_feature = roads_to_power }
+		save_scope_as = adventurer
+		#custom_tooltip = become_landless_adventurer_decision_title_created_tt
+		hidden_effect_new_object = {
+			create_character = {
+				template = laamp_inheritor_template
+				culture = scope:hwaldar.capital_county.culture
+				faith = scope:hwaldar.capital_county.faith
+				dynasty = generate
+				location = root.capital_province
+				after_creation = {
+					save_scope_as = laamp_inheritor
+					add_character_flag = new_laamp_inheritor
+				}
+			}
+		}
+		create_landless_adventurer_title_tooltip_effect = yes
+		show_as_tooltip = {
+			add_prestige = medium_prestige_gain
+			add_character_modifier = {
+				modifier = ep3_voluntary_laamp_character_modifier
+				years = 5
+			}
+		}
+		trigger_event = ep3_laamps.0030 #Landless intro event
+		trigger_event = { id = arnor.7023 days = 1 } #Titles in the Angle go to Hwaldar
+		trigger_event = { id = arnor.7012 days = 1 } #Move the camp to Fornost
+		trigger_event = { id = arnor.7024 days = 2 } #Get some MAA
+		
+		add_pressed_claim = title:k_rhudaur
 	}
 }
 
