@@ -13331,6 +13331,41 @@ lineoftalyazzaj6 = { # Rise of Angmar Ruler
 
 # House of Atsûtho - Counts of Fult
 
+lineofatsutho2 = {
+    name = Safa_a_r
+
+    dynasty = dynasty_uyinrul
+    religion = faith_tulwang
+    culture = tuladen
+
+    5282.4.12 = {
+        birth = yes
+    }
+
+    5301.7.14 = {
+        add_spouse = lineofatsutho3
+    }
+
+    5355.1.19 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+lineofatsutho3 = {
+    name = Dye_e_na
+    female = yes
+
+    religion = faith_tulwang
+    culture = tuladen
+
+    5287.6.6 = {
+        birth = yes
+    }
+
+    5369.2.14 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
 lineofatsutho4 = { # Rise of Angmar Ruler
     name = Atusta_a_
 
@@ -13341,6 +13376,9 @@ lineofatsutho4 = { # Rise of Angmar Ruler
     trait = deceitful
     trait = gregarious
     trait = impatient
+	
+	father = lineofatsutho2
+	mother = lineofatsutho3
 
     trait = education_martial_1
 
@@ -13502,12 +13540,50 @@ lineofinsormeyin6 = {
 
 # House of Uyinrûl - Counts of Nisur
 
+lineofuyinrul5 = {
+    name = Lasi_i_m
+
+    dynasty = dynasty_uyinrul
+    religion = faith_tulwang
+    culture = tuladen
+
+    5279.4.12 = {
+        birth = yes
+    }
+
+    5300.7.14 = {
+        add_spouse = lineofuyinrul6
+    }
+
+    5357.1.19 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+lineofuyinrul6 = {
+    name = Su_u_nka_a_na
+    female = yes
+
+    religion = faith_tulwang
+    culture = tuloriyan
+
+    5289.6.6 = {
+        birth = yes
+    }
+
+    5365.2.14 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
 lineofuyinrul7 = { # Rise of Angmar Ruler
     name = Uyimmor
 
     dynasty = dynasty_uyinrul
     religion = faith_tulwang
     culture = tuladen
+	
+	father = lineofuyinrul5
+	mother = lineofuyinrul6
 
     trait = ambitious
     trait = sadistic
@@ -13526,6 +13602,10 @@ lineofuyinrul7 = { # Rise of Angmar Ruler
     5320.6.11 = {
         birth = yes
     }
+	
+	5340.7.4 = {
+		add_spouse = lineofuyinrul8
+	}
 
     5380.1.1 = {
         effect = {
@@ -13539,6 +13619,68 @@ lineofuyinrul7 = { # Rise of Angmar Ruler
     }
 
     5401.2.20 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofuyinrul8 = { 
+    name = A_A_miya
+	female = yes
+
+    religion = faith_tulwang
+    culture = tuladen
+
+    trait = impatient
+    trait = just
+    trait = generous
+
+    trait = education_stewardship_2
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 8
+    intrigue = 3
+    learning = 6
+    prowess = 2
+
+    5322.2.12 = {
+        birth = yes
+    }
+    5393.8.12 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofphazwantir9 = { 
+    name = Fa_a_risi
+	female = yes
+
+    dynasty = dynasty_uyinrul
+    religion = faith_tulwang
+    culture = tuladen
+	
+	father = lineofuyinrul7
+	mother = lineofuyinrul8
+	
+    trait = ambitious
+    trait = eccentric
+    trait = gregarious
+	trait = intellect_good_1
+
+    trait = education_stewardship_3
+
+    diplomacy = 5
+    martial = 4
+    stewardship = 7
+    intrigue = 5
+    learning = 5
+    prowess = 4
+
+    5352.5.15 = {
+        birth = yes
+    }
+
+    5430.3.13 = {
         death = { death_reason = death_natural_causes }
     }
 }
