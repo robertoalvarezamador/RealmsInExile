@@ -6531,10 +6531,26 @@ d_harithilien = { # South Ithilien
 
 c_alagdor = { #Alagdor
 	#Alagdor house
-	# Morvegil 
-	5382.1.1 = {
+	5000.1.1 = {
 		change_development_level = 21
-	}	
+	}
+	5300.1.1 = {
+		holder = lineofneposKS1 #Aradan
+		liege = e_gondor
+		government = administrative_government
+		effect = {
+			administrative_government_dlc_check = { REPLACEMENT = feudal_government }
+			set_administrative_themes_type = { LEVEL = 0 } # Balanced
+		}
+	}
+	5366.10.14 = {
+		holder = lineofneposKS3 # Baran
+	}
+	5419.7.20 = { 
+		holder = lineofneposKS5 # Golonnil
+	}
+	
+	# Morvegil 
 	6500.4.12 = {
 		holder = lineofmorvegil100 # Glordor
 		liege = d_harithilien
@@ -6589,9 +6605,25 @@ c_alagdor = { #Alagdor
 
 c_glorel = { #Glorel
 	#Glorel House
-	5382.1.1 = {
+	5000.1.1 = {
 		change_development_level = 12
-	}	
+	}
+	5300.1.1 = {
+		holder = lineofneposKS1 #Aradan
+		liege = e_gondor
+		government = administrative_government
+		effect = {
+			administrative_government_dlc_check = { REPLACEMENT = feudal_government }
+			set_administrative_themes_type = { LEVEL = 0 } # Balanced
+		}
+	}
+	5366.10.14 = {
+		holder = lineofneposKS3 # Baran
+	}
+	5419.7.20 = { 
+		holder = lineofneposKS5 # Golonnil
+	}
+		
 	6763.1.1={
 		holder = lineastandur1 # Astandur
 		liege = d_harithilien
