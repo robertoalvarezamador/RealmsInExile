@@ -1885,7 +1885,7 @@ convince_evil_neighbor_interaction = {
 	force_notification = yes
 
 	ai_will_do = {
-		base = 5
+		base = 2
 		#MINOR MODIFIERS
 		ai_military_threat_modifier_with_cbs = {
 			SENDER = scope:actor
@@ -1895,7 +1895,7 @@ convince_evil_neighbor_interaction = {
 		#Zealous
 		modifier = {
 			scope:actor = { has_trait = zealous }
-			add = 100
+			add = 50
 		}
 		# Rivalry modifier
 		modifier = {
@@ -1962,7 +1962,7 @@ convince_evil_neighbor_interaction = {
 			add = {
 				value = scope:actor.highest_held_title_tier
 				subtract = scope:recipient.highest_held_title_tier 
-				multiply = 50
+				multiply = 20
 				multiply = -1
 			}
 		}
@@ -2023,21 +2023,21 @@ convince_evil_neighbor_interaction = {
 		# HIGH LEGITIMACY
 			modifier = {
 				desc = "HIGH_LEGITIMACY_REASON"
-				add = 25
+				add = 20
 				scope:recipient = {
 					has_legitimacy_flag = increased_tributarization_acceptance
 				}
 			}
 			modifier = {
 				desc = "HIGH_LEGITIMACY_REASON"
-				add = 50
+				add = 40
 				scope:recipient = {
 					has_legitimacy_flag = very_increased_tributarization_acceptance
 				}
 			}
 			modifier = {
 				desc = "HIGH_LEGITIMACY_REASON"
-				add = 75
+				add = 60
 				scope:recipient = {
 					has_legitimacy_flag = extra_increased_tributarization_acceptance
 				}
