@@ -124895,6 +124895,33 @@ lineofganaseeyim1 = {
         }
     }
 
+	5381.1.1 = {
+        effect = {
+			if = {
+                limit = {
+                    character:lineofganaseeyim1 = { is_alive = yes }
+                }
+                create_alliance = {
+                   target = character:lineofpelopiri10
+                	allied_through_owner = character:lineofganaseeyim1
+                	allied_through_target = character:lineofganaseeyim3
+                }
+				create_alliance = {
+                   target = character:lineofzaandaetheim5
+                	allied_through_owner = character:lineofganaseeyim1
+                	allied_through_target = character:lineofzaandaetheim5sister
+                }
+				create_alliance = {
+                   target = character:lineofmyrohaymim5
+                	allied_through_owner = character:lineofganaseeyim1
+                	allied_through_target = character:lineofmyrohaymim15
+                }
+            }
+        }
+    }
+
+	
+
 	5350.5.4 = { # Marries the sister of the First Elder, becomes endorsed by the Sanctum of the Maimaki
         add_spouse = lineofmajaraveovim15sister
     }
@@ -124964,7 +124991,9 @@ lineofganaseeyim3 = {
 
     trait = education_martial_2
 
-    5352.11.11 = {
+	trait = intellect_good_1
+
+    5354.11.11 = {
         birth = yes
     }
 
@@ -125104,22 +125133,21 @@ lineofganaseeyim5 = {
 
     sexuality = asexual
 
-    trait = brave
+    trait = chaste
     trait = gregarious
     trait = eccentric
 
-    diplomacy = 
-    martial = 4
-    stewardship = 5
+    diplomacy = 5
+    martial = 3
+    stewardship = 6
     intrigue = 3
-    learning = 8
-    prowess = 6
+    learning = 5
+    prowess = 8
 
     trait = education_stewardship_3
 
 	trait = drunkard
 	trait = lifestyle_herbalist
-	trait = celibate
 
     5319.6.13 = {
         birth = yes
@@ -128771,7 +128799,7 @@ lineofzaandaetheim5 = {
     learning = 5
     prowess = 8
 
-    trait = education_martial_1
+    trait = education_martial_3
 
     5350.7.25 = {
         birth = yes
@@ -133981,7 +134009,7 @@ lineofmajaraveovim15sister = { # Sister of the First Elder, marries King Enaama 
 
     trait = education_stewardship_3
 
-    5315.8.21 = {
+    5319.8.21 = {
         birth = yes
     }
 
