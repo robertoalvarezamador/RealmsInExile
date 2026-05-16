@@ -5,13 +5,14 @@
 set_administrative_themes_type = { # Fired in title scope in history
     if = {
         limit = {
+            tier = tier_duchy
             exists = holder
             holder.top_liege != holder
-            holder = {
+            holder ?= {
                 government_allows = administrative
             }
         }
-        holder = {
+        holder ?= {
             vassal_contract_set_obligation_level = {
                 type = administrative_themes
                 level = $LEVEL$
