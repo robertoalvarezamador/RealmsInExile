@@ -7201,6 +7201,53 @@ lineofroquendil21twin = {
     }
 }
 
+lineofroquendil21sister = { # Youngest of Roquendil II three daughters, Marries to Umbar in attempts to sway a Pro-Castamiri house, Acts neutral during Kinstrife eventhough She is Pro-Eldacar. Flees from Umbar to Calenardhon with her Children after the Exile of Castamirs sons.
+    name = Telumiel # TEMP, Alrain will come up with a unique name
+	female = yes
+
+	father = lineofroquendil16
+    mother = lineoftarmacilin34
+
+    dynasty_house = house_roquendilin
+    religion = faith_edain
+    culture = caledhrim
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_7
+
+    trait = patient
+    trait = deceitful
+    trait = gregarious
+
+    trait = beauty_good_1
+	trait = intellect_good_2
+
+    diplomacy = 8
+    martial = 4
+    stewardship = 6
+    intrigue = 10
+    learning = 8
+    prowess = 8
+
+    trait = education_intrigue_4
+
+    5362.2.14 = {
+        birth = yes
+		effect = {
+			learn_language = language_quenya
+		}
+        effect = {
+			set_relation_friend = { reason = friend_playing_children target = character:lineofroquendil21 }
+            set_relation_friend = { reason = friend_playing_children target = character:lineofroquendil21twin }
+		}
+    }
+
+    5582.4.12 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
 lineofroquendil22 = {
     name = M_irion
     dna = mirion_mahtariel_husband_dna
@@ -165291,12 +165338,15 @@ lineofhandir1 = {
     sexuality = heterosexual
 
     trait = beauty_good_2
+    trait = intellect_good_1
 
     trait = brave
     trait = compassionate
     trait = honest
 
     trait = education_martial_4
+
+    trait = twin
 
     trait = blood_of_numenor_10
     trait = born_on_numenor
@@ -165313,6 +165363,51 @@ lineofhandir1 = {
 
     3960.2.6 = {
         add_spouse = lineofanarion4
+    }
+
+    4058.1.1 = {
+		culture = gondorian
+	}
+
+    4170.5.6 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofhandir1twin = {
+    name = Rohiriel
+    female = yes
+
+    dynasty = dynasty_handirionath
+    religion = faith_edain
+    culture = dunedain
+
+    father = lineofprehandir9
+    mother = lineofprehandir10
+
+    sexuality = heterosexual
+
+    trait = beauty_good_3
+
+    trait = forgiving
+    trait = compassionate
+    trait = trusting
+
+    trait = education_diplomacy_4
+
+    trait = twin
+
+    trait = blood_of_numenor_10
+    trait = born_on_numenor
+
+    3891.4.1 = {
+		birth = yes
+	}
+
+    3901.4.1 = {
+        effect = {
+            set_relation_friend = { reason = friend_childhood_random target = character:lineofhandir1 }
+        }
     }
 
     4058.1.1 = {
@@ -191405,7 +191500,7 @@ lineofvakuankka0 = {
 }
 
 lineofvakuankka0wife = {
-    name = Lumiel
+    name = Feniel
     female = yes
 
     religion = faith_numenorean
@@ -191506,18 +191601,21 @@ lineofvakuankka2 = {
 
     trait = blood_of_numenor_10
 
-    trait = humble
-    trait = fickle
-    trait = gluttonous
+    trait = brave
+    trait = zealous
+    trait = just
+
+    trait = beauty_good_2
+    trait = intellect_good_1
 
     diplomacy = 5
-    martial = 7
-    stewardship = 5
-    intrigue = 2
-    learning = 4
-    prowess = 7
+    martial = 10
+    stewardship = 8
+    intrigue = 4
+    learning = 7
+    prowess = 10
 
-    trait = education_martial_3
+    trait = education_martial_4
 
     3950.2.27 = {
         birth = yes
@@ -191536,31 +191634,38 @@ lineofvakuankka2 = {
     }
 }
 
-lineofvakuankka3 = {
-    name = Forowen
+lineofvakuankka2sister = {
+    name = Semmeriel
     female = yes
 
+    father = lineofgirithlin29brother
+    mother = lineofvakuankka1
+
+    dynasty = dynasty_sommorionath
     religion = faith_edain
     culture = gondorian
 
     sexuality = heterosexual
 
-    trait = blood_of_numenor_9
+    trait = blood_of_numenor_10
 
-    trait = craven
-    trait = callous
-    trait = forgiving
+    trait = diligent
+    trait = stubborn
+    trait = temperate
 
-    diplomacy = 4
-    martial = 6
-    stewardship = 1
-    intrigue = 6
-    learning = 4
-    prowess = 4
+    trait = beauty_good_2
+    trait = intellect_good_1
 
-    trait = education_martial_3
+    diplomacy = 8
+    martial = 5
+    stewardship = 10
+    intrigue = 2
+    learning = 7
+    prowess = 7
 
-    3950.10.8 = {
+    trait = education_stewardship_4
+
+    3965.10.27 = {
         birth = yes
     }
 
@@ -191568,7 +191673,44 @@ lineofvakuankka3 = {
         culture = caledhrim
     }
 
-    4215.4.28 = {
+    4230.11.22 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofvakuankka3 = {
+    name = Baraloth
+    female = yes
+
+    dynasty_house = house_mamandil
+    religion = faith_edain
+    culture = gondorian
+
+    father = lineofmamandil9
+    mother = lineofmamandil10
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_10
+
+    trait = brave
+    trait = compassionate
+    trait = forgiving
+
+    diplomacy = 10
+    martial = 5
+    stewardship = 8
+    intrigue = 7
+    learning = 4
+    prowess = 9
+
+    trait = education_diplomacy_4
+
+    3950.10.8 = {
+        birth = yes
+    }
+
+    4228.4.28 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -191587,9 +191729,9 @@ lineofvakuankka4 = {
 
     trait = blood_of_numenor_9
 
-    trait = paranoid
+    trait = stubborn
     trait = humble
-    trait = sadistic
+    trait = diligent
 
     diplomacy = 3
     martial = 6
@@ -209369,6 +209511,228 @@ lineofnamondil55 = {
 
     6543.4.15 = {
         death = { death_reason = death_battle }
+    }
+}
+
+
+### Randirion, Wardens of North Anduin crossing
+lineofalrandir0 = {
+    name = Randir
+
+    religion = faith_edain
+    culture = dunedain
+
+    sexuality = heterosexual
+
+    trait = diligent
+    trait = patient
+    trait = chaste
+
+    trait = intellect_good_2
+
+    diplomacy = 7
+    martial = 5
+    stewardship = 7
+    intrigue = 5
+    learning = 10
+    prowess = 8
+
+    trait = education_learning_4
+
+    trait = blood_of_numenor_10
+
+    3800.6.1 = {
+        birth = yes
+    }
+
+    3910.1.1 = {
+        death = { death_reason = death_accident }
+    }
+}
+
+lineofalrandir1 = {
+    name = Alrandir
+
+    dynasty = dynasty_randir
+    religion = faith_edain
+    culture = dunedain
+
+    father = lineofalrandir0
+
+    sexuality = heterosexual
+
+    trait = diligent
+    trait = temperate
+    trait = gregarious
+
+    trait = intellect_good_1
+
+    diplomacy = 7
+    martial = 5
+    stewardship = 7
+    intrigue = 5
+    learning = 10
+    prowess = 8
+
+    trait = education_learning_4
+
+    trait = blood_of_numenor_10
+
+    3895.1.1 = {
+        birth = yes
+    }
+
+    3965.6.1 = {
+        add_spouse = lineofhandir1twin
+    }
+
+    4058.1.1 = {
+        culture = gondorian
+    }
+
+    4170.7.1 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofalrandir2 = {
+    name = Formegil
+
+    dynasty = dynasty_randir
+    religion = faith_edain
+    culture = dunedain
+
+    father = lineofalrandir1
+    mother = lineofhandir1twin
+
+    sexuality = heterosexual
+
+    trait = brave
+    trait = wrathful
+    trait = stubborn
+
+    trait = beauty_good_2
+    trait = intellect_good_1
+
+    diplomacy = 7
+    martial = 10
+    stewardship = 7
+    intrigue = 5
+    learning = 5
+    prowess = 10
+
+    trait = education_martial_4
+
+    trait = blood_of_numenor_10
+
+    3967.11.11 = {
+        birth = yes
+    }
+
+    4033.1.1 = {
+        add_spouse = lineofvakuankka2sister
+    }
+
+    4058.1.1 = {
+        culture = gondorian
+    }
+
+    4192.1.1 = {
+		culture = caledhrim
+	}
+
+    4238.7.1 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofalrandir3 = {
+    name = Belennil
+
+    dynasty = dynasty_randir
+    religion = faith_edain
+    culture = dunedain
+
+    father = lineofalrandir2
+    mother = lineofvakuankka2sister
+
+    sexuality = heterosexual
+
+    trait = gregarious
+    trait = compassionate
+    trait = forgiving
+
+    trait = beauty_good_2
+    trait = intellect_good_2
+
+    diplomacy = 10
+    martial = 7
+    stewardship = 7
+    intrigue = 5
+    learning = 5
+    prowess = 10
+
+    trait = education_diplomacy_4
+
+    trait = blood_of_numenor_9
+
+    4036.2.15 = {
+        birth = yes
+    }
+
+    4058.1.1 = {
+        culture = gondorian
+    }
+
+    4192.1.1 = {
+		culture = caledhrim
+	}
+
+    4299.7.1 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofalrandir4 = {
+    name = Lothien
+    female = yes
+
+    religion = faith_edain
+    culture = dunedain
+
+    sexuality = heterosexual
+
+    trait = diligent
+    trait = patient
+    trait = forgiving
+
+    trait = physique_good_1
+
+    diplomacy = 4
+    martial = 7
+    stewardship = 7
+    intrigue = 5
+    learning = 9
+    prowess = 10
+
+    trait = education_learning_3
+
+    trait = blood_of_numenor_9
+
+    4040.9.5 = {
+        birth = yes
+    }
+
+    4058.1.1 = {
+        culture = gondorian
+    }
+
+    4192.1.1 = {
+		culture = caledhrim
+	}
+
+    4296.7.1 = {
+        death = { death_reason = death_natural_causes }
     }
 }
 
@@ -299705,7 +300069,9 @@ lineofthorion18 = {
 
     trait = education_martial_3
 
-    5379.5.14 = {
+    trait = rowdy
+
+    5379.4.1 = {
         birth = yes
     }
 
