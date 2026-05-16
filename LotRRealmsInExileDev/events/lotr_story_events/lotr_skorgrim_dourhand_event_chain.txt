@@ -211,6 +211,232 @@ skorgrim_dourhand.0102 = { # Witch-King's offer to Skorgrim
 }
 
 ######################################################################################################
+### skorgrim_dourhand.0201 -> 0209 [CONVINCE THE DWARF-LORDS OF THE BLUE MOUNTAINS] - by Jagua ###
+######################################################################################################
+
+skorgrim_dourhand.0201 = { # Convince the Dwarf-lord of Ibriz-Garan
+	content_source = realms_dlc
+	type = character_event
+	title = skorgrim_dourhand.0201.t
+	desc = skorgrim_dourhand.0201.desc
+	theme = diplomacy
+	window = visit_settlement_window
+	override_background = { reference = market_dwarven }
+	right_portrait = {
+		character = root
+		animation = throne_room_conversation_1
+	}
+	left_portrait = {
+		character = scope:ibrizgaranholder
+		animation = war_defender
+	}
+	immediate = {
+		title:c_ibriz_garan.holder = { save_scope_as = ibrizgaranholder }
+	}
+	option = { # Convince 
+		name = skorgrim_dourhand.0201.a
+		duel = {
+			skill = diplomacy
+			target = scope:ibrizgaranholder
+			30 = {
+				desc = skorgrim_dourhand.0201.a.success
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 0.5
+				}
+				send_interface_toast = {
+					title = skorgrim_dourhand.0201.t
+					type = event_toast_effect_good
+					left_icon = root
+					right_icon = scope:ibrizgaranholder
+					custom_tooltip = skorgrim_dourhand.0201.a.success
+				}
+				add_character_flag = skorgrim_dourhand_support
+			}
+			10 = {
+				desc = skorgrim_dourhand.0201.a.failure
+				scope:ibrizgaranholder = {
+					add_opinion = {
+						modifier = insulted_opinion
+						target = root
+						opinion = -30
+					}
+				}
+				send_interface_toast = {
+					title = skorgrim_dourhand.0201.t
+					type = event_toast_effect_bad
+					left_icon = root
+					right_icon = scope:ibrizgaranholder
+					custom_tooltip = skorgrim_dourhand.0201.a.failure
+				}
+			}
+		}
+	}
+	option = { # Bribe 
+		name = skorgrim_dourhand.0201.b
+		pay_short_term_gold = {	
+			target = scope:ibrizgaranholder
+			gold = major_gold_value
+		}
+		add_character_flag = skorgrim_dourhand_ibriz_garan_support
+	}
+	option = { # Force 
+		name = skorgrim_dourhand.0201.c
+		trigger = { has_strong_hook = scope:ibrizgaranholder }
+		use_hook = scope:ibrizgaranholder
+		add_character_flag = skorgrim_dourhand_ibriz_garan_support
+	}
+}
+
+skorgrim_dourhand.0202 = { # Convince the Dwarf-lord of Kairshadig
+	content_source = realms_dlc
+	type = character_event
+	title = skorgrim_dourhand.0202.t
+	desc = skorgrim_dourhand.0202.desc
+	theme = diplomacy
+	window = visit_settlement_window
+	override_background = { reference = market_dwarven }
+	right_portrait = {
+		character = root
+		animation = throne_room_conversation_1
+	}
+	left_portrait = {
+		character = scope:kairshadigholder
+		animation = personality_callous
+	}
+	immediate = {
+		title:c_kairshadig.holder = { save_scope_as = kairshadigholder }
+	}
+	option = { # Convince 
+		name = skorgrim_dourhand.0202.a
+		duel = {
+			skill = diplomacy
+			target = scope:kairshadigholder
+			30 = {
+				desc = skorgrim_dourhand.0202.a.success
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 0.5
+				}
+				send_interface_toast = {
+					title = skorgrim_dourhand.0202.t
+					type = event_toast_effect_good
+					left_icon = root
+					right_icon = scope:kairshadigholder
+					custom_tooltip = skorgrim_dourhand.0202.a.success
+				}
+				add_character_flag = skorgrim_dourhand_support
+			}
+			10 = {
+				desc = skorgrim_dourhand.0202.a.failure
+				scope:kairshadigholder = {
+					add_opinion = {
+						modifier = insulted_opinion
+						target = root
+						opinion = -30
+					}
+				}
+				send_interface_toast = {
+					title = skorgrim_dourhand.0202.t
+					type = event_toast_effect_bad
+					left_icon = root
+					right_icon = scope:kairshadigholder
+					custom_tooltip = skorgrim_dourhand.0202.a.failure
+				}
+			}
+		}
+	}
+	option = { # Bribe 
+		name = skorgrim_dourhand.0202.b
+		pay_short_term_gold = {	
+			target = scope:kairshadigholder
+			gold = major_gold_value
+		}
+		add_character_flag = skorgrim_dourhand_kairshadig_support
+	}
+	option = { # Force 
+		name = skorgrim_dourhand.0202.c
+		trigger = { has_strong_hook = scope:kairshadigholder }
+		use_hook = scope:kairshadigholder
+		add_character_flag = skorgrim_dourhand_kairshadig_support
+	}
+}
+
+skorgrim_dourhand.0203 = { # Convince the Dwarf-lord of Fahamgathol
+	content_source = realms_dlc
+	type = character_event
+	title = skorgrim_dourhand.0203.t
+	desc = skorgrim_dourhand.0203.desc
+	theme = diplomacy
+	window = visit_settlement_window
+	override_background = { reference = market_dwarven }
+	right_portrait = {
+		character = root
+		animation = throne_room_conversation_1
+	}
+	left_portrait = {
+		character = scope:fahamgatholholder
+		animation = personality_cynical
+	}
+	immediate = {
+		title:c_fahamgathol.holder = { save_scope_as = fahamgatholholder }
+	}
+	option = { # Convince 
+		name = skorgrim_dourhand.0203.a
+		duel = {
+			skill = diplomacy
+			target = scope:fahamgatholholder
+			30 = {
+				desc = skorgrim_dourhand.0203.a.success
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 0.5
+				}
+				send_interface_toast = {
+					title = skorgrim_dourhand.0203.t
+					type = event_toast_effect_good
+					left_icon = root
+					right_icon = scope:fahamgatholholder
+					custom_tooltip = skorgrim_dourhand.0203.a.success
+				}
+				add_character_flag = skorgrim_dourhand_support
+			}
+			10 = {
+				desc = skorgrim_dourhand.0203.a.failure
+				scope:fahamgatholholder = {
+					add_opinion = {
+						modifier = insulted_opinion
+						target = root
+						opinion = -30
+					}
+				}
+				send_interface_toast = {
+					title = skorgrim_dourhand.0203.t
+					type = event_toast_effect_bad
+					left_icon = root
+					right_icon = scope:fahamgatholholder
+					custom_tooltip = skorgrim_dourhand.0203.a.failure
+				}
+			}
+		}
+	}
+	option = { # Bribe 
+		name = skorgrim_dourhand.0203.b
+		pay_short_term_gold = {	
+			target = scope:fahamgatholholder
+			gold = major_gold_value
+		}
+		add_character_flag = skorgrim_dourhand_fahamgathol_support
+	}
+	option = { # Force 
+		name = skorgrim_dourhand.0203.c
+		trigger = { has_strong_hook = scope:fahamgatholholder }
+		use_hook = scope:fahamgatholholder
+		add_character_flag = skorgrim_dourhand_fahamgathol_support
+	}
+}
+
+######################################################################################################
 ### skorgrim_dourhand.0103 -> 0106 [LOYALTY TO DWÁLIN - NON HISTORICAL PATH] - by J.Torada & Jagua ###
 ######################################################################################################
 
