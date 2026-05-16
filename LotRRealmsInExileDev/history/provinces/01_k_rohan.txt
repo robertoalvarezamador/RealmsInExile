@@ -1018,11 +1018,6 @@
 		holding = castle_holding
 	}
 }			
-106 = {		# Randgar (b_randgar)	
-	culture = rohirrim
-	faith = faith_rohirric			
-	holding = none		
-}			
 107 = {		# Talfburg (b_talfburg)
 	culture = rohirrim
 	faith = faith_rohirric	
@@ -1033,13 +1028,8 @@
 	faith = faith_rohirric				
 	holding = none		
 }			
-109 = {		# Ambal (b_ambal)
-	culture = rohirrim
-	faith = faith_rohirric				
-	holding = none		
-}
 
-## Eastweall (c_theeasternwall)
+## Tirith Anduin (c_tirith_anduin)
 			
 101 = {		#Floodwend (b_floodwend)	
 	culture = wastelands
@@ -1094,26 +1084,6 @@
 		holding = castle_holding
 	}
 }			
-102 = {		# Eastwall (b_eastwall)
-	culture = gondorian
-	religion = faith_edain
-	holding = none
-	6543.7.15 = {	
-		culture = rohirrim
-		religion = faith_rohirric
-		holding = city_holding	
-	}
-	6821.6.1 = { 
-		culture = wastelands
-		religion = faith_wastelands_pagan
-		holding = none
-	}
-	7000.8.14 = {
-		culture = leofring
-		religion = faith_withered_court
-		holding = none
-	}		
-}			
 103 = {		# Elthengels (b_elthengels)
 	culture = rohirrim
 	faith = faith_rohirric	
@@ -1125,8 +1095,50 @@
 	holding = none		
 }
 
+## Eastweall (c_theeasternwall) ##
+
+102 = {		# Eastwall (b_eastwall)
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	4000.1.1 = {
+		culture = gondorian
+		religion = faith_edain
+		holding = castle_holding
+	}
+	4192.1.1 = {
+		culture = caledhrim
+	}
+	6543.7.15 = {	
+		culture = rohirrim
+		religion = faith_rohirric
+		holding = castle_holding	
+	}
+	6821.6.1 = { 
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+	7000.8.14 = {
+		culture = leofring
+		religion = faith_withered_court
+		holding = castle_holding
+	}		
+}			
+109 = {		# Ambal (b_ambal)
+	culture = rohirrim
+	faith = faith_rohirric				
+	holding = none		
+}
+106 = {		# Randgar (b_randgar)	
+	culture = rohirrim
+	faith = faith_rohirric			
+	holding = none		
+}			
+
+
 ### Duchy of the Wold (d_thewold) ###
-# Neahwold (c_neahwold) ##
+## Neahwold (c_neahwold) ##
 
 96 = {		# Garsfeld (b_garsfeld)		
 	culture = wastelands
@@ -1170,7 +1182,7 @@
 	holding = none		
 }
 			
-## Sutwold (c_sutwold)
+## Sutwold (c_sutwold) ##
 			
 88 = {		# Wyrmdelf (b_wyrmdelf)
 	culture = wastelands
@@ -1247,6 +1259,18 @@
 	faith = faith_rohirric
 	holding = none		
 }
+100 = { 	# Eorl's Hallow	(b_eorlshallow)
+	holding = none	
+	6543.7.15 = {	
+		holding = church_holding
+		special_building_slot = wonder_eorls_hallow_01	
+		special_building = wonder_eorls_hallow_01	
+	}		
+}
+4344 = {	#Ecgwold (b_ecgwold)
+	holding = none
+}
+
 
 ## Norwold (c_norwold) ##	
 		
@@ -1349,32 +1373,99 @@
 	culture = gondorian
 	religion = faith_edain
 	holding = none
-	6543.7.15 = {			
-		culture = leofring		
+}	
+
+## South Undeep 
+4338 = { 		#South Undeep (b_south_undeep)
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	4000.1.1 = {
+		culture = gondorian
+		religion = faith_edain
+		holding = castle_holding
+	}
+	4192.1.1 = {
+		culture = caledhrim
+	}
+	6191.5.14 = {
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+	6543.7.15 = {
+		culture = leofring
 		religion = faith_fey_court
-	}		
+		holding = castle_holding
+	}
 	6822.12.4 = {
 		culture = leofring
 		religion = faith_midde_court
+		holding = tribal_holding
+		buildings =  {
+			tribe_02
+			palisades_02
+			horse_pastures_02
+		}
 	}
+	7082.4.12 = {
+		culture = rohirrim
+		religion = faith_rohirric
+		holding = castle_holding
+	}	
+}
+
+98 = { 		#North Undeep (b_northundeep)
+	holding = none
 }			
-99 = { 		#North Undeep (b_northundeep)
-	culture = rohirrim		
-	religion = faith_rohirric				
-	holding = none		
-}			
-100 = { 	# Eorl's Hallow	(b_eorlshallow)
-	culture = rohirrim		
-	religion = faith_rohirric
-	holding = none		
-	culture = gondorian
-	religion = faith_edain
-	holding = none	
-	6543.7.15 = {
-		culture = leofring		
-		religion = faith_rohirric		
-		holding = church_holding
-		special_building_slot = wonder_eorls_hallow_01	
-		special_building = wonder_eorls_hallow_01	
-	}		
-}			
+
+### Duchy of Emyn Muil (d_emyn_muil) ###
+## Amon Hen (c_amon_hen) ##
+
+4348 = {	# Amon Hen (b_amon_hen)
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	5332.1.1 = { # Anduin fortifed by Romendacil
+		culture = gondorian
+		faith = faith_edain
+		holding = castle_holding
+	}
+	6191.5.14 = { # Garisions abandoned durring Watchful Peace
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+
+4342 = {	# Argonath (b_argonath)
+	holding = none
+	5332.1.1 = { # Anduin fortifed by Romendacil
+		holding = castle_holding
+	}
+	6191.5.14 = { # Garisions abandoned durring Watchful Peace
+		holding = none
+	}
+}
+
+## Amon Lhaw (c_amon_lhaw) ##
+
+4299 = {	# Amon Lhaw (b_amon_lhaw)
+	culture = wastelands
+	religion = faith_wastelands_pagan
+	holding = wastelands_holding
+	5332.1.1 = { # Anduin fortifed by Romendacil
+		culture = gondorian
+		faith = faith_edain
+		holding = castle_holding
+	}
+	6191.5.14 = { # Garisions abandoned durring Watchful Peace
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+}
+
+4295 = {	# Parth Vuil (b_amon_lhaw_2)
+	holding = none
+}
