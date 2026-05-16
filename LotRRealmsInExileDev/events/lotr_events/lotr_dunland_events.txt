@@ -393,3 +393,284 @@ dunland.1005 = {
 		ai_chance = { base = 1 }
 	}
 }
+
+### Dunlending Soothsaying ###
+
+dunland.1801 = { # The Omens Speak Ill
+	content_source = realms_dlc
+	type = character_event
+	title = dunland.1801.t
+	desc = dunland.1801.desc
+	theme = learning_theology_focus
+	override_background = { reference = ettenmoors }
+	override_effect_2d = {
+		reference = fog
+	}
+	
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+	right_portrait = {
+		character = scope:new_crone
+		animation = holding_staff
+	}
+	
+	immediate = { # Let's generate a nice crone 
+		create_character = { 
+			location = root.location
+			culture = root.culture
+			faith = root.faith
+			gender_female_chance = 100
+			age = 87
+			save_scope_as = new_crone
+			after_creation = {
+				add_trait = lifestyle_mystic
+				add_trait = hunchbacked
+			}
+		}
+	}
+	option = { # Yeah *whatever* old woman. I don't believe you.
+		name = dunland.1801.a 
+		stress_impact = {
+			cynical = medium_stress_impact_loss
+			zealous = medium_stress_impact_gain
+			shy = minor_stress_impact_gain
+			wrathful = minor_stress_impact_loss
+			paranoid = medium_stress_impact_gain
+  		}
+		add_piety = -10 
+		add_dread = minor_dread_gain
+	}
+	
+	option = { # I've got a bad feeling about this.
+		name = dunland.1801.b
+		stress_impact = {
+			cynical = medium_stress_impact_gain
+			zealous = medium_stress_impact_loss
+			compassionate = minor_stress_impact_loss
+			wrathful = minor_stress_impact_gain
+			paranoid = medium_stress_impact_loss
+  		}
+		add_piety = 10 
+		add_prestige = minor_prestige_gain
+	}
+	
+	option = { # Tell me to read the clouds myself
+		name = dunland.1801.c
+		random_list = {
+			25 = { 
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = dunland.1801.c.success
+					right_icon = root
+					add_learning_lifestyle_xp = 250 
+				}
+			}
+			25 = { 
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = dunland.1801.c.success
+					right_icon = root
+					add_learning_skill = 1
+				}
+			}
+			25 = { 
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = dunland.1801.c.success
+					right_icon = root
+					add_learning_lifestyle_perk_points = 1
+				}
+			}
+			25 = { 
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = dunland.1801.c.failure
+					right_icon = root
+					add_prestige = minor_prestige_loss
+				}
+			}
+		}
+	}
+	after = {
+		scope:new_crone = { silent_disappearance_effect = yes } # Poof
+	}
+}
+
+dunland.1802 = { # The Hidden Barrow
+	content_source = realms_dlc
+	type = character_event
+	title = dunland.1802.t
+	desc = dunland.1802.desc
+	theme = learning_theology_focus
+	override_background = { reference = wilderness_mountains }
+	override_effect_2d = {
+		reference = smoke
+	}
+	
+	left_portrait = {
+		character = root
+		animation = personality_callous
+	}
+	right_portrait = {
+		character = scope:new_crone
+		animation = holding_staff
+	}
+	
+	immediate = { # Let's generate a nice crone 
+		create_character = { 
+			location = root.location
+			culture = root.culture
+			faith = root.faith
+			gender_female_chance = 100
+			age = 86
+			save_scope_as = new_crone
+			after_creation = {
+				add_trait = lifestyle_mystic
+				add_trait = hunchbacked
+			}
+		}
+	}
+	option = { # Take the barrow's boon
+		name = dunland.1802.a 
+		add_gold = medium_gold_value
+		add_prestige = minor_prestige_gain
+		stress_impact = {
+			base = minor_stress_impact_gain
+			zealous = medium_stress_impact_gain
+			greedy = minor_stress_impact_loss
+		}
+	}
+	
+	option = { # Leave an offering
+		name = dunland.1802.b
+		stress_impact = {
+			greedy = minor_stress_impact_gain
+			zealous = medium_stress_impact_loss
+  		}
+		add_piety = medium_piety_gain 
+		add_prestige = minor_prestige_gain
+	}
+	
+	option = { # Study the tomb
+		name = dunland.1802.c
+		trigger = { NOT = { has_trait = shrewd } } 
+		random_list = {
+			95 = {}
+			5 = { add_trait = shrewd }
+		}
+	}
+	after = {
+		scope:new_crone = { silent_disappearance_effect = yes } # Poof
+	}
+}
+
+dunland.1803 = { # Voices in the Dark
+	content_source = realms_dlc
+	type = character_event
+	title = dunland.1802.t
+	desc = dunland.1802.desc
+	theme = learning_theology_focus
+	override_background = { reference = ep3_campfire }
+	override_effect_2d = {
+		reference = flies
+	}
+	
+	left_portrait = {
+		character = root
+		animation = paranioa
+	}
+	right_portrait = {
+		character = scope:new_crone
+		animation = holding_staff
+	}
+	
+	immediate = { # Let's generate a nice crone 
+		create_character = { 
+			location = root.location
+			culture = root.culture
+			faith = root.faith
+			gender_female_chance = 100
+			age = 89
+			save_scope_as = new_crone
+			after_creation = {
+				add_trait = lifestyle_mystic
+				add_trait = hunchbacked
+			}
+		}
+	}
+	option = { # Best get out of here
+		name = dunland.1803.a 
+		add_prestige = minor_prestige_loss
+		add_piety = minor_piety_loss
+		stress_impact = {
+			base = minor_stress_impact_loss
+			zealous = medium_stress_impact_gain
+			cynical = medium_stress_impact_loss
+			craven = major_stress_impact_loss
+			brave = medium_stress_impact_gain
+		}
+	}
+	
+	option = { # Stand to face them
+		name = dunland.1802.b
+		stress_impact = {
+			craven = minor_stress_impact_gain
+			zealous = medium_stress_impact_loss
+			brave = medium_stress_impact_loss
+  		}
+		add_piety = medium_piety_gain 
+		add_prestige = medium_prestige_gain
+	}
+	
+	option = { # This must be an elaborate trick.
+		name = dunland.1801.c
+		trigger = { NOT = { has_trait = lunatic_1 } }
+		random_list = {
+			20 = { 
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = dunland.1803.c.success
+					right_icon = root
+					add_intrigue_lifestyle_xp = 250 
+				}
+			}
+			20 = { 
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = dunland.1803.c.success
+					right_icon = root
+					add_intrigue_skill = 1
+				}
+			}
+			20 = { 
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = dunland.1803.c.success
+					right_icon = root
+					add_intrigue_lifestyle_perk_points = 1
+				}
+			}
+			20 = { 
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = dunland.1801.c.failure
+					right_icon = root
+					add_trait = lunatic_1
+				}
+			}
+			20 = { 
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = dunland.1801.c.failure
+					right_icon = root
+					add_prestige = medium_prestige_loss
+				}
+			}
+		}
+	}
+	after = {
+		scope:new_crone = { silent_disappearance_effect = yes } # Poof
+	}
+}
