@@ -1532,6 +1532,37 @@ wonder_south_undeep_02 = {
 	flag = travel_point_of_interest_martial_minor
 }
 
+# The Argonath
+wonder_argonath = {
+	type_icon = "icon_wonder_argonath.dds"
+	flag = fully_upgraded
+	construction_time = extremely_slow_construction_time
+	cost_gold = 2500
+	can_construct = {
+		building_requirement_castle_city_church = { LEVEL = 02 }
+		scope:holder ?= {
+			culture = { has_cultural_pillar = heritage_dunedain }
+		}
+	}
+
+	character_modifier = {
+		monthly_dynasty_prestige = 0.1
+		knight_limit = 2
+		monthly_prestige = 0.2
+		stress_loss_mult = 0.1
+		same_culture_opinion = 10
+	}
+	county_modifier = {
+		monthly_county_control_growth_factor = 0.3
+	}	
+	
+	ai_value = {
+		base = 100
+	}
+	type = special
+	flag = travel_point_of_interest_diplomatic
+}
+
 ### ENEDHWAITH ###
 
 # Hall of Wulfborg #
@@ -1546,7 +1577,8 @@ wonder_wulfborg_01 = {
 	cost_prestige = normal_building_tier_4_cost
 	cost_gold = normal_building_tier_4_cost
 	can_construct = {
-		building_requirement_castle_city_church = { LEVEL = 02 }
+		building_requirement_castle_city_church = { LE
+		VEL = 02 }
 		culture = {
 			has_innovation = innovation_battlements
 		}
