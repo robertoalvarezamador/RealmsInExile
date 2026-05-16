@@ -125005,7 +125005,7 @@ lineofganaseeyim4 = {
     }
 
     5375.8.13 = {
-        add_spouse = lineofganaseeyim5
+        add_spouse = lineofzaandaetheim5sister
 		effect = {
 			add_trait_xp = {
 				trait = lifestyle_blademaster
@@ -125079,6 +125079,10 @@ lineofganaseeyim4a = {
         }
     }
 
+	5381.8.13 = {
+        add_spouse = lineofmyrohaymim15
+    }
+
     5387.7.17 = {
 		make_trait_inactive = no_eyepatch
         death = { death_reason = death_battle }
@@ -125086,32 +125090,39 @@ lineofganaseeyim4a = {
 }
 
 lineofganaseeyim5 = {
-    name = Mbaakaga
-    female = yes
+    name = Akaleema
 
+    dynasty = dynasty_ganaseeyim
     religion = faith_gan
     culture = ganim
 
-    sexuality = heterosexual
+	father = lineofganaseeyim0
+	mother = lineofganaseeyim0wife
 
-    trait = calm
-    trait = generous
-    trait = chaste
+    sexuality = asexual
 
-    diplomacy = 2
+    trait = brave
+    trait = gregarious
+    trait = eccentric
+
+    diplomacy = 
     martial = 4
-    stewardship = 10
-    intrigue = 6
-    learning = 3
-    prowess = 5
+    stewardship = 5
+    intrigue = 3
+    learning = 8
+    prowess = 6
 
-    trait = education_stewardship_2
+    trait = education_stewardship_3
 
-    5353.12.1 = {
+	trait = drunkard
+	trait = lifestyle_herbalist
+	trait = celibate
+
+    5319.6.13 = {
         birth = yes
     }
 
-    5420.10.15 = {
+    5399.5.19 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -128554,11 +128565,11 @@ lineofmyrohaymim15 = {
 
     trait = education_intrigue_3
 
-    5364.1.3 = {
+    5360.1.3 = {
         birth = yes
     }
 
-    5449.9.22 = {
+    5442.9.22 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -128768,6 +128779,41 @@ lineofzaandaetheim5 = {
     }
 
     5416.3.9 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzaandaetheim5sister = {
+    name = Mbaakaga
+    female = yes
+
+	dynasty = dynasty_zaandaetheim
+    religion = faith_gan
+    culture = ganim
+
+	father = lineofzaandaetheim3
+	father = lineofzaandaetheim4
+
+    sexuality = heterosexual
+
+    trait = calm
+    trait = generous
+    trait = chaste
+
+    diplomacy = 2
+    martial = 4
+    stewardship = 10
+    intrigue = 6
+    learning = 3
+    prowess = 5
+
+    trait = education_stewardship_2
+
+    5353.12.1 = {
+        birth = yes
+    }
+
+    5420.10.15 = {
         death = { death_reason = death_natural_causes }
     }
 }
