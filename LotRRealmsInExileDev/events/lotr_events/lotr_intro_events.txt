@@ -2400,6 +2400,147 @@ lotr_intro_events.5509 = { # Introduction to Khorahil - Rise of Angmar
 		name = lotr_intro_events.5509.a
 	}
 }
+
+
+### Istari in Rise of Angmar ###
+
+lotr_intro_events.5600 = { #Intro to the Blue Wizards
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.5600.t
+	desc = lotr_intro_events.5600.desc
+	theme = landless_adventurer
+	window = visit_settlement_window
+	# override_background = {
+	# 	reference = throne_room_evil
+	# }
+	left_portrait = {
+		character = scope:pallando
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:alatar
+		animation = survey_staff
+	}
+	immediate = {
+		save_scope_as = pallando
+		character:lineofalatar = {
+			save_scope_as = alatar
+		}
+		title:e_khy.holder.capital_province = {
+			save_scope_as = khy_capital
+		}
+	}
+	option = { # Leave for the Steppe
+		name = lotr_intro_events.5600.a
+		custom_tooltip = lotr_intro_events.5600.a.tt
+		domicile ?= { change_provisions = medium_provisions_gain }
+		domicile = { 		
+			add_domicile_building = supply_tent_01		
+		}
+		add_piety = minor_piety_gain		
+        # start_travel_plan = { #Travel to Chey Sart
+        #     destination = title:c_arpel.title_province
+        #     on_arrival_event = istari.0110
+        #     return_trip = no
+        #     players_use_planner = no
+		# 	travel_with_domicile = yes
+        #     on_arrival_destinations = all
+        # }			
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 100
+			}
+
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 60
+			}
+
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 33
+			}
+		}
+	}
+	option = { # Head to Sirayn
+		name = lotr_intro_events.5600.b
+		custom_tooltip = lotr_intro_events.5600.b.tt
+		domicile ?= { change_provisions = medium_provisions_gain }
+		domicile = {
+			add_domicile_building = baggage_train_01		
+		}
+		add_prestige = minor_prestige_gain	
+        start_travel_plan = { #Travel to Tul Harar
+            destination = title:c_tul_harar.title_province
+            # on_arrival_event = istari.0150
+            return_trip = no
+            players_use_planner = no
+			travel_with_domicile = yes
+            on_arrival_destinations = all
+        }			
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 20
+			}
+
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 33
+			}
+		}
+	}
+	option = { # Stay in Khy
+		name = lotr_intro_events.5600.c
+		custom_tooltip = lotr_intro_events.5600.c.tt
+        start_travel_plan = { #Travel to the Emperor
+            destination = scope:khy_capital
+            # on_arrival_event = istari.0180
+            return_trip = no
+            players_use_planner = no
+			travel_with_domicile = yes
+            on_arrival_destinations = all
+        }			
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 20
+			}
+
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 33
+			}
+		}
+	}
+
+	after = {
+		trigger_event = istari.0100 # Choose which Wizard to play as
+	}
+}
+
+### Istari in War of the Ring ###
+
+# lotr_intro_events.5610 # Intro to the Blue Wizards
+
 ##########################
 ###	   				   ###
 ### Human Intro Events ###
