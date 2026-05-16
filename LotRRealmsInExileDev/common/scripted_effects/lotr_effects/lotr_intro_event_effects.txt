@@ -738,6 +738,20 @@ fire_intro_events_1349 = {
 		lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = story_content }
 	}
 
+	## ISTARI ##
+	character:lineofpallando = {
+		if = {
+			limit = {
+				is_alive = yes
+			}
+			trigger_event = {
+				id = lotr_intro_events.5600
+				days = 1 
+			}
+			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
+		}
+	}
+
 	## ELVES ##
 	character:lineofamdir3 = { # Amroth of Lorien
 		if = {

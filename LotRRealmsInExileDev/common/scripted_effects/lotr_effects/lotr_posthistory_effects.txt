@@ -2379,6 +2379,46 @@ lotr_laamp_setup_effect = {
 		}
 	}
 
+	## Gandalf - 1000TA
+	character:lineofgandalf ?= {
+		if = {
+			limit = {
+				is_alive = yes
+				game_start_date >= 5033.1.1
+				has_dlc_feature = roads_to_power
+			}
+			add_realm_law_skip_effects = camp_purpose_scholars
+			domicile ?= { change_provisions = minor_provisions_gain }
+		}
+	}
+
+	## Radagast - 1000TA
+	character:lineofradagast ?= {
+		if = {
+			limit = {
+				is_alive = yes
+				game_start_date >= 5033.1.1
+				game_start_date <= 5433.1.1
+				has_dlc_feature = roads_to_power
+			}
+			add_realm_law_skip_effects = camp_purpose_scholars
+			domicile ?= { change_provisions = minor_provisions_gain }
+		}
+	}
+
+	## Blue Wizards - 1000TA
+	character:lineofpallando ?= {
+		if = {
+			limit = {
+				is_alive = yes
+				game_start_date >= 5033.1.1
+				has_dlc_feature = roads_to_power
+			}
+			add_realm_law_skip_effects = camp_purpose_scholars
+			domicile ?= { change_provisions = minor_provisions_gain }
+		}
+	}
+
 	# Eradan - WotR
 	character:linecalinyar8 ?= {
 		if = {

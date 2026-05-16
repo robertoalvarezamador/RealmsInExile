@@ -390,3 +390,87 @@ istari.0003 = {
 		}
 	}
 }
+
+### Blue Wizards Events ###
+# .0100-.0109 - Utility events
+# .0110-0.149 - ROA Steppe Path
+# .0150-0.179 - ROA Sirayn Path
+# .0180-0.199 - ROA Khy Path
+
+istari.0100 = { # Choose who to play as
+	content_source = realms_dlc
+	type = character_event
+	title = istari.0100.t
+	desc = istari.0100.desc
+	theme = travel
+	left_portrait = {
+		character = character:lineofpallando
+		animation = personality_rational
+	}
+	right_portrait = {
+		character = character:lineofalatar
+		animation = personality_zealous
+	}
+
+	trigger = {
+		character:lineofalatar = {
+			is_alive = yes
+		}
+		character:lineofpallando = {
+			is_alive = yes
+		}
+	}
+
+	immediate = {
+		title:d_laamp_blues.holder = {
+			save_scope_as = current_leader
+		}
+		if = {
+			limit = {
+				scope:current_leader = character:lineofpallando
+			}
+			character:lineofalatar = {
+				save_scope_as = other_wizard
+			}
+		}
+		else = {
+			character:lineofpallando = {
+				save_scope_as = other_wizard
+			}
+		}
+	}
+
+	option = { # I'll stay with Pallando
+		name = istari.0100.a
+		scope:current_leader = {
+			set_designated_heir = scope:other_wizard
+		}
+		ai_chance = { 
+			base = 100
+		}
+	}
+
+	option = { # Swap to Alatar
+		name = istari.0100.b
+		scope:current_leader = {
+			set_designated_heir = scope:other_wizard
+			depose = yes
+			add_prestige = minor_prestige_gain
+		}
+		ai_chance = { 
+			base = 0
+		}
+	}
+
+	after = {
+		scope:current_leader = {
+			set_employer = scope:other_wizard
+		}
+	}
+}
+
+# istari.0110 = { } # Travels in the Steppe
+
+# istari.0150 = { } # Arrival at the Docks of Tul Harar
+
+# istari.0180 = { } # Petition the Emperor of Khy

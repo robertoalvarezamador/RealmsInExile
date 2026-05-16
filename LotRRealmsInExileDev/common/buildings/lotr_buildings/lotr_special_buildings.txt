@@ -1532,6 +1532,142 @@ wonder_south_undeep_02 = {
 	flag = travel_point_of_interest_martial_minor
 }
 
+# The Argonath
+wonder_argonath = {
+	type_icon = "icon_wonder_argonath.dds"
+	flag = fully_upgraded
+	construction_time = extremely_slow_construction_time
+	cost_gold = 2500
+	can_construct = {
+		building_requirement_castle_city_church = { LEVEL = 02 }
+		scope:holder ?= {
+			culture = { has_cultural_pillar = heritage_dunedain }
+		}
+	}
+
+	character_modifier = {
+		monthly_dynasty_prestige = 0.1
+		knight_limit = 2
+		monthly_prestige = 0.2
+		stress_loss_mult = 0.1
+		same_culture_opinion = 10
+	}
+	county_modifier = {
+		monthly_county_control_growth_factor = 0.3
+	}	
+	
+	ai_value = {
+		base = 100
+	}
+	type = special
+	flag = travel_point_of_interest_diplomatic
+}
+
+
+# Amon Hen, Hill of Sight
+wonder_amon_hen = {
+	type_icon = "icon_structure_kassiopi_castle.dds"
+	flag = fully_upgraded
+	construction_time = extremely_slow_construction_time
+	cost_gold = 2500
+	can_construct = {
+		building_requirement_castle_city_church = { LEVEL = 02 }
+		scope:holder ?= {
+			culture = { has_cultural_pillar = heritage_dunedain }
+		}
+	}
+	
+	is_enabled = {
+		custom_tooltip = {
+			text = dunedain_or_has_ring_tt
+			scope:holder = {
+				OR = {
+					culture = {
+						has_cultural_pillar = heritage_dunedain
+					}
+					any_character_artifact = {
+						has_variable = ring_of_power
+						is_equipped = yes
+					}
+				}
+			}
+		}
+	}
+
+	max_garrison = 250
+
+	province_modifier = {
+		fort_level = 6
+	}
+	character_modifier = {
+		intrigue_per_piety_level = 1
+	}
+	
+	fallback = {
+		province_modifier = {
+			fort_level = 6
+		}
+	}
+	
+	ai_value = {
+		base = 100
+	}
+	type = special
+	flag = travel_point_of_interest_intrigue
+}
+
+# Amon Lhaw, Hill of Hearing
+wonder_amon_lhaw = {
+	type_icon = "icon_structure_kassiopi_castle.dds"
+	flag = fully_upgraded
+	construction_time = extremely_slow_construction_time
+	cost_gold = 2500
+	can_construct = {
+		building_requirement_castle_city_church = { LEVEL = 02 }
+		scope:holder ?= {
+			culture = { has_cultural_pillar = heritage_dunedain }
+		}
+	}
+	
+	is_enabled = {
+		custom_tooltip = {
+			text = dunedain_or_has_ring_tt
+			scope:holder = {
+				OR = {
+					culture = {
+						has_cultural_pillar = heritage_dunedain
+					}
+					any_character_artifact = {
+						has_variable = ring_of_power
+						is_equipped = yes
+					}
+				}
+			}
+		}
+	}
+
+	max_garrison = 250
+
+	province_modifier = {
+		fort_level = 6
+	}
+	character_modifier = {
+		learning_per_piety_level = 1
+	}
+	
+	fallback = {
+		province_modifier = {
+			fort_level = 6
+		}
+	}
+	
+	ai_value = {
+		base = 100
+	}
+	type = special
+	flag = travel_point_of_interest_learning
+}
+
 ### ENEDHWAITH ###
 
 # Hall of Wulfborg #
@@ -1546,7 +1682,8 @@ wonder_wulfborg_01 = {
 	cost_prestige = normal_building_tier_4_cost
 	cost_gold = normal_building_tier_4_cost
 	can_construct = {
-		building_requirement_castle_city_church = { LEVEL = 02 }
+		building_requirement_castle_city_church = { LE
+		VEL = 02 }
 		culture = {
 			has_innovation = innovation_battlements
 		}
