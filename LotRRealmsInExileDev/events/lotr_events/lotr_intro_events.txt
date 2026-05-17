@@ -5735,6 +5735,223 @@ lotr_intro_events.7703 = { # Introduction to Governor Glormagil of Enedhwaith ~ 
 	}
 }
 
+lotr_intro_events.7704 = { # Introduction to Wulfgar of Dunlandfells ~ War of the Ring Start Date
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.7704.t
+	desc = lotr_intro_events.7704.desc
+	theme = realm
+	override_background = { reference = throne_room_tribal }
+	immediate = {
+		character:lineoffreca1 = { save_scope_as = freca }
+		character:lineoffreca3 = { save_scope_as = wulf }
+		character:lineoffreca15 = { save_scope_as = wulfgar }
+		character:lineofeorl6 = { save_scope_as = freawine }
+		character:lineofeorl11 = { save_scope_as = helm }
+		character:lineofeorl28 = { save_scope_as = theoden }
+	}
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:theoden
+		animation = personality_honorable
+	}
+	lower_left_portrait = {
+		character = scope:freca
+	}
+	lower_center_portrait = {
+		character = scope:helm
+	}
+	lower_right_portrait = {
+		character = scope:wulf
+	}
+	option = {
+		name = lotr_intro_events.7704.a 
+	}
+}
+
+lotr_intro_events.7705 = { # Introduction to Thrydan II Wolfsbane of Dathabha ~ War of the Ring Start Date
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.7705.t
+	desc = lotr_intro_events.7705.desc
+	theme = martial
+	override_background = { reference = throne_room_tribal }
+	immediate = {
+		character:lineofdathabha4 = { save_scope_as = thrydan }
+		character:lineofsaruman = { save_scope_as = saruman }
+		character:lineofeorl28 = { save_scope_as = theoden }
+	}
+	left_portrait = {
+		character = root
+		animation = personality_vengeful
+	}
+	right_portrait = {
+		character = scope:saruman
+		animation = personality_honorable
+	}
+	lower_left_portrait = {
+		character = scope:freca
+	}
+	lower_center_portrait = {
+		character = scope:helm
+	}
+	lower_right_portrait = {
+		character = scope:wulf
+	}
+	option = {
+		name = lotr_intro_events.7705.a 
+	}
+}
+
+lotr_intro_events.7706 = { # Introduction to Wulfdene II of Emyn Adorn ~ War of the Ring Start Date
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.7706.t
+	desc = lotr_intro_events.7706.desc
+	theme = realm
+	override_background = { reference = throne_room_tribal }
+	immediate = {
+		character:lineoffreca1 = { save_scope_as = freca }
+		character:lineoffreca3 = { save_scope_as = wulf }
+		character:lineoffreca13 = { save_scope_as = brynjar_II }
+		character:lineofwulfdening1 = { save_scope_as = wulfdene_I }
+		character:lineofwulfdening5 = { save_scope_as = wulfdene_II }
+		character:lineoffreca15 = { save_scope_as = wulfgar }
+		character:lineofeorl6 = { save_scope_as = freawine }
+		character:lineofeorl11 = { save_scope_as = helm }
+		character:lineofeorl28 = { save_scope_as = theoden }
+	}
+	left_portrait = {
+		character = root
+		animation = personality_callous
+	}
+	right_portrait = {
+		character = scope:wulfgar
+		animation = personality_bold
+	}
+	lower_left_portrait = {
+		character = scope:wulfdene_I
+	}
+	lower_center_portrait = {
+		character = scope:freca
+	}
+	lower_right_portrait = {
+		character = scope:brynjar_II
+	}
+	option = {
+		name = lotr_intro_events.7706.a 
+	}
+}
+
+lotr_intro_events.7707 = { # Introduction to Isenmund of West Marches ~ War of the Ring Start Date
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.7707.t
+	desc = lotr_intro_events.7707.desc
+	theme = realm
+	override_background = { reference = throne_room_tribal }
+	immediate = {
+		character:linecerdicing4 = { save_scope_as = isenmund }
+		character:linecerdicing1 = { save_scope_as = cerdic_I }
+		character:lineordlac22 = { save_scope_as = cuthraed }
+		character:lineoffreca3 = { save_scope_as = wulf }
+		title:k_rohan.holder = { save_scope_as = theoden }
+	}
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+	right_portrait = {
+		character = scope:theoden
+		animation = personality_bold
+	}
+	lower_left_portrait = {
+		character = scope:cerdic_I
+	}
+	lower_center_portrait = {
+		character = scope:wulf
+	}
+	lower_right_portrait = {
+		character = scope:cuthraed
+	}
+	option = {
+		name = lotr_intro_events.7707.a
+		custom_tooltip = lotr_intro_events.7707.a.tt
+		trigger_event = {
+			id = rohan.0104
+			days = 14
+		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 50
+			}
+
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 50
+			}
+		}
+	}
+	option = {
+		add_character_flag = {
+ 			flag = delay_player_faith_conversion_notification_event
+ 			weeks = 1
+ 		}
+ 		set_character_faith_with_conversion = faith:faith_dunlending_turthalis
+		name = lotr_intro_events.7707.b
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 50
+			}
+
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 50
+			}
+		}
+	}
+	option = {
+		name = lotr_intro_events.7707.c
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 100
+			}
+
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 0
+			}
+
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 0
+			}
+		}
+	}
+}
+
 ####################
 ### Long Winter ###
 ###################

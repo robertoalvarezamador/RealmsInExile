@@ -1957,9 +1957,9 @@ fire_intro_events_3000 = {
 		}
 	}
 
-	#########################################
-	### Arnor and Enedwaith Introductions ###
-	#########################################
+	##########################################
+	### Arnor and Enedhwaith Introductions ###
+	##########################################
 
 	#Aragorn's Introduction Event
 	character:lineisildur42 = {
@@ -2048,6 +2048,53 @@ fire_intro_events_3000 = {
 				days = 1
 			}
 			# lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event } #Already bookmarked character
+		}
+	}
+
+	# Dunland Introduction Events
+
+	character:lineoffreca15 = { # Wulfgar of Dunlandfells
+		if = {
+			limit = { is_alive = yes }
+			trigger_event = {
+				id = lotr_intro_events.7704
+				days = 1
+			}
+			set_relation_grudge = character:lineofeorl28
+			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
+		}
+	}
+
+	character:lineofdathabha4 = { # Thrydan II Wolfsbane of Dathabha
+		if = {
+			limit = { is_alive = yes }
+			trigger_event = {
+				id = lotr_intro_events.7705
+				days = 1
+			}
+			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
+		}
+	}
+
+	character:lineofwulfdening5 = { # Wulfdene II of Emyn Adorn
+		if = {
+			limit = { is_alive = yes }
+			trigger_event = {
+				id = lotr_intro_events.7706
+				days = 1
+			}
+			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
+		}
+	}
+
+	character:linecerdicing4 = { # Isenmund of West Marches
+		if = {
+			limit = { is_alive = yes }
+			trigger_event = {
+				id = lotr_intro_events.7707
+				days = 1
+			}
+			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
 		}
 	}
 
