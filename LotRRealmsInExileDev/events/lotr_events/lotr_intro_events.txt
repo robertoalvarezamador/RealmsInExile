@@ -5622,8 +5622,46 @@ lotr_intro_events.7604 = { # Introduction to General Mase, The Generalisimo
 	}
 }
 
+lotr_intro_events.7605 = { # Introduction to the Eye of the Majari, King of Gân
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.7605.t
+	desc = lotr_intro_events.7605.desc
+	theme = diplomacy_majesty_focus
+	immediate = {
+		character:lineofganaseeyim0 = { save_scope_as = aaraaram }
+		character:lineofganaseeyim1 = { save_scope_as = enaama }
+		character:lineofganaseeyim4 = { save_scope_as = elyaar }
+		character:lineofmajaraveovim15 = { save_scope_as = loshaydaar }
+		character:nazgul4 = { save_scope_as = jiindur }
+		character:nazgul5 = { save_scope_as = khorahil }
+		character:lineofpelopiri10 = { save_scope_as = dunojonur }
+	}	
+	left_portrait = {
+		character = scope:dunojonur
+		animation = war_attacker
+	}
+	right_portrait = {
+		character = scope:enaama
+		animation = personality_bold
+	}
 
+	lower_left_portrait = {
+		character = scope:jiindur
+	}
 
+	lower_center_portrait = {
+		character = scope:elyaar
+	}
+
+	lower_right_portrait = {
+		character = scope:khorahil
+	}
+
+	option = {
+		name = lotr_intro_events.7605.a
+	}
+}
 
 ########################
 # Dunland & Enedhwaith #

@@ -664,6 +664,7 @@ fire_intro_events_1349 = {
 			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
 		}
 	}
+
 	## SIRAYN ##
 	character:nazgul5 = { #Khorahil
 		trigger_event = {
@@ -679,6 +680,7 @@ fire_intro_events_1349 = {
 		}
 		lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
 	}	
+
 	## YELLOW MOUNTAINS ##
 	character:lineofulkhash6 = {
 		if = {
@@ -693,8 +695,24 @@ fire_intro_events_1349 = {
 			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
 		}
 	}
+
+	## SHAYN ##
+
+	character:lineofganaseeyim1 = {
+		if = {
+			limit = {
+				is_alive = yes
+				is_landed = yes
+			}
+			trigger_event = {
+				id = lotr_intro_events.7605
+				days = 1
+			}
+			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
+		}
+	}
 	
-	## Anarike ##
+	## ANARIKE ##
 	character:lineofbalakhorin1 = { # Introduction to King Zimrikhâr of Anarikê
 		if = {
 			limit = {
@@ -766,7 +784,7 @@ fire_intro_events_1349 = {
 		}
 	}
 
-	## Dwarves ##
+	## DWARVES ##
 	character:lineofdourhand17 = { #Skorgrím Dourhand
 		trigger_event = {
 			id = lotr_intro_events.2011
