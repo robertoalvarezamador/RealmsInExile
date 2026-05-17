@@ -3436,6 +3436,96 @@ decision_cleanse_dwarven_capital = {
 	}
 }
 
+decision_reclaim_khazaddum = {
+	title = decision_reclaim_khazaddum
+	desc = decision_reclaim_khazaddum_desc
+	confirm_text = decision_reclaim_khazaddum_confirm
+	selection_tooltip = decision_reclaim_khazaddum_tooltip
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_dwarves_02.dds"
+	}
+
+	# AI
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 24
+		kingdom = 24
+		empire = 24
+		hegemony = 0
+	}
+	ai_potential = {
+		always = yes
+	}
+	ai_will_do = {
+		base = 100
+	}
+
+	# IS SHOWN
+	decision_group_type = realms_in_exile_major
+
+	is_shown = {
+		is_dwarf = yes
+		culture = { has_cultural_pillar = heritage_longbeard }
+		game_start_date >= 6014.4.22
+		NOT = {
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:decision_reclaim_khazaddum
+			}
+		}
+	}
+
+	# IS VALID
+	is_valid = {
+		prestige_level >= 4
+		custom_tooltip = {
+			text = balrog_dead_requirement
+			NOT = { exists = struggle:balrog_struggle }
+		}
+		completely_controls = title:d_zirakzigil
+		completely_controls = title:d_azanulbizar
+		completely_controls = title:d_barazinbar
+		completely_controls = title:d_bundushathur
+		completely_controls = title:d_fuhmdusha
+	}
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_available_adult = yes
+		is_at_war = no
+		NOR = {
+			has_trait = beardless_plague
+			has_trait = beardless
+		}
+	}
+
+	# EFFECT
+	effect = {
+		add_to_global_variable_list = {
+			name = unavailable_unique_decisions
+			target = flag:decision_reclaim_khazaddum
+		}
+		dynasty = { add_dynasty_prestige = 1000 }
+		if = {
+			limit = {
+				root != title:k_durins_folk.holder
+			}
+			trigger_event = dwarven.7001
+		}
+		if = {
+			limit = {
+				root = title:k_durins_folk.holder
+			}
+			trigger_event = dwarven.7003
+		}
+		custom_tooltip = {
+			text = decision_reclaim_khazaddum.tt_3
+		}
+
+	}
+}
+
 ###########################
 # Zôrzîr Kreyir Decisions #
 ###########################
