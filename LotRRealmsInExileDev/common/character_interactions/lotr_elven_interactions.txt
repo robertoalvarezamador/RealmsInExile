@@ -1364,10 +1364,7 @@ demand_good_faith_conversion = {
 			trigger_event = religious_interaction.2002
 		}
 		scope:recipient.capital_county = { 
-			generate_new_good_faith = {
-				CHAR_SCOPE = flag:no
-				TITLE_SCOPE = flag:yes
-			}
+			generate_new_good_faith = yes
 		}
 		scope:new_faith ?= { save_scope_as = conversion_faith }
 		hidden_effect = {

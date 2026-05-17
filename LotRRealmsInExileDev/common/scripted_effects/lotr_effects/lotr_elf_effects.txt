@@ -248,10 +248,7 @@ convert_elven_holdings_effect = { #naugrim04
 
 vanquish_darkness_generate_new_holder_culture_and_faith = { #In Title Scope
 	title_capital_county = { # Effects fire in county scope
-		generate_new_good_faith = {
-			CHAR_SCOPE = flag:no
-			TITLE_SCOPE = flag:yes
-		}
+		generate_new_good_faith = yes
 		generate_new_good_culture = yes
 	}
 	scope:new_faith = {
@@ -264,7 +261,7 @@ vanquish_darkness_generate_new_holder_culture_and_faith = { #In Title Scope
 
 generate_new_good_faith = { # Fires from county scope, generates scope:new_faith
 	if = {
-		limit = { $CHAR_SCOPE$ = flag:yes }
+		limit = { exists = culture }
 		if = { #Leofrings convert to Fey Court
 			limit = {
 				OR = {
@@ -667,165 +664,6 @@ generate_new_good_faith = { # Fires from county scope, generates scope:new_faith
 			faith:faith_edain = { save_scope_as = new_faith }
 		}
 	}
-
-	if = {
-		limit = { $TITLE_SCOPE$ = flag:yes }
-		#Fallback for any heritages missed and for Orcs and Goblins (only works for county scope)
-		#Underground first for surface races don't get it.
-		if = { # Misty, Iron and White Mountains
-			limit = { 
-				OR = {
-					empire = title:e_misty_mountains 
-					empire = title:e_iron_mountains
-					empire = title:e_white_mountains
-				}
-			}
-			faith:faith_khazad = { save_scope_as = new_faith }
-		}
-		else_if = { # Nogrod/Belegost
-		# Assigned the Blue Mountains by kingdom
-			limit = { 
-				OR = {
-					kingdom = title:k_belegost
-					kingdom = title:k_nogrod 
-				}
-			}
-			faith:faith_broadbeams = { save_scope_as = new_faith }
-		}
-		else_if = { # Buzra-dum
-			limit = {
-				kingdom = title:k_buzra_dum
-			}
-			faith:faith_firebeards = { save_scope_as = new_faith }
-		}
-		else_if = { # Yellow, Western Yellow
-			limit = { 
-				OR = {
-					empire = title:e_yellow_mountains
-					empire = title:e_western_yellow_mountains
-				}
-			}
-			faith:faith_blacklocks = { save_scope_as = new_faith }
-		}
-		else_if = { #Nurunkhizdin
-			limit = {
-				kingdom = title:k_nurunkizdin
-			}
-			faith:faith_ironfists = { save_scope_as = new_faith	}
-		}
-		else_if = { # Gondor
-			limit = {
-				OR = {
-					empire = title:e_gondor_steward
-					empire = title:e_gondor
-					empire = title:e_castamir
-				}
-			}
-			faith:faith_edain = { save_scope_as = new_faith }
-		}
-		else_if = { #Arnor or Orrostar or Lindon
-			limit = { 
-				OR = {
-					empire = title:e_arnor
-					empire = title:e_orrostar
-					empire = title:e_lindon
-				}
-			}
-			faith:faith_edain = { save_scope_as = new_faith }
-		}
-		else_if = { #Calenardhon
-			limit = { empire = title:e_calenardhon } # Adjust when Rise of Angmar added
-			faith:faith_rohirric = { save_scope_as = new_faith }
-		}
-		else_if = { # Enedhwaith
-			limit = { empire = title:e_enedhwaith }
-			faith:faith_dunlending_turthalis = { save_scope_as = new_faith }
-		}
-		else_if = { # Lothlorien/Greenwood
-			limit = {
-				OR = {
-					empire = title:e_laurelindorenan
-					empire = title:e_greenwood
-				}
-			}
-			faith:faith_woodmen = { save_scope_as = new_faith }
-		}
-		else_if = { # Anduin Vale
-			limit = { empire = title:e_anduin_vale }
-			faith:faith_woodmen = { save_scope_as = new_faith }
-		}
-		else_if = { # Rhovanion
-			limit = { empire = title:e_rhovanion }
-			faith:faith_northmen = { save_scope_as = new_faith }
-		}
-		else_if = { # Rhun
-			limit = { empire = title:e_rhun }
-			faith:faith_rhun_araw_triumvirate = { save_scope_as = new_faith }
-		}
-		else_if = { # Mordor
-			limit = { empire = title:e_mordor }
-			faith:faith_nurn_good = { save_scope_as = new_faith }
-		}
-		else_if = { # Khand
-			limit = { empire = title:e_khand }
-			faith:faith_rhun_araw_triumvirate = { save_scope_as = new_faith }
-		}
-		else_if = { # Haradwaith
-			limit = { empire = title:e_haradwaith }
-			faith:faith_chelkar = { save_scope_as = new_faith }
-		}
-		else_if = { # Dune Sea
-			limit = { empire = title:e_dune_sea }
-			faith:faith_iunast = { save_scope_as = new_faith }
-		}
-		else_if = { # Umbar
-			limit = { empire = title:e_umbar }
-			faith:faith_edain = { save_scope_as = new_faith }
-		}
-		else_if = { # Bellakar
-			limit = { empire = title:e_bellakar }
-			faith:faith_infinite_wisdom = { save_scope_as = new_faith }
-		}
-		else_if = { # Bozisha-Miraz
-			limit = { empire = title:e_bozisha_miraz }
-			faith:faith_iunast = { save_scope_as = new_faith }
-		}
-		else_if = { # Thani-Hazad
-			limit = { empire = title:e_thani_hazad }
-			faith:faith_gimileth = { save_scope_as = new_faith }
-		}
-		else_if = { # Mag Tumag
-			limit = { empire = title:e_mag_tumag }
-			faith:faith_good_pel = { save_scope_as = new_faith } #No Magrin good faiths
-		}
-		else_if = { # Usakan
-			limit = { empire = title:e_usakan }
-			faith:faith_sederi = { save_scope_as = new_faith }
-		}
-		else_if = { # Forodwaith
-			limit = { empire = title:e_forodwaith }
-			faith:faith_westward_waves = { save_scope_as = new_faith }
-		}		
-		else_if = { # Sirayn
-			limit = {empire = title:e_sirayn}
-			faith:faith_markur = { save_scope_as = new_faith }
-		}
-		else_if = { # Harshandatt
-			limit = {empire = title:e_harshandatt}
-			faith:faith_saath = { save_scope_as = new_faith }
-		}
-		else_if = { # Khy
-			limit = {empire = title:e_khy}
-			faith:faith_arienism = { save_scope_as = new_faith }
-		}
-		else_if = { # Shayn
-			limit = {empire = title:e_shayn}
-			faith:faith_markur = { save_scope_as = new_faith } # Replace when Mumakan added
-		}
-		else = { #Fallback of the Fallback
-			faith:faith_edain = { save_scope_as = new_faith }
-		}
-	}
 }
 
 generate_new_good_culture = { # Fires from county scope, generates scope:new_culture
@@ -1002,10 +840,7 @@ generate_new_good_culture = { # Fires from county scope, generates scope:new_cul
 }
 
 vanquish_darkness_convert_specific_county = { # Fires from county scope. Converts any non-holder cultured counties to their relevant faith
-	generate_new_good_faith = {
-		CHAR_SCOPE = flag:no
-		TITLE_SCOPE = flag:yes
-	}
+	generate_new_good_faith = yes
 	set_county_faith = scope:new_faith
 }
 
@@ -1722,10 +1557,7 @@ lotr_define_new_character_faith_effect = {
 			$TARGET$ = { is_elf = no }
 		}
 		$TARGET$ = {
-			generate_new_good_faith = {
-				CHAR_SCOPE = flag:yes
-				TITLE_SCOPE = flag:no
-			}
+			generate_new_good_faith = yes
 			scope:new_faith = {
 				save_scope_as = conversion_faith
 			}
@@ -1747,10 +1579,7 @@ lotr_define_new_location_faith_effect = {
 			$TARGET$ = { is_elf = no }
 		}
 		$TARGET$ = {
-			generate_new_good_faith = {
-				CHAR_SCOPE = flag:no
-				TITLE_SCOPE = flag:yes
-			}
+			generate_new_good_faith = yes
 		}
 	}
 	else = { $ACTOR$.faith = { save_scope_as = new_faith } } #Everyone else uses vanilla mechanics
