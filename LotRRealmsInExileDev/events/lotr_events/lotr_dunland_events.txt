@@ -675,7 +675,6 @@ dunland.1803 = { # Voices in the Dark
 	}
 }
 
-
 dunland.1804 = { # The Crow on the Cairn
 	content_source = realms_dlc
 	type = character_event
@@ -775,5 +774,27 @@ dunland.1804 = { # The Crow on the Cairn
 	}
 	after = {
 		scope:new_crone = { silent_disappearance_effect = yes } # Poof
+	}
+}
+
+
+dunland.1805 = { # No-one to be found
+	content_source = realms_dlc
+	type = character_event
+	title = dunland.1805.t
+	desc = dunland.1805.desc
+	theme = learning_theology_focus
+	override_background = { reference = ettenmoors }
+	override_effect_2d = {
+		reference = smoke
+	}
+	
+	left_portrait = {
+		character = root
+		animation = survey
+	}
+	
+	option = { # What a disappointment
+		name = dunland.1805.a 
 	}
 }
