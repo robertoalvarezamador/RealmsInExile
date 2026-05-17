@@ -124895,35 +124895,38 @@ lineofganaseeyim1 = {
         }
     }
 
+	5350.5.4 = { # Marries the sister of the First Elder, becomes endorsed by the Sanctum of the Maimaki
+        add_spouse = lineofmajaraveovim15sister
+    }
+
 	5381.1.1 = {
         effect = {
 			if = {
                 limit = {
                     character:lineofganaseeyim1 = { is_alive = yes }
                 }
-                create_alliance = {
-                   target = character:lineofpelopiri10
+				create_alliance = {
+                    target = character:lineofmajaraveovim15
                 	allied_through_owner = character:lineofganaseeyim1
-                	allied_through_target = character:lineofganaseeyim3
+                	allied_through_target = character:lineofmajaraveovim15sister
+                }
+                create_alliance = {
+                    target = character:lineofpelopiri10
+                	allied_through_owner = character:lineofganaseeyim3
+                	allied_through_target = character:lineofpelopiri10
                 }
 				create_alliance = {
-                   target = character:lineofzaandaetheim5
-                	allied_through_owner = character:lineofganaseeyim1
+                    target = character:lineofzaandaetheim5
+                	allied_through_owner = character:lineofganaseeyim4
                 	allied_through_target = character:lineofzaandaetheim5sister
                 }
 				create_alliance = {
-                   target = character:lineofmyrohaymim5
-                	allied_through_owner = character:lineofganaseeyim1
+                    target = character:lineofmyrohaymim5
+                	allied_through_owner = character:lineofganaseeyim4a
                 	allied_through_target = character:lineofmyrohaymim15
                 }
             }
         }
-    }
-
-	
-
-	5350.5.4 = { # Marries the sister of the First Elder, becomes endorsed by the Sanctum of the Maimaki
-        add_spouse = lineofmajaraveovim15sister
     }
 
     5397.4.5 = {
@@ -125020,7 +125023,7 @@ lineofganaseeyim4 = {
     trait = ambitious
 
     diplomacy = 4
-    martial = 9
+    martial = 10
     stewardship = 6
     intrigue = 5
     learning = 4
@@ -125084,14 +125087,14 @@ lineofganaseeyim4a = {
     trait = impatient
     trait = eccentric
 
-    diplomacy = 7
+    diplomacy = 8
     martial = 4
     stewardship = 5
     intrigue = 3
     learning = 3
     prowess = 7
 
-    trait = education_learning_2
+    trait = education_diplomacy_2
 
     5349.11.21 = {
         birth = yes
@@ -126857,7 +126860,7 @@ lineofvetheozandim3 = {
 
     sexuality = heterosexual
 
-    trait = lazy
+    trait = brave
     trait = greedy
     trait = humble
 
@@ -127685,18 +127688,18 @@ lineofnginaveovim7 = {
 
     sexuality = heterosexual
 
-    trait = craven
+    trait = patient
     trait = arbitrary
     trait = compassionate
 
-    diplomacy = 5
+    diplomacy = 7
     martial = 6
     stewardship = 4
     intrigue = 4
     learning = 5
-    prowess = 7
+    prowess = 5
 
-    trait = education_martial_4
+    trait = education_diplomacy_2
 
     5350.6.9 = {
         birth = yes
@@ -127705,6 +127708,10 @@ lineofnginaveovim7 = {
     5375.6.22 = {
         add_spouse = lineofnginaveovim8
     }
+
+	5381.1.1 = {
+		give_council_position = councillor_chancellor
+	}
 
     5414.3.15 = {
         death = { death_reason = death_natural_causes }
@@ -128241,13 +128248,13 @@ lineofmyrohaymim5 = {
     trait = forgiving
 
     diplomacy = 6
-    martial = 6
-    stewardship = 7
-    intrigue = 2
+    martial = 3
+    stewardship = 9
+    intrigue = 4
     learning = 5
     prowess = 2
 
-    trait = education_stewardship_2
+    trait = education_stewardship_3
 
     5328.12.17 = {
         birth = yes
@@ -128256,6 +128263,10 @@ lineofmyrohaymim5 = {
     5355.8.5 = {
         add_spouse = lineofmyrohaymim6
     }
+
+	5381.1.1 = {
+		give_council_position = councillor_steward
+	}
 
     5395.7.14 = {
         death = { death_reason = death_natural_causes }
@@ -128793,9 +128804,9 @@ lineofzaandaetheim5 = {
     trait = trusting
 
     diplomacy = 2
-    martial = 7
+    martial = 8
     stewardship = 3
-    intrigue = 1
+    intrigue = 4
     learning = 5
     prowess = 8
 
@@ -128808,6 +128819,10 @@ lineofzaandaetheim5 = {
     5377.5.17 = {
         add_spouse = lineofzaandaetheim6
     }
+
+	5381.1.1 = {
+		give_council_position = councillor_marshal
+	}
 
     5416.3.9 = {
         death = { death_reason = death_natural_causes }
@@ -129256,6 +129271,10 @@ lineofsylatharaim3 = {
     5377.6.20 = {
         add_spouse = lineofsylatharaim4
     }
+
+	5381.1.1 = {
+		give_council_position = councillor_spymaster
+	}
 
     5427.9.25 = {
         death = { death_reason = death_natural_causes }
@@ -133977,6 +133996,10 @@ lineofmajaraveovim15 = { # First Elder of Majarim in RoA
     5356.5.4 = {
         add_spouse = lineofmajaraveovim16
     }
+
+	5381.1.1 = {
+		give_council_position = councillor_court_chaplain
+	}
 
     5384.7.1 = {
         death = { death_reason = death_battle }
