@@ -413,3 +413,135 @@ decision_destroy_zajantak = { #Invade the kingdom of Zajantak, breaking it for g
 		base = 100
 	}
 }
+
+decision_fate_of_khorsaj = { # RoA corsair decision
+	title = decision_fate_of_khorsaj
+	selection_tooltip = decision_fate_of_khorsaj_tooltip
+	desc = decision_fate_of_khorsaj_desc
+	confirm_text = decision_fate_of_khorsaj_confirm
+	decision_group_type = realms_in_exile_major
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_corsair_02.dds"
+	}
+	
+	sort_order = 1000
+	
+	#AI
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 5
+		kingdom = 5
+		empire = 5
+		hegemony = 0
+	}
+	ai_potential = {
+		always = yes
+	}
+	ai_will_do = {
+		base = 10000
+	}
+	
+	is_shown = {
+		has_character_flag = khorsaj_fate_open
+		NOT = {
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:decision_fate_of_khorsaj
+			}
+		}
+	}
+	
+	is_valid = {
+		is_travelling = no
+	}
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_lotr_adult = yes
+		is_available = yes
+	}
+	
+	widget = {
+		gui = decision_view_widget_option_list_generic
+		controller = decision_option_list_controller
+		decision_to_second_step_button = decision_fate_of_khorsaj_confirm_selection
+
+		item = { # Bellakar
+			value = decision_fate_of_khorsaj_bellakar
+			current_description = decision_fate_of_khorsaj_bellakar_desc
+			localization = decision_fate_of_khorsaj_bellakar_loc
+			icon = gfx/interface/icons/message_feed/a_catch_all_councillor_icon.dds
+		}
+		item = { # An-Balkumagan
+			value = decision_fate_of_khorsaj_anballukhor
+			current_description = decision_fate_of_khorsaj_anballukhor_desc
+			localization = decision_fate_of_khorsaj_anballukhor_loc
+			icon = gfx/interface/icons/message_feed/county_corruption.dds
+		}
+		item = { # Rây
+			value = decision_fate_of_khorsaj_ray
+			current_description = decision_fate_of_khorsaj_ray_desc
+			localization = decision_fate_of_khorsaj_ray_loc
+			icon = gfx/interface/icons/message_feed/barter.dds
+		}
+		item = { # Corsairs
+			value = decision_fate_of_khorsaj_corsairs
+			current_description = decision_fate_of_khorsaj_corsairs_desc
+			localization = decision_fate_of_khorsaj_corsairs_loc
+			icon = gfx/interface/icons/message_feed/mercenary.dds
+		}
+	}
+
+	# EFFECT
+	effect = {
+		if = {
+			limit = { scope:decision_fate_of_khorsaj_bellakar = yes }
+			custom_tooltip = decision_fate_of_khorsaj_bellakar_tt
+			start_travel_plan = {
+				destination = title:c_korlea.title_province
+				return_trip = yes
+				players_use_planner = no
+				on_arrival_event = lotr_bozisha_miraz.0501
+				on_arrival_destinations = all_but_last
+			}
+		}
+		if = {
+			limit = { scope:decision_fate_of_khorsaj_anballukhor = yes }
+			custom_tooltip = decision_fate_of_khorsaj_anballukhor_tt
+			start_travel_plan = {
+				destination = title:c_tariketh_an_kharat.title_province
+				return_trip = yes
+				players_use_planner = no
+				on_arrival_event = lotr_bozisha_miraz.0502
+				on_arrival_destinations = all_but_last
+			}
+		}
+		if = {
+			limit = { scope:decision_fate_of_khorsaj_ray = yes }
+			custom_tooltip = decision_fate_of_khorsaj_ray_tt
+			start_travel_plan = {
+				destination = title:c_bozisha_dar.title_province
+				return_trip = yes
+				players_use_planner = no
+				on_arrival_event = lotr_bozisha_miraz.0503
+				on_arrival_destinations = all_but_last
+			}
+		}
+		if = {
+			limit = { scope:decision_fate_of_khorsaj_corsairs = yes }
+			custom_tooltip = decision_fate_of_khorsaj_corsairs_tt
+			start_travel_plan = {
+				destination = title:c_sunira.title_province
+				return_trip = yes
+				players_use_planner = no
+				on_arrival_event = lotr_bozisha_miraz.0504
+				on_arrival_destinations = all_but_last
+			}
+		}
+		
+		add_to_global_variable_list = {
+			name = unavailable_unique_decisions
+			target = flag:decision_fate_of_khorsaj
+		}
+	}
+}
