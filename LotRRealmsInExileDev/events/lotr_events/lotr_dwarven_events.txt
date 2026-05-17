@@ -3147,10 +3147,51 @@ dwarven.7001 = { # Reclaim Khazad-dum event - not Durin's Folk holder
 			text = dwarven.7001.a.tt_1
 			scope:durin = {
 				get_title = title:k_khazad_dum
+				if = {
+					limit = {
+						exists = title:d_zirakzigil.holder
+						title:d_zirakzigil.holder = root
+					}
+					get_title = title:d_zirakzigil
+				}
+				if = {
+					limit = {
+						exists = title:d_azanulbizar.holder
+						title:d_azanulbizar.holder = root
+					}
+					get_title = title:d_azanulbizar
+				}
+				# if = { # Players gains this realm as a fiefdom if they pick this option
+				# 	limit = {
+				# 		exists = title:d_barazinbar.holder
+				# 		title:d_barazinbar.holder = root
+				# 	}
+				# 	get_title = title:d_barazinbar
+				# }
+				if = {
+					limit = {
+						exists = title:d_bundushathur.holder
+						title:d_bundushathur.holder = root
+					}
+					get_title = title:d_bundushathur
+				}
+				if = {
+					limit = {
+						exists = title:d_fuhmdusha.holder
+						title:d_fuhmdusha.holder = root
+					}
+					get_title = title:d_fuhmdusha
+				}
 				add_opinion = {
 					modifier = approving_opinion
 					target = root
 					opinion = 80
+				}
+			}
+			root = {
+				add_hook = {
+					type = indebted_hook
+					target = scope:durin
 				}
 			}
 			every_sub_realm_county = {
@@ -3221,8 +3262,101 @@ dwarven.7001 = { # Reclaim Khazad-dum event - not Durin's Folk holder
 		custom_tooltip = dwarven.7001.a.tt_3
 		trigger_event = dwarven.7002
     }
-    option = {
+	option = {
         name = dwarven.7001.b
+		root.dynasty = {
+			add_dynasty_modifier = {
+				modifier = heroes_of_the_longbeards
+			}
+		}
+		add_piety = massive_piety_gain
+		add_gold = massive_gold_value
+		custom_tooltip = {
+			text = dwarven.7001.b.tt_1
+			scope:durin = {
+				get_title = title:k_khazad_dum
+				if = {
+					limit = {
+						exists = title:d_zirakzigil.holder
+						title:d_zirakzigil.holder = root
+					}
+					get_title = title:d_zirakzigil
+				}
+				if = {
+					limit = {
+						exists = title:d_azanulbizar.holder
+						title:d_azanulbizar.holder = root
+					}
+					get_title = title:d_azanulbizar
+				}
+				if = {
+					limit = {
+						exists = title:d_barazinbar.holder
+						title:d_barazinbar.holder = root
+					}
+					get_title = title:d_barazinbar
+				}
+				if = {
+					limit = {
+						exists = title:d_bundushathur.holder
+						title:d_bundushathur.holder = root
+					}
+					get_title = title:d_bundushathur
+				}
+				if = {
+					limit = {
+						exists = title:d_fuhmdusha.holder
+						title:d_fuhmdusha.holder = root
+					}
+					get_title = title:d_fuhmdusha
+				}
+				add_opinion = {
+					modifier = approving_opinion
+					target = root
+					opinion = 80
+				}
+			}
+			root = {
+				add_hook = {
+					type = indebted_hook
+					target = scope:durin
+				}
+			}
+			every_sub_realm_county = {
+				limit = {		
+					title_province = { terrain = halls }
+				}
+				set_county_culture = culture:longbeards
+			}				
+			every_sub_realm_county = {
+				limit = {
+					OR = {
+						duchy = title:d_zirakzigil
+						duchy = title:d_azanulbizar
+						duchy = title:d_barazinbar
+						duchy = title:d_bundushathur
+						duchy = title:d_fuhmdusha
+					}
+					tier = tier_county
+					is_wastelands = no
+				}
+				create_title_and_vassal_change = {
+					type = revoked
+					save_scope_as = title_change
+					add_claim_on_loss = no
+				}
+				change_title_holder = {
+					holder = scope:durin
+					change = scope:title_change
+				}
+				resolve_title_and_vassal_change = scope:title_change		
+			}
+		}
+		custom_tooltip = dwarven.7001.a.tt_3
+		trigger_event = dwarven.7002
+    }
+    option = {
+        name = dwarven.7001.c
 		add_piety = massive_piety_loss
 		add_prestige = massive_prestige_gain
 		scope:durin = {

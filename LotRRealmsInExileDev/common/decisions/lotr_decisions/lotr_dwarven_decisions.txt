@@ -3465,7 +3465,7 @@ decision_reclaim_khazaddum = {
 	decision_group_type = realms_in_exile_major
 
 	is_shown = {
-		is_dwarf = yes
+		is_landed = yes
 		culture = { has_cultural_pillar = heritage_longbeard }
 		game_start_date >= 6014.4.22
 		NOT = {
@@ -3483,11 +3483,15 @@ decision_reclaim_khazaddum = {
 			text = balrog_dead_requirement
 			NOT = { exists = struggle:balrog_struggle }
 		}
-		completely_controls = title:d_zirakzigil
-		completely_controls = title:d_azanulbizar
-		completely_controls = title:d_barazinbar
-		completely_controls = title:d_bundushathur
-		completely_controls = title:d_fuhmdusha
+		custom_tooltip = {
+			text = control_percentage_of_khazaddum_desc
+			title:k_khazad_dum = {
+				any_de_jure_county = {
+					percent > 0.9
+					holder.top_liege = root
+				}
+			}
+		}
 	}
 
 	is_valid_showing_failures_only = {
