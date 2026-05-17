@@ -875,9 +875,9 @@
  decision_reunited_kingdom_desc: "Jadis, les [dunedain|E] de la [middleearth|E] étaient unis sous un seul Haut-Roi, [elendil|E]. [isildur|E] hérita de ce titre après la mort de son père, mais les différences entre les deux royaumes aboutirent à sa cessation de facto après sa mort, avec Meneldil au [gondor|E] et Valandil en [arnor|E]. Les royaumes de l'[GetTitleByKey('e_arnor').GetNameNoTier] et du [GetTitleByKey('e_gondor').GetNameNoTier] tracèrent dès lors des voies distinctes, et des destins séparés. Pourtant c'est un fait, bien que deux royaumes, nord et sud, autrefois ils ne faisaient qu'un. Si les couronnes des deux royaumes pouvaient être réunies, peut-être que les deux [realms_in_exile|E] pourraient être réunifiés en un tout unique, comme ils étaient toujours destinés à l'être."
  decision_reunited_kingdom_tooltip: "Non plus divisés, de deux, un."
  decision_reunited_kingdom_confirm: "Non plus divisés, de deux, un."
- control_percentage_of_gondor_desc: "Contrôler au moins #V 90%#! des [counties|El] du [GetTitleByKey('e_gondor').GetName]"
- control_percentage_of_castamiri_gondor_desc: "Contrôler au moins #V 90%#! des [counties|El] du [GetTitleByKey('e_castamir').GetName]"
- control_percentage_of_arnor_desc: "Contrôler au moins #V 90%#! des [counties|El] de l'[GetTitleByKey('e_arnor').GetName]"
+ control_percentage_of_gondor_desc: "Vous devez contrôler au moins #V 90%#! des [counties|El] du [GetTitleByKey('e_gondor').GetName]"
+ control_percentage_of_castamiri_gondor_desc: "Vous devez contrôler au moins #V 90%#! des [counties|El] du [GetTitleByKey('e_castamir').GetName]"
+ control_percentage_of_arnor_desc: "Vous devez contrôler au moins #V 90%#! des [counties|El] de l'[GetTitleByKey('e_arnor').GetName]"
  cant_give_title_rk: "Seul l'[heir|El] des [GetTitleByKey('h_reunited_kingdom').GetNameNoTier] peut se voir accorder la suzeraineté sur le [GetTitleByKey('e_gondor').GetNameNoTier] ou sur l'[GetTitleByKey('e_arnor').GetNameNoTier]"
 
  decision_solidify_reunited_kingdom: "Consolider le Royaume Réuni"
@@ -3515,11 +3515,11 @@
  decision_send_for_thorins_artifacts_confirm: "Convoquer mes conseillers"
 
  decision_unify_durins_folk: "Unifier le peuple de Durin"
- decision_unify_durins_folk_desc: "Depuis que [durindeathless|E] a fondé [khazaddum|E], ses descendants ont revendiqué le manteau de seigneurie sur tous les [longbeards|E]. Cependant, il n'était pas pratique pour eux de régner directement sur les royaumes éloignés de leur peuple, et ainsi les ont laissés à leurs propres dispositifs au quotidien. Seulement quand il y avait un grand besoin se rassemblaient-ils et agissaient-ils sous le commandement direct du Roi.\n\nLes [longbeards|E] se sont installés dans de nombreuses régions au fil des âges, comme les Collines de Fer, les Montagnes Grises, et même aussi loin que les Salles de Thorin. Si ces régions lointaines pouvaient toutes être réunies sous une seule bannière, les Nains du Peuple de Durin n'égaleraient pas seulement leurs Ancêtres, mais les surpasseraient."
+ decision_unify_durins_folk_desc: "Depuis que [durindeathless|E] a fondé [khazaddum|E], ses descendants ont revendiqué le manteau de seigneurie sur tous les [longbeards|E]. Cependant, il n'était pas pratique pour eux de régner directement sur les royaumes éloignés de leur peuple, et ainsi les ont laissés à leurs propres dispositifs au quotidien. Seulement quand il y avait un grand besoin se rassemblaient-ils et agissaient-ils sous le commandement direct du Roi.\n\nLes [longbeards|E] se sont installés dans de nombreuses régions au fil des âges, comme les Collines de Fer, les Montagnes Grises, et même aussi loin que les Salles de Thorin. Si ces régions lointaines pouvaient toutes être réunies sous une seule bannière, les Nains du Peuple de Durin n'égaleraient pas seulement leurs aïeux, mais les surpasseraient."
  decision_unify_durins_folk_tooltip: "Notre Gloire est Sans Mort !"
  decision_unify_durins_folk_confirm: "Notre Gloire est Sans Mort !"
- control_percentage_of_misty_desc: "Contrôler au moins #V 90%#! des [counties|El] des [GetTitleByKey('e_misty_mountains').GetName]"
- control_percentage_of_iron_desc: "Contrôler au moins #V 90%#! des [counties|El] des [GetTitleByKey('e_iron_mountains').GetName]"
+ control_percentage_of_misty_desc: "Vous devez contrôler au moins #V 90%#! des [counties|El] des [GetTitleByKey('e_misty_mountains').GetName]"
+ control_percentage_of_iron_desc: "Vous devez contrôler au moins #V 90%#! des [counties|El] des [GetTitleByKey('e_iron_mountains').GetName]"
 
  decision_restore_thakalgund: "Restaurer Thakalgund"
  decision_restore_thakalgund_tooltip: "Reconstruire la forteresse naine dans les Montagnes Grises"
@@ -3566,6 +3566,13 @@
  
  cant_give_title: "Ces titres nains ne peuvent pas être donnés"
 
+ decision_reclaim_khazaddum: "Reconquérir Khazad-dûm"
+ decision_reclaim_khazaddum_desc: "Le monde est gris, les montagnes vieilles, mais les [longbeards|E] n'ont pas oublié la demeure de leurs ancêtres. Depuis notre exil après la mort de [GetScriptedCharacterByHistoryID('lineofdurinVI').GetFirstNameRegnal] face au [Concept('balrog', 'Fléau de Durin')|E], [GetTitleByKey('k_khazad_dum').GetNameNoTier] est plongée dans le silence, profanée par les forces du mal.\n\nLe moment est venu de marcher vers les profondeurs, de rallumer les forges froides comme la cendre et de rétablir définitivement notre emprise, afin que notre peuple puisse à nouveau arpenter les salles de la [dwarrowdelf|E] et contempler [GetTitleByKey('b_mirrormere').GetNameNoTier]."
+ decision_reclaim_khazaddum_confirm: "[Glossary('Baruk Khazâd','baruk_khazad_gloss')] ! [Glossary('Khazâd ai-mênu','khazad_ai_menu_gloss')] !"
+ decision_reclaim_khazaddum_tooltip: "Purger l'ombre de notre demeure ancestrale et restaurer le Royaume des Longues-barbes."
+ decision_reclaim_khazaddum.tt_3: "Installer un nouveau dirigeant sur le trône de [GetTitleByKey('k_khazad_dum').GetNameNoTier]."
+ control_percentage_of_khazaddum_desc: "Vous devez contrôler au moins #V 90%#! des [counties|El] du [GetTitleByKey('k_khazad_dum').GetName]"
+ 
  decision_uldona_spine_dwarf: "Reprendre l'Échine d'Uldona"
  decision_uldona_spine_dwarf_tooltip: "Rétablir le royaume sous les sommets de l'Échine d'Uldona"
  decision_uldona_spine_dwarf_desc: "Ces montagnes étaient autrefois le foyer des Poings-de-Fer. Les Dragons qui les ont chassés et les Gobelins qui les ont pillées ont été repoussés, et les Nains sont de retour !"
