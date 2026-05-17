@@ -13558,16 +13558,38 @@ linetoki1 = {
         birth = yes
     }
 
+    6970.3.2 = {
+        add_spouse = linetoki1wife
+    }
+
     7010.2.21 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
+linetoki1wife = { 
+    name = Godgifu
+    female = yes
+
+    religion = faith_northmen
+    culture = rhovanorim
+	
+    6952.6.16 = {
+        birth = yes
+    }
+
+    7029.3.18 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+
 linetoki2 = { 
     name = Balthild
 	female = yes
 	
-	father =linetoki1
+	father = linetoki1
+    mother = linetoki1wife
 	
 	dynasty = dynasty_toki
     religion = faith_northmen
@@ -13587,7 +13609,8 @@ linetoki3 = {
     name = Eadgifu
 	female = yes
 	
-	father =linetoki1
+	father = linetoki1
+    mother = linetoki1wife
 	
 	dynasty = dynasty_toki
     religion = faith_dale
@@ -13609,7 +13632,8 @@ linetoki4 = {	# Count
     religion = faith_northmen
     culture = rhovanorim
 	
-	father =linetoki1
+	father = linetoki1
+    mother = linetoki1wife
 	
 	sexuality = heterosexual
 

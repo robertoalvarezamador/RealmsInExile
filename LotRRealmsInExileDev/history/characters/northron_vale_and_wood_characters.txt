@@ -25455,7 +25455,8 @@ lineofherimundi7 = {
 lineofherimundi8 = {				
 	name = Matheo
 	dynasty = dynasty_herimundi
-    father = lineofherimundi1	
+    father = lineofherimundi1
+    mother = lineofolphang7
 	religion = faith_woodmen				
 	culture = valemen				
 		
@@ -27154,11 +27155,13 @@ lineofwaldan6 = {
     father = lineofwaldan4
     mother = lineofwaldan4wife	
 	religion = faith_woodmen				
-	culture = woodmen				
+	culture = woodmen
+
+    dna = waldamiro_WOTR_dna			
 
     sexuality = heterosexual
 
-    trait = lustful
+    trait = eccentric
     trait = calm
     trait = humble
 
@@ -27233,7 +27236,7 @@ lineofwaldan7 = {
 	culture = woodmen				
 	sexuality = heterosexual				
 					
-	6935.8.1 = {				
+	6928.8.1 = {				
 		birth = yes			
 	}
     6960.10.11 = {				
@@ -27261,12 +27264,17 @@ lineofwaldan7wife = {
 	
 lineofwaldan8 = {				
 	name = Theudigislo
+
 	dynasty = dynasty_waldanding
+    religion = faith_woodmen				
+	culture = woodmen
+
+    dna = theudigislo_WOTR_dna
+
     father = lineofwaldan7
     mother = lineofwaldan7wife	
-	religion = faith_woodmen				
-	culture = woodmen				
-	sexuality = heterosexual	
+
+	sexuality = heterosexual
 
 	trait = cynical
     trait = generous
@@ -30305,11 +30313,11 @@ lineofcorsech10 = {
 
 	sexuality = heterosexual				
 					
-	6962.12.19 = {				
+	6968.10.19 = {				
 		birth = yes			
 	}
 
-	6983.1.15 = {	
+	6990.1.15 = {	
 		add_spouse = lineofcorsech11
 	}
 
@@ -30420,7 +30428,7 @@ lineofcorsech15 = {
 
 	sexuality = heterosexual				
 					
-	6968.10.19 = {				
+	6962.12.19 = {				
 		birth = yes			
 	}
 
@@ -34297,12 +34305,55 @@ lineofmogdred1 = { # Mogdred from TOR - Kidnapped Woodman from Rhosgobel turncoa
 
 ### Gatoning ###
 
+lineofgatoning0 = {
+    name = Gaton 
+
+    dynasty = dynasty_gatoning
+    religion = faith_woodmen
+    culture = woodmen
+
+    sexuality = heterosexual
+
+    6972.3.1 = {
+        birth = yes
+    }
+
+    6998.1.16 = {
+        add_spouse = lineofgatoning0wife
+    }
+
+    7032.3.29 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofgatoning0wife = {
+    name = Gado
+    female = yes
+
+    religion = faith_woodmen
+    culture = woodmen
+
+    sexuality = heterosexual
+
+    6970.4.22 = {
+        birth = yes
+    }
+
+    7031.6.9 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
 lineofgatoning1 = {
     name = Gaton 
 
     dynasty = dynasty_gatoning
     religion = faith_woodmen
     culture = woodmen
+
+    father = lineofgatoning0
+    mother = lineofgatoning0wife
 
     sexuality = heterosexual
 

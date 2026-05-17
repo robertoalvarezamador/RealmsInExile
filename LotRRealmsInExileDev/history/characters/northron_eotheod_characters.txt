@@ -5329,13 +5329,52 @@ linegrimstan4 = {
 ### WOLD ###
 #Line of Haleth of Sutwold
 
-linehaleth0 = {  # Haleth, Leofring Raider. Ancient random character.
+linehaleth0a = {
 	name = Haleth
 
-	dynasty = dynastyhaleth
+	dynasty = dynasty_haleth
 
 	religion = faith_rohirric
 	culture = leofring
+
+	6945.6.10 = {
+		birth = yes
+	}
+	6976.1.1 = {
+		add_spouse = linehaleth0awife
+	}
+	7019.8.4 = {
+		death = { death_reason = death_natural_causes }
+	}
+}
+linehaleth0awife = {
+	name = Leofrun
+	female = yes
+
+	religion = faith_rohirric
+	culture = leofring
+
+	female = yes
+
+	6955.12.9 = {
+		birth = yes
+	}
+	7021.6.7 = {
+		death = { death_reason = death_natural_causes }
+	}
+}
+
+linehaleth0 = {  # Haleth, Leofring Raider. Ancient random character.
+	name = Haleth
+
+	dynasty = dynasty_haleth
+	religion = faith_rohirric
+	culture = leofring
+
+	father = linehaleth0a
+	mother = linehaleth0awife
+
+	sexuality = heterosexual
 	
 	trait = brave
 	trait = ambitious
@@ -5384,7 +5423,7 @@ linehaleth1 = {
 linehaleth2 = {
 	name = Sa_e_xra_e_d
 
-	dynasty = dynastyhaleth
+	dynasty = dynasty_haleth
 
 	religion = faith_rohirric
 	culture = leofring
@@ -5423,7 +5462,7 @@ linehaleth3 = {
 linehaleth4 = {
 	name = Offa
 
-	dynasty = dynastyhaleth
+	dynasty = dynasty_haleth
 
 	religion = faith_rohirric
 	culture = leofring
@@ -5441,7 +5480,7 @@ linehaleth4 = {
 linehaleth6 = {
 	name = A_E_tta
 
-	dynasty = dynastyhaleth
+	dynasty = dynasty_haleth
 
 	religion = faith_rohirric
 	culture = leofring
@@ -5474,14 +5513,32 @@ linebeowyrt2 = {
 	6974.3.3 = {
 		birth = yes
 	}
+	7000.3.3 = {
+		add_spouse = linebeowyrt2wife
+	}
 	7028.10.25 = {
 		death = { death_reason = death_natural_causes }
 	}
 }
 
+linebeowyrt2wife = {
+	name = Eadgifu
+	female = yes
+
+	religion = faith_rohirric
+	culture = leofring
+
+	6980.6.8 = {
+		birth = yes
+	}
+	7031.8.5 = {
+		death = { death_reason = death_disappearance }
+	}
+}
+
 # Béowyrt son - Wídfara
 # Béowyrt husband - Swígon the Shepherd (deaf)
-linebeorwyrt0 = { # Béowyrt
+linebeowyrt0 = { # Béowyrt
 	name = B_eowyrt
 	female = yes
 
@@ -5490,6 +5547,7 @@ linebeorwyrt0 = { # Béowyrt
 	culture = leofring
 	
 	father = linebeowyrt2
+	mother = linebeowyrt2wife
 	
 	trait = arrogant
 	trait = brave
@@ -5539,7 +5597,7 @@ linebeowyrt1 = { # Béowyrt
 	religion = faith_rohirric
 	culture = leofring
 
-	mother = linebeorwyrt0
+	mother = linebeowyrt0
 	father = linebeowyrt4
 
 	7028.3.14 = {
@@ -5559,6 +5617,7 @@ linebeowyrt3 = {
 
 	female = yes
 	father = linebeowyrt2
+	mother = linebeowyrt2wife
 
 	7015.6.19 = {
 		birth = yes
@@ -6122,7 +6181,7 @@ linefasthelm17 = {
 lineleofr1 = {
 	name = L_eofr
 
-	dynasty = dynastyleofr
+	dynasty = dynasty_leofr
 
 	religion = faith_withered_court
 	culture = leofring
@@ -6141,7 +6200,7 @@ lineleofr1 = {
 lineleofr2 = {
 	name = L_eostan
 
-	dynasty = dynastyleofr
+	dynasty = dynasty_leofr
 
 	religion = faith_withered_court
 	culture = leofring
@@ -6158,7 +6217,7 @@ lineleofr2 = {
 lineleofr3 = {
 	name = L_eomere
 
-	dynasty = dynastyleofr
+	dynasty = dynasty_leofr
 
 	religion = faith_withered_court
 	culture = leofring
@@ -6168,14 +6227,31 @@ lineleofr3 = {
 	6964.5.7 = {
 		birth = yes
 	}
+	6985.5.11 = {
+		add_spouse = lineleofr3wife
+	}
 	7018.12.3 = {
+		death = { death_reason = death_natural_causes }
+	}
+}
+lineleofr3wife = {
+	name = Leofwaru
+	female = yes
+
+	religion = faith_withered_court
+	culture = leofring
+
+	6966.11.4 = {
+		birth = yes
+	}
+	7027.9.4 = {
 		death = { death_reason = death_natural_causes }
 	}
 }
 lineleofr4 = {
 	name = L_eomunda
 
-	dynasty = dynastyleofr
+	dynasty = dynasty_leofr
 
 	religion = faith_withered_court
 	culture = leofring
@@ -6197,12 +6273,13 @@ lineleofr4 = {
 lineleofr5 = {  # Léomund, Leofring Raider. Ancient random character.
 	name = L_eomund
 
-	dynasty = dynastyleofr
+	dynasty = dynasty_leofr
 
 	religion = faith_withered_court
 	culture = leofring
 
 	father = lineleofr3
+	mother = lineleofr3wife
 	
 	trait = craven
 	trait = arrogant
@@ -6231,7 +6308,7 @@ lineleofr5 = {  # Léomund, Leofring Raider. Ancient random character.
 lineleofr6 = {
 	name = L_eothen
 
-	dynasty = dynastyleofr
+	dynasty = dynasty_leofr
 
 	religion = faith_withered_court
 	culture = leofring
@@ -6249,7 +6326,7 @@ lineleofr6 = {
 lineleofr7 = {
 	name = L_eobrand
 
-	dynasty = dynastyleofr
+	dynasty = dynasty_leofr
 
 	religion = faith_withered_court
 	culture = leofring
@@ -6267,7 +6344,7 @@ lineleofr7 = {
 lineleofr8 = {
 	name = L_eowynn
 
-	dynasty = dynastyleofr
+	dynasty = dynasty_leofr
 
 	religion = faith_withered_court
 	culture = leofring
@@ -19880,7 +19957,27 @@ linegriming4 = {
         birth = yes
     }
 
+	6969.12.9 = {
+        add_spouse = linegriming4wife
+    }
+
     7010.11.13 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linegriming4wife = {
+    name = Maud
+	female = yes
+
+    religion = faith_withered_court
+    culture = leofring
+
+    6948.12.9 = {
+        birth = yes
+    }
+
+    7009.12.19 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -19893,19 +19990,33 @@ linegriming5 = {
     culture = leofring
 
     father = linegriming4
+	mother = linegriming4wife
 
-    trait = sadistic
-    trait = trusting
-    trait = patient
-	
-	trait = education_diplomacy_3
-	trait = depressed_genetic
-
-    6970.8.14 = {
+    6971.7.21 = {
         birth = yes
     }
 
+	7000.1.1 = {
+		add_spouse = linegriming5wife
+    }
+
     7029.10.25 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linegriming5wife = {
+    name = Cynegyth
+	female = yes
+
+    religion = faith_withered_court
+    culture = leofring
+
+    6977.7.9 = {
+        birth = yes
+    }
+
+    7031.6.22 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -19918,6 +20029,7 @@ linegriming6 = {	#younger brother of duke of undeeps
     culture = leofring
 
     father = linegriming5
+	mother = linegriming5wife
 
     7007.11.16 = {
         birth = yes
@@ -19936,6 +20048,7 @@ linegriming7 = {	#duke of undeeps
     culture = leofring
 	
 	father = linegriming5
+	mother = linegriming5wife
 	
 	trait = paranoid
 	trait = ambitious
@@ -20042,7 +20155,27 @@ linefening3 = {
         birth = yes
     }
 
+	6995.4.9 = {
+        add_spouse = linefening3wife
+    }
+
     7024.8.6 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linefening3wife = {
+    name = Helga
+	female = yes
+
+    religion = faith_withered_court
+    culture = leofring
+
+    6967.3.21 = {
+        birth = yes
+    }
+
+    7028.9.12 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -20056,6 +20189,7 @@ linefening4 = {	#Saebert of the Hills
     culture = leofring
 	
 	father = linefening3
+	mother = linefening3wife
 	
 	trait = shy
 	trait = brave
