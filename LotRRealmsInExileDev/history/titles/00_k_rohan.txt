@@ -4253,6 +4253,7 @@ c_sutwold = {
 
     6579.9.4 = {
         holder = linetorferthing1 #Harald
+        liege = d_thewold
     }
     6657.11.12 = {
         holder = linetorferthing3 #Balthere
@@ -4283,7 +4284,6 @@ c_sutwold = {
 	}
     6987.4.12 = { # CK2 LotR Harding of the Wold
 		holder = linehaleth0a
-        liege = 0
 	}
 	7019.8.4 = { 
 		holder = linehaleth0
@@ -4437,7 +4437,6 @@ c_estwold = {
 	}
 	6987.4.12 = { # CK2 LotR Harding of the Wold
 		holder = linehaleth0a
-        liege = 0
 	}
 	7019.8.4 = { 
 		holder = linehaleth0
@@ -4523,7 +4522,6 @@ c_norwold = {
 	}
     7001.4.28 = {
         holder = linebeowyrt2 #Rungar
-        liege = 0
     }
 	7028.10.25 = { # Béowyrt, of the Wold
 		holder = linebeowyrt0
@@ -4658,7 +4656,6 @@ c_northundeep = {
 	7005.1.1 = { # Midde Court leofrings flee south to depopulated Wold
 		holder = linemorcargas5
 		government = tribal_government
-		liege = 0
 	}
 	7018.9.2 = {
 		holder = linemorcargas6 #Fasthelm
@@ -4666,9 +4663,6 @@ c_northundeep = {
     7041.2.1 = {
         holder = linemorcargas7 #Morcar
     }
-    # 7082.4.12 = { #Rohan Conquest
-    #     holder = 
-    # }
 }
 # Brownlands
 c_south_undeep = {
@@ -4799,7 +4793,6 @@ c_south_undeep = {
 	7005.1.1 = { # Midde Court leofrings flee south to depopulated Wold
 		holder = linemorcargas5
 		government = tribal_government
-		liege = 0
 	}
 	7018.9.2 = {
 		holder = linemorcargas6 #Fasthelm
@@ -4807,9 +4800,6 @@ c_south_undeep = {
     7041.2.1 = {
         holder = linemorcargas7 #Morcar
     }
-    # 7082.4.12 = { #Rohan Conquest
-    #     holder = 
-    # }
 }
 # Neahwold
 c_neahwold = {
@@ -5422,6 +5412,7 @@ c_eormengrund = {
     }
     6877.7.11 = { #Last of his line
         holder = lineetheodmar35 #Halward
+        change_development_level = 6
     }
 	7023.9.21 = { # Fróda, Warden of Halifirien
 		holder = linefroda4a
@@ -5576,12 +5567,12 @@ c_tirith_anduin = {
 		holder = k_wastelands_holder
 		change_development_level = -100
 		government = wastelands_government
-		liege = 0
 	}
 	7000.8.14 = {
     	holder = lineleofr3
-		change_development_level = 7
+		change_development_level = 4
 		government = tribal_government
+        liege = d_eastemnet
     }
 	7018.12.3 = {
     	holder = lineleofr5
@@ -5732,20 +5723,25 @@ c_theeasternwall = {
     6809.2.25 = {
         holder = lineeasthere13 #Elfstan
     }
-    6821.6.1 = { 
-		holder = k_wastelands_holder
-		change_development_level = -100
-		government = wastelands_government
-		liege = 0
+    6821.6.1 = { # Transfers to the dukes after the local lords die out
+        holder = lineofcelmund13 #Brytta
+        change_development_level = 5
+    }
+    6858.9.1 = {
+        holder = lineofcelmund15 #Copsige
+    }
+    6881.7.2 = {
+        holder = lineofcelmund17 #Elfhelm
+    }
+    6911.11.17 = {
+        holder = lineofcelmund19 #Hereweald
+    }
+    6974.7.16 = {
+        holder = lineofcelmund22 #leod
+    }
+    6992.3.15 = {
+		holder = lineofcelmund25 #Wulf
 	}
-	7000.8.14 = {
-    	holder = lineleofr3
-		change_development_level = 7
-		government = tribal_government
-    }
-	7018.12.3 = {
-    	holder = lineleofr5
-    }
 }
 # Fortalf
 c_fortalf = {
@@ -5905,8 +5901,7 @@ c_fortalf = {
 	6980.1.1 = { # Matt note: ancient random character.
 		holder = linebregdan0
 		government = tribal_government
-		liege = 0
-		change_development_level = 9
+		change_development_level = 6
 	}
    	7011.4.2 = {
 		holder = linebregdan1

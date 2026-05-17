@@ -5335,41 +5335,44 @@ linehaleth0a = {
 	dynasty = dynasty_haleth
 
 	religion = faith_rohirric
-	culture = leofring
+	culture = rohirrim
 
 	6945.6.10 = {
 		birth = yes
 	}
-	6976.1.1 = {
+	6979.1.1 = {
 		add_spouse = linehaleth0awife
 	}
 	7019.8.4 = {
 		death = { death_reason = death_natural_causes }
 	}
 }
-linehaleth0awife = {
+linehaleth0awife = { #Married into Loefring refugees to the north
 	name = Leofrun
 	female = yes
 
-	religion = faith_rohirric
+	dynasty_house = house_morcargas
+	religion = faith_midde_court
 	culture = leofring
+
+	mother = linemorcargas4
 
 	female = yes
 
-	6955.12.9 = {
+	6970.12.9 = {
 		birth = yes
 	}
-	7021.6.7 = {
+	7031.6.7 = {
 		death = { death_reason = death_natural_causes }
 	}
 }
 
-linehaleth0 = {  # Haleth, Leofring Raider. Ancient random character.
+linehaleth0 = {  # Haleth, Leofring (Now Rohirrim) Raider. Ancient random character.
 	name = Haleth
 
 	dynasty = dynasty_haleth
 	religion = faith_rohirric
-	culture = leofring
+	culture = rohirrim
 
 	father = linehaleth0a
 	mother = linehaleth0awife
@@ -5406,7 +5409,7 @@ linehaleth1 = {
 	name = Leofwaru
 
 	religion = faith_rohirric
-	culture = leofring
+	culture = rohirrim
 
 	female = yes
 
@@ -5426,7 +5429,7 @@ linehaleth2 = {
 	dynasty = dynasty_haleth
 
 	religion = faith_rohirric
-	culture = leofring
+	culture = rohirrim
 
 	father = linehaleth0
 	mother = linehaleth1
@@ -5445,7 +5448,7 @@ linehaleth3 = {
 	name = Ealhswith
 
 	religion = faith_rohirric
-	culture = leofring
+	culture = rohirrim
 
 	female = yes
 
@@ -5465,7 +5468,7 @@ linehaleth4 = {
 	dynasty = dynasty_haleth
 
 	religion = faith_rohirric
-	culture = leofring
+	culture = rohirrim
 
 	father = linehaleth0
 	mother = linehaleth1
@@ -5483,7 +5486,7 @@ linehaleth6 = {
 	dynasty = dynasty_haleth
 
 	religion = faith_rohirric
-	culture = leofring
+	culture = rohirrim
 
 	father = linehaleth2
 	mother = linehaleth3
@@ -5508,7 +5511,7 @@ linebeowyrt2 = {
 	dynasty = dynastybeowyrt
 
 	religion = faith_rohirric
-	culture = leofring
+	culture = rohirrim
 
 	6974.3.3 = {
 		birth = yes
@@ -5536,15 +5539,14 @@ linebeowyrt2wife = {
 	}
 }
 
-# Béowyrt son - Wídfara
-# Béowyrt husband - Swígon the Shepherd (deaf)
-linebeowyrt0 = { # Béowyrt
+# Béowyrt son - Wídfara - Trig note, check name, son is currenlty named Beorhtric
+linebeowyrt0 = { # Béowyrt of the Wold from One Ring RPG
 	name = B_eowyrt
 	female = yes
 
 	dynasty = dynastybeowyrt
 	religion = faith_rohirric
-	culture = leofring
+	culture = rohirrim
 	
 	father = linebeowyrt2
 	mother = linebeowyrt2wife
@@ -5574,11 +5576,12 @@ linebeowyrt0 = { # Béowyrt
 		death = { death_reason = death_natural_causes }
 	}
 }
+# Béowyrt husband - Swígon the Shepherd (deaf)
 linebeowyrt4 = {
 	name = Sw_igon
 
 	religion = faith_rohirric
-	culture = leofring
+	culture = rohirrim
 	
 	trait = reaver
 
@@ -5589,13 +5592,14 @@ linebeowyrt4 = {
 		death = { death_reason = death_natural_causes }
 	}
 }
+
 linebeowyrt1 = { # Béowyrt
 	name = Beorhtric
 
 	dynasty = dynastybeowyrt
 
 	religion = faith_rohirric
-	culture = leofring
+	culture = rohirrim
 
 	mother = linebeowyrt0
 	father = linebeowyrt4
@@ -5613,7 +5617,7 @@ linebeowyrt3 = {
 	dynasty = dynastybeowyrt
 
 	religion = faith_rohirric
-	culture = leofring
+	culture = rohirrim
 
 	female = yes
 	father = linebeowyrt2
@@ -6178,12 +6182,12 @@ linefasthelm17 = {
 
 # Déafringas
 
-lineleofr1 = {
+lineleofr1 = { # Ruler of the east bank of Anduin, struck out south from the rest of the Leofrings due to the rising darkness in Dol Guldur
 	name = L_eofr
 
 	dynasty = dynasty_leofr
 
-	religion = faith_withered_court
+	religion = faith_midde_court
 	culture = leofring
 	
 	trait = education_diplomacy_4
@@ -6197,12 +6201,12 @@ lineleofr1 = {
 		death = { death_reason = death_natural_causes }
 	}
 }
-lineleofr2 = {
+lineleofr2 = { # Fled as a refugee into Rohan, after his settlement gets destroyed by raids and starvation
 	name = L_eostan
 
 	dynasty = dynasty_leofr
 
-	religion = faith_withered_court
+	religion = faith_midde_court
 	culture = leofring
 
 	father = lineleofr1
@@ -6214,13 +6218,13 @@ lineleofr2 = {
 		death = { death_reason = death_natural_causes }
 	}
 }
-lineleofr3 = {
+lineleofr3 = { # Converts to local culture/faith, and granted lands along the edge of the Anduin
 	name = L_eomere
 
 	dynasty = dynasty_leofr
 
-	religion = faith_withered_court
-	culture = leofring
+	culture = rohirrim
+	religion = faith_rohirric
 
 	father = lineleofr2
 
@@ -6238,8 +6242,8 @@ lineleofr3wife = {
 	name = Leofwaru
 	female = yes
 
-	religion = faith_withered_court
-	culture = leofring
+	culture = rohirrim
+	religion = faith_rohirric
 
 	6966.11.4 = {
 		birth = yes
@@ -6248,12 +6252,12 @@ lineleofr3wife = {
 		death = { death_reason = death_natural_causes }
 	}
 }
-lineleofr4 = {
+lineleofr4 = { # REmains Leofring, marries Bregdan, a local raider and bandit who is later landed nearby
 	name = L_eomunda
 
 	dynasty = dynasty_leofr
 
-	religion = faith_withered_court
+	religion = faith_midde_court
 	culture = leofring
 
 	father = lineleofr2
@@ -6270,13 +6274,13 @@ lineleofr4 = {
 		death = { death_reason = death_natural_causes }
 	}
 }
-lineleofr5 = {  # Léomund, Leofring Raider. Ancient random character.
+lineleofr5 = {  # Léomund, Leofring (now Rohirrim) Raider. Ancient random character. WOTR Ruler, slain by Orc-raids from Mordor, along with most of his family
 	name = L_eomund
 
 	dynasty = dynasty_leofr
 
-	religion = faith_withered_court
-	culture = leofring
+	culture = rohirrim
+	religion = faith_rohirric
 
 	father = lineleofr3
 	mother = lineleofr3wife
@@ -6301,8 +6305,8 @@ lineleofr5 = {  # Léomund, Leofring Raider. Ancient random character.
 	7008.1.1 = {
 		add_spouse = linewidmund2
 	}
-	7057.1.1 = {
-		death = { death_reason = death_natural_causes }
+	7044.6.1 = {
+		death = { death_reason = death_raid }
 	}
 }
 lineleofr6 = {
@@ -6310,8 +6314,8 @@ lineleofr6 = {
 
 	dynasty = dynasty_leofr
 
-	religion = faith_withered_court
-	culture = leofring
+	religion = faith_rohirric
+	culture = rohirrim
 
 	father = lineleofr5
 	mother = linewidmund2
@@ -6319,20 +6323,27 @@ lineleofr6 = {
 	7012.6.17 = {
 		birth = yes
 	}
-	7057.1.1 = {
-		death = { death_reason = death_natural_causes }
+	7044.6.1 = {
+		death = { death_reason = death_raid }
 	}
 }
-lineleofr7 = {
+lineleofr7 = { # Only one of his family to surive the Orc-raid, goes to live with his grandfather Widmund and serves as a knight in Theoden's host
 	name = L_eobrand
 
 	dynasty = dynasty_leofr
 
-	religion = faith_withered_court
-	culture = leofring
+	religion = faith_rohirric
+	culture = rohirrim
 
 	father = lineleofr5
 	mother = linewidmund2
+
+	trait = brave
+	trait = compassionate
+	trait = stubborn
+	trait = loyal
+
+	trait = education_martial_2
 
 	7015.4.6 = {
 		birth = yes
@@ -6345,9 +6356,8 @@ lineleofr8 = {
 	name = L_eowynn
 
 	dynasty = dynasty_leofr
-
-	religion = faith_withered_court
-	culture = leofring
+	religion = faith_rohirric
+	culture = rohirrim
 
 	father = lineleofr5
 	mother = linewidmund2
@@ -6357,13 +6367,13 @@ lineleofr8 = {
 	7019.10.9 = {
 		birth = yes
 	}
-	7057.1.1 = {
-		death = { death_reason = death_natural_causes }
+	7044.6.1 = {
+		death = { death_reason = death_raid }
 	}
 }
 
 # House of Bregdan
-linebregdan0 = {  # Bregdan, Leofring Raider. Ancient random character.
+linebregdan0 = {  # Bregdan, Leofring Raider. Ancient random character. Got granted land in Eastemnet to stop raids
 	name = Bregdan
 
 	dynasty = dynastybregdan
@@ -6371,6 +6381,12 @@ linebregdan0 = {  # Bregdan, Leofring Raider. Ancient random character.
 	religion = faith_midde_court
 	culture = leofring
 	
+	trait = ambitious
+	trait = callous
+	trait = gregarious
+
+	trait = shrewd
+
 	trait = education_martial_3
 	trait = reaver
 
@@ -6384,13 +6400,13 @@ linebregdan0 = {  # Bregdan, Leofring Raider. Ancient random character.
 		death = { death_reason = death_natural_causes }
 	}
 }
-linebregdan1 = {		# Leofring Raider Guy
+linebregdan1 = {		# Son of Leofring Raider Guy, converted to Rohirric faith/culture
 	name = Walda_e_g
 
 	dynasty = dynastybregdan
 
-	religion = faith_midde_court
-	culture = leofring
+	religion = faith_rohirric
+	culture = rohirrim
 
 	father = linebregdan0
 	mother = lineleofr4
@@ -6422,8 +6438,8 @@ linebregdan1 = {		# Leofring Raider Guy
 linebregdan2 = {
 	name = Balthild
 
-	religion = faith_midde_court
-	culture = leofring
+	religion = faith_rohirric
+	culture = rohirrim
 
 	female = yes
 
@@ -6442,8 +6458,8 @@ linebregdan3 = {
 
 	dynasty = dynastybregdan
 
-	religion = faith_midde_court
-	culture = leofring
+	religion = faith_rohirric
+	culture = rohirrim
 
 	father = linebregdan0
 	mother = lineleofr4
@@ -6460,8 +6476,8 @@ linebregdan4 = {
 
 	dynasty = dynastybregdan
 
-	religion = faith_midde_court
-	culture = leofring
+	religion = faith_rohirric
+	culture = rohirrim
 
 	father = linebregdan1
 	mother = linebregdan2
@@ -6470,7 +6486,7 @@ linebregdan4 = {
 		birth = yes
 	}
 	7047.5.4 = {
-        add_spouse = linebregdan7
+        add_spouse = linemorcagas9
     }
 	7107.6.11 = {
 		death = { death_reason = death_natural_causes }
@@ -6481,8 +6497,8 @@ linebregdan5 = {
 
 	dynasty = dynastybregdan
 
-	religion = faith_midde_court
-	culture = leofring
+	religion = faith_rohirric
+	culture = rohirrim
 
 	father = linebregdan1
 	mother = linebregdan2
@@ -6501,8 +6517,8 @@ linebregdan6 = {
 
 	dynasty = dynastybregdan
 
-	religion = faith_midde_court
-	culture = leofring
+	religion = faith_rohirric
+	culture = rohirrim
 
 	father = linebregdan1
 	mother = linebregdan2
@@ -6517,48 +6533,16 @@ linebregdan6 = {
 	}
 }
 
-linebregdan7 = {
-    name = CeolflE_d
-    female = yes
-
-    religion = faith_midde_court
-    culture = leofring
-
-    sexuality = heterosexual
-
-    diplomacy = 3
-    martial = 9
-    stewardship = 6
-    intrigue = 7
-    learning = 3
-    prowess = 2
-
-    trait = education_martial_4
-
-    7030.7.3 = {
-        birth = yes
-    }
-
-	7046.7.3 = {
-		trait = trusting
-    	trait = just
-    	trait = ambitious
-	}
-
-    7098.7.4 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
 
 linebregdan8 = {
     name = ME_rleswegn 
 
     dynasty = dynastybregdan
-    religion = faith_midde_court
-    culture = leofring
+    religion = faith_rohirric
+	culture = rohirrim
 
     father = linebregdan4
-    mother = linebregdan7
+    mother = linemorcagas9
 
     sexuality = heterosexual
 
@@ -6592,8 +6576,8 @@ linebregdan9 = {
     name = EalhflE_d
     female = yes
 
-    religion = faith_midde_court
-    culture = leofring
+    religion = faith_rohirric
+	culture = rohirrim
 
     sexuality = heterosexual
 
@@ -6623,8 +6607,8 @@ linebregdan10 = {
     name = Gamall 
 
     dynasty = dynastybregdan
-    religion = faith_midde_court
-    culture = leofring
+    religion = faith_rohirric
+	culture = rohirrim
 
     father = linebregdan8
     mother = linebregdan9
@@ -6661,8 +6645,8 @@ linebregdan11 = {
     name = E_lfwynn 
     female = yes
 
-    religion = faith_midde_court
-    culture = leofring
+    religion = faith_rohirric
+	culture = rohirrim
 
     sexuality = heterosexual
 
@@ -6692,8 +6676,8 @@ linebregdan12 = {
     name = Eadgyth 
     female = yes
 
-    religion = faith_midde_court
-    culture = leofring
+    religion = faith_rohirric
+	culture = rohirrim
 
     father = linebregdan10
     mother = linebregdan11
@@ -6726,8 +6710,8 @@ linebregdan13 = {
     name = Wulfrun
     female = yes
 
-    religion = faith_midde_court
-    culture = leofring
+    religion = faith_rohirric
+	culture = rohirrim
 
     father = linebregdan10
     mother = linebregdan11
@@ -6760,8 +6744,8 @@ linebregdan14 = {
     name = Cwenburg
     female = yes
 
-    religion = faith_midde_court
-    culture = leofring
+    religion = faith_rohirric
+	culture = rohirrim
 
     father = linebregdan10
     mother = linebregdan11
@@ -6794,8 +6778,8 @@ linebregdan15 = {
     name = Beorhtwine 
 
     dynasty = dynastybregdan
-    religion = faith_midde_court
-    culture = leofring
+    religion = faith_rohirric
+	culture = rohirrim
 
     father = linebregdan10
     mother = linebregdan11
@@ -6832,8 +6816,8 @@ linebregdan16 = {
     name = Leofwaru
     female = yes
 
-    religion = faith_midde_court
-    culture = leofring
+    religion = faith_rohirric
+	culture = rohirrim
 
     sexuality = heterosexual
 
@@ -6863,8 +6847,8 @@ linebregdan17 = {
     name = Wulfrun
     female = yes
 
-    religion = faith_midde_court
-    culture = leofring
+    religion = faith_rohirric
+	culture = rohirrim
 
     father = linebregdan15
     mother = linebregdan16
@@ -6897,8 +6881,8 @@ linebregdan18 = {
     name = BeornflE_d
     female = yes
 
-    religion = faith_midde_court
-    culture = leofring
+    religion = faith_rohirric
+	culture = rohirrim
 
     father = linebregdan15
     mother = linebregdan16
@@ -6931,8 +6915,8 @@ linebregdan19 = {
     name = Wihtburh
     female = yes
 
-    religion = faith_midde_court
-    culture = leofring
+    religion = faith_rohirric
+	culture = rohirrim
 
     father = linebregdan15
     mother = linebregdan16
@@ -6965,8 +6949,8 @@ linebregdan20 = {
     name = SE_xrE_d
 
     dynasty = dynastybregdan
-    religion = faith_midde_court
-    culture = leofring
+    religion = faith_rohirric
+	culture = rohirrim
 
     father = linebregdan15
     mother = linebregdan16
@@ -7003,8 +6987,8 @@ linebregdan21 = {
     name = LeofflE_d
     female = yes
 
-    religion = faith_midde_court
-    culture = leofring
+    religion = faith_rohirric
+	culture = rohirrim
 
     sexuality = heterosexual
 
@@ -19871,7 +19855,7 @@ linepregriming10 = {
     }
 }
 
-linegriming1 = {
+linegriming1 = { # Sets out from Drownholt to conquer/settled Wudcomb, and declares himself lord of the Brownlands. (Ignore that he doesn't own most of it) Kick-starts the spread of Withered Court after he converts
     name = Grim
 
     dynasty = dynasty_griming
@@ -23005,13 +22989,28 @@ linemorcargas9 = {
     religion = faith_midde_court
     culture = leofring
 
-    father = linemorcargas6
-	
-    7029.12.6 = {
+    sexuality = heterosexual
+
+    diplomacy = 3
+    martial = 9
+    stewardship = 6
+    intrigue = 7
+    learning = 3
+    prowess = 2
+
+    trait = education_martial_4
+
+    7030.7.3 = {
         birth = yes
     }
 
-    7079.1.6 = {
+	7046.7.3 = {
+		trait = trusting
+    	trait = just
+    	trait = ambitious
+	}
+
+    7098.7.4 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -27441,15 +27440,14 @@ lineaelfwarding17 = {
         death = { death_reason = death_murder }
     }
 }
-
 ### Line of Wolding ~ Chieftains of the Northern Undeeps // Long Winter Start Date ###
 
 linewolding1 = {
     name = Halstein
 
     dynasty = dynasty_wolding
-    religion = faith_fey_court
-    culture = leofring
+    religion = faith_rohirric
+    culture = rohirrim
 
     sexuality = heterosexual
 
@@ -27483,8 +27481,8 @@ linewolding2 = {
     name = Inge
     female = yes
 
-    religion = faith_fey_court
-    culture = leofring
+    religion = faith_rohirric
+    culture = rohirrim
 
     sexuality = heterosexual
 
@@ -27514,8 +27512,8 @@ linewolding3 = { # Long winter start date ruler
     name = Bard
 
     dynasty = dynasty_wolding
-    religion = faith_fey_court
-    culture = leofring
+    religion = faith_rohirric
+    culture = rohirrim
 
     father = linewolding1
     mother = linewolding2
@@ -27561,8 +27559,8 @@ linewolding3sister = {
 	female = yes
 
     dynasty = dynasty_wolding
-    religion = faith_fey_court
-    culture = leofring
+    religion = faith_rohirric
+    culture = rohirrim
 
     father = linewolding1
     mother = linewolding2
@@ -27626,8 +27624,8 @@ linewolding5 = {
     name = Halstein
 
     dynasty = dynasty_wolding
-    religion = faith_fey_court
-    culture = leofring
+    religion = faith_rohirric
+    culture = rohirrim
 
     father = linewolding3
     mother = linewolding4
@@ -27664,8 +27662,8 @@ linewolding6 = {
     name = Cornelia
     female = yes
 
-    religion = faith_fey_court
-    culture = leofring
+    religion = faith_rohirric
+    culture = rohirrim
 
     sexuality = heterosexual
 
@@ -27695,8 +27693,8 @@ linewolding7 = {
     name = Brathalwin
 
     dynasty = dynasty_wolding
-    religion = faith_fey_court
-    culture = leofring
+    religion = faith_rohirric
+    culture = rohirrim
 
     father = linewolding5
     mother = linewolding6
@@ -27733,8 +27731,8 @@ linewolding8 = {
     name = Widonu
     female = yes
 
-    religion = faith_fey_court
-    culture = leofring
+    religion = faith_rohirric
+    culture = rohirrim
 
     sexuality = heterosexual
 
@@ -27764,8 +27762,8 @@ linewolding9 = {
     name = Ric
 
     dynasty = dynasty_wolding
-    religion = faith_fey_court
-    culture = leofring
+    religion = faith_rohirric
+    culture = rohirrim
 
     father = linewolding7
     mother = linewolding8
@@ -27802,8 +27800,8 @@ linewolding10 = {
     name = Beawyn
     female = yes
 
-    religion = faith_fey_court
-    culture = leofring
+    religion = faith_rohirric
+    culture = rohirrim
 
     sexuality = heterosexual
 
@@ -27833,8 +27831,8 @@ linewolding11 = {
     name = Hallam
 
     dynasty = dynasty_wolding
-    religion = faith_fey_court
-    culture = leofring
+    religion = faith_rohirric
+    culture = rohirrim
 
     father = linewolding7
     mother = linewolding8
@@ -27871,8 +27869,8 @@ linewolding12 = {
     name = Ingaborg
     female = yes
 
-    religion = faith_fey_court
-    culture = leofring
+    religion = faith_rohirric
+    culture = rohirrim
 
     sexuality = heterosexual
 
