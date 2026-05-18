@@ -494,48 +494,69 @@ decision_fate_of_khorsaj = { # RoA corsair decision
 
 	# EFFECT
 	effect = {
-		if = {
-			limit = { scope:decision_fate_of_khorsaj_bellakar = yes }
-			custom_tooltip = decision_fate_of_khorsaj_bellakar_tt
-			start_travel_plan = {
-				destination = title:c_korlea.title_province
-				return_trip = yes
-				players_use_planner = no
-				on_arrival_event = lotr_bozisha_miraz.0501
-				on_arrival_destinations = all_but_last
+		custom_tooltip = decision_fate_of_khorsaj_travel_tt
+		add_character_modifier = {
+			modifier = khorsaj_safe_travels
+			years = 2
+		}
+		hidden_effect = { #give free caravan master
+			if = {
+				limit = { NOT = { employs_court_position = travel_leader_court_position } }
+				create_character = {
+					template = travel_leader_court_position_template
+					employer = root
+					save_scope_as = caravan_master
+				}
+				appoint_court_position = {
+					recipient = scope:caravan_master
+					court_position = travel_leader_court_position
+				}
 			}
 		}
-		if = {
-			limit = { scope:decision_fate_of_khorsaj_anballukhor = yes }
-			custom_tooltip = decision_fate_of_khorsaj_anballukhor_tt
-			start_travel_plan = {
-				destination = title:c_tariketh_an_kharat.title_province
-				return_trip = yes
-				players_use_planner = no
-				on_arrival_event = lotr_bozisha_miraz.0502
-				on_arrival_destinations = all_but_last
+		hidden_effect = {
+			if = {
+				limit = { scope:decision_fate_of_khorsaj_bellakar = yes }
+				custom_tooltip = decision_fate_of_khorsaj_bellakar_tt
+				start_travel_plan = {
+					destination = title:c_korlea.title_province
+					return_trip = yes
+					players_use_planner = no
+					on_arrival_event = lotr_bozisha_miraz.0501
+					on_arrival_destinations = all_but_last
+				}
 			}
-		}
-		if = {
-			limit = { scope:decision_fate_of_khorsaj_ray = yes }
-			custom_tooltip = decision_fate_of_khorsaj_ray_tt
-			start_travel_plan = {
-				destination = title:c_bozisha_dar.title_province
-				return_trip = yes
-				players_use_planner = no
-				on_arrival_event = lotr_bozisha_miraz.0503
-				on_arrival_destinations = all_but_last
+			if = {
+				limit = { scope:decision_fate_of_khorsaj_anballukhor = yes }
+				custom_tooltip = decision_fate_of_khorsaj_anballukhor_tt
+				start_travel_plan = {
+					destination = title:c_tariketh_an_kharat.title_province
+					return_trip = yes
+					players_use_planner = no
+					on_arrival_event = lotr_bozisha_miraz.0502
+					on_arrival_destinations = all_but_last
+				}
 			}
-		}
-		if = {
-			limit = { scope:decision_fate_of_khorsaj_corsairs = yes }
-			custom_tooltip = decision_fate_of_khorsaj_corsairs_tt
-			start_travel_plan = {
-				destination = title:c_sunira.title_province
-				return_trip = yes
-				players_use_planner = no
-				on_arrival_event = lotr_bozisha_miraz.0504
-				on_arrival_destinations = all_but_last
+			if = {
+				limit = { scope:decision_fate_of_khorsaj_ray = yes }
+				custom_tooltip = decision_fate_of_khorsaj_ray_tt
+				start_travel_plan = {
+					destination = title:c_bozisha_dar.title_province
+					return_trip = yes
+					players_use_planner = no
+					on_arrival_event = lotr_bozisha_miraz.0503
+					on_arrival_destinations = all_but_last
+				}
+			}
+			if = {
+				limit = { scope:decision_fate_of_khorsaj_corsairs = yes }
+				custom_tooltip = decision_fate_of_khorsaj_corsairs_tt
+				start_travel_plan = {
+					destination = title:c_sunira.title_province
+					return_trip = yes
+					players_use_planner = no
+					on_arrival_event = lotr_bozisha_miraz.0504
+					on_arrival_destinations = all_but_last
+				}
 			}
 		}
 		
