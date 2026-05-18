@@ -1216,7 +1216,7 @@ arnor.8003 = { #The Gates of Fornost
 	theme = diplomacy_majesty_focus
 	trigger = { # Keep the event from (somehow) firing twice
 		NOT = {	has_character_flag = had_event_fornost_arrival }
-		NOT = { has_title = title:c_killarbrag }
+		NOT = { has_title = title:c_auchleathan }
 	}
 	immediate = {
 		character:lineisildur18 = { save_scope_as = argeleb }
@@ -1255,7 +1255,7 @@ arnor.8004 = { #A Bold Proposal
 	theme = diplomacy_majesty_focus
 	trigger = { # Keep the event from (somehow) firing twice
 		NOT = {	has_character_flag = had_event_fornost_arrival }
-		NOT = { has_title = title:c_killarbrag }
+		NOT = { has_title = title:c_auchleathan }
 	}
 	immediate = {
 		character:linearamir27 = { save_scope_as = duinfinn }
@@ -1306,7 +1306,7 @@ arnor.8005 = { #The King's Decree - Get granted land or service by King of Arthe
 	theme = diplomacy_majesty_focus
 	# trigger = { # Keep the event from (somehow) firing twice
 	# 	NOT = {	has_character_flag = had_event_fornost_arrival }
-	# 	NOT = { has_title = title:c_killarbrag }
+	# 	NOT = { has_title = title:c_auchleathan }
 	# }
 	immediate = {
 		character:lineisildur11 = { save_scope_as = earendur }
@@ -1401,15 +1401,15 @@ arnor.8005 = { #The King's Decree - Get granted land or service by King of Arthe
 	}
 }
 
-arnor.8006 = { #Set up for Culainn's new home in Killarbrag
+arnor.8006 = { #Set up for Culainn's new home in Auchleathan
 	hidden = yes
 	immediate = {
-		trigger_event = arnor.8007 #Get Killarbrag
+		trigger_event = arnor.8007 #Get Auchleathan
 		trigger_event = arnor.8008 #Swear fealty to Argeleb
 		trigger_event = arnor.7007 #Hwaldar takes titles in the Angle
 		set_variable = cannot_cancel_travel
-		start_travel_plan = { #Travel to Killarbrag
-			destination = title:c_killarbrag.title_province
+		start_travel_plan = { #Travel to Auchleathan
+			destination = title:c_auchleathan.title_province
 			on_arrival_event  = arnor.8009
 			return_trip = no
 			players_use_planner = no
@@ -1432,26 +1432,26 @@ arnor.8006 = { #Set up for Culainn's new home in Killarbrag
 	}
 }	
 
-arnor.8007 = { #hidden event to give Killarbrag to Culainn of the Aramirach
+arnor.8007 = { #hidden event to give Auchleathan to Culainn of the Aramirach
 	hidden = yes
 	immediate = {
 		character:linearamir33 = { save_scope_as = culainn }
 		
-		title:c_killarbrag = {
+		title:c_auchleathan = {
 			#change_government_type = feudal_government
-			set_coa = c_killarbrag
+			set_coa = c_auchleathan
 		}
 		create_title_and_vassal_change = {
 			type = usurped
 			save_scope_as = title_change
 			add_claim_on_loss = yes
 		}
-		province:4499 = { #preconstruct some buildings
+		province:4486 = { #preconstruct some buildings
 			set_holding_type = castle_holding
 			add_building = logging_camps_01
 			add_building = warrior_lodges_01
 		}
-		title:c_killarbrag = {
+		title:c_auchleathan = {
 			set_county_culture = scope:culainn.culture
 			set_county_faith = scope:culainn.faith
 			change_development_level = 5	
@@ -1464,7 +1464,7 @@ arnor.8007 = { #hidden event to give Killarbrag to Culainn of the Aramirach
 		resolve_title_and_vassal_change = scope:title_change
 		
 		scope:culainn = {
-			set_realm_capital = title:c_killarbrag
+			set_realm_capital = title:c_auchleathan
 		}
 	}
 }
