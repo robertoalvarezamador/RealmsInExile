@@ -257,7 +257,7 @@ arnor.7002 = { #Fight or Flight?
 		hidden_effect = {
 			scope:duinfinn = {
 				trigger_event = {
-					id = arnor.8001 #Mellondir's flight has severe repercussions for the Aramirach
+					id = arnor.8001 #Mellondir's flight has severe consequences for the Aramirach
 					days = 1
 				}
 			}
@@ -1090,44 +1090,93 @@ arnor.8001 = { #Mellondir III has abandoned us, flee to Arthedain with what is l
 	option = { #Go to Arthedain
 		name = arnor.8001.a
 		custom_tooltip = event_arnor_08001_a
+
+		scope:duinfinn = { death = { death_reason = death_shot_by_arrows } }
+		scope:gaidiar = { death = { death_reason = death_attacked } }
+		scope:ethniu = { death = { death_reason = death_attacked } }
+		scope:emergaid = { death = { death_reason = death_attacked } }
+		scope:righa = { death = { death_reason = death_attacked } }
+		scope:rhagangr = { death = { death_reason = death_attacked } }
+		scope:aoife = { death = { death_reason = death_attacked } }
+		scope:medb = { death = { death_reason = death_attacked } }
+		scope:brogan = { death = { death_reason = death_attacked } }
+		scope:liadain = { death = { death_reason = death_attacked } }
+		scope:etain = { death = { death_reason = death_attacked } }
+
+		scope:culainn = { 
+			trigger_event = arnor.8002 #Flee to Arthedain
+			days = 1
+		}
+	}
+}
+
+arnor.8002 = { #Travel to Arthedain
+    content_source = realms_dlc
+	type = character_event
+	title = arnor.8002.t
+	desc = arnor.8002.desc
+	theme = travel
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+	immediate = {
+		character:linebroccach = { save_scope_as = hwaldar }
+		character:linemelosse33 = { save_scope_as = mellondir }
+		character:linearamir27 = { save_scope_as = duinfinn }
+		character:linearamir33 = { save_scope_as = culainn }
+		character:linehunen29brotherbastard = { save_scope_as = midhir }
+		
+		hidden_effect = { #give free caravan master
+			create_character = {
+				template = travel_leader_court_position_template
+				employer = root
+				save_scope_as = caravan_master
+			}
+			if = {
+				limit = { NOT = { employs_court_position = travel_leader_court_position } }
+				appoint_court_position = {
+					recipient = scope:caravan_master
+					court_position = travel_leader_court_position
+				}
+			}
+		}
+	}
+	option = { #Go to Arthedain
+		name = arnor.8002.a
+		custom_tooltip = event_arnor_08002_a
 		set_variable = cannot_cancel_travel
 		start_travel_plan = { #Travel to Fornost
 			destination = title:c_fornost.title_province
-			on_arrival_event = arnor.8002
+			on_arrival_event = arnor.8003
 			return_trip = no
 			players_use_planner = no
 			on_arrival_destinations = none
 		}
-		scope:duinfinn = { #Making sure Duinfinn's son and friend end up at his new court
-			add_courtier = scope:culainn
-			add_courtier = scope:midhir
-		}
-
-		scope:gaidiar = { death = { death_reason = death_execution killer = scope:hwaldar } }
-		scope:ethniu = { death = { death_reason = death_execution killer = scope:hwaldar } }
-		scope:emergaid = { death = { death_reason = death_execution killer = scope:hwaldar } }
-		scope:righa = { death = { death_reason = death_execution killer = scope:hwaldar } }
-		scope:rhagangr = { death = { death_reason = death_execution killer = scope:hwaldar } }
-		scope:aoife = { death = { death_reason = death_execution killer = scope:hwaldar } }
-		scope:medb = { death = { death_reason = death_execution killer = scope:hwaldar } }
-		scope:brogan = { death = { death_reason = death_execution killer = scope:hwaldar } }
-		scope:liadain = { death = { death_reason = death_execution killer = scope:hwaldar } }
-		scope:etain = { death = { death_reason = death_execution killer = scope:hwaldar } }
+		add_courtier = scope:midhir
 	}
 }
 
-arnor.8002 = { #Arrive in Fornost, get granted land
+arnor.8003 = { #Arrive in Fornost, get granted land
 	content_source = realms_dlc
 	type = character_event
-	title = arnor.8002.t
-	desc = arnor.8002.desc
+	title = arnor.8003.t
+	desc = arnor.8003.desc
 	theme = realm
 	trigger = { # Keep the event from (somehow) firing twice
 		NOT = {	has_character_flag = had_event_fornost_arrival }
 		NOT = { has_title = title:c_killarbrag }
 	}
+	immediate = {
+		character:linebroccach = { save_scope_as = hwaldar }
+		character:linemelosse33 = { save_scope_as = mellondir }
+		character:linearamir27 = { save_scope_as = duinfinn }
+		character:linearamir33 = { save_scope_as = culainn }
+		character:linehunen29brotherbastard = { save_scope_as = midhir }
+		character:lineisildur18niece = { save_scope_as = elweth }
+	}
 	override_background = {
-		reference = throne_room
+		reference = throne_room_dunedain
     }
 	left_portrait = {
 		character = root
@@ -1135,17 +1184,28 @@ arnor.8002 = { #Arrive in Fornost, get granted land
 	}
 	right_portrait = {
 		character = scope:argeleb
-		animation = personality_compassionate
+		animation = personality_rational
+	}
+
+	lower_left_portrait = {
+		character = scope:hwaldar
+	}
+	lower_center_portrait = {
+		character = scope:elweth
+	}
+	lower_right_portrait = {
+		character = scope:midhir
 	}
 	
 	immediate = {
 		character:lineisildur18 = { save_scope_as = argeleb }
 		character:linebroccach = { save_scope_as = hwaldar }
 		character:linerhudaur3 = { save_scope_as = elenthorn }
+		character:linehunen29brotherbastard = { save_scope_as = midhir }
 	}
 	option = { #get a border province, become vassal
-		name = arnor.8002.a
-		custom_tooltip = event_arnor_08002_a
+		name = arnor.8003.a
+		custom_tooltip = event_arnor_08003_a
 		add_character_flag = had_event_fornost_arrival
 		scope:argeleb = { # TEMP, adapt for Aramirach
 			trigger_event = arnor.1201 #Argeleb considers your request
@@ -1157,7 +1217,7 @@ arnor.8002 = { #Arrive in Fornost, get granted land
 	}
 	
 	option = { #We shall roam these lands until we can return
-		name = arnor.8002.b
+		name = arnor.8003.b
 		#add_prestige = minor_prestige_gain
 		trigger = { has_dlc_feature = roads_to_power }
 		save_scope_as = adventurer
