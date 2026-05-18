@@ -38,6 +38,7 @@ lineofeorl1 = { # Eorl the Young
 
 	6518.9.16 = {
 		birth = yes
+		add_character_flag = no_auto_family
 	}
 	6527.4.12 = {
 		effect = { # Westron is the trade and diplomatic tongue of the Westlands!
@@ -58,27 +59,10 @@ lineofeorl1 = { # Eorl the Young
 		dynasty = dynasty_eorl
 	}
 	6545.1.1 = {
-        add_spouse = lineofeorl1wife #fictional wife of king
+        add_spouse = linefeorthwine5sister #fictional wife of king
     }
 	6578.8.3 = {
 		death = { death_reason = death_battle }
-	}
-}
-lineofeorl1wife = {
-	name = Eadburg
-	female = yes
-
-	religion = faith_rohirric
-	culture = eotheod
-
-	6522.7.28 = {
-		birth = yes
-	}
-	6543.7.15 = {
-		culture = rohirrim
-	}
-	6594.10.18 = {
-		death = { death_reason = death_old_age }
 	}
 }
 
@@ -93,30 +77,16 @@ lineofeorl2 = {
 	trait = cavalry_leader
 
 	father = lineofeorl1
-	mother = lineofeorl1wife
+	mother = linefeorthwine5sister
 
 	6545.5.11 = {
 		birth = yes
 	}
 	6570.1.1 = {
-        add_spouse = lineofeorl2wife #fictional wife of king
+        add_spouse = lineofcelmund3sister #fictional wife of king
     }
 	6603.5.15 = {
 		death = { death_reason = death_stress }
-	}
-}
-lineofeorl2wife = {
-	name = BurgflE_d
-	female = yes
-
-	religion = faith_rohirric
-	culture = rohirrim
-
-	6548.9.7 = {
-		birth = yes
-	}
-	6613.5.9 = {
-		death = { death_reason = death_old_age }
 	}
 }
 
@@ -127,7 +97,7 @@ lineofeorl3 = {
 	culture = rohirrim
 
 	father = lineofeorl2
-	mother = lineofeorl2wife
+	mother = lineofcelmund3sister
 
 	trait = brave
 	trait = stubborn
@@ -160,7 +130,7 @@ lineofeorl4 = { # Aldor the Old
 		birth = yes
 	}
 	6601.1.1 = {
-        add_spouse = lineofeorl4wife #fictional wife of king
+        add_spouse = lineofathellaf3sister #fictional wife of king
     }
 	6640.1.1 = {
 	    give_nickname = nick_the_old
@@ -197,28 +167,14 @@ lineofeorl5 = {
 	trait = cavalry_leader
 #	trait = twin
 	father = lineofeorl4
-	mother = lineofeorl4wife
+	mother = lineofathellaf3sister
 	6603.12.12 = {
 		birth = yes
 	}
 	6623.1.1 = {
-        add_spouse = lineofeorl5wife #fictional wife of king
+        add_spouse = lineordlac5sister #fictional wife of king
     }
 	6692.1.16 = {
-		death = { death_reason = death_old_age }
-	}
-}
-lineofeorl5wife = {
-	name = E_thelhild
-	female = yes
-
-	religion = faith_rohirric
-	culture = rohirrim
-
-	6604.9.9 = {
-		birth = yes
-	}
-	6692.5.21 = {
 		death = { death_reason = death_old_age }
 	}
 }
@@ -230,7 +186,7 @@ lineofeorl6 = {
 	culture = rohirrim
 	
 	father = lineofeorl5
-	mother = lineofeorl5wife
+	mother = lineordlac5sister
 	
 	trait = cavalry_leader
 	
@@ -260,28 +216,14 @@ lineofeorl7 = {
 		birth = yes
 	}
 	6676.1.1 = {
-		add_spouse = lineofeorl7wife #fictional wife of king
+		add_spouse = linetordag7sister #fictional wife of king
 	}
 	6732.9.8 = {
 		death = { death_reason = death_old_age }
 	}
 }
-lineofeorl7wife = {
-	name = Leofwaru
-	female = yes
 
-	religion = faith_rohirric
-	culture = rohirrim
-	
-	6653.8.10 = {
-		birth = yes
-	}
-	6730.7.19 = {
-		death = { death_reason = death_old_age }
-	}
-}
-
-lineofeorl8 = { # SHOULD NOT BE ANY WAY RELATED TO THE CLAIM OF FRECA. THEIR CLAIM COMES FROM BEING A BASTARD SON OF FREAWINE
+lineofeorl8 = { # SHOULD NOT BE IN ANY WAY RELATED TO THE CLAIM OF FRECA. THEIR CLAIM COMES FROM BEING A BASTARD SON OF FREAWINE
 	name = Galwyn
 	female = yes
 
@@ -301,9 +243,6 @@ lineofeorl8 = { # SHOULD NOT BE ANY WAY RELATED TO THE CLAIM OF FRECA. THEIR CLA
 	6654.4.14 = {
 		birth = yes
 	}
-	#6678.5.18 = {
-    #    add_spouse = lineprefreca2
-    #}
 	
 	6733.3.23 = {
 		death = { death_reason = death_natural_causes }
@@ -317,7 +256,7 @@ lineofeorl9 = {
 	culture = rohirrim
 	
 	father = lineofeorl7
-	mother = lineofeorl7wife
+	mother = linetordag7sister
 	
 	trait = cavalry_leader
 	
@@ -325,23 +264,9 @@ lineofeorl9 = {
 		birth = yes
 	}
 	6699.3.1 = {
-		add_spouse = lineofeorl9wife #fictional wife of king
+		add_spouse = lineeasthere7sister #fictional wife of king
 	}
 	6751.9.26 = {
-		death = { death_reason = death_old_age }
-	}
-}
-lineofeorl9wife = {
-	name = Ecgfrida
-	female = yes
-
-	religion = faith_rohirric
-	culture = rohirrim
-	
-	6678.9.20 = {
-		birth = yes
-	}
-	6753.7.19 = {
 		death = { death_reason = death_old_age }
 	}
 }
@@ -352,7 +277,7 @@ lineofeorl10 = {
 	culture = rohirrim
 	
 	father = lineofeorl9
-	mother = lineofeorl9wife
+	mother = lineeasthere7sister
 	
 	trait = physique_good_1
 	trait = cavalry_leader
@@ -361,39 +286,10 @@ lineofeorl10 = {
 		birth = yes
 	}
 	6722.3.1 = {
-		add_spouse = lineofeorl10wife
+		add_spouse = lineetheodmar27sister #fictional wife of king
 	}
 	6774.4.9 = {
 		death = { death_reason = death_old_age }
-	}
-}
-lineofeorl10wife = {
-	name = Galwyn
-	female = yes
-
-	religion = faith_rohirric
-	culture = rohirrim
-	
-	trait = brave
-	trait = stubborn
-	trait = diligent
-
-	trait = physique_good_2
-
-	diplomacy = 6
-	martial = 8
-	stewardship = 4
-	intrigue = 4
-	learning = 1
-	prowess = 7
-
-	trait = education_martial_2
-	
-	6704.5.24 = {
-		birth = yes
-	}
-	6786.4.9 = {
-		death = { death_reason = death_natural_causes }
 	}
 }
 lineofeorl11 = { # Helm Hammerhand
@@ -404,7 +300,7 @@ lineofeorl11 = { # Helm Hammerhand
 	dna = helm_dna
 	
 	father = lineofeorl10
-	mother = lineofeorl10wife
+	mother = lineetheodmar27sister
 	
 	diplomacy = 8
 	martial = 10
@@ -427,7 +323,7 @@ lineofeorl11 = { # Helm Hammerhand
 		birth = yes
 	}
 	6758.1.26 = {
-		add_spouse = lineomarhath11sister
+		add_spouse = lineofmarhath11sister
 		#effect = {
         #    add_trait_xp = {
         #        trait = cavalry_leader
@@ -467,7 +363,7 @@ lineofeorl12 = {
 	culture = rohirrim
 
 	father = lineofeorl10
-	mother = lineofeorl10wife
+	mother = lineetheodmar27sister
 
 	trait = content
 	trait = just 
@@ -498,7 +394,7 @@ lineofeorl13 = {
 	dna = haleth_dna
 
 	father = lineofeorl11
-	mother = lineomarhath11sister
+	mother = lineofmarhath11sister
 
 	sexuality = heterosexual
 	
@@ -548,7 +444,7 @@ lineofeorl14 = {
 	dna = hamahelmson_dna
 
 	father = lineofeorl11
-	mother = lineomarhath11sister
+	mother = lineofmarhath11sister
 
 	sexuality = heterosexual
 
@@ -598,7 +494,7 @@ lineofeorl15 = {
 	dna = hera_dna
 
 	father = lineofeorl11
-	mother = lineomarhath11sister
+	mother = lineofmarhath11sister
 
 	sexuality = heterosexual
 	
@@ -746,26 +642,13 @@ lineofeorl18 = {
 		trait = gregarious
 	}
 	6835.1.1 = {
-		add_spouse = lineofeorl18wife #fictional wife of king
+		add_spouse = linetorferthing15 #fictional wife of king
 	}
 	6884.7.19 = {
 		death = { death_reason = death_battle } # Slain by orcs at Dunharrow
 	}
 }
-lineofeorl18wife = {
-	name = Gunhilda
-	female = yes
 
-	religion = faith_rohirric
-	culture = rohirrim
-
-	6815.8.18 = {
-		birth = yes
-	}
-	6892.7.19 = {
-		death = { death_reason = death_old_age }
-	}
-}
 lineofeorl19 = {
 	name = Folca
 
@@ -774,7 +657,7 @@ lineofeorl19 = {
 	culture = rohirrim
 	
 	father = lineofeorl18
-	mother = lineofeorl18wife
+	mother = linetorferthing15
 
 	trait = vengeful
 	trait = brave
@@ -1166,6 +1049,7 @@ lineofeorl28wife = {
 	dna = theodenswife_dna
 
 	father = lineelfhelm10 # 'of Eastfold' according to POME
+	mother = lineelfhelm10wife #fictional
 
 	trait = beauty_good_1
 
@@ -1378,6 +1262,9 @@ lineofeofor1 = { # Eofor
 	6588.11.20 = {
 		birth = yes
 	}
+	6615.11.20 = {
+		add_spouse = lineetheodmar21sister #fictional
+	}
 	6680.1.5 = {
 		death = yes
 	}
@@ -1391,6 +1278,7 @@ lineofeofor2 = {
 	culture = rohirrim
 
 	father = lineofeofor1
+	mother = lineetheodmar21sister
 	6620.1.2 = {
 		birth = yes
 	}
@@ -1592,7 +1480,24 @@ lineofeofor13 = {
 	6864.5.12 = {
 		birth = yes
 	}
+	6906.2.9 = {
+		add_spouse = lineofeofor13wife
+	}
 	6950.4.20 = {
+		death = yes
+	}
+}
+lineofeofor13wife = {
+	name = E_thelrE_da
+	female = yes
+
+	religion = faith_rohirric
+	culture = rohirrim
+
+	6888.6.14 = {
+		birth = yes
+	}
+	6966.8.10 = {
 		death = yes
 	}
 }
@@ -1604,8 +1509,26 @@ lineofeofor14 = {
 	culture = rohirrim
 
 	father = lineofeofor13
+	mother = lineofeofor13wife
 
 	6911.6.6 = {
+		birth = yes
+	}
+	6945.6.6 = {
+		add_spouse = lineofeofor14wife
+	}
+	6987.10.25 = {
+		death = yes
+	}
+}
+lineofeofor14wife = {
+	name = E_lfflE_d
+	female = yes
+
+	religion = faith_rohirric
+	culture = rohirrim
+
+	6924.8.12 = {
 		birth = yes
 	}
 	6987.10.25 = {
@@ -1620,9 +1543,13 @@ lineofeofor15 = {
 	culture = rohirrim
 
 	father = lineofeofor14
+	mother = lineofeofor14wife
 
 	6951.11.6 = {
 		birth = yes
+	}
+	6981.11.6 = {
+		add_spouse = lineofmarhath21
 	}
 	7019.4.4 = {
 		death = yes
@@ -1639,6 +1566,7 @@ lineofeofor16 = {
 	dna = eomund_dna
 
 	father = lineofeofor15
+	mother = lineofmarhath21
 
 	trait = education_martial_3
 	trait = physique_good_2
@@ -2209,7 +2137,24 @@ lineerkenbrand7 = {
 	6921.9.5 = {
 		birth = yes
 	}
+	6949.9.5 = {
+		add_spouse = lineerkenbrand7wife
+	}
 	6991.4.7 = {
+		death = yes
+	}
+}
+lineerkenbrand7wife = {
+	name = Maud
+	female = yes
+
+	religion = faith_rohirric
+	culture = rohirrim
+
+	6924.9.5 = {
+		birth = yes
+	}
+	7002.3.17 = {
 		death = yes
 	}
 }
@@ -2222,11 +2167,29 @@ lineerkenbrand8 = {
 	culture = rohirrim
 
 	father = lineerkenbrand7
+	mother = lineerkenbrand7wife
 
 	6951.11.14 = {
 		birth = yes
 	}
+	6985.11.14 = {
+		add_spouse = lineerkenbrand8wife
+	}
 	7007.3.17 = {
+		death = yes
+	}
+}
+lineerkenbrand8wife = {
+	name = Hungifu
+	female = yes
+
+	religion = faith_rohirric
+	culture = rohirrim
+
+	6961.6.18 = {
+		birth = yes
+	}
+	7027.8.14 = {
 		death = yes
 	}
 }
@@ -2244,7 +2207,8 @@ lineerkenbrand10 = { # Erkenbrand
 	trait = education_martial_4
 	trait = forder
 
-	father= lineerkenbrand8
+	father = lineerkenbrand8
+	mother = lineerkenbrand8wife
 
 	6990.11.29 = {
 		birth = yes
@@ -2306,6 +2270,7 @@ lineerkenbrand9 = {
 	sexuality = heterosexual
 
 	father = lineerkenbrand8
+	mother = lineerkenbrand8wife
 
 	trait = calm
 	trait = lustful
@@ -2459,24 +2424,61 @@ linegrima4 = {
 	6937.9.5 = {
 		birth = yes
 	}
+	6967.9.5 = {
+		add_spouse = linegrima4wife
+	}
 	7009.5.7 = {
 		death = yes
 	}
 }
 
+linegrima4wife = {
+	name = Gytha
+	female = yes
+
+	religion = faith_rohirric
+	culture = rohirrim
+
+	6940.4.15 = {
+		birth = yes
+	}
+	7006.6.11 = {
+		death = yes
+	}
+}
+
 linegrima5 = {
-	name=G_alm_od #son of Grimwulf
+	name = G_alm_od #son of Grimwulf
 	dynasty = dynastygrima
 
 	religion = faith_rohirric
 	culture = rohirrim
 
-	father=linegrima4
+	father = linegrima4
+	mother = linegrima4wife
 
 	6970.5.18 = {
 		birth = yes
 	}
+	7000.9.5 = {
+		add_spouse = linegrima5wife
+	}
 	7027.1.6 = {
+		death = yes
+	}
+}
+
+linegrima5wife = {
+	name = Godgifu
+	female = yes
+
+	religion = faith_rohirric
+	culture = rohirrim
+
+	6971.3.10 = {
+		birth = yes
+	}
+	7029.5.8 = {
 		death = yes
 	}
 }
@@ -2508,7 +2510,8 @@ linegrima6 = { # Gríma Wormtongue
 
 	dna = grima_dna
 
-	father=linegrima5
+	father = linegrima5
+	mother = linegrima5wife
 
 	7009.8.8 = {
 		birth = yes
@@ -2558,7 +2561,7 @@ lineelfhelm0 = { # Fictional daugher of King Déor to create the line
 	culture = rohirrim
 
 	father = lineofeorl9
-	mother = lineofeorl9wife
+	mother = lineeasthere7sister
 
 	female=yes
 
@@ -2737,6 +2740,24 @@ lineelfhelm10 = {
 	6944.4.3 = {
 		birth = yes
 	}
+	6974.4.3 = {
+		add_spouse = lineelhelm10wife
+	}
+	7005.11.20 = {
+		death = yes
+	}
+}
+
+lineelfhelm10wife = {
+	name=Eanswith
+	female = yes
+
+	religion = faith_rohirric
+	culture = rohirrim
+
+	6948.4.3 = {
+		birth = yes
+	}
 	7005.11.20 = {
 		death = yes
 	}
@@ -2749,12 +2770,31 @@ lineelfhelm11 = {
 	religion = faith_rohirric
 	culture = rohirrim
 
-	father=lineelfhelm10
+	father = lineelfhelm10
+	mother = lineelfhelm10wife
 
 	6977.5.12 = {
 		birth = yes
 	}
+	7000.5.12 = {
+		add_spouse = lineelfhelm11wife
+	}
 	7022.1.2 = {
+		death = yes
+	}
+}
+
+lineelfhelm11wife = {
+	name=Beorhtwaru
+	female = yes
+
+	religion = faith_rohirric
+	culture = rohirrim
+
+	6979.8.2 = {
+		birth = yes
+	}
+	7027.2.8 = {
 		death = yes
 	}
 }
@@ -2768,6 +2808,7 @@ lineelfhelm12 = { # Elfhelm
 	culture = rohirrim
 
 	father = lineelfhelm11
+	mother = lineelfhelm11wife
 
 	trait = education_martial_3
 
@@ -2790,7 +2831,8 @@ lineelfhelm13 = {
 	religion = faith_rohirric
 	culture = rohirrim
 
-	father=lineelfhelm11
+	father = lineelfhelm11
+	mother = lineelfhelm11wife
 
 	7013.4.4 = {
 		birth = yes
@@ -2854,7 +2896,27 @@ linegamling3 = {
 	6915.9.9 = {
 		birth = yes
 	}
+	6945.9.9 = {
+		add_spouse = linegamling3wife
+	}
 	6970.5.13 = {
+		death = yes
+	}
+}
+linegamling3wife = {
+	name = Mildrith
+	female = yes
+
+	religion = faith_rohirric
+	culture = rohirrim
+
+	father = linegamling1
+	mother = linegamling2
+
+	6927.4.12 = {
+		birth = yes
+	}
+	6990.4.8 = {
 		death = yes
 	}
 }
@@ -2867,11 +2929,29 @@ linegamling4 = {
 	culture = rohirrim
 
 	father = linegamling3
+	mother = linegamling3wife
 
 	6949.2.15 = {
 		birth = yes
 	}
+	6975.2.15 = {
+		add_spouse = linegamling4wife
+	}
 	7007.12.4 = {
+		death = yes
+	}
+}
+linegamling4wife = {
+	name = Gytha
+	female = yes
+
+	religion = faith_rohirric
+	culture = rohirrim
+
+	6951.6.8 = {
+		birth = yes
+	}
+	7019.12.4 = {
 		death = yes
 	}
 }
@@ -2887,6 +2967,7 @@ linegamling5 = { # Gamling the Old
 	culture = rohirrim
 
 	father = linegamling4
+	mother = linegamling4wife
 
 	trait = education_martial_3
 
@@ -2895,6 +2976,9 @@ linegamling5 = { # Gamling the Old
 		effect = {
 			add_character_flag = has_scripted_appearance
 		}
+	}
+	7010.1.1 = {
+		add_spouse = lineofathellaf36
 	}
 	7033.1.1 = {
 		employer = lineerkenbrand10
@@ -2913,7 +2997,7 @@ linegamling6 = {
 	culture = rohirrim
 
 	father = linegamling5
-	
+	mother = lineofathellaf36
 
 	7013.6.19 = {
 		birth = yes
@@ -2935,6 +3019,7 @@ linegamling7 = { # Gamling's son, serves under Theodred and then Erkenbrand at t
 	culture = rohirrim
 
 	father = linegamling5
+	mother = lineofathellaf36
 
 	7016.12.24 = {
 		birth = yes
@@ -3312,7 +3397,24 @@ linegrimbold6 = {
 	6967.12.28 = {
 		birth = yes
 	}
+	7000.12.28 = {
+		add_spouse = linegrimbold6wife
+	}
 	7020.6.13	= {
+		death = yes
+	}
+}
+linegrimbold6wife = {
+	name = _Eogrim
+	female = yes
+
+	religion = faith_rohirric
+	culture = rohirrim
+
+	6970.8.8 = {
+		birth = yes
+	}
+	7025.3.3 = {
 		death = yes
 	}
 }
@@ -3326,6 +3428,7 @@ linegrimbold10 = { # Grimbold of Grimslade
 	dna = grimbold_dna
 
 	father = linegrimbold6
+	mother = linegrimbold6wife
 
 	trait = education_martial_2
 
@@ -3369,6 +3472,7 @@ linegrimbold9 = {
 	culture = rohirrim
 
 	father = linegrimbold6
+	mother = linegrimbold6wife
 
 	female = yes
 
@@ -3638,6 +3742,23 @@ lineceorl2 = {
 	6954.6.6 = {
 		birth = yes
 	}
+	6984.6.6 = {
+		add_spouse = lineceorl2wife
+	}
+	7006.2.13 = {
+		death = yes
+	}
+}
+lineceorl2wife = {
+	name = Wulfrun
+	female = yes
+
+	religion = faith_rohirric
+	culture = rohirrim
+
+	6954.6.6 = {
+		birth = yes
+	}
 	7006.2.13 = {
 		death = yes
 	}
@@ -3651,11 +3772,29 @@ lineceorl3 = {
 	culture = rohirrim
 
 	father = lineceorl2
+	mother = lineceorl2wife
 
 	6987.9.11 = {
 		birth = yes
 	}
+	7010.9.11 = {
+		add_spouse = lineceorl3wife
+	}
 	7021.3.6 = {
+		death = yes
+	}
+}
+lineceorl3wife = {
+	name = Leofwynn
+	female = yes
+
+	religion = faith_rohirric
+	culture = rohirrim
+
+	6988.3.21 = {
+		birth = yes
+	}
+	7031.6.8 = {
 		death = yes
 	}
 }
@@ -3668,6 +3807,7 @@ lineceorl4 = {
 	culture = rohirrim
 
 	father = lineceorl3
+	mother = lineceorl3wife
 
 	trait = education_diplomacy_3
 
@@ -3690,6 +3830,7 @@ lineceorl5 = {
 	culture = rohirrim
 
 	father = lineceorl3
+	mother = lineceorl3wife
 
 	7018.7.26 = {
 		birth = yes
@@ -3700,6 +3841,7 @@ lineceorl5 = {
 }
 lineceorl7 = {
 	name = Hildrida
+	female = yes
 
 	dynasty = dynastyceorl
 
@@ -3707,8 +3849,8 @@ lineceorl7 = {
 	culture = rohirrim
 
 	father = lineceorl3
-	female=yes
-
+	mother = lineceorl3wife
+	
 	7019.8.12 = {
 		birth = yes
 	}
@@ -3716,7 +3858,6 @@ lineceorl7 = {
 		death = yes
 	}
 }
-
 
 ## House of Eothain, rider of Eomer's party
 
@@ -3741,6 +3882,7 @@ lineeothain1 = {
 }
 lineeothain7 = {
 	name = _Eohild
+	female = yes
 
 	dynasty_house = house_eofor
 
@@ -3748,7 +3890,7 @@ lineeothain7 = {
 	culture = rohirrim
 
 	father = lineofeofor13
-	female = yes
+	mother = lineofeofor13wife
 
 	6912.6.22 = {
 		birth = yes
@@ -3771,7 +3913,24 @@ lineeothain2 = {
 	6930.4.20 = {
 		birth = yes
 	}
+	6948.4.20 = {
+		add_spouse = lineeothain2wife
+	}
 	6984.11.20 = {
+		death = yes
+	}
+}
+lineeothain2wife = {
+	name = Eanswith
+	female = yes
+
+	religion = faith_rohirric
+	culture = rohirrim
+
+	6927.8.18 = {
+		birth = yes
+	}
+	6996.5.2 = {
 		death = yes
 	}
 }
@@ -3784,11 +3943,29 @@ lineeothain3 = {
 	culture = rohirrim
 
 	father = lineeothain2
+	mother = lineeothain2wife
 
 	6950.9.12 = {
 		birth = yes
 	}
+	6970.9.12 = {
+		add_spouse = lineeothain3wife
+	}
 	7005.2.21 = {
+		death = yes
+	}
+}
+lineeothain3wife = {
+	name = Heregyth
+	female = yes
+
+	religion = faith_rohirric
+	culture = rohirrim
+
+	6952.7.8 = {
+		birth = yes
+	}
+	7015.3.1 = {
 		death = yes
 	}
 }
@@ -3801,11 +3978,29 @@ lineeothain4 = {
 	culture = rohirrim
 
 	father = lineeothain3
+	mother = lineeothain3wife
 
 	6975.5.17 = {
 		birth = yes
 	}
+	7007.5.17 = {
+		add_spouse = lineeothain4wife
+	}
 	7020.4.19 = {
+		death = yes
+	}
+}
+lineeothain4wife = {
+	name = Beorhtgifu
+	female = yes
+
+	religion = faith_rohirric
+	culture = rohirrim
+
+	6977.4.10 = {
+		birth = yes
+	}
+	7032.4.19 = {
 		death = yes
 	}
 }
@@ -3818,6 +4013,7 @@ lineeothain5 = {
 	culture = rohirrim
 
 	father = lineeothain4
+	mother = lineeothain4wife
 
 	trait = education_martial_2
 
@@ -3838,6 +4034,7 @@ lineeothain5sister = {
 	culture = rohirrim
 
 	father = lineeothain4
+	mother = lineeothain4wife
 
 	trait = education_stewardship_3
 	trait = content
@@ -3861,6 +4058,7 @@ lineeothain6 = {
 	culture = rohirrim
 
 	father = lineeothain4
+	mother = lineeothain4wife
 	female = yes
 
 	7015.2.17 = {
@@ -4158,6 +4356,7 @@ linefastred8 = {
 
 linegarulf1 = {
 	name = Eadfla_e_da
+	female = yes
 
 	dynasty = dynastyeothain
 
@@ -4165,7 +4364,7 @@ linegarulf1 = {
 	culture = rohirrim
 
 	father = lineeothain2
-	female = yes
+	mother = lineeothain2wife
 
 	6954.3.20 = {
 		birth = yes
@@ -4668,39 +4867,38 @@ lindeorwine7 = {
 
 lineeofalda1 = { # daughter of King Fréa
 	name = Folcwynn
+	female = yes
+	
 	dynasty = dynasty_eorl
-
 	religion = faith_rohirric
 	culture = rohirrim
 
-	father = lineofeorl4
-	mother = lineofeorl4wife
+	father = lineofeorl5
+	mother = lineordlac5sister
 
-	female = yes
-
-	6609.3.14 = {
+	6629.4.20 = {
 		birth = yes
 	}
-	6681.4.22 = {
+	6710.8.12 = {
 		death = yes
 	}
 }
 lineeofalda2 = {
 	name = Hunthelm
-	dynasty = dynastyeofolda
 
+	dynasty = dynastyeofolda
 	religion = faith_rohirric
 	culture = rohirrim
 
 
-	6605.9.19 = {
+	6626.9.19 = {
 		birth = yes
 	}
-	6630.1.1 = {
+	6650.1.1 = {
 		add_spouse = lineeofalda1
 	}
 	6686.6.2 = {
-		death = yes
+		death = { death_reason = death_battle }
 	}
 }
 lineeofalda3 = {
@@ -4713,7 +4911,7 @@ lineeofalda3 = {
 	father = lineeofalda2
 	mother = lineeofalda1
 
-	6646.4.20 = {
+	6652.4.20 = {
 		birth = yes
 	}
 	6712.9.15 = {
@@ -5086,7 +5284,24 @@ linefroda3 = {
 	6879.3.28 = {
 		birth = yes
 	}
+	6910.3.28 = {
+		add_spouse = linefroda3wife
+	}
 	6950.1.26 = {
+		death = yes
+	}
+}
+linefroda3wife = {
+	name = Cyneburg
+	female = yes
+
+	religion = faith_rohirric
+	culture = rohirrim
+
+	6888.6.17 = {
+		birth = yes
+	}
+	6965.2.7 = {
 		death = yes
 	}
 }
@@ -5105,7 +5320,24 @@ linefroda4 = {
 	6915.4.16 = {
 		birth = yes
 	}
+	6939.4.16 = {
+		add_spouse = linefroda4wife
+	}
 	6987.3.5 = {
+		death = yes
+	}
+}
+linefroda4wife = {
+	name = Agatha
+	female = yes
+
+	religion = faith_rohirric
+	culture = rohirrim
+
+	6916.4.16 = {
+		birth = yes
+	}
+	6988.3.5 = {
 		death = yes
 	}
 }
@@ -5120,6 +5352,7 @@ linefroda4a = { # Fróda, Warden of Halifirien
 	dna = froda_dna
 
 	father = linefroda4
+	mother = linefroda4wife
 	
 	trait = just
 	trait = content
@@ -5254,7 +5487,7 @@ linegrimstan0 = {
 	}
 }
 
-linegrimstan1 = { ##Renamed this character from Harding to Grimstan #Matt: renamed to Marhath according to HoME. Trig Note - renmaed to Grimastan, Marhath moved to lineomarhath22. Alrain Awesome Note - really good stuff here guys
+linegrimstan1 = { ##Renamed this character from Harding to Grimstan #Matt: renamed to Marhath according to HoME. Trig Note - renamed to Grimastan, Marhath moved to lineofmarhath22. Alrain Awesome Note - really good stuff here guys
 	name = Grimstan
 
 	dynasty = dynastygrimstan
@@ -7187,6 +7420,35 @@ lineofswinthila5 = { 	#son of Cenwulf
 
 ##Lord of Mistham ##
 
+linewidmund0a = {
+	name = Wistan
+
+	religion = faith_rohirric
+	culture = rohirrim
+
+	6928.4.2 = {
+		birth = yes
+	}
+	7007.8.9 = {
+		death = { death_reason = death_natural_causes }
+	}
+}
+
+linewidmund0a = {
+	name = Wulfthryth
+	female = yes
+
+	religion = faith_rohirric
+	culture = rohirrim
+
+	6937.5.21 = {
+		birth = yes
+	}
+	7001.3.8 = {
+		death = { death_reason = death_natural_causes }
+	}
+}
+
 linewidmund0 = { # Wídmund, Lord of Mistham
 	name = W_idmund
 
@@ -7195,6 +7457,9 @@ linewidmund0 = { # Wídmund, Lord of Mistham
 	religion = faith_rohirric
 	culture = rohirrim
 	dna = widmund_dna
+
+	father = linewidmund0a
+	mother = linewidmund0awife
 
 	6960.5.21 = {
 		birth = yes
@@ -7556,6 +7821,41 @@ linetordag7 = {
     }
 
     6717.7.16 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linetordag7sister = {
+    name = Balthild
+	female = yes
+
+    dynasty = dynasty_tordag
+    religion = faith_rohirric
+    culture = rohirrim
+
+    father = linetordag5
+    mother = linetordag6
+
+    sexuality = heterosexual
+
+    trait = compassionate
+    trait = humble
+    trait = paranoid
+
+    diplomacy = 5
+    martial = 5
+    stewardship = 5
+    intrigue = 6
+    learning = 8
+    prowess = 3
+
+    trait = education_learning_2
+
+    6649.1.9 = {
+        birth = yes
+    }
+
+    6718.9.5 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -8847,6 +9147,7 @@ lineofelfwig6 = {
     name = Leofrun
     female = yes
 
+	dynasty = dynasty_elfwig
     religion = faith_rohirric
     culture = rohirrim
 
@@ -9679,6 +9980,43 @@ lineofathellaf3 = {
     }
 
     6638.4.21 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofathellaf3sister = {
+    name = Sigrid
+	female = yes
+
+    dynasty = dynasty_athellaf
+    religion = faith_rohirric
+    culture = rohirrim
+
+    father = lineofathellaf1
+    mother = lineofathellaf2
+
+    sexuality = heterosexual
+
+    trait = patient
+    trait = gregarious
+    trait = compassionate
+
+    diplomacy = 8
+    martial = 6
+    stewardship = 10
+    intrigue = 5
+    learning = 5
+    prowess = 6
+
+    trait = education_stewardship_4
+
+	trait = intellect_good_1
+
+    6579.9.27 = {
+        birth = yes
+    }
+
+    6649.5.12 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -11028,7 +11366,7 @@ lineofcelmund1 = {
         religion = faith_rohirric
 		dynasty_house = house_celmund
     }
-    6550.12.2 = {
+    6545.12.2 = {
         add_spouse = lineofcelmund2
     }
 
@@ -11059,7 +11397,7 @@ lineofcelmund2 = {
 
     trait = education_intrigue_2
 
-    6533.12.24 = {
+    6523.12.24 = {
         birth = yes
     }
 	6543.7.15 = {
@@ -11105,6 +11443,41 @@ lineofcelmund3 = {
     }
 
     6634.3.23 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofcelmund3sister = {
+    name = Godgifu
+	female = yes
+
+    dynasty_house = house_celmund
+    religion = faith_rohirric
+    culture = rohirrim
+
+    father = lineofcelmund1
+    mother = lineofcelmund2
+
+    sexuality = heterosexual
+
+    trait = greedy
+    trait = vengeful
+    trait = diligent
+
+    diplomacy = 3
+    martial = 5
+    stewardship = 6
+    intrigue = 7
+    learning = 5
+    prowess = 5
+
+    trait = education_intrigue_2
+
+    6547.8.19 = {
+        birth = yes
+    }
+
+    6621.6.19 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -13577,7 +13950,7 @@ lineordlac5 = {
 
     trait = education_diplomacy_1
 
-    6620.1.8 = {
+    6600.1.8 = {
         birth = yes
     }
 
@@ -13587,6 +13960,41 @@ lineordlac5 = {
 
     6690.7.7 = {
         death = { death_reason = death_natural_causes }
+    }
+}
+
+lineordlac5sister = {
+    name = Cyneswith
+	female = yes
+
+    dynasty = dynasty_ordlac
+    religion = faith_rohirric
+    culture = rohirrim
+
+    father = lineordlac3
+    mother = lineordlac4
+
+    sexuality = heterosexual
+
+    trait = greedy
+    trait = wrathful
+    trait = brave
+
+    diplomacy = 10
+    martial = 10
+    stewardship = 7
+    intrigue = 6
+    learning = 8
+    prowess = 7
+
+    trait = education_martial_3
+
+    6604.5.12 = {
+        birth = yes
+    }
+
+    6646.5.2 = {
+        death = { death_reason = death_raid }
     }
 }
 
@@ -15120,7 +15528,7 @@ lineordlac50 = {
     }
 }
 
-lineomarhath64 = {	#intermarried
+lineofmarhath64 = {	#intermarried
     name = Beorhtgyth
     female = yes
 
@@ -15152,7 +15560,7 @@ lineomarhath64 = {	#intermarried
     }
 
 	7033.1.1 = {
-		employer = lineomarhath22
+		employer = lineofmarhath22
 	}
 
     7056.6.18 = {
@@ -15426,7 +15834,7 @@ lineordlac58 = {
 
 ## Line of Marhath
 
-lineomarhath1 = {
+lineofmarhath1 = {
     name = Marhad
 
     dynasty = dynasty_marhath
@@ -15453,7 +15861,7 @@ lineomarhath1 = {
     }
 
     6542.9.5 = {
-        add_spouse = lineomarhath2
+        add_spouse = lineofmarhath2
 		employer = lineetheodmar15
     }
 	6543.7.15 = {
@@ -15465,7 +15873,7 @@ lineomarhath1 = {
     }
 }
 
-lineomarhath2 = {
+lineofmarhath2 = {
     name = Wulfwynn
     female = yes
 
@@ -15499,15 +15907,15 @@ lineomarhath2 = {
     }
 }
 
-lineomarhath3 = {
+lineofmarhath3 = {
     name = Eofordred
 
     dynasty = dynasty_marhath
     religion = faith_rohirric
     culture = rohirrim
 
-    father = lineomarhath1
-    mother = lineomarhath2
+    father = lineofmarhath1
+    mother = lineofmarhath2
 
     sexuality = heterosexual
 
@@ -15529,7 +15937,7 @@ lineomarhath3 = {
     }
 
     6596.10.4 = {
-        add_spouse = lineomarhath4
+        add_spouse = lineofmarhath4
     }
 
     6643.2.23 = {
@@ -15537,7 +15945,7 @@ lineomarhath3 = {
     }
 }
 
-lineomarhath4 = {
+lineofmarhath4 = {
     name = E_lflE_da
     female = yes
 
@@ -15568,15 +15976,15 @@ lineomarhath4 = {
     }
 }
 
-lineomarhath5 = {
+lineofmarhath5 = {
     name = Cearl
 
     dynasty = dynasty_marhath
     religion = faith_rohirric
     culture = rohirrim
 
-    father = lineomarhath3
-    mother = lineomarhath4
+    father = lineofmarhath3
+    mother = lineofmarhath4
 
     sexuality = heterosexual
 
@@ -15598,7 +16006,7 @@ lineomarhath5 = {
     }
 
     6639.12.7 = {
-        add_spouse = lineomarhath6
+        add_spouse = lineofmarhath6
     }
 
     6673.4.17 = {
@@ -15606,7 +16014,7 @@ lineomarhath5 = {
     }
 }
 
-lineomarhath6 = {
+lineofmarhath6 = {
     name = eowyn
     female = yes
 
@@ -15637,15 +16045,15 @@ lineomarhath6 = {
     }
 }
 
-lineomarhath7 = {
+lineofmarhath7 = {
     name = Fram
 
     dynasty = dynasty_marhath
     religion = faith_rohirric
     culture = rohirrim
 
-    father = lineomarhath5
-    mother = lineomarhath6
+    father = lineofmarhath5
+    mother = lineofmarhath6
 
     sexuality = heterosexual
 
@@ -15667,7 +16075,7 @@ lineomarhath7 = {
     }
 
     6683.2.8 = {
-        add_spouse = lineomarhath8
+        add_spouse = lineofmarhath8
     }
 
     6711.1.6 = {
@@ -15675,7 +16083,7 @@ lineomarhath7 = {
     }
 }
 
-lineomarhath8 = {
+lineofmarhath8 = {
     name = Helga
     female = yes
 
@@ -15706,15 +16114,15 @@ lineomarhath8 = {
     }
 }
 
-lineomarhath9 = {
+lineofmarhath9 = {
     name = RE_dwald
 
     dynasty = dynasty_marhath
     religion = faith_rohirric
     culture = rohirrim
 
-    father = lineomarhath7
-    mother = lineomarhath8
+    father = lineofmarhath7
+    mother = lineofmarhath8
 
     sexuality = heterosexual
 
@@ -15736,7 +16144,7 @@ lineomarhath9 = {
     }
 
     6739.11.19 = {
-        add_spouse = lineomarhath10
+        add_spouse = lineofmarhath10
     }
 
     6785.2.15 = {
@@ -15744,7 +16152,7 @@ lineomarhath9 = {
     }
 }
 
-lineomarhath10 = {
+lineofmarhath10 = {
     name = Beorhtgyth
     female = yes
 
@@ -15775,7 +16183,7 @@ lineomarhath10 = {
     }
 }
 
-lineomarhath11sister = {
+lineofmarhath11sister = {
     name = D_eorwyn
 	female = yes
 
@@ -15783,8 +16191,8 @@ lineomarhath11sister = {
     religion = faith_rohirric
     culture = rohirrim
 
-    father = lineomarhath9
-    mother = lineomarhath10
+    father = lineofmarhath9
+    mother = lineofmarhath10
 
     sexuality = heterosexual
 
@@ -15811,15 +16219,15 @@ lineomarhath11sister = {
     }
 }
 
-lineomarhath11 = {
+lineofmarhath11 = {
     name = swigon
 
     dynasty = dynasty_marhath
     religion = faith_rohirric
     culture = rohirrim
 
-    father = lineomarhath9
-    mother = lineomarhath10
+    father = lineofmarhath9
+    mother = lineofmarhath10
 
     sexuality = heterosexual
 
@@ -15841,7 +16249,7 @@ lineomarhath11 = {
     }
 
     6780.6.2 = {
-        add_spouse = lineomarhath12
+        add_spouse = lineofmarhath12
     }
 
     6819.12.21 = {
@@ -15849,7 +16257,7 @@ lineomarhath11 = {
     }
 }
 
-lineomarhath12 = {
+lineofmarhath12 = {
     name = E_lfrida
     female = yes
 
@@ -15880,15 +16288,15 @@ lineomarhath12 = {
     }
 }
 
-lineomarhath13 = {
+lineofmarhath13 = {
     name = Elfred
 
     dynasty = dynasty_marhath
     religion = faith_rohirric
     culture = rohirrim
 
-    father = lineomarhath11
-    mother = lineomarhath12
+    father = lineofmarhath11
+    mother = lineofmarhath12
 
     sexuality = heterosexual
 
@@ -15910,7 +16318,7 @@ lineomarhath13 = {
     }
 
     6818.11.22 = {
-        add_spouse = lineomarhath14
+        add_spouse = lineofmarhath14
     }
 
     6878.1.18 = {
@@ -15918,7 +16326,7 @@ lineomarhath13 = {
     }
 }
 
-lineomarhath14 = {
+lineofmarhath14 = {
     name = E_lflE_da
     female = yes
 
@@ -15957,8 +16365,8 @@ linehardingas1wife = {	#intermarried, linehardingas1 wife
     religion = faith_withered_court
     culture = rohirrim
 
-	father = lineomarhath11
-    mother = lineomarhath12
+	father = lineofmarhath11
+    mother = lineofmarhath12
 	
     trait = deceitful
     trait = zealous
@@ -15977,15 +16385,15 @@ linehardingas1wife = {	#intermarried, linehardingas1 wife
     }
 }
 
-lineomarhath15 = {
+lineofmarhath15 = {
     name = Guthfrith
 
     dynasty = dynasty_marhath
     religion = faith_rohirric
     culture = rohirrim
 
-    father = lineomarhath13
-    mother = lineomarhath14
+    father = lineofmarhath13
+    mother = lineofmarhath14
 
     sexuality = heterosexual
 
@@ -16007,7 +16415,7 @@ lineomarhath15 = {
     }
 
     6880.5.11 = {
-        add_spouse = lineomarhath16
+        add_spouse = lineofmarhath16
     }
 
     6919.4.7 = {
@@ -16015,7 +16423,7 @@ lineomarhath15 = {
     }
 }
 
-lineomarhath16 = {
+lineofmarhath16 = {
     name = E_bba
     female = yes
 
@@ -16046,15 +16454,15 @@ lineomarhath16 = {
     }
 }
 
-lineomarhath17 = {
+lineofmarhath17 = {
     name = Erkenbrand
 
     dynasty = dynasty_marhath
     religion = faith_rohirric
     culture = rohirrim
 
-    father = lineomarhath15
-    mother = lineomarhath16
+    father = lineofmarhath15
+    mother = lineofmarhath16
 
     sexuality = heterosexual
 
@@ -16076,7 +16484,7 @@ lineomarhath17 = {
     }
 
     6905.7.28 = {
-        add_spouse = lineomarhath18
+        add_spouse = lineofmarhath18
     }
 
     6971.2.20 = {
@@ -16084,7 +16492,7 @@ lineomarhath17 = {
     }
 }
 
-lineomarhath17sister = {
+lineofmarhath17sister = {
     name = Hungifu
 	female = yes
 
@@ -16092,8 +16500,8 @@ lineomarhath17sister = {
     religion = faith_rohirric
     culture = rohirrim
 
-    father = lineomarhath15
-    mother = lineomarhath16
+    father = lineofmarhath15
+    mother = lineofmarhath16
 
     sexuality = heterosexual
 
@@ -16119,7 +16527,7 @@ lineomarhath17sister = {
     }
 }
 
-lineomarhath18 = {
+lineofmarhath18 = {
     name = E_thelhild
     female = yes
 
@@ -16150,15 +16558,15 @@ lineomarhath18 = {
     }
 }
 
-lineomarhath19 = {
+lineofmarhath19 = {
     name = Wiglaf
 
     dynasty = dynasty_marhath
     religion = faith_rohirric
     culture = rohirrim
 
-    father = lineomarhath17
-    mother = lineomarhath18
+    father = lineofmarhath17
+    mother = lineofmarhath18
 
     sexuality = heterosexual
 
@@ -16179,8 +16587,8 @@ lineomarhath19 = {
         birth = yes
     }
 
-    6951.5.4 = {
-        add_spouse = lineomarhath20
+    6953.5.4 = {
+        add_spouse = lineofmarhath20
     }
 
     7015.2.11 = {
@@ -16188,7 +16596,7 @@ lineomarhath19 = {
     }
 }
 
-lineomarhath20 = {
+lineofmarhath20 = {
     name = Heregyth
     female = yes
 
@@ -16219,15 +16627,15 @@ lineomarhath20 = {
     }
 }
 
-lineomarhath21 = {
+lineofmarhath21 = {
     name = E_lfflE_d
     female = yes
 
     religion = faith_rohirric
     culture = rohirrim
 
-    father = lineomarhath19
-    mother = lineomarhath20
+    father = lineofmarhath19
+    mother = lineofmarhath20
 
     sexuality = asexual
 
@@ -16244,7 +16652,7 @@ lineomarhath21 = {
 
     trait = education_martial_4
 
-    6955.6.19 = {
+    6965.6.19 = {
         birth = yes
     }
 
@@ -16253,7 +16661,7 @@ lineomarhath21 = {
     }
 }
 
-lineomarhath22 = { # "Fourth Marshal of the Mark" in HOME. 
+lineofmarhath22 = { # "Fourth Marshal of the Mark" in HOME. 
     name = Marhath
 
     dynasty = dynasty_marhath
@@ -16261,8 +16669,8 @@ lineomarhath22 = { # "Fourth Marshal of the Mark" in HOME.
     culture = rohirrim
 	dna = marhath
 
-    father = lineomarhath19
-    mother = lineomarhath20
+    father = lineofmarhath19
+    mother = lineofmarhath20
 
     sexuality = heterosexual
 
@@ -16285,7 +16693,7 @@ lineomarhath22 = { # "Fourth Marshal of the Mark" in HOME.
     }
 
     6984.5.10 = {
-        add_spouse = lineomarhath23
+        add_spouse = lineofmarhath23
     }
 
     7048.7.5 = {
@@ -16293,7 +16701,7 @@ lineomarhath22 = { # "Fourth Marshal of the Mark" in HOME.
     }
 }
 
-lineomarhath23 = {
+lineofmarhath23 = {
     name = Wulfwynn
     female = yes
 
@@ -16324,15 +16732,15 @@ lineomarhath23 = {
     }
 }
 
-lineomarhath24 = {
+lineofmarhath24 = {
     name = Frumgar
 
     dynasty = dynasty_marhath
     religion = faith_rohirric
     culture = rohirrim
 
-    father = lineomarhath22
-    mother = lineomarhath23
+    father = lineofmarhath22
+    mother = lineofmarhath23
 
     sexuality = heterosexual
 
@@ -16354,7 +16762,7 @@ lineomarhath24 = {
     }
 
     7009.7.17 = {
-        add_spouse = lineomarhath25
+        add_spouse = lineofmarhath25
     }
 
     7070.5.8 = {
@@ -16362,7 +16770,7 @@ lineomarhath24 = {
     }
 }
 
-lineomarhath25 = {
+lineofmarhath25 = {
     name = E_lfwynn
     female = yes
 
@@ -16393,15 +16801,15 @@ lineomarhath25 = {
     }
 }
 
-lineomarhath26 = {
+lineofmarhath26 = {
     name = a_thellaf
 
     dynasty = dynasty_marhath
     religion = faith_rohirric
     culture = rohirrim
 
-    father = lineomarhath19
-    mother = lineomarhath20
+    father = lineofmarhath19
+    mother = lineofmarhath20
 
     sexuality = heterosexual
 
@@ -16423,7 +16831,7 @@ lineomarhath26 = {
     }
 
     6991.10.16 = {
-        add_spouse = lineomarhath27
+        add_spouse = lineofmarhath27
     }
 
     7053.4.12 = {
@@ -16431,7 +16839,7 @@ lineomarhath26 = {
     }
 }
 
-lineomarhath27 = {
+lineofmarhath27 = {
     name = SE_thryth
     female = yes
 
@@ -16462,15 +16870,15 @@ lineomarhath27 = {
     }
 }
 
-lineomarhath28 = {
+lineofmarhath28 = {
     name = Swegn
 
     dynasty = dynasty_marhath
     religion = faith_rohirric
     culture = rohirrim
 
-    father = lineomarhath26
-    mother = lineomarhath27
+    father = lineofmarhath26
+    mother = lineofmarhath27
 
     sexuality = heterosexual
 
@@ -16492,7 +16900,7 @@ lineomarhath28 = {
     }
 
     7026.10.23 = {
-        add_spouse = lineomarhath29
+        add_spouse = lineofmarhath29
     }
 
     7065.3.22 = {
@@ -16500,7 +16908,7 @@ lineomarhath28 = {
     }
 }
 
-lineomarhath29 = {
+lineofmarhath29 = {
     name = Eadburg
     female = yes
 
@@ -16531,15 +16939,15 @@ lineomarhath29 = {
     }
 }
 
-lineomarhath30 = {
+lineofmarhath30 = {
     name = Eorcenberht
 
     dynasty = dynasty_marhath
     religion = faith_rohirric
     culture = rohirrim
 
-    father = lineomarhath26
-    mother = lineomarhath27
+    father = lineofmarhath26
+    mother = lineofmarhath27
 
     sexuality = heterosexual
 
@@ -16561,7 +16969,7 @@ lineomarhath30 = {
     }
 
     7028.1.28 = {
-        add_spouse = lineomarhath31
+        add_spouse = lineofmarhath31
     }
 
     7075.8.25 = {
@@ -16569,7 +16977,7 @@ lineomarhath30 = {
     }
 }
 
-lineomarhath31 = {
+lineofmarhath31 = {
     name = EadflE_d
     female = yes
 
@@ -16600,15 +17008,15 @@ lineomarhath31 = {
     }
 }
 
-lineomarhath32 = {
+lineofmarhath32 = {
     name = Beorhtric
 
     dynasty = dynasty_marhath
     religion = faith_rohirric
     culture = rohirrim
 
-    father = lineomarhath19
-    mother = lineomarhath20
+    father = lineofmarhath19
+    mother = lineofmarhath20
 
     sexuality = heterosexual
 
@@ -16630,7 +17038,7 @@ lineomarhath32 = {
     }
 
     7000.9.21 = {
-        add_spouse = lineomarhath33
+        add_spouse = lineofmarhath33
     }
 
     7040.12.25 = {
@@ -16638,7 +17046,7 @@ lineomarhath32 = {
     }
 }
 
-lineomarhath33 = {
+lineofmarhath33 = {
     name = E_lfswith
     female = yes
 
@@ -16669,15 +17077,15 @@ lineomarhath33 = {
     }
 }
 
-lineomarhath34 = {
+lineofmarhath34 = {
     name = Cynethryth
     female = yes
 
     religion = faith_rohirric
     culture = rohirrim
 
-    father = lineomarhath32
-    mother = lineomarhath33
+    father = lineofmarhath32
+    mother = lineofmarhath33
 
     sexuality = heterosexual
 
@@ -16703,15 +17111,15 @@ lineomarhath34 = {
     }
 }
 
-lineomarhath35 = {
+lineofmarhath35 = {
     name = theoden
 
     dynasty = dynasty_marhath
     religion = faith_rohirric
     culture = rohirrim
 
-    father = lineomarhath32
-    mother = lineomarhath33
+    father = lineofmarhath32
+    mother = lineofmarhath33
 
     sexuality = heterosexual
 
@@ -16733,7 +17141,7 @@ lineomarhath35 = {
     }
 
     7046.2.23 = {
-        add_spouse = lineomarhath36
+        add_spouse = lineofmarhath36
     }
 
     7087.5.6 = {
@@ -16741,7 +17149,7 @@ lineomarhath35 = {
     }
 }
 
-lineomarhath36 = {
+lineofmarhath36 = {
     name = Judith
     female = yes
 
@@ -16759,15 +17167,15 @@ lineomarhath36 = {
     }
 }
 
-lineomarhath37 = {
+lineofmarhath37 = {
     name = eoric
 
     dynasty = dynasty_marhath
     religion = faith_rohirric
     culture = rohirrim
 
-    father = lineomarhath15
-    mother = lineomarhath16
+    father = lineofmarhath15
+    mother = lineofmarhath16
 
     sexuality = heterosexual
 
@@ -16789,7 +17197,7 @@ lineomarhath37 = {
     }
 
     6917.10.27 = {
-        add_spouse = lineomarhath38
+        add_spouse = lineofmarhath38
     }
 
     6976.9.1 = {
@@ -16797,7 +17205,7 @@ lineomarhath37 = {
     }
 }
 
-lineomarhath38 = {
+lineofmarhath38 = {
     name = D_eorwyn
     female = yes
 
@@ -16828,15 +17236,15 @@ lineomarhath38 = {
     }
 }
 
-lineomarhath39 = {
+lineofmarhath39 = {
     name = Celmund
 
     dynasty = dynasty_marhath
     religion = faith_rohirric
     culture = rohirrim
 
-    father = lineomarhath37
-    mother = lineomarhath38
+    father = lineofmarhath37
+    mother = lineofmarhath38
 
     sexuality = heterosexual
 
@@ -16858,7 +17266,7 @@ lineomarhath39 = {
     }
 
     6945.2.18 = {
-        add_spouse = lineomarhath40
+        add_spouse = lineofmarhath40
     }
 
     6984.12.3 = {
@@ -16866,7 +17274,7 @@ lineomarhath39 = {
     }
 }
 
-lineomarhath40 = {
+lineofmarhath40 = {
     name = Ecgfrida
     female = yes
 
@@ -16897,15 +17305,15 @@ lineomarhath40 = {
     }
 }
 
-lineomarhath41 = {
+lineofmarhath41 = {
     name = Galwyn
 
     dynasty = dynasty_marhath
     religion = faith_rohirric
     culture = rohirrim
 
-    father = lineomarhath39
-    mother = lineomarhath40
+    father = lineofmarhath39
+    mother = lineofmarhath40
 
     sexuality = heterosexual
 
@@ -16927,7 +17335,7 @@ lineomarhath41 = {
     }
 
     6977.9.24 = {
-        add_spouse = lineomarhath42
+        add_spouse = lineofmarhath42
     }
 
     7027.9.8 = {
@@ -16935,7 +17343,7 @@ lineomarhath41 = {
     }
 }
 
-lineomarhath42 = {
+lineofmarhath42 = {
     name = Gunhilda
     female = yes
 
@@ -16966,15 +17374,15 @@ lineomarhath42 = {
     }
 }
 
-lineomarhath43 = {
+lineofmarhath43 = {
     name = Wulfnoth
 
     dynasty = dynasty_marhath
     religion = faith_rohirric
     culture = rohirrim
 
-    father = lineomarhath41
-    mother = lineomarhath42
+    father = lineofmarhath41
+    mother = lineofmarhath42
 
     sexuality = heterosexual
 
@@ -16996,7 +17404,7 @@ lineomarhath43 = {
     }
 
     7005.1.7 = {
-        add_spouse = lineomarhath44
+        add_spouse = lineofmarhath44
     }
 
     7060.3.27 = {
@@ -17004,7 +17412,7 @@ lineomarhath43 = {
     }
 }
 
-lineomarhath44 = {
+lineofmarhath44 = {
     name = Eadgyth
     female = yes
 
@@ -17035,15 +17443,15 @@ lineomarhath44 = {
     }
 }
 
-lineomarhath45 = {
+lineofmarhath45 = {
     name = RE_dwald
 
     dynasty = dynasty_marhath
     religion = faith_rohirric
     culture = rohirrim
 
-    father = lineomarhath41
-    mother = lineomarhath42
+    father = lineofmarhath41
+    mother = lineofmarhath42
 
     sexuality = heterosexual
 
@@ -17065,7 +17473,7 @@ lineomarhath45 = {
     }
 
     7003.7.28 = {
-        add_spouse = lineomarhath46
+        add_spouse = lineofmarhath46
     }
 
     7042.8.25 = {
@@ -17073,7 +17481,7 @@ lineomarhath45 = {
     }
 }
 
-lineomarhath46 = {
+lineofmarhath46 = {
     name = Leofgifu
     female = yes
 
@@ -17104,15 +17512,15 @@ lineomarhath46 = {
     }
 }
 
-lineomarhath47 = {
+lineofmarhath47 = {
     name = SE_weald
 
     dynasty = dynasty_marhath
     religion = faith_rohirric
     culture = rohirrim
 
-    father = lineomarhath41
-    mother = lineomarhath42
+    father = lineofmarhath41
+    mother = lineofmarhath42
 
     sexuality = heterosexual
 
@@ -17134,7 +17542,7 @@ lineomarhath47 = {
     }
 
     7023.11.17 = {
-        add_spouse = lineomarhath48
+        add_spouse = lineofmarhath48
     }
 
     7047.6.23 = {
@@ -17142,7 +17550,7 @@ lineomarhath47 = {
     }
 }
 
-lineomarhath48 = {
+lineofmarhath48 = {
     name = Wulfgifu
     female = yes
 
@@ -17173,15 +17581,15 @@ lineomarhath48 = {
     }
 }
 
-lineomarhath49 = {
+lineofmarhath49 = {
     name = Cerdic
 
     dynasty = dynasty_marhath
     religion = faith_rohirric
     culture = rohirrim
 
-    father = lineomarhath41
-    mother = lineomarhath42
+    father = lineofmarhath41
+    mother = lineofmarhath42
 
     sexuality = heterosexual
 
@@ -17203,7 +17611,7 @@ lineomarhath49 = {
     }
 
     7025.7.23 = {
-        add_spouse = lineomarhath50
+        add_spouse = lineofmarhath50
     }
 
     7051.8.28 = {
@@ -17211,7 +17619,7 @@ lineomarhath49 = {
     }
 }
 
-lineomarhath50 = {
+lineofmarhath50 = {
     name = Wulfwaru
     female = yes
 
@@ -17242,15 +17650,15 @@ lineomarhath50 = {
     }
 }
 
-lineomarhath51 = {
+lineofmarhath51 = {
     name = Baldred
 
     dynasty = dynasty_marhath
     religion = faith_rohirric
     culture = rohirrim
 
-    father = lineomarhath37
-    mother = lineomarhath38
+    father = lineofmarhath37
+    mother = lineofmarhath38
 
     sexuality = heterosexual
 
@@ -17272,7 +17680,7 @@ lineomarhath51 = {
     }
 
     6946.6.2 = {
-        add_spouse = lineomarhath52
+        add_spouse = lineofmarhath52
     }
 
     6988.4.5 = {
@@ -17280,7 +17688,7 @@ lineomarhath51 = {
     }
 }
 
-lineomarhath52 = {
+lineofmarhath52 = {
     name = Seaxburh
     female = yes
 
@@ -17311,15 +17719,15 @@ lineomarhath52 = {
     }
 }
 
-lineomarhath53 = {
+lineofmarhath53 = {
     name = WE_rburg
     female = yes
 
     religion = faith_rohirric
     culture = rohirrim
 
-    father = lineomarhath51
-    mother = lineomarhath52
+    father = lineofmarhath51
+    mother = lineofmarhath52
 
     sexuality = heterosexual
 
@@ -17345,15 +17753,15 @@ lineomarhath53 = {
     }
 }
 
-lineomarhath54 = {
+lineofmarhath54 = {
     name = Cyneswith
     female = yes
 
     religion = faith_rohirric
     culture = rohirrim
 
-    father = lineomarhath51
-    mother = lineomarhath52
+    father = lineofmarhath51
+    mother = lineofmarhath52
 
     sexuality = heterosexual
 
@@ -17379,15 +17787,15 @@ lineomarhath54 = {
     }
 }
 
-lineomarhath55 = {
+lineofmarhath55 = {
     name = Wulfhelm
 
     dynasty = dynasty_marhath
     religion = faith_rohirric
     culture = rohirrim
 
-    father = lineomarhath51
-    mother = lineomarhath52
+    father = lineofmarhath51
+    mother = lineofmarhath52
 
     sexuality = heterosexual
 
@@ -17409,7 +17817,7 @@ lineomarhath55 = {
     }
 
     6996.2.12 = {
-        add_spouse = lineomarhath56
+        add_spouse = lineofmarhath56
     }
 
     7024.9.15 = {
@@ -17417,7 +17825,7 @@ lineomarhath55 = {
     }
 }
 
-lineomarhath56 = {
+lineofmarhath56 = {
     name = SifflE_d
     female = yes
 
@@ -17448,15 +17856,15 @@ lineomarhath56 = {
     }
 }
 
-lineomarhath57 = {
+lineofmarhath57 = {
     name = Cynehelm
 
     dynasty = dynasty_marhath
     religion = faith_rohirric
     culture = rohirrim
 
-    father = lineomarhath55
-    mother = lineomarhath56
+    father = lineofmarhath55
+    mother = lineofmarhath56
 
     sexuality = heterosexual
 
@@ -17478,7 +17886,7 @@ lineomarhath57 = {
     }
 
     7024.11.27 = {
-        add_spouse = lineomarhath58
+        add_spouse = lineofmarhath58
     }
 
     7089.8.20 = {
@@ -17486,7 +17894,7 @@ lineomarhath57 = {
     }
 }
 
-lineomarhath58 = {
+lineofmarhath58 = {
     name = E_lfgifu
     female = yes
 
@@ -17517,15 +17925,15 @@ lineomarhath58 = {
     }
 }
 
-lineomarhath59 = {
+lineofmarhath59 = {
     name = Folca
 
     dynasty = dynasty_marhath
     religion = faith_rohirric
     culture = rohirrim
 
-    father = lineomarhath55
-    mother = lineomarhath56
+    father = lineofmarhath55
+    mother = lineofmarhath56
 
     sexuality = heterosexual
 
@@ -17547,7 +17955,7 @@ lineomarhath59 = {
     }
 
     7028.10.25 = {
-        add_spouse = lineomarhath60
+        add_spouse = lineofmarhath60
     }
 
     7074.10.28 = {
@@ -17555,7 +17963,7 @@ lineomarhath59 = {
     }
 }
 
-lineomarhath60 = {
+lineofmarhath60 = {
     name = Elfhild
     female = yes
 
@@ -17586,15 +17994,15 @@ lineomarhath60 = {
     }
 }
 
-lineomarhath61 = {
+lineofmarhath61 = {
     name = Ulfcytel
 
     dynasty = dynasty_marhath
     religion = faith_rohirric
     culture = rohirrim
 
-    father = lineomarhath37
-    mother = lineomarhath38
+    father = lineofmarhath37
+    mother = lineofmarhath38
 
     sexuality = heterosexual
 
@@ -17616,7 +18024,7 @@ lineomarhath61 = {
     }
 
     6971.8.23 = {
-        add_spouse = lineomarhath62
+        add_spouse = lineofmarhath62
     }
 
     7001.9.20 = {
@@ -17624,7 +18032,7 @@ lineomarhath61 = {
     }
 }
 
-lineomarhath62 = {
+lineofmarhath62 = {
     name = Eadhild
     female = yes
 
@@ -17655,15 +18063,15 @@ lineomarhath62 = {
     }
 }
 
-lineomarhath63 = {
+lineofmarhath63 = {
     name = Burgheard
 
     dynasty = dynasty_marhath
     religion = faith_rohirric
     culture = rohirrim
 
-    father = lineomarhath61
-    mother = lineomarhath62
+    father = lineofmarhath61
+    mother = lineofmarhath62
 
     sexuality = bisexual
 
@@ -17685,11 +18093,11 @@ lineomarhath63 = {
     }
 
     7005.6.6 = {
-        add_spouse = lineomarhath64
+        add_spouse = lineofmarhath64
     }
 
 	7033.1.1 = {
-		employer = lineomarhath22
+		employer = lineofmarhath22
 	}
 
     7054.6.15 = {
@@ -17697,15 +18105,15 @@ lineomarhath63 = {
     }
 }
 
-lineomarhath65 = {
+lineofmarhath65 = {
     name = Eanfrith
 
     dynasty = dynasty_marhath
     religion = faith_rohirric
     culture = rohirrim
 
-    father = lineomarhath63
-    mother = lineomarhath64
+    father = lineofmarhath63
+    mother = lineofmarhath64
 
     sexuality = heterosexual
 
@@ -17727,11 +18135,11 @@ lineomarhath65 = {
     }
 
 	7033.1.1 = {
-		employer = lineomarhath22
+		employer = lineofmarhath22
 	}
 
     7052.7.14 = {
-        add_spouse = lineomarhath66
+        add_spouse = lineofmarhath66
     }
 
     7062.12.11 = {
@@ -17739,7 +18147,7 @@ lineomarhath65 = {
     }
 }
 
-lineomarhath66 = {
+lineofmarhath66 = {
     name = Wulfhild
     female = yes
 
@@ -17770,15 +18178,15 @@ lineomarhath66 = {
     }
 }
 
-lineomarhath67 = {
+lineofmarhath67 = {
     name = SE_xbald
 
     dynasty = dynasty_marhath
     religion = faith_rohirric
     culture = rohirrim
 
-    father = lineomarhath61
-    mother = lineomarhath62
+    father = lineofmarhath61
+    mother = lineofmarhath62
 
     sexuality = heterosexual
 
@@ -17800,7 +18208,7 @@ lineomarhath67 = {
     }
 
     7006.7.19 = {
-        add_spouse = lineomarhath68
+        add_spouse = lineofmarhath68
     }
 
     7068.11.5 = {
@@ -17808,7 +18216,7 @@ lineomarhath67 = {
     }
 }
 
-lineomarhath68 = {
+lineofmarhath68 = {
     name = Ecgwyn
     female = yes
 
@@ -17839,15 +18247,15 @@ lineomarhath68 = {
     }
 }
 
-lineomarhath69 = {
+lineofmarhath69 = {
     name = UhtrE_d
 
     dynasty = dynasty_marhath
     religion = faith_rohirric
     culture = rohirrim
 
-    father = lineomarhath67
-    mother = lineomarhath68
+    father = lineofmarhath67
+    mother = lineofmarhath68
 
     sexuality = heterosexual
 
@@ -17856,7 +18264,7 @@ lineomarhath69 = {
     }
 
     7055.1.9 = {
-        add_spouse = lineomarhath70
+        add_spouse = lineofmarhath70
     }
 
     7086.4.5 = {
@@ -17864,7 +18272,7 @@ lineomarhath69 = {
     }
 }
 
-lineomarhath70 = {
+lineofmarhath70 = {
     name = Mildrith
     female = yes
 
@@ -17895,15 +18303,15 @@ lineomarhath70 = {
     }
 }
 
-lineomarhath71 = {
+lineofmarhath71 = {
     name = E_lfgifu
     female = yes
 
     religion = faith_rohirric
     culture = rohirrim
 
-    father = lineomarhath61
-    mother = lineomarhath62
+    father = lineofmarhath61
+    mother = lineofmarhath62
 
     sexuality = heterosexual
 
@@ -19442,7 +19850,7 @@ linetorferthing15 = {
 
     trait = education_martial_1
 
-    6818.4.26 = {
+    6815.4.26 = {
         birth = yes
     }
 
@@ -24698,6 +25106,38 @@ lineeasthere7 = {
     }
 }
 
+lineeasthere7sister = {
+    name = Leofwaru
+    female = yes
+
+	dynasty = dynasty_easthere
+    religion = faith_rohan_orome
+    culture = rohirrim
+
+    sexuality = heterosexual
+
+    trait = patient
+    trait = generous
+    trait = honest
+
+    diplomacy = 4
+    martial = 3
+    stewardship = 5
+    intrigue = 2
+    learning = 7
+    prowess = 4
+
+    trait = education_learning_3
+
+    6680.2.6 = {
+        birth = yes
+    }
+
+    6752.3.12 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
 lineeasthere8 = {
     name = E_bba
     female = yes
@@ -25787,6 +26227,41 @@ lineetheodmar21 = {
     }
 }
 
+lineetheodmar21sister = {
+    name = Agnes
+	female = yes
+
+    dynasty = dynasty_theodmar
+    religion = faith_rohirric
+    culture = rohirrim
+
+    father = lineetheodmar19
+    mother = lineetheodmar20
+
+    sexuality = heterosexual
+
+    trait = zealous
+    trait = arrogant
+    trait = generous
+
+    diplomacy = 2
+    martial = 6
+    stewardship = 8
+    intrigue = 3
+    learning = 7
+    prowess = 7
+
+    trait = education_stewardship_4
+
+    6590.6.6 = {
+        birth = yes
+    }
+
+    6684.3.22 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
 lineetheodmar22 = {
     name = Asta
     female = yes
@@ -25990,6 +26465,41 @@ lineetheodmar27 = {
     }
 
     6778.6.20 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineetheodmar27sister = {
+    name = WE_rburg
+	female = yes
+
+    dynasty = dynasty_theodmar
+    religion = faith_rohirric
+    culture = rohirrim
+
+    father = lineetheodmar25
+    mother = lineetheodmar26
+
+    sexuality = heterosexual
+
+    trait = callous
+    trait = lazy
+    trait = temperate
+
+    diplomacy = 6
+    martial = 4
+    stewardship = 5
+    intrigue = 5
+    learning = 4
+    prowess = 1
+
+    trait = education_diplomacy_3
+
+    6704.9.21 = {
+        birth = yes
+    }
+
+    6779.6.8 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -28262,7 +28772,7 @@ linefeorthwine4 = {
 
     trait = education_learning_2
 
-    6480.1.20 = {
+    6490.1.20 = {
         birth = yes
     }
 	6543.7.15 = {
@@ -28312,6 +28822,46 @@ linefeorthwine5 = {
     }
     6561.7.18 = {
         death = { death_reason = death_smallpox }
+    }
+}
+
+linefeorthwine5sister = {
+    name = Ecgwyn
+	female = yes
+
+    dynasty = dynasty_feorthwine
+    religion = faith_northmen
+    culture = eotheod
+
+    father = linefeorthwine3
+    mother = linefeorthwine4
+
+    sexuality = heterosexual
+
+    trait = honest
+    trait = ambitious
+    trait = gregarious
+
+    diplomacy = 6
+    martial = 4
+    stewardship = 8
+    intrigue = 2
+    learning = 5
+    prowess = 7
+
+    trait = education_martial_2
+
+    6522.6.12 = {
+        birth = yes
+    }
+
+	6543.7.15 = {
+        culture = rohirrim
+        religion = faith_rohirric
+    }
+
+    6594.6.19 = {
+        death = { death_reason = death_natural_causes }
     }
 }
 

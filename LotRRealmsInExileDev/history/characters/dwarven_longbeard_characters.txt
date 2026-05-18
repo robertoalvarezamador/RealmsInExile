@@ -36597,7 +36597,7 @@ lineoftherrel77 = {
 # line of Zabdîth. Young lords of the western hills
 
 lineofzabdith1 = {
-    name =  Dolgur
+    name = Dolgur
 
     dynasty = dynasty_zabdith
     religion = faith_khazad
@@ -40912,137 +40912,11 @@ lineofloni5 = { # Loni
 }
 
 # Balfor
-lineofbalfor1 = {
-    name = Balfor
-
-    dynasty = dynasty_balfor
-    religion = faith_khazad
-    culture = iron_hills
-
-    sexuality = heterosexual
-
-    6354.1.22 = {
-        birth = yes
-    }
-    6396.8.18 = {
-        add_spouse = lineofbalfor2
-    }
-    6603.7.3 = {
-        death = { death_reason = death_natural_causes }
-    }
-
-}
-
-lineofbalfor2 = {
-    name = _Arna
-    female = yes
-
-    religion = faith_khazad
-    culture = iron_hills
-
-    sexuality = heterosexual
-
-    6356.6.18 = {
-        birth = yes
-    }
-
-    6601.1.29 = {
-        death = { death_reason = death_natural_causes }
-    }
-
-}
-
-lineofbalfor3 = {
-    name = B_ari
-
-    dynasty = dynasty_balfor
-    religion = faith_khazad
-    culture = iron_hills
-
-    father = lineofbalfor1
-    mother = lineofbalfor2
-
-    sexuality = heterosexual
-
-    6479.9.10 = {
-        birth = yes
-    }
-    6581.6.20 = {
-        add_spouse = lineofbalfor4
-    }
-    6722.5.18 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
-
-lineofbalfor4 = {
-    name = Nanna
-    female = yes
-
-    religion = faith_khazad
-    culture = iron_hills
-
-    sexuality = heterosexual
-
-    6501.7.21 = {
-        birth = yes
-    }
-
-    6761.12.12 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
-
-lineofbalfor5 = {
-    name = Filar
-
-    dynasty = dynasty_balfor
-    religion = faith_khazad
-    culture = iron_hills
-
-    father = lineofbalfor3
-    mother = lineofbalfor4
-
-    sexuality = heterosexual
-
-    6604.7.18 = {
-        birth = yes
-    }
-    6701.6.20 = {
-        add_spouse = lineofbalfor6
-    }
-    6843.2.15 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
-
-lineofbalfor6 = {
-    name = Ulla
-    female = yes
-
-    religion = faith_khazad
-    culture = iron_hills
-
-    sexuality = heterosexual
-
-    6629.11.7 = {
-        birth = yes
-    }
-
-    6864.2.14 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
-
-lineofbalfor7 = {
+lineofbalfor0 = {
     name = Brogur
 
-    dynasty = dynasty_balfor
     religion = faith_khazad
     culture = iron_hills
-
-    father = lineofbalfor5
-    mother = lineofbalfor6
 
     sexuality = heterosexual
 
@@ -41050,7 +40924,7 @@ lineofbalfor7 = {
         birth = yes
     }
     6823.6.20 = {
-        add_spouse = lineofbalfor8
+        add_spouse = lineofbalfor0wife
     }
     6881.9.9 = {
         employer = lineofmorthain84
@@ -41061,7 +40935,7 @@ lineofbalfor7 = {
 
 }
 
-lineofbalfor8 = {
+lineofbalfor0wife = {
     name = Dagn_i
     female = yes
 
@@ -41084,26 +40958,25 @@ lineofbalfor8 = {
 
 }
 
-lineofbalfor9 = { # Balfor of the Iron Hills (The Hobbit, 2003)
+lineofbalfor1 = { # Balfor of the Iron Hills (The Hobbit, 2003)
     # Dwarven captive in Goblin Town forced to work on Dwarven mining contraptions until Bilbo frees him
     # Later joined Balin's Expedition
     # https://lotrfanon.fandom.com/wiki/Balfor
     # Made as a content contribution by Jaguaism
     name = Balfor
 
-    dynasty = dynasty_balfor
     religion = faith_khazad
     culture = iron_hills # Grew up in the Iron Hills
 
     dna = balfor_dna
 
-    father = lineofbalfor7
-    mother = lineofbalfor8
+    father = lineofbalfor0
+    mother = lineofbalfor0wife
 
     sexuality = heterosexual
 
     trait = just # Honor demands their destruction.
-    trait = brave # Freedom! Baruk-Khazâd! *Goblin death noises*
+    trait = brave # Freedom! Baruk Khazâd! *Goblin death noises*
     trait = impatient # Bilbo, is that you? Get me out of this cage!
 
     diplomacy = 4
@@ -41126,7 +40999,7 @@ lineofbalfor9 = { # Balfor of the Iron Hills (The Hobbit, 2003)
     }
 
     6950.6.20 = {
-        add_spouse = lineofbalfor10
+        add_spouse = lineofbalfor2
     }
 
     6930.1.1 = {
@@ -41155,7 +41028,7 @@ lineofbalfor9 = { # Balfor of the Iron Hills (The Hobbit, 2003)
 }
 
 ### Balfor wife
-lineofbalfor10 = {
+lineofbalfor2 = {
     name = Vald_is
     female = yes
 
@@ -41181,17 +41054,16 @@ lineofbalfor10 = {
     }
 }
 
-lineofbalfor11 = {
+lineofbalfor3 = {
     name = Bafur
 
-    dynasty = dynasty_balfor
     religion = faith_khazad
     culture = iron_hills
 
     dna = bafur_son_of_balfor_dna
 
-    father = lineofbalfor9
-    mother = lineofbalfor10
+    father = lineofbalfor1
+    mother = lineofbalfor2
 
     sexuality = heterosexual
 
@@ -41213,17 +41085,16 @@ lineofbalfor11 = {
     }
 }
 
-lineofbalfor12 = {
+lineofbalfor4 = {
     name = Dolgar
 
-    dynasty = dynasty_balfor
     religion = faith_khazad
     culture = iron_hills
 
     dna = dolgar_son_of_balfor_dna
 
-    father = lineofbalfor9
-    mother = lineofbalfor10
+    father = lineofbalfor1
+    mother = lineofbalfor2
 
     sexuality = heterosexual
 
