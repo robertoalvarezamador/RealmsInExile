@@ -124,7 +124,7 @@ lineofeorl4 = { # Aldor the Old
 	trait = cavalry_leader
 
 	father = lineofeorl2
-	mother = lineofeorl2wife
+	mother = lineofcelmund3sister
 
 	6577.3.4 = {
 		birth = yes
@@ -1258,7 +1258,7 @@ lineofeofor1 = { # Eofor
 	religion = faith_rohirric
 	culture = rohirrim
 	father = lineofeorl2 # King Brego
-	mother = lineofeorl2wife
+	mother = lineofcelmund3sister
 	6588.11.20 = {
 		birth = yes
 	}
@@ -1282,7 +1282,25 @@ lineofeofor2 = {
 	6620.1.2 = {
 		birth = yes
 	}
+	6650.1.2 = {
+		add_spouse = lineofeofor2wife
+	}
 	6709.4.1 = {
+		death = yes
+	}
+}
+
+lineofeofor2wife = {
+	name = E_thelthryth
+	female = yes
+
+	religion = faith_rohirric
+	culture = rohirrim
+	
+	6630.4.2 = {
+		birth = yes
+	}
+	6712.3.8 = {
 		death = yes
 	}
 }
@@ -1295,11 +1313,30 @@ lineofeofor3 = {
 	culture = rohirrim
 
 	father = lineofeofor2
+	mother = lineofeofor2wife
 
-	6657.6.27 = {
+	6655.6.27 = {
 		birth = yes
 	}
+	6673.6.27 = {
+		add_spouse = lineofeofor3wife
+	}
 	6749.9.1 = {
+		death = yes
+	}
+}
+
+lineofeofor3wife = {
+	name = Hereswith
+	female = yes
+
+	religion = faith_rohirric
+	culture = rohirrim
+
+	6653.3.1 = {
+		birth = yes
+	}
+	6723.5.2 = {
 		death = yes
 	}
 }
@@ -1313,6 +1350,7 @@ lineofeofor4 = {	#intermarried Eoforing
     culture = rohirrim
 
     father = lineofeofor3
+	mother = lineofeofor3wife
 
     trait = calm
     trait = brave
@@ -1335,11 +1373,30 @@ lineofeofor5 = {
 	culture = rohirrim
 
 	father = lineofeofor3
+	mother = lineofeofor3wife
 
 	6680.6.1 = {
 		birth = yes
 	}
+	6700.6.1 = {
+		add_spouse = lineofeofor5wife
+	}
 	6757.5.2 = {
+		death = yes
+	}
+}
+
+lineofeofor5wife = {
+	name = Leofrun
+	female = yes
+
+	religion = faith_rohirric
+	culture = rohirrim
+
+	6681.3.7 = {
+		birth = yes
+	}
+	6746.6.12 = {
 		death = yes
 	}
 }
@@ -1352,11 +1409,30 @@ lineofeofor6 = {
 	culture = rohirrim
 
 	father = lineofeofor5
+	mother = lineofeofor5wife
 
-	6705.2.6 = {
+	6703.2.6 = {
 		birth = yes
 	}
+	6721.2.6 = {
+		add_spouse = lineofeofor6wife
+	}
 	6778.11.11 = {
+		death = yes
+	}
+}
+
+lineofeofor6wife = {
+	name = Wihtburh
+	female = yes
+
+	religion = faith_rohirric
+	culture = rohirrim
+
+	6702.6.8 = {
+		birth = yes
+	}
+	6780.6.1 = {
 		death = yes
 	}
 }
@@ -1369,11 +1445,30 @@ lineofeofor7 = {
 	culture = rohirrim
 
 	father = lineofeofor6
+	mother = lineofeofor6wife
 
 	6722.12.6 = {
 		birth = yes
 	}
+	6742.12.6 = {
+		add_spouse = lineofeofor7wife
+	}
 	6800.5.1 = {
+		death = yes
+	}
+}
+
+lineofeofor7wife = {
+	name = Ecgfrida
+	female = yes
+
+	religion = faith_rohirric
+	culture = rohirrim
+
+	6724.5.18 = {
+		birth = yes
+	}
+	6795.5.1 = {
 		death = yes
 	}
 }
@@ -1386,12 +1481,31 @@ lineofeofor8 = {
 	culture = rohirrim
 
 	father = lineofeofor7
+	mother = lineofeofor7wife
 
 	6747.3.5 = {
 		birth = yes
 	}
+	6767.3.5 = {
+		add_spouse = lineofeofor8wife
+	}
 	6827.4.1 = {
 		death = yes
+	}
+}
+
+lineofeofor8wife = {
+	name = Wulfwynn
+	female = yes
+
+	religion = faith_rohirric
+	culture = rohirrim
+
+	6749.2.12 = {
+		birth = yes
+	}
+	6770.1.15 = {
+		death = { death_reason = death_childbirth }
 	}
 }
 
@@ -1403,6 +1517,7 @@ lineofeofor9 = { # King once again appoints Eoforings as eastmarch holders
 	culture = rohirrim
 
 	father = lineofeofor8
+	mother = lineofeofor8wife
 	
 	trait = education_martial_4
 	trait = cavalry_leader
@@ -1413,7 +1528,25 @@ lineofeofor9 = { # King once again appoints Eoforings as eastmarch holders
 	6770.1.15 = {
 		birth = yes
 	}
+	6790.1.15 = {
+		add_spouse = lineofeofor9wife
+	}
 	6855.8.4 = {
+		death = yes
+	}
+}
+
+lineofeofor9wife = {
+	name = Octreda
+	female = yes
+
+	religion = faith_rohirric
+	culture = rohirrim
+	
+	6767.3.12 = {
+		birth = yes
+	}
+	6843.8.10 = {
 		death = yes
 	}
 }
@@ -1426,14 +1559,34 @@ lineofeofor10 = {
 	culture = rohirrim
 
 	father = lineofeofor9
+	mother = lineofeofor9wife
 
 	6797.2.8 = {
 		birth = yes
+	}
+	6820.2.8 = {
+		add_spouse = lineofeofor10wife
 	}
 	6878.8.14 = {
 		death = yes
 	}
 }
+
+lineofeofor10wife = {
+	name = E_thelburg
+	female = yes
+
+	religion = faith_rohirric
+	culture = rohirrim
+
+	6799.10.12 = {
+		birth = yes
+	}
+	6872.3.8 = {
+		death = yes
+	}
+}
+
 lineofeofor11 = {
 	name = _Eowine
 
@@ -1442,8 +1595,27 @@ lineofeofor11 = {
 	culture = rohirrim
 
 	father = lineofeofor10
+	mother = lineofeofor10wife
 
 	6825.3.3 = {
+		birth = yes
+	}
+	6845.3.3 = {
+		add_spouse = lineofeofor11wife
+	}
+	6894.7.5 = {
+		death = yes
+	}
+}
+
+lineofeofor11wife = {
+	name = Margaret
+	female = yes
+
+	religion = faith_rohirric
+	culture = rohirrim
+
+	6824.8.12 = {
 		birth = yes
 	}
 	6894.7.5 = {
@@ -1459,8 +1631,27 @@ lineofeofor12 = {
 	culture = rohirrim
 
 	father = lineofeofor11
+	mother = lineofeofor11wife
 
-	6848.6.13 = {
+	6843.6.13 = {
+		birth = yes
+	}
+	6862.6.13 = {
+		add_spouse = lineofeofor12wife
+	}
+	6917.3.15 = {
+		death = yes
+	}
+}
+
+lineofeofor12wife = {
+	name = SifflE_d
+	female = yes
+
+	religion = faith_rohirric
+	culture = rohirrim
+
+	6844.5.21 = {
 		birth = yes
 	}
 	6917.3.15 = {
@@ -1476,6 +1667,7 @@ lineofeofor13 = {
 	culture = rohirrim
 
 	father = lineofeofor12
+	mother = lineofeofor12wife
 
 	6864.5.12 = {
 		birth = yes
@@ -2741,7 +2933,7 @@ lineelfhelm10 = {
 		birth = yes
 	}
 	6974.4.3 = {
-		add_spouse = lineelhelm10wife
+		add_spouse = lineelfhelm10wife
 	}
 	7005.11.20 = {
 		death = yes
@@ -2770,8 +2962,8 @@ lineelfhelm11 = {
 	religion = faith_rohirric
 	culture = rohirrim
 
-	father = lineelfhelm10
-	mother = lineelfhelm10wife
+	father = lineelfhelm10 # 'of Eastfold' according to POME
+	mother = lineelfhelm10wife #fictional
 
 	6977.5.12 = {
 		birth = yes
@@ -7429,12 +7621,15 @@ linewidmund0a = {
 	6928.4.2 = {
 		birth = yes
 	}
+	6955.4.2 = {
+		add_spouse = linewidmund0awife
+	}
 	7007.8.9 = {
 		death = { death_reason = death_natural_causes }
 	}
 }
 
-linewidmund0a = {
+linewidmund0awife = {
 	name = Wulfthryth
 	female = yes
 
@@ -12158,6 +12353,7 @@ lineofcelmund21 = {
     name = EalhflE_d
     female = yes
 
+	dynasty_house = house_celmund
     religion = faith_rohirric
     culture = rohirrim
 
@@ -12261,6 +12457,7 @@ lineofcelmund24 = {
     name = Cynehild
     female = yes
 
+	dynasty_house = house_celmund
     religion = faith_rohirric
     culture = rohirrim
 
@@ -12366,6 +12563,7 @@ lineofcelmund27 = {
     name = E_thelburh
     female = yes
 
+	dynasty_house = house_celmund
     religion = faith_rohirric
     culture = rohirrim
 
@@ -12607,6 +12805,7 @@ lineofcelmund34 = {
     name = Sunnifa
     female = yes
 
+	dynasty_house = house_celmund
     religion = faith_rohirric
     culture = rohirrim
 
@@ -12641,6 +12840,7 @@ lineofcelmund35 = {
     name = E_thelthryth
     female = yes
 
+	dynasty_house = house_celmund
     religion = faith_rohirric
     culture = rohirrim
 
@@ -12675,6 +12875,7 @@ lineofcelmund36 = {
     name = Wulfrun
     female = yes
 
+	dynasty_house = house_celmund
     religion = faith_rohirric
     culture = rohirrim
 
@@ -12778,6 +12979,7 @@ lineofcelmund39 = {
     name = Maud
     female = yes
 
+	dynasty_house = house_celmund
     religion = faith_rohirric
     culture = rohirrim
 
@@ -12812,6 +13014,7 @@ lineofcelmund40 = {
     name = E_thelgifu
     female = yes
 
+	dynasty_house = house_celmund
     religion = faith_rohirric
     culture = rohirrim
 
@@ -12984,6 +13187,7 @@ lineofcelmund45 = {
     name = Cynethryth
     female = yes
 
+	dynasty_house = house_celmund
     religion = faith_rohirric
     culture = rohirrim
 
@@ -13510,6 +13714,7 @@ lineofcelmund60 = {
     name = Godgifu
     female = yes
 
+	dynasty_house = house_celmund
     religion = faith_rohirric
     culture = rohirrim
 
@@ -13544,6 +13749,7 @@ lineofcelmund61 = {
     name = Hereswith
     female = yes
 
+	dynasty_house = house_celmund
     religion = faith_rohirric
     culture = rohirrim
 
@@ -13716,6 +13922,7 @@ lineofcelmund66 = {
     name = Rynelda
     female = yes
 
+	dynasty_house = house_celmund
     religion = faith_rohirric
     culture = rohirrim
 
@@ -13750,6 +13957,7 @@ lineofcelmund67 = {
     name = E_bba
     female = yes
 
+	dynasty_house = house_celmund
     religion = faith_rohirric
     culture = rohirrim
 
@@ -14532,6 +14740,7 @@ lineordlac21 = {
     name = Leofgifu
     female = yes
 
+	dynasty = dynasty_ordlac
     religion = faith_rohirric
     culture = rohirrim
 
@@ -14698,6 +14907,7 @@ lineordlac26 = {
     name = Elfhild
     female = yes
 
+	dynasty = dynasty_ordlac
     religion = faith_rohirric
     culture = rohirrim
 
@@ -14917,6 +15127,7 @@ lineordlac33 = {
     name = Ecgwyn
     female = yes
 
+	dynasty = dynasty_ordlac
     religion = faith_rohirric
     culture = rohirrim
 
@@ -14951,6 +15162,7 @@ lineordlac34 = {
     name = Ecgfrida
     female = yes
 
+	dynasty = dynasty_ordlac
     religion = faith_rohirric
     culture = rohirrim
 
@@ -15123,6 +15335,7 @@ lineordlac39 = {
     name = EalhflE_d
     female = yes
 
+	dynasty = dynasty_ordlac
     religion = faith_rohirric
     culture = rohirrim
 
@@ -15161,6 +15374,7 @@ lineordlac40 = {
     name = SE_thryth
     female = yes
 
+	dynasty = dynasty_ordlac
     religion = faith_rohirric
     culture = rohirrim
 
@@ -15327,6 +15541,7 @@ lineordlac45 = {
     name = E_lfwynn
     female = yes
 
+	dynasty = dynasty_ordlac
     religion = faith_rohirric
     culture = rohirrim
 
@@ -15421,6 +15636,7 @@ lineordlac48 = {
     name = LeofflE_d
     female = yes
 
+	dynasty = dynasty_ordlac
     religion = faith_rohirric
     culture = rohirrim
 
@@ -15649,6 +15865,7 @@ lineordlac53 = {
     name = Hungifu
     female = yes
 
+	dynasty = dynasty_ordlac
     religion = faith_rohirric
     culture = rohirrim
 
@@ -15734,6 +15951,7 @@ lineordlac56 = {
     name = E_thelflE_d
     female = yes
 
+	dynasty = dynasty_ordlac
     religion = faith_rohirric
     culture = rohirrim
 
@@ -15768,6 +15986,7 @@ lineordlac57 = {
     name = Sunnifa
     female = yes
 
+	dynasty = dynasty_ordlac
     religion = faith_rohirric
     culture = rohirrim
 
@@ -15802,6 +16021,7 @@ lineordlac58 = {
     name = SifflE_d
     female = yes
 
+	dynasty = dynasty_ordlac
     religion = faith_rohirric
     culture = rohirrim
 
@@ -16631,6 +16851,7 @@ lineofmarhath21 = {
     name = E_lfflE_d
     female = yes
 
+	dynasty = dynasty_marhath
     religion = faith_rohirric
     culture = rohirrim
 
@@ -17081,6 +17302,7 @@ lineofmarhath34 = {
     name = Cynethryth
     female = yes
 
+	dynasty = dynasty_marhath
     religion = faith_rohirric
     culture = rohirrim
 
@@ -17723,6 +17945,7 @@ lineofmarhath53 = {
     name = WE_rburg
     female = yes
 
+	dynasty = dynasty_marhath
     religion = faith_rohirric
     culture = rohirrim
 
@@ -17757,6 +17980,7 @@ lineofmarhath54 = {
     name = Cyneswith
     female = yes
 
+	dynasty = dynasty_marhath
     religion = faith_rohirric
     culture = rohirrim
 
