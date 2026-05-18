@@ -4294,6 +4294,56 @@ linehalbarad16 = {
 	}
 }
 
+linehalbarad16sister = {
+	name = Erenniel
+	female = yes
+ 
+	dynasty_house = house_gilraen			
+	religion = faith_edain
+	culture = dunedain_ranger
+
+	father = linehalbarad15
+    mother = linelomear33sister
+ 
+	sexuality = heterosexual
+
+	trait = education_diplomacy_4
+
+	trait = beauty_good_2
+
+	trait = compassionate		
+	trait = gregarious		
+	trait = humble	
+
+	trait = blood_of_numenor_5
+	
+    diplomacy = 10
+    martial = 6
+    stewardship = 8
+    intrigue = 5
+    learning = 7
+    prowess = 9
+
+	6997.11.5 = {
+		birth = yes		
+		effect = {
+			learn_language = language_sindarin
+		}			
+	}
+	
+	7030.1.1 = {
+		employer = linehalbarad9
+	}
+	
+    7052.5.1 = {
+        culture = new_arnorian
+    }
+
+	7173.4.14 = {
+		death = { death_reason = death_natural_causes }	
+	}
+}
+
 linehalbarad17 = {
     name = Anordol
 
@@ -8034,8 +8084,8 @@ lineoftarmea695 = {
     }
 
     7052.12.1 = {
-        add_spouse = linehalbarad16
-        set_relation_soulmate = character:linehalbarad16
+        add_spouse = linehalbarad16sister
+        set_relation_soulmate = character:linehalbarad16sister
     }
 
     7143.10.3 = {
@@ -10298,7 +10348,7 @@ lineoftarmea125 = {
     culture = new_arnorian
 
     father = lineoftarmea695
-    mother = linehalbarad16
+    mother = linehalbarad16sister
 
     sexuality = heterosexual
 
@@ -104664,6 +104714,7 @@ linecalinyar8 = { # Eradan from War in the North
 
     7052.5.1 = {
         culture = new_arnorian
+        add_spouse = linehalbarad16
     }
 
     7118.12.26 = {
