@@ -6162,9 +6162,9 @@ lineofzimrakhor017 = {
 
     trait = blood_of_numenor_3
 
-    trait = gluttonous
+    trait = callous
     trait = lustful
-    trait = trusting
+    trait = arbitrary
 
     diplomacy = 8
     martial = 2
@@ -35865,9 +35865,9 @@ lineofazgarakhor17 = {
 
     trait = blood_of_numenor_4
 
-    trait = gluttonous
-    trait = lustful
-    trait = trusting
+    trait = sadistic
+    trait = chaste
+    trait = paranoid
 
     diplomacy = 8
     martial = 2
@@ -39645,8 +39645,8 @@ lineofarunnarducadet17 = {
 
     trait = blood_of_numenor_4
 
-    trait = gluttonous
-    trait = lustful
+    trait = impatient
+    trait = calm
     trait = trusting
 
     diplomacy = 8
@@ -101530,6 +101530,8 @@ linearkinyarnbrothersecond20 = { # Last King of Tanturak
 	dynasty_house = house_tantubastarduncle
     culture = tanturaki
 	sexuality = heterosexual
+
+    dna = lotr_tanturak_king_1_dna
 	
 	father = linearkinyarnbrothersecond19
 	mother = linearkinyarnbrothersecond19wife
@@ -101540,6 +101542,16 @@ linearkinyarnbrothersecond20 = { # Last King of Tanturak
 	trait = ambitious
 	trait = lisping
 	trait = education_martial_1
+    trait = inbred
+    trait = beauty_bad_2
+
+    diplomacy = 0
+    martial = 7
+    stewardship = 4
+    intrigue = 6
+    learning = 3
+    prowess = 4
+    
 	
     5361.9.5 = {
         birth = yes
@@ -101564,12 +101576,57 @@ linearkinyarnbrothersecond20wife = {
     religion = path_of_zigur
 	female = yes
     culture = tanturaki
+    sexuality = homosexual
+
+    trait = lustful
+    trait = ambitious
+    trait = arrogant
+
+    trait = education_intrigue_4
 
 	trait = blood_of_numenor_1
 
     5360.1.1 = {
         birth = yes
     }
+
+    5377.9.5 = {
+        effect = {
+            set_relation_lover = character:lineofwariga26
+        }
+    }
+
+    5408.2.6 = {
+        death = { death_reason = death_execution killer = tanturakliberator1 } # Executed during the Siege of Sarul
+    }
+}
+linearkinyarnbrothersecond20wifelover = {
+	name = Azrune_e_th
+    religion = path_of_zigur
+	female = yes
+    culture = tanturaki
+    sexuality = homosexual
+
+    trait = patient
+    trait = content
+    trait = brave
+
+    trait = education_martial_2
+
+    trait = beauty_good_1
+    trait = physique_good_1
+    trait = strong
+
+    5361.1.1 = {
+        birth = yes
+    }
+    
+    5382.1.1 = {
+        set_relation_friend = character:linearkinyarnbrothersecond20
+        employer = linearkinyarnbrothersecond20
+        remove_relation_friend = character:linearkinyarnbrothersecond20 
+    }   
+
     5408.2.6 = {
         death = { death_reason = death_execution killer = tanturakliberator1 } # Executed during the Siege of Sarul
     }
@@ -103074,6 +103131,8 @@ lineofwariga23 = {
     religion = path_of_zigur
 	dynasty = dynasty_dulguwariga
     culture = tanturaki
+
+    dna = lotr_tanturak_king_2_dna
 	
 	father = lineofwariga22
 	mother = lineofwarigawife22
@@ -103084,7 +103143,14 @@ lineofwariga23 = {
 	trait = brave
 	trait = wrathful
 	trait = education_martial_3
-	
+	trait = deviant
+
+    diplomacy = 6
+    martial = 9
+    stewardship = 4
+    intrigue = 5
+    learning = 2
+    prowess = 6
 
     5314.3.25 = {
         birth = yes
@@ -103092,6 +103158,11 @@ lineofwariga23 = {
 	5334.1.1 = {
 		add_spouse = lineofwarigawife23
 	}
+    5369.9.5 = {
+        effect = {
+            set_relation_lover = character:lineofwariga26
+        }
+    }   
 	5382.1.23 = {
         effect = { set_relation_rival = character:linearkinyarnbrothersecond20 }
     }
@@ -103179,6 +103250,10 @@ lineofwariga26 = {
 	mother = lineofwarigawife23
 
 	trait = blood_of_numenor_1
+    trait = lustful
+    trait = arbitrary
+    trait = eccentric
+    trait = deviant
 
     5349.3.15 = {
         birth = yes
@@ -103467,18 +103542,129 @@ lineoftamwamotantu6 = {
     religion = path_of_zigur
 	dynasty = dynasty_tamwamotantu
     culture = tanturaki
-	
+
+    sexuality = heterosexual
+
+    trait = lustful
+    trait = sadistic
+    trait = impatient
+    trait = rakish
+    trait = adulterer
+    trait = disloyal
+    
+    trait = physique_bad_2
+
+    trait = education_stewardship_2
+
 	father = lineoftamwamotantu5
 	mother = lineoftamwamotantu5wife
 
     5356.11.14 = {
         birth = yes
     }
+    5376.3.5 = {
+        effect = {
+            set_relation_lover = character:lineoftamwamotantu6lover1
+        }
+    }
+    5378.7.23 = {
+        effect = {
+            set_relation_lover = character:lineoftamwamotantu6lover2
+        }
+    } 
+    5380.7.23 = {
+        effect = {
+            set_relation_lover = character:lineoftamwamotantu6lover3
+        }
+    }    
 	5380.1.1 = {
 		add_spouse = lineoftamwamotantu6wife
-	}
+	}     
     5404.1.12 = {
         death = { death_reason = death_battle }
+    }    
+}
+lineoftamwamotantu6lover1 = {
+	name = andupa
+    religion = faith_duraki
+	female = yes
+    culture = usakani
+
+    trait = greedy
+    trait = craven
+    trait = humble
+    trait = fornicator
+
+    trait = beauty_good_3
+
+    trait = education_intrigue_2
+    
+    5360.2.1 = {
+        birth = yes
+    }
+	5382.1.1 = {
+        set_relation_friend = character:lineoftamwamotantu6
+        employer = lineoftamwamotantu6
+        remove_relation_friend = character:lineoftamwamotantu6
+	}     
+    5447.1.1 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+lineoftamwamotantu6lover2 = {
+	name = kumaka
+    religion = faith_duraki
+	female = yes
+    culture = usakani
+
+    trait = forgiving
+    trait = paranoid
+    trait = generous
+    trait = fornicator
+
+    trait = beauty_good_2
+
+    trait = education_learning_1
+    
+    5362.1.3 = {
+        birth = yes
+    }
+	5382.1.1 = {
+        set_relation_friend = character:lineoftamwamotantu6
+        employer = lineoftamwamotantu6
+        remove_relation_friend = character:lineoftamwamotantu6
+	}     
+    5454.1.1 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+lineoftamwamotantu6lover3 = {
+	name = makuma
+    religion = path_of_zigur
+	female = yes
+    culture = usakani
+
+    trait = ambitious
+    trait = cynical
+    trait = arbitrary
+    trait = fornicator
+    trait = seducer
+
+    trait = beauty_good_3
+    trait = physique_good_2
+
+    trait = education_intrigue_3
+    
+    5364.6.1 = {
+        birth = yes
+    }
+	5382.1.1 = {
+        set_relation_friend = character:lineoftamwamotantu6
+        employer = lineoftamwamotantu6
+        remove_relation_friend = character:lineoftamwamotantu6
+	}     
+    5447.1.1 = {
+        death = { death_reason = death_poison }
     }
 }
 lineoftamwamotantu6wife = {
@@ -103486,6 +103672,12 @@ lineoftamwamotantu6wife = {
     religion = path_of_zigur
 	female = yes
     culture = tanturaki
+
+    sexuality = homosexual
+
+    trait = lazy
+    trait = trusting
+    trait = callous
 
     5355.1.1 = {
         birth = yes
@@ -104667,6 +104859,11 @@ lineazrasecond19 = {
 	mother = lineazrasecond18wife
 	
 	trait = blood_of_numenor_1
+    trait = sadistic
+    trait = patient
+    trait = ambitious
+    trait = flagellant
+    trait = hunchbacked
 
     5297.2.8 = {
         birth = yes
@@ -104703,6 +104900,7 @@ lineazrasecond20 = {
 	mother = lineazrasecond19wife
 	
 	trait = blood_of_numenor_1
+    trait = hunchbacked
 
     5372.6.16 = {
         birth = yes
@@ -104721,6 +104919,7 @@ lineazrasecond20wife = {
     culture = tanturaki
 
 	trait = blood_of_numenor_1
+    trait = inbred
 
     5370.1.1 = {
         birth = yes
@@ -105438,6 +105637,9 @@ lineazruthor17 = {
     trait = lustful
     trait = trusting
 
+    trait = flagellant
+    trait = deviant
+
     diplomacy = 8
     martial = 2
     stewardship = 1
@@ -105510,6 +105712,9 @@ lineazruthor19 = { # RoA ruler
     trait = greedy
     trait = lazy
     trait = sadistic
+
+    trait = deviant
+    trait = scaly
 
     diplomacy = 5
     martial = 5
@@ -105585,6 +105790,8 @@ lineazruthor21 = {
     trait = callous
     trait = cynical
 
+    trait = scaly
+
     diplomacy = 5
     martial = 5
     stewardship = 5
@@ -105617,6 +105824,8 @@ lineazruthor22 = {
     sexuality = heterosexual
 
     trait = blood_of_numenor_1
+    trait = scaly
+    trait = inbred
 
     trait = gluttonous
     trait = craven
@@ -106236,9 +106445,9 @@ linebelzorhin17 = {
 
     trait = blood_of_numenor_1
 
-    trait = gluttonous
+    trait = deceitful
     trait = lustful
-    trait = trusting
+    trait = craven
 
     diplomacy = 8
     martial = 2
@@ -107478,8 +107687,8 @@ linelomibari17 = {
 
     trait = blood_of_numenor_1
 
-    trait = gluttonous
-    trait = lustful
+    trait = arbitrary
+    trait = brave
     trait = trusting
 
     diplomacy = 8
@@ -108280,9 +108489,9 @@ linenithorhin17 = { # RoA ruler
 
     trait = blood_of_numenor_1
 
-    trait = gluttonous
-    trait = lustful
-    trait = trusting
+    trait = diligent
+    trait = ambitious
+    trait = greedy
 
     diplomacy = 8
     martial = 2
@@ -108975,9 +109184,10 @@ linephazganihin15 = {
 
     trait = blood_of_numenor_1
 
-    trait = generous
+    trait = arrogant
     trait = patient
-    trait = content
+    trait = brave
+    trait = inbred
 
     diplomacy = 4
     martial = 7
@@ -109046,11 +109256,15 @@ linephazganihin17 = {
 
     sexuality = heterosexual
 
-    trait = blood_of_numenor_1
+    trait = blood_of_numenor_1   
 
     trait = gluttonous
-    trait = lustful
-    trait = trusting
+    trait = lazy
+    trait = calm
+
+    trait = hashishiyah
+    trait = comfort_eater
+    trait = intellect_bad_1    
 
     diplomacy = 8
     martial = 2
@@ -109887,9 +110101,9 @@ linezorzathon15 = {
 
     trait = blood_of_numenor_1
 
-    trait = generous
+    trait = greedy
     trait = patient
-    trait = content
+    trait = wrathful
 
     diplomacy = 4
     martial = 7
@@ -109960,9 +110174,9 @@ linezorzathon17 = {
 
     trait = blood_of_numenor_1
 
-    trait = gluttonous
+    trait = wrathful
     trait = lustful
-    trait = trusting
+    trait = fickle
 
     diplomacy = 8
     martial = 2
