@@ -3085,7 +3085,7 @@ lotr_intro_events.6014 = { # Introduction to Duinfinn Aramirach, descendant of A
 		character = scope:aramir
 	}
 	lower_center_portrait = {
-		character = scope:mellondir
+		character = scope:culainn
 	}
 	lower_right_portrait = {
 		character = scope:ruadcara
@@ -3098,9 +3098,10 @@ lotr_intro_events.6014 = { # Introduction to Duinfinn Aramirach, descendant of A
 		character:linerhudaur7 = { save_scope_as = aldor }
 		character:linearamir10 = { save_scope_as = ruadcara }
 		character:linearamir1 = { save_scope_as = aramir }  
-		character:linearamir27 = { save_scope_as = duinfinn } 
+		character:linearamir27 = { save_scope_as = duinfinn }
+		character:linearamir33 = { save_scope_as = culainn } 
 		character:linebroccach = { save_scope_as = hwaldar } 
-		character:linemelosse33 = { save_scope_as = mellondir } 
+		character:linemelosse33 = { save_scope_as = mellondir }
 	}
     option = { 
 		name = lotr_intro_events.6014.a
@@ -3108,6 +3109,25 @@ lotr_intro_events.6014 = { # Introduction to Duinfinn Aramirach, descendant of A
             target = character:linebroccach
             reason = rival_covetted_claim
         }
+		if = {
+			limit = {
+				character:linearamir27 = { is_ai = yes }
+			}
+			hidden_effect = {
+				character:linearamir33 = { 
+					if = {
+						limit = { has_trait = cannot_marry }
+						remove_trait = cannot_marry
+					}
+				}
+				character:lineisildur18niece = { 
+					if = {
+						limit = { has_trait = cannot_marry }
+						remove_trait = cannot_marry
+					}
+				}
+			}
+		}
 	}
 }
 
