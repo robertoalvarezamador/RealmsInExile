@@ -776,6 +776,23 @@ lineofdathabha2 = {
 	6927.1.7 = {
 		birth = yes
 	}
+    6959.1.7 = {
+		add_spouse = lineofdathabha2wife
+	}
+	6986.3.9 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+lineofdathabha2wife = { 
+	name = Dunuin
+    female = yes
+
+	religion = faith_dunlending_khrabnazerh
+	culture = dunlending
+	
+	6933.4.12 = {
+		birth = yes
+	}
 	6986.3.9 = {
         death = { death_reason = death_natural_causes }
     }
@@ -787,6 +804,7 @@ lineofdathabha3 = {
 	culture = dunlending
 	
 	father = lineofdathabha2
+    mother = lineofdathabha2wife
 	
 	trait = arrogant
 	trait = patient
@@ -797,7 +815,24 @@ lineofdathabha3 = {
 	6961.2.5 = {
 		birth = yes
 	}
+    6980.2.5 = {
+		add_spouse = lineofdathabha3wife
+	}
 	7010.12.5 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+lineofdathabha3wife = { 
+	name = Coras
+    female = yes
+
+	religion = faith_dunlending_khrabnazerh
+	culture = dunlending
+	
+	6963.5.12 = {
+		birth = yes
+	}
+	7022.10.15 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -810,6 +845,7 @@ lineofdathabha4 = { # Thrydan Wolfsbane, Wildmen of Dunland king during WotR.
 	dna = thrydan_dna
 	
 	father = lineofdathabha3
+    mother = lineofdathabha3wife
 	
 	trait = reaver
 	trait = aggressive_attacker
@@ -829,7 +865,10 @@ lineofdathabha4 = { # Thrydan Wolfsbane, Wildmen of Dunland king during WotR.
 	
 	trait = education_martial_3
 	
-	6983.11.5 = { birth = yes }
+	6983.11.5 = { 
+        birth = yes
+        add_character_flag = no_auto_family 
+    }
 	7001.1.1 = {
 		give_nickname = nick_wolfsbane
 		effect = {
