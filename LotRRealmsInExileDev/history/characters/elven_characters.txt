@@ -95,6 +95,7 @@
 
 ### Nandor and Laiquendi ###
 ## Royals
+# Belweg, Ancestor to the Kings of the Nandor
 # Nos Lenwe, King of the Laiquendi
 # Nos Bornmir, King of the Sirrandrai
 
@@ -11639,6 +11640,154 @@ lineofmallien = {
 #### Nandor and Laiquendi ####
 ##############################
 
+### Belweg ###
+
+lineofbelweg1 = {
+	name = Belweg
+
+	religion = faith_eldar
+	culture = nelyar
+
+	sexuality = heterosexual
+
+	trait = shy
+	trait = honest
+	trait = gluttonous
+
+	# diplomacy = 
+	# martial = 
+	# stewardship = 
+	# intrigue = 
+	# learning = 
+	# prowess = 
+
+	trait = education_diplomacy_2
+	trait = physique_good_2
+
+	2.1.1 = { #-4072.1.1
+		birth = yes
+	}
+
+	2.2.1 = {
+		add_spouse = lineofbelweg2
+		set_relation_soulmate = character:lineofbelweg2
+	}
+
+	2.12.1 = { #-3991.1.1
+		death = {
+			death_reason = death_vanished
+		}
+	}
+}
+
+lineofbelweg2 = {
+	name = Terenye
+	female = yes
+
+	religion = faith_eldar
+	culture = nandor
+
+	sexuality = heterosexual
+
+	trait = arrogant
+	trait = temperate
+	trait = stubborn
+
+	# diplomacy = 
+	# martial = 
+	# stewardship = 
+	# intrigue = 
+	# learning = 
+	# prowess = 
+
+	trait = education_learning_3
+	trait = intellect_good_2
+
+	2.1.1 = { #-4068.1.1
+		birth = yes
+	}
+
+	2.12.1 = { #-1045.1.1
+		death = {
+			death_reason = death_raid
+		}
+	}
+}
+
+lineofbelweg3 = {
+	name = Terenmir
+	female = yes
+
+	religion = faith_eldar
+	culture = nelyar
+
+	father = lineofbelweg1
+	mother = lineofbelweg2
+
+	sexuality = heterosexual
+
+	trait = just
+	trait = patient
+	trait = eccentric
+
+	# diplomacy = 
+	# martial = 
+	# stewardship = 
+	# intrigue = 
+	# learning = 
+	# prowess = 
+
+	trait = education_intrigue_2
+	trait = physique_good_1
+
+	2.1.1 = { #-4012.1.1
+		birth = yes
+	}
+
+	2.12.1 = { #-3900.1.1 Vanished days after her son was born
+		death = {
+			death_reason = death_vanished
+		}
+	}
+}
+
+lineofbelweg4 = {
+	name = Elvorn
+
+	religion = faith_eldar
+	culture = teleri
+
+	sexuality = heterosexual
+
+	trait = diligent
+	trait = gregarious
+	trait = compassionate
+
+	# diplomacy = 
+	# martial = 
+	# stewardship = 
+	# intrigue = 
+	# learning = 
+	# prowess = 
+
+	trait = education_diplomacy_3
+
+	2.1.1 = { #-4009.1.1
+		birth = yes
+	}
+
+	2.2.1 = { #-3912.1.1
+		add_spouse = lineofbelweg3
+		set_relation_soulmate = character:lineofbelweg3
+	}
+
+	2.12.1 = { #-3850.1.1 Nandor resistence to crossing the Misty Mountains strengthened by his death
+		death = {
+			death_reason = death_fall
+		}
+	}
+}
+
 ### Nos Lenwe ###
 
 lineoflenwe1 = {
@@ -11647,6 +11796,9 @@ lineoflenwe1 = {
 	dynasty = dynasty_lenwe
 	religion = faith_eldar
 	culture = nandor
+
+	father = lineofbelweg1
+	mother = lineofbelweg2
 
 	sexuality = heterosexual
 
@@ -11662,15 +11814,14 @@ lineoflenwe1 = {
 	# prowess = 
 
 	trait = education_diplomacy_4
-	trait = beauty_good_1
 	trait = physique_good_2
 	trait = intellect_good_2
 
-	2.1.1 = { #-3900.1.1
+	2.1.1 = { #-4000.1.1
 		birth = yes
 	}
 
-	2.2.1 = {
+	2.2.1 = { #-3960.1.1
 		add_spouse = lineoflenwe2
 		set_relation_soulmate = character:lineoflenwe2
 	}
@@ -11705,9 +11856,8 @@ lineoflenwe2 = {
 	trait = education_stewardship_3
 	trait = beauty_good_3
 	trait = physique_good_1
-	trait = intellect_good_1
 
-	2.1.1 = { #-3929.1.1
+	2.1.1 = { #-4029.1.1
 		birth = yes
 	}
 
@@ -11747,7 +11897,7 @@ lineoflenwe3 = {
 	trait = physique_good_3
 	trait = intellect_good_2
 
-	2.1.1 = { #-3850.1.1
+	2.1.1 = { #-3950.1.1
 		birth = yes
 	}
 
@@ -11760,12 +11910,15 @@ lineoflenwe3 = {
 
 ### Nos Bornmir ###
 
-lineofbornmir1 = { # Bornmîr, King of the Sîrrandrai, allegedly the cousin of Denethor of Ossiriand, through Lenwe's sibling
+lineofbornmir1 = { # Bornmîr, King of the Sîrrandrai, cousin of Denethor of Ossiriand through Lenwe's sister
 	name = Bornmir
 
 	dynasty = dynasty_bornmir
 	religion = faith_eldar
 	culture = sirrandrai
+
+	father = lineofbelweg4
+	mother = lineofbelweg3
 
 	sexuality = heterosexual
 
@@ -11782,7 +11935,7 @@ lineofbornmir1 = { # Bornmîr, King of the Sîrrandrai, allegedly the cousin of 
 
 	trait = education_diplomacy_4 
 
-	2.3.18 = { #-3100.1.1
+	2.3.18 = { #-3900.1.1
 		birth = yes
 	}
 
