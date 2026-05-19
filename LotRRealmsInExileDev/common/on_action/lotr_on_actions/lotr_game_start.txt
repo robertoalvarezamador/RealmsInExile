@@ -385,16 +385,16 @@ lotr_on_game_start = {
 			}
 			# Setting up racial opinion modifiers
 			if = {
-				limit = { 
+				limit = {
 					OR = {
 						is_elf = yes
-						is_maiar = yes
+						is_good_maiar = yes
 					}
 				}
 				add_character_modifier = evil_racial_hatred
 			}
 			else_if = {
-				limit = { 
+				limit = {
 					OR = {
 						is_orc = yes
 						is_maiar_fallen = yes
