@@ -1699,6 +1699,220 @@ dwarven.2005 = { # Receive the news of the completed colony
 	}
 }
 
+### Dwarven De Jure Capital
+
+dwarven.3000 = {
+	content_source = realms_dlc
+	type = character_event
+	title = {
+		triggered_desc = {
+			trigger = { dynasty = dynasty:dynasty_durin }
+			desc = dwarven.3000.t_durin
+		}
+		triggered_desc = {
+			trigger = { dynasty = dynasty:dynasty_uri }
+			desc = dwarven.3000.t_uri
+		}
+		triggered_desc = {
+			trigger = { dynasty = dynasty:dynasty_dwalin }
+			desc = dwarven.3000.t_dwalin
+		}
+		triggered_desc = {
+			trigger = { dynasty = dynasty:dynasty_thrar }
+			desc = dwarven.3000.t_thrar
+		}
+		triggered_desc = {
+			trigger = { dynasty = dynasty:dynasty_sindri }
+			desc = dwarven.3000.t_sindri
+		}
+		triggered_desc = {
+			trigger = { dynasty = dynasty:dynasty_thulin }
+			desc = dwarven.3000.t_thulin
+		}
+		triggered_desc = {
+			trigger = { dynasty = dynasty:dynasty_bavor }
+			desc = dwarven.3000.t_bavor
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					dynasty = dynasty:dynasty_durin
+					has_title = title:c_durins_hall
+				}
+				desc = dwarven.3000.desc_durin_owns
+			}
+			triggered_desc = {
+				trigger = {
+					dynasty = dynasty:dynasty_durin
+					NOT = { has_title = title:c_durins_hall }
+				}
+				desc = dwarven.3000.desc_durin_doesnt_owns
+			}
+			triggered_desc = {
+				trigger = {
+					dynasty = dynasty:dynasty_uri
+					has_title = title:c_luznakuz
+				}
+				desc = dwarven.3000.desc_uri_owns
+			}
+			triggered_desc = {
+				trigger = {
+					dynasty = dynasty:dynasty_uri
+					NOT = { has_title = title:c_luznakuz }
+				}
+				desc = dwarven.3000.desc_uri_doesnt_owns
+			}
+			triggered_desc = {
+				trigger = {
+					dynasty = dynasty:dynasty_dwalin
+					has_title = title:c_azelanduzur
+				}
+				desc = dwarven.3000.desc_dwalin_owns
+			}
+			triggered_desc = {
+				trigger = {
+					dynasty = dynasty:dynasty_dwalin
+					NOT = { has_title = title:c_azelanduzur }
+				}
+				desc = dwarven.3000.desc_dwalin_doesnt_owns
+			}
+			triggered_desc = {
+				trigger = {
+					dynasty = dynasty:dynasty_thrar
+					has_title = title:c_ursulbazari
+				}
+				desc = dwarven.3000.desc_thrar_owns
+			}
+			triggered_desc = {
+				trigger = {
+					dynasty = dynasty:dynasty_thrar
+					NOT = { has_title = title:c_ursulbazari }
+				}
+				desc = dwarven.3000.desc_thrar_doesnt_owns
+			}
+		#	triggered_desc = {
+		#		trigger = {
+		#			OR = {
+		#				has_title = title:k_thulins_folk
+		#				has_title = title:e_thulins_folk
+		#			}
+		#			has_title = 
+		#		}
+		#		desc = dwarven.3000.desc_thulin_owns
+		#	}
+		#	triggered_desc = {
+		#		trigger = {
+		#			OR = {
+		#				has_title = title:k_thulins_folk
+		#				has_title = title:e_thulins_folk
+		#			}
+		#			NOT = { has_title =  }
+		#		}
+		#		desc = dwarven.3000.desc_thulin_doesnt_owns
+		#	}
+		#	triggered_desc = {
+		#		trigger = {
+		#			OR = {
+		#				has_title = title:k_sindris_folk
+		#				has_title = title:e_sindris_folk
+		#			}
+		#			has_title = 
+		#		}
+		#		desc = dwarven.3000.desc_sindri_owns
+		#	}
+		#	triggered_desc = {
+		#		trigger = {
+		#			OR = {
+		#				has_title = title:k_sindris_folk
+		#				has_title = title:e_sindris_folk
+		#			}
+		#			NOT = { has_title =  }
+		#		}
+		#		desc = dwarven.3000.desc_sindri_doesnt_owns
+		#	}
+		#	triggered_desc = {
+		#		trigger = {
+		#			OR = {
+		#				has_title = title:k_bavors_folk
+		#				has_title = title:e_bavors_folk
+		#			}
+		#			has_title = 
+		#		}
+		#		desc = dwarven.3000.desc_bavor_owns
+		#	}
+		#	triggered_desc = {
+		#		trigger = {
+		#			OR = {
+		#				has_title = title:k_bavors_folk
+		#				has_title = title:e_bavors_folk
+		#			}
+		#			NOT = { has_title =  }
+		#		}
+		#		desc = dwarven.3000.desc_bavor_doesnt_owns
+		#	}
+		}
+	}
+	theme = dwarven
+	override_background = {
+		reference = market_dwarven
+	}
+	left_portrait = {
+		character = root
+		animation = steward
+	}
+
+	immediate = {
+		if = {
+			limit = { dynasty = dynasty:dynasty_durin }
+			title:k_durins_folk = { save_scope_as = royal_title }
+		}
+		else_if = {
+			limit = { dynasty = dynasty:dynasty_uri }
+			title:k_uris_folk = { save_scope_as = royal_title }
+		}
+		else_if = {
+			limit = { dynasty = dynasty:dynasty_dwalin }
+			title:k_dwalins_folk = { save_scope_as = royal_title }
+		}
+		else_if = {
+			limit = { dynasty = dynasty:dynasty_thrar }
+			title:k_thrars_folk = { save_scope_as = royal_title }
+		}
+		else_if = {
+			limit = { dynasty = dynasty:dynasty_sindri }
+			title:k_sindris_folk = { save_scope_as = royal_title }
+		}
+		else_if = {
+			limit = { dynasty = dynasty:dynasty_bavor }
+			title:k_bavors_folk = { save_scope_as = royal_title }
+		}
+		else_if = {
+			limit = { dynasty = dynasty:dynasty_thulin }
+			title:k_thulins_folk = { save_scope_as = royal_title }
+		}
+	}
+
+	option = {
+		name = dwarven.3000.a
+		custom_tooltip = dwarven.3000.a.tt
+		scope:royal_title = {
+			set_capital_county = scope:capital
+			empire = { set_capital_county = scope:capital }
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+
+	option = {
+		name = dwarven.3000.b
+		ai_chance = {
+			base = 0
+		}
+	}
+}
 
 ####################################################
 ###  Dwarven Fathers Reincarnation System by Juke ##
