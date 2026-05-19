@@ -1212,15 +1212,13 @@ arnor.8004 = { #A Bold Proposal
 		NOT = { has_title = title:c_auchleathan }
 	}
 	immediate = {
-		character:linearamir27 = { save_scope_as = duinfinn }
 		character:linearamir33 = { save_scope_as = culainn }
-		character:lineisildur11 = { save_scope_as = earendur }
+		character:linemelosse33 = { save_scope_as = mellondir }
 		character:lineisildur18 = { save_scope_as = argeleb }
 		character:linebroccach = { save_scope_as = hwaldar }
 		character:linearamir1 = { save_scope_as = aramir }
 		character:linerhudaur1 = { save_scope_as = galadhion }
 		character:linerhudaur3 = { save_scope_as = elenthorn }
-		character:linerhudaur7 = { save_scope_as = aldor }
 	}
 	override_background = {
 		reference = throne_room_dunedain
@@ -1265,6 +1263,7 @@ arnor.8005 = { #The King's Decree - Get granted land or service by King of Arthe
 	immediate = {
 		character:lineisildur11 = { save_scope_as = earendur }
 		character:lineisildur18 = { save_scope_as = argeleb }
+		character:linemelosse33 = { save_scope_as = mellondir }
 		character:linebroccach = { save_scope_as = hwaldar }
 		character:linearamir33 = { save_scope_as = culainn }
 		#character:lineisildur18niece = { save_scope_as = elweth }
@@ -1300,6 +1299,11 @@ arnor.8005 = { #The King's Decree - Get granted land or service by King of Arthe
  			weeks = 1
  		}
  		set_character_faith_with_conversion = faith:faith_edain
+		hidden_effect = {
+			every_courtier = {
+				set_character_faith_with_conversion = faith:faith_edain
+			}
+		}
 		trigger_event = arnor.8006 # Cuilann travels to Killarbrag
 		add_pressed_claim = title:k_rhudaur
 		ai_chance = {
@@ -1339,6 +1343,11 @@ arnor.8005 = { #The King's Decree - Get granted land or service by King of Arthe
  			weeks = 1
  		}
  		set_character_faith_with_conversion = faith:faith_edain
+		hidden_effect = {
+			every_courtier = {
+				set_character_faith_with_conversion = faith:faith_edain
+			}
+		}
 		trigger_event = ep3_laamps.0030 #Landless intro event
 		add_realm_law_skip_effects = camp_purpose_rangers
 		offer_fealty_ranger_interaction_effect = {
