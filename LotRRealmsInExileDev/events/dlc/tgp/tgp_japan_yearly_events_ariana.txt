@@ -2212,7 +2212,7 @@ tgp_japan_yearly_events.1090 = {
 			limit = { is_female = no }
 			age >= old_age #LotR
 		}
-		trigger_else = { age >= 45 }
+		trigger_else = { fertility_age_equivalent >= 45 } #LotR
 		any_held_title = {
 			is_noble_family_title = yes
 			NOT = { # No heirs are close family, or there are no heirs at all
