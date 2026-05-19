@@ -420,7 +420,10 @@ elven_racial.0006 = { #Birth - single baby
 				age = 0
 				save_scope_as = child
 				after_creation = {
-					scope:child = { replace_unelven_traits = yes }
+					scope:child = { 
+						replace_unelven_traits = yes 
+						add_character_modifier = evil_racial_hatred
+					}
 				}
 			}
 			hidden_effect = {
@@ -721,7 +724,10 @@ elven_racial.0007 = { #Birth - twins
 				trait = twin
 				save_scope_as = child
 				after_creation = {
-					scope:child = { replace_unelven_traits = yes }
+					scope:child = {
+						replace_unelven_traits = yes
+						add_character_modifier = evil_racial_hatred
+					}
 				}
 			}
 			create_character = {
@@ -735,7 +741,10 @@ elven_racial.0007 = { #Birth - twins
 				trait = twin
 				save_scope_as = child_2
 				after_creation = {
-					scope:child_2 = { replace_unelven_traits = yes }
+					scope:child_2 = {
+						replace_unelven_traits = yes
+						add_character_modifier = evil_racial_hatred
+					}
 				}
 			}
 			hidden_effect = {
