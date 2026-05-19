@@ -30,6 +30,7 @@ adopt_interaction = {
 		scope:recipient != scope:actor
 		scope:actor = {
 			is_adult = yes
+			is_nubile = yes
 
 			#LotR triggers
 			lotr_can_adopt = { ADOPTED = scope:recipient }
@@ -118,7 +119,8 @@ adopt_interaction = {
 		}
 		scope:recipient = {
 			# Children only
-			is_adult = no
+			# is_adult = no
+			is_lotr_adult = no
 			# Landless only (ruler used to catch edge-cases of landless HoF children)
 			is_ruler = no
 			# Don't get imprisoned children and so on
