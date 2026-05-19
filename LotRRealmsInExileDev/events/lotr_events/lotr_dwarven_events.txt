@@ -1718,16 +1718,16 @@ dwarven.3000 = {
 			desc = dwarven.3000.t_dwalin
 		}
 		triggered_desc = {
-			trigger = { dynasty = dynasty:dynasty_thrar }
-			desc = dwarven.3000.t_thrar
-		}
-		triggered_desc = {
 			trigger = { dynasty = dynasty:dynasty_sindri }
 			desc = dwarven.3000.t_sindri
 		}
 		triggered_desc = {
 			trigger = { dynasty = dynasty:dynasty_thulin }
 			desc = dwarven.3000.t_thulin
+		}
+		triggered_desc = {
+			trigger = { dynasty = dynasty:dynasty_thrar }
+			desc = dwarven.3000.t_thrar
 		}
 		triggered_desc = {
 			trigger = { dynasty = dynasty:dynasty_bavor }
@@ -1748,7 +1748,7 @@ dwarven.3000 = {
 					dynasty = dynasty:dynasty_durin
 					NOT = { completely_controls = title:c_durins_hall }
 				}
-				desc = dwarven.3000.desc_durin_doesnt_owns
+				desc = dwarven.3000.desc_durin_doesnt_own
 			}
 			triggered_desc = {
 				trigger = {
@@ -1762,7 +1762,7 @@ dwarven.3000 = {
 					dynasty = dynasty:dynasty_uri
 					NOT = { completely_controls = title:c_luznakuz }
 				}
-				desc = dwarven.3000.desc_uri_doesnt_owns
+				desc = dwarven.3000.desc_uri_doesnt_own
 			}
 			triggered_desc = {
 				trigger = {
@@ -1776,8 +1776,48 @@ dwarven.3000 = {
 					dynasty = dynasty:dynasty_dwalin
 					NOT = { completely_controls = title:c_azelanduzur }
 				}
-				desc = dwarven.3000.desc_dwalin_doesnt_owns
+				desc = dwarven.3000.desc_dwalin_doesnt_own
 			}
+		#	triggered_desc = {
+		#		trigger = {
+		#			OR = {
+		#				has_title = title:k_sindris_folk
+		#				has_title = title:e_sindris_folk
+		#			}
+		#			has_title = title:
+		#		}
+		#		desc = dwarven.3000.desc_sindri_owns
+		#	}
+		#	triggered_desc = {
+		#		trigger = {
+		#			OR = {
+		#				has_title = title:k_sindris_folk
+		#				has_title = title:e_sindris_folk
+		#			}
+		#			NOT = { has_title = title: }
+		#		}
+		#		desc = dwarven.3000.desc_sindri_doesnt_own
+		#	}
+		#	triggered_desc = {
+		#		trigger = {
+		#			OR = {
+		#				has_title = title:k_thulins_folk
+		#				has_title = title:e_thulins_folk
+		#			}
+		#			has_title = title:
+		#		}
+		#		desc = dwarven.3000.desc_thulin_owns
+		#	}
+		#	triggered_desc = {
+		#		trigger = {
+		#			OR = {
+		#				has_title = title:k_thulins_folk
+		#				has_title = title:e_thulins_folk
+		#			}
+		#			NOT = { has_title = title: }
+		#		}
+		#		desc = dwarven.3000.desc_thulin_doesnt_own
+		#	}
 			triggered_desc = {
 				trigger = {
 					dynasty = dynasty:dynasty_thrar
@@ -1790,55 +1830,15 @@ dwarven.3000 = {
 					dynasty = dynasty:dynasty_thrar
 					NOT = { completely_controls = title:c_ursulbazari }
 				}
-				desc = dwarven.3000.desc_thrar_doesnt_owns
+				desc = dwarven.3000.desc_thrar_doesnt_own
 			}
-		#	triggered_desc = {
-		#		trigger = {
-		#			OR = {
-		#				has_title = title:k_thulins_folk
-		#				has_title = title:e_thulins_folk
-		#			}
-		#			has_title = 
-		#		}
-		#		desc = dwarven.3000.desc_thulin_owns
-		#	}
-		#	triggered_desc = {
-		#		trigger = {
-		#			OR = {
-		#				has_title = title:k_thulins_folk
-		#				has_title = title:e_thulins_folk
-		#			}
-		#			NOT = { has_title =  }
-		#		}
-		#		desc = dwarven.3000.desc_thulin_doesnt_owns
-		#	}
-		#	triggered_desc = {
-		#		trigger = {
-		#			OR = {
-		#				has_title = title:k_sindris_folk
-		#				has_title = title:e_sindris_folk
-		#			}
-		#			has_title = 
-		#		}
-		#		desc = dwarven.3000.desc_sindri_owns
-		#	}
-		#	triggered_desc = {
-		#		trigger = {
-		#			OR = {
-		#				has_title = title:k_sindris_folk
-		#				has_title = title:e_sindris_folk
-		#			}
-		#			NOT = { has_title =  }
-		#		}
-		#		desc = dwarven.3000.desc_sindri_doesnt_owns
-		#	}
 		#	triggered_desc = {
 		#		trigger = {
 		#			OR = {
 		#				has_title = title:k_bavors_folk
 		#				has_title = title:e_bavors_folk
 		#			}
-		#			has_title = 
+		#			has_title = title:
 		#		}
 		#		desc = dwarven.3000.desc_bavor_owns
 		#	}
@@ -1848,9 +1848,9 @@ dwarven.3000 = {
 		#				has_title = title:k_bavors_folk
 		#				has_title = title:e_bavors_folk
 		#			}
-		#			NOT = { has_title =  }
+		#			NOT = { has_title = title: }
 		#		}
-		#		desc = dwarven.3000.desc_bavor_doesnt_owns
+		#		desc = dwarven.3000.desc_bavor_doesnt_own
 		#	}
 		}
 	}
@@ -1877,20 +1877,20 @@ dwarven.3000 = {
 			title:k_dwalins_folk = { save_scope_as = royal_title }
 		}
 		else_if = {
-			limit = { dynasty = dynasty:dynasty_thrar }
-			title:k_thrars_folk = { save_scope_as = royal_title }
-		}
-		else_if = {
 			limit = { dynasty = dynasty:dynasty_sindri }
 			title:k_sindris_folk = { save_scope_as = royal_title }
 		}
 		else_if = {
-			limit = { dynasty = dynasty:dynasty_bavor }
-			title:k_bavors_folk = { save_scope_as = royal_title }
-		}
-		else_if = {
 			limit = { dynasty = dynasty:dynasty_thulin }
 			title:k_thulins_folk = { save_scope_as = royal_title }
+		}
+		else_if = {
+			limit = { dynasty = dynasty:dynasty_thrar }
+			title:k_thrars_folk = { save_scope_as = royal_title }
+		}
+		else_if = {
+			limit = { dynasty = dynasty:dynasty_bavor }
+			title:k_bavors_folk = { save_scope_as = royal_title }
 		}
 	}
 
