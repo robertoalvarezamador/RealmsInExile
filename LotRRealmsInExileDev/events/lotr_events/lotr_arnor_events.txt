@@ -755,14 +755,6 @@ arnor.7007 = { #Hidden event, Hwaldar takes titles in the Angle
 			}
 		}
 		resolve_title_and_vassal_change = scope:second_liege_change
-
-		hidden_effect = {
-			scope:duinfinn = {
-				trigger_event = {
-					id = arnor.8001 #Hwaldar's victory has severe consequences for the Dunedain loyalist Hillmen
-				}
-			}
-		}
 	}
 }
 
@@ -1002,7 +994,7 @@ arnor.9100 = { # Colonization of Tharbad
 	}
 }
 
-arnor.8001 = { #The Fall of the Aramirach
+arnor.8001 = { #The Fall of the Aramirach, Hwaldar's victory has severe consequences for the Dunedain loyalist Hillmen
     content_source = realms_dlc
 	type = character_event
 	title = arnor.8001.t
@@ -1056,7 +1048,6 @@ arnor.8001 = { #The Fall of the Aramirach
 		scope:culainn = { 
 			trigger_event = arnor.8002 #Flee to Arthedain
 		}
-
 		ai_chance = {
 			base = 0
 		}
@@ -1130,6 +1121,37 @@ arnor.8002 = { #Echoes of the Slaughter
 		name = arnor.8002.a
 		custom_tooltip = event_arnor_08002_a
 		set_variable = cannot_cancel_travel
+		trigger = { has_dlc_feature = roads_to_power }
+		save_scope_as = adventurer
+		custom_tooltip = become_landless_adventurer_decision_title_created_tt
+		hidden_effect_new_object = {
+			create_character = {
+				template = laamp_inheritor_template
+				culture = scope:hwaldar.capital_county.culture
+				faith = scope:hwaldar.capital_county.faith
+				dynasty = generate
+				location = root.capital_province
+				after_creation = {
+					save_scope_as = laamp_inheritor
+					add_character_flag = new_laamp_inheritor
+				}
+			}
+		}
+		create_landless_adventurer_title_effect = {
+			REASON = flag:wanderer
+			FLAVOR_CHAR = root
+		}
+		scope:new_landless_adventurer_title ?= {
+			set_coa = holder.house
+			set_title_name = scions_of_aramir_camp_name
+		}
+		show_as_tooltip = {
+			add_prestige = medium_prestige_gain
+			add_character_modifier = {
+				modifier = ep3_voluntary_laamp_character_modifier
+				years = 5
+			}
+		}
 		start_travel_plan = { #Travel to Fornost
 			destination = title:c_fornost.title_province
 			on_arrival_event = arnor.8003
@@ -1194,7 +1216,10 @@ arnor.8003 = { #The Gates of Fornost
 	option = { #Argeleb receives you at the Royal Court
 		name = arnor.8003.a
 		custom_tooltip = event_arnor_08003_a
-		trigger_event = arnor.8004 
+		trigger_event = arnor.8004
+		hidden_effect = {
+			trigger_event = arnor.7012 #Move camp to Fornost
+		}
 	}
 }
 
@@ -1263,7 +1288,6 @@ arnor.8005 = { #The King's Decree - Get granted land or service by King of Arthe
 		character:linemelosse33 = { save_scope_as = mellondir }
 		character:linebroccach = { save_scope_as = hwaldar }
 		character:linearamir33 = { save_scope_as = culainn }
-		#character:lineisildur18niece = { save_scope_as = elweth }
 	}
 	override_background = {
 		reference = throne_room_dunedain
@@ -1291,16 +1315,6 @@ arnor.8005 = { #The King's Decree - Get granted land or service by King of Arthe
 		name = arnor.8005.a
 		custom_tooltip = event_arnor_08005_a
 		add_character_flag = had_event_fornost_arrival
-		add_character_flag = {
- 			flag = delay_player_faith_conversion_notification_event
- 			weeks = 1
- 		}
- 		# set_character_faith_with_conversion = faith:faith_edain
-		# hidden_effect = {
-		# 	every_courtier = {
-		# 		set_character_faith_with_conversion = faith:faith_edain
-		# 	}
-		# }
 		trigger_event = arnor.8006 # Cuilann travels to Killarbrag
 		add_pressed_claim = title:k_rhudaur
 		ai_chance = {
@@ -1310,42 +1324,7 @@ arnor.8005 = { #The King's Decree - Get granted land or service by King of Arthe
 	
 	option = { #We shall roam these lands until we can return
 		name = arnor.8005.b
-		#add_prestige = minor_prestige_gain
 		trigger = { has_dlc_feature = roads_to_power }
-		save_scope_as = adventurer
-		custom_tooltip = become_landless_adventurer_decision_title_created_tt
-		hidden_effect_new_object = {
-			create_character = {
-				template = laamp_inheritor_template
-				culture = scope:hwaldar.capital_county.culture
-				faith = scope:hwaldar.capital_county.faith
-				dynasty = generate
-				location = root.capital_province
-				after_creation = {
-					save_scope_as = laamp_inheritor
-					add_character_flag = new_laamp_inheritor
-				}
-			}
-		}
-		create_landless_adventurer_title_tooltip_effect = yes
-		show_as_tooltip = {
-			add_prestige = medium_prestige_gain
-			add_character_modifier = {
-				modifier = ep3_voluntary_laamp_character_modifier
-				years = 5
-			}
-		}
-		add_character_flag = {
- 			flag = delay_player_faith_conversion_notification_event
- 			weeks = 1
- 		}
- 		# set_character_faith_with_conversion = faith:faith_edain
-		# hidden_effect = {
-		# 	every_courtier = {
-		# 		set_character_faith_with_conversion = faith:faith_edain
-		# 	}
-		# }
-		trigger_event = ep3_laamps.0030 #Landless intro event
 		add_realm_law_skip_effects = camp_purpose_rangers
 		offer_fealty_ranger_interaction_effect = {
             TRIBUTARY = root
@@ -1353,11 +1332,8 @@ arnor.8005 = { #The King's Decree - Get granted land or service by King of Arthe
         }
 		trigger_event = rangers.9200 #Setting up Ranger tax
 		trigger_event = rangers.9401
-		trigger_event = arnor.7007 #Hwaldar takes titles in the Angle
-		trigger_event = { id = arnor.7012 days = 1 } #Move the camp to Fornost
-		trigger_event = { id = arnor.7024 days = 2 } #Get some MAA
+		trigger_event = { id = arnor.8010 days = 2 } #Get some MAA
 		add_pressed_claim = title:k_rhudaur
-		trigger_event = arnor.8010
 	}
 }
 
@@ -1366,7 +1342,6 @@ arnor.8006 = { #Set up for Culainn's new home in Auchleathan
 	immediate = {
 		trigger_event = arnor.8007 #Get Auchleathan
 		trigger_event = arnor.8008 #Swear fealty to Argeleb
-		trigger_event = arnor.7007 #Hwaldar takes titles in the Angle
 		set_variable = cannot_cancel_travel
 		start_travel_plan = { #Travel to Auchleathan
 			destination = title:c_auchleathan.title_province
