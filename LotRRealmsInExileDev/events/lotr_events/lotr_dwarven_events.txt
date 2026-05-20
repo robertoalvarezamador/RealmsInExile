@@ -1040,7 +1040,7 @@ dwarven.2001 = { # Dwarf King decides who to send to the White Mountains
 		}
 		random_courtier_or_guest = {
 			limit = {
-			    is_dwarf = yes
+				is_dwarf = yes
 				NOT = { is_player_heir_of = root }
 				NOT = { is_close_family_of = root }
 				is_lotr_adult = yes
@@ -1509,7 +1509,7 @@ dwarven.2004 = { # The colony is completed
 				target = root
 			}
 		}
-        hidden_effect = {
+		hidden_effect = {
 			scope:mountainssettler = { # Make them a protectorate
 				start_tributary = {
 					contract_group = tributary_protectorate
@@ -1531,9 +1531,9 @@ dwarven.2004 = { # The colony is completed
 			limit = {
 				has_defensive_alliance = no
 			}
-            lotr_create_defensive_alliance = {
+			lotr_create_defensive_alliance = {
 				DEFENSIVE_ALLY = scope:mountainssettler
-                LOC_KEY = no
+				LOC_KEY = no
 			}
 		}
 		set_player_character = scope:mountainssettler
@@ -3128,7 +3128,7 @@ dwarven.6200 = { # Send my call for Unity!
 		custom_tooltip = dwarven.6200.a.tt
 		title:e_blue_mountains = {
 			every_de_jure_county_holder = {
-            	limit = {
+				limit = {
 					is_independent_ruler = yes
 					is_landed = yes
 					is_dwarf = yes
@@ -3302,17 +3302,34 @@ dwarven.6300 = { # Light the Deepest Darkness event
 ##########################################
 
 dwarven.7001 = { # Reclaim Khazad-dum event - not Durin's Folk holder
-    content_source = realms_dlc
-    type = character_event
-    title = dwarven.7001.t
-    desc = dwarven.7001.desc
-    theme = dwarven
-    window = visit_settlement_window
-    override_background = { reference = throne_room_dwarf }
-    immediate = {
+	content_source = realms_dlc
+	type = character_event
+	title = dwarven.7001.t
+	desc = dwarven.7001.desc
+	theme = dwarven
+	window = visit_settlement_window
+	override_background = { reference = throne_room_dwarf }
+
+	left_portrait = {
+		character = root
+		animation = celebrate_axe
+	}
+	right_portrait = {
+		trigger = {
+			AND = {
+				root != title:k_durins_folk.holder
+				root != title:e_durins_folk.holder
+			}
+		}
+		character = scope:durin
+		animation = happiness
+	}
+
+	immediate = {
 		play_music_cue = lotr_cue_dwarves
 		if = {
 			limit = {
+				exists = title:k_durins_folk.holder
 				root != title:k_durins_folk.holder
 			}
 			title:k_durins_folk.holder = { save_scope_as = durin }
@@ -3325,24 +3342,10 @@ dwarven.7001 = { # Reclaim Khazad-dum event - not Durin's Folk holder
 			title:e_durins_folk.holder = { save_scope_as = durin }
 		}
 		primary_title = { save_scope_as = main_title }
-    }   
-    left_portrait = {
-        character = root
-        animation = celebrate_axe
-    }
-    right_portrait = {
-		trigger = {
-			AND = {
-				root != title:k_durins_folk.holder
-				root != title:e_durins_folk.holder
-			}
-		}
-        character = scope:durin
-        animation = happiness
-    }
+	}
 
-    option = {
-        name = dwarven.7001.a
+	option = {
+		name = dwarven.7001.a
 		root.dynasty = {
 			add_dynasty_modifier = {
 				modifier = heroes_of_the_longbeards
@@ -3402,11 +3405,11 @@ dwarven.7001 = { # Reclaim Khazad-dum event - not Durin's Folk holder
 				}
 			}
 			every_sub_realm_county = {
-				limit = {		
+				limit = {
 					title_province = { terrain = halls }
 				}
 				set_county_culture = culture:longbeards
-			}				
+			}
 			every_sub_realm_county = {
 				limit = {
 					duchy = title:d_barazinbar
@@ -3422,7 +3425,7 @@ dwarven.7001 = { # Reclaim Khazad-dum event - not Durin's Folk holder
 					holder = root
 					change = scope:title_change
 				}
-				resolve_title_and_vassal_change = scope:title_change		
+				resolve_title_and_vassal_change = scope:title_change
 			}
 			every_sub_realm_county = {
 				limit = {
@@ -3441,15 +3444,15 @@ dwarven.7001 = { # Reclaim Khazad-dum event - not Durin's Folk holder
 					holder = scope:durin
 					change = scope:title_change
 				}
-				resolve_title_and_vassal_change = scope:title_change		
+				resolve_title_and_vassal_change = scope:title_change
 			}
 			every_held_title = {
-				limit = { 
+				limit = {
 					tier > tier_county
 				}
 				holder = { # Destroy that title
 					destroy_title = prev
-				}				
+				}
 			}
 			root = {
 				create_title_and_vassal_change = {
@@ -3468,9 +3471,9 @@ dwarven.7001 = { # Reclaim Khazad-dum event - not Durin's Folk holder
 		custom_tooltip = dwarven.7001.a.tt_2
 		custom_tooltip = dwarven.7001.a.tt_3
 		trigger_event = dwarven.7002
-    }
+	}
 	option = {
-        name = dwarven.7001.b
+		name = dwarven.7001.b
 		root.dynasty = {
 			add_dynasty_modifier = {
 				modifier = heroes_of_the_longbeards
@@ -3530,11 +3533,11 @@ dwarven.7001 = { # Reclaim Khazad-dum event - not Durin's Folk holder
 				}
 			}
 			every_sub_realm_county = {
-				limit = {		
+				limit = {
 					title_province = { terrain = halls }
 				}
 				set_county_culture = culture:longbeards
-			}				
+			}
 			every_sub_realm_county = {
 				limit = {
 					OR = {
@@ -3556,14 +3559,14 @@ dwarven.7001 = { # Reclaim Khazad-dum event - not Durin's Folk holder
 					holder = scope:durin
 					change = scope:title_change
 				}
-				resolve_title_and_vassal_change = scope:title_change		
+				resolve_title_and_vassal_change = scope:title_change
 			}
 		}
 		custom_tooltip = dwarven.7001.a.tt_3
 		trigger_event = dwarven.7002
-    }
-    option = {
-        name = dwarven.7001.c
+	}
+	option = {
+		name = dwarven.7001.c
 		add_piety = massive_piety_loss
 		add_prestige = massive_prestige_gain
 		scope:durin = {
@@ -3571,85 +3574,77 @@ dwarven.7001 = { # Reclaim Khazad-dum event - not Durin's Folk holder
 				target = root
 				reason = rival_broke_fealty
 			}
-			add_pressed_claim = title:k_khazad_dum		
-		}	
-    }
+			add_pressed_claim = title:k_khazad_dum
+		}
+	}
 }
 
 dwarven.7002 = { # Decide to switch to Durin's Folk leader, or stay as a vassal
-    content_source = realms_dlc
-    type = character_event
-    title = dwarven.7002.t
-    desc = dwarven.7002.desc
-    theme = dwarven
-    window = visit_settlement_window
-    override_background = { reference = throne_room_dwarf }
-    immediate = {
+	content_source = realms_dlc
+	type = character_event
+	title = dwarven.7002.t
+	desc = dwarven.7002.desc
+	theme = dwarven
+	window = visit_settlement_window
+	override_background = { reference = throne_room_dwarf }
+
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:durin
+		animation = marshal
+	}
+
+	immediate = {
 		if = {
 			limit = {
 				exists = title:e_durins_folk.holder
 			}
 			title:e_durins_folk.holder = { save_scope_as = durin }
-			primary_title = { save_scope_as = main_title }
 		}
-		if = {
-			limit = {
-				NOT = { exists = title:e_durins_folk.holder }
-			}
+		else = {
 			title:k_durins_folk.holder = { save_scope_as = durin }
-			primary_title = { save_scope_as = main_title }
 		}
-		
-    }   
-   left_portrait = {
-        character = root
-        animation = thinking
-    }
-    right_portrait = {
-        character = scope:durin
-        animation = marshal
-    }
+		primary_title = { save_scope_as = main_title }
+	}
 
-    option = {
-        name = dwarven.7002.a
+	option = {
+		name = dwarven.7002.a
 		if = {
 			limit = {
 				exists = title:e_durins_folk.holder
-				
 			}
 			set_player_character = title:e_durins_folk.holder
 		}
-		if = {
-			limit = {
-				NOT = { exists = title:e_durins_folk.holder }
-				
-			}
+		else = {
 			set_player_character = title:k_durins_folk.holder
 		}
-    }
-    option = {
-        name = dwarven.7002.b
-    }
+	}
+	option = {
+		name = dwarven.7002.b
+	}
 }
 
 dwarven.7003 = { # Reclaim Khazad-dum event - Durin's Folk holder
-    content_source = realms_dlc
-    type = character_event
-    title = dwarven.7003.t
-    desc = dwarven.7003.desc
-    theme = dwarven
-    window = visit_settlement_window
-    override_background = { reference = throne_room_dwarf }
-    immediate = {
+	content_source = realms_dlc
+	type = character_event
+	title = dwarven.7003.t
+	desc = dwarven.7003.desc
+	theme = dwarven
+	window = visit_settlement_window
+	override_background = { reference = throne_room_dwarf }
+	immediate = {
 		play_music_cue = lotr_cue_dwarves
-    }   
-    left_portrait = {
-        character = root
-        animation = celebrate_axe
-    }
+	}
+	left_portrait = {
+		character = root
+		animation = celebrate_axe
+	}
 
-    option = {
-        name = dwarven.7003.a
+	option = {
+		name = dwarven.7003.a
 		root.dynasty = {
 			add_dynasty_modifier = {
 				modifier = heirs_of_durin
@@ -3657,7 +3652,7 @@ dwarven.7003 = { # Reclaim Khazad-dum event - Durin's Folk holder
 		}
 		add_piety = massive_piety_gain
 		add_gold = massive_gold_value
-    }
+	}
 }
 
 ##############################
@@ -3841,11 +3836,11 @@ dwarven.9002 = { # Bearded Again !
 scripted_trigger dwarven_9500_youngest_brother_all_brothers_celibate_trigger = {
 	is_male = yes
 	trigger_if = {
-		limit = { 
+		limit = {
 			any_sibling = {
 				is_male = yes
 				is_alive = yes
-			} 
+			}
 		}
 		NOR = {
 			any_sibling = { #All older brothers are celibate
