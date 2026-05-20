@@ -795,6 +795,85 @@ decision_reunite_yellow_mountains = {
 	}
 }
 
+decision_restore_barazimabul = { #Restore Barazimabul
+	title = decision_restore_barazimabul
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_yellow_mountains.dds" }
+	decision_group_type = realms_in_exile_major
+	selection_tooltip = decision_restore_barazimabul_tooltip
+	desc = decision_restore_barazimabul_desc
+	confirm_text = decision_restore_barazimabul_confirm
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 12
+		duchy = 12
+		kingdom = 12
+		empire = 12
+		hegemony = 12
+	}
+
+	is_shown = {
+		is_landed = yes
+		exists = capital_province
+		capital_province = {
+			OR = {
+				geographical_region = middleearth_harad_bayoformal_sirayn
+				geographical_region = middleearth_harad_far
+				geographical_region = middleearth_uttersouth
+				geographical_region = middleearth_mountains_yellow
+			}
+		}
+		is_dwarf = yes
+		is_target_in_global_variable_list = {
+			name = unavailable_unique_decisions
+			target = flag:decision_build_snagazat
+		}
+	}
+
+	is_valid = {
+		is_independent_ruler = yes
+		prestige_level >= 3
+		has_title = title:k_barazimab_ul
+		completely_controls = title:d_markhu_khazad
+	}
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_available_adult = yes
+		is_at_war = no
+	}
+
+	cost = {
+		gold = {
+			value = 1000
+			if = {
+				limit = {
+					is_ai = yes
+				}
+				multiply = 0
+			}
+			multiply = 1
+		}
+	}
+
+	effect = {
+		province:5249 = {
+			switch = {
+				trigger = has_building
+				wonder_snagazat_martial = { remove_building = wonder_snagazat_martial }
+				wonder_snagazat_economic = { remove_building = wonder_snagazat_economic }
+				wonder_snagazat_dread = { remove_building = wonder_snagazat_dread }
+			}
+		}
+		province:5249 = { add_special_building = wonder_nar_agathol }
+
+		remove_list_global_variable = {
+			name = unavailable_unique_decisions
+			target = flag:decision_build_snagazat
+		}
+	}
+}
+
 decision_colonise_erebor = { ## Contributed by Immortal_Hybrid ~ Thank you! <3 //Aerien
 	title = decision_colonise_erebor
 	picture = {
@@ -3525,7 +3604,7 @@ decision_reclaim_khazaddum = {
 				OR = {
 					root = title:k_durins_folk.holder
 					root = title:e_durins_folk.holder
-				}	
+				}
 			}
 			trigger_event = dwarven.7003
 		}
