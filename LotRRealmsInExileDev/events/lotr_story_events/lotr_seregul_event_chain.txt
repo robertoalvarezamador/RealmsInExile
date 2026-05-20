@@ -2439,6 +2439,7 @@ seregul.0251 = { # Five years to stabilize Pél!
 
 seregul.0258 = { # Balan-Lai is not helping this guy
 	hidden = yes
+	trigger = { global_var:pel_destabilized = yes }
 	immediate = {
 		hidden_effect = {
 			random_confederation = {
@@ -3985,13 +3986,11 @@ seregul.0402 = { # The First Gift
 
 seregul.0418 = {
 	hidden = yes
+	trigger = { character:lineofagathohin173 != title:d_balan_lai_leader.holder }
 	immediate = {
-		if = {
-			limit = { character:lineofagathohin173 != title:d_balan_lai_leader.holder }
-			trigger_event = {
-				id = seregul.0403
-				days = 1
-			}
+		trigger_event = {
+			id = seregul.0403
+			days = 1
 		}
 	}
 }
@@ -4048,13 +4047,11 @@ seregul.0403 = { # The Second Gift
 
 seregul.0419 = {
 	hidden = yes
+	trigger = { character:lineofagathohin173 != title:d_balan_lai_leader.holder }
 	immediate = {
-		if = {
-			limit = { character:lineofagathohin173 != title:d_balan_lai_leader.holder }
-			trigger_event = {
-				id = seregul.0404
-				days = 1
-			}
+		trigger_event = {
+			id = seregul.0404
+			days = 1
 		}
 	}
 }
@@ -4094,22 +4091,20 @@ seregul.0404 = { # The Final Gift
 seregul.0405 = {
 	scope = none
   	hidden = yes
-	immediate = {
-		if = {
-			limit = {
-				NOT = {
-					character:lineofagathohin173 = { 
-						has_character_flag  = seregul_has_declared_war 
-						this = title:d_balan_lai_leader.holder
-					}
-				}
-				character:lineofagathohin173 = { highest_held_title_tier >= tier_duchy }
+	trigger = {
+		NOT = {
+			character:lineofagathohin173 = { 
+				has_character_flag  = seregul_has_declared_war 
+				this = title:d_balan_lai_leader.holder
 			}
-			character:lineofagathohin173 = {
-				trigger_event = {
-					id = seregul.0406
-					days = 1
-				}
+		}
+		character:lineofagathohin173 = { highest_held_title_tier >= tier_duchy }
+	}
+	immediate = {
+		character:lineofagathohin173 = {
+			trigger_event = {
+				id = seregul.0406
+				days = 1
 			}
 		}
 	}
@@ -4144,22 +4139,20 @@ seregul.0406 = { # The First Warning
 seregul.0407 = {
 	scope = none
   	hidden = yes
-	immediate = {
-		if = {
-			limit = {
-				NOT = {
-					character:lineofagathohin173 = { 
-						has_character_flag  = seregul_has_declared_war 
-						this = title:d_balan_lai_leader.holder
-					}
-				}
-				character:lineofagathohin173 = { highest_held_title_tier >= tier_duchy }
+	trigger = {
+		NOT = {
+			character:lineofagathohin173 = { 
+				has_character_flag  = seregul_has_declared_war 
+				this = title:d_balan_lai_leader.holder
 			}
-			character:lineofagathohin173 = {
-				trigger_event = {
-					id = seregul.0408
-					days = 1
-				}
+		}
+		character:lineofagathohin173 = { highest_held_title_tier >= tier_duchy }
+	}
+	immediate = {
+		character:lineofagathohin173 = {
+			trigger_event = {
+				id = seregul.0408
+				days = 1
 			}
 		}
 	}
@@ -4194,27 +4187,25 @@ seregul.0408 = { # The Last Warning
 seregul.0409 = {
 	scope = none
   	hidden = yes
+	trigger = {
+		NOT = {
+			character:lineofagathohin173 = { 
+				has_character_flag  = seregul_has_declared_war 
+				this = title:d_balan_lai_leader.holder
+			}
+		}
+		character:lineofagathohin173 = { highest_held_title_tier >= tier_duchy }
+	}
 	immediate = {
-		if = {
-			limit = {
-				NOT = {
-					character:lineofagathohin173 = { 
-						has_character_flag  = seregul_has_declared_war 
-						this = title:d_balan_lai_leader.holder
-					}
-				}
-				character:lineofagathohin173 = { highest_held_title_tier >= tier_duchy }
-			}
-			random_confederation = {
-				limit = { has_variable = balan_lai_confederation }
-				remove_confederation_member = character:lineofagathohin173
-			}
-			character:lineofagathohin173 = { remove_trait = balan_lai_member }
-			character:lineofagathohin173 = {
-				trigger_event = {
-					id = seregul.0410
-					days = 1
-				}
+		random_confederation = {
+			limit = { has_variable = balan_lai_confederation }
+			remove_confederation_member = character:lineofagathohin173
+		}
+		character:lineofagathohin173 = { remove_trait = balan_lai_member }
+		character:lineofagathohin173 = {
+			trigger_event = {
+				id = seregul.0410
+				days = 1
 			}
 		}
 	}
