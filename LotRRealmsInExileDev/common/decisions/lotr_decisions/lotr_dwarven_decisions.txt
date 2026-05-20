@@ -3513,13 +3513,19 @@ decision_reclaim_khazaddum = {
 		dynasty = { add_dynasty_prestige = 1000 }
 		if = {
 			limit = {
-				root != title:k_durins_folk.holder
+				AND = {
+					root != title:k_durins_folk.holder
+					root != title:e_durins_folk.holder
+				}
 			}
 			trigger_event = dwarven.7001
 		}
 		if = {
 			limit = {
-				root = title:k_durins_folk.holder
+				OR = {
+					root = title:k_durins_folk.holder
+					root = title:e_durins_folk.holder
+				}	
 			}
 			trigger_event = dwarven.7003
 		}
