@@ -1488,8 +1488,14 @@ decision_dale_high_king = {
 				}
 			}
 			AND = {
-				has_relation_friend = title:k_erebor.holder 
-				is_allied_to = title:k_erebor.holder 
+				has_relation_friend = title:k_erebor.holder
+				OR = {
+					is_allied_to = title:k_erebor.holder 
+					custom_tooltip = {
+						text = decision_dale_high_king_erebor
+						is_defensive_allied_to = { RECIPIENT = title:k_erebor.holder  }
+					}
+				}
 			}
 		}
 		trigger_if = {
@@ -1501,7 +1507,13 @@ decision_dale_high_king = {
 			}
 			AND = {
 				has_relation_friend = title:k_lasgalen.holder 
-				is_allied_to = title:k_lasgalen.holder 
+				OR = {
+					is_allied_to = title:k_lasgalen.holder 
+					custom_tooltip = {
+						text = decision_dale_high_king_lasgalen
+						is_defensive_allied_to = { RECIPIENT = title:k_lasgalen.holder  }
+					}
+				}
 			}
 		}	
 	}
