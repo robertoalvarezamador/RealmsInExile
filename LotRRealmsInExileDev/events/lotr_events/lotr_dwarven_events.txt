@@ -3317,6 +3317,13 @@ dwarven.7001 = { # Reclaim Khazad-dum event - not Durin's Folk holder
 			}
 			title:k_durins_folk.holder = { save_scope_as = durin }
 		}
+		if = {
+			limit = {
+				exists = title:e_durins_folk.holder
+				root != title:e_durins_folk.holder
+			}
+			title:e_durins_folk.holder = { save_scope_as = durin }
+		}
 		primary_title = { save_scope_as = main_title }
     }   
     left_portrait = {
@@ -3325,7 +3332,10 @@ dwarven.7001 = { # Reclaim Khazad-dum event - not Durin's Folk holder
     }
     right_portrait = {
 		trigger = {
-			root != title:k_durins_folk.holder
+			AND = {
+				root != title:k_durins_folk.holder
+				root != title:e_durins_folk.holder
+			}
 		}
         character = scope:durin
         animation = happiness
@@ -3575,8 +3585,21 @@ dwarven.7002 = { # Decide to switch to Durin's Folk leader, or stay as a vassal
     window = visit_settlement_window
     override_background = { reference = throne_room_dwarf }
     immediate = {
-		title:k_durins_folk.holder = { save_scope_as = durin }
-		primary_title = { save_scope_as = main_title }
+		if = {
+			limit = {
+				exists = title:e_durins_folk.holder
+			}
+			title:e_durins_folk.holder = { save_scope_as = durin }
+			primary_title = { save_scope_as = main_title }
+		}
+		if = {
+			limit = {
+				NOT = { exists = title:e_durins_folk.holder }
+			}
+			title:k_durins_folk.holder = { save_scope_as = durin }
+			primary_title = { save_scope_as = main_title }
+		}
+		
     }   
    left_portrait = {
         character = root
@@ -3589,11 +3612,23 @@ dwarven.7002 = { # Decide to switch to Durin's Folk leader, or stay as a vassal
 
     option = {
         name = dwarven.7002.a
-		set_player_character = title:k_durins_folk.holder
+		if = {
+			limit = {
+				exists = title:e_durins_folk.holder
+				
+			}
+			set_player_character = title:e_durins_folk.holder
+		}
+		if = {
+			limit = {
+				NOT = { exists = title:e_durins_folk.holder }
+				
+			}
+			set_player_character = title:k_durins_folk.holder
+		}
     }
     option = {
         name = dwarven.7002.b
-		
     }
 }
 
