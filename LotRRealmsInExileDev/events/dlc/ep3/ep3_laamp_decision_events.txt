@@ -1960,13 +1960,13 @@ ep3_laamp_decision_event.1000 = {
 					target = flag:has_healing_quarters_option
 				}
 			}
-			#Elven Holding: Visit a dwarven market
+			#Dwarven Holding: Visit a dwarven market
 			if = { #LotR
 				limit = {
-					scope:visiting_location = { 
-						has_holding_type = dwarven_holding is_dwarf = yes
-						has_holding_type = dwarven_holding is_dwarf = yes
-					}	
+					scope:visiting_location = {
+						has_holding_type = dwarven_holding 
+						is_dwarf = yes
+					}
 				}
 				add_to_variable_list = {
 					name = list_of_options
@@ -2242,13 +2242,12 @@ ep3_laamp_decision_event.1000 = {
 	}
 	#Elven Holding Option: Visit the healing quarters
 	option = { #LotR
-		trigger = { always = no }
 		name = {
 			text = {
 				first_valid = {
 					#Return to look at the healing quarters
 					triggered_desc = {
-						trigger = { exists = scope:been_to_castle_grounds }
+						trigger = { exists = scope:been_to_church_grounds }
 						desc = ep3_laamp_decision_event.1000.healing_quarters_second
 					}
 					#First time looking at the healing quarters
@@ -2256,43 +2255,42 @@ ep3_laamp_decision_event.1000 = {
 				}
 			}
 		}
-		# trigger = { # Commented out for now, as the scope:X did not exist and was throwing errors, uncomment when fixed
-		# 	#Do we actually have the castle option available
-		# 	custom_tooltip = {
-		# 		text = tapped_out.tt
-		# 		is_target_in_variable_list = {
-		# 			name = list_of_options
-		# 			target = flag:has_healing_quarters_option
-		# 		}
-		# 		NOT = { exists = scope:laamp_decision_finished_has_healing_quarters_option }
-		# 	}
-		# }
-		# show_as_unavailable = { # Commented out for now, as the scope:X did not exist and was throwing errors, uncomment when fixed
-		# 	#Hide the options when we're _all_ done
-		# 	trigger_if = {
-		# 		limit = { 
-		# 			exists = scope:laamp_decision_finished_healing_quarters_option
-		# 			1000_time_to_go_home_trigger = no
-		# 		}
-		# 		always = yes
-		# 	}
-		# 	trigger_else = { always = no }
-		# }
+		trigger = {
+			#Do we actually have the healing quarters option available
+			custom_tooltip = {
+				text = tapped_out.tt
+				is_target_in_variable_list = {
+					name = list_of_options
+					target = flag:has_healing_quarters_option
+				}
+				NOT = { exists = scope:laamp_decision_finished_has_healing_quarters_option }
+			}
+		}
+		show_as_unavailable = {
+			#Hide the options when we're _all_ done
+			trigger_if = {
+				limit = { 
+					exists = scope:laamp_decision_finished_has_healing_quarters_option
+					1000_time_to_go_home_trigger = no
+				}
+				always = yes
+			}
+			trigger_else = { always = no }
+		}
 		reason = elven_holding
 		#Actual transition event
 		custom_tooltip = ep3_laamp_decision_event.1000.healing_quarters.tt
-		# trigger_event = ep3_laamp_decision_event.1050
+		trigger_event = ep3_laamp_decision_event.1040
 		ai_chance = { base = 100 }
 	}
 	#Dwarven Holding Option: Visit the dwarven market
 	option = { #LotR
-		trigger = { always = no }
 		name = {
 			text = {
 				first_valid = {
 					#Return to look at the dwarven market
 					triggered_desc = {
-						trigger = { exists = scope:been_to_castle_grounds }
+						trigger = { exists = scope:been_to_craftsmen }
 						desc = ep3_laamp_decision_event.1000.dwarven_market_second
 					}
 					#First time looking at the dwarven market
@@ -2300,32 +2298,35 @@ ep3_laamp_decision_event.1000 = {
 				}
 			}
 		}
-		# trigger = { # Commented out for now, as the scope:X did not exist and was throwing errors, uncomment when fixed
-		# 	#Do we actually have the castle option available
-		# 	custom_tooltip = {
-		# 		text = tapped_out.tt
-		# 		is_target_in_variable_list = {
-		# 			name = list_of_options
-		# 			target = flag:has_dwarven_market_option
-		# 		}
-		# 		NOT = { exists = scope:laamp_decision_finished_has_dwarven_market_option }
-		# 	}
-		# }
-		# show_as_unavailable = { # Commented out for now, as the scope:X did not exist and was throwing errors, uncomment when fixed
-		# 	#Hide the options when we're _all_ done
-		# 	trigger_if = {
-		# 		limit = { 
-		# 			exists = scope:laamp_decision_finished_dwarven_market_option
-		# 			1000_time_to_go_home_trigger = no
-		# 		}
-		# 		always = yes
-		# 	}
-		# 	trigger_else = { always = no }
-		# }
-		reason = elven_holding
+		#Do we have few enough options to display this option on the main page
+		trigger = {
+			#Do we actually have the dwarven market option available
+			custom_tooltip = {
+				text = tapped_out.tt
+				is_target_in_variable_list = {
+					name = list_of_options
+					target = flag:has_dwarven_market_option
+				}
+				NOT = { exists = scope:laamp_decision_finished_craftsmen_option }
+			}
+		}
+		show_as_unavailable = {
+			#Hide the options when we're _all_ done
+			trigger_if = {
+				limit = { 
+					exists = scope:laamp_decision_finished_craftsmen_option
+					1000_time_to_go_home_trigger = no
+				}
+				always = yes
+			}
+			trigger_else = { always = no }
+		}
+		reason = dwarven_holding
+		#We got kick-off!
+		1000_update_last_location_effect = { LOCATION_FLAG = flag:main_square }
 		#Actual transition event
 		custom_tooltip = ep3_laamp_decision_event.1000.dwarven_market.tt
-		# trigger_event = ep3_laamp_decision_event.1050
+		trigger_event = ep3_laamp_decision_event.1060
 		ai_chance = { base = 100 }
 	}
 	#Page 2: Consider additional options
@@ -13729,7 +13730,10 @@ scripted_effect 1040_finished_churched_effect = {
 #Nothing left for us to do
 scripted_trigger 1040_done_with_church_trigger = {
 	exists = scope:laamp_decision_has_healed
-	exists = scope:laamp_decision_has_churched
+	trigger_if = {
+		location != { has_holding_type = elven_holding }
+		exists = scope:laamp_decision_has_churched
+	}
 	exists = scope:laamp_decision_has_gardened
 	trigger_if = {
 		limit = { exists = scope:laamp_physician_recruit }
@@ -13751,7 +13755,15 @@ scripted_trigger 1040_sickly_minor_trigger = {
 #Church Holding: Visit the local church grounds
 ep3_laamp_decision_event.1040 = {
 	type = character_event
-	title = ep3_laamp_decision_event.1040.t
+	title = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { location = { has_holding_type = elven_holding } }
+				desc = ep3_laamp_decision_event.1040.t_elf
+			}
+			desc = ep3_laamp_decision_event.1040.t
+		}
+	} 
 	window = visit_settlement_window
 	desc = {
 		#Intro
@@ -13767,21 +13779,53 @@ ep3_laamp_decision_event.1040 = {
 							scope:church_grounds_loc_tracker ?= 0
 							scope:church_grounds_loc_tracker ?= 2
 						}
+						location != { has_holding_type = elven_holding }
 					}
 					desc = ep3_laamp_decision_event.1040.desc_returned_01
 				}
 				triggered_desc = { 
 					trigger = { 
 						var:return_from_location ?= flag:main_square
+						exists = scope:been_to_church_grounds
+						OR = {
+							scope:church_grounds_loc_tracker ?= 0
+							scope:church_grounds_loc_tracker ?= 2
+						}
+						location = { has_holding_type = elven_holding }
+					}
+					desc = ep3_laamp_decision_event.1040.desc_returned_01_elf
+				}
+				triggered_desc = { 
+					trigger = { 
+						var:return_from_location ?= flag:main_square
 						scope:church_grounds_loc_tracker ?= 1
+						location != { has_holding_type = elven_holding }
 					}
 					desc = ep3_laamp_decision_event.1040.desc_returned_02
+				}
+				triggered_desc = { 
+					trigger = { 
+						var:return_from_location ?= flag:main_square
+						scope:church_grounds_loc_tracker ?= 1
+						location = { has_holding_type = elven_holding }
+					}
+					desc = ep3_laamp_decision_event.1040.desc_returned_02_elf
 				}
 			}
 			#RETURN: We've returned from the Healer
 			triggered_desc = {
-				trigger = { var:return_from_location ?= flag:healer }
+				trigger = { 
+					var:return_from_location ?= flag:healer
+					location != { has_holding_type = elven_holding }
+				}
 				desc = ep3_laamp_decision_event.1040.desc_returned_from_healer
+			}
+			triggered_desc = {
+				trigger = { 
+					var:return_from_location ?= flag:healer
+					location = { has_holding_type = elven_holding }
+				}
+				desc = ep3_laamp_decision_event.1040.desc_returned_from_healer_elf
 			}
 			#RETURN: We've returned from the Church
 			triggered_desc = {
@@ -13795,15 +13839,33 @@ ep3_laamp_decision_event.1040 = {
 			}
 			#RETURN: We've returned from the Physician
 			triggered_desc = {
-				trigger = { var:return_from_location ?= flag:physician }
+				trigger = {
+					var:return_from_location ?= flag:physician
+					location != { has_holding_type = elven_holding }
+				}
 				desc = ep3_laamp_decision_event.1040.desc_returned_from_physician
+			}
+			triggered_desc = {
+				trigger = {
+					var:return_from_location ?= flag:physician
+					location = { has_holding_type = elven_holding }
+				}
+				desc = ep3_laamp_decision_event.1040.desc_returned_from_physician_elf
 			}
 			#FIRST TIME: First time here
 			triggered_desc = {
 				trigger = { 
 					NOT = { exists = scope:been_to_church_grounds }
+					location != { has_holding_type = elven_holding }
 				}
 				desc = ep3_laamp_decision_event.1040.desc
+			}
+			triggered_desc = {
+				trigger = { 
+					NOT = { exists = scope:been_to_church_grounds }
+					location = { has_holding_type = elven_holding }
+				}
+				desc = ep3_laamp_decision_event.1040.desc_elf
 			}
 		}
 		#Outro
@@ -13897,6 +13959,7 @@ ep3_laamp_decision_event.1040 = {
 						trigger = {
 							exists = scope:visiting_partner
 							scope:church_grounds_loc_tracker ?= 1
+							location != { has_holding_type = elven_holding }
 						}
 						desc = ep3_laamp_decision_event.1040.desc_outro_return_partner_02
 					}
@@ -14325,6 +14388,7 @@ ep3_laamp_decision_event.1040 = {
 			}
 		}
 		trigger = {
+			location != { has_holding_type = elven_holding } #LotR - Elves don't have churches
 			#You were recently caught stealing from the church
 			trigger_if = {
 				limit = { has_variable = 1040_caught_stealing }
@@ -14340,7 +14404,7 @@ ep3_laamp_decision_event.1040 = {
 				}
 			}
 		}
-		show_as_unavailable = { always = yes }
+		show_as_unavailable = { location != { has_holding_type = elven_holding } }
 		reason = visit_church
 		custom_tooltip = ep3_laamp_decision_event.1040.b.tt
 		#*Withered* - This needs to be done manually because the scope isn't saved before the next event is triggered if it's run in After = { ... }
@@ -19218,15 +19282,37 @@ ep3_laamp_decision_event.1060 = {
 							scope:craftsmen_loc_tracker ?= 0
 							scope:craftsmen_loc_tracker ?= 2
 						}
+						location != { has_holding_type = dwarven_holding }
 					}
 					desc = ep3_laamp_decision_event.1060.desc_returned_01
 				}
 				triggered_desc = { 
 					trigger = { 
 						var:return_from_location ?= flag:main_square
+						exists = scope:been_to_craftsmen
+						OR = {
+							scope:craftsmen_loc_tracker ?= 0
+							scope:craftsmen_loc_tracker ?= 2
+						}
+						location = { has_holding_type = dwarven_holding }
+					}
+					desc = ep3_laamp_decision_event.1060.desc_returned_01_underground
+				}
+				triggered_desc = { 
+					trigger = { 
+						var:return_from_location ?= flag:main_square
 						scope:craftsmen_loc_tracker ?= 1
+						location != { has_holding_type = dwarven_holding }
 					}
 					desc = ep3_laamp_decision_event.1060.desc_returned_02
+				}
+				triggered_desc = { 
+					trigger = { 
+						var:return_from_location ?= flag:main_square
+						scope:craftsmen_loc_tracker ?= 1
+						location = { has_holding_type = dwarven_holding }
+					}
+					desc = ep3_laamp_decision_event.1060.desc_returned_02_underground
 				}
 			}
 			#RETURN: We've returned from the Weaponsmith
@@ -19236,8 +19322,18 @@ ep3_laamp_decision_event.1060 = {
 			}
 			#RETURN: We've returned from the Armorer
 			triggered_desc = {
-				trigger = { var:return_from_location ?= flag:armorer }
+				trigger = { 
+					var:return_from_location ?= flag:armorer 
+					location != { has_holding_type = dwarven_holding }
+				}
 				desc = ep3_laamp_decision_event.1060.desc_returned_from_armorer
+			}
+			triggered_desc = {
+				trigger = { 
+					var:return_from_location ?= flag:armorer 
+					location = { has_holding_type = dwarven_holding }
+				}
+				desc = ep3_laamp_decision_event.1060.desc_returned_from_armorer_underground
 			}
 			#RETURN: We've returned from the Jeweler
 			triggered_desc = {
