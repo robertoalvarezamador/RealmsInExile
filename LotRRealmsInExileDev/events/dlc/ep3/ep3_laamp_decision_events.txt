@@ -19282,7 +19282,7 @@ ep3_laamp_decision_event.1060 = {
 							scope:craftsmen_loc_tracker ?= 0
 							scope:craftsmen_loc_tracker ?= 2
 						}
-						location != { has_holding_type = dwarven_holding }
+						NOT = { location = { has_holding_type = dwarven_holding } }
 					}
 					desc = ep3_laamp_decision_event.1060.desc_returned_01
 				}
@@ -19302,7 +19302,7 @@ ep3_laamp_decision_event.1060 = {
 					trigger = { 
 						var:return_from_location ?= flag:main_square
 						scope:craftsmen_loc_tracker ?= 1
-						location != { has_holding_type = dwarven_holding }
+						NOT = { location = { has_holding_type = dwarven_holding } }
 					}
 					desc = ep3_laamp_decision_event.1060.desc_returned_02
 				}
@@ -19324,7 +19324,7 @@ ep3_laamp_decision_event.1060 = {
 			triggered_desc = {
 				trigger = { 
 					var:return_from_location ?= flag:armorer 
-					location != { has_holding_type = dwarven_holding }
+					NOT = { location = { has_holding_type = dwarven_holding } }
 				}
 				desc = ep3_laamp_decision_event.1060.desc_returned_from_armorer
 			}
