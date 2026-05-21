@@ -30,10 +30,17 @@ decision_aladegana = {
 		OR = {
 			culture = culture:woodmen
 			culture = culture:valemen
+			culture = culture:flodufulka
+			culture = culture:gargath
             culture = { any_parent_culture_or_above = { this = culture:woodmen } }
             culture = { any_parent_culture_or_above = { this = culture:valemen } }
+			culture = { any_parent_culture_or_above = { this = culture:flodufulka } }
+			culture = { any_parent_culture_or_above = { this = culture:gargath } }
 		}
-		culture = { has_cultural_pillar = heritage_northron }
+		OR = {
+			culture = { has_cultural_pillar = heritage_northron }
+			culture = { has_cultural_pillar = heritage_igath }
+		}
 		is_independent_ruler = yes
 
 		NOT = {

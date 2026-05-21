@@ -1214,24 +1214,39 @@ decision_buy_armour_from_the_dwarves = {
 	is_shown = {
 		faith_is_good = yes
 		is_dwarf = no # Can't buy armour from yourself, silly git
-		OR = {
-			completely_controls = title:d_dalelands
-			has_title = title:k_dorwinion
+		capital_province = {
+			OR = {
+				geographical_region = middleearth_west_rhovanion_dalelands
+				geographical_region = middleearth_west_rhovanion_dorwinion
+			}
 		}
-		exists = title:k_erebor.holder
-		title:k_erebor.holder = {
-			is_dwarf = yes
-			faith_is_good = yes
+		OR = {
+			AND = {
+				exists = title:k_erebor.holder
+				title:k_erebor.holder = {
+					is_dwarf = yes
+					faith_is_good = yes
+				}
+			}
+			AND = {
+				exists = title:d_azanulinbar_dum.holder
+				title:d_azanulinbar_dum.holder = {
+					is_dwarf = yes
+					faith_is_good = yes
+				}
+			}
 		}
 	}
 
 	is_valid = {
-		OR = {
-			completely_controls = title:d_dalelands
-			has_title = title:k_dorwinion
-		}
-		exists = title:k_erebor.holder
 		is_independent_ruler = yes
+		custom_tooltip = {
+			text = decision_buy_armour_from_the_dwarves_tt
+			OR = {
+				exists = title:k_erebor.holder
+				exists = title:d_azanulinbar_dum.holder
+			}
+		}
 	}
 	is_valid_showing_failures_only = {
 		is_imprisoned = no
