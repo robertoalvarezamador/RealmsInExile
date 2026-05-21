@@ -1415,3 +1415,47 @@ lotr_WAC_adjust_settings_effect = {
 		}
 	}
 }
+
+lotr_WAC_add_story_cycle_to_visualisation = {
+	if = {
+		limit = { 
+			NOT = {
+				any_owned_story = { story_type = story_cycle_automated_colonisation_visual }
+			}
+		}
+		create_story = {
+			type = story_cycle_automated_colonisation_visual
+			save_temporary_scope_as = visualisation_story
+		}
+	}
+	else = {
+		random_owned_story = {
+			limit = { story_type = story_cycle_automated_colonisation_visual }
+			save_temporary_scope_as = visualisation_story
+		}
+	}
+	scope:visualisation_story = { clear_variable_list = WAC_LIST_OF_TITLES }
+	every_owned_story = {
+		limit = { story_type = story_cycle_automated_colonisation }
+		save_scope_as = current_WAC_story
+		if = {
+			limit = {
+				exists = scope:visualisation_story
+				NOT = {
+					scope:visualisation_story = { 
+						is_target_in_variable_list = {
+							name = WAC_LIST_OF_TITLES
+							target = scope:current_WAC_story.var:title_to_colonise
+						}
+					}
+				}
+			}
+			scope:visualisation_story = {
+				add_to_variable_list = {
+					name = WAC_LIST_OF_TITLES
+					target = scope:current_WAC_story.var:title_to_colonise
+				}
+			}
+		}
+	}
+}
