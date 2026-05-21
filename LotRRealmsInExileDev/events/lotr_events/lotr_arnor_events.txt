@@ -1124,6 +1124,7 @@ arnor.8002 = { #Echoes of the Slaughter
 		trigger = { has_dlc_feature = roads_to_power }
 		save_scope_as = adventurer
 		custom_tooltip = become_landless_adventurer_decision_title_created_tt
+		# Player event
 		hidden_effect_new_object = {
 			create_character = {
 				template = laamp_inheritor_template
@@ -1178,6 +1179,7 @@ arnor.8002 = { #Echoes of the Slaughter
         	}
         }
 		add_courtier = scope:midhir
+		#trigger_event = { id = arnor.8098 }
 	}
 }
 
@@ -1556,6 +1558,86 @@ arnor.8010 = { #Adventurer event for the Aramirach
 		add_gold = 50
 	}
 }
+
+# moving Cuilann away from Drum Theas
+# arnor.8098 = {
+# 	type = character_event
+# 	hidden = yes
+
+# 	immediate = {
+# 		title:c_lim_dinenen = { add_to_list = target_counties_list }
+# 		title:c_hargwaeron = { add_to_list = target_counties_list }
+# 		title:c_glantrann = { add_to_list = target_counties_list }
+# 		title:c_auchleathan = { add_to_list = target_counties_list }
+# 		title:c_amon_sul = { add_to_list = target_counties_list }
+# 		title:c_arhud = { add_to_list = target_counties_list }
+# 		title:c_fenddim = { add_to_list = target_counties_list }
+# 		title:c_fornost = { add_to_list = target_counties_list }
+
+# 		random_in_list = {
+# 			list = target_counties_list
+# 			save_scope_as = target_county
+# 		}
+
+# 		root = {
+# 			show_as_tooltip = {
+# 				domicile = {
+# 					move_domicile = scope:target_county.title_province
+# 				}
+# 			}
+# 			set_variable = cannot_cancel_travel
+# 			start_travel_plan = {
+# 				destination = scope:target_county.title_province
+# 				travel_with_domicile = yes
+# 				return_trip = no
+# 				players_use_planner = no
+# 				on_arrival_destinations = last
+# 			}
+# 		}
+
+# 		after = {
+# 			trigger_event = arnor.8003
+# 		}
+# 	}
+# }
+
+# # The Aftermath - base game like event letting player choose if they want to play landless or not
+# arnor.8099 = {
+# 	type = character_event
+# 	window = fullscreen_event
+# 	title = arnor.8099.t
+# 	desc = arnor.8099.desc
+# 	theme = realm
+# 	left_portrait = {
+# 		character = root
+# 		animation = marshal
+# 	}
+# 	override_background = { reference = ep3_fullscreen_adventurer_negative }
+# 	cooldown = { days = 5 }
+
+# 	trigger = {
+# 		NOT = { has_character_flag = become_laamp_event_cooldown }
+# 	}
+
+# 	immediate = {
+# 		add_character_flag = {
+# 			flag = become_laamp_event_cooldown
+# 			days = 5
+# 		}
+# 	}
+
+# 	option = {
+# 		name = arnor.8099.a
+# 		show_as_tooltip = { banish = yes }
+# 		hidden_effect = {
+# 			scope:adventurer = {
+# 				trigger_event = { id = arnor.8098 }
+# 			}
+# 		}
+# 		create_landless_adventurer_title_tooltip_effect = yes
+# 		add_internal_flag = special
+# 	}
+# }
 
 ### Fortification of weather hills
 
