@@ -1500,7 +1500,12 @@ ep3_laamp_decision_event.1000 = {
 		#Church Holding
 		override_sound = { 
 			trigger = { 
-				scope:visiting_location = { has_holding_type = church_holding } 
+				scope:visiting_location = { 
+					OR = {
+						has_holding_type = church_holding
+						has_holding_type = temple_citadel_holding
+					}
+				}
 			}
 			reference = "event:/SFX/Events/Themes/sfx_event_theme_type_faith"
 		}
@@ -8357,10 +8362,15 @@ ep3_laamp_decision_event.1025 = {
 	override_sound = { reference = "event:/SFX/Events/Themes/sfx_event_theme_type_activity" }
 	override_background = {
 		trigger = { 1000_is_a_nomadic_holding_trigger = yes }
-		reference = terrain_settlement_no_owner
+		reference = mpo_camp_steppe
 	}
 	override_background = {
-		trigger = { scope:visiting_location = { has_holding_type = dwarven_holding NOT = { is_orc = yes } } }
+		trigger = { 
+			scope:visiting_location = { 
+				has_holding_type = dwarven_holding 
+				is_orc = no
+			} 
+		}
 		reference = temple_dwarven
 	}
 	override_background = {
@@ -8419,7 +8429,7 @@ ep3_laamp_decision_event.1025 = {
 					1010_is_a_saved_armorer_trigger = no
 					1010_is_a_saved_jeweler_trigger = no
 					1010_is_a_saved_quartermaster_trigger = no
-					same_alignment = { TARGET = ROOT }
+					lotr_tolerance_trigger = { CHARACTER = ROOT }
 					#_Elder_
 					trigger_if = {
 						limit = { 
@@ -11785,7 +11795,7 @@ ep3_laamp_decision_event.1033 = {
 					1010_basic_merchant_checks_trigger = yes
 					#Remotely interesting
 					1033_has_interesting_skillset_trigger = yes
-					NOT = { this = scope:laamp_first_recruit }
+					this != scope:laamp_first_recruit
 					root = { lotr_can_recruit = { CHARACTER = prev } } #LotR
 				}
 				save_scope_as = laamp_second_recruit
@@ -16613,7 +16623,7 @@ ep3_laamp_decision_event.1045 = {
 				}	
 			}
 			trigger_else = { 1045_could_unwind_in_garden_trigger = yes }	
-			NOT = { is_elf = yes }
+			is_elf = no
 			cannot_be_killed = no
 		}
 		show_as_unavailable = {
