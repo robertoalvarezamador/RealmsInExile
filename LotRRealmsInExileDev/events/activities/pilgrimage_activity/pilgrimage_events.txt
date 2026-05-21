@@ -15831,7 +15831,14 @@ pilgrimage.7000 = {
 		}
 		if = { # LotR
 			limit = { current_travel_plan ?= { current_location = province:4880 } } # Mount Dolmed
-			add_character_modifier = pilgrim_of_mount_dolmed
+			scope:activity = {
+				every_attending_character = {
+					limit = {
+						is_alive = yes
+					}
+					add_character_modifier = pilgrim_of_mount_dolmed
+				}
+			}
 		}
 		custom_tooltip = pilgrimage.7000.a.tt
 		#Rewards and log entries are resolved in on_end in the Pilgrimage activity setup

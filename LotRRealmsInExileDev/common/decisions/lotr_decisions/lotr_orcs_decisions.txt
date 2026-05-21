@@ -8,7 +8,7 @@ decision_challenge_the_orc_leader = {
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/decision_orc_pit_01.dds"
 	}
-	
+
 	ai_check_interval_by_tier = {
 		barony = 0
 		county = 12
@@ -25,13 +25,13 @@ decision_challenge_the_orc_leader = {
 			multiplier = -1
 		}
 		modifier = {
-        	add = { 
-        		value = root.prowess
-        		subtract = root.liege.prowess
-        		multiply = 0 
-        	}
-        }
-		modifier = {	
+			add = {
+				value = root.prowess
+				subtract = root.liege.prowess
+				multiply = 0
+			}
+		}
+		modifier = {
 			add = 20
 			AND = {
 				has_trait = ambitious
@@ -63,7 +63,7 @@ decision_challenge_the_orc_leader = {
 
 	decision_group_type = realms_in_exile_minor
 	sort_order = 1000
-	
+
 	is_shown = {
 		always = no #Not fully modified to work with the current orcish government. Needs to be reworked.
 		root = {
@@ -134,10 +134,10 @@ decision_reject_sauron = {
 	selection_tooltip = decision_reject_sauron_tooltip
 	desc = decision_reject_sauron_desc
 	confirm_text = decision_reject_sauron_confirm
-	
+
 	decision_group_type = realms_in_exile_major
 	sort_order = 1001
-	
+
 	is_shown = {
 		is_orc = yes
 		is_landed = yes
@@ -147,7 +147,7 @@ decision_reject_sauron = {
 			faith = faith:red_eye_cult
 			faith = faith:sons_of_sauron
 		}
-	}	
+	}
 	is_valid = {
 		is_independent_ruler = yes
 		realm_size >= 10
@@ -173,7 +173,7 @@ decision_unify_the_orcs = {
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/decision_orcs_01.dds"
 	}
-	
+
 	ai_potential = {
 		always = no
 	}
@@ -191,7 +191,7 @@ decision_unify_the_orcs = {
 	selection_tooltip = decision_unify_the_orcs_tooltip
 	desc = decision_unify_the_orcs_desc
 	confirm_text = decision_unify_the_orcs_confirm
-	
+
 	decision_group_type = realms_in_exile_major
 	sort_order = 5000
 
@@ -280,19 +280,19 @@ decision_unify_the_orcs = {
 		}
 		resolve_title_and_vassal_change = scope:title_change
 		set_primary_title_to = title:h_orc_horde
-		
+
 		give_nickname = nick_orc_unifier
 		add_character_modifier = orc_great_warchief_modifier
-		culture = { 
+		culture = {
 			# add_innovation = innovation_dark_servants
 			add_innovation = innovation_uruks
 			add_innovation = innovation_caragor
 			add_innovation = innovation_olog_hai
 		}
 		if = {
-            limit = { NOT = { has_trait = conqueror } }
-            trigger_event = conqueror.001
-        }
+			limit = { NOT = { has_trait = conqueror } }
+			trigger_event = conqueror.001
+		}
 		hidden_effect = {
 			trigger_event = orcs.0020
 			every_player = {
@@ -307,7 +307,7 @@ decision_goblin_duchy = { # Found a titular duchy underground, intended for Mori
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds"
 	}
-	
+
 	ai_check_interval_by_tier = {
 		barony = 0
 		county = 60
@@ -320,7 +320,7 @@ decision_goblin_duchy = { # Found a titular duchy underground, intended for Mori
 
 	decision_group_type = realms_in_exile_minor
 	sort_order = 1000
-	
+
 	is_shown = {
 		highest_held_title_tier = tier_county
 		is_ai = no
@@ -387,7 +387,7 @@ decision_goblin_duchy = { # Found a titular duchy underground, intended for Mori
 			set_primary_title_to = scope:new_title
 
 			#trigger_event = major_decisions.1101
-			
+
 		}
 	}
 
@@ -405,7 +405,7 @@ decision_infiltrate_whitemountains = {
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/decision_blue_mountains_01.dds"
 	}
-	
+
 	ai_check_interval_by_tier = {
 		barony = 0
 		county = 0
@@ -423,15 +423,15 @@ decision_infiltrate_whitemountains = {
 	selection_tooltip = decision_infiltrate_whitemountains_tooltip
 	desc = decision_infiltrate_whitemountains_desc
 	confirm_text = decision_infiltrate_whitemountains_confirm
-	
+
 	decision_group_type = realms_in_exile_minor
 	sort_order = 100
 	cooldown = { years = 5 }
-	
+
 	is_shown = {
 		is_ruler = yes
 		is_landed = yes
-		#is_landless_adventurer = yes 
+		#is_landless_adventurer = yes
 		is_orc = yes
 		exists = capital_province
 		capital_province = {
@@ -451,25 +451,25 @@ decision_infiltrate_whitemountains = {
 			}
 		}
 	}
-	
+
 	is_valid = {
 		is_independent_ruler = yes
 		highest_held_title_tier >= tier_kingdom
 		prestige_level >= 4
 		is_orc = yes
 	}
-	
+
 	is_valid_showing_failures_only = {
 		is_imprisoned = no
 		is_lotr_adult = yes
 		is_at_war = no
 	}
-	
+
 	cost = {
 		prestige = major_prestige_value
 		gold = 500
 	}
-	
+
 	effect = {
 		custom_tooltip = decision_infiltrate_whitemountains_tt
 		trigger_event = orcs.6500
@@ -505,7 +505,7 @@ decision_gorge_on_food = {
 	sort_order = 999
 
 	decision_group_type = realms_in_exile_minor
-	
+
 	is_shown = {
 		culture = { has_cultural_pillar = heritage_goblin }
 		has_faith = faith:faith_goblin_town
@@ -605,7 +605,7 @@ decision_high_pass_west = {
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/decision_burning_rivendell.dds"
 	}
-	
+
 	ai_check_interval_by_tier = {
 		barony = 0
 		county = 0
@@ -620,10 +620,10 @@ decision_high_pass_west = {
 	selection_tooltip = decision_high_pass_west_tooltip
 	desc = decision_high_pass_west_desc
 	confirm_text = decision_high_pass_west_confirm
-	
+
 	decision_group_type = realms_in_exile_major
 	sort_order = 500
-	
+
 	is_shown = {
 		culture = { has_cultural_pillar = heritage_goblin }
 		is_landed = yes
@@ -637,7 +637,7 @@ decision_high_pass_west = {
 				target = flag:decision_high_pass_west
 			}
 		}
-	}	
+	}
 	is_valid = {
 		is_independent_ruler = yes
 		prestige_level >= 3
@@ -649,19 +649,19 @@ decision_high_pass_west = {
 		is_at_war = no
 	}
 	effect = {
-		title:c_imladris = { 
+		title:c_imladris = {
 			title_province = {
 				remove_building = wonder_house_of_elrond
 				add_special_building = wonder_imladris_ruined_01
 			}
 		}
-		
+
 		custom_tooltip = {
 			text = decision_desecrate_aradhrynd.every_eldar_ruler_loses_piety
 			faith:faith_eldar = {
 				every_faith_ruler = {
 					send_interface_toast = {
-						title = decision_desecrate_aradhrynd		
+						title = decision_desecrate_aradhrynd
 						left_icon = root
 						add_piety = { value = massive_piety_loss }
 					}
@@ -669,7 +669,7 @@ decision_high_pass_west = {
 			}
 		}
 		add_elven_hope_global_effect = { VALUE = massive_elven_hope_loss HOPE_EFFECT = effect_elven_hope_important_site_lost }
-		
+
 		create_artifact_goblin_crown_effect = { OWNER = root }
 		add_piety = massive_piety_gain
 		title:d_goblin_town = { change_development_level = 5 }
@@ -691,7 +691,7 @@ decision_high_pass_east = {
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/decision_burning_beornings.dds"
 	}
-	
+
 	ai_check_interval_by_tier = {
 		barony = 0
 		county = 0
@@ -706,10 +706,10 @@ decision_high_pass_east = {
 	selection_tooltip = decision_high_pass_east_tooltip
 	desc = decision_high_pass_east_desc
 	confirm_text = decision_high_pass_east_confirm
-	
+
 	decision_group_type = realms_in_exile_major
 	sort_order = 499
-	
+
 	is_shown = {
 		culture = { has_cultural_pillar = heritage_goblin }
 		is_landed = yes
@@ -723,7 +723,7 @@ decision_high_pass_east = {
 				target = flag:decision_high_pass_east
 			}
 		}
-	}	
+	}
 	is_valid = {
 		is_independent_ruler = yes
 		prestige_level >= 3
@@ -735,7 +735,7 @@ decision_high_pass_east = {
 		is_at_war = no
 	}
 	effect = {
-		title:c_beornsele = { 
+		title:c_beornsele = {
 			title_province = {
 				remove_building = wonder_beorns_hall
 			}
@@ -766,7 +766,7 @@ decision_subjugate_the_ettenmoors = {
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/decision_subjugate_the_ettenmoors.dds"
 	}
-	
+
 	ai_check_interval_by_tier = {
 		barony = 0
 		county = 12
@@ -778,7 +778,7 @@ decision_subjugate_the_ettenmoors = {
 	selection_tooltip = decision_subjugate_the_ettenmoors_tooltip
 	desc = decision_subjugate_the_ettenmoors_desc
 	confirm_text = decision_subjugate_the_ettenmoors_tooltip_confirm
-	
+
 	cost = {
 		piety = 350
 	}
@@ -787,10 +787,10 @@ decision_subjugate_the_ettenmoors = {
 
 	decision_group_type = realms_in_exile_major
 	sort_order = 600
-	
+
 	is_shown = {
 		# Only appears for Mt Gram holders if the Ettenmoors are a wilderness
-		has_title = title:c_baruk_zigil 
+		has_title = title:c_baruk_zigil
 		completely_controls = title:c_baruk_zigil
 		custom_tooltip = {
 			text = "decision_subjugate_the_ettenmoors.b_cennmoin_is_a_wilderness"
@@ -801,7 +801,7 @@ decision_subjugate_the_ettenmoors = {
 	}
 
 	is_valid = {
-		has_title = title:c_baruk_zigil 
+		has_title = title:c_baruk_zigil
 		completely_controls = title:c_baruk_zigil
 		title:c_baruk_zigil.holder = {
 			faith_is_evil = yes
@@ -821,7 +821,7 @@ decision_subjugate_the_ettenmoors = {
 		is_adult = yes
 		is_available = yes
 		is_independent_ruler = yes
-		
+
 		custom_tooltip = {
 			text = "decision_subjugate_the_ettenmoors.not_ai_or_not_lore_friendly"
 			OR = {
@@ -830,15 +830,15 @@ decision_subjugate_the_ettenmoors = {
 			}
 		}
 	}
-	
-	effect = {		
+
+	effect = {
 		trigger_event = {
 			id = orcs.0050
 		}
 		custom_tooltip = decision_subjugate_the_ettenmoors_effect_desc
 	}
-	
-	
+
+
 	ai_potential = {
 		always = yes
 	}
@@ -857,7 +857,7 @@ decision_revive_gundabad = { # Re-establish your kingdom
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/decision_revive_gundabad.dds"
 	}
-	
+
 	ai_check_interval_by_tier = {
 		barony = 0
 		county = 0
@@ -870,10 +870,10 @@ decision_revive_gundabad = { # Re-establish your kingdom
 	selection_tooltip = decision_revive_gundabad_tooltip
 	desc = decision_revive_gundabad_desc
 	confirm_text = decision_revive_gundabad_confirm
-	
+
 	decision_group_type = realms_in_exile_major
 	sort_order = 800
-	
+
 	is_shown = {
 		game_start_date >= 6974 # After Battle of the Five Armies
 		is_landed = yes
@@ -896,12 +896,12 @@ decision_revive_gundabad = { # Re-establish your kingdom
 		is_independent_ruler = yes
 		has_title = title:k_gundabad
 	}
-	
+
 	is_valid_showing_failures_only = {
 		is_imprisoned = no
 		is_available_adult = yes
 	}
-	
+
 	effect = {
 		add_character_modifier = {
 			modifier = gundabad_rising_character_modifier
@@ -912,7 +912,7 @@ decision_revive_gundabad = { # Re-establish your kingdom
 		custom_tooltip = unlock_decision_gundabad_ignite_the_forges
 		custom_tooltip = unlock_decision_gundabad_angmar_mountains
 		custom_tooltip = unlock_decision_gundabad_dominion_over_langwell
-		
+
 		#trigger_event = { #This event is for later in the chain
 		#	id = gundabad.0200
 		#}
@@ -937,7 +937,7 @@ decision_revive_gundabad = { # Re-establish your kingdom
 
 	ai_potential = {
 		always = yes
-	}	
+	}
 
 	ai_will_do = {
 		base = 100
@@ -949,7 +949,7 @@ decision_gundabad_ignite_the_forges = { # Fire up the war forges!
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/decision_gundabad_ignite_the_forges.dds"
 	}
-	
+
 	ai_check_interval_by_tier = {
 		barony = 0
 		county = 0
@@ -962,10 +962,10 @@ decision_gundabad_ignite_the_forges = { # Fire up the war forges!
 	selection_tooltip = decision_gundabad_ignite_the_forges_tooltip
 	desc = decision_gundabad_ignite_the_forges_desc
 	confirm_text = decision_gundabad_ignite_the_forges_confirm
-	
+
 	decision_group_type = realms_in_exile_major
 	sort_order = 799
-	
+
 	is_shown = {
 		is_landed = yes
 		is_orc = yes
@@ -1010,12 +1010,12 @@ decision_gundabad_ignite_the_forges = { # Fire up the war forges!
 			}
 		}
 	}
-	
+
 	is_valid_showing_failures_only = {
 		is_imprisoned = no
 		is_available_adult = yes
 	}
-	
+
 	effect = {
 		add_gold = 300
 		add_character_modifier = {
@@ -1025,7 +1025,7 @@ decision_gundabad_ignite_the_forges = { # Fire up the war forges!
 		custom_tooltip = decision_gundabad_ignite_the_forges_maa1
 		custom_tooltip = decision_gundabad_ignite_the_forges_maa2
 		custom_tooltip = unlock_decision_gundabad_unite_misties
-		
+
 		add_to_global_variable_list = {
 			name = unavailable_unique_decisions
 			target = flag:decision_gundabad_ignite_the_forges
@@ -1037,7 +1037,7 @@ decision_gundabad_ignite_the_forges = { # Fire up the war forges!
 
 	ai_potential = {
 		always = yes
-	}	
+	}
 
 	ai_will_do = {
 		base = 100
@@ -1049,7 +1049,7 @@ decision_gundabad_angmar_mountains = { # Expand Gundabad's de jure
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/decision_gundabad_angmar_mountains.dds"
 	}
-	
+
 	ai_check_interval_by_tier = {
 		barony = 0
 		county = 0
@@ -1062,10 +1062,10 @@ decision_gundabad_angmar_mountains = { # Expand Gundabad's de jure
 	selection_tooltip = decision_gundabad_angmar_mountains_tooltip
 	desc = decision_gundabad_angmar_mountains_desc
 	confirm_text = decision_gundabad_angmar_mountains_confirm
-	
+
 	decision_group_type = realms_in_exile_major
 	sort_order = 798
-	
+
 	is_shown = {
 		current_year >= 6700
 		is_landed = yes
@@ -1098,12 +1098,12 @@ decision_gundabad_angmar_mountains = { # Expand Gundabad's de jure
 		completely_controls = title:d_foryagsh
 		prestige_level >= 3
 	}
-	
+
 	is_valid_showing_failures_only = {
 		is_imprisoned = no
 		is_available_adult = yes
 	}
-	
+
 	effect = {
 		add_prestige = 300
 		dynasty = { add_dynasty_prestige = 100 }
@@ -1115,7 +1115,7 @@ decision_gundabad_angmar_mountains = { # Expand Gundabad's de jure
 		title:d_foryagsh = {
 			set_de_jure_liege_title = title:k_gundabad
 		}
-		
+
 		trigger_event = {
 			id = gundabad.0203
 		}
@@ -1128,7 +1128,7 @@ decision_gundabad_angmar_mountains = { # Expand Gundabad's de jure
 
 	ai_potential = {
 		always = yes
-	}	
+	}
 
 	ai_will_do = {
 		base = 100
@@ -1140,7 +1140,7 @@ decision_gundabad_dominion_over_langwell = { # Stick it to the horselords
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/decision_burning_framlings.dds"
 	}
-	
+
 	ai_check_interval_by_tier = {
 		barony = 0
 		county = 0
@@ -1153,10 +1153,10 @@ decision_gundabad_dominion_over_langwell = { # Stick it to the horselords
 	selection_tooltip = decision_gundabad_dominion_over_langwell_tooltip
 	desc = decision_gundabad_dominion_over_langwell_desc
 	confirm_text = decision_gundabad_dominion_over_langwell_confirm
-	
+
 	decision_group_type = realms_in_exile_major
 	sort_order = 797
-	
+
 	is_shown = {
 		is_landed = yes
 		is_orc = yes
@@ -1186,12 +1186,12 @@ decision_gundabad_dominion_over_langwell = { # Stick it to the horselords
 		has_title = title:k_gundabad
 		completely_controls = title:k_langwell
 	}
-	
+
 	is_valid_showing_failures_only = {
 		is_imprisoned = no
 		is_available_adult = yes
 	}
-	
+
 	effect = {
 		add_prestige = 400
 		dynasty = { add_dynasty_prestige = 150 }
@@ -1217,7 +1217,7 @@ decision_gundabad_dominion_over_langwell = { # Stick it to the horselords
 		custom_tooltip = decision_gundabad_dominion_over_langwell_effect2
 		custom_tooltip = unlock_decision_drive_men_from_the_vale
 		custom_tooltip = unlock_decision_gundabad_grey_mountains
-		
+
 		trigger_event = {
 			id = gundabad.1001
 		}
@@ -1230,7 +1230,7 @@ decision_gundabad_dominion_over_langwell = { # Stick it to the horselords
 
 	ai_potential = {
 		always = yes
-	}	
+	}
 
 	ai_will_do = {
 		base = 100
@@ -1242,7 +1242,7 @@ decision_drive_men_from_the_vale = { # Kick the men out!
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/decision_burning_beornings.dds"
 	}
-	
+
 	ai_check_interval_by_tier = {
 		barony = 0
 		county = 0
@@ -1258,10 +1258,10 @@ decision_drive_men_from_the_vale = { # Kick the men out!
 	selection_tooltip = decision_drive_men_from_the_vale_tooltip
 	desc = decision_drive_men_from_the_vale_desc
 	confirm_text = decision_drive_men_from_the_vale_confirm
-	
+
 	decision_group_type = realms_in_exile_major
 	sort_order = 796
-	
+
 	is_shown = {
 		is_landed = yes
 		is_orc = yes
@@ -1297,13 +1297,13 @@ decision_drive_men_from_the_vale = { # Kick the men out!
 		prestige_level >= 3
 		is_independent_ruler = yes
 	}
-	
+
 	is_valid_showing_failures_only = {
 		is_imprisoned = no
 		is_available_adult = yes
 		is_at_war = no
 	}
-	
+
 	effect = {
 		add_prestige = 600
 		dynasty = { add_dynasty_prestige = 200 }
@@ -1322,12 +1322,12 @@ decision_drive_men_from_the_vale = { # Kick the men out!
 		}
 		resolve_title_and_vassal_change = scope:title_change
 
-		title:c_beornsele = { 
+		title:c_beornsele = {
 			title_province = {
 				remove_building = wonder_beorns_hall
 			}
 		}
-		
+
 		add_to_global_variable_list = {
 			name = unavailable_unique_decisions
 			target = flag:decision_drive_men_from_the_vale
@@ -1346,7 +1346,7 @@ decision_drive_men_from_the_vale = { # Kick the men out!
 			#}
 		}
 	}
-	
+
 	ai_will_do = {
 		base = 100
 	}
@@ -1357,7 +1357,7 @@ decision_gundabad_grey_mountains = { # Re-establish your kingdom
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/decision_gundabad_grey_mountains.dds"
 	}
-	
+
 	ai_check_interval_by_tier = {
 		barony = 0
 		county = 0
@@ -1370,10 +1370,10 @@ decision_gundabad_grey_mountains = { # Re-establish your kingdom
 	selection_tooltip = decision_gundabad_grey_mountains_tooltip
 	desc = decision_gundabad_grey_mountains_desc
 	confirm_text = decision_gundabad_grey_mountains_confirm
-	
+
 	decision_group_type = realms_in_exile_major
 	sort_order = 795
-	
+
 	is_shown = {
 		is_landed = yes
 		is_orc = yes
@@ -1420,17 +1420,17 @@ decision_gundabad_grey_mountains = { # Re-establish your kingdom
 			}
 		}
 	}
-	
+
 	is_valid_showing_failures_only = {
 		is_imprisoned = no
 		is_available_adult = yes
 	}
-	
+
 	effect = {
 		add_prestige = 600
 		dynasty = { add_dynasty_prestige = 200 }
 
-		
+
 		spawn_army = {
 			name = "grey_mountains_troops"
 			men_at_arms = {
@@ -1447,9 +1447,9 @@ decision_gundabad_grey_mountains = { # Re-establish your kingdom
 		}
 		custom_tooltip = decision_gundabad_grey_mountains_effect1
 		custom_tooltip = decision_gundabad_grey_mountains_effect2
-		
+
 		custom_tooltip = unlock_decision_revenge_for_five_armies
-		
+
 		trigger_event = {
 			id = gundabad.1011
 		}
@@ -1459,7 +1459,7 @@ decision_gundabad_grey_mountains = { # Re-establish your kingdom
 			target = flag:decision_gundabad_grey_mountains
 		}
 
-		
+
 		if = { # True Master of the North
 			limit = {
 				NOT = { exists = global_var:lotr_achievement_21 }
@@ -1469,7 +1469,7 @@ decision_gundabad_grey_mountains = { # Re-establish your kingdom
 					name = unavailable_unique_decisions
 					target = flag:decision_gundabad_ignite_the_forges
 				}
-				is_target_in_global_variable_list = {	
+				is_target_in_global_variable_list = {
 					name = unavailable_unique_decisions
 					target = flag:decision_gundabad_angmar_mountains
 				}
@@ -1482,7 +1482,7 @@ decision_gundabad_grey_mountains = { # Re-establish your kingdom
 					target = flag:decision_drive_men_from_the_vale
 				}
 				trigger_if = {
-					limit = { 
+					limit = {
 						game_start_date >= 6974 # After Battle of the Five Armies
 					}
 					is_target_in_global_variable_list = {
@@ -1501,7 +1501,7 @@ decision_gundabad_grey_mountains = { # Re-establish your kingdom
 
 	ai_potential = {
 		always = yes
-	}	
+	}
 
 	ai_will_do = {
 		base = 100
@@ -1513,7 +1513,7 @@ decision_revenge_for_five_armies = { # Men suck!
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/decision_dol_guldur_desecrate.dds"
 	}
-	
+
 	ai_check_interval_by_tier = {
 		barony = 0
 		county = 0
@@ -1531,10 +1531,10 @@ decision_revenge_for_five_armies = { # Men suck!
 	selection_tooltip = decision_revenge_for_five_armies_tooltip
 	desc = decision_revenge_for_five_armies_desc
 	confirm_text = decision_revenge_for_five_armies_confirm
-	
+
 	decision_group_type = realms_in_exile_major
 	sort_order = 794
-	
+
 	is_shown = {
 		game_start_date >= 6974 # After Battle of the Five Armies
 		is_landed = yes
@@ -1576,13 +1576,13 @@ decision_revenge_for_five_armies = { # Men suck!
 		prestige_level >= 4
 		is_independent_ruler = yes
 	}
-	
+
 	is_valid_showing_failures_only = {
 		is_imprisoned = no
 		is_available_adult = yes
 		is_at_war = no
 	}
-	
+
 	effect = {
 		add_prestige_level = 1
 		add_piety = 1000
@@ -1594,12 +1594,12 @@ decision_revenge_for_five_armies = { # Men suck!
 
 		destroy_title = title:k_lasgalen
 		destroy_title = title:k_dale
-		title:c_aradhrynd = { 
+		title:c_aradhrynd = {
 			title_province = {
 				remove_building = wonder_aradhrynd
 			}
 		}
-		title:c_dale = { 
+		title:c_dale = {
 			title_province = {
 				remove_building = wonder_market_of_dale
 			}
@@ -1608,7 +1608,7 @@ decision_revenge_for_five_armies = { # Men suck!
 			name = unavailable_unique_decisions
 			target = flag:decision_revenge_for_five_armies
 		}
-		
+
 		if = {
 			limit = { # Major News
 				NOT = { has_game_rule = no_news }
@@ -1617,7 +1617,7 @@ decision_revenge_for_five_armies = { # Men suck!
 			#	trigger_event = news_event.0009
 			#}
 		}
-		
+
 		if = { # True Master of the North
 			limit = {
 				NOT = { exists = global_var:lotr_achievement_21 }
@@ -1627,7 +1627,7 @@ decision_revenge_for_five_armies = { # Men suck!
 					name = unavailable_unique_decisions
 					target = flag:decision_gundabad_ignite_the_forges
 				}
-				is_target_in_global_variable_list = {	
+				is_target_in_global_variable_list = {
 					name = unavailable_unique_decisions
 					target = flag:decision_gundabad_angmar_mountains
 				}
@@ -1640,7 +1640,7 @@ decision_revenge_for_five_armies = { # Men suck!
 					target = flag:decision_drive_men_from_the_vale
 				}
 				trigger_if = {
-					limit = { 
+					limit = {
 						game_start_date >= 6974 # After Battle of the Five Armies
 					}
 					is_target_in_global_variable_list = {
@@ -1656,7 +1656,7 @@ decision_revenge_for_five_armies = { # Men suck!
 			set_global_variable = lotr_achievement_21
 		}
 	}
-	
+
 	ai_will_do = {
 		base = 100
 	}
@@ -1667,7 +1667,7 @@ decision_gundabad_unite_misties = { # Re-establish your kingdom
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/decision_gundabad_unite_misties.dds"
 	}
-	
+
 	ai_check_interval_by_tier = {
 		barony = 0
 		county = 0
@@ -1690,10 +1690,10 @@ decision_gundabad_unite_misties = { # Re-establish your kingdom
 		}
 	}
 	confirm_text = decision_gundabad_unite_misties_confirm
-	
+
 	decision_group_type = realms_in_exile_major
 	sort_order = 793
-	
+
 	is_shown = {
 		is_landed = yes
 		is_orc = yes
@@ -1703,7 +1703,7 @@ decision_gundabad_unite_misties = { # Re-establish your kingdom
 			name = unavailable_unique_decisions
 			target = flag:decision_gundabad_ignite_the_forges
 		}
-		is_target_in_global_variable_list = {	
+		is_target_in_global_variable_list = {
 			name = unavailable_unique_decisions
 			target = flag:decision_gundabad_angmar_mountains
 		}
@@ -1729,7 +1729,7 @@ decision_gundabad_unite_misties = { # Re-establish your kingdom
 		# }
 		# custom_tooltip = {
 		# 	text = completed_decision_gundabad_angmar_mountains
-		# 	is_target_in_global_variable_list = {	
+		# 	is_target_in_global_variable_list = {
 		# 		name = unavailable_unique_decisions
 		# 		target = flag:decision_gundabad_angmar_mountains
 		# 	}
@@ -1750,8 +1750,8 @@ decision_gundabad_unite_misties = { # Re-establish your kingdom
 				NOT = {
 					any_in_de_jure_hierarchy = {
 						tier = tier_county
-						title_province = { terrain = halls }	
-						NOT = { 
+						title_province = { terrain = halls }
+						NOT = {
 							holder = root
 							holder = title:k_wastelands.holder
 							holder = { is_vassal_or_below_of = root }
@@ -1761,12 +1761,12 @@ decision_gundabad_unite_misties = { # Re-establish your kingdom
 			}
 		}
 	}
-	
+
 	is_valid_showing_failures_only = {
 		is_imprisoned = no
 		is_available_adult = yes
 	}
-	
+
 	effect = {
 		add_prestige = 1500
 		dynasty = { add_dynasty_prestige_level = 1 }
@@ -1789,8 +1789,8 @@ decision_gundabad_unite_misties = { # Re-establish your kingdom
 			resolve_title_and_vassal_change = scope:title_change
 			set_primary_title_to = title:e_misty_mountains
 		}
-		
-		
+
+
 		trigger_event = {
 			id = gundabad.1015
 		}
@@ -1808,7 +1808,7 @@ decision_gundabad_unite_misties = { # Re-establish your kingdom
 					name = unavailable_unique_decisions
 					target = flag:decision_gundabad_ignite_the_forges
 				}
-				is_target_in_global_variable_list = {	
+				is_target_in_global_variable_list = {
 					name = unavailable_unique_decisions
 					target = flag:decision_gundabad_angmar_mountains
 				}
@@ -1821,7 +1821,7 @@ decision_gundabad_unite_misties = { # Re-establish your kingdom
 					target = flag:decision_drive_men_from_the_vale
 				}
 				trigger_if = {
-					limit = { 
+					limit = {
 						game_start_date >= 6974 # After Battle of the Five Armies
 					}
 					is_target_in_global_variable_list = {
@@ -1840,7 +1840,7 @@ decision_gundabad_unite_misties = { # Re-establish your kingdom
 
 	ai_potential = {
 		always = yes
-	}	
+	}
 
 	ai_will_do = {
 		base = 100
@@ -1857,7 +1857,7 @@ decision_yellow_mountains_spider_duchy = { #Develop Amazun duchy
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/decision_spider_ruins_01.dds"
 	}
-	decision_group_type = realms_in_exile_major 
+	decision_group_type = realms_in_exile_major
 	selection_tooltip = decision_yellow_mountains_spider_duchy_tooltip
 	desc = decision_yellow_mountains_spider_duchy_desc
 	confirm_text = decision_yellow_mountains_spider_duchy_confirm
@@ -1870,7 +1870,7 @@ decision_yellow_mountains_spider_duchy = { #Develop Amazun duchy
 		empire = 12
 		hegemony = 12
 	}
-	
+
 	is_shown = {
 		faith = faith:orc_spider_cult
 		is_landed = yes
@@ -1882,15 +1882,15 @@ decision_yellow_mountains_spider_duchy = { #Develop Amazun duchy
 				target = flag:yellow_mountains_spider_duchy
 			}
 		}
-	}	
+	}
 	is_valid = {
 		is_independent_ruler = yes
 		piety_level >= 3
 		completely_controls = title:d_amazun
 	}
 
-	cost = { 
-		piety = { 
+	cost = {
+		piety = {
 			value = 1500
 			if = {
 				limit = { is_ai = yes }
@@ -1926,11 +1926,11 @@ decision_settle_lowlands = { #Migrate from the mountains into the jungles
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/decision_mouth_of_sauron_03.dds"
 	}
-	decision_group_type = realms_in_exile_major 
+	decision_group_type = realms_in_exile_major
 	selection_tooltip = decision_settle_lowlands_tooltip
 	desc = decision_settle_lowlands_desc
 	confirm_text = decision_settle_lowlands_confirm
-	
+
 	ai_check_interval_by_tier = {
 		barony = 0
 		county = 12
@@ -1957,7 +1957,7 @@ decision_settle_lowlands = { #Migrate from the mountains into the jungles
 				target = flag:decision_settle_lowlands
 			}
 		}
-	}		
+	}
 	is_valid = {
 		is_independent_ruler = yes
 		prestige_level >= 3
@@ -1967,9 +1967,9 @@ decision_settle_lowlands = { #Migrate from the mountains into the jungles
 			has_title = title:k_tuktan
 		}
 	}
-	
-	cost = { 
-		prestige = { 
+
+	cost = {
+		prestige = {
 			value = 2000
 			if = {
 				limit = { is_ai = yes }
@@ -1978,7 +1978,7 @@ decision_settle_lowlands = { #Migrate from the mountains into the jungles
 			multiply = 1
 		}
 	}
-	
+
 	effect = {
 		custom_tooltip = {
 			text = decision_remove_rukhashai_tradition_1
@@ -2006,11 +2006,11 @@ decision_volcano_forges = { #Elevate Mablad-dum
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/decision_gundabad_ignite_the_forges.dds"
 	}
-	decision_group_type = realms_in_exile_major 
+	decision_group_type = realms_in_exile_major
 	selection_tooltip = decision_volcano_forges_tooltip
 	desc = decision_volcano_forges_desc
 	confirm_text = decision_volcano_forges_confirm
-	
+
 	ai_check_interval_by_tier = {
 		barony = 0
 		county = 12
@@ -2030,7 +2030,7 @@ decision_volcano_forges = { #Elevate Mablad-dum
 				target = flag:decision_volcano_forges
 			}
 		}
-	}	
+	}
 	is_valid = {
 		is_independent_ruler = yes
 		prestige_level >= 4
@@ -2039,14 +2039,14 @@ decision_volcano_forges = { #Elevate Mablad-dum
 			has_title = title:k_barazimab_ul
 			any_vassal_or_below = {
 				has_title = title:k_barazimab_ul
-			}			
+			}
 		}
 
 		completely_controls = title:d_markhu_khazad
 		culture = { has_innovation = innovation_castle_baileys }
 		culture = { has_innovation = innovation_hoardings }
-		custom_tooltip = { 
-			text = decision_volcano_forges_tt_a 
+		custom_tooltip = {
+			text = decision_volcano_forges_tt_a
 			title:c_ursulbazari = {
 				development_level >= 20
 			}
@@ -2059,9 +2059,9 @@ decision_volcano_forges = { #Elevate Mablad-dum
 		}
 		province:7884 = { has_building_or_higher = furnaces_08  }
 	}
-	
-	cost = { 
-		gold = { 
+
+	cost = {
+		gold = {
 			value = 1000
 			if = {
 				limit = { is_ai = yes }
@@ -2070,10 +2070,10 @@ decision_volcano_forges = { #Elevate Mablad-dum
 			multiply = 1
 		}
 	}
-	
+
 	effect = {
 		title:d_kurud_ursel = { change_development_level = 5 }
-		title:c_ursulbazari = { 
+		title:c_ursulbazari = {
 			title_province = {
 				remove_building = wonder_mabladdum_orcish
 				add_special_building = wonder_mabladdum_orcish_special
@@ -2083,7 +2083,7 @@ decision_volcano_forges = { #Elevate Mablad-dum
 			text = decision_volcano_forges_tt_b #Give Obsidian Warriors Innovation
 		}
 		culture = { add_innovation = innovation_volcanic_metallurgy }
-		every_realm_county = { 
+		every_realm_county = {
 			limit = {
 				duchy = title:d_kurud_ursel
 				tier = tier_county
@@ -2107,7 +2107,7 @@ decision_volcano_forges = { #Elevate Mablad-dum
 decision_build_snagazat = { #Conquer Barazimabul and turn it into an evil fortress
 	title = decision_build_snagazat
 	picture = { reference = "gfx/interface/illustrations/decisions/decision_prison.dds"}
-	decision_group_type = realms_in_exile_major 
+	decision_group_type = realms_in_exile_major
 	selection_tooltip = decision_build_snagazat_tooltip
 	desc = decision_build_snagazat_desc
 	confirm_text = decision_build_snagazat_confirm
@@ -2121,7 +2121,7 @@ decision_build_snagazat = { #Conquer Barazimabul and turn it into an evil fortre
 		hegemony = 12
 	}
 
-	is_shown = {	
+	is_shown = {
 		is_landed = yes
 		exists = capital_province
 		capital_province = {
@@ -2153,8 +2153,8 @@ decision_build_snagazat = { #Conquer Barazimabul and turn it into an evil fortre
 		is_available_adult = yes
 		is_at_war = no
 	}
-	cost = { 
-		gold = { 
+	cost = {
+		gold = {
 			value = 1000
 			if = {
 				limit = {
@@ -2167,12 +2167,12 @@ decision_build_snagazat = { #Conquer Barazimabul and turn it into an evil fortre
 	}
 
 	widget = {
-    	gui = "decision_view_widget_generic_multichoice_with_effects"
+		gui = "decision_view_widget_generic_multichoice_with_effects"
 		controller = decision_option_list_controller
-    	
-		decision_to_second_step_button = "decision_build_snagazat_confirm" 
 
-		item = {		
+		decision_to_second_step_button = "decision_build_snagazat_confirm"
+
+		item = {
 			value = lotr_snagazat_martial
 			current_description = lotr_snagazat_martial_tooltip
 			localization = lotr_snagazat_martial_tooltip
@@ -2181,7 +2181,7 @@ decision_build_snagazat = { #Conquer Barazimabul and turn it into an evil fortre
 			ai_chance = { value = 10 }
 		}
 
-		item = {		
+		item = {
 			value = lotr_snagazat_economic
 			current_description = lotr_snagazat_economic_tooltip
 			localization = lotr_snagazat_economic_tooltip
@@ -2190,7 +2190,7 @@ decision_build_snagazat = { #Conquer Barazimabul and turn it into an evil fortre
 			ai_chance = { value = 10 }
 		}
 
-		item = {		
+		item = {
 			value = lotr_snagazat_dread
 			current_description = lotr_snagazat_dread_tooltip
 			localization = lotr_snagazat_dread_tooltip
@@ -2201,9 +2201,9 @@ decision_build_snagazat = { #Conquer Barazimabul and turn it into an evil fortre
 	}
 
 	effect = {
-		province:5249 = { save_scope_as = desecrated_province }	
+		province:5249 = { save_scope_as = desecrated_province }
 		hidden_effect = {
-			scope:desecrated_province = { 
+			scope:desecrated_province = {
 				switch = {
 					trigger = has_building
 					wonder_nar_agathol = { remove_building = wonder_nar_agathol }
@@ -2235,7 +2235,8 @@ decision_build_snagazat = { #Conquer Barazimabul and turn it into an evil fortre
 				}
 			}
 			scope:desecrated_province = { add_special_building = wonder_snagazat_martial }
-		} else_if = {
+		}
+		else_if = {
 			limit = {
 				OR = {
 					has_variable = lotr_snagazat_economic
@@ -2243,7 +2244,8 @@ decision_build_snagazat = { #Conquer Barazimabul and turn it into an evil fortre
 				}
 			}
 			scope:desecrated_province = { add_special_building = wonder_snagazat_economic }
-		} else_if = {
+		}
+		else_if = {
 			limit = {
 				OR = {
 					has_variable = lotr_snagazat_dread
@@ -2256,7 +2258,7 @@ decision_build_snagazat = { #Conquer Barazimabul and turn it into an evil fortre
 			text = decision_build_snagazat.tt
 			trigger_event = yellow_mountain_orc.004
 		}
-	
+
 		add_to_global_variable_list = {
 			name = unavailable_unique_decisions
 			target = flag:decision_build_snagazat
@@ -2293,7 +2295,7 @@ decision_delve_ny_cennacatt = { #Explore spooky Nazgul ruins
 		faith_is_evil = yes
 		has_title = title:c_tul_askar
 		province:7050 = { has_building_or_higher = wonder_ny_chennacatt_02  }
-		
+
 		NOT = {
 			is_target_in_global_variable_list = {
 				name = unavailable_unique_decisions
@@ -2302,7 +2304,7 @@ decision_delve_ny_cennacatt = { #Explore spooky Nazgul ruins
 			culture = culture:ringwraith
 		}
 	}
-	is_valid = {	
+	is_valid = {
 		OR = {
 			has_trait = scholar
 			has_trait = greedy
@@ -2315,8 +2317,8 @@ decision_delve_ny_cennacatt = { #Explore spooky Nazgul ruins
 		prestige_level >= 3
 	}
 
-	cost = { 
-		prestige = { 
+	cost = {
+		prestige = {
 			value = 750
 		}
 	}
@@ -2350,7 +2352,7 @@ decision_yellow_mountains_goblin_reclamation = { #Decision for Yellow Mountain "
 		empire = 12
 		hegemony = 12
 	}
-	
+
 	is_shown = {
 		OR = {
 			culture = culture:echomaker_goblin
@@ -2363,7 +2365,7 @@ decision_yellow_mountains_goblin_reclamation = { #Decision for Yellow Mountain "
 				target = flag:yellow_mountains_goblin_reclamation
 			}
 		}
-	}	
+	}
 	is_valid = {
 		is_independent_ruler = yes
 		has_title = title:e_yellow_mountains
@@ -2389,8 +2391,8 @@ decision_yellow_mountains_goblin_reclamation = { #Decision for Yellow Mountain "
 		}
 	}
 
-	cost = { 
-		prestige = { 
+	cost = {
+		prestige = {
 			value = 2500
 			if = {
 				limit = { is_ai = yes }
@@ -2456,7 +2458,7 @@ decision_petition_nazgul = { #Murghuri Cultists petition local Nazgul
 	ai_will_do = {
 		base = 100
 	}
-	
+
 	is_shown = {
 		faith = {
 			has_doctrine_parameter = petition_nazgul_decision
@@ -2469,7 +2471,7 @@ decision_petition_nazgul = { #Murghuri Cultists petition local Nazgul
 				target = flag:yellow_mountains_spider_duchy
 			}
 		}
-	}	
+	}
 	is_valid = {
 		piety_level >= 2
 		capital_county = {
@@ -2477,7 +2479,7 @@ decision_petition_nazgul = { #Murghuri Cultists petition local Nazgul
 				geographical_region = custom_petition_murghuri_region
 				#geographical_region = middleearth_mountains_yellow #if QA says that it's too much, we can restrict to just the Yellow Mountains
 			}
-		}	
+		}
 		custom_tooltip = {
 			text = decision_petition_nazgul.tt
 			any_ruler = {
@@ -2487,12 +2489,12 @@ decision_petition_nazgul = { #Murghuri Cultists petition local Nazgul
 						title_province = {
 							geographical_region = custom_petition_murghuri_region
 						}
-					}						
+					}
 					has_trait = nazgul
-					is_independent_ruler = yes						
+					is_independent_ruler = yes
 				}
 			}
-		}		
+		}
 	}
 
 	is_valid_showing_failures_only = {
@@ -2500,11 +2502,11 @@ decision_petition_nazgul = { #Murghuri Cultists petition local Nazgul
 		is_imprisoned = no
 		is_travelling = no
 	}
-	
+
 	cooldown = { years = 5 }
-	
-	cost = { 
-		piety = { 
+
+	cost = {
+		piety = {
 			value = 150
 			if = {
 				limit = { is_ai = yes }
@@ -2528,7 +2530,7 @@ decision_petition_nazgul = { #Murghuri Cultists petition local Nazgul
 						}
 						has_trait = nazgul
 						is_independent_ruler = yes
-					}							
+					}
 				}
 				save_scope_as = petitioned_nazgul
 			}
@@ -2552,7 +2554,7 @@ decision_demand_orc_submission = { # Claim total rule over the Misty Mountains
 	picture = {
 		reference = "gfx/interface/illustrations/men_at_arms_big/mountainorc_warriors.dds"
 	}
-	
+
 	ai_check_interval_by_tier = {
 		barony = 0
 		county = 0
@@ -2563,7 +2565,7 @@ decision_demand_orc_submission = { # Claim total rule over the Misty Mountains
 	}
 	ai_potential = {
 		always = yes
-	}	
+	}
 
 	ai_will_do = {
 		base = 100
@@ -2572,10 +2574,10 @@ decision_demand_orc_submission = { # Claim total rule over the Misty Mountains
 	selection_tooltip = decision_demand_orc_submission_tooltip
 	desc = decision_demand_orc_submission_desc
 	confirm_text = decision_demand_orc_submission_confirm
-	
+
 	decision_group_type = realms_in_exile_major
 	sort_order = 999
-	
+
 	is_shown = {
 		dynasty = dynasty:dynasty_ashmog
 		is_landed = yes
@@ -2600,19 +2602,19 @@ decision_demand_orc_submission = { # Claim total rule over the Misty Mountains
 		trigger_else = {
 			prestige_level >= 5
 		}
-			
+
 	}
-	
+
 	is_valid_showing_failures_only = {
 		is_imprisoned = no
 		is_available_adult = yes
 		is_at_war = no
 	}
-	
+
 	cost = {
 		prestige = 500
 	}
-	
+
 	effect = {
 		dynasty = { add_dynasty_prestige = 150 }
 		custom_tooltip = decision_demand_orc_submission_tt
@@ -2634,7 +2636,7 @@ decision_solidify_moria = { # Azog becomes King of Moria
 		reference = "gfx/interface/illustrations/event_scenes/halls.dds"
 	}
 	sort_order = 1000
-	
+
 	ai_check_interval_by_tier = {
 		barony = 0
 		county = 0
@@ -2645,7 +2647,7 @@ decision_solidify_moria = { # Azog becomes King of Moria
 	}
 	ai_potential = {
 		always = yes
-	}	
+	}
 
 	ai_will_do = {
 		base = 100
@@ -2654,9 +2656,9 @@ decision_solidify_moria = { # Azog becomes King of Moria
 	selection_tooltip = decision_solidify_moria_tooltip
 	desc = decision_solidify_moria_desc
 	confirm_text = decision_solidify_moria_confirm
-	
+
 	decision_group_type = realms_in_exile_major
-	
+
 	is_shown = {
 		is_landed = yes
 		has_character_flag = azog_solidify_moria
@@ -2672,10 +2674,10 @@ decision_solidify_moria = { # Azog becomes King of Moria
 	is_valid = {
 		is_independent_ruler = yes
 		highest_held_title_tier <= tier_duchy
-		
+
 		calc_true_if = { # Need at least three duchy titles in Moria
 			amount >= 3
-			
+
 			has_title = title:d_zirakzigil
 			has_title = title:d_azanulbizar
 			has_title = title:d_barazinbar
@@ -2684,24 +2686,24 @@ decision_solidify_moria = { # Azog becomes King of Moria
 			has_title = title:d_foundations_of_stone
 		}
 	}
-	
+
 	is_valid_showing_failures_only = {
 		is_imprisoned = no
 		is_available_adult = yes
 		#is_at_war = no
 	}
-	
+
 	cost = {
 		prestige = 300
 	}
-	
+
 	effect = {
 		dynasty = { add_dynasty_prestige = 50 }
 		get_title = title:k_khazad_dum
 		custom_tooltip = decision_solidify_moria_tt
 		title:k_khazad_dum = {
 			every_de_jure_county_holder = {
-            	limit = {
+				limit = {
 					is_independent_ruler = yes
 					is_landed = yes
 					is_orc = yes
@@ -2736,7 +2738,7 @@ decision_azog_raid_rhovanion = { # Azog sidequest: raid Rhovanion
 		reference = "gfx/interface/illustrations/decisions/decision_raiding.dds"
 	}
 	sort_order = 700
-	
+
 	ai_check_interval_by_tier = {
 		barony = 0
 		county = 0
@@ -2747,7 +2749,7 @@ decision_azog_raid_rhovanion = { # Azog sidequest: raid Rhovanion
 	}
 	ai_potential = {
 		always = yes
-	}	
+	}
 
 	ai_will_do = {
 		base = 100
@@ -2756,9 +2758,9 @@ decision_azog_raid_rhovanion = { # Azog sidequest: raid Rhovanion
 	selection_tooltip = decision_azog_raid_rhovanion_tooltip
 	desc = decision_azog_raid_rhovanion_desc
 	confirm_text = decision_azog_raid_rhovanion_confirm
-	
+
 	decision_group_type = realms_in_exile_minor
-	
+
 	is_shown = {
 		is_landed = yes
 		has_character_flag = azog_sidequests_unlocked
@@ -2775,17 +2777,17 @@ decision_azog_raid_rhovanion = { # Azog sidequest: raid Rhovanion
 		is_independent_ruler = yes
 		has_title = title:k_khazad_dum
 	}
-	
+
 	is_valid_showing_failures_only = {
 		is_imprisoned = no
 		is_available_adult = yes
 		is_at_war = no
 	}
-	
+
 	cost = {
 		gold = 80
 	}
-	
+
 	effect = {
 		add_dread = medium_dread_gain
 		custom_tooltip = decision_azog_raid_rhovanion_tt
@@ -2803,7 +2805,7 @@ decision_azog_raid_eriador = { # Azog sidequest: raid Eriador
 		reference = "gfx/interface/illustrations/decisions/decision_burning_framlings.dds"
 	}
 	sort_order = 700
-	
+
 	ai_check_interval_by_tier = {
 		barony = 0
 		county = 0
@@ -2814,7 +2816,7 @@ decision_azog_raid_eriador = { # Azog sidequest: raid Eriador
 	}
 	ai_potential = {
 		always = yes
-	}	
+	}
 
 	ai_will_do = {
 		base = 100
@@ -2823,9 +2825,9 @@ decision_azog_raid_eriador = { # Azog sidequest: raid Eriador
 	selection_tooltip = decision_azog_raid_eriador_tooltip
 	desc = decision_azog_raid_eriador_desc
 	confirm_text = decision_azog_raid_eriador_confirm
-	
+
 	decision_group_type = realms_in_exile_minor
-	
+
 	is_shown = {
 		is_landed = yes
 		has_character_flag = azog_sidequests_unlocked
@@ -2842,17 +2844,17 @@ decision_azog_raid_eriador = { # Azog sidequest: raid Eriador
 		is_independent_ruler = yes
 		has_title = title:k_khazad_dum
 	}
-	
+
 	is_valid_showing_failures_only = {
 		is_imprisoned = no
 		is_available_adult = yes
 		is_at_war = no
 	}
-	
+
 	cost = {
 		gold = 80
 	}
-	
+
 	effect = {
 		add_dread = medium_dread_gain
 		custom_tooltip = decision_azog_raid_eriador_tt
@@ -2870,7 +2872,7 @@ decision_azog_summoned_by_sauron = { # Azog sidequest: travel to Dol Guldur
 		reference = "gfx/interface/illustrations/decisions/decision_mordor_02.dds"
 	}
 	sort_order = 701
-	
+
 	ai_check_interval_by_tier = {
 		barony = 0
 		county = 0
@@ -2881,7 +2883,7 @@ decision_azog_summoned_by_sauron = { # Azog sidequest: travel to Dol Guldur
 	}
 	ai_potential = {
 		always = yes
-	}	
+	}
 
 	ai_will_do = {
 		base = 100
@@ -2890,9 +2892,9 @@ decision_azog_summoned_by_sauron = { # Azog sidequest: travel to Dol Guldur
 	selection_tooltip = decision_azog_summoned_by_sauron_tooltip
 	desc = decision_azog_summoned_by_sauron_desc
 	confirm_text = decision_azog_summoned_by_sauron_confirm
-	
+
 	decision_group_type = realms_in_exile_major
-	
+
 	is_shown = {
 		is_landed = yes
 		has_character_flag = azog_summoned_by_sauron
@@ -2909,17 +2911,17 @@ decision_azog_summoned_by_sauron = { # Azog sidequest: travel to Dol Guldur
 		is_independent_ruler = yes
 		has_title = title:k_khazad_dum
 	}
-	
+
 	is_valid_showing_failures_only = {
 		is_imprisoned = no
 		is_available_adult = yes
 		#is_at_war = no
 	}
-	
+
 	cost = {
 		gold = minor_gold_value
 	}
-	
+
 	effect = {
 		custom_tooltip = decision_azog_summoned_by_sauron_tt
 		start_travel_plan = { #Travel to Dol Guldur
@@ -2956,7 +2958,7 @@ decision_azog_ulukai_search = { # Azog searches for the Ulúkai
 		reference = "gfx/interface/illustrations/decisions/decision_gundabad_grey_mountains.dds"
 	}
 	sort_order = 1000
-	
+
 	ai_check_interval_by_tier = {
 		barony = 0
 		county = 0
@@ -2967,7 +2969,7 @@ decision_azog_ulukai_search = { # Azog searches for the Ulúkai
 	}
 	ai_potential = {
 		always = yes
-	}	
+	}
 
 	ai_will_do = {
 		base = 100
@@ -2976,9 +2978,9 @@ decision_azog_ulukai_search = { # Azog searches for the Ulúkai
 	selection_tooltip = decision_azog_ulukai_search_tooltip
 	desc = decision_azog_ulukai_search_desc
 	confirm_text = decision_azog_ulukai_search_confirm
-	
+
 	decision_group_type = realms_in_exile_major
-	
+
 	is_shown = {
 		is_landed = yes
 		has_character_flag = azog_ulukai_search
@@ -2996,13 +2998,13 @@ decision_azog_ulukai_search = { # Azog searches for the Ulúkai
 		has_title = title:k_khazad_dum
 		has_faith = faith:cult_of_the_ulukai
 	}
-	
+
 	is_valid_showing_failures_only = {
 		is_imprisoned = no
 		is_available_adult = yes
 		#is_at_war = no
 	}
-	
+
 	effect = {
 		custom_tooltip = decision_azog_ulukai_search_tt
 		random_list = {
@@ -3048,7 +3050,7 @@ decision_azog_claim_final_victory = { # Azog reaches his peak
 		reference = "gfx/interface/illustrations/decisions/decision_misty_mountains_03.dds"
 	}
 	sort_order = 1000
-	
+
 	ai_check_interval_by_tier = {
 		barony = 0
 		county = 0
@@ -3059,7 +3061,7 @@ decision_azog_claim_final_victory = { # Azog reaches his peak
 	}
 	ai_potential = {
 		always = yes
-	}	
+	}
 
 	ai_will_do = {
 		base = 100
@@ -3068,9 +3070,9 @@ decision_azog_claim_final_victory = { # Azog reaches his peak
 	selection_tooltip = decision_azog_claim_final_victory_tooltip
 	desc = decision_azog_claim_final_victory_desc
 	confirm_text = decision_azog_claim_final_victory_confirm
-	
+
 	decision_group_type = realms_in_exile_major
-	
+
 	is_shown = {
 		is_landed = yes
 		has_character_flag = azog_ulukai_found
@@ -3092,17 +3094,17 @@ decision_azog_claim_final_victory = { # Azog reaches his peak
 		has_title = title:e_misty_mountains
 		prestige_level >= 4
 	}
-	
+
 	is_valid_showing_failures_only = {
 		is_imprisoned = no
 		is_available_adult = yes
 		is_at_war = no
 	}
-	
+
 	cost = {
 		prestige = massive_prestige_value
 	}
-	
+
 	effect = {
 		give_nickname = nick_tyrant_of_the_north
 		add_legitimacy = massive_legitimacy_gain
@@ -3134,7 +3136,7 @@ decision_uldona_spine_orc = { # Forge the one-duchy kingdom
 		reference = "gfx/interface/illustrations/decisions/decision_blue_mountains_01.dds"
 	}
 	sort_order = 600
-	
+
 	ai_check_interval_by_tier = {
 		barony = 0
 		county = 0
@@ -3145,7 +3147,7 @@ decision_uldona_spine_orc = { # Forge the one-duchy kingdom
 	}
 	ai_potential = {
 		always = yes
-	}	
+	}
 
 	ai_will_do = {
 		base = 100
@@ -3154,12 +3156,12 @@ decision_uldona_spine_orc = { # Forge the one-duchy kingdom
 	selection_tooltip = decision_uldona_spine_orc_tooltip
 	desc = decision_uldona_spine_orc_desc
 	confirm_text = decision_uldona_spine_orc_confirm
-	
+
 	decision_group_type = realms_in_exile_major
-	
+
 	is_shown = {
 		is_orc = yes
-		OR = { 
+		OR = {
 			has_title = title:c_falek_dim
 			has_title = title:c_gabil_dum
 			has_title = title:c_hathur_na_bunderok
@@ -3185,17 +3187,17 @@ decision_uldona_spine_orc = { # Forge the one-duchy kingdom
 		prestige_level >= 3
 		has_title = title:d_nurunkizdin
 	}
-	
+
 	is_valid_showing_failures_only = {
 		is_imprisoned = no
 		is_available_adult = yes
 		is_at_war = no
 	}
-	
+
 	cost = {
 		prestige = 500
 	}
-	
+
 	effect = {
 		dynasty = { add_dynasty_prestige = 50 }
 		get_title = title:k_nurunkizdin
@@ -3229,13 +3231,13 @@ decision_drake_tribute = {
 	cooldown = { days = 30 }
 
 	is_valid = {
-		any_realm_province = {has_building = dragon_attack}	
+		any_realm_province = {has_building = dragon_attack}
 	}
-	
-	cost = { 
-		piety = { 
+
+	cost = {
+		piety = {
 			value = 100
-		
+
 			if = {
 				limit = {
 					is_ai = yes
@@ -3244,9 +3246,9 @@ decision_drake_tribute = {
 			}
 			multiply = 1
 		}
-		gold = { 
+		gold = {
 			value = 100
-		
+
 			if = {
 				limit = {
 					is_ai = yes
@@ -3259,9 +3261,9 @@ decision_drake_tribute = {
 	}
 
 	effect = {
-		trigger_event = orcs.6451		
+		trigger_event = orcs.6451
 	}
-	
+
 	ai_check_interval_by_tier = {
 		barony = 0
 		county = 12
@@ -3286,7 +3288,7 @@ decision_desolation_kingdom = {
 
 	decision_group_type = realms_in_exile_major
 	sort_order = 399
-	
+
 	ai_check_interval_by_tier = {
 		barony = 0
 		county = 0
@@ -3312,7 +3314,7 @@ decision_desolation_kingdom = {
 			}
 		}
 	}
-	
+
 	is_valid = {
 		completely_controls = title:k_dale
 		completely_controls = title:k_erebor
@@ -3320,14 +3322,14 @@ decision_desolation_kingdom = {
 		piety_level >= 3
 	}
 
-	cost = { 
+	cost = {
 		prestige = 2500
 	}
 
 	effect = {
 		custom_tooltip = {
   			text = desolation_modifier.tt
-			every_realm_county = { 
+			every_realm_county = {
 				limit = {
 						OR = {
 						kingdom = title:k_erebor
@@ -3341,9 +3343,9 @@ decision_desolation_kingdom = {
 				}
 			}
 		}
-		
+
 		get_title = title:k_desolation
-		
+
 		custom_tooltip = {
 			text = desolation_dejure.tt
 			destroy_title = title:k_dale
@@ -3380,9 +3382,9 @@ decision_deep_worship_nameless_things = {
 
 	decision_group_type = realms_in_exile_minor
 	sort_order = 200
-	
+
 	cooldown = { years = 5 }
-	
+
 	is_shown = {
 		faith = {
 			has_doctrine = tenet_deep_worship
@@ -3417,7 +3419,7 @@ decision_deep_worship_nameless_things = {
 		empire = 60
 		hegemony = 60
 	}
-	
+
 	ai_potential = {
 		always = yes
 	}
@@ -3428,7 +3430,7 @@ decision_deep_worship_nameless_things = {
 		# 100% chance at 50 zeal, 0% chance at -50 zeal.
 		ai_value_modifier = {
 			ai_zeal = 1
-		}		
+		}
 	}
 }
 
@@ -3456,10 +3458,10 @@ decision_desecrate_imladris_generic = { #Destroy Rivendell, generic version of t
 	selection_tooltip = decision_desecrate_imladris_tooltip
 	desc = decision_desecrate_imladris_desc
 	confirm_text = decision_desecrate_imladris_confirm
-	
+
 	decision_group_type = realms_in_exile_major
 	sort_order = 2
-	
+
 	is_shown = {
 		is_landed = yes
 		exists = capital_province
@@ -3475,12 +3477,12 @@ decision_desecrate_imladris_generic = { #Destroy Rivendell, generic version of t
  			}
  		}
 		faith_is_evil = yes
-		
+
 		is_human = no
 		is_elf = no
 		is_dwarf = no
 		is_hobbit = no
-		
+
 		NOT = {
 			AND = {	#If they fulfill these requirements, they are eligible for the other decision, with better rewards.
 				has_title = title:d_goblin_town
@@ -3494,7 +3496,7 @@ decision_desecrate_imladris_generic = { #Destroy Rivendell, generic version of t
 				target = flag:decision_high_pass_west
 			}
 		}
-	}	
+	}
 	is_valid = {
 		is_independent_ruler = yes
 		prestige_level >= 3
@@ -3506,28 +3508,28 @@ decision_desecrate_imladris_generic = { #Destroy Rivendell, generic version of t
 		is_at_war = no
 	}
 	effect = {
-		title:c_imladris = { 
+		title:c_imladris = {
 			title_province = {
 				remove_building = wonder_house_of_elrond
 				add_special_building = wonder_imladris_ruined_01
 			}
 		}
-		
+
 		custom_tooltip = {
 			text = decision_desecrate_aradhrynd.every_eldar_ruler_loses_piety
 			faith:faith_eldar = {
 				every_faith_ruler = {
 					send_interface_toast = {
-						title = decision_desecrate_aradhrynd		
+						title = decision_desecrate_aradhrynd
 						left_icon = root
 						add_piety = { value = massive_piety_loss }
 					}
 				}
 			}
 		}
-		
+
 		add_piety = massive_piety_gain
-		
+
 		add_to_global_variable_list = {
 			name = unavailable_unique_decisions
 			target = flag:decision_high_pass_west
@@ -3545,7 +3547,7 @@ decision_desecrate_mithlond = { #Destroy Mithlond
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/decision_mithlond_03.dds"
 	}
-	
+
 	ai_check_interval_by_tier = {
 		barony = 0
 		county = 0
@@ -3560,10 +3562,10 @@ decision_desecrate_mithlond = { #Destroy Mithlond
 	selection_tooltip = decision_desecrate_mithlond_tooltip
 	desc = decision_desecrate_mithlond_desc
 	confirm_text = decision_desecrate_mithlond_confirm
-	
+
 	decision_group_type = realms_in_exile_major
 	sort_order = 1
-	
+
 	is_shown = {
 		is_landed = yes
 		exists = capital_province
@@ -3578,19 +3580,19 @@ decision_desecrate_mithlond = { #Destroy Mithlond
  			}
  		}
 		faith_is_evil = yes
-		
+
 		is_human = no
 		is_elf = no
 		is_dwarf = no
 		is_hobbit = no
-		
+
 		NOT = {
 			is_target_in_global_variable_list = {
 				name = unavailable_unique_decisions
 				target = flag:desecrate_mithlond
 			}
 		}
-	}	
+	}
 	is_valid = {
 		is_independent_ruler = yes
 		prestige_level >= 3
@@ -3603,25 +3605,25 @@ decision_desecrate_mithlond = { #Destroy Mithlond
 		is_at_war = no
 	}
 	effect = {
-		title:c_mithannunlond = { 
+		title:c_mithannunlond = {
 			title_province = {
 				remove_building = wonder_mithlond_north_01
 				add_special_building = wonder_mithlond_north_ruined_01
 			}
 		}
-		title:c_mithrhulond = { 
+		title:c_mithrhulond = {
 			title_province = {
 				remove_building = wonder_mithlond_south_01
 				add_special_building = wonder_mithlond_south_ruined_01
 			}
 		}
-		
+
 		custom_tooltip = {
 			text = decision_desecrate_aradhrynd.every_eldar_ruler_loses_piety
 			faith:faith_eldar = {
 				every_faith_ruler = {
 					send_interface_toast = {
-						title = decision_desecrate_aradhrynd		
+						title = decision_desecrate_aradhrynd
 						left_icon = root
 						add_piety = { value = massive_piety_loss }
 					}
@@ -3629,9 +3631,9 @@ decision_desecrate_mithlond = { #Destroy Mithlond
 			}
 		}
 		add_elven_hope_global_effect = { VALUE = massive_elven_hope_loss HOPE_EFFECT = effect_elven_hope_important_site_lost }
-		
+
 		add_piety = massive_piety_gain
-		
+
 		add_to_global_variable_list = {
 			name = unavailable_unique_decisions
 			target = flag:desecrate_mithlond
@@ -3648,7 +3650,7 @@ decision_dissolve_unified_durins_folk = {
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/decision_mithlond_03.dds"
 	}
-	
+
 	ai_check_interval_by_tier = {
 		barony = 0
 		county = 0
@@ -3663,10 +3665,10 @@ decision_dissolve_unified_durins_folk = {
 	selection_tooltip = decision_dissolve_unified_durins_folk_tooltip
 	desc = decision_dissolve_unified_durins_folk_desc
 	confirm_text = decision_dissolve_unified_durins_folk_confirm
-	
+
 	decision_group_type = realms_in_exile_major
 	sort_order = 1
-	
+
 	is_shown = {
 		is_orc = yes
 		custom_tooltip = {
@@ -3753,11 +3755,11 @@ decision_desecrate_dwarven_capital = {
 		gui = "decision_view_widget_option_list_generic"
 		controller = decision_option_list_controller
 		decision_to_second_step_button = "decision_desecrate_dwarven_capital.second_step"
-		
+
 		item = { # Moria
 			value = desecrate_moria
 			localization = decision_desecrate_dwarven_capital.tt.moria
-			is_shown = { 
+			is_shown = {
 				title:c_durins_hall = {
 					holder = root
 					title_province = {
@@ -3772,7 +3774,7 @@ decision_desecrate_dwarven_capital = {
 		item = { # Belegost
 			value = desecrate_belegost
 			localization = decision_desecrate_dwarven_capital.tt.belegost
-			is_shown = { 
+			is_shown = {
 				title:c_azelanduzur = {
 					holder = root
 					title_province = {
@@ -3787,7 +3789,7 @@ decision_desecrate_dwarven_capital = {
 		item = { # Nogrod
 			value = desecrate_nogrod
 			localization = decision_desecrate_dwarven_capital.tt.nogrod
-			is_shown = { 
+			is_shown = {
 				title:c_zillinakhur = {
 					holder = root
 					title_province = {
@@ -3802,7 +3804,7 @@ decision_desecrate_dwarven_capital = {
 		item = { # Mablâd-dûm
 			value = desecrate_mabladdum
 			localization = decision_desecrate_dwarven_capital.tt.mabladdum
-			is_shown = { 
+			is_shown = {
 				title:c_ursulbazari = {
 					holder = root
 					title_province = {
@@ -3828,7 +3830,7 @@ decision_desecrate_dwarven_capital = {
 				}
 			}
 			scope:desecrate_belegost = {
-				province:4841 = { 
+				province:4841 = {
 					ruin_great_building = yes
 					destroy_legendary_special_building_effect = yes
 					add_special_building_slot = wonder_belegost_orcish
@@ -3836,7 +3838,7 @@ decision_desecrate_dwarven_capital = {
 				}
 			}
 			scope:desecrate_nogrod = {
-				province:4869 = { 
+				province:4869 = {
 					ruin_great_building = yes
 					destroy_legendary_special_building_effect = yes
 					add_special_building_slot = wonder_nogrod_orcish
@@ -3844,7 +3846,7 @@ decision_desecrate_dwarven_capital = {
 				}
 			}
 			scope:desecrate_mabladdum = {
-				province:7884 = { 
+				province:7884 = {
 					ruin_great_building = yes
 					destroy_legendary_special_building_effect = yes
 					add_special_building_slot = wonder_mabladdum_orcish

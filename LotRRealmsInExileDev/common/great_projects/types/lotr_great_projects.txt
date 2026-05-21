@@ -4919,6 +4919,10 @@ mend_the_realm = {
 		highest_held_title_tier >= tier_duchy
 		is_elf = yes
 		is_landed = yes
+		trigger_if = {
+			limit = { is_independent_ruler = no }
+			liege = { is_elf = yes }
+		}
 		NOR = {
 			is_planning_great_project = mend_the_realm
 			custom_tooltip = {
