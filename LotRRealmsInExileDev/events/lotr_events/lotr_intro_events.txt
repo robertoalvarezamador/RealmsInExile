@@ -1442,6 +1442,10 @@ lotr_intro_events.2017 = { # Introduction to the Bósi of the Iron Garrison (LOT
 	
 	option = { 
 		name = lotr_intro_events.2017.a
+		domicile ?= {
+			change_provisions = miniscule_provisions_gain
+            move_domicile = title:c_west_hall.title_province
+        }
 	}
 }
 
@@ -6144,6 +6148,46 @@ lotr_intro_events.7707 = { # Introduction to Isenmund of West Marches ~ War of t
 				add = 0
 			}
 		}
+	}
+}
+
+lotr_intro_events.7708 = { # Introduction to Ferumbras III of the Shire ~ War of the Ring Start Date
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.7708.t
+	desc = lotr_intro_events.7708.desc
+	theme = realm
+	override_background = { reference = throne_room_hobbit }
+	immediate = {
+		character:lineoftook19 = { save_scope_as = fortinbras_II }
+		character:lineoftook25 = { save_scope_as = paladin_II }
+		character:lineofwhitfoot1 = { save_scope_as = will }
+		diarch ?= {
+			save_scope_as = lalia
+		}
+		show_as_tooltip = { # Juke note: Actual regency handling is done in character history so it applies on gamestart
+			try_start_diarchy = regency
+		}
+	}
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+	right_portrait = {
+		character = scope:lalia
+		animation = personality_bold
+	}
+	lower_left_portrait = {
+		character = scope:fortinbras_II
+	}
+	lower_center_portrait = {
+		character = scope:paladin_II
+	}
+	lower_right_portrait = {
+		character = scope:will
+	}
+	option = {
+		name = lotr_intro_events.7708.a
 	}
 }
 
