@@ -1209,7 +1209,7 @@ lotr_WAC_transfer_titles_effect = {
 	}
 	resolve_title_and_vassal_change = scope:change
 
-	error_log = "WAC | Title transferred to New Holder"
+	# error_log = "WAC | Title transferred to New Holder"
 }
 
 lotr_WAC_build_settlement_building_effect = {
@@ -1247,7 +1247,6 @@ lotr_WAC_build_settlement_building_effect = {
 		}
 	}
 
-
 	if = {
 		limit = { var:title_tier_to_colonise = flag:county }
 		var:title_to_colonise = {
@@ -1283,7 +1282,7 @@ lotr_WAC_build_settlement_building_effect = {
 	
 	scope:temporary_title_holder = {
 		trigger_event = wastelands.9999
-		trigger_event = { id = wastelands.9998 days = 1 }
+		trigger_event = { id = wastelands.9998 days = 5 }
 	}
 }
 
