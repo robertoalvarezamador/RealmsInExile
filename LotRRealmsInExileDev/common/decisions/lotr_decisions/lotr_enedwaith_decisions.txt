@@ -440,6 +440,7 @@ decision_convince_dunmen_chieftain = {
 			current_description = dunmen_chieftain_iarnburn_desc
 			localization = dunmen_chieftain_iarnburn_loc
 			icon =gfx/interface/icons/message_feed/barter.dds
+			is_shown = { NOT = { has_character_flag = eira_iarnburn_support } }
 		}
 		item = { # Angrast (Rlain)
 			value = dunmen_chieftain_angrast
@@ -478,41 +479,19 @@ decision_convince_dunmen_chieftain = {
 				on_arrival_destinations = all_but_last
 			}
 		}
+		else_if = {
+			limit = { scope:dunmen_chieftain_iarnburn = yes }
+			start_travel_plan = {
+				destination = title:c_iarnburn.title_province
+				return_trip = yes
+				players_use_planner = no
+				on_arrival_event = bloody_swan.0012
+				on_arrival_destinations = all_but_last
+			}
+		}
 		else = {
 			add_prestige = minor_prestige_gain # Placeholder
 		}
-		# else = {
-			# character:lineoffeanor2 = {
-				# set_variable = maglor_aggresive
-
-				# trigger_event = {
-					# id = maglor_event_chain.0025
-					# days = { 25 30 }
-				# }
-				# trigger_event = {
-					# id = maglor_event_chain.0021
-					# months = 1
-				# }
-			# }
-		# }
-
-		# set_variable = cannot_cancel_travel
-		# custom_tooltip = {	
-			# text = decision_convince_easterling_lord_effect.t1
-			# if = {
-				# limit = { is_ai = no }
-				# start_travel_plan = {
-					# destination = var:selected_character.capital_province
-					# travel_with_domicile = no
-					# return_trip = yes
-					# players_use_planner = no
-					# on_arrival_event = bountig_event_chain.0050
-					# on_arrival_destinations = all_but_last
-				# }
-			# } else = {
-				# trigger_event = bountig_event_chain.0050
-			# }
-		# }
 	}
 }
 

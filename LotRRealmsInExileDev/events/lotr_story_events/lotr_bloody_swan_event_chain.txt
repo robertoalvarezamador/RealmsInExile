@@ -331,6 +331,80 @@ bloody_swan.0011 = { # Convince the Chieftess of Runnach
 	}
 }
 
+bloody_swan.0012 = { # Convince the Chieftess of Runnach
+	content_source = realms_dlc
+	type = character_event
+	title = bloody_swan.0012.t
+	desc = bloody_swan.0012.desc
+	theme = diplomacy
+	window = visit_settlement_window
+	override_background = { reference = throne_room_tribal }
+	right_portrait = {
+		character = root
+		animation = throne_room_conversation_1
+	}
+	left_portrait = {
+		character = scope:iarnburnholder
+		animation = personality_rational
+	}
+	immediate = {
+		title:c_iarnburn.holder = { save_scope_as = iarnburnholder }
+	}
+	option = { # Convince 
+		name = bloody_swan.0012.a
+		duel = {
+			skill = diplomacy
+			target = scope:iarnburnholder
+			30 = {
+				desc = bloody_swan.0012.a.success
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 0.5
+				}
+				send_interface_toast = {
+					title = bloody_swan.0012.t
+					type = event_toast_effect_good
+					left_icon = root
+					right_icon = scope:iarnburnholder
+					custom_tooltip = bloody_swan.0012.a.success
+				}
+				add_character_flag = eira_runnach_support
+			}
+			10 = {
+				desc = bloody_swan.0012.a.failure
+				scope:iarnburnholder = {
+					add_opinion = {
+						modifier = insulted_opinion
+						target = root
+						opinion = -30
+					}
+				}
+				send_interface_toast = {
+					title = bloody_swan.0012.t
+					type = event_toast_effect_bad
+					left_icon = root
+					right_icon = scope:iarnburnholder
+					custom_tooltip = bloody_swan.0012.a.failure
+				}
+			}
+		}
+	}
+	option = { # Bribe 
+		name = bloody_swan.0012.b
+		pay_short_term_gold = {	
+			target = scope:iarnburnholder
+			gold = major_gold_value
+		}
+		add_character_flag = eira_iarnburn_support
+	}
+	option = { # Force 
+		name = bloody_swan.0012.c
+		trigger = { has_strong_hook = scope:iarnburnholder }
+		use_hook = scope:iarnburnholder
+		add_character_flag = eira_iarnburn_support
+	}
+}
+
 bloody_swan.0020 = { # Buy armor from the Dwarves
 	content_source = realms_dlc
 	type = character_event

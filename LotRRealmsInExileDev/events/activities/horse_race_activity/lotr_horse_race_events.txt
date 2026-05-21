@@ -2913,21 +2913,43 @@ lotr_horse_race.0065 = {
 	}
 		
 	immediate = { #Create the scope
-		create_character = {
-			age = { 10 14 }
-			culture = root.location.culture
-			location = root.location
-			faith = root.location.faith
-			dynasty = none
-			gender_female_chance = 100
-			diplomacy = 7
-			stewardship = 9
-			#trait = pensive
-			trait = beauty_good_1
-			trait = blood_of_numenor_1
-			save_scope_as = lostgirl
-			after_creation = {
-				add_character_flag = lostgirl_horse_race
+		if = { 
+			limit = { is_elf = yes } 
+			create_character = {
+				age = { 10 14 }
+				culture = culture:rhovanorim
+				location = root.location
+				faith = faith:faith_northmen
+				dynasty = none
+				gender_female_chance = 100
+				diplomacy = 7
+				stewardship = 9
+				#trait = pensive
+				trait = beauty_good_1
+				trait = blood_of_numenor_1
+				save_scope_as = lostgirl
+				after_creation = {
+					add_character_flag = lostgirl_horse_race
+				}
+			}
+		}	
+		else = {
+			create_character = {
+				age = { 10 14 }
+				culture = root.location.culture
+				location = root.location
+				faith = root.location.faith
+				dynasty = none
+				gender_female_chance = 100
+				diplomacy = 7
+				stewardship = 9
+				#trait = pensive
+				trait = beauty_good_1
+				trait = blood_of_numenor_1
+				save_scope_as = lostgirl
+				after_creation = {
+					add_character_flag = lostgirl_horse_race
+				}
 			}
 		}
 		
