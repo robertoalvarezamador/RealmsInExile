@@ -9894,6 +9894,20 @@ relaxing_room = {
 		environment = "environment_bp2_study_indian"
 		ambience = "event:/DLC/FP2/SFX/Events/relaxing_room"
 	}
+	background = { # LotR Dwarf
+		trigger = { 
+			trigger_if = {
+				limit = { exists = scope:bg_override_char }
+				scope:bg_override_char = {
+					location.culture ?= { is_dwarf_culture = yes } 
+				}
+			}
+			trigger_else = { location.culture ?= { is_dwarf_culture = yes } }
+		}
+		reference = "gfx/interface/illustrations/event_scenes/kitchen_dwarven.dds"
+		environment = "environment_event_bp1_kitchen_western" 
+		ambience = "event:/SFX/Events/Backgrounds/corner_of_tavern"
+	}
 	background = { #Nomads
 		trigger = {
 			trigger_if = {
