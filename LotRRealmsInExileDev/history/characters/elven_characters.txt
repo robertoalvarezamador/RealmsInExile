@@ -2790,6 +2790,7 @@ lineoffinwe4 = {
 
 	2289.1.1 = {
 		employer = lineoffinwe8
+		trait = disinherited # She didn't sail west, but she can't be Maglor or Galadriel's heir either
 	}
 }
 
@@ -8205,8 +8206,8 @@ lineofmithrimion2 = {
 	}
 
 	4026.2.30 = {
-		employer = lineoffinwe8
 		trait = sailed_west
+		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
 			value = current_year
@@ -9148,6 +9149,14 @@ lineofolwe5 = { # Eärwen, daughter of Olwe and wife of Finarfin
 		add_trait_xp = {
 			trait = lifestyle_mariner
 			value = 80
+		}
+	}
+
+	597.3.8 = { # Sailed back west after the War of Wrath (theoretically, at least. Just to keep her from being Galadriel's heir)
+		trait = sailed_west
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
 		}
 		create_character_memory = {
 			type = sailed_west_memory
@@ -11580,8 +11589,8 @@ lineofcethlond = { # Led three ships of the Falathrim south from the Sack of Bri
 		birth = yes
 	}
 
-	2291.4.3 = {
-		trait = sailed_west # Fled west after Sauron's strength grew on the coasts
+	2291.4.3 = { # Fled west after Sauron's strength grew on the coasts
+		trait = sailed_west
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -11624,8 +11633,8 @@ lineofmallien = {
 	}
 
 	7061.1.30 = {
-		employer = lineofolwe1
 		trait = sailed_west
+		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
 			value = current_year
@@ -14732,7 +14741,7 @@ lineofindossa5 = { # The Dark-Haired, named for his pitch-black hair. Has often 
 		birth = yes
 	}
 
-	7114.8.21 = { #Finally gave in to what he desired, travelling to Lindon, and then west
+	7114.8.21 = { # Finally gave in to what he desired, travelling to Lindon, and then west
 		trait = sailed_west
 		employer = lineofolwe1
 		set_variable = {
