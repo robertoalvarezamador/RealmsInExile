@@ -2,12 +2,13 @@
 	primary_title != title:e_gondor_steward
 	capital_county.culture = {
 		has_cultural_pillar = heritage_dunedain
-		OR = {
-			this = culture:gondorian
-			this = culture:belfalathrim
-			this = culture:caledhrim
-			this = culture:orodbedhrim
-			this = culture:harondorim
+		NOR = {
+			this = culture:arnorian
+			this = culture:new_arnorian
+			this = culture:numenorean
+			this = culture:dunedain
+			this = culture:dunedain_ranger
+			this = culture:uialedain
 		}
 	}
 	NOT = { capital_province = { geographical_region = middleearth_harad_near_umbar } }
