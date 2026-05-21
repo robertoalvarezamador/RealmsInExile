@@ -1235,6 +1235,13 @@ decision_buy_armour_from_the_dwarves = {
 					faith_is_good = yes
 				}
 			}
+			AND = {
+				exists = title:d_enad_agmal.holder
+				title:d_enad_agmal.holder = {
+					is_dwarf = yes
+					faith_is_good = yes
+				}
+			}
 		}
 	}
 
@@ -1245,6 +1252,7 @@ decision_buy_armour_from_the_dwarves = {
 			OR = {
 				exists = title:k_erebor.holder
 				exists = title:d_azanulinbar_dum.holder
+				exists = title:d_enad_agmal.holder
 			}
 		}
 	}
