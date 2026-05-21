@@ -5468,7 +5468,7 @@ lotr_intro_events.7518 = { # Introduction to Azulzir's Travels Laamp
 			modifier = azulzir_prepared_travel
 			years = 5
 		}					
-		add_gold = 750 # inhereted Fortune from father
+		add_gold = 1250 # inhereted Fortune from father
 	}
 
 
@@ -5525,6 +5525,50 @@ lotr_intro_events.7518 = { # Introduction to Azulzir's Travels Laamp
 		}		
 		ai_chance = { base = 0 } #player only so we don't random adunai somewhere
 	}
+
+	option = { # Nahhhh lets stay home and run for my father's office
+		name = lotr_intro_events.7518.d
+		custom_tooltip = lotr_intro_events.7518.d.tt	
+		create_title_and_vassal_change = { # Define type of title change as a granting of the title
+			type = usurped
+			save_scope_as = title_change
+			add_claim_on_loss = no
+		}
+		title:d_mispir= {
+			change_title_holder = {
+				holder = root
+				change = scope:title_change
+			}
+		}
+		title:c_mispir= {
+			change_title_holder = {
+				holder = root
+				change = scope:title_change
+			}
+		}
+		title:b_tharazarul= {
+			change_title_holder = {
+				holder = root
+				change = scope:title_change
+			}
+		}
+		hidden_effect = {
+			remove_character_modifier = azulzir_prepared_travel
+			add_character_modifier = {	#Makes Contact Possible
+				modifier = azulzir_prepared_rule
+				years = 10
+			} # Create troops since you don't inherit the city troops
+			create_maa_regiment = { type = knights_of_kharadune check_can_recruit = no size = 6 }
+			create_maa_regiment = { type = ephalzagar_an_adunai check_can_recruit = no size = 10 }	
+			create_maa_regiment = { type = trebuchet check_can_recruit = no size = 8 }
+			create_maa_regiment = { type = zagar_an_adunai check_can_recruit = no size = 10 }
+		}
+		add_prestige = 1000 # winning the election gives you great prestige
+		add_piety = 250 # for being content with your station
+		resolve_title_and_vassal_change = scope:title_change	
+		character:mispirtraveler = { create_story = story_mispir }	
+		ai_chance = { base = 0 } #player only so we don't accidentally usurp someone
+	}	
 }
 
 lotr_intro_events.7519 = { #Introduction to Lômizîr of the Eight Princedom, T.A. 1349
