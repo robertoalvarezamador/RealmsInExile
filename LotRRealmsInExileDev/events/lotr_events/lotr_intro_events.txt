@@ -1624,6 +1624,86 @@ lotr_intro_events.2022 = { # Introduction to Dwalin son of Fundin of Golden Hall
 	}
 }
 
+lotr_intro_events.2023 = { # Introduction to Fror II of Uri's Folk ~ Rise of Angmar
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.2023.t
+	desc = lotr_intro_events.2023.desc
+	theme = dwarven
+	override_background = {
+		reference = kitchen_dwarven
+	}
+	
+	left_portrait = {
+		character = scope:fror_II
+		animation = schadenfreude
+	}
+
+	right_portrait = {
+		character = scope:floi
+		animation = steward
+	}
+
+	lower_left_portrait = scope:fulan
+
+	lower_center_portrait = scope:skorgrim_dourhand
+
+	lower_right_portrait = scope:dwalin_V
+
+	immediate = {
+		play_music_cue = lotr_cue_dwarves
+		character:lineofuri65c = { save_scope_as = fulan }
+		character:lineofuri65d = { save_scope_as = floi }
+		character:lineofuri67 = { save_scope_as = fror_II }
+		character:lineofdourhand17 = { save_scope_as = skorgrim_dourhand }
+		character:lineofdwalinV = { save_scope_as = dwalin_V }
+		character:lineofuriV = { save_scope_as = uri_V }
+	}
+
+	option = {
+		name = lotr_intro_events.2023.a
+	}
+}
+
+lotr_intro_events.2024 = { # Introduction to Dwalin V of Dwalin's Folk ~ Rise of Angmar
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.2024.t
+	desc = lotr_intro_events.2024.desc
+	theme = dwarven
+	override_background = {
+		reference = throne_room_dwarf
+	}
+	
+	left_portrait = {
+		character = scope:dwalin_V
+		animation = personality_honorable
+	}
+
+	right_portrait = {
+		character = scope:skorgrim_dourhand
+		animation = disapproval
+	}
+
+	lower_center_portrait = scope:fror_II
+
+	immediate = {
+		play_music_cue = lotr_cue_dwarves
+		
+		character:lineofdwalinI = { save_scope_as = dwalin_I }
+		character:lineofdwalinII = { save_scope_as = dwalin_II }
+		character:lineofdwalinIII = { save_scope_as = dwalin_III }
+		character:lineofdwalinIV = { save_scope_as = dwalin_IV }
+		character:lineofdwalinV = { save_scope_as = dwalin_V }
+		character:lineofdourhand17 = { save_scope_as = skorgrim_dourhand }
+		character:lineofuri67 = { save_scope_as = fror_II }
+	}
+
+	option = {
+		name = lotr_intro_events.2024.a
+	}
+}
+
 ########################
 ###					 ###
 ### Orc Intro Events ###
@@ -6188,6 +6268,32 @@ lotr_intro_events.7708 = { # Introduction to Ferumbras III of the Shire ~ War of
 	}
 	option = {
 		name = lotr_intro_events.7708.a
+	}
+}
+
+lotr_intro_events.7709 = { # Introduction to Barliman Butterbur of Bree ~ War of the Ring Start Date
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.7709.t
+	desc = lotr_intro_events.7709.desc
+	theme = realm
+	override_background = { reference = daen_tavern }
+	immediate = {
+		character:breehobbit1 = { save_scope_as = bob }
+		character:breehobbit2 = { save_scope_as = nob }
+	}
+	left_portrait = {
+		character = root
+		animation = serving_tray
+	}
+	lower_left_portrait = {
+		character = scope:bob
+	}
+	lower_right_portrait = {
+		character = scope:nob
+	}
+	option = {
+		name = lotr_intro_events.7709.a
 	}
 }
 
