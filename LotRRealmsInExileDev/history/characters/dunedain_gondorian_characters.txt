@@ -8426,7 +8426,7 @@ lineofroquendil34 = {
     }
 }
 
-lineofroquendil35 = {
+lineofroquendil35 = { # Lord of Calenardhon when Eärnur II dies
     name = Armacil
 	dna = armacil_roquendilioni_ii_dna
 
@@ -8589,8 +8589,6 @@ lineofroquendil37 = {
     learning = 6
     prowess = 10
 
-    trait = twin
-
 	6035.6.20 = {
 		birth = yes
 		effect = {
@@ -8639,7 +8637,7 @@ lineofroquendil38 = {
 
     trait = twin
 
-	6035.6.20 = {
+	6037.8.15 = {
 		birth = yes
         effect = {
 			learn_language = language_quenya
@@ -8652,7 +8650,7 @@ lineofroquendil38 = {
 }
 
 lineofroquendil39 = {
-    name = R_anandil
+    name = Tuor
 
     dynasty_house = house_roquendilin
     religion = faith_edain
@@ -8669,30 +8667,69 @@ lineofroquendil39 = {
     trait = brave
     trait = diligent
 
-	trait = physique_good_1
+	trait = physique_good_2
 
-    diplomacy = 5
-    martial = 7
-    stewardship = 1
+    diplomacy = 8
+    martial = 10
+    stewardship = 5
     intrigue = 4
-    learning = 2
-    prowess = 3
+    learning = 7
+    prowess = 10
 
-    trait = education_martial_2
+    trait = education_martial_4
 
-    6080.12.27 = {
+    trait = twin
+
+    6073.1.27 = {
         birth = yes
-    }
-
-    6083.1.1 = {
-        name = Tuor
     }
 
     6120.7.9 = {
         add_spouse = lineofroquendil40
     }
 
-    6247.1.21 = {
+    6240.1.21 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofroquendil39sister = {
+    name = Eleniel
+    female = yes
+
+    dynasty_house = house_roquendilin
+    religion = faith_edain
+    culture = caledhrim
+
+	father = lineofroquendil37
+    mother = lineofvakuankka62sister
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_4
+
+    trait = just
+    trait = temperate
+    trait = gregarious
+
+	trait = beauty_good_3
+
+    trait = twin
+
+    diplomacy = 8
+    martial = 4
+    stewardship = 10
+    intrigue = 4
+    learning = 8
+    prowess = 8
+
+    trait = education_stewardship_4
+
+    6073.1.27 = {
+        birth = yes
+    }
+
+    6239.11.2 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -16586,7 +16623,7 @@ linesteward5 = {
 	}
 
     6069.1.1 = {
-        add_spouse = lineofroquendil38
+        add_spouse = lineofbarahir50sister
     }
 
 	6149.1.1 = {
@@ -16602,15 +16639,15 @@ linesteward6 = {
 	culture = gondorian
 
 	father = linesteward5
-    mother = lineofroquendil38
+    mother = lineofbarahir50sister
 
 	trait = blood_of_numenor_2
 	6070.1.1 = {
 		birth = yes
 	}
 
-    6100.6.1 = {
-        add_spouse = lossarnach5sister
+    6105.6.1 = {
+        add_spouse = lineofroquendil39sister
     }
 
 	6181.1.1 = {
@@ -16626,7 +16663,7 @@ linesteward7 = {
 	culture = gondorian
 
 	father = linesteward6
-    mother = lossarnach5sister
+    mother = lineofroquendil39sister
 
 
 
@@ -211565,6 +211602,44 @@ lineofbarahir50 = {
         death = { death_reason = death_natural_causes }
     }
 }
+
+lineofbarahir50sister = {
+    name = Thorondis
+    female = yes
+
+    dynasty = dynasty_barahirion
+    religion = faith_edain
+    culture = gondorian
+
+    father = lineofbarahir48
+    mother = lineofbarahir49
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_4
+
+    trait = humble
+    trait = diligent
+    trait = gregarious
+
+    diplomacy = 10
+    martial = 7
+    stewardship = 6
+    intrigue = 2
+    learning = 4
+    prowess = 7
+
+    trait = education_diplomacy_4
+
+    6034.1.16 = {
+        birth = yes
+    }
+
+    6185.4.5 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
 
 lineofbarahir51 = {
     name = Esteliel
