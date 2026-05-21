@@ -554,7 +554,7 @@ smaug_event_chain.0102 = {
 	}
 }
 
-# The Aftermath - base game like event leting player choose if they want to play landless or not
+# The Aftermath - base game like event letting player choose if they want to play landless or not
 smaug_event_chain.0103 = {
 	type = character_event
 	window = fullscreen_event
@@ -5135,9 +5135,12 @@ smaug_event_chain.0311 = {
 
 		ai_colonisation_effect = { WASTELANDS = title:b_throne_of_erebor ROOT_SCOPE = root }
 
-		current_travel_plan = {
-			every_entourage_character = {
-				add_trait = adventurer_follower
+		add_trait = adventurer
+		hidden_effect = {
+			current_travel_plan = {
+				every_entourage_character = {
+					add_trait = adventurer_follower
+				}
 			}
 		}
 
