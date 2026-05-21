@@ -13731,7 +13731,7 @@ scripted_effect 1040_finished_churched_effect = {
 scripted_trigger 1040_done_with_church_trigger = {
 	exists = scope:laamp_decision_has_healed
 	trigger_if = {
-		location != { has_holding_type = elven_holding }
+		NOT = { location = { has_holding_type = elven_holding } }
 		exists = scope:laamp_decision_has_churched
 	}
 	exists = scope:laamp_decision_has_gardened
@@ -13779,7 +13779,7 @@ ep3_laamp_decision_event.1040 = {
 							scope:church_grounds_loc_tracker ?= 0
 							scope:church_grounds_loc_tracker ?= 2
 						}
-						location != { has_holding_type = elven_holding }
+						NOT = { location = { has_holding_type = elven_holding } }
 					}
 					desc = ep3_laamp_decision_event.1040.desc_returned_01
 				}
@@ -13799,7 +13799,7 @@ ep3_laamp_decision_event.1040 = {
 					trigger = { 
 						var:return_from_location ?= flag:main_square
 						scope:church_grounds_loc_tracker ?= 1
-						location != { has_holding_type = elven_holding }
+						NOT = { location = { has_holding_type = elven_holding } }
 					}
 					desc = ep3_laamp_decision_event.1040.desc_returned_02
 				}
@@ -13816,7 +13816,7 @@ ep3_laamp_decision_event.1040 = {
 			triggered_desc = {
 				trigger = { 
 					var:return_from_location ?= flag:healer
-					location != { has_holding_type = elven_holding }
+					NOT = { location = { has_holding_type = elven_holding } }
 				}
 				desc = ep3_laamp_decision_event.1040.desc_returned_from_healer
 			}
@@ -13841,7 +13841,7 @@ ep3_laamp_decision_event.1040 = {
 			triggered_desc = {
 				trigger = {
 					var:return_from_location ?= flag:physician
-					location != { has_holding_type = elven_holding }
+					NOT = { location = { has_holding_type = elven_holding } }
 				}
 				desc = ep3_laamp_decision_event.1040.desc_returned_from_physician
 			}
@@ -13856,7 +13856,7 @@ ep3_laamp_decision_event.1040 = {
 			triggered_desc = {
 				trigger = { 
 					NOT = { exists = scope:been_to_church_grounds }
-					location != { has_holding_type = elven_holding }
+					NOT = { location = { has_holding_type = elven_holding } }
 				}
 				desc = ep3_laamp_decision_event.1040.desc
 			}
@@ -13959,7 +13959,7 @@ ep3_laamp_decision_event.1040 = {
 						trigger = {
 							exists = scope:visiting_partner
 							scope:church_grounds_loc_tracker ?= 1
-							location != { has_holding_type = elven_holding }
+							NOT = { location = { has_holding_type = elven_holding } }
 						}
 						desc = ep3_laamp_decision_event.1040.desc_outro_return_partner_02
 					}
@@ -14388,7 +14388,7 @@ ep3_laamp_decision_event.1040 = {
 			}
 		}
 		trigger = {
-			location != { has_holding_type = elven_holding } #LotR - Elves don't have churches
+			NOT = { location = { has_holding_type = elven_holding } } #LotR - Elves don't have churches
 			#You were recently caught stealing from the church
 			trigger_if = {
 				limit = { has_variable = 1040_caught_stealing }
@@ -14404,7 +14404,7 @@ ep3_laamp_decision_event.1040 = {
 				}
 			}
 		}
-		show_as_unavailable = { location != { has_holding_type = elven_holding } }
+		show_as_unavailable = { NOT = { location = { has_holding_type = elven_holding } } }
 		reason = visit_church
 		custom_tooltip = ep3_laamp_decision_event.1040.b.tt
 		#*Withered* - This needs to be done manually because the scope isn't saved before the next event is triggered if it's run in After = { ... }
