@@ -786,27 +786,70 @@ fire_intro_events_1349 = {
 
 	## DWARVES ##
 	character:lineofdourhand17 = { #Skorgrím Dourhand
-		trigger_event = {
-			id = lotr_intro_events.2011
-			days = 1
+		if = {
+			limit = {
+				is_alive = yes
+			}
+			trigger_event = {
+				id = lotr_intro_events.2011
+				days = 1
+			}
+			character:lineofdourhand17 = { set_relation_grudge = character:lineofdwalinV }
+			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = story_content }
 		}
-		lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = story_content }
 	}
 
 	character:lineofdurin64 = { #Glóni of Durin's Folk
-		trigger_event = {
-			id = lotr_intro_events.2014
-			days = 1
+		if = {
+			limit = {
+				is_alive = yes
+			}
+			trigger_event = {
+				id = lotr_intro_events.2014 
+				days = 1
+			}
+			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
 		}
-		lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
 	}
 
 	character:lineofdurin641 = { #Lóni 'the Turncoat'
-		trigger_event = {
-			id = lotr_intro_events.2015
-			days = 1
+		if = {
+			limit = {
+				is_alive = yes
+			}
+			trigger_event = {
+				id = lotr_intro_events.2015
+				days = 1
+			}
+			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
 		}
-		lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
+	}
+
+	character:lineofuri67 = { #Fror II of Uri's Folk
+		if = {
+			limit = {
+				is_alive = yes
+			}
+			trigger_event = {
+				id = lotr_intro_events.2023
+				days = 1
+			}
+			character:lineofuri65d = { set_relation_grudge = character:lineofdourhand17 }
+			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = story_content }
+		}
+	}
+
+	character:lineofdwalinV = { #Dwalin V of Dwalin's Folk
+		if = {
+			limit = {
+				is_alive = yes
+			}
+			trigger_event = {
+				id = lotr_intro_events.2024
+				days = 1
+			}
+			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = story_content }
+		}
 	}
 }
 
@@ -2062,6 +2105,19 @@ fire_intro_events_3000 = {
 			limit = { is_alive = yes }
 			trigger_event = {
 				id = lotr_intro_events.7708
+				days = 1
+			}
+			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
+		}
+	}
+
+	# Bree introduction event
+
+	character:lineofbutterbur7 = { # Barliman Butterbur of Bree
+		if = {
+			limit = { is_alive = yes }
+			trigger_event = {
+				id = lotr_intro_events.7709
 				days = 1
 			}
 			lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = intro_event }
