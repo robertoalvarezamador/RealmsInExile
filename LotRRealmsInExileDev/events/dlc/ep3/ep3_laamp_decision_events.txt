@@ -2263,14 +2263,14 @@ ep3_laamp_decision_event.1000 = {
 					name = list_of_options
 					target = flag:has_healing_quarters_option
 				}
-				NOT = { exists = scope:laamp_decision_finished_has_healing_quarters_option }
+				NOT = { exists = scope:laamp_decision_finished_church_option }
 			}
 		}
 		show_as_unavailable = {
 			#Hide the options when we're _all_ done
 			trigger_if = {
 				limit = { 
-					exists = scope:laamp_decision_finished_has_healing_quarters_option
+					exists = scope:laamp_decision_finished_church_option
 					1000_time_to_go_home_trigger = no
 				}
 				always = yes
