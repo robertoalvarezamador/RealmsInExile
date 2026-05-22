@@ -395,9 +395,75 @@ decision_skorgrim_dourhand_war_firebeards = { # Firebeard Ring by War
 }
 
 
-##################################
-### Return the Rings to Sauron ###
-##################################
+#####################################################################
+### WK decisions for getting the Rings and handing them to Sauron ###
+#####################################################################
+
+decision_destroy_nogrod = { # Firebeard Ring by War
+	title = decision_destroy_nogrod
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_mordor_02.dds"
+	}
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 12
+		duchy = 12
+		kingdom = 0
+		empire = 0
+		hegemony = 0
+	}
+
+	selection_tooltip = decision_destroy_nogrod_tooltip
+	desc = decision_destroy_nogrod_desc
+	confirm_text = decision_destroy_nogrod_confirm
+
+	decision_group_type = realms_in_exile_major
+
+	is_shown = {
+		is_landed = yes
+		has_character_flag = wk_anger
+		NOT = {
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:decision_wk_destroy_nogrod
+			}
+		}
+	}
+
+	is_valid = {
+		is_landed = yes
+		has_character_flag = wk_anger
+		exists = title:k_nogrod
+		title:k_nogrod.holder = {
+			any_character_artifact = {
+				limit = { has_variable = ring_of_dwarves }
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_available_adult = yes
+		is_at_war = no
+	}
+
+	effect = {
+		custom_tooltip = decision_skorgrim_dourhand_feast_firebeards_effect_tt
+		start_war = { 
+			casus_belli = wk_destroy_nogrod 
+			target = title:k_nogrod.holder
+			target_title = title:k_nogrod
+		}
+	}
+	
+	ai_potential = {
+		always = yes
+	}
+	ai_will_do = {
+		base = 0
+	}
+}
 
 decision_wk_return_rings_sauron = {
 	title = decision_wk_return_rings_sauron

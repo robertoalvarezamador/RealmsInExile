@@ -1050,14 +1050,17 @@ skorgrim_dourhand.1000 = { # Fate of the Rings
 		name =  skorgrim_dourhand.1000.b
 
 		custom_tooltip = skorgrim_dourhand_keep_rings
-		#scope:witch_king = {
-		#	trigger_event = {
-		#		id = skorgrim_dourhand.100X # WK informed for betrayal
-        #	 	days = 3
-		#	}	
-		#}
 
-		# Bonuses for Rebuilding Nogrod
+		get_title = title:k_nogrod # You are the truly King
+
+		scope:witch_king = {
+			trigger_event = {
+				id = skorgrim_dourhand.1005 # WK informed for betrayal
+        	 	days = 3
+			}	
+		}
+
+		# TODO Bonuses for Rebuilding Nogrod
 
 		ai_chance = {
 			base = 0 # Needs mofidier for non-canon settings
@@ -1473,3 +1476,73 @@ skorgrim_dourhand.1004 = { # A Throne of Shadows
 		}
 	}
 }
+
+skorgrim_dourhand.1005 = { # A deal Broken
+	content_source = realms_dlc
+	type = character_event
+	title = skorgrim_dourhand.1005.t
+	desc = skorgrim_dourhand.1005.desc
+	theme = intrigue_intimidation_focus
+
+	override_background = {
+		reference = throne_room_evil
+	}
+
+	right_portrait = {
+		character = scope:witch_king
+		animation = anger
+	}
+
+	left_portrait = {
+		character = scope:skorgrim_dourhand
+		animation = personality_greedy
+	}
+
+	immediate = {
+		play_music_cue = lotr_cue_nazgul
+		character:lineofdourhand17 = { save_scope_as = skorgrim_dourhand }
+		character:nazgul1 = { save_scope_as = witch_king }
+		random_artifact = {
+			limit = { has_variable = ring_of_firebeards }
+			save_scope_as = ring_of_firebeards
+		}
+		random_artifact = {
+			limit = { has_variable = ring_of_broadbeams }
+			save_scope_as = ring_of_broadbeams
+		}
+	}
+
+	artifact = {
+		target = scope:ring_of_firebeards
+		position = lower_right_portrait
+		trigger = { exists = scope:ring_of_firebeards }
+	}
+	artifact = {
+		target = scope:ring_of_broadbeams
+		position = lower_center_portrait
+		trigger = { exists = scope:ring_of_broadbeams }
+	}
+
+	option = { # This is insignificant - Get claims on rings
+		name =  skorgrim_dourhand.1005.a
+		scope:witch_king = {
+			add_personal_artifact_claim = scope:ring_of_firebeards
+			add_personal_artifact_claim = scope:ring_of_broadbeams
+		}
+		ai_chance = {
+			base = 0
+		}
+	}
+	option = { # He will learn Pain
+		name =  skorgrim_dourhand.1005.b
+		custom_tooltip = wk_devastates_nogrod
+		scope:witch_king = {
+			add_character_flag = wk_anger # unlock decision to devastate nogrod
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+#skorgrim_dourhand.1006 = { # Punish the Traitor
