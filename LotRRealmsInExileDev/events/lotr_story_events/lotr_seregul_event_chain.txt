@@ -2279,7 +2279,6 @@ seregul.0250 = { # Pél is stabilized
 		add_legitimacy = 1000
 		root.dynasty = { add_dynasty_prestige = 250 }
 	}
-	after = { hidden_effect = { title:k_pel = { remove_title_law = vassal_conclave_dynastic_elective_succession_law } } }
 }
 
 seregul.0251 = { # Five years to stabilize Pél!
@@ -4898,7 +4897,6 @@ seregul.0417 = { # A new Prince of Pél, probably a placeholder event until we c
 				save_scope_as ?= potential_prince_4
 			}
 		}
-		title:k_pel = { add_title_law = vassal_conclave_dynastic_elective_succession_law }
 	}
 
 	option = {
@@ -4923,6 +4921,17 @@ seregul.0417 = { # A new Prince of Pél, probably a placeholder event until we c
 			}
 		}
 		resolve_title_and_vassal_change = scope:change
+		create_title_and_vassal_change = {
+			type = swear_fealty
+			save_scope_as = change2
+		}
+		title:d_concordant_circle.holder = {
+			change_liege = {
+				liege = scope:potential_prince_1
+				change = scope:change2
+			}
+		}
+		resolve_title_and_vassal_change = scope:change2
 		scope:potential_prince_1 = { add_trait = balan_lai_member }
 		ai_chance = {
 			base = 0 # LotR: This should be tied to WotR mode.
@@ -4962,6 +4971,17 @@ seregul.0417 = { # A new Prince of Pél, probably a placeholder event until we c
 			}
 		}
 		resolve_title_and_vassal_change = scope:change
+		create_title_and_vassal_change = {
+			type = swear_fealty
+			save_scope_as = change2
+		}
+		title:d_concordant_circle.holder = {
+			change_liege = {
+				liege = scope:potential_prince_2
+				change = scope:change2
+			}
+		}
+		resolve_title_and_vassal_change = scope:change2
 		scope:potential_prince_2 = { add_trait = balan_lai_member }
 		ai_chance = {
 			base = 0 # LotR: This should be tied to WotR mode.
@@ -5001,6 +5021,17 @@ seregul.0417 = { # A new Prince of Pél, probably a placeholder event until we c
 			}
 		}
 		resolve_title_and_vassal_change = scope:change
+		create_title_and_vassal_change = {
+			type = swear_fealty
+			save_scope_as = change2
+		}
+		title:d_concordant_circle.holder = {
+			change_liege = {
+				liege = scope:potential_prince_3
+				change = scope:change2
+			}
+		}
+		resolve_title_and_vassal_change = scope:change2
 		scope:potential_prince_3 = { add_trait = balan_lai_member }
 		ai_chance = {
 			base = 0 # LotR: This should be tied to WotR mode.
@@ -5040,6 +5071,17 @@ seregul.0417 = { # A new Prince of Pél, probably a placeholder event until we c
 			}
 		}
 		resolve_title_and_vassal_change = scope:change
+		create_title_and_vassal_change = {
+			type = swear_fealty
+			save_scope_as = change2
+		}
+		title:d_concordant_circle.holder = {
+			change_liege = {
+				liege = scope:potential_prince_4
+				change = scope:change2
+			}
+		}
+		resolve_title_and_vassal_change = scope:change2
 		scope:potential_prince_4 = { add_trait = balan_lai_member }
 		ai_chance = {
 			base = 0 # LotR: This should be tied to WotR mode.
@@ -5058,7 +5100,7 @@ seregul.0417 = { # A new Prince of Pél, probably a placeholder event until we c
 		}
 	}
 	option = { # Fall back, just look for a courtier
-		trigger = { NOT = { exists = scope:potential_prince_1 } }
+		fallback = yes
 		name = seregul.0417.e
 		create_title_and_vassal_change = {
 			type = granted
@@ -5078,6 +5120,17 @@ seregul.0417 = { # A new Prince of Pél, probably a placeholder event until we c
 			}
 		}
 		resolve_title_and_vassal_change = scope:change
+		create_title_and_vassal_change = {
+			type = swear_fealty
+			save_scope_as = change2
+		}
+		title:d_concordant_circle.holder = {
+			change_liege = {
+				liege = scope:fallback_prince
+				change = scope:change2
+			}
+		}
+		resolve_title_and_vassal_change = scope:change2
 		scope:fallback_prince = { add_trait = balan_lai_member }
 	}
 	after = {
