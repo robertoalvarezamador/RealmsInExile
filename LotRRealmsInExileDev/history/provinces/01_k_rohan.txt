@@ -1002,19 +1002,13 @@
 	6543.7.15 = {	
 		culture = rohirrim
 		religion = faith_rohirric
-		holding = castle_holding
+		holding = tribal_holding
 		buildings = {
 			tribe_02
 			palisades_02
 		}	
 	}
-	6980.1.1  = {
-		culture = leofring
-		religion = faith_rohirric
-		holding = tribal_holding
-	}
 	7082.4.12 = {
-		culture = rohirrim
 		holding = castle_holding
 	}
 }			
@@ -1069,8 +1063,8 @@
 		}
 	}
 	7000.8.14 = {
-		culture = leofring
-		religion = faith_withered_court
+		culture = rohirrim
+		religion = faith_rohirric
 		holding = tribal_holding
 		buildings = {
 			tribe_02			
@@ -1078,20 +1072,21 @@
 			horse_pastures_02
 		}
 	}
-	7082.4.12 = {
+	7044.6.1 = { # Destroyed in a raid
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+	7057.5.29 = { # Resettled in a large push by Rohan to take back their lost lands
 		culture = rohirrim
 		religion = faith_rohirric
 		holding = castle_holding
 	}
 }			
-103 = {		# Elthengels (b_elthengels)
-	culture = rohirrim
-	faith = faith_rohirric	
+103 = {		# Elthengels (b_elthengels)	
 	holding = none		
 }			
 104 = {		# Ninstazg (b_ninstazg)
-	culture = rohirrim
-	faith = faith_rohirric	
 	holding = none		
 }
 
@@ -1114,25 +1109,21 @@
 		religion = faith_rohirric
 		holding = castle_holding	
 	}
-	6821.6.1 = { 
+	7044.6.1 = { # Destroyed in a raid
 		culture = wastelands
 		religion = faith_wastelands_pagan
 		holding = wastelands_holding
 	}
-	7000.8.14 = {
-		culture = leofring
-		religion = faith_withered_court
+	7057.5.29 = { # Resettled in a large push by Rohan to take back their lost lands
+		culture = rohirrim
+		religion = faith_rohirric
 		holding = castle_holding
-	}		
+	}
 }			
-109 = {		# Ambal (b_ambal)
-	culture = rohirrim
-	faith = faith_rohirric				
+109 = {		# Ambal (b_ambal)		
 	holding = none		
 }
-106 = {		# Randgar (b_randgar)	
-	culture = rohirrim
-	faith = faith_rohirric			
+106 = {		# Randgar (b_randgar)			
 	holding = none		
 }			
 
@@ -1295,29 +1286,17 @@
 		culture = rohirrim
 		religion = faith_rohirric
 		holding = castle_holding
-	}
-	6822.12.4 = {
-		culture = leofring
-		religion = faith_rohirric
-		holding = castle_holding
 		buildings = {
 			castle_01
 			curtain_walls_01
 			horse_pastures_02
 		}
 	}
-	7082.4.12 = {
-		culture = rohirrim
-	}
 }			
-94 = {		# Limlaith (b_limlaith)	
-	culture = leofring		
-	religion = faith_rohirric		
+94 = {		# Limlaith (b_limlaith)			
 	holding = none		
 }			
-95 = {		# Ongushar (b_ongushar)	
-	culture = leofring		
-	religion = faith_rohirric		
+95 = {		# Ongushar (b_ongushar)		
 	holding = none		
 }		
 
@@ -1349,8 +1328,8 @@
 		holding = wastelands_holding
 	}
 	6543.7.15 = {
-		culture = leofring
-		religion = faith_fey_court
+		culture = rohirrim
+		religion = faith_rohirric
 		holding = castle_holding
 	}
 	6822.12.4 = {
@@ -1363,20 +1342,27 @@
 			horse_pastures_02
 		}
 	}
-	7082.4.12 = {
+	7044.6.1 = { # Destroyed in a raid
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+	7057.5.29 = { # Resettled in a large push by Rohan to take back their lost lands
 		culture = rohirrim
 		religion = faith_rohirric
 		holding = castle_holding
 	}
-}			
+}
+
 98 = { 		# Stangard (b_stangard)	
 	culture = gondorian
 	religion = faith_edain
 	holding = none
 }	
 
-## Brownlands 
-4338 = { 		#Brownlands (b_south_undeep)
+## South Undeep (c_southundeep)
+
+4338 = { 		#South Undeep (b_southundeep)
 	culture = wastelands
 	religion = faith_wastelands_pagan
 	holding = wastelands_holding
@@ -1394,8 +1380,8 @@
 		holding = wastelands_holding
 	}
 	6543.7.15 = {
-		culture = leofring
-		religion = faith_fey_court
+		culture = rohirrim
+		religion = faith_rohirric
 		holding = castle_holding
 	}
 	6822.12.4 = {
@@ -1408,7 +1394,12 @@
 			horse_pastures_02
 		}
 	}
-	7082.4.12 = {
+	7044.6.1 = { # Destroyed in a raid
+		culture = wastelands
+		religion = faith_wastelands_pagan
+		holding = wastelands_holding
+	}
+	7057.5.29 = { # Resettled in a large push by Rohan to take back their lost lands
 		culture = rohirrim
 		religion = faith_rohirric
 		holding = castle_holding
@@ -1427,7 +1418,7 @@
 	religion = faith_wastelands_pagan
 	holding = wastelands_holding
 	buildings = {
-		bear_den
+		bandits
 	}
 	5332.1.1 = { # Anduin fortifed by Romendacil
 		culture = gondorian
@@ -1441,7 +1432,7 @@
 		religion = faith_wastelands_pagan
 		holding = wastelands_holding
 		buildings = {
-			dense_growth
+			wolf_den
 		}
 		effect = {
 			remove_building = wonder_amon_hen

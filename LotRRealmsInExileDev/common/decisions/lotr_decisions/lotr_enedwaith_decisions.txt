@@ -373,6 +373,7 @@ decision_investigate_brants_murder = {
 	}
 }
 
+### Convice the Dunmen to unite ###
 decision_convince_dunmen_chieftain = {
 	title = decision_convince_dunmen_chieftain
 	selection_tooltip = decision_convince_dunmen_chieftain_tooltip
@@ -432,12 +433,14 @@ decision_convince_dunmen_chieftain = {
 			current_description = dunmen_chieftain_runnach_desc
 			localization = dunmen_chieftain_runnach_loc
 			icon =gfx/interface/icons/message_feed/mercenary.dds
+			is_shown = { NOT = { has_character_flag = eira_runnach_support } }
 		}
 		item = { # Iarnburn
 			value = dunmen_chieftain_iarnburn
 			current_description = dunmen_chieftain_iarnburn_desc
 			localization = dunmen_chieftain_iarnburn_loc
 			icon =gfx/interface/icons/message_feed/barter.dds
+			is_shown = { NOT = { has_character_flag = eira_iarnburn_support } }
 		}
 		item = { # Angrast (Rlain)
 			value = dunmen_chieftain_angrast
@@ -466,40 +469,106 @@ decision_convince_dunmen_chieftain = {
 				on_arrival_destinations = all_but_last
 			}
 		}
+		else_if = {
+			limit = { scope:dunmen_chieftain_runnach = yes }
+			start_travel_plan = {
+				destination = title:c_den_runnach.title_province
+				return_trip = yes
+				players_use_planner = no
+				on_arrival_event = bloody_swan.0011
+				on_arrival_destinations = all_but_last
+			}
+		}
+		else_if = {
+			limit = { scope:dunmen_chieftain_iarnburn = yes }
+			start_travel_plan = {
+				destination = title:c_iarnburn.title_province
+				return_trip = yes
+				players_use_planner = no
+				on_arrival_event = bloody_swan.0012
+				on_arrival_destinations = all_but_last
+			}
+		}
 		else = {
 			add_prestige = minor_prestige_gain # Placeholder
 		}
-		# else = {
-			# character:lineoffeanor2 = {
-				# set_variable = maglor_aggresive
+	}
+}
 
-				# trigger_event = {
-					# id = maglor_event_chain.0025
-					# days = { 25 30 }
-				# }
-				# trigger_event = {
-					# id = maglor_event_chain.0021
-					# months = 1
-				# }
-			# }
-		# }
+### Negotiate with the Dwarves of Moria ###
+decision_eira_dwarven_armor = {
+	title = decision_eira_dwarven_armor
+	picture = {
+		reference ="gfx/interface/illustrations/decisions/decision_durins_door.dds"
+	}
+	selection_tooltip = decision_eira_dwarven_armor_tooltip
+	desc = decision_eira_dwarven_armor_desc
+	confirm_text = decision_eira_dwarven_armor_confirm
 
-		# set_variable = cannot_cancel_travel
-		# custom_tooltip = {	
-			# text = decision_convince_easterling_lord_effect.t1
-			# if = {
-				# limit = { is_ai = no }
-				# start_travel_plan = {
-					# destination = var:selected_character.capital_province
-					# travel_with_domicile = no
-					# return_trip = yes
-					# players_use_planner = no
-					# on_arrival_event = bountig_event_chain.0050
-					# on_arrival_destinations = all_but_last
-				# }
-			# } else = {
-				# trigger_event = bountig_event_chain.0050
-			# }
-		# }
+	decision_group_type = realms_in_exile_major
+	
+	ai_check_interval = 6
+	ai_potential = {
+		always = yes
+	}
+	ai_will_do = {
+		base = 0
+	}
+
+	is_shown = {
+		has_character_flag = eira_first_steps_taken
+		exists = title:k_khazad_dum.holder
+		NOT = {
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:decision_eira_dwarven_armor
+			}
+		}
+	}
+	
+	is_valid = {
+		title:k_khazad_dum.holder = { is_dwarf = yes }
+		OR = {
+			title:k_khazad_dum.holder ?= {						
+				opinion = {
+					target = root
+					value >= very_high_positive_opinion
+				}
+			}
+			has_strong_hook = title:k_khazad_dum.holder
+		}
+		is_at_war = no
+	}
+	
+	# minimum_cost = {
+		# gold = 300
+    # }
+	
+    is_valid_showing_failures_only = { 
+        is_imprisoned = no
+        is_available_adult = yes
+    }
+	
+	cost = {
+		prestige = 500
+	}
+	
+	effect = {
+		custom_tooltip = {
+			text = decision_eira_dwarven_armor_tt
+			start_travel_plan = {
+				destination = province:4361
+				return_trip = yes
+				players_use_planner = no
+				on_arrival_event = bloody_swan.0020
+				on_arrival_destinations = all_but_last
+			}
+		}
+		hidden_effect = {
+			add_to_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:decision_eira_dwarven_armor
+			}
+		}
 	}
 }

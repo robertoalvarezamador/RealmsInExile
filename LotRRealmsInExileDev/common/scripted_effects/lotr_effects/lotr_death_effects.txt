@@ -132,6 +132,7 @@
 				exists = this
 				is_alive = no
 				OR = {
+					# Kings of Khazad-dum
 					this = character:lineofdurinI # Durin I
 					this = character:lineofdurin2
 					this = character:lineofdurin3
@@ -188,9 +189,80 @@
 					this = character:lineofdurin72
 					this = character:lineofdurinVI # Durin VI
 					this = character:lineofdurin73
+					# Queens of Khazad-dum
+					this = character:lineofdurinIwife
+					this = character:lineofdurin2wife
+					this = character:lineofuri5b
+					this = character:lineofdurin4wife
+					this = character:lineofdurin5wife
+					this = character:lineofdurin6wife
+					this = character:lineofdurin7wife
+					this = character:lineofdurin8wife
+					this = character:lineofdurinIIwife
+					this = character:lineofdurin10wife
+					this = character:lineofdurin11wife
+					this = character:lineofdurin12wife
+					this = character:lineofdurin13wife
+					this = character:lineofdurin14wife
+					this = character:lineofdurin15wife
+					this = character:lineofdurin16wife
+					this = character:lineofdurin15bwife
+					this = character:lineofdurin17wife
+					this = character:lineofdurinIIIwife
+					this = character:lineofdurin19
+					this = character:lineofdurin21
+					this = character:lineofdurin23
+					this = character:lineofdurin25
+					this = character:lineofdurin27
+					this = character:lineofdurin29
+					this = character:lineofdurin31
+					this = character:lineofdurin37
+					this = character:lineofdurin39
+					this = character:lineofdurin41
+					this = character:lineofdurin43
+					this = character:lineofdurin44wife
+					this = character:lineofdurin45
+					this = character:lineofdurin47
+					this = character:lineofdurin49
+					this = character:lineofdurin51
+					this = character:lineofdurin53
+					this = character:lineofdurin55
+					this = character:lineofdurin57
+					this = character:lineofdurin55b
+					this = character:lineofdurin57b
+					this = character:lineofdurin59
+					this = character:lineofdurinVwife
+					this = character:lineofdurin61
+					this = character:lineofdurin63
+					this = character:lineofdurin65
+					this = character:lineofdurin67
+					this = character:lineofdurin69
+					this = character:lineofdurin71
+					this = character:lineofdurin72wife
+					this = character:lineofdurinVIwife
+					this = character:lineofdurin73wife
 				}
 			}
 			make_trait_inactive = equipped_longbeard_crown
+		}
+
+		else_if = {
+			limit = {
+				exists = this
+				is_alive = no
+				OR = {
+					# Kings of Erebor
+					this = character:lineofdurin74 # Thrain I
+					this = character:lineofdurin75 # Thorin I
+					this = character:lineofdurin81 # Thror
+					this = character:lineofdurin83 # Thorin II
+					# Queens of Erebor
+					this = character:lineofdurin74wife
+					this = character:lineofdurin75wife
+					this = character:lineoftherrel67sister
+				}
+			}
+			make_trait_inactive = equipped_erebor_crown
 		}
 	}
 }

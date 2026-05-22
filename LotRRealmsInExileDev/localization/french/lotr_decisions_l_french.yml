@@ -875,13 +875,13 @@
  decision_reunited_kingdom_desc: "Jadis, les [dunedain|E] de la [middleearth|E] étaient unis sous un seul Haut-Roi, [elendil|E]. [isildur|E] hérita de ce titre après la mort de son père, mais les différences entre les deux royaumes aboutirent à sa cessation de facto après sa mort, avec Meneldil au [gondor|E] et Valandil en [arnor|E]. Les royaumes de l'[GetTitleByKey('e_arnor').GetNameNoTier] et du [GetTitleByKey('e_gondor').GetNameNoTier] tracèrent dès lors des voies distinctes, et des destins séparés. Pourtant c'est un fait, bien que deux royaumes, nord et sud, autrefois ils ne faisaient qu'un. Si les couronnes des deux royaumes pouvaient être réunies, peut-être que les deux [realms_in_exile|E] pourraient être réunifiés en un tout unique, comme ils étaient toujours destinés à l'être."
  decision_reunited_kingdom_tooltip: "Non plus divisés, de deux, un."
  decision_reunited_kingdom_confirm: "Non plus divisés, de deux, un."
- control_percentage_of_gondor_desc: "Contrôler au moins #V 90%#! des [counties|El] du [GetTitleByKey('e_gondor').GetName]"
- control_percentage_of_castamiri_gondor_desc: "Contrôler au moins #V 90%#! des [counties|El] du [GetTitleByKey('e_castamir').GetName]"
- control_percentage_of_arnor_desc: "Contrôler au moins #V 90%#! des [counties|El] de l'[GetTitleByKey('e_arnor').GetName]"
+ control_percentage_of_gondor_desc: "Vous devez contrôler au moins #V 90%#! des [counties|El] du [GetTitleByKey('e_gondor').GetName]"
+ control_percentage_of_castamiri_gondor_desc: "Vous devez contrôler au moins #V 90%#! des [counties|El] du [GetTitleByKey('e_castamir').GetName]"
+ control_percentage_of_arnor_desc: "Vous devez contrôler au moins #V 90%#! des [counties|El] de l'[GetTitleByKey('e_arnor').GetName]"
  cant_give_title_rk: "Seul l'[heir|El] des [GetTitleByKey('h_reunited_kingdom').GetNameNoTier] peut se voir accorder la suzeraineté sur le [GetTitleByKey('e_gondor').GetNameNoTier] ou sur l'[GetTitleByKey('e_arnor').GetNameNoTier]"
 
  decision_solidify_reunited_kingdom: "Consolider le Royaume Réuni"
- decision_solidify_reunited_kingdom_desc: "Malgré notre proclamation de [GetTitleByKey('h_reunitedkingdom').GetNameNoTier], notre manque de contrôle sur l'intégralité des royaumes d'[arnor|E] et du [gondor|E] a conduit certains à regarder avec méfiance notre prétention à être les seigneurs d'un véritable Royaume Réuni et de tous les [dunedain|E]. Si nous pouvions mettre fin à ces doutes en assurant notre contrôle sur l'ensemble des deux royaumes constitutifs, nous pourrions enfin étouffer tout régionalisme restant et le consolider de façon permanente en tant qu'entité."
+ decision_solidify_reunited_kingdom_desc: "Malgré notre proclamation de [GetTitleByKey('h_reunited_kingdom').GetNameNoTier], notre manque de contrôle sur l'intégralité des royaumes d'[arnor|E] et du [gondor|E] a conduit certains à regarder avec méfiance notre prétention à être les seigneurs d'un véritable Royaume Réuni et de tous les [dunedain|E]. Si nous pouvions mettre fin à ces doutes en assurant notre contrôle sur l'ensemble des deux royaumes constitutifs, nous pourrions enfin étouffer tout régionalisme restant et le consolider de façon permanente en tant qu'entité."
  decision_solidify_reunited_kingdom_tooltip: "Jamais plus nous ne serons séparés !"
  decision_solidify_reunited_kingdom_confirm: "Jamais plus nous ne serons séparés !"
 
@@ -1377,6 +1377,12 @@
  decision_restore_saralain_confirm: "Ralliez-vous à moi, membres du clan !"
  restore_saralain_custom_warning: "#W D'autres chefs de clan suffisamment puissants pourraient contester notre revendication et tenter de s'emparer eux-mêmes du royaume !#!"
  
+ decision_consult_the_crones: "Consulter les vieilles sorcières"
+ decision_consult_the_crones_desc: "Dans les collines inexplorées de [GetTitleByKey('b_dunthuaidh').GetNameNoTier] vivent les vieilles sorcières de la montagne, un groupe de devineresses que l'on dit capables de scruter l'avenir. Leurs avis ont souvent guidé les décisions des chefs de notre peuple. Si je les traite avec respect, leurs sages conseils pourraient s'avérer être une fois de plus une bénédiction pour nous, car beaucoup sur nos terres pensent que les montagnes murmurent des vérités aux sorcières... et il arrive parfois qu'elles aient vu juste."
+ decision_consult_the_crones_tooltip: "Voyager à la rencontre des vieilles sorcières de la montagne"
+ decision_consult_the_crones_confirm: "Envoyer un message aux devineresses."
+ decision_consult_the_crones_tt: "Vous voyagerez jusqu'à [GetTitleByKey('b_dunthuaidh').GetNameNoTier] pour y trouver les vieilles sorcières de la montagne"
+
  decision_start_migration: "Appeler à la migration"
  decision_start_migration_tooltip: "Appeler à la migration"
  decision_start_migration_desc: "Placeholder - DEV POOL [GetGlobalVariable('saralain_dev_pool').GetValue]"
@@ -1403,6 +1409,13 @@
  decision_investigate_brants_murder_confirm: "Je découvrirai la vérité."
  decision_investigate_brants_murder_tt: "Vous partez en quête de réponses"
  
+ decision_eira_dwarven_armor: "Acheter des armures naines"
+ decision_eira_dwarven_armor_desc: "De vieilles légendes racontent que des [dwarves|El] vivent profondément sous les [mistymountains|E], au nord-ouest d'ici. On dit qu'ils sont des fabricants d'armes et d'armures sans pareils, et ils sont connus pour leur amour de l'or. Si nous voulons tenir tête aux armées de fer du [gondor|E], nous aurons nous aussi besoin d'armures lourdes — et quelle meilleure protection que celle forgée par un artisan nain ?"
+ decision_eira_dwarven_armor_tooltip: "Équipez vos hommes de nouvelles armures"
+ decision_eira_dwarven_armor_confirm: "Je vais me mettre en quête des nains."
+ decision_eira_dwarven_armor_tt: "Vous voyagerez jusqu'à [khazaddum|E] pour négocier avec les [dwarves|El]. Si vous réussissez, vous débloquerez les [GetMaA('dunmen_heavy_infantry_unlock').GetName] en tant que [men_at_arms|E]"
+ unlock_dunmen_heavy_infantry: "Peut recruter des [GetMaA('dunmen_heavy_infantry_unlock').GetName] en tant que [men_at_arms|E]"
+
  decision_convince_dunmen_chieftain: "Convaincre le Chef Dunlandais"
  decision_convince_dunmen_chieftain_desc: "Il me faut convaincre ce chef de rejoindre notre cause."
  decision_convince_dunmen_chieftain_tooltip: "Voyager jusqu'à un chef et lui parler."
@@ -1835,6 +1848,29 @@
  decision_tandiland_desc: "Les maîtres d'esclaves ont été entièrement chassés des arrière-pays et des forêts profondes des Tandi, et repoussés vers les côtes d'où ils vinrent initialement. Éparpillés et querelleurs, leur pouvoir s'est affaibli tandis que nous sommes devenus forts et libres, unis comme un seul peuple contre la menace venue de l'Ouest. Il est temps pour moi de proclamer Antakwêlâi, le Zaja des Côtes, et d'unir mes parents pour de bon, quoi qu'il advienne."
  decision_tandiland_confirm: "Je dépose mes lances pour des charrues, et ne fais plus la guerre."
  
+ decision_fate_of_khorsaj: "Le destin de Khorsaj"
+ decision_fate_of_khorsaj_desc: "Khorsaj est à moi, mais elle ne pourra tenir seule. Je dois chercher des alliés au-delà des bandes de corsaires peu fiables qui m'ont suivi jusqu'ici. Mais vers qui me tourner ? [bellakar|E] est puissant, mais puis-je leur faire confiance ? Ou devrais-je m'adresser à leurs ennemis, les seigneurs d'[anbalkumagan|E] ? Ou même au puissant [ray|E] ?"
+ decision_fate_of_khorsaj_tooltip: "Décider du destin de Khorsaj"
+ decision_fate_of_khorsaj_confirm: "Mon choix est fait."
+ decision_fate_of_khorsaj_confirm_selection: "Examiner nos options"
+ decision_fate_of_khorsaj_bellakar_loc: "Bellakar"
+ decision_fate_of_khorsaj_bellakar_desc: "Bellakar"
+ decision_fate_of_khorsaj_bellakar_tooltip: "Bellakar domine le nord de la [bayoftulwang|E] et entretient des contacts étroits avec le [gondor|E] au nord. S'allier avec les bellakarani serait sage, mais que feront-ils une fois que je leur aurai véritablement ouvert mes portes ?"
+ decision_fate_of_khorsaj_bellakar_tt: "Vous voyagerez jusqu'à [GetTitleByKey('c_korlea').GetNameNoTier] pour négocier"
+ decision_fate_of_khorsaj_anballukhor_loc: "An-Balkûmagân"
+ decision_fate_of_khorsaj_anballukhor_desc: "An-Balkûmagân"
+ decision_fate_of_khorsaj_anballukhor_tooltip: "Le royaume d'[anbalkumagan|E] a gagné en puissance au cours des dernières décennies et semble sur le point d'envahir Tûlwang sous peu. Devrais-je faire de ces conquérants des alliés et les aider à assujettir les terres qui nous entourent ? Puis-je vraiment faire confiance aux [adunai|El] ?"
+ decision_fate_of_khorsaj_anballukhor_tt: "Vous voyagerez jusqu'à [GetTitleByKey('c_lairan').GetNameNoTier] pour négocier"
+ decision_fate_of_khorsaj_ray_loc: "Rây"
+ decision_fate_of_khorsaj_ray_desc: "Rây"
+ decision_fate_of_khorsaj_ray_tooltip: "À l'est, à l'extrémité de la [bayoftulwang|E], se trouve le royaume de [ray|E], une plaque tournante majeure du commerce. Ses dirigeants sont riches, mais seront-ils capables de protéger Khorsaj le moment venu ?"
+ decision_fate_of_khorsaj_ray_tt: "Vous voyagerez jusqu'à [GetTitleByKey('c_bozisha_dar').GetNameNoTier] pour négocier"
+ decision_fate_of_khorsaj_corsairs_loc: "Sunira"
+ decision_fate_of_khorsaj_corsairs_desc: "Sunira"
+ decision_fate_of_khorsaj_corsairs_tooltip: "À l'ouest se trouve l'île isolée de Sunira, un repaire de pirates et de corsaires. J'ai déjà des corsaires à mon service, et en faisant une démonstration de force suffisante, je pourrais bien réussir à rallier encore plus de ces robustes guerriers..."
+ decision_fate_of_khorsaj_corsairs_tt: "Vous voyagerez jusqu'à [GetTitleByKey('c_sunira').GetNameNoTier] pour négocier"
+ decision_fate_of_khorsaj_travel_tt: "Vous sélectionnerez un [ruler|El] vers lequel vous déplacer"
+
  #################################
  #####  Ray Story Decisions  #####
  #################################
@@ -3509,11 +3545,11 @@
  decision_send_for_thorins_artifacts_confirm: "Convoquer mes conseillers"
 
  decision_unify_durins_folk: "Unifier le peuple de Durin"
- decision_unify_durins_folk_desc: "Depuis que [durindeathless|E] a fondé [khazaddum|E], ses descendants ont revendiqué le manteau de seigneurie sur tous les [longbeards|E]. Cependant, il n'était pas pratique pour eux de régner directement sur les royaumes éloignés de leur peuple, et ainsi les ont laissés à leurs propres dispositifs au quotidien. Seulement quand il y avait un grand besoin se rassemblaient-ils et agissaient-ils sous le commandement direct du Roi.\n\nLes [longbeards|E] se sont installés dans de nombreuses régions au fil des âges, comme les Collines de Fer, les Montagnes Grises, et même aussi loin que les Salles de Thorin. Si ces régions lointaines pouvaient toutes être réunies sous une seule bannière, les Nains du Peuple de Durin n'égaleraient pas seulement leurs Ancêtres, mais les surpasseraient."
+ decision_unify_durins_folk_desc: "Depuis que [durindeathless|E] a fondé [khazaddum|E], ses descendants ont revendiqué le manteau de seigneurie sur tous les [longbeards|E]. Cependant, il n'était pas pratique pour eux de régner directement sur les royaumes éloignés de leur peuple, et ainsi les ont laissés à leurs propres dispositifs au quotidien. Seulement quand il y avait un grand besoin se rassemblaient-ils et agissaient-ils sous le commandement direct du Roi.\n\nLes [longbeards|E] se sont installés dans de nombreuses régions au fil des âges, comme les Collines de Fer, les Montagnes Grises, et même aussi loin que les Salles de Thorin. Si ces régions lointaines pouvaient toutes être réunies sous une seule bannière, les Nains du Peuple de Durin n'égaleraient pas seulement leurs aïeux, mais les surpasseraient."
  decision_unify_durins_folk_tooltip: "Notre Gloire est Sans Mort !"
  decision_unify_durins_folk_confirm: "Notre Gloire est Sans Mort !"
- control_percentage_of_misty_desc: "Contrôler au moins #V 90%#! des [counties|El] des [GetTitleByKey('e_misty_mountains').GetName]"
- control_percentage_of_iron_desc: "Contrôler au moins #V 90%#! des [counties|El] des [GetTitleByKey('e_iron_mountains').GetName]"
+ control_percentage_of_misty_desc: "Vous devez contrôler au moins #V 90%#! des [counties|El] des [GetTitleByKey('e_misty_mountains').GetName]"
+ control_percentage_of_iron_desc: "Vous devez contrôler au moins #V 90%#! des [counties|El] des [GetTitleByKey('e_iron_mountains').GetName]"
 
  decision_restore_thakalgund: "Restaurer Thakalgund"
  decision_restore_thakalgund_tooltip: "Reconstruire la forteresse naine dans les Montagnes Grises"
@@ -3560,6 +3596,13 @@
  
  cant_give_title: "Ces titres nains ne peuvent pas être donnés"
 
+ decision_reclaim_khazaddum: "Reconquérir Khazad-dûm"
+ decision_reclaim_khazaddum_desc: "Le monde est gris, les montagnes vieilles, mais les [longbeards|E] n'ont pas oublié la demeure de leurs ancêtres. Depuis notre exil après la mort de [GetScriptedCharacterByHistoryID('lineofdurinVI').GetFirstNameRegnal] face au [Concept('balrog', 'Fléau de Durin')|E], [GetTitleByKey('k_khazad_dum').GetNameNoTier] est plongée dans le silence, profanée par les forces du mal.\n\nLe moment est venu de marcher vers les profondeurs, de rallumer les forges froides comme la cendre et de rétablir définitivement notre emprise, afin que notre peuple puisse à nouveau arpenter les salles de la [dwarrowdelf|E] et contempler [GetTitleByKey('b_mirrormere').GetNameNoTier]."
+ decision_reclaim_khazaddum_confirm: "[Glossary('Baruk Khazâd','baruk_khazad_gloss')] ! [Glossary('Khazâd ai-mênu','khazad_ai_menu_gloss')] !"
+ decision_reclaim_khazaddum_tooltip: "Purger l'ombre de notre demeure ancestrale et restaurer le Royaume des Longues-barbes."
+ decision_reclaim_khazaddum.tt_3: "Installer un nouveau dirigeant sur le trône de [GetTitleByKey('k_khazad_dum').GetNameNoTier]."
+ control_percentage_of_khazaddum_desc: "Vous devez contrôler au moins #V 90%#! des [counties|El] du [GetTitleByKey('k_khazad_dum').GetName]"
+ 
  decision_uldona_spine_dwarf: "Reprendre l'Échine d'Uldona"
  decision_uldona_spine_dwarf_tooltip: "Rétablir le royaume sous les sommets de l'Échine d'Uldona"
  decision_uldona_spine_dwarf_desc: "Ces montagnes étaient autrefois le foyer des Poings-de-Fer. Les Dragons qui les ont chassés et les Gobelins qui les ont pillées ont été repoussés, et les Nains sont de retour !"
@@ -4264,7 +4307,7 @@
  decision_khy_dynastic_mausoleum_confirm: "Faites venir les architectes"
 
  decision_bulchyades_marches: "Établir les Marches Bulchyades"
- decision_bulchyades_marches_desc: "Les centres de pouvoir de Khy ont toujours été les vallées centrales et les cités côtières des Bulchyades. Entre les deux s'étend une terre vallonnée, longtemps disputée et souvent théâtre de conflits. Jadis, le Râshanashân a établi la région comme une domination indépendante, distincte de ses voisines, confiée à l'un de ses serviteurs de confiance."
+ decision_bulchyades_marches_desc: "Les centres de pouvoir de Khy ont toujours été les vallées centrales et les cités côtières des Bulchyades. Entre les deux s'étend une terre vallonnée, longtemps disputée et souvent théâtre de conflits. Jadis, le $emperor_administrative_khy$ a établi la région comme une domination indépendante, distincte de ses voisines, confiée à l'un de ses serviteurs de confiance."
  decision_bulchyades_marches_desc.vassal: "\n\nMaintenant que je me suis imposé comme la seule puissance de la région, ne pourrais-je pas moi aussi revendiquer ce titre de puissant Râshana ?"
  decision_bulchyades_marches_tooltip: "Vous établirez une nouvelle domination dans l'intérieur des Bulchyades"
  decision_bulchyades_marches_confirm: "De la discorde, la stabilité"

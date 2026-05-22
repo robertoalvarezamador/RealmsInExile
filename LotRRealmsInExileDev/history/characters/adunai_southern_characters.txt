@@ -6162,9 +6162,9 @@ lineofzimrakhor017 = {
 
     trait = blood_of_numenor_3
 
-    trait = gluttonous
+    trait = callous
     trait = lustful
-    trait = trusting
+    trait = arbitrary
 
     diplomacy = 8
     martial = 2
@@ -35865,9 +35865,9 @@ lineofazgarakhor17 = {
 
     trait = blood_of_numenor_4
 
-    trait = gluttonous
-    trait = lustful
-    trait = trusting
+    trait = sadistic
+    trait = chaste
+    trait = paranoid
 
     diplomacy = 8
     martial = 2
@@ -39645,8 +39645,8 @@ lineofarunnarducadet17 = {
 
     trait = blood_of_numenor_4
 
-    trait = gluttonous
-    trait = lustful
+    trait = impatient
+    trait = calm
     trait = trusting
 
     diplomacy = 8
@@ -83912,6 +83912,7 @@ mispirtraveler = {
 
     5358.2.3 = {
         birth = yes
+        add_character_flag = do_not_generate_starting_family
     }
 
     7118.11.8 = {
@@ -99608,7 +99609,7 @@ linearkinyarnbastard4 = { # Usurped the child-king
 		trait = fornicator
 	}
     4271.10.2 = { # 178 years natural age
-        death = { death_reason = death_perished_at_sea } # Tried to retake Ardinak
+        death = { death_reason = death_drowned } # Tried to retake Ardinak
     }
 }
 linearkinyarnbastard4wife = {
@@ -100503,7 +100504,7 @@ linearkinyarnbrother6a = {
         birth = yes
     }
     4271.10.2 = {
-        death = { death_reason = death_perished_at_sea } # Perished alongside King Murakhor's expedition to Ardinak
+        death = { death_reason = death_drowned } # Perished alongside King Murakhor's expedition to Ardinak
     }
 }
 linearkinyarnbrother7 = {
@@ -101530,6 +101531,8 @@ linearkinyarnbrothersecond20 = { # Last King of Tanturak
 	dynasty_house = house_tantubastarduncle
     culture = tanturaki
 	sexuality = heterosexual
+
+    dna = lotr_tanturak_king_1_dna
 	
 	father = linearkinyarnbrothersecond19
 	mother = linearkinyarnbrothersecond19wife
@@ -101540,6 +101543,16 @@ linearkinyarnbrothersecond20 = { # Last King of Tanturak
 	trait = ambitious
 	trait = lisping
 	trait = education_martial_1
+    trait = inbred
+    trait = beauty_bad_2
+
+    diplomacy = 0
+    martial = 7
+    stewardship = 4
+    intrigue = 6
+    learning = 3
+    prowess = 4
+    
 	
     5361.9.5 = {
         birth = yes
@@ -101564,12 +101577,57 @@ linearkinyarnbrothersecond20wife = {
     religion = path_of_zigur
 	female = yes
     culture = tanturaki
+    sexuality = homosexual
+
+    trait = lustful
+    trait = ambitious
+    trait = arrogant
+
+    trait = education_intrigue_4
 
 	trait = blood_of_numenor_1
 
     5360.1.1 = {
         birth = yes
     }
+
+    5377.9.5 = {
+        effect = {
+            set_relation_lover = character:lineofwariga26
+        }
+    }
+
+    5408.2.6 = {
+        death = { death_reason = death_execution killer = tanturakliberator1 } # Executed during the Siege of Sarul
+    }
+}
+linearkinyarnbrothersecond20wifelover = {
+	name = Azrune_e_th
+    religion = path_of_zigur
+	female = yes
+    culture = tanturaki
+    sexuality = homosexual
+
+    trait = patient
+    trait = content
+    trait = brave
+
+    trait = education_martial_2
+
+    trait = beauty_good_1
+    trait = physique_good_1
+    trait = strong
+
+    5361.1.1 = {
+        birth = yes
+    }
+    
+    5382.1.1 = {
+        set_relation_friend = character:linearkinyarnbrothersecond20
+        employer = linearkinyarnbrothersecond20
+        remove_relation_friend = character:linearkinyarnbrothersecond20 
+    }   
+
     5408.2.6 = {
         death = { death_reason = death_execution killer = tanturakliberator1 } # Executed during the Siege of Sarul
     }
@@ -103074,6 +103132,8 @@ lineofwariga23 = {
     religion = path_of_zigur
 	dynasty = dynasty_dulguwariga
     culture = tanturaki
+
+    dna = lotr_tanturak_king_2_dna
 	
 	father = lineofwariga22
 	mother = lineofwarigawife22
@@ -103084,7 +103144,14 @@ lineofwariga23 = {
 	trait = brave
 	trait = wrathful
 	trait = education_martial_3
-	
+	trait = deviant
+
+    diplomacy = 6
+    martial = 9
+    stewardship = 4
+    intrigue = 5
+    learning = 2
+    prowess = 6
 
     5314.3.25 = {
         birth = yes
@@ -103092,6 +103159,11 @@ lineofwariga23 = {
 	5334.1.1 = {
 		add_spouse = lineofwarigawife23
 	}
+    5369.9.5 = {
+        effect = {
+            set_relation_lover = character:lineofwariga26
+        }
+    }   
 	5382.1.23 = {
         effect = { set_relation_rival = character:linearkinyarnbrothersecond20 }
     }
@@ -103179,6 +103251,10 @@ lineofwariga26 = {
 	mother = lineofwarigawife23
 
 	trait = blood_of_numenor_1
+    trait = lustful
+    trait = arbitrary
+    trait = eccentric
+    trait = deviant
 
     5349.3.15 = {
         birth = yes
@@ -103467,18 +103543,129 @@ lineoftamwamotantu6 = {
     religion = path_of_zigur
 	dynasty = dynasty_tamwamotantu
     culture = tanturaki
-	
+
+    sexuality = heterosexual
+
+    trait = lustful
+    trait = sadistic
+    trait = impatient
+    trait = rakish
+    trait = adulterer
+    trait = disloyal
+    
+    trait = physique_bad_2
+
+    trait = education_stewardship_2
+
 	father = lineoftamwamotantu5
 	mother = lineoftamwamotantu5wife
 
     5356.11.14 = {
         birth = yes
     }
+    5376.3.5 = {
+        effect = {
+            set_relation_lover = character:lineoftamwamotantu6lover1
+        }
+    }
+    5378.7.23 = {
+        effect = {
+            set_relation_lover = character:lineoftamwamotantu6lover2
+        }
+    } 
+    5380.7.23 = {
+        effect = {
+            set_relation_lover = character:lineoftamwamotantu6lover3
+        }
+    }    
 	5380.1.1 = {
 		add_spouse = lineoftamwamotantu6wife
-	}
+	}     
     5404.1.12 = {
         death = { death_reason = death_battle }
+    }    
+}
+lineoftamwamotantu6lover1 = {
+	name = andupa
+    religion = faith_duraki
+	female = yes
+    culture = usakani
+
+    trait = greedy
+    trait = craven
+    trait = humble
+    trait = fornicator
+
+    trait = beauty_good_3
+
+    trait = education_intrigue_2
+    
+    5360.2.1 = {
+        birth = yes
+    }
+	5382.1.1 = {
+        set_relation_friend = character:lineoftamwamotantu6
+        employer = lineoftamwamotantu6
+        remove_relation_friend = character:lineoftamwamotantu6
+	}     
+    5447.1.1 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+lineoftamwamotantu6lover2 = {
+	name = kumaka
+    religion = faith_duraki
+	female = yes
+    culture = usakani
+
+    trait = forgiving
+    trait = paranoid
+    trait = generous
+    trait = fornicator
+
+    trait = beauty_good_2
+
+    trait = education_learning_1
+    
+    5362.1.3 = {
+        birth = yes
+    }
+	5382.1.1 = {
+        set_relation_friend = character:lineoftamwamotantu6
+        employer = lineoftamwamotantu6
+        remove_relation_friend = character:lineoftamwamotantu6
+	}     
+    5454.1.1 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+lineoftamwamotantu6lover3 = {
+	name = makuma
+    religion = path_of_zigur
+	female = yes
+    culture = usakani
+
+    trait = ambitious
+    trait = cynical
+    trait = arbitrary
+    trait = fornicator
+    trait = seducer
+
+    trait = beauty_good_3
+    trait = physique_good_2
+
+    trait = education_intrigue_3
+    
+    5364.6.1 = {
+        birth = yes
+    }
+	5382.1.1 = {
+        set_relation_friend = character:lineoftamwamotantu6
+        employer = lineoftamwamotantu6
+        remove_relation_friend = character:lineoftamwamotantu6
+	}     
+    5447.1.1 = {
+        death = { death_reason = death_poison }
     }
 }
 lineoftamwamotantu6wife = {
@@ -103487,11 +103674,17 @@ lineoftamwamotantu6wife = {
 	female = yes
     culture = tanturaki
 
+    sexuality = homosexual
+
+    trait = lazy
+    trait = trusting
+    trait = callous
+
     5355.1.1 = {
         birth = yes
     }
     5405.1.1 = {
-        death = { death_reason = death_perished_at_sea }
+        death = { death_reason = death_drowned }
     }
 }	
 lineoftamwamotantu7 = {
@@ -104667,6 +104860,11 @@ lineazrasecond19 = {
 	mother = lineazrasecond18wife
 	
 	trait = blood_of_numenor_1
+    trait = sadistic
+    trait = patient
+    trait = ambitious
+    trait = flagellant
+    trait = hunchbacked
 
     5297.2.8 = {
         birth = yes
@@ -104703,6 +104901,7 @@ lineazrasecond20 = {
 	mother = lineazrasecond19wife
 	
 	trait = blood_of_numenor_1
+    trait = hunchbacked
 
     5372.6.16 = {
         birth = yes
@@ -104721,12 +104920,13 @@ lineazrasecond20wife = {
     culture = tanturaki
 
 	trait = blood_of_numenor_1
+    trait = inbred
 
     5370.1.1 = {
         birth = yes
     }
     5408.2.6 = { 
-        death = { death_reason = death_perished_at_sea } 
+        death = { death_reason = death_drowned } 
     }
 }
 lineazrasecond20son = {
@@ -104835,6 +105035,5349 @@ lineazrasecond21wife = {
     }
     5428.2.6 = { 
         death = { death_reason = death_disappearance } 
+    }
+}
+
+### Dynasty Azruthorhin
+lineazruthor1 = {
+    name = Aba_a_ruzi_i_r
+
+    dynasty = dynasty_azruthorhin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = humble
+    trait = fickle
+    trait = gluttonous
+
+    diplomacy = 5
+    martial = 7
+    stewardship = 5
+    intrigue = 2
+    learning = 4
+    prowess = 7
+
+    trait = education_martial_3
+
+    4950.9.9 = {
+        birth = yes
+    }
+
+    4996.8.23 = {
+        add_spouse = lineazruthor2
+    }
+
+    5054.3.2 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineazruthor2 = {
+    name = Khibile_e_th
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = craven
+    trait = callous
+    trait = forgiving
+
+    diplomacy = 4
+    martial = 6
+    stewardship = 1
+    intrigue = 6
+    learning = 4
+    prowess = 4
+
+    trait = education_martial_3
+
+    4979.7.9 = {
+        birth = yes
+    }
+
+    5088.6.26 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineazruthor3 = {
+    name = Na_a_lo_o_da_a_n
+
+    dynasty = dynasty_azruthorhin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = lineazruthor1
+    mother = lineazruthor2
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = paranoid
+    trait = humble
+    trait = sadistic
+
+    diplomacy = 3
+    martial = 6
+    stewardship = 9
+    intrigue = 4
+    learning = 4
+    prowess = 3
+
+    trait = education_stewardship_4
+
+    5011.2.26 = {
+        birth = yes
+    }
+
+    5035.8.10 = {
+        add_spouse = lineazruthor4
+    }
+
+    5132.6.4 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineazruthor4 = {
+    name = Sakalph_e_el
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = wrathful
+    trait = gluttonous
+    trait = lazy
+
+    diplomacy = 1
+    martial = 4
+    stewardship = 4
+    intrigue = 4
+    learning = 8
+    prowess = 9
+
+    trait = education_learning_2
+
+    5005.4.7 = {
+        birth = yes
+    }
+
+    5144.6.6 = {
+        death = { death_reason = death_cancer }
+    }
+}
+
+lineazruthor5 = {
+    name = Inzilurud
+
+    dynasty = dynasty_azruthorhin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = lineazruthor3
+    mother = lineazruthor4
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = generous
+    trait = patient
+    trait = stubborn
+
+    diplomacy = 3
+    martial = 3
+    stewardship = 5
+    intrigue = 2
+    learning = 4
+    prowess = 8
+
+    trait = education_stewardship_2
+
+    5045.11.16 = {
+        birth = yes
+    }
+
+    5083.4.19 = {
+        add_spouse = lineazruthor6
+    }
+
+    5116.9.20 = {
+        death = { death_reason = death_smallpox }
+    }
+}
+
+lineazruthor6 = {
+    name = Balkali_i_
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = compassionate
+    trait = just
+    trait = arrogant
+
+    diplomacy = 4
+    martial = 3
+    stewardship = 4
+    intrigue = 6
+    learning = 7
+    prowess = 7
+
+    trait = education_learning_1
+
+    5039.8.19 = {
+        birth = yes
+    }
+
+    5173.8.15 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineazruthor7 = {
+    name = I_I_bal
+
+    dynasty = dynasty_azruthorhin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = lineazruthor5
+    mother = lineazruthor6
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = arbitrary
+    trait = shy
+    trait = forgiving
+
+    diplomacy = 3
+    martial = 2
+    stewardship = 3
+    intrigue = 9
+    learning = 1
+    prowess = 5
+
+    trait = education_intrigue_2
+
+    5084.6.18 = {
+        birth = yes
+    }
+
+    5110.10.21 = {
+        add_spouse = lineazruthor8
+    }
+
+    5190.2.17 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineazruthor8 = {
+    name = Naldu_u_re_e_th
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = lazy
+    trait = just
+    trait = honest
+
+    diplomacy = 2
+    martial = 8
+    stewardship = 5
+    intrigue = 5
+    learning = 4
+    prowess = 3
+
+    trait = education_martial_3
+
+    5075.1.3 = {
+        birth = yes
+    }
+
+    5196.1.15 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineazruthor9 = {
+    name = Khibilatho_o_r
+
+    dynasty = dynasty_azruthorhin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = lineazruthor7
+    mother = lineazruthor8
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = paranoid
+    trait = brave
+    trait = ambitious
+
+    diplomacy = 2
+    martial = 4
+    stewardship = 2
+    intrigue = 1
+    learning = 4
+    prowess = 6
+
+    trait = education_martial_2
+
+    5112.8.5 = {
+        birth = yes
+    }
+
+    5148.6.19 = {
+        add_spouse = lineazruthor10
+    }
+
+    5222.8.27 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineazruthor10 = {
+    name = Naldu_u_re_e_th
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = greedy
+    trait = forgiving
+    trait = lustful
+
+    diplomacy = 5
+    martial = 8
+    stewardship = 4
+    intrigue = 2
+    learning = 5
+    prowess = 5
+
+    trait = education_martial_2
+
+    5105.9.27 = {
+        birth = yes
+    }
+
+    5197.11.24 = {
+        death = { death_reason = death_smallpox }
+    }
+}
+
+lineazruthor11 = {
+    name = Azu_u_lzi_i_r
+
+    dynasty = dynasty_azruthorhin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = lineazruthor9
+    mother = lineazruthor10
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = humble
+    trait = lustful
+    trait = compassionate
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 6
+    intrigue = 6
+    learning = 3
+    prowess = 6
+
+    trait = education_stewardship_2
+
+    5153.5.7 = {
+        birth = yes
+    }
+
+    5188.10.28 = {
+        add_spouse = lineazruthor12
+    }
+
+    5233.6.17 = {
+        death = { death_reason = death_murder  }
+    }
+}
+
+lineazruthor12 = {
+    name = Azrukhali_i_
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = fickle
+    trait = diligent
+    trait = gregarious
+
+    diplomacy = 3
+    martial = 4
+    stewardship = 1
+    intrigue = 5
+    learning = 3
+    prowess = 7
+
+    trait = education_intrigue_3
+
+    5146.4.28 = {
+        birth = yes
+    }
+
+    5227.9.17 = {
+        death = { death_reason = death_typhus }
+    }
+}
+
+lineazruthor13 = {
+    name = Izinduzo_o_r
+
+    dynasty = dynasty_azruthorhin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = lineazruthor11
+    mother = lineazruthor12
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = deceitful
+    trait = calm
+    trait = just
+
+    diplomacy = 8
+    martial = 3
+    stewardship = 7
+    intrigue = 6
+    learning = 3
+    prowess = 3
+
+    trait = education_diplomacy_2
+
+    5195.12.21 = {
+        birth = yes
+    }
+
+    5228.8.26 = {
+        add_spouse = lineazruthor14
+    }
+
+    5316.2.28 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineazruthor14 = {
+    name = Gimle_e_th
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = craven
+    trait = forgiving
+    trait = deceitful
+
+    diplomacy = 7
+    martial = 5
+    stewardship = 4
+    intrigue = 7
+    learning = 6
+    prowess = 6
+
+    trait = education_diplomacy_3
+
+    5189.2.16 = {
+        birth = yes
+    }
+
+    5291.4.16 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineazruthor15 = {
+    name = Inzilzu_u_r
+
+    dynasty = dynasty_azruthorhin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = lineazruthor13
+    mother = lineazruthor14
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = generous
+    trait = patient
+    trait = content
+
+    diplomacy = 4
+    martial = 7
+    stewardship = 4
+    intrigue = 5
+    learning = 4
+    prowess = 4
+
+    trait = education_martial_3
+
+    5239.1.9 = {
+        birth = yes
+    }
+
+    5262.1.20 = {
+        add_spouse = lineazruthor16
+    }
+
+    5341.12.18 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineazruthor16 = {
+    name = Izinduphe_e_l
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = forgiving
+    trait = fickle
+    trait = lustful
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 5
+    intrigue = 4
+    learning = 6
+    prowess = 5
+
+    trait = education_learning_2
+
+    5233.12.11 = {
+        birth = yes
+    }
+
+    5359.6.18 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineazruthor17 = {
+    name = Khibilun
+
+    dynasty = dynasty_azruthorhin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = lineazruthor15
+    mother = lineazruthor16
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = gluttonous
+    trait = lustful
+    trait = trusting
+
+    trait = flagellant
+    trait = deviant
+
+    diplomacy = 8
+    martial = 2
+    stewardship = 1
+    intrigue = 7
+    learning = 4
+    prowess = 5
+
+    trait = education_diplomacy_1
+
+    5277.2.5 = {
+        birth = yes
+    }
+
+    5307.3.25 = {
+        add_spouse = lineazruthor18
+    }
+
+    5383.8.3 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineazruthor18 = {
+    name = Isilaphe_e_l
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = impatient
+    trait = honest
+    trait = ambitious
+
+    diplomacy = 4
+    martial = 6
+    stewardship = 5
+    intrigue = 5
+    learning = 7
+    prowess = 6
+
+    trait = education_learning_1
+
+    5268.7.28 = {
+        birth = yes
+    }
+
+    5388.11.23 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineazruthor19 = { # RoA ruler
+    name = I_I_bal
+
+    dynasty = dynasty_azruthorhin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = lineazruthor17
+    mother = lineazruthor18
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = greedy
+    trait = lazy
+    trait = sadistic
+
+    trait = deviant
+    trait = scaly
+
+    diplomacy = 5
+    martial = 5
+    stewardship = 5
+    intrigue = 4
+    learning = 3
+    prowess = 5
+
+    trait = education_diplomacy_4
+
+    5310.10.14 = {
+        birth = yes
+    }
+
+    5334.9.21 = {
+        add_spouse = lineazruthor20
+    }
+
+    5439.11.11 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineazruthor20 = {
+    name = Arphaze_e_ne_e_th
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = wrathful
+    trait = content
+    trait = greedy
+
+    diplomacy = 8
+    martial = 5
+    stewardship = 4
+    intrigue = 9
+    learning = 3
+    prowess = 4
+
+    trait = education_intrigue_2
+
+    5302.12.26 = {
+        birth = yes
+    }
+
+    5432.6.26 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineazruthor21 = {
+    name = Minule_e_th
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+	dynasty = dynasty_azruthorhin
+
+    father = lineazruthor17
+    mother = lineazruthor18
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = honest
+    trait = callous
+    trait = cynical
+
+    trait = scaly
+
+    diplomacy = 5
+    martial = 5
+    stewardship = 5
+    intrigue = 2
+    learning = 5
+    prowess = 6
+
+    trait = education_diplomacy_2
+
+    5311.11.26 = {
+        birth = yes
+    }
+
+    5439.12.5 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineazruthor22 = {
+    name = Azrukhali_i_
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+	dynasty = dynasty_azruthorhin
+
+    father = lineazruthor17
+    mother = lineazruthor18
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+    trait = scaly
+    trait = inbred
+
+    trait = gluttonous
+    trait = craven
+    trait = honest
+
+    diplomacy = 5
+    martial = 7
+    stewardship = 3
+    intrigue = 9
+    learning = 6
+    prowess = 6
+
+    trait = education_intrigue_4
+
+    5312.1.19 = {
+        birth = yes
+    }
+
+    5439.9.20 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+### Dynasty Belzorhin
+linebelzorhin1 = {
+    name = Be_e_lkho_o_r
+
+    dynasty = dynasty_belzorhin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = humble
+    trait = fickle
+    trait = gluttonous
+
+    diplomacy = 5
+    martial = 7
+    stewardship = 5
+    intrigue = 2
+    learning = 4
+    prowess = 7
+
+    trait = education_martial_3
+
+    4955.6.27 = {
+        birth = yes
+    }
+
+    4986.3.26 = {
+        add_spouse = linebelzorhin2
+    }
+
+    5077.3.15 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebelzorhin2 = {
+    name = Lo_o_mihil
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = craven
+    trait = callous
+    trait = forgiving
+
+    diplomacy = 4
+    martial = 6
+    stewardship = 1
+    intrigue = 6
+    learning = 4
+    prowess = 4
+
+    trait = education_martial_3
+
+    4969.1.17 = {
+        birth = yes
+    }
+
+    5088.3.2 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebelzorhin3 = {
+    name = Be_e_lnardu_u_
+
+    dynasty = dynasty_belzorhin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linebelzorhin1
+    mother = linebelzorhin2
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = paranoid
+    trait = humble
+    trait = sadistic
+
+    diplomacy = 3
+    martial = 6
+    stewardship = 9
+    intrigue = 4
+    learning = 4
+    prowess = 3
+
+    trait = education_stewardship_4
+
+    5001.5.3 = {
+        birth = yes
+    }
+
+    5040.12.3 = {
+        add_spouse = linebelzorhin4
+    }
+
+    5128.6.1 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebelzorhin4 = {
+    name = Ga_a_lare_e_th
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = wrathful
+    trait = gluttonous
+    trait = lazy
+
+    diplomacy = 1
+    martial = 4
+    stewardship = 4
+    intrigue = 4
+    learning = 8
+    prowess = 9
+
+    trait = education_learning_2
+
+    4995.6.7 = {
+        birth = yes
+    }
+
+    5104.8.15 = {
+        death = { death_reason = death_cancer }
+    }
+}
+
+linebelzorhin5 = {
+    name = Gimlibe_e_n
+
+    dynasty = dynasty_belzorhin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linebelzorhin3
+    mother = linebelzorhin4
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = generous
+    trait = patient
+    trait = stubborn
+
+    diplomacy = 3
+    martial = 3
+    stewardship = 5
+    intrigue = 2
+    learning = 4
+    prowess = 8
+
+    trait = education_stewardship_2
+
+    5044.4.26 = {
+        birth = yes
+    }
+
+    5076.11.9 = {
+        add_spouse = linebelzorhin6
+    }
+
+    5182.2.1 = {
+        death = { death_reason = death_smallpox }
+    }
+}
+
+linebelzorhin6 = {
+    name = Inzilabe_e_th
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = compassionate
+    trait = just
+    trait = arrogant
+
+    diplomacy = 4
+    martial = 3
+    stewardship = 4
+    intrigue = 6
+    learning = 7
+    prowess = 7
+
+    trait = education_learning_1
+
+    5034.5.19 = {
+        birth = yes
+    }
+
+    5136.7.7 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebelzorhin7 = {
+    name = Bana_a_thin
+
+    dynasty = dynasty_belzorhin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linebelzorhin5
+    mother = linebelzorhin6
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = arbitrary
+    trait = shy
+    trait = forgiving
+
+    diplomacy = 3
+    martial = 2
+    stewardship = 3
+    intrigue = 9
+    learning = 1
+    prowess = 5
+
+    trait = education_intrigue_2
+
+    5083.5.4 = {
+        birth = yes
+    }
+
+    5104.12.15 = {
+        add_spouse = linebelzorhin8
+    }
+
+    5211.12.18 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebelzorhin8 = {
+    name = Arkha_a_de_e_th
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = lazy
+    trait = just
+    trait = honest
+
+    diplomacy = 2
+    martial = 8
+    stewardship = 5
+    intrigue = 5
+    learning = 4
+    prowess = 3
+
+    trait = education_martial_3
+
+    5073.1.6 = {
+        birth = yes
+    }
+
+    5192.4.12 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebelzorhin9 = {
+    name = Be_e_lphaza_a_n
+
+    dynasty = dynasty_belzorhin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linebelzorhin7
+    mother = linebelzorhin8
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = paranoid
+    trait = brave
+    trait = ambitious
+
+    diplomacy = 2
+    martial = 4
+    stewardship = 2
+    intrigue = 1
+    learning = 4
+    prowess = 6
+
+    trait = education_martial_2
+
+    5105.12.10 = {
+        birth = yes
+    }
+
+    5137.2.14 = {
+        add_spouse = linebelzorhin10
+    }
+
+    5224.11.13 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebelzorhin10 = {
+    name = Arphaze_e_ne_e_th
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = greedy
+    trait = forgiving
+    trait = lustful
+
+    diplomacy = 5
+    martial = 8
+    stewardship = 4
+    intrigue = 2
+    learning = 5
+    prowess = 5
+
+    trait = education_martial_2
+
+    5096.11.22 = {
+        birth = yes
+    }
+
+    5183.4.13 = {
+        death = { death_reason = death_smallpox }
+    }
+}
+
+linebelzorhin11 = {
+    name = Aba_a_zagar
+
+    dynasty = dynasty_belzorhin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linebelzorhin9
+    mother = linebelzorhin10
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = humble
+    trait = lustful
+    trait = compassionate
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 6
+    intrigue = 6
+    learning = 3
+    prowess = 6
+
+    trait = education_stewardship_2
+
+    5145.12.9 = {
+        birth = yes
+    }
+
+    5173.10.24 = {
+        add_spouse = linebelzorhin12
+    }
+
+    5269.8.28 = {
+        death = { death_reason = death_murder  }
+    }
+}
+
+linebelzorhin12 = {
+    name = Azruzihil
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = fickle
+    trait = diligent
+    trait = gregarious
+
+    diplomacy = 3
+    martial = 4
+    stewardship = 1
+    intrigue = 5
+    learning = 3
+    prowess = 7
+
+    trait = education_intrigue_3
+
+    5139.6.10 = {
+        birth = yes
+    }
+
+    5201.3.17 = {
+        death = { death_reason = death_typhus }
+    }
+}
+
+linebelzorhin13 = {
+    name = Minulzo_o_r
+
+    dynasty = dynasty_belzorhin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linebelzorhin11
+    mother = linebelzorhin12
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = deceitful
+    trait = calm
+    trait = just
+
+    diplomacy = 8
+    martial = 3
+    stewardship = 7
+    intrigue = 6
+    learning = 3
+    prowess = 3
+
+    trait = education_diplomacy_2
+
+    5180.2.21 = {
+        birth = yes
+    }
+
+    5206.7.15 = {
+        add_spouse = linebelzorhin14
+    }
+
+    5300.9.8 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebelzorhin14 = {
+    name = I_I_banihil
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = craven
+    trait = forgiving
+    trait = deceitful
+
+    diplomacy = 7
+    martial = 5
+    stewardship = 4
+    intrigue = 7
+    learning = 6
+    prowess = 6
+
+    trait = education_diplomacy_3
+
+    5172.7.16 = {
+        birth = yes
+    }
+
+    5309.2.15 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebelzorhin15 = {
+    name = Na_a_lo_o_da_a_n
+
+    dynasty = dynasty_belzorhin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linebelzorhin13
+    mother = linebelzorhin14
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = generous
+    trait = patient
+    trait = content
+
+    diplomacy = 4
+    martial = 7
+    stewardship = 4
+    intrigue = 5
+    learning = 4
+    prowess = 4
+
+    trait = education_martial_3
+
+    5214.11.3 = {
+        birth = yes
+    }
+
+    5246.12.12 = {
+        add_spouse = linebelzorhin16
+    }
+
+    5314.9.8 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebelzorhin16 = {
+    name = Azruphe_e_l
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = forgiving
+    trait = fickle
+    trait = lustful
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 5
+    intrigue = 4
+    learning = 6
+    prowess = 5
+
+    trait = education_learning_2
+
+    5206.5.8 = {
+        birth = yes
+    }
+
+    5334.12.26 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebelzorhin17 = {
+    name = Bala_a_kha_a_n
+
+    dynasty = dynasty_belzorhin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linebelzorhin15
+    mother = linebelzorhin16
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = deceitful
+    trait = lustful
+    trait = craven
+
+    diplomacy = 8
+    martial = 2
+    stewardship = 1
+    intrigue = 7
+    learning = 4
+    prowess = 5
+
+    trait = education_diplomacy_1
+
+    5246.6.15 = {
+        birth = yes
+    }
+
+    5270.12.19 = {
+        add_spouse = linebelzorhin18
+    }
+
+    5376.1.11 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebelzorhin18 = {
+    name = Zi_i_ra_a_ne_e_th
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = impatient
+    trait = honest
+    trait = ambitious
+
+    diplomacy = 4
+    martial = 6
+    stewardship = 5
+    intrigue = 5
+    learning = 7
+    prowess = 6
+
+    trait = education_learning_1
+
+    5239.11.14 = {
+        birth = yes
+    }
+
+    5358.2.24 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebelzorhin19 = { # RoA ruler
+    name = Gimlibe_e_n
+
+    dynasty = dynasty_belzorhin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linebelzorhin17
+    mother = linebelzorhin18
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = greedy
+    trait = lazy
+    trait = sadistic
+
+    diplomacy = 5
+    martial = 5
+    stewardship = 5
+    intrigue = 4
+    learning = 3
+    prowess = 5
+
+    trait = education_diplomacy_4
+
+    5276.1.22 = {
+        birth = yes
+    }
+
+    5311.5.12 = {
+        add_spouse = linebelzorhin20
+    }
+
+    5404.8.1 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebelzorhin20 = {
+    name = Kastaphe_e_l
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = wrathful
+    trait = content
+    trait = greedy
+
+    diplomacy = 8
+    martial = 5
+    stewardship = 4
+    intrigue = 9
+    learning = 3
+    prowess = 4
+
+    trait = education_intrigue_2
+
+    5270.4.13 = {
+        birth = yes
+    }
+
+    5372.10.28 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebelzorhin21 = {
+    name = Arde_e_ne_e_th
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linebelzorhin15
+    mother = linebelzorhin16
+	dynasty = dynasty_belzorhin
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = honest
+    trait = callous
+    trait = cynical
+
+    diplomacy = 5
+    martial = 5
+    stewardship = 5
+    intrigue = 2
+    learning = 5
+    prowess = 6
+
+    trait = education_diplomacy_2
+
+    5247.7.17 = {
+        birth = yes
+    }
+
+    5367.7.10 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebelzorhin22 = {
+    name = Adu_u_nihil
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linebelzorhin15
+    mother = linebelzorhin16
+	dynasty = dynasty_belzorhin
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = gluttonous
+    trait = craven
+    trait = honest
+
+    diplomacy = 5
+    martial = 7
+    stewardship = 3
+    intrigue = 9
+    learning = 6
+    prowess = 6
+
+    trait = education_intrigue_4
+
+    5248.7.6 = {
+        birth = yes
+    }
+
+    5364.3.8 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebelzorhin23 = {
+    name = Do_o_lguzagar
+
+    dynasty = dynasty_belzorhin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linebelzorhin15
+    mother = linebelzorhin16
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = callous
+    trait = gluttonous
+    trait = patient
+
+    diplomacy = 1
+    martial = 3
+    stewardship = 2
+    intrigue = 5
+    learning = 4
+    prowess = 3
+
+    trait = education_intrigue_2
+
+    5250.11.9 = {
+        birth = yes
+    }
+
+    5291.7.14 = {
+        add_spouse = linebelzorhin24
+    }
+
+    5389.2.8 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebelzorhin24 = {
+    name = Adu_u_nihil
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = content
+    trait = cynical
+    trait = vengeful
+
+    diplomacy = 3
+    martial = 7
+    stewardship = 3
+    intrigue = 5
+    learning = 3
+    prowess = 7
+
+    trait = education_martial_3
+
+    5242.2.19 = {
+        birth = yes
+    }
+
+    5350.11.23 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebelzorhin25 = {
+    name = I_I_banihil
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linebelzorhin23
+    mother = linebelzorhin24
+	dynasty = dynasty_belzorhin
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = humble
+    trait = compassionate
+    trait = honest
+
+    diplomacy = 3
+    martial = 7
+    stewardship = 3
+    intrigue = 4
+    learning = 2
+    prowess = 4
+
+    trait = education_martial_1
+
+    5291.2.27 = {
+        birth = yes
+    }
+
+    5396.1.10 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebelzorhin26 = {
+    name = Imruzi_i_r
+
+    dynasty = dynasty_belzorhin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linebelzorhin23
+    mother = linebelzorhin24
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = patient
+    trait = generous
+    trait = trusting
+
+    diplomacy = 4
+    martial = 2
+    stewardship = 4
+    intrigue = 4
+    learning = 5
+    prowess = 4
+
+    trait = education_learning_3
+
+    5292.12.24 = {
+        birth = yes
+    }
+
+    5322.11.6 = {
+        add_spouse = linebelzorhin27
+    }
+
+    5407.1.16 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebelzorhin27 = {
+    name = Gimilinzi_i_
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = bisexual
+
+    trait = blood_of_numenor_1
+
+    trait = diligent
+    trait = compassionate
+    trait = chaste
+
+    diplomacy = 9
+    martial = 6
+    stewardship = 5
+    intrigue = 8
+    learning = 4
+    prowess = 4
+
+    trait = education_diplomacy_4
+
+    5284.8.16 = {
+        birth = yes
+    }
+
+    5399.2.3 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebelzorhin28 = {
+    name = Go_o_rdakhari_i_
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linebelzorhin23
+    mother = linebelzorhin24
+	dynasty = dynasty_belzorhin
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = diligent
+    trait = vengeful
+    trait = honest
+
+    diplomacy = 3
+    martial = 5
+    stewardship = 3
+    intrigue = 2
+    learning = 7
+    prowess = 3
+
+    trait = education_learning_3
+
+    5293.9.6 = {
+        birth = yes
+    }
+
+    5421.11.25 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebelzorhin29 = {
+    name = Do_o_lguzagar
+
+    dynasty = dynasty_belzorhin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linebelzorhin23
+    mother = linebelzorhin24
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = greedy
+    trait = shy
+    trait = temperate
+
+    diplomacy = 4
+    martial = 3
+    stewardship = 3
+    intrigue = 5
+    learning = 2
+    prowess = 6
+
+    trait = education_intrigue_1
+
+    5294.5.7 = {
+        birth = yes
+    }
+
+    5325.8.24 = {
+        add_spouse = linebelzorhin30
+    }
+
+    5424.9.28 = {
+        death = { death_reason = death_feast_accident  }
+    }
+}
+
+linebelzorhin30 = {
+    name = Sarazili_i_
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = content
+    trait = sadistic
+    trait = gregarious
+
+    diplomacy = 1
+    martial = 5
+    stewardship = 3
+    intrigue = 6
+    learning = 7
+    prowess = 7
+
+    trait = education_learning_1
+
+    5287.3.1 = {
+        birth = yes
+    }
+
+    5423.7.8 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebelzorhin31 = {
+    name = Isilaphe_e_l
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linebelzorhin23
+    mother = linebelzorhin24
+	dynasty = dynasty_belzorhin
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = content
+    trait = sadistic
+    trait = zealous
+
+    diplomacy = 5
+    martial = 6
+    stewardship = 2
+    intrigue = 4
+    learning = 1
+    prowess = 7
+
+    trait = education_martial_3
+
+    5295.3.15 = {
+        birth = yes
+    }
+
+    5351.4.26 = {
+        death = { death_reason = death_smallpox }
+    }
+}
+
+linebelzorhin32 = {
+    name = Izindo_o_n
+
+    dynasty = dynasty_belzorhin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linebelzorhin15
+    mother = linebelzorhin16
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = deceitful
+    trait = trusting
+    trait = ambitious
+
+    diplomacy = 3
+    martial = 5
+    stewardship = 3
+    intrigue = 5
+    learning = 4
+    prowess = 5
+
+    trait = education_martial_1
+
+    5252.10.14 = {
+        birth = yes
+    }
+
+    5288.7.22 = {
+        add_spouse = linebelzorhin33
+    }
+
+    5398.8.4 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebelzorhin33 = {
+    name = Nardu_u_phe_e_l
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = bisexual
+
+    trait = blood_of_numenor_1
+
+    trait = compassionate
+    trait = just
+    trait = paranoid
+
+    diplomacy = 4
+    martial = 7
+    stewardship = 9
+    intrigue = 4
+    learning = 2
+    prowess = 6
+
+    trait = education_stewardship_1
+
+    5246.7.23 = {
+        birth = yes
+    }
+
+    5357.2.13 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linebelzorhin34 = {
+    name = Naldu_u_re_e_th
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+	dynasty = dynasty_belzorhin
+
+    father = linebelzorhin32
+    mother = linebelzorhin33
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = wrathful
+    trait = fickle
+    trait = vengeful
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 3
+    intrigue = 7
+    learning = 3
+    prowess = 4
+
+    trait = education_intrigue_2
+
+    5296.8.2 = {
+        birth = yes
+    }
+
+    5397.9.24 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+### Dynasty Lómibâri
+linelomibari1 = {
+    name = Ephalzo_o_r
+
+    dynasty = dynasty_lomibari
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = humble
+    trait = fickle
+    trait = gluttonous
+
+    diplomacy = 5
+    martial = 7
+    stewardship = 5
+    intrigue = 2
+    learning = 4
+    prowess = 7
+
+    trait = education_martial_3
+
+    4957.4.25 = {
+        birth = yes
+    }
+
+    5007.6.27 = {
+        add_spouse = linelomibari2
+    }
+
+    5088.8.1 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linelomibari2 = {
+    name = Azruzihil
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = craven
+    trait = callous
+    trait = forgiving
+
+    diplomacy = 4
+    martial = 6
+    stewardship = 1
+    intrigue = 6
+    learning = 4
+    prowess = 4
+
+    trait = education_martial_3
+
+    4990.5.27 = {
+        birth = yes
+    }
+
+    5121.11.26 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linelomibari3 = {
+    name = Be_e_lzagar
+
+    dynasty = dynasty_lomibari
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linelomibari1
+    mother = linelomibari2
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = paranoid
+    trait = humble
+    trait = sadistic
+
+    diplomacy = 3
+    martial = 6
+    stewardship = 9
+    intrigue = 4
+    learning = 4
+    prowess = 3
+
+    trait = education_stewardship_4
+
+    5025.9.22 = {
+        birth = yes
+    }
+
+    5053.9.11 = {
+        add_spouse = linelomibari4
+    }
+
+    5161.6.15 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linelomibari4 = {
+    name = Minule_e_th
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = wrathful
+    trait = gluttonous
+    trait = lazy
+
+    diplomacy = 1
+    martial = 4
+    stewardship = 4
+    intrigue = 4
+    learning = 8
+    prowess = 9
+
+    trait = education_learning_2
+
+    5015.5.15 = {
+        birth = yes
+    }
+
+    5066.2.16 = {
+        death = { death_reason = death_cancer }
+    }
+}
+
+linelomibari5 = {
+    name = Bala_a_kha_a_n
+
+    dynasty = dynasty_lomibari
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linelomibari3
+    mother = linelomibari4
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = generous
+    trait = patient
+    trait = stubborn
+
+    diplomacy = 3
+    martial = 3
+    stewardship = 5
+    intrigue = 2
+    learning = 4
+    prowess = 8
+
+    trait = education_stewardship_2
+
+    5058.12.23 = {
+        birth = yes
+    }
+
+    5081.7.22 = {
+        add_spouse = linelomibari6
+    }
+
+    5140.1.6 = {
+        death = { death_reason = death_smallpox }
+    }
+}
+
+linelomibari6 = {
+    name = Tamre_e_th
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = compassionate
+    trait = just
+    trait = arrogant
+
+    diplomacy = 4
+    martial = 3
+    stewardship = 4
+    intrigue = 6
+    learning = 7
+    prowess = 7
+
+    trait = education_learning_1
+
+    5050.9.7 = {
+        birth = yes
+    }
+
+    5182.8.17 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linelomibari7 = {
+    name = Bana_a_thin
+
+    dynasty = dynasty_lomibari
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linelomibari5
+    mother = linelomibari6
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = arbitrary
+    trait = shy
+    trait = forgiving
+
+    diplomacy = 3
+    martial = 2
+    stewardship = 3
+    intrigue = 9
+    learning = 1
+    prowess = 5
+
+    trait = education_intrigue_2
+
+    5087.10.28 = {
+        birth = yes
+    }
+
+    5127.6.1 = {
+        add_spouse = linelomibari8
+    }
+
+    5188.2.24 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linelomibari8 = {
+    name = Mu_u_re_e_th
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = lazy
+    trait = just
+    trait = honest
+
+    diplomacy = 2
+    martial = 8
+    stewardship = 5
+    intrigue = 5
+    learning = 4
+    prowess = 3
+
+    trait = education_martial_3
+
+    5078.3.26 = {
+        birth = yes
+    }
+
+    5179.7.12 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linelomibari9 = {
+    name = Gimlibe_e_n
+
+    dynasty = dynasty_lomibari
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linelomibari7
+    mother = linelomibari8
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = paranoid
+    trait = brave
+    trait = ambitious
+
+    diplomacy = 2
+    martial = 4
+    stewardship = 2
+    intrigue = 1
+    learning = 4
+    prowess = 6
+
+    trait = education_martial_2
+
+    5127.8.23 = {
+        birth = yes
+    }
+
+    5147.4.5 = {
+        add_spouse = linelomibari10
+    }
+
+    5245.9.14 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linelomibari10 = {
+    name = Izindube_e_th
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = greedy
+    trait = forgiving
+    trait = lustful
+
+    diplomacy = 5
+    martial = 8
+    stewardship = 4
+    intrigue = 2
+    learning = 5
+    prowess = 5
+
+    trait = education_martial_2
+
+    5121.9.4 = {
+        birth = yes
+    }
+
+    5176.2.17 = {
+        death = { death_reason = death_smallpox }
+    }
+}
+
+linelomibari11 = {
+    name = Zabatha_a_n
+
+    dynasty = dynasty_lomibari
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linelomibari9
+    mother = linelomibari10
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = humble
+    trait = lustful
+    trait = compassionate
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 6
+    intrigue = 6
+    learning = 3
+    prowess = 6
+
+    trait = education_stewardship_2
+
+    5169.3.10 = {
+        birth = yes
+    }
+
+    5213.10.12 = {
+        add_spouse = linelomibari12
+    }
+
+    5223.5.21 = {
+        death = { death_reason = death_murder  }
+    }
+}
+
+linelomibari12 = {
+    name = Avale_e_phe_e_l
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = fickle
+    trait = diligent
+    trait = gregarious
+
+    diplomacy = 3
+    martial = 4
+    stewardship = 1
+    intrigue = 5
+    learning = 3
+    prowess = 7
+
+    trait = education_intrigue_3
+
+    5163.10.5 = {
+        birth = yes
+    }
+
+    5248.6.3 = {
+        death = { death_reason = death_typhus }
+    }
+}
+
+linelomibari13 = {
+    name = Aba_a_ruzi_i_r
+
+    dynasty = dynasty_lomibari
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linelomibari11
+    mother = linelomibari12
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = deceitful
+    trait = calm
+    trait = just
+
+    diplomacy = 8
+    martial = 3
+    stewardship = 7
+    intrigue = 6
+    learning = 3
+    prowess = 3
+
+    trait = education_diplomacy_2
+
+    5213.6.10 = {
+        birth = yes
+    }
+
+    5250.5.19 = {
+        add_spouse = linelomibari14
+    }
+
+    5316.11.28 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linelomibari14 = {
+    name = Adu_u_nihil
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = craven
+    trait = forgiving
+    trait = deceitful
+
+    diplomacy = 7
+    martial = 5
+    stewardship = 4
+    intrigue = 7
+    learning = 6
+    prowess = 6
+
+    trait = education_diplomacy_3
+
+    5205.5.10 = {
+        birth = yes
+    }
+
+    5335.5.5 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linelomibari15 = {
+    name = Imruzi_i_r
+
+    dynasty = dynasty_lomibari
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linelomibari13
+    mother = linelomibari14
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = generous
+    trait = patient
+    trait = content
+
+    diplomacy = 4
+    martial = 7
+    stewardship = 4
+    intrigue = 5
+    learning = 4
+    prowess = 4
+
+    trait = education_martial_3
+
+    5253.5.24 = {
+        birth = yes
+    }
+
+    5275.11.8 = {
+        add_spouse = linelomibari16
+    }
+
+    5357.11.13 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linelomibari16 = {
+    name = Gimilkhali_i_
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = forgiving
+    trait = fickle
+    trait = lustful
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 5
+    intrigue = 4
+    learning = 6
+    prowess = 5
+
+    trait = education_learning_2
+
+    5243.10.28 = {
+        birth = yes
+    }
+
+    5348.12.20 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linelomibari17 = {
+    name = Bala_a_kha_a_n
+
+    dynasty = dynasty_lomibari
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linelomibari15
+    mother = linelomibari16
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = arbitrary
+    trait = brave
+    trait = trusting
+
+    diplomacy = 8
+    martial = 2
+    stewardship = 1
+    intrigue = 7
+    learning = 4
+    prowess = 5
+
+    trait = education_diplomacy_1
+
+    5282.12.4 = {
+        birth = yes
+    }
+
+    5306.12.23 = {
+        add_spouse = linelomibari18
+    }
+
+    5416.1.20 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linelomibari18 = {
+    name = Balkali_i_
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = impatient
+    trait = honest
+    trait = ambitious
+
+    diplomacy = 4
+    martial = 6
+    stewardship = 5
+    intrigue = 5
+    learning = 7
+    prowess = 6
+
+    trait = education_learning_1
+
+    5273.7.23 = {
+        birth = yes
+    }
+
+    5392.5.23 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linelomibari19 = {
+    name = Aba_a_zagar
+
+    dynasty = dynasty_lomibari
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linelomibari17
+    mother = linelomibari18
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = greedy
+    trait = lazy
+    trait = sadistic
+
+    diplomacy = 5
+    martial = 5
+    stewardship = 5
+    intrigue = 4
+    learning = 3
+    prowess = 5
+
+    trait = education_diplomacy_4
+
+    5310.4.19 = {
+        birth = yes
+    }
+
+    5346.8.22 = {
+        add_spouse = linelomibari20
+    }
+
+    5436.3.18 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linelomibari20 = {
+    name = Go_o_rdahil
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = wrathful
+    trait = content
+    trait = greedy
+
+    diplomacy = 8
+    martial = 5
+    stewardship = 4
+    intrigue = 9
+    learning = 3
+    prowess = 4
+
+    trait = education_intrigue_2
+
+    5304.2.22 = {
+        birth = yes
+    }
+
+    5421.3.7 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linelomibari21 = {
+    name = Sarazili_i_
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linelomibari17
+    mother = linelomibari18
+	dynasty = dynasty_lomibari
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = honest
+    trait = callous
+    trait = cynical
+
+    diplomacy = 5
+    martial = 5
+    stewardship = 5
+    intrigue = 2
+    learning = 5
+    prowess = 6
+
+    trait = education_diplomacy_2
+
+    5313.4.16 = {
+        birth = yes
+    }
+
+    5438.9.21 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linelomibari22 = {
+    name = Zimrihil
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linelomibari15
+    mother = linelomibari16
+	dynasty = dynasty_lomibari
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = gluttonous
+    trait = craven
+    trait = honest
+
+    diplomacy = 5
+    martial = 7
+    stewardship = 3
+    intrigue = 9
+    learning = 6
+    prowess = 6
+
+    trait = education_intrigue_4
+
+    5288.6.10 = {
+        birth = yes
+    }
+
+    5401.7.13 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+### Nithorhin Dynasty 
+linenithorhin1 = {
+    name = Minulzo_o_r
+
+    dynasty = dynasty_nithorhin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = humble
+    trait = fickle
+    trait = gluttonous
+
+    diplomacy = 5
+    martial = 7
+    stewardship = 5
+    intrigue = 2
+    learning = 4
+    prowess = 7
+
+    trait = education_martial_3
+
+    5000.4.4 = {
+        birth = yes
+    }
+
+    5020.11.18 = {
+        add_spouse = linenithorhin2
+    }
+
+    5135.11.27 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linenithorhin2 = {
+    name = Imra_a_be_e_th
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = craven
+    trait = callous
+    trait = forgiving
+
+    diplomacy = 4
+    martial = 6
+    stewardship = 1
+    intrigue = 6
+    learning = 4
+    prowess = 4
+
+    trait = education_martial_3
+
+    5003.8.12 = {
+        birth = yes
+    }
+
+    5124.4.21 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linenithorhin3 = {
+    name = Inzilzu_u_r
+
+    dynasty = dynasty_nithorhin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linenithorhin1
+    mother = linenithorhin2
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = paranoid
+    trait = humble
+    trait = sadistic
+
+    diplomacy = 3
+    martial = 6
+    stewardship = 9
+    intrigue = 4
+    learning = 4
+    prowess = 3
+
+    trait = education_stewardship_4
+
+    5041.9.20 = {
+        birth = yes
+    }
+
+    5069.7.14 = {
+        add_spouse = linenithorhin4
+    }
+
+    5170.7.2 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linenithorhin4 = {
+    name = Zimrihil
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = wrathful
+    trait = gluttonous
+    trait = lazy
+
+    diplomacy = 1
+    martial = 4
+    stewardship = 4
+    intrigue = 4
+    learning = 8
+    prowess = 9
+
+    trait = education_learning_2
+
+    5031.3.27 = {
+        birth = yes
+    }
+
+    5079.6.2 = {
+        death = { death_reason = death_cancer }
+    }
+}
+
+linenithorhin5 = {
+    name = Do_o_lguzagar
+
+    dynasty = dynasty_nithorhin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linenithorhin3
+    mother = linenithorhin4
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = generous
+    trait = patient
+    trait = stubborn
+
+    diplomacy = 3
+    martial = 3
+    stewardship = 5
+    intrigue = 2
+    learning = 4
+    prowess = 8
+
+    trait = education_stewardship_2
+
+    5076.12.7 = {
+        birth = yes
+    }
+
+    5097.10.14 = {
+        add_spouse = linenithorhin6
+    }
+
+    5213.11.19 = {
+        death = { death_reason = death_smallpox }
+    }
+}
+
+linenithorhin6 = {
+    name = Kastaphe_e_l
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = compassionate
+    trait = just
+    trait = arrogant
+
+    diplomacy = 4
+    martial = 3
+    stewardship = 4
+    intrigue = 6
+    learning = 7
+    prowess = 7
+
+    trait = education_learning_1
+
+    5067.10.5 = {
+        birth = yes
+    }
+
+    5167.11.17 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linenithorhin7 = {
+    name = Agandu_u_r
+
+    dynasty = dynasty_nithorhin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linenithorhin5
+    mother = linenithorhin6
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = arbitrary
+    trait = shy
+    trait = forgiving
+
+    diplomacy = 3
+    martial = 2
+    stewardship = 3
+    intrigue = 9
+    learning = 1
+    prowess = 5
+
+    trait = education_intrigue_2
+
+    5112.12.3 = {
+        birth = yes
+    }
+
+    5132.8.17 = {
+        add_spouse = linenithorhin8
+    }
+
+    5221.4.10 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linenithorhin8 = {
+    name = Azrukhali_i_
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = lazy
+    trait = just
+    trait = honest
+
+    diplomacy = 2
+    martial = 8
+    stewardship = 5
+    intrigue = 5
+    learning = 4
+    prowess = 3
+
+    trait = education_martial_3
+
+    5103.7.10 = {
+        birth = yes
+    }
+
+    5223.3.6 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linenithorhin9 = {
+    name = Aba_a_ragar
+
+    dynasty = dynasty_nithorhin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linenithorhin7
+    mother = linenithorhin8
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = paranoid
+    trait = brave
+    trait = ambitious
+
+    diplomacy = 2
+    martial = 4
+    stewardship = 2
+    intrigue = 1
+    learning = 4
+    prowess = 6
+
+    trait = education_martial_2
+
+    5139.9.20 = {
+        birth = yes
+    }
+
+    5183.5.14 = {
+        add_spouse = linenithorhin10
+    }
+
+    5276.9.28 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linenithorhin10 = {
+    name = Marme_e_phe_e_l
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = greedy
+    trait = forgiving
+    trait = lustful
+
+    diplomacy = 5
+    martial = 8
+    stewardship = 4
+    intrigue = 2
+    learning = 5
+    prowess = 5
+
+    trait = education_martial_2
+
+    5133.10.23 = {
+        birth = yes
+    }
+
+    5266.2.5 = {
+        death = { death_reason = death_smallpox }
+    }
+}
+
+linenithorhin11 = {
+    name = Minulzo_o_r
+
+    dynasty = dynasty_nithorhin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linenithorhin9
+    mother = linenithorhin10
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = humble
+    trait = lustful
+    trait = compassionate
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 6
+    intrigue = 6
+    learning = 3
+    prowess = 6
+
+    trait = education_stewardship_2
+
+    5183.8.15 = {
+        birth = yes
+    }
+
+    5207.10.24 = {
+        add_spouse = linenithorhin12
+    }
+
+    5270.10.24 = {
+        death = { death_reason = death_murder  }
+    }
+}
+
+linenithorhin12 = {
+    name = Lo_o_mine_e_th
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = fickle
+    trait = diligent
+    trait = gregarious
+
+    diplomacy = 3
+    martial = 4
+    stewardship = 1
+    intrigue = 5
+    learning = 3
+    prowess = 7
+
+    trait = education_intrigue_3
+
+    5174.10.13 = {
+        birth = yes
+    }
+
+    5240.3.21 = {
+        death = { death_reason = death_typhus }
+    }
+}
+
+linenithorhin13 = {
+    name = Gimla_a_n
+
+    dynasty = dynasty_nithorhin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linenithorhin11
+    mother = linenithorhin12
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = deceitful
+    trait = calm
+    trait = just
+
+    diplomacy = 8
+    martial = 3
+    stewardship = 7
+    intrigue = 6
+    learning = 3
+    prowess = 3
+
+    trait = education_diplomacy_2
+
+    5222.11.22 = {
+        birth = yes
+    }
+
+    5242.6.20 = {
+        add_spouse = linenithorhin14
+    }
+
+    5332.9.21 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linenithorhin14 = {
+    name = Khibile_e_th
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = craven
+    trait = forgiving
+    trait = deceitful
+
+    diplomacy = 7
+    martial = 5
+    stewardship = 4
+    intrigue = 7
+    learning = 6
+    prowess = 6
+
+    trait = education_diplomacy_3
+
+    5214.5.4 = {
+        birth = yes
+    }
+
+    5341.4.4 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linenithorhin15 = {
+    name = Karbazi_i_r
+
+    dynasty = dynasty_nithorhin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linenithorhin13
+    mother = linenithorhin14
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = generous
+    trait = patient
+    trait = content
+
+    diplomacy = 4
+    martial = 7
+    stewardship = 4
+    intrigue = 5
+    learning = 4
+    prowess = 4
+
+    trait = education_martial_3
+
+    5246.6.26 = {
+        birth = yes
+    }
+
+    5280.12.15 = {
+        add_spouse = linenithorhin16
+    }
+
+    5360.11.5 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linenithorhin16 = {
+    name = Tamrihil
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = forgiving
+    trait = fickle
+    trait = lustful
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 5
+    intrigue = 4
+    learning = 6
+    prowess = 5
+
+    trait = education_learning_2
+
+    5239.8.4 = {
+        birth = yes
+    }
+
+    5360.12.13 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linenithorhin17 = { # RoA ruler
+    name = Na_a_lo_o_da_a_n
+
+    dynasty = dynasty_nithorhin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linenithorhin15
+    mother = linenithorhin16
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = diligent
+    trait = ambitious
+    trait = greedy
+
+    diplomacy = 8
+    martial = 2
+    stewardship = 1
+    intrigue = 7
+    learning = 4
+    prowess = 5
+
+    trait = education_diplomacy_1
+
+    5284.4.17 = {
+        birth = yes
+    }
+
+    5326.10.10 = {
+        add_spouse = linenithorhin18
+    }
+
+    5416.10.11 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linenithorhin18 = {
+    name = I_I_banihil
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = impatient
+    trait = honest
+    trait = ambitious
+
+    diplomacy = 4
+    martial = 6
+    stewardship = 5
+    intrigue = 5
+    learning = 7
+    prowess = 6
+
+    trait = education_learning_1
+
+    5276.3.12 = {
+        birth = yes
+    }
+
+    5414.12.3 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linenithorhin19 = {
+    name = Zabatha_a_n
+
+    dynasty = dynasty_nithorhin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linenithorhin17
+    mother = linenithorhin18
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = greedy
+    trait = lazy
+    trait = sadistic
+
+    diplomacy = 5
+    martial = 5
+    stewardship = 5
+    intrigue = 4
+    learning = 3
+    prowess = 5
+
+    trait = education_diplomacy_4
+
+    5326.1.24 = {
+        birth = yes
+    }
+
+    5355.9.16 = {
+        add_spouse = linenithorhin20
+    }
+
+    5440.8.14 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linenithorhin20 = {
+    name = Isilaphe_e_l
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = wrathful
+    trait = content
+    trait = greedy
+
+    diplomacy = 8
+    martial = 5
+    stewardship = 4
+    intrigue = 9
+    learning = 3
+    prowess = 4
+
+    trait = education_intrigue_2
+
+    5320.6.6 = {
+        birth = yes
+    }
+
+    5423.9.3 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linenithorhin21 = {
+    name = Isilaphe_e_l
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+	dynasty = dynasty_nithorhin
+
+    father = linenithorhin15
+    mother = linenithorhin16
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+	trait = bossy
+	trait = beauty_good_2
+
+    diplomacy = 5
+    martial = 5
+    stewardship = 5
+    intrigue = 2
+    learning = 5
+    prowess = 6
+
+    5280.1.25 = {
+        birth = yes
+    }
+	
+	5296.1.15 = {
+		trait = honest
+		trait = callous
+		trait = cynical
+		trait = education_diplomacy_2
+	}
+
+    5423.8.10 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+### Phazganihin dynasty
+linephazganihin1 = {
+    name = Agandu_u_r
+
+    dynasty = dynasty_phazganihin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = humble
+    trait = fickle
+    trait = gluttonous
+
+    diplomacy = 5
+    martial = 7
+    stewardship = 5
+    intrigue = 2
+    learning = 4
+    prowess = 7
+
+    trait = education_martial_3
+
+    5010.7.8 = {
+        birth = yes
+    }
+
+    5040.12.10 = {
+        add_spouse = linephazganihin2
+    }
+
+    5146.12.4 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linephazganihin2 = {
+    name = Avale_e_phe_e_l
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = craven
+    trait = callous
+    trait = forgiving
+
+    diplomacy = 4
+    martial = 6
+    stewardship = 1
+    intrigue = 6
+    learning = 4
+    prowess = 4
+
+    trait = education_martial_3
+
+    5023.3.27 = {
+        birth = yes
+    }
+
+    5151.3.13 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linephazganihin3 = {
+    name = Zimrupa_a_n
+
+    dynasty = dynasty_phazganihin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linephazganihin1
+    mother = linephazganihin2
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = paranoid
+    trait = humble
+    trait = sadistic
+
+    diplomacy = 3
+    martial = 6
+    stewardship = 9
+    intrigue = 4
+    learning = 4
+    prowess = 3
+
+    trait = education_stewardship_4
+
+    5050.12.27 = {
+        birth = yes
+    }
+
+    5086.10.1 = {
+        add_spouse = linephazganihin4
+    }
+
+    5158.11.22 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linephazganihin4 = {
+    name = Gimilinzi_i_
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = wrathful
+    trait = gluttonous
+    trait = lazy
+
+    diplomacy = 1
+    martial = 4
+    stewardship = 4
+    intrigue = 4
+    learning = 8
+    prowess = 9
+
+    trait = education_learning_2
+
+    5042.12.12 = {
+        birth = yes
+    }
+
+    5167.4.17 = {
+        death = { death_reason = death_cancer }
+    }
+}
+
+linephazganihin5 = {
+    name = Adu_u_naba_a_r
+
+    dynasty = dynasty_phazganihin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linephazganihin3
+    mother = linephazganihin4
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = generous
+    trait = patient
+    trait = stubborn
+
+    diplomacy = 3
+    martial = 3
+    stewardship = 5
+    intrigue = 2
+    learning = 4
+    prowess = 8
+
+    trait = education_stewardship_2
+
+    5092.5.1 = {
+        birth = yes
+    }
+
+    5135.4.4 = {
+        add_spouse = linephazganihin6
+    }
+
+    5151.8.27 = {
+        death = { death_reason = death_smallpox }
+    }
+}
+
+linephazganihin6 = {
+    name = Amme_e_th
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = compassionate
+    trait = just
+    trait = arrogant
+
+    diplomacy = 4
+    martial = 3
+    stewardship = 4
+    intrigue = 6
+    learning = 7
+    prowess = 7
+
+    trait = education_learning_1
+
+    5086.8.11 = {
+        birth = yes
+    }
+
+    5207.6.13 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linephazganihin7 = {
+    name = Balkazi_i_r
+
+    dynasty = dynasty_phazganihin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linephazganihin5
+    mother = linephazganihin6
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = arbitrary
+    trait = shy
+    trait = forgiving
+
+    diplomacy = 3
+    martial = 2
+    stewardship = 3
+    intrigue = 9
+    learning = 1
+    prowess = 5
+
+    trait = education_intrigue_2
+
+    5136.5.6 = {
+        birth = yes
+    }
+
+    5175.5.8 = {
+        add_spouse = linephazganihin8
+    }
+
+    5261.2.11 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linephazganihin8 = {
+    name = Balkali_i_
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = lazy
+    trait = just
+    trait = honest
+
+    diplomacy = 2
+    martial = 8
+    stewardship = 5
+    intrigue = 5
+    learning = 4
+    prowess = 3
+
+    trait = education_martial_3
+
+    5129.1.24 = {
+        birth = yes
+    }
+
+    5258.5.15 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linephazganihin9 = {
+    name = Aphanuzi_i_r
+
+    dynasty = dynasty_phazganihin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linephazganihin7
+    mother = linephazganihin8
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = paranoid
+    trait = brave
+    trait = ambitious
+
+    diplomacy = 2
+    martial = 4
+    stewardship = 2
+    intrigue = 1
+    learning = 4
+    prowess = 6
+
+    trait = education_martial_2
+
+    5176.3.2 = {
+        birth = yes
+    }
+
+    5209.2.15 = {
+        add_spouse = linephazganihin10
+    }
+
+    5294.2.26 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linephazganihin10 = {
+    name = Azrubari_i_
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = greedy
+    trait = forgiving
+    trait = lustful
+
+    diplomacy = 5
+    martial = 8
+    stewardship = 4
+    intrigue = 2
+    learning = 5
+    prowess = 5
+
+    trait = education_martial_2
+
+    5168.9.14 = {
+        birth = yes
+    }
+
+    5287.9.13 = {
+        death = { death_reason = death_smallpox }
+    }
+}
+
+linephazganihin11 = {
+    name = Bala_a_kha_a_n
+
+    dynasty = dynasty_phazganihin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linephazganihin9
+    mother = linephazganihin10
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = humble
+    trait = lustful
+    trait = compassionate
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 6
+    intrigue = 6
+    learning = 3
+    prowess = 6
+
+    trait = education_stewardship_2
+
+    5216.9.14 = {
+        birth = yes
+    }
+
+    5241.6.26 = {
+        add_spouse = linephazganihin12
+    }
+
+    5326.3.12 = {
+        death = { death_reason = death_murder  }
+    }
+}
+
+linephazganihin12 = {
+    name = Azrune_e_th
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = fickle
+    trait = diligent
+    trait = gregarious
+
+    diplomacy = 3
+    martial = 4
+    stewardship = 1
+    intrigue = 5
+    learning = 3
+    prowess = 7
+
+    trait = education_intrigue_3
+
+    5206.6.26 = {
+        birth = yes
+    }
+
+    5328.3.12 = {
+        death = { death_reason = death_typhus }
+    }
+}
+
+linephazganihin13 = {
+    name = Imruzi_i_r
+
+    dynasty = dynasty_phazganihin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linephazganihin11
+    mother = linephazganihin12
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = deceitful
+    trait = calm
+    trait = just
+
+    diplomacy = 8
+    martial = 3
+    stewardship = 7
+    intrigue = 6
+    learning = 3
+    prowess = 3
+
+    trait = education_diplomacy_2
+
+    5252.9.7 = {
+        birth = yes
+    }
+
+    5286.5.26 = {
+        add_spouse = linephazganihin14
+    }
+
+    5370.12.21 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linephazganihin14 = {
+    name = Gimilinzi_i_
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = craven
+    trait = forgiving
+    trait = deceitful
+
+    diplomacy = 7
+    martial = 5
+    stewardship = 4
+    intrigue = 7
+    learning = 6
+    prowess = 6
+
+    trait = education_diplomacy_3
+
+    5242.7.23 = {
+        birth = yes
+    }
+
+    5361.4.12 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linephazganihin15 = {
+    name = Azgarzi_i_r
+
+    dynasty = dynasty_phazganihin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linephazganihin13
+    mother = linephazganihin14
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = arrogant
+    trait = patient
+    trait = brave
+    trait = inbred
+
+    diplomacy = 4
+    martial = 7
+    stewardship = 4
+    intrigue = 5
+    learning = 4
+    prowess = 4
+
+    trait = education_martial_3
+
+    5286.8.11 = {
+        birth = yes
+    }
+
+    5306.3.9 = {
+        add_spouse = linephazganihin16
+    }
+
+    5405.6.15 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linephazganihin16 = {
+    name = Kastaphe_e_l
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = forgiving
+    trait = fickle
+    trait = lustful
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 5
+    intrigue = 4
+    learning = 6
+    prowess = 5
+
+    trait = education_learning_2
+
+    5279.3.28 = {
+        birth = yes
+    }
+
+    5391.9.16 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linephazganihin17 = {
+    name = Zabatha_a_n
+
+    dynasty = dynasty_phazganihin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linephazganihin15
+    mother = linephazganihin16
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1   
+
+    trait = gluttonous
+    trait = lazy
+    trait = calm
+
+    trait = hashishiyah
+    trait = comfort_eater
+    trait = intellect_bad_1    
+
+    diplomacy = 8
+    martial = 2
+    stewardship = 1
+    intrigue = 7
+    learning = 4
+    prowess = 5
+
+    trait = education_diplomacy_1
+
+    5320.9.19 = {
+        birth = yes
+    }
+
+    5363.10.8 = {
+        add_spouse = linephazganihin18
+    }
+
+    5427.1.5 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linephazganihin18 = {
+    name = Ga_a_lare_e_th
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = impatient
+    trait = honest
+    trait = ambitious
+
+    diplomacy = 4
+    martial = 6
+    stewardship = 5
+    intrigue = 5
+    learning = 7
+    prowess = 6
+
+    trait = education_learning_1
+
+    5312.4.1 = {
+        birth = yes
+    }
+
+    5419.11.12 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linephazganihin19 = {
+    name = Agandu_u_r
+
+    dynasty = dynasty_phazganihin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linephazganihin13
+    mother = linephazganihin14
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = greedy
+    trait = lazy
+    trait = sadistic
+
+    diplomacy = 5
+    martial = 5
+    stewardship = 5
+    intrigue = 4
+    learning = 3
+    prowess = 5
+
+    trait = education_diplomacy_4
+
+    5288.12.24 = {
+        birth = yes
+    }
+
+    5325.1.3 = {
+        add_spouse = linephazganihin20
+    }
+
+    5405.5.26 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linephazganihin20 = {
+    name = Minule_e_th
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = wrathful
+    trait = content
+    trait = greedy
+
+    diplomacy = 8
+    martial = 5
+    stewardship = 4
+    intrigue = 9
+    learning = 3
+    prowess = 4
+
+    trait = education_intrigue_2
+
+    5282.1.22 = {
+        birth = yes
+    }
+
+    5384.6.6 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linephazganihin21 = {
+    name = Ga_a_lare_e_th
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linephazganihin19
+    mother = linephazganihin20
+	dynasty = dynasty_phazganihin
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = honest
+    trait = callous
+    trait = cynical
+
+    diplomacy = 5
+    martial = 5
+    stewardship = 5
+    intrigue = 2
+    learning = 5
+    prowess = 6
+
+    trait = education_diplomacy_2
+
+    5327.11.27 = {
+        birth = yes
+    }
+
+    5451.2.26 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linephazganihin22 = {
+    name = Sarazili_i_
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linephazganihin19
+    mother = linephazganihin20
+	dynasty = dynasty_phazganihin
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = gluttonous
+    trait = craven
+    trait = honest
+
+    diplomacy = 5
+    martial = 7
+    stewardship = 3
+    intrigue = 9
+    learning = 6
+    prowess = 6
+
+    trait = education_intrigue_4
+
+    5328.10.8 = {
+        birth = yes
+    }
+
+    5449.4.28 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linephazganihin23 = {
+    name = Sapazi_i_r
+
+    dynasty = dynasty_phazganihin
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linephazganihin19
+    mother = linephazganihin20
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = callous
+    trait = gluttonous
+    trait = patient
+
+    diplomacy = 1
+    martial = 3
+    stewardship = 2
+    intrigue = 5
+    learning = 4
+    prowess = 3
+
+    trait = education_intrigue_2
+
+    5329.12.22 = {
+        birth = yes
+    }
+
+    5379.3.21 = {
+        add_spouse = linephazganihin24
+    }
+
+    5459.8.25 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linephazganihin24 = {
+    name = Avale_e_phe_e_l
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = content
+    trait = cynical
+    trait = vengeful
+
+    diplomacy = 3
+    martial = 7
+    stewardship = 3
+    intrigue = 5
+    learning = 3
+    prowess = 7
+
+    trait = education_martial_3
+
+    5323.8.6 = {
+        birth = yes
+    }
+
+    5429.8.2 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linephazganihin25 = {
+    name = Marme_e_phe_e_l
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linephazganihin13
+    mother = linephazganihin14
+	dynasty = dynasty_phazganihin
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = humble
+    trait = compassionate
+    trait = honest
+
+    diplomacy = 3
+    martial = 7
+    stewardship = 3
+    intrigue = 4
+    learning = 2
+    prowess = 4
+
+    trait = education_martial_1
+
+    5289.5.18 = {
+        birth = yes
+    }
+
+    5420.1.26 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+### Dynasty Zôrzathôn
+linezorzathon1 = {
+    name = Azu_u_lzi_i_r
+
+    dynasty = dynasty_zorzathon
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = humble
+    trait = fickle
+    trait = gluttonous
+
+    diplomacy = 5
+    martial = 7
+    stewardship = 5
+    intrigue = 2
+    learning = 4
+    prowess = 7
+
+    trait = education_martial_3
+
+    5015.10.19 = {
+        birth = yes
+    }
+
+    5035.9.5 = {
+        add_spouse = linezorzathon2
+    }
+
+    5115.7.4 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linezorzathon2 = {
+    name = Lo_o_miphe_e_l
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = craven
+    trait = callous
+    trait = forgiving
+
+    diplomacy = 4
+    martial = 6
+    stewardship = 1
+    intrigue = 6
+    learning = 4
+    prowess = 4
+
+    trait = education_martial_3
+
+    5018.12.9 = {
+        birth = yes
+    }
+
+    5152.2.22 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linezorzathon3 = {
+    name = Aba_a_ruzo_o_r
+
+    dynasty = dynasty_zorzathon
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linezorzathon1
+    mother = linezorzathon2
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = paranoid
+    trait = humble
+    trait = sadistic
+
+    diplomacy = 3
+    martial = 6
+    stewardship = 9
+    intrigue = 4
+    learning = 4
+    prowess = 3
+
+    trait = education_stewardship_4
+
+    5049.3.10 = {
+        birth = yes
+    }
+
+    5089.4.24 = {
+        add_spouse = linezorzathon4
+    }
+
+    5179.6.10 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linezorzathon4 = {
+    name = Go_o_rdahil
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = wrathful
+    trait = gluttonous
+    trait = lazy
+
+    diplomacy = 1
+    martial = 4
+    stewardship = 4
+    intrigue = 4
+    learning = 8
+    prowess = 9
+
+    trait = education_learning_2
+
+    5040.4.17 = {
+        birth = yes
+    }
+
+    5149.7.19 = {
+        death = { death_reason = death_cancer }
+    }
+}
+
+linezorzathon5 = {
+    name = Marme_e_do_o_n
+
+    dynasty = dynasty_zorzathon
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linezorzathon3
+    mother = linezorzathon4
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = generous
+    trait = patient
+    trait = stubborn
+
+    diplomacy = 3
+    martial = 3
+    stewardship = 5
+    intrigue = 2
+    learning = 4
+    prowess = 8
+
+    trait = education_stewardship_2
+
+    5090.5.6 = {
+        birth = yes
+    }
+
+    5124.6.16 = {
+        add_spouse = linezorzathon6
+    }
+
+    5216.11.28 = {
+        death = { death_reason = death_smallpox }
+    }
+}
+
+linezorzathon6 = {
+    name = Lo_o_miphe_e_l
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = compassionate
+    trait = just
+    trait = arrogant
+
+    diplomacy = 4
+    martial = 3
+    stewardship = 4
+    intrigue = 6
+    learning = 7
+    prowess = 7
+
+    trait = education_learning_1
+
+    5083.12.11 = {
+        birth = yes
+    }
+
+    5191.11.24 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linezorzathon7 = {
+    name = Ni_i_lo_o_zi_i_r
+
+    dynasty = dynasty_zorzathon
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linezorzathon5
+    mother = linezorzathon6
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = arbitrary
+    trait = shy
+    trait = forgiving
+
+    diplomacy = 3
+    martial = 2
+    stewardship = 3
+    intrigue = 9
+    learning = 1
+    prowess = 5
+
+    trait = education_intrigue_2
+
+    5131.2.9 = {
+        birth = yes
+    }
+
+    5171.11.23 = {
+        add_spouse = linezorzathon8
+    }
+
+    5244.7.22 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linezorzathon8 = {
+    name = Naldu_u_re_e_th
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = lazy
+    trait = just
+    trait = honest
+
+    diplomacy = 2
+    martial = 8
+    stewardship = 5
+    intrigue = 5
+    learning = 4
+    prowess = 3
+
+    trait = education_martial_3
+
+    5124.7.17 = {
+        birth = yes
+    }
+
+    5239.9.24 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linezorzathon9 = {
+    name = Khibilun
+
+    dynasty = dynasty_zorzathon
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linezorzathon7
+    mother = linezorzathon8
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = paranoid
+    trait = brave
+    trait = ambitious
+
+    diplomacy = 2
+    martial = 4
+    stewardship = 2
+    intrigue = 1
+    learning = 4
+    prowess = 6
+
+    trait = education_martial_2
+
+    5174.1.18 = {
+        birth = yes
+    }
+
+    5214.4.10 = {
+        add_spouse = linezorzathon10
+    }
+
+    5304.5.16 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linezorzathon10 = {
+    name = Khara_a_hil
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = greedy
+    trait = forgiving
+    trait = lustful
+
+    diplomacy = 5
+    martial = 8
+    stewardship = 4
+    intrigue = 2
+    learning = 5
+    prowess = 5
+
+    trait = education_martial_2
+
+    5164.4.16 = {
+        birth = yes
+    }
+
+    5284.8.12 = {
+        death = { death_reason = death_smallpox }
+    }
+}
+
+linezorzathon11 = {
+    name = Zimrupa_a_n
+
+    dynasty = dynasty_zorzathon
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linezorzathon9
+    mother = linezorzathon10
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = humble
+    trait = lustful
+    trait = compassionate
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 6
+    intrigue = 6
+    learning = 3
+    prowess = 6
+
+    trait = education_stewardship_2
+
+    5214.6.17 = {
+        birth = yes
+    }
+
+    5236.12.3 = {
+        add_spouse = linezorzathon12
+    }
+
+    5271.4.23 = {
+        death = { death_reason = death_murder  }
+    }
+}
+
+linezorzathon12 = {
+    name = Sarazili_i_
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = fickle
+    trait = diligent
+    trait = gregarious
+
+    diplomacy = 3
+    martial = 4
+    stewardship = 1
+    intrigue = 5
+    learning = 3
+    prowess = 7
+
+    trait = education_intrigue_3
+
+    5204.10.2 = {
+        birth = yes
+    }
+
+    5261.8.1 = {
+        death = { death_reason = death_typhus }
+    }
+}
+
+linezorzathon13 = {
+    name = Gimlibe_e_n
+
+    dynasty = dynasty_zorzathon
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linezorzathon11
+    mother = linezorzathon12
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = deceitful
+    trait = calm
+    trait = just
+
+    diplomacy = 8
+    martial = 3
+    stewardship = 7
+    intrigue = 6
+    learning = 3
+    prowess = 3
+
+    trait = education_diplomacy_2
+
+    5252.3.3 = {
+        birth = yes
+    }
+
+    5277.3.27 = {
+        add_spouse = linezorzathon14
+    }
+
+    5354.6.25 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linezorzathon14 = {
+    name = Mu_u_re_e_th
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = craven
+    trait = forgiving
+    trait = deceitful
+
+    diplomacy = 7
+    martial = 5
+    stewardship = 4
+    intrigue = 7
+    learning = 6
+    prowess = 6
+
+    trait = education_diplomacy_3
+
+    5243.2.11 = {
+        birth = yes
+    }
+
+    5349.11.7 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linezorzathon15 = {
+    name = Bala_a_kha_a_n
+
+    dynasty = dynasty_zorzathon
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linezorzathon13
+    mother = linezorzathon14
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = greedy
+    trait = patient
+    trait = wrathful
+
+    diplomacy = 4
+    martial = 7
+    stewardship = 4
+    intrigue = 5
+    learning = 4
+    prowess = 4
+
+    trait = education_martial_3
+
+    5281.9.7 = {
+        birth = yes
+    }
+
+    5318.6.13 = {
+        add_spouse = linezorzathon16
+    }
+
+    5410.10.27 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linezorzathon16 = {
+    name = Azrubari_i_
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = forgiving
+    trait = fickle
+    trait = lustful
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 5
+    intrigue = 4
+    learning = 6
+    prowess = 5
+
+    trait = education_learning_2
+
+    5273.12.25 = {
+        birth = yes
+    }
+
+    5382.4.23 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linezorzathon17 = {
+    name = Zimrupa_a_n
+
+    dynasty = dynasty_zorzathon
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linezorzathon15
+    mother = linezorzathon16
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = wrathful
+    trait = lustful
+    trait = fickle
+
+    diplomacy = 8
+    martial = 2
+    stewardship = 1
+    intrigue = 7
+    learning = 4
+    prowess = 5
+
+    trait = education_diplomacy_1
+
+    5319.7.14 = {
+        birth = yes
+    }
+
+    5358.2.7 = {
+        add_spouse = linezorzathon18
+    }
+
+    5450.10.14 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linezorzathon18 = {
+    name = Nardu_u_phe_e_l
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = impatient
+    trait = honest
+    trait = ambitious
+
+    diplomacy = 4
+    martial = 6
+    stewardship = 5
+    intrigue = 5
+    learning = 7
+    prowess = 6
+
+    trait = education_learning_1
+
+    5310.1.3 = {
+        birth = yes
+    }
+
+    5413.5.6 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linezorzathon19 = {
+    name = Ni_i_lo_o_zi_i_r
+
+    dynasty = dynasty_zorzathon
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linezorzathon15
+    mother = linezorzathon16
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = greedy
+    trait = lazy
+    trait = sadistic
+
+    diplomacy = 5
+    martial = 5
+    stewardship = 5
+    intrigue = 4
+    learning = 3
+    prowess = 5
+
+    trait = education_diplomacy_4
+
+    5321.6.20 = {
+        birth = yes
+    }
+
+    5355.8.21 = {
+        add_spouse = linezorzathon20
+    }
+
+    5454.8.5 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linezorzathon20 = {
+    name = Azrubari_i_
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = wrathful
+    trait = content
+    trait = greedy
+
+    diplomacy = 8
+    martial = 5
+    stewardship = 4
+    intrigue = 9
+    learning = 3
+    prowess = 4
+
+    trait = education_intrigue_2
+
+    5315.11.27 = {
+        birth = yes
+    }
+
+    5426.2.26 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linezorzathon21 = {
+    name = Gimilinzi_i_
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+	dynasty = dynasty_zorzathon
+
+    father = linezorzathon15
+    mother = linezorzathon16
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = honest
+    trait = callous
+    trait = cynical
+
+    diplomacy = 5
+    martial = 5
+    stewardship = 5
+    intrigue = 2
+    learning = 5
+    prowess = 6
+
+    trait = education_diplomacy_2
+
+    5322.8.20 = {
+        birth = yes
+    }
+
+    5428.5.18 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linezorzathon22 = {
+    name = Azruzihil
+    female = yes
+
+    religion = path_of_zigur
+    culture = tanturaki
+
+    father = linezorzathon13
+    mother = linezorzathon14
+	dynasty = dynasty_zorzathon
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_1
+
+    trait = gluttonous
+    trait = craven
+    trait = honest
+
+    diplomacy = 5
+    martial = 7
+    stewardship = 3
+    intrigue = 9
+    learning = 6
+    prowess = 6
+
+    trait = education_intrigue_4
+
+    5282.7.20 = {
+        birth = yes
+    }
+
+    5390.5.13 = {
+        death = { death_reason = death_natural_causes }
     }
 }
 
@@ -105239,6 +110782,7 @@ lineofziranihin3 = { # RoA ruler
     dynasty = dynasty_ziranihin
     religion = faith_thani_hazad
     culture = kharadunaim
+    dna = lomizir_dna
 
     sexuality = heterosexual
 
@@ -105280,6 +110824,7 @@ lineofziranihin4 = {
     dynasty = dynasty_ziranihin
     religion = faith_thani_hazad
     culture = kharadunaim
+    dna = nilozir_dna
 
     sexuality = heterosexual
 	father = lineofziranihin1

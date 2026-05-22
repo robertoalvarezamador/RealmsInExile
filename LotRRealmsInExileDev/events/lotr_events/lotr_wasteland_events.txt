@@ -522,9 +522,7 @@ wastelands.0006 = {
 					OR = {
 						is_dwarf = yes
 						is_orc = yes
-						is_nazgul = yes
-						is_istari = yes
-						is_maiar = yes
+						cannot_be_killed = yes
 					}
 				}
 				every_sub_realm_county = {
@@ -11761,6 +11759,21 @@ wastelands.3305 = {
 	}
 }
 
+wastelands.9997 = {
+	hidden = yes
+	trigger = { scope:scoped_county.title_province = { has_ongoing_construction = no } }
+
+	immediate = {
+		if = {
+			limit = {
+				scope:scoped_county.holder = scope:temporary_title_holder 
+				scope:scoped_county.title_province = { has_ongoing_construction = no }
+			}
+			ai_attempt_to_build_building_effect = yes
+		}
+	}
+}
+
 wastelands.9998 = {
 	hidden = yes
 
@@ -11780,9 +11793,9 @@ wastelands.9999 = {
 	immediate = {
 		scope:scoped_county.holder = { save_scope_as = original_title_holder }
 
-		error_log = "[original_title_holder.GetLogName] | WAC | Original Title Holder"
-		error_log = "[temporary_title_holder.GetLogName] | WAC | Temporary Title Holder"
-		error_log = "[scoped_county.GetLogName] | WAC | Title To Transfer"
+		# error_log = "[original_title_holder.GetLogName] | WAC | Original Title Holder"
+		# error_log = "[temporary_title_holder.GetLogName] | WAC | Temporary Title Holder"
+		# error_log = "[scoped_county.GetLogName] | WAC | Title To Transfer"
 
 		lotr_WAC_transfer_titles_effect = {
 			COUNTY = scope:scoped_county
@@ -11793,7 +11806,7 @@ wastelands.9999 = {
 				scope:temporary_title_holder = { is_ruler = yes highest_held_title_tier >= tier_county }
 				scope:original_title_holder = { is_ruler = yes highest_held_title_tier >= tier_county }
 			}
-			error_log = "WAC | Set government of [original_title_holder.GetLogName]"
+			# error_log = "WAC | Set government of [original_title_holder.GetLogName]"
 			scope:original_title_holder = {
 				switch = {
 					trigger = government_has_flag
@@ -11809,8 +11822,8 @@ wastelands.9999 = {
 				}
 			}
 		}
-		error_log = "WAC | Government Change Complete"
-		error_log_scopes = yes
+		# error_log = "WAC | Government Change Complete"
+		# error_log_scopes = yes
 	}
 	option = {
 		name = LOREM_IPSUM_TITLE
@@ -11823,43 +11836,15 @@ wastelands.9999 = {
 			add_prestige = var:prestige_to_add
 		}
 		if = {
-			limit = { scope:scoped_county.title_province = { barony_controller = scope:temporary_title_holder has_ongoing_construction = no } }
-			error_log = "AI BUILD BLOCKER"
-			error_log_scopes = yes
+			limit = {
+				scope:scoped_county.holder = scope:temporary_title_holder 
+				scope:scoped_county.title_province = { has_ongoing_construction = no }
+			}
 			ai_attempt_to_build_building_effect = yes
 		}
+		trigger_event = wastelands.9997
 	}
 	after = {
-		# if = {
-		# 	limit = { scope:scoped_county.title_province = { has_ongoing_construction = no } }
-		# 	error_log = "AI BUILD BLOCKER V2"
-		# 	error_log_scopes = yes
-		# 	ai_attempt_to_build_building_effect = yes
-		# }
-		# if = {
-		# 	limit = { scope:scoped_county.title_province = { has_ongoing_construction = no } }
-		# 	error_log = "AI BUILD BLOCKER V3"
-		# 	error_log_scopes = yes
-		# 	ai_attempt_to_build_building_effect = yes
-		# }
-		# if = {
-		# 	limit = { scope:scoped_county.title_province = { has_ongoing_construction = no } }
-		# 	error_log = "AI BUILD BLOCKER V4"
-		# 	error_log_scopes = yes
-		# 	ai_attempt_to_build_building_effect = yes
-		# }
-		# if = {
-		# 	limit = { scope:scoped_county.title_province = { has_ongoing_construction = no } }
-		# 	v = "AI BUILD BLOCKER V5"
-		# 	error_log_scopes = yes
-		# 	ai_attempt_to_build_building_effect = yes
-		# }
-		# if = {
-		# 	limit = { scope:scoped_county.title_province = { has_ongoing_construction = no } }
-		# 	error_log = "AI BUILD BLOCKER V6"
-		# 	error_log_scopes = yes
-		# 	ai_attempt_to_build_building_effect = yes
-		# }
 
 		lotr_WAC_transfer_titles_effect = {
 			COUNTY = scope:scoped_county

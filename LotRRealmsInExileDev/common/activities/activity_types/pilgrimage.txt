@@ -3203,7 +3203,7 @@
 		environment = "environment_event_farms"
 		ambience = "event:/SFX/Events/Backgrounds/fields_farms_day"
 	}
-	background = {
+	background = { # Dol Amroth
 		trigger = {
 			activity_location.county = title:c_dol_amroth
 		}
@@ -3211,13 +3211,13 @@
 		environment = "environment_event_docks"
 		ambience = "event:/SFX/Events/Backgrounds/docks_day"
 	}
-	background = {
+	background = { # Annuminas
 		trigger = {
 			activity_location.county = title:c_annuminas
 		}
 		texture = "gfx/interface/illustrations/event_scenes/annuminas.dds"
-		environment = "environment_event_docks"
-		ambience = "event:/SFX/Events/Backgrounds/docks_day"
+		environment = "environment_event_mountains"
+		ambience = "event:/SFX/Events/Backgrounds/mountains_day"
 	}
 	background = {
 		trigger = {
@@ -3231,9 +3231,32 @@
 		trigger = {
 			activity_location.county = title:c_caras_galadhon
 		}
-		texture = "gfx/interface/illustrations/event_scenes/lorien_day.dds"
-		environment = "environment_event_forest"
-		ambience = "event:/SFX/Events/Backgrounds/deciduous_forest_day"
+		texture = "gfx/interface/illustrations/event_scenes/lorien_night.dds"
+		environment = "environment_event_alley"
+		ambience = "event:/SFX/Events/Backgrounds/city_alley_night"
+	}
+	background = { # Amon Lanc
+		trigger = {
+			activity_location.county = title:c_amon_lanc
+		}
+		texture = "gfx/interface/illustrations/event_scenes/amon_lanc.dds"
+		environment = "environment_event_mountains"
+		ambience = "event:/SFX/Events/Backgrounds/mountains_day"
+	}
+	background = { # Mithlond
+		trigger = {
+			activity_location.county = {
+				OR = {
+					this = title:c_mithannunlond
+					this = title:c_mithrhulond
+					this = title:c_forlond
+					this = title:c_harlond
+				}
+			}
+		}
+		texture = "gfx/interface/illustrations/event_scenes/grey_havens.dds"
+		environment = "environment_event_docks"
+		ambience = "event:/SFX/Events/Backgrounds/docks_day"
 	}
 	background = {
 		trigger = {
@@ -3242,6 +3265,59 @@
 		texture = "gfx/interface/illustrations/event_scenes/volcanic_plains.dds"
 		environment = "environment_event_bp1_desert"
 		ambience = "event:/SFX/Events/Backgrounds/burning_building"
+	}
+	background = { # Dwarven
+		trigger = {
+			activity_location.culture = { is_dwarf_culture = yes }
+		}
+		texture = "gfx/interface/illustrations/event_scenes/dwarven_gate.dds"
+		environment = "environment_travel_farmlands"
+		ambience = "event:/SFX/Events/Backgrounds/fields_farms_day"
+	}
+	background = { #Elven - Lorien
+		trigger = {
+			activity_location = {
+				culture = { is_elf_culture = yes }
+				terrain = mallorn_forest
+			}
+		}
+		texture = "gfx/interface/illustrations/event_scenes/nimrodel.dds"
+		environment = "environment_event_forest"
+		ambience = "event:/DLC/EP2/SFX/Events/Grand_Activities/Hunts/ep2_event_grand_hunt_waterbank"
+	}
+	background = { #Elven - desertic
+		trigger = {
+			activity_location = {
+				culture = { is_elf_culture = yes }
+				OR = {
+					terrain = drylands
+					terrain = desert
+					terrain = oasis
+					terrain = desert_mountains
+					terrain = red_desert
+					terrain = dune_sea
+				}
+			}
+		}
+		texture = "gfx/interface/illustrations/event_scenes/temple_dwarven.dds"
+		environment = "environment_event_temple"
+		ambience = "event:/SFX/Events/Backgrounds/temple_generic"
+	}
+	background = { #Elven - temperate
+		trigger = {
+			activity_location.culture = { is_elf_culture = yes }
+		}
+		texture = "gfx/interface/illustrations/event_scenes/fp4_legendary_spring.dds"
+		environment = "environment_legendary_spring" 
+		ambience = "event:/SFX/Events/Backgrounds/FP4/fp4_magic_spring"
+	}
+	background = { # Dunedain generic holy site
+		trigger = {
+			activity_location.culture = { has_cultural_pillar = heritage_dunedain }
+		}
+		texture = "gfx/interface/illustrations/event_scenes/ep3_holysite_gondor.dds"
+		environment = "environment_ep3_holysite_orthodox"
+		ambience = "event:/DLC/EP3/SFX/Events/Event_Images/ep3_evn_eventimage_orthodox_holy_site"
 	}
 	background = {
 		trigger = {
@@ -3275,15 +3351,6 @@
 		environment = "environment_western_holy_site"
 		ambience = "event:/SFX/Events/Backgrounds/temple_christian"
 	}
-	background = { #LotR
-		trigger = {
-			activity_location.culture = { is_dwarf_culture = yes }
-		}
-		texture = "gfx/interface/illustrations/event_scenes/dwarven_gate.dds"
-		environment = "environment_travel_farmlands"
-		ambience = "event:/SFX/Events/Backgrounds/fields_farms_day"
-	}
-	
 	background = {
 		trigger = {
 			OR = {

@@ -1,4 +1,8 @@
-﻿decision_create_dunland_kingdom = { # Create the High Kingdom of Dunhainn
+﻿### "Whom do you serve?" ###
+
+### Dunland Decisions ###
+
+decision_create_dunland_kingdom = { # Create the High Kingdom of Dunhainn
 	title = decision_create_dunland_kingdom
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/decision_dunland_01.dds"
@@ -132,6 +136,141 @@
 	}
 }
 
+decision_integrate_enedhwaith = {
+	title = decision_integrate_enedhwaith
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_council.dds"
+	}
+	
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 0
+		empire = 24
+		hegemony = 24
+	}
+	ai_potential = {
+		always = yes
+	}
+	ai_will_do = {
+		base = 100
+	}
+	selection_tooltip = decision_integrate_enedhwaith_tooltip
+	desc = decision_integrate_enedhwaith_desc
+	confirm_text = decision_integrate_enedhwaith_confirm
+	
+	decision_group_type = realms_in_exile_major
+	
+	is_shown = {
+		is_landed = yes
+		has_primary_title = title:e_dunland
+		NOT = {
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:integrate_enedhwaith_decision
+			}
+		}
+	}
+	is_valid = {
+		completely_controls_region = special_western_enedhwaith
+		prestige_level >= medium_prestige_level
+		is_at_war = no
+		is_independent_ruler = yes
+	}
+	
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_available_adult = yes
+		is_at_war = no
+	}
+	
+	effect = {
+		destroy_title = title:e_enedhwaith
+		title:k_enedhwaith = {
+			set_de_jure_liege_title = root.primary_title
+		}
+		title:k_druwaith = {
+			set_de_jure_liege_title = root.primary_title
+		}
+		title:k_druwaith = {
+			set_de_jure_liege_title = root.primary_title
+		}
+		title:k_saralain = {
+			set_de_jure_liege_title = root.primary_title
+		}
+		add_to_global_variable_list = {
+			name = unavailable_unique_decisions
+			target = flag:integrate_enedhwaith_decision
+		}
+		custom_tooltip = integrate_andrast_decision
+		save_scope_as = restorer
+		trigger_event = dunland.1004
+	}
+
+	ai_will_do = {
+		base = 100
+	}
+}
+
+decision_consult_the_crones = { # Seek the advice of the Old Women of the Mountain
+	title = decision_consult_the_crones
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_dunland_05.dds"
+	}
+
+	sort_order = 500
+	
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 10
+		duchy = 10
+		kingdom = 10
+		empire = 25
+		hegemony = 25
+	}
+	ai_potential = {
+		always = yes
+	}
+
+	selection_tooltip = decision_consult_the_crones_tooltip
+	desc = decision_consult_the_crones_desc
+	confirm_text = decision_consult_the_crones_confirm
+	
+	decision_group_type = realms_in_exile_minor
+	
+	is_shown = {
+		is_ruler = yes 
+		religion = religion:gwathuirim_religion
+		root.capital_province = { geographical_region = middleearth_west_enedhwaith }
+	}
+	is_valid = {
+		OR = {
+			faith = faith:faith_gwathuirim_dynion
+			faith = faith:faith_dunlending_turthalis
+		}
+	}
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_available_adult = yes
+		is_at_war = no
+	}
+	
+	cooldown = { years = 5 }
+	
+	effect = {
+		custom_tooltip = decision_consult_the_crones_tt 
+		start_travel_plan = {
+			destination = province:115 # Dun Thuaidh
+			players_use_planner = no
+			on_arrival_on_action = dunlending_crone_events
+			on_arrival_destinations = all_but_last
+		}
+	}
+}
+
+### Saralain Decisions ###
+
 decision_restore_saralain = { # If Saralain has been destroyed
 	title = decision_restore_saralain
 	picture = {
@@ -224,8 +363,6 @@ decision_restore_saralain = { # If Saralain has been destroyed
 		base = 100
 	}
 }
-
-### Consolidate Saralain Kingdom decision ###
 
 decision_consolidate_saralain = {
 	title = decision_consolidate_saralain
@@ -352,79 +489,3 @@ decision_consolidate_saralain = {
 	}
 }
 
-decision_integrate_enedhwaith = {
-	title = decision_integrate_enedhwaith
-	picture = {
-		reference = "gfx/interface/illustrations/decisions/decision_council.dds"
-	}
-	
-	ai_check_interval_by_tier = {
-		barony = 0
-		county = 0
-		duchy = 0
-		kingdom = 0
-		empire = 24
-		hegemony = 24
-	}
-	ai_potential = {
-		always = yes
-	}
-	ai_will_do = {
-		base = 100
-	}
-	selection_tooltip = decision_integrate_enedhwaith_tooltip
-	desc = decision_integrate_enedhwaith_desc
-	confirm_text = decision_integrate_enedhwaith_confirm
-	
-	decision_group_type = realms_in_exile_major
-	
-	is_shown = {
-		is_landed = yes
-		has_primary_title = title:e_dunland
-		NOT = {
-			is_target_in_global_variable_list = {
-				name = unavailable_unique_decisions
-				target = flag:integrate_enedhwaith_decision
-			}
-		}
-	}
-	is_valid = {
-		completely_controls_region = special_western_enedhwaith
-		prestige_level >= medium_prestige_level
-		is_at_war = no
-		is_independent_ruler = yes
-	}
-	
-	is_valid_showing_failures_only = {
-		is_imprisoned = no
-		is_available_adult = yes
-		is_at_war = no
-	}
-	
-	effect = {
-		destroy_title = title:e_enedhwaith
-		title:k_enedhwaith = {
-			set_de_jure_liege_title = root.primary_title
-		}
-		title:k_druwaith = {
-			set_de_jure_liege_title = root.primary_title
-		}
-		title:k_druwaith = {
-			set_de_jure_liege_title = root.primary_title
-		}
-		title:k_saralain = {
-			set_de_jure_liege_title = root.primary_title
-		}
-		add_to_global_variable_list = {
-			name = unavailable_unique_decisions
-			target = flag:integrate_enedhwaith_decision
-		}
-		custom_tooltip = integrate_andrast_decision
-		save_scope_as = restorer
-		trigger_event = dunland.1004
-	}
-
-	ai_will_do = {
-		base = 100
-	}
-}

@@ -55,6 +55,30 @@ innovation_dunlending_warriors = {
 	custom = unlock_dunlending_axe_hunters
 }
 
+innovation_armored_dunmen_warfare = {
+	group = culture_group_regional
+	culture_era = culture_era_tribal
+	icon = @special_maa_02
+
+	potential = {
+		OR = {
+			has_cultural_pillar = heritage_daen_lintis
+		}
+	}
+
+	can_progress = { #Unlocked by decision
+		custom_description = {
+			text = "innovation_unlocked_by_decision_trigger"
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:decision_eira_dwarven_armor 
+			}
+		}
+	}
+
+	custom = unlock_dunmen_heavy_infantry
+}
+
 ### Hillmen ###
 innovation_hillmen_warfare = {
 	group = culture_group_regional
@@ -1214,12 +1238,6 @@ innovation_volcanic_metallurgy = {	#Yellow Mountain Orc decision reward
 	flag = global_maa
 }
 
-
-
-
-
-
-
 innovation_yellow_mountain_warfare = {
 	group = culture_group_regional
 	culture_era = culture_era_tribal
@@ -1389,25 +1407,25 @@ innovation_knights_of_kharadune_warfare = {
 	flag = global_maa
 }
 
-innovation_conscripts_warfare = {
-	group = culture_group_regional
-	culture_era = culture_era_tribal
-	icon = @special_maa_01
+# innovation_conscripts_warfare = {
+# 	group = culture_group_regional
+# 	culture_era = culture_era_tribal
+# 	icon = @special_maa_01
 
-	potential = {
-		has_cultural_pillar = heritage_southern_adunaic
-		OR = {
-			this = culture:anbalukkhori
-			any_parent_culture_or_above = { this = culture:anbalukkhori }
-			this = culture:south_adunai_colonial
-			this = culture:tanturaki
-		}
-	}
+# 	potential = {
+# 		has_cultural_pillar = heritage_southern_adunaic
+# 		OR = {
+# 			this = culture:anbalukkhori
+# 			any_parent_culture_or_above = { this = culture:anbalukkhori }
+# 			this = culture:south_adunai_colonial
+# 			this = culture:tanturaki
+# 		}
+# 	}
 
-	custom = unlock_indentured_conscripts
+# 	custom = unlock_indentured_conscripts
 	
-	flag = global_maa
-}
+# 	flag = global_maa
+# }
 
 #Eastern Adunai
 innovation_eastern_adunai_warfare = {

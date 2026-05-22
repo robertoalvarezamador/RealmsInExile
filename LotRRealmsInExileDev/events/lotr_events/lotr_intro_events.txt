@@ -1441,6 +1441,10 @@ lotr_intro_events.2017 = { # Introduction to the Bósi of the Iron Garrison (LOT
 	
 	option = { 
 		name = lotr_intro_events.2017.a
+		domicile ?= {
+			change_provisions = miniscule_provisions_gain
+            move_domicile = title:c_west_hall.title_province
+        }
 	}
 }
 
@@ -1542,6 +1546,160 @@ lotr_intro_events.2020 = { # Introduction to Náin the Slakeless of Azanulinbar-
 	
 	option = { 
 		name = lotr_intro_events.2020.a
+	}
+}
+
+lotr_intro_events.2021 = { # Introduction to Glóin Gróinsson of Golden Hall ~ War of the Ring
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.2021.t
+	desc = lotr_intro_events.2021.desc
+	theme = dwarven
+	override_background = { reference = market_dwarven }
+	
+	immediate = { play_music_cue = lotr_cue_dwarves }
+	
+	left_portrait = {
+		character = root
+		animation = personality_greedy
+	}
+
+	right_portrait = {
+		character = character:lineofdurin90
+		animation = personality_honorable
+	}
+
+	lower_left_portrait = {
+		character = character:lineofdurin98
+	}
+
+	lower_center_portrait = {
+		character = character:lineofdurin100
+	}
+
+	lower_right_portrait = {
+		character = character:lineofdurin83
+	}
+	
+	option = { 
+		name = lotr_intro_events.2021.a
+	}
+}
+
+lotr_intro_events.2022 = { # Introduction to Dwalin son of Fundin of Halls of Steel ~ War of the Ring
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.2022.t
+	desc = lotr_intro_events.2022.desc
+	theme = dwarven
+	override_background = { reference = kitchen_dwarven }
+	
+	immediate = { play_music_cue = lotr_cue_dwarves }
+	
+	left_portrait = {
+		character = root
+		animation = marshal_axe
+	}
+
+	right_portrait = {
+		character = character:lineofdurin90
+		animation = personality_honorable
+	}
+
+	lower_left_portrait = {
+		character = character:lineofdurin82
+	}
+
+	lower_center_portrait = {
+		character = character:lineofdurin95
+	}
+
+	lower_right_portrait = {
+		character = character:lineofdurin83
+	}
+	
+	option = { 
+		name = lotr_intro_events.2022.a
+	}
+}
+
+lotr_intro_events.2023 = { # Introduction to Fror II of Uri's Folk ~ Rise of Angmar
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.2023.t
+	desc = lotr_intro_events.2023.desc
+	theme = dwarven
+	override_background = {
+		reference = kitchen_dwarven
+	}
+	
+	left_portrait = {
+		character = scope:fror_II
+		animation = schadenfreude
+	}
+
+	right_portrait = {
+		character = scope:floi
+		animation = steward
+	}
+
+	lower_left_portrait = scope:fulan
+
+	lower_center_portrait = scope:skorgrim_dourhand
+
+	lower_right_portrait = scope:dwalin_V
+
+	immediate = {
+		play_music_cue = lotr_cue_dwarves
+		character:lineofuri65c = { save_scope_as = fulan }
+		character:lineofuri65d = { save_scope_as = floi }
+		character:lineofuri67 = { save_scope_as = fror_II }
+		character:lineofdourhand17 = { save_scope_as = skorgrim_dourhand }
+		character:lineofdwalinV = { save_scope_as = dwalin_V }
+		character:lineofuriV = { save_scope_as = uri_V }
+	}
+
+	option = {
+		name = lotr_intro_events.2023.a
+	}
+}
+
+lotr_intro_events.2024 = { # Introduction to Dwalin V of Dwalin's Folk ~ Rise of Angmar
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.2024.t
+	desc = lotr_intro_events.2024.desc
+	theme = dwarven
+	override_background = {
+		reference = throne_room_dwarf
+	}
+	
+	left_portrait = {
+		character = scope:dwalin_V
+		animation = personality_honorable
+	}
+
+	right_portrait = {
+		character = scope:skorgrim_dourhand
+		animation = disapproval
+	}
+
+	lower_center_portrait = scope:fror_II
+
+	immediate = {
+		play_music_cue = lotr_cue_dwarves
+		
+		character:lineofdwalinI = { save_scope_as = dwalin_I }
+		character:lineofdwalinII = { save_scope_as = dwalin_II }
+		character:lineofdwalinIII = { save_scope_as = dwalin_III }
+		character:lineofdwalinIV = { save_scope_as = dwalin_IV }
+		character:lineofdwalinV = { save_scope_as = dwalin_V }
+		character:lineofdourhand17 = { save_scope_as = skorgrim_dourhand }
+		character:lineofuri67 = { save_scope_as = fror_II }
+	}
+
+	option = {
+		name = lotr_intro_events.2024.a
 	}
 }
 
@@ -3068,8 +3226,8 @@ lotr_intro_events.6014 = { # Introduction to Duinfinn Aramirach, descendant of A
 		reference = carrock
     }
 	left_portrait = {
-		character = scope:elenthorn
-		animation = dead
+		character = scope:mellondir
+		animation = personality_honorable
 	}
 	center_portrait = {
 		character = root
@@ -3081,13 +3239,13 @@ lotr_intro_events.6014 = { # Introduction to Duinfinn Aramirach, descendant of A
 	}
 
 	lower_left_portrait = {
-		character = scope:aramir
+		character = scope:elenthorn
 	}
 	lower_center_portrait = {
-		character = scope:mellondir
+		character = scope:culainn
 	}
 	lower_right_portrait = {
-		character = scope:ruadcara
+		character = scope:aramir
 	}
 	
 	immediate = {
@@ -3097,9 +3255,10 @@ lotr_intro_events.6014 = { # Introduction to Duinfinn Aramirach, descendant of A
 		character:linerhudaur7 = { save_scope_as = aldor }
 		character:linearamir10 = { save_scope_as = ruadcara }
 		character:linearamir1 = { save_scope_as = aramir }  
-		character:linearamir27 = { save_scope_as = duinfinn } 
+		character:linearamir27 = { save_scope_as = duinfinn }
+		character:linearamir33 = { save_scope_as = culainn } 
 		character:linebroccach = { save_scope_as = hwaldar } 
-		character:linemelosse33 = { save_scope_as = mellondir } 
+		character:linemelosse33 = { save_scope_as = mellondir }
 	}
     option = { 
 		name = lotr_intro_events.6014.a
@@ -3107,6 +3266,25 @@ lotr_intro_events.6014 = { # Introduction to Duinfinn Aramirach, descendant of A
             target = character:linebroccach
             reason = rival_covetted_claim
         }
+		if = {
+			limit = {
+				character:linearamir27 = { is_ai = yes }
+			}
+			hidden_effect = {
+				character:linearamir33 = { 
+					if = {
+						limit = { has_trait = cannot_marry }
+						remove_trait = cannot_marry
+					}
+				}
+				character:lineisildur18niece = { 
+					if = {
+						limit = { has_trait = cannot_marry }
+						remove_trait = cannot_marry
+					}
+				}
+			}
+		}
 	}
 }
 
@@ -3400,15 +3578,15 @@ lotr_intro_events.6401 = { # Introduction to Theoden
 	option = {
 		name = lotr_intro_events.6401.a
 		
-		if = { # Gotta account for Shattered World
-			limit = {
-				has_title = title:k_rohan
-			}
-			trigger_event = {
-				id = rohan.0100
-				days = 5
-			}
-		}
+		# if = { # Gotta account for Shattered World
+		# 	limit = {
+		# 		has_title = title:k_rohan
+		# 	}
+		# 	trigger_event = {
+		# 		id = rohan.0100
+		# 		days = 5
+		# 	}
+		# }
 	}
 }
 
@@ -3512,6 +3690,46 @@ lotr_intro_events.6404 = { # Freca
 
 	option = {
 		name = lotr_intro_events.6404.a
+	}
+
+}
+
+lotr_intro_events.6405 = { # Eomund of Aldburg
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.6405.t
+	desc = lotr_intro_events.6405.desc
+	theme = realm
+	override_background = {
+		reference = edoras
+	}
+	left_portrait = {
+		character = root
+		animation = marshal
+	}
+	right_portrait = {
+		character = scope:theoden
+		animation = personality_bold
+	}
+
+	lower_left_portrait = scope:eofor
+	lower_center_portrait = scope:theodwyn
+	lower_right_portrait = scope:eorl
+
+	immediate = {
+		play_music_cue = lotr_cue_rohan
+		character:lineofeofor16 = { save_scope_as = eomund }
+		player_heir = { save_scope_as = eomer }
+		character:lineofeorl2 = { save_scope_as = brego }
+		character:lineofeofor1 = { save_scope_as = eofor }
+		character:lineofeorl1 = { save_scope_as = eorl }
+		character:lineofeorl28 = { save_scope_as = theoden }
+		character:lineofeorl32 = { save_scope_as = theodwyn }
+		character:lineofeofor18 = { save_scope_as = eowyn }
+	}
+
+	option = {
+		name = lotr_intro_events.6405.a
 	}
 
 }
@@ -3905,6 +4123,23 @@ lotr_intro_events.6703 = { # Introduction to Realm-master Lindor of Dorwinion ~ 
 	}
 }
 
+lotr_intro_events.6704 = { # Introduction to Realm-master Hawin of Dorwinion ~ WOTR
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.6704.t
+	desc = lotr_intro_events.6704.desc
+	theme = stewardship_duty_focus
+	override_background = { reference = fp2_garden }
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	
+	option = { # A delicate balance, but one I am born to maintain.
+		name = lotr_intro_events.6704.a
+	}
+}
+
 ### Bellakar and Far Harad ###
 
 lotr_intro_events.6801 = { # Introduction to Ayal, Kataj of the Confederacy
@@ -4099,9 +4334,11 @@ lotr_intro_events.6808 = { # Introducation to Fanaya of Khorsaj - RoA
 	}
 	immediate = {
 		add_character_flag = wear_armor
+		add_character_flag = khorsaj_fate_open # Unlocks decision
 	}
 	option = { # This will be the greatest corsair haven ever
 		name = lotr_intro_events.6808.a
+		custom_tooltip = lotr_intro_events.6808.a.tt
 		spawn_army = {
 			name = event_troop_default_name
 			men_at_arms = {
@@ -5314,7 +5551,7 @@ lotr_intro_events.7518 = { # Introduction to Azulzir's Travels Laamp
 			modifier = azulzir_prepared_travel
 			years = 5
 		}					
-		add_gold = 750 # inhereted Fortune from father
+		add_gold = 1250 # inhereted Fortune from father
 	}
 
 
@@ -5371,6 +5608,50 @@ lotr_intro_events.7518 = { # Introduction to Azulzir's Travels Laamp
 		}		
 		ai_chance = { base = 0 } #player only so we don't random adunai somewhere
 	}
+
+	option = { # Nahhhh lets stay home and run for my father's office
+		name = lotr_intro_events.7518.d
+		custom_tooltip = lotr_intro_events.7518.d.tt	
+		create_title_and_vassal_change = { # Define type of title change as a granting of the title
+			type = usurped
+			save_scope_as = title_change
+			add_claim_on_loss = no
+		}
+		title:d_mispir= {
+			change_title_holder = {
+				holder = root
+				change = scope:title_change
+			}
+		}
+		title:c_mispir= {
+			change_title_holder = {
+				holder = root
+				change = scope:title_change
+			}
+		}
+		title:b_tharazarul= {
+			change_title_holder = {
+				holder = root
+				change = scope:title_change
+			}
+		}
+		hidden_effect = {
+			remove_character_modifier = azulzir_prepared_travel
+			add_character_modifier = {	#Makes Contact Possible
+				modifier = azulzir_prepared_rule
+				years = 10
+			} # Create troops since you don't inherit the city troops
+			create_maa_regiment = { type = knights_of_kharadune check_can_recruit = no size = 6 }
+			create_maa_regiment = { type = ephalzagar_an_adunai check_can_recruit = no size = 10 }	
+			create_maa_regiment = { type = trebuchet check_can_recruit = no size = 8 }
+			create_maa_regiment = { type = zagar_an_adunai check_can_recruit = no size = 10 }
+		}
+		add_prestige = 1000 # winning the election gives you great prestige
+		add_piety = 250 # for being content with your station
+		resolve_title_and_vassal_change = scope:title_change	
+		character:mispirtraveler = { create_story = story_mispir }	
+		ai_chance = { base = 0 } #player only so we don't accidentally usurp someone
+	}	
 }
 
 lotr_intro_events.7519 = { #Introduction to Lômizîr of the Eight Princedom, T.A. 1349
@@ -5621,8 +5902,46 @@ lotr_intro_events.7604 = { # Introduction to General Mase, The Generalisimo
 	}
 }
 
+lotr_intro_events.7605 = { # Introduction to the Eye of the Majari, King of Gân
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.7605.t
+	desc = lotr_intro_events.7605.desc
+	theme = diplomacy_majesty_focus
+	immediate = {
+		character:lineofganaseeyim0 = { save_scope_as = aaraaram }
+		character:lineofganaseeyim1 = { save_scope_as = enaama }
+		character:lineofganaseeyim4 = { save_scope_as = elyaar }
+		character:lineofmajaraveovim15 = { save_scope_as = loshaydaar }
+		character:nazgul4 = { save_scope_as = jiindur }
+		character:nazgul5 = { save_scope_as = khorahil }
+		character:lineofpelopiri10 = { save_scope_as = dunojonur }
+	}	
+	left_portrait = {
+		character = scope:dunojonur
+		animation = war_attacker
+	}
+	right_portrait = {
+		character = scope:enaama
+		animation = personality_bold
+	}
 
+	lower_left_portrait = {
+		character = scope:jiindur
+	}
 
+	lower_center_portrait = {
+		character = scope:elyaar
+	}
+
+	lower_right_portrait = {
+		character = scope:khorahil
+	}
+
+	option = {
+		name = lotr_intro_events.7605.a
+	}
+}
 
 ########################
 # Dunland & Enedhwaith #
@@ -5691,6 +6010,289 @@ lotr_intro_events.7703 = { # Introduction to Governor Glormagil of Enedhwaith ~ 
 	option = { # I will maintain order in the King's name
 		name = lotr_intro_events.7703.a 
 		trigger_event = bloody_swan.0201
+	}
+}
+
+lotr_intro_events.7704 = { # Introduction to Wulfgar of Dunlandfells ~ War of the Ring Start Date
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.7704.t
+	desc = lotr_intro_events.7704.desc
+	theme = realm
+	override_background = { reference = throne_room_tribal }
+	immediate = {
+		character:lineoffreca1 = { save_scope_as = freca }
+		character:lineoffreca3 = { save_scope_as = wulf }
+		character:lineoffreca15 = { save_scope_as = wulfgar }
+		character:lineofeorl6 = { save_scope_as = freawine }
+		character:lineofeorl11 = { save_scope_as = helm }
+		character:lineofeorl28 = { save_scope_as = theoden }
+	}
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:theoden
+		animation = personality_honorable
+	}
+	lower_left_portrait = {
+		character = scope:freca
+	}
+	lower_center_portrait = {
+		character = scope:helm
+	}
+	lower_right_portrait = {
+		character = scope:wulf
+	}
+	option = {
+		name = lotr_intro_events.7704.a 
+	}
+}
+
+lotr_intro_events.7705 = { # Introduction to Thrydan II Wolfsbane of Dathabha ~ War of the Ring Start Date
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.7705.t
+	desc = lotr_intro_events.7705.desc
+	theme = martial
+	override_background = { reference = throne_room_tribal }
+	immediate = {
+		character:lineofdathabha4 = { save_scope_as = thrydan }
+		character:lineofsaruman = { save_scope_as = saruman }
+		character:lineofeorl28 = { save_scope_as = theoden }
+	}
+	left_portrait = {
+		character = root
+		animation = personality_vengeful
+	}
+	right_portrait = {
+		character = scope:saruman
+		animation = personality_honorable
+	}
+	lower_left_portrait = {
+		character = scope:freca
+	}
+	lower_center_portrait = {
+		character = scope:helm
+	}
+	lower_right_portrait = {
+		character = scope:wulf
+	}
+	option = {
+		name = lotr_intro_events.7705.a 
+	}
+}
+
+lotr_intro_events.7706 = { # Introduction to Wulfdene II of Emyn Adorn ~ War of the Ring Start Date
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.7706.t
+	desc = lotr_intro_events.7706.desc
+	theme = realm
+	override_background = { reference = throne_room_tribal }
+	immediate = {
+		character:lineoffreca1 = { save_scope_as = freca }
+		character:lineoffreca3 = { save_scope_as = wulf }
+		character:lineoffreca13 = { save_scope_as = brynjar_II }
+		character:lineofwulfdening1 = { save_scope_as = wulfdene_I }
+		character:lineofwulfdening5 = { save_scope_as = wulfdene_II }
+		character:lineoffreca15 = { save_scope_as = wulfgar }
+		character:lineofeorl6 = { save_scope_as = freawine }
+		character:lineofeorl11 = { save_scope_as = helm }
+		character:lineofeorl28 = { save_scope_as = theoden }
+	}
+	left_portrait = {
+		character = root
+		animation = personality_callous
+	}
+	right_portrait = {
+		character = scope:wulfgar
+		animation = personality_bold
+	}
+	lower_left_portrait = {
+		character = scope:wulfdene_I
+	}
+	lower_center_portrait = {
+		character = scope:freca
+	}
+	lower_right_portrait = {
+		character = scope:brynjar_II
+	}
+	option = {
+		name = lotr_intro_events.7706.a 
+	}
+}
+
+lotr_intro_events.7707 = { # Introduction to Isenmund of West Marches ~ War of the Ring Start Date
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.7707.t
+	desc = lotr_intro_events.7707.desc
+	theme = realm
+	override_background = { reference = throne_room_tribal }
+	immediate = {
+		character:linecerdicing4 = { save_scope_as = isenmund }
+		character:linecerdicing1 = { save_scope_as = cerdic_I }
+		character:lineordlac22 = { save_scope_as = cuthraed }
+		character:lineoffreca3 = { save_scope_as = wulf }
+		title:k_rohan.holder = { save_scope_as = theoden }
+	}
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+	right_portrait = {
+		character = scope:theoden
+		animation = personality_bold
+	}
+	lower_left_portrait = {
+		character = scope:cerdic_I
+	}
+	lower_center_portrait = {
+		character = scope:wulf
+	}
+	lower_right_portrait = {
+		character = scope:cuthraed
+	}
+	option = {
+		name = lotr_intro_events.7707.a
+		custom_tooltip = lotr_intro_events.7707.a.tt
+		trigger_event = {
+			id = rohan.0104
+			days = 14
+		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 50
+			}
+
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 50
+			}
+		}
+	}
+	option = {
+		add_character_flag = {
+ 			flag = delay_player_faith_conversion_notification_event
+ 			weeks = 1
+ 		}
+ 		set_character_faith_with_conversion = faith:faith_dunlending_khrabnazerh
+		name = lotr_intro_events.7707.b
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 50
+			}
+
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 50
+			}
+		}
+	}
+	option = {
+		name = lotr_intro_events.7707.c
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 100
+			}
+
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 0
+			}
+
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 0
+			}
+		}
+	}
+}
+
+lotr_intro_events.7708 = { # Introduction to Ferumbras III of the Shire ~ War of the Ring Start Date
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.7708.t
+	desc = lotr_intro_events.7708.desc
+	theme = realm
+	override_background = { reference = throne_room_hobbit }
+	immediate = {
+		character:lineoftook19 = { save_scope_as = fortinbras_II }
+		character:lineoftook25 = { save_scope_as = paladin_II }
+		character:lineofwhitfoot1 = { save_scope_as = will }
+		diarch ?= {
+			save_scope_as = lalia
+		}
+		show_as_tooltip = { # Juke note: Actual regency handling is done in character history so it applies on gamestart
+			try_start_diarchy = regency
+		}
+	}
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+	right_portrait = {
+		character = scope:lalia
+		animation = personality_bold
+	}
+	lower_left_portrait = {
+		character = scope:fortinbras_II
+	}
+	lower_center_portrait = {
+		character = scope:paladin_II
+	}
+	lower_right_portrait = {
+		character = scope:will
+	}
+	option = {
+		name = lotr_intro_events.7708.a
+	}
+}
+
+lotr_intro_events.7709 = { # Introduction to Barliman Butterbur of Bree ~ War of the Ring Start Date
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.7709.t
+	desc = lotr_intro_events.7709.desc
+	theme = realm
+	override_background = { reference = daen_tavern }
+	immediate = {
+		character:breehobbit1 = { save_scope_as = bob }
+		character:breehobbit2 = { save_scope_as = nob }
+	}
+	left_portrait = {
+		character = root
+		animation = serving_tray
+	}
+	lower_left_portrait = {
+		character = scope:bob
+	}
+	lower_right_portrait = {
+		character = scope:nob
+	}
+	option = {
+		name = lotr_intro_events.7709.a
 	}
 }
 

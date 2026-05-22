@@ -1546,11 +1546,9 @@ wonder_argonath = {
 	}
 
 	character_modifier = {
-		monthly_dynasty_prestige = 0.1
+		monthly_dynasty_prestige = 0.2
 		knight_limit = 2
 		monthly_prestige = 0.2
-		stress_loss_mult = 0.1
-		same_culture_opinion = 10
 	}
 	county_modifier = {
 		monthly_county_control_growth_factor = 0.3
@@ -7984,8 +7982,7 @@ wonder_rhosgobel = { # Rhosgobel
 	cost_gold = 500
 	can_construct = {
         scope:holder ?= {
-            is_maiar = yes
-			NOT = { culture = culture:maiar_fallen }
+            is_good_maiar = yes
         }
 	}
 	character_modifier = {
@@ -7993,8 +7990,7 @@ wonder_rhosgobel = { # Rhosgobel
 	}
 	is_enabled = {
        	scope:holder ?= {
-            is_maiar = yes
-			NOT = { culture = culture:maiar_fallen }
+            is_good_maiar = yes
        	}
 	}
 

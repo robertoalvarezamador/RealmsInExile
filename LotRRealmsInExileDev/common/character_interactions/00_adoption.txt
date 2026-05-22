@@ -13,7 +13,10 @@ adopt_interaction = {
 			is_in_valinor = no
 			NOT = { culture = culture:wastelands }
 			cannot_be_killed = no
-			NOT = { has_trait = cannot_marry }
+			NAND = {
+				has_trait = cannot_marry
+				is_dwarf = no
+			}
 		}
 		scope:recipient = { #LotR triggers
 			is_in_valinor = no
@@ -26,10 +29,18 @@ adopt_interaction = {
 				has_game_rule = no_adoption
 			}
 			scope:actor = { has_variable = seeks_an_heir }
+			#LotR - Celibate Dwarves can adopt their dynastic player heirs
+			scope:actor = {
+				has_trait = cannot_marry
+				dynasty = player_heir.dynasty
+				age > player_heir.age
+				NOT = { is_sibling_of = player_heir }
+			}
 		}
 		scope:recipient != scope:actor
 		scope:actor = {
 			is_adult = yes
+			is_nubile = yes
 
 			#LotR triggers
 			lotr_can_adopt = { ADOPTED = scope:recipient }
@@ -86,6 +97,13 @@ adopt_interaction = {
 				# You have a cultrad that lets you adopt
 				culture = { has_cultural_parameter = allows_adoption }
 				has_variable = seeks_an_heir
+				#LotR - Celibate Dwarves can adopt their dynastic player heirs, on conditions
+				AND = {
+					has_trait = cannot_marry
+					dynasty = player_heir.dynasty
+					age > player_heir.age
+					NOT = { is_sibling_of = player_heir }
+				}
 			}
 			OR = {
 				# You are unmarried
@@ -117,18 +135,30 @@ adopt_interaction = {
 			}
 		}
 		scope:recipient = {
-			# Children only
-			is_adult = no
+			OR = {
+				AND = {
+					# Children only
+					# is_adult = no
+					is_lotr_adult = no
+					# None of their close relatives are rulers
+					NOT = {
+						any_close_or_extended_family_member = { is_ruler = yes }
+					}
+					# They don't already belong to your house
+					house != scope:actor.house
+				}
+				AND = {
+					scope:actor = {
+						is_dwarf = yes
+						has_trait = cannot_marry
+					}
+					this = scope:actor.player_heir
+				}
+			}
 			# Landless only (ruler used to catch edge-cases of landless HoF children)
 			is_ruler = no
 			# Don't get imprisoned children and so on
 			is_available = yes
-			# None of their close relatives are rulers
-			NOT = {
-				any_close_or_extended_family_member = { is_ruler = yes }
-			}
-			# They don't already belong to your house
-			house != scope:actor.house
 			# Don't adopt your own grandkids
 			NOT = {
 				any_ancestor = {

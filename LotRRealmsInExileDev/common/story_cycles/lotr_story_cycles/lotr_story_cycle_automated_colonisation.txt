@@ -27,9 +27,9 @@
 				create_character = {
 					name = "temp_holder"
 					employer = root.story_owner
-					culture = root.story_owner.culture
-					faith = root.story_owner.faith
 					gender_female_chance = 0
+					culture = culture:wastelands
+					faith = faith:faith_wastelands_pagan
 					save_scope_as = temporary_title_holder
 				}
 				if = {
@@ -66,7 +66,7 @@
 				every_in_list = {
 					list = settlement_counties
 					save_scope_as = scoped_county
-					scope:temporary_title_holder = { trigger_event = wastelands.9999 }
+					scope:temporary_title_holder = { trigger_event = wastelands.9999 trigger_event = wastelands.9997 }
 				}
 				# scope:temporary_title_holder = { trigger_event = wastelands.9998 }
 			}
@@ -776,17 +776,11 @@
 							age = { 20 30 }
 							name = "temp_holder"
 							location = root.story_owner.capital_province
-							gender_female_chance = holder_faith_dominant_gender_female_chance
-							culture = root.story_owner.culture
-							faith = root.story_owner.faith
+							gender_female_chance = 0
+							culture = culture:wastelands
+							faith = faith:faith_wastelands_pagan
 							random_traits = yes
 							save_scope_as = generated_ruler
-							after_creation = { 
-								lotr_character_template_age_traits_effect = {
-									MAX = middle_age
-									MIN = young_age
-								}
-							}
 						}
 						
 						if = {

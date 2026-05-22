@@ -4791,6 +4791,32 @@
 		}
 	}
 
+	dari_father_of_durin_IV_portrait = { 
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = male_hair_fp2_iberian_muslim_02
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = all_beards
+				accessory = male_beard_western_06
+			}				
+		}   
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				exists = this
+				exists = character:lineofdurin44
+				this = character:lineofdurin44
+			}
+		}
+	}
+
 	gorin_brother_of_durin_IV_portrait = { 
 		dna_modifiers = {
 			accessory = {
@@ -6946,6 +6972,32 @@
 		}
 	}
 
+	fulan_father_of_fror_II_portrait = { 
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = male_hair_fp1_02
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = all_beards
+				accessory = male_beard_fp1_04
+			}				
+		}    
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				exists = this
+				exists = character:lineofuri65c
+				this = character:lineofuri65c
+			}
+		}
+	}
+
 	fror_II_portrait = { 
 		dna_modifiers = {
 			accessory = {
@@ -6968,6 +7020,58 @@
 				exists = this
 				exists = character:lineofuri67
 				this = character:lineofuri67
+			}
+		}
+	}
+
+	floi_son_of_fulan_portrait = { 
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = male_hair_fp1_01
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = all_beards
+				accessory = male_beard_fp1_03
+			}				
+		}    
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				exists = this
+				exists = character:lineofuri65d
+				this = character:lineofuri65d
+			}
+		}
+	}
+
+	fain_son_of_floi_portrait = { 
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = male_hair_western_06
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = all_beards
+				accessory = male_beard_fp2_iberian_muslim_01
+			}				
+		}    
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				exists = this
+				exists = character:lineofuri68
+				this = character:lineofuri68
 			}
 		}
 	}
@@ -11232,6 +11336,31 @@
 	}
 
 	### Balin's Expedition
+	brogur_father_of_balfor_portrait = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = male_hair_northern_02
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = all_beards
+				accessory = male_beard_fp1_04
+			}
+		}   
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				exists = this
+				exists = character:lineofbalfor0
+				this = character:lineofbalfor0
+			}
+		}
+	}
 	balfor_portrait = { # Balfor by Jaguaism
 		dna_modifiers = {
 			accessory = {
@@ -11252,8 +11381,8 @@
 			modifier = {
 				add = 999
 				exists = this
-				exists = character:lineofbalfor9
-				this = character:lineofbalfor9
+				exists = character:lineofbalfor1
+				this = character:lineofbalfor1
 			}
 		}
 	}
@@ -11283,8 +11412,8 @@
 			modifier = {
 				add = 999
 				exists = this
-				exists = character:lineofbalfor11
-				this = character:lineofbalfor11
+				exists = character:lineofbalfor3
+				this = character:lineofbalfor3
 			}
 		}
 	}
@@ -11314,8 +11443,8 @@
 			modifier = {
 				add = 999
 				exists = this
-				exists = character:lineofbalfor12
-				this = character:lineofbalfor12
+				exists = character:lineofbalfor4
+				this = character:lineofbalfor4
 			}
 		}
 	}
@@ -16387,7 +16516,31 @@
 			}
 		}
 	}
-	
+	esteldir_the_outlander_portrait = { 
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = male_hair_byzantine_02
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = all_beards
+				value = 0.0
+			}
+		}   
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				exists = this
+				exists = character:lineofesteldir9
+				this = character:lineofesteldir9
+			}
+		}
+	}
 	cirion_portrait = { 
 		dna_modifiers = {
 			accessory = {
@@ -17501,6 +17654,13 @@
 			}
 			accessory = {
 				mode = add
+				gene = clothes
+				template = rohirrim_high_clothes
+				accessory = female_clothes_eowyn_nobility_01_high
+				type = female				 
+			}				
+			accessory = {
+				mode = add
 				gene = beards
 				template = all_beards
 				value = 0.0
@@ -17510,6 +17670,7 @@
 			base = 0
 			modifier = {
 				add = 999
+               scope:age > 14					
 				exists = this
 				exists = character:lineofeofor18
 				this = character:lineofeofor18
@@ -17887,8 +18048,8 @@
 			modifier = {
 				add = 999
 				exists = this
-				exists = character:lineomarhath22
-				this = character:lineomarhath22
+				exists = character:lineofmarhath22
+				this = character:lineofmarhath22
 			}
 		}
 	}
@@ -18315,6 +18476,31 @@
 				exists = this
 				exists = character:linefening4
 				this = character:linefening4
+			}
+		}
+	}
+	oppas_fadiring_portrait = { 
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = male_hair_northern_02
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = all_beards
+				accessory = male_beard_fp1_03
+			}
+		}   
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				exists = this
+				exists = character:lineoffadiring2
+				this = character:lineoffadiring2
 			}
 		}
 	}
@@ -21426,6 +21612,56 @@
 				exists = this
 				exists = character:lineofgimilethtwo107
 				this = character:lineofgimilethtwo107
+			}
+		}
+	}
+	lomizir_portrait = { 
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = m_hair_ep3_byzantine_01
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = all_beards
+				value = 0.0
+			}
+		}   
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				exists = this
+				exists = character:lineofziranihin3
+				this = character:lineofziranihin3
+			}
+		}
+	}
+	nilozir_portrait = { 
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = all_hairstyles
+				accessory = m_hair_ep3_byzantine_04
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = all_beards
+				value = 0.0
+			}
+		}   
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				exists = this
+				exists = character:lineofziranihin4
+				this = character:lineofziranihin4
 			}
 		}
 	}

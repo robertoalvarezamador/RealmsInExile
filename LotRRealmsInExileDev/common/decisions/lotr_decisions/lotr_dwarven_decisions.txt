@@ -795,6 +795,85 @@ decision_reunite_yellow_mountains = {
 	}
 }
 
+decision_restore_barazimabul = { #Restore Barazimabul
+	title = decision_restore_barazimabul
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_yellow_mountains.dds" }
+	decision_group_type = realms_in_exile_major
+	selection_tooltip = decision_restore_barazimabul_tooltip
+	desc = decision_restore_barazimabul_desc
+	confirm_text = decision_restore_barazimabul_confirm
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 12
+		duchy = 12
+		kingdom = 12
+		empire = 12
+		hegemony = 12
+	}
+
+	is_shown = {
+		is_landed = yes
+		exists = capital_province
+		capital_province = {
+			OR = {
+				geographical_region = middleearth_harad_bayoformal_sirayn
+				geographical_region = middleearth_harad_far
+				geographical_region = middleearth_uttersouth
+				geographical_region = middleearth_mountains_yellow
+			}
+		}
+		is_dwarf = yes
+		is_target_in_global_variable_list = {
+			name = unavailable_unique_decisions
+			target = flag:decision_build_snagazat
+		}
+	}
+
+	is_valid = {
+		is_independent_ruler = yes
+		prestige_level >= 3
+		has_title = title:k_barazimab_ul
+		completely_controls = title:d_markhu_khazad
+	}
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_available_adult = yes
+		is_at_war = no
+	}
+
+	cost = {
+		gold = {
+			value = 1000
+			if = {
+				limit = {
+					is_ai = yes
+				}
+				multiply = 0
+			}
+			multiply = 1
+		}
+	}
+
+	effect = {
+		province:5249 = {
+			switch = {
+				trigger = has_building
+				wonder_snagazat_martial = { remove_building = wonder_snagazat_martial }
+				wonder_snagazat_economic = { remove_building = wonder_snagazat_economic }
+				wonder_snagazat_dread = { remove_building = wonder_snagazat_dread }
+			}
+		}
+		province:5249 = { add_special_building = wonder_nar_agathol }
+
+		remove_list_global_variable = {
+			name = unavailable_unique_decisions
+			target = flag:decision_build_snagazat
+		}
+	}
+}
+
 decision_colonise_erebor = { ## Contributed by Immortal_Hybrid ~ Thank you! <3 //Aerien
 	title = decision_colonise_erebor
 	picture = {
@@ -3433,6 +3512,106 @@ decision_cleanse_dwarven_capital = {
 				}
 			}
 		}
+	}
+}
+
+decision_reclaim_khazaddum = {
+	title = decision_reclaim_khazaddum
+	desc = decision_reclaim_khazaddum_desc
+	confirm_text = decision_reclaim_khazaddum_confirm
+	selection_tooltip = decision_reclaim_khazaddum_tooltip
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_dwarves_02.dds"
+	}
+
+	# AI
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 24
+		kingdom = 24
+		empire = 24
+		hegemony = 0
+	}
+	ai_potential = {
+		always = yes
+	}
+	ai_will_do = {
+		base = 100
+	}
+
+	# IS SHOWN
+	decision_group_type = realms_in_exile_major
+
+	is_shown = {
+		is_landed = yes
+		culture = { has_cultural_pillar = heritage_longbeard }
+		game_start_date >= 6014.4.22
+		NOT = {
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:decision_reclaim_khazaddum
+			}
+		}
+	}
+
+	# IS VALID
+	is_valid = {
+		prestige_level >= 4
+		custom_tooltip = {
+			text = balrog_dead_requirement
+			NOT = { exists = struggle:balrog_struggle }
+		}
+		custom_tooltip = {
+			text = control_percentage_of_khazaddum_desc
+			title:k_khazad_dum = {
+				any_de_jure_county = {
+					percent > 0.9
+					holder.top_liege = root
+				}
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_available_adult = yes
+		is_at_war = no
+		NOR = {
+			has_trait = beardless_plague
+			has_trait = beardless
+		}
+	}
+
+	# EFFECT
+	effect = {
+		add_to_global_variable_list = {
+			name = unavailable_unique_decisions
+			target = flag:decision_reclaim_khazaddum
+		}
+		dynasty = { add_dynasty_prestige = 1000 }
+		if = {
+			limit = {
+				AND = {
+					root != title:k_durins_folk.holder
+					root != title:e_durins_folk.holder
+				}
+			}
+			trigger_event = dwarven.7001
+		}
+		if = {
+			limit = {
+				OR = {
+					root = title:k_durins_folk.holder
+					root = title:e_durins_folk.holder
+				}
+			}
+			trigger_event = dwarven.7003
+		}
+		custom_tooltip = {
+			text = decision_reclaim_khazaddum.tt_3
+		}
+
 	}
 }
 

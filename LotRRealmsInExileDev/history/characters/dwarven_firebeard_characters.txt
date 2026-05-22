@@ -3797,7 +3797,7 @@ lineofuri65d = {
     5233.5.21 = {
         birth = yes
         effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
     }
 
@@ -3929,9 +3929,16 @@ lineofuri67 = { # Fror II, from whom the Ring of the Firebeards is stolen
     5334.7.3 = {
         birth = yes
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
     }
+
+    5372.4.10 = { # Fror II's uncle Flói becomes his regent until he comes of age
+		effect = { 
+			designate_diarch = character:lineofuri65d
+			try_start_diarchy = regency
+		}
+	}
 
     5442.10.5 = {
         death = { death_reason = death_murder_known killer = lineofdourhand17 } # Killed by Skorgrim
@@ -3966,7 +3973,7 @@ lineofuri68 = {
     5327.1.15 = {
         birth = yes
         effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
     }
 

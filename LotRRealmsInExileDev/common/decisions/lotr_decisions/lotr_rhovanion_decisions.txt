@@ -1214,24 +1214,47 @@ decision_buy_armour_from_the_dwarves = {
 	is_shown = {
 		faith_is_good = yes
 		is_dwarf = no # Can't buy armour from yourself, silly git
-		OR = {
-			completely_controls = title:d_dalelands
-			has_title = title:k_dorwinion
+		capital_province = {
+			OR = {
+				geographical_region = middleearth_west_rhovanion_dalelands
+				geographical_region = middleearth_west_rhovanion_dorwinion
+			}
 		}
-		exists = title:k_erebor.holder
-		title:k_erebor.holder = {
-			is_dwarf = yes
-			faith_is_good = yes
+		OR = {
+			AND = {
+				exists = title:k_erebor.holder
+				title:k_erebor.holder = {
+					is_dwarf = yes
+					faith_is_good = yes
+				}
+			}
+			AND = {
+				exists = title:d_azanulinbar_dum.holder
+				title:d_azanulinbar_dum.holder = {
+					is_dwarf = yes
+					faith_is_good = yes
+				}
+			}
+			AND = {
+				exists = title:d_enad_agmal.holder
+				title:d_enad_agmal.holder = {
+					is_dwarf = yes
+					faith_is_good = yes
+				}
+			}
 		}
 	}
 
 	is_valid = {
-		OR = {
-			completely_controls = title:d_dalelands
-			has_title = title:k_dorwinion
-		}
-		exists = title:k_erebor.holder
 		is_independent_ruler = yes
+		custom_tooltip = {
+			text = decision_buy_armour_from_the_dwarves_tt
+			OR = {
+				exists = title:k_erebor.holder
+				exists = title:d_azanulinbar_dum.holder
+				exists = title:d_enad_agmal.holder
+			}
+		}
 	}
 	is_valid_showing_failures_only = {
 		is_imprisoned = no
@@ -1488,8 +1511,14 @@ decision_dale_high_king = {
 				}
 			}
 			AND = {
-				has_relation_friend = title:k_erebor.holder 
-				is_allied_to = title:k_erebor.holder 
+				has_relation_friend = title:k_erebor.holder
+				OR = {
+					is_allied_to = title:k_erebor.holder 
+					custom_tooltip = {
+						text = decision_dale_high_king_erebor
+						is_defensive_allied_to = { RECIPIENT = title:k_erebor.holder  }
+					}
+				}
 			}
 		}
 		trigger_if = {
@@ -1501,7 +1530,13 @@ decision_dale_high_king = {
 			}
 			AND = {
 				has_relation_friend = title:k_lasgalen.holder 
-				is_allied_to = title:k_lasgalen.holder 
+				OR = {
+					is_allied_to = title:k_lasgalen.holder 
+					custom_tooltip = {
+						text = decision_dale_high_king_lasgalen
+						is_defensive_allied_to = { RECIPIENT = title:k_lasgalen.holder  }
+					}
+				}
 			}
 		}	
 	}

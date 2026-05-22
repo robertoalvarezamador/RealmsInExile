@@ -257,6 +257,207 @@ bloody_swan.0010 = { # Convince the Chieftain of Galtrev
 	}
 }
 
+bloody_swan.0011 = { # Convince the Chieftess of Runnach
+	content_source = realms_dlc
+	type = character_event
+	title = bloody_swan.0011.t
+	desc = bloody_swan.0011.desc
+	theme = diplomacy
+	window = visit_settlement_window
+	override_background = { reference = docks_tribal }
+	right_portrait = {
+		character = root
+		animation = throne_room_conversation_1
+	}
+	left_portrait = {
+		character = scope:runnachholder
+		animation = personality_compassionate
+	}
+	immediate = {
+		title:c_den_runnach.holder = { save_scope_as = runnachholder }
+	}
+	option = { # Convince 
+		name = bloody_swan.0011.a
+		duel = {
+			skill = diplomacy
+			target = scope:runnachholder
+			30 = {
+				desc = bloody_swan.0011.a.success
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 0.5
+				}
+				send_interface_toast = {
+					title = bloody_swan.0011.t
+					type = event_toast_effect_good
+					left_icon = root
+					right_icon = scope:runnachholder
+					custom_tooltip = bloody_swan.0011.a.success
+				}
+				add_character_flag = eira_runnach_support
+			}
+			10 = {
+				desc = bloody_swan.0011.a.failure
+				scope:runnachholder = {
+					add_opinion = {
+						modifier = insulted_opinion
+						target = root
+						opinion = -30
+					}
+				}
+				send_interface_toast = {
+					title = bloody_swan.0010.t
+					type = event_toast_effect_bad
+					left_icon = root
+					right_icon = scope:runnachholder
+					custom_tooltip = bloody_swan.0010.a.failure
+				}
+			}
+		}
+	}
+	option = { # Bribe 
+		name = bloody_swan.0010.b
+		pay_short_term_gold = {	
+			target = scope:runnachholder
+			gold = major_gold_value
+		}
+		add_character_flag = eira_runnach_support
+	}
+	option = { # Force 
+		name = bloody_swan.0010.c
+		trigger = { has_strong_hook = scope:runnachholder }
+		use_hook = scope:runnachholder
+		add_character_flag = eira_runnach_support
+	}
+}
+
+bloody_swan.0012 = { # Convince the Chieftess of Runnach
+	content_source = realms_dlc
+	type = character_event
+	title = bloody_swan.0012.t
+	desc = bloody_swan.0012.desc
+	theme = diplomacy
+	window = visit_settlement_window
+	override_background = { reference = throne_room_tribal }
+	right_portrait = {
+		character = root
+		animation = throne_room_conversation_1
+	}
+	left_portrait = {
+		character = scope:iarnburnholder
+		animation = personality_rational
+	}
+	immediate = {
+		title:c_iarnburn.holder = { save_scope_as = iarnburnholder }
+	}
+	option = { # Convince 
+		name = bloody_swan.0012.a
+		duel = {
+			skill = diplomacy
+			target = scope:iarnburnholder
+			30 = {
+				desc = bloody_swan.0012.a.success
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 0.5
+				}
+				send_interface_toast = {
+					title = bloody_swan.0012.t
+					type = event_toast_effect_good
+					left_icon = root
+					right_icon = scope:iarnburnholder
+					custom_tooltip = bloody_swan.0012.a.success
+				}
+				add_character_flag = eira_runnach_support
+			}
+			10 = {
+				desc = bloody_swan.0012.a.failure
+				scope:iarnburnholder = {
+					add_opinion = {
+						modifier = insulted_opinion
+						target = root
+						opinion = -30
+					}
+				}
+				send_interface_toast = {
+					title = bloody_swan.0012.t
+					type = event_toast_effect_bad
+					left_icon = root
+					right_icon = scope:iarnburnholder
+					custom_tooltip = bloody_swan.0012.a.failure
+				}
+			}
+		}
+	}
+	option = { # Bribe 
+		name = bloody_swan.0012.b
+		pay_short_term_gold = {	
+			target = scope:iarnburnholder
+			gold = major_gold_value
+		}
+		add_character_flag = eira_iarnburn_support
+	}
+	option = { # Force 
+		name = bloody_swan.0012.c
+		trigger = { has_strong_hook = scope:iarnburnholder }
+		use_hook = scope:iarnburnholder
+		add_character_flag = eira_iarnburn_support
+	}
+}
+
+bloody_swan.0020 = { # Buy armor from the Dwarves
+	content_source = realms_dlc
+	type = character_event
+	title = bloody_swan.0020.t
+	desc = bloody_swan.0020.desc
+	theme = stewardship_wealth_focus
+	window = visit_settlement_window
+	override_background = { reference = durins_door }
+	right_portrait = {
+		character = root
+		animation = throne_room_conversation_1
+	}
+	left_portrait = {
+		character = scope:moriaholder
+		animation = personality_callous
+	}
+	immediate = {
+		title:k_khazad_dum.holder = { save_scope_as = moriaholder }
+		root.culture = { add_innovation = innovation_armored_dunmen_warfare }
+	}
+	option = { # Negotiate 
+		trigger = { 
+			scope:moriaholder = {
+				opinion = {
+					target = root
+					value >= very_high_positive_opinion
+				}
+			}
+		}
+		name = bloody_swan.0020.a
+		pay_short_term_gold = {	
+			target = scope:moriaholder
+			gold = 200
+		}
+	}
+	option = { # Purchase 
+		name = bloody_swan.0020.b
+		pay_short_term_gold = {	
+			target = scope:moriaholder
+			gold = 300
+		}
+	}
+	option = { # Force 
+		name = bloody_swan.0020.c
+		trigger = { has_strong_hook = scope:moriaholder }
+		use_hook = scope:moriaholder
+		pay_short_term_gold = {	
+			target = scope:moriaholder
+			gold = 100
+		}
+	}
+}
+
 ### Glormagil Events ###
 
 bloody_swan.0201 = { # The Spark of Rebellion

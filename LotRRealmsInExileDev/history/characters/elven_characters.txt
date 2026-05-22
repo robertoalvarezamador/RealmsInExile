@@ -95,6 +95,7 @@
 
 ### Nandor and Laiquendi ###
 ## Royals
+# Belweg, Ancestor to the Kings of the Nandor
 # Nos Lenwe, King of the Laiquendi
 # Nos Bornmir, King of the Sirrandrai
 
@@ -1714,7 +1715,7 @@ lineofingwe4 = {
 		birth = yes
 		give_nickname = nick_prince_of_all_elves
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 			add_character_flag = had_nickname_event
 			
 		}
@@ -2789,6 +2790,7 @@ lineoffinwe4 = {
 
 	2289.1.1 = {
 		employer = lineoffinwe8
+		trait = disinherited # She didn't sail west, but she can't be Maglor or Galadriel's heir either
 	}
 }
 
@@ -4834,7 +4836,7 @@ lineofnacilionvector = { # Vector Vanity (retainer of Fingon)
 		birth = yes
 		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 		effect = {
-			add_character_flag = no_auto_family 
+			add_character_flag = do_not_generate_starting_family 
 		}
 	}
 
@@ -4882,7 +4884,7 @@ lineofnemcraft = { # Nemcraft Vanity
 		birth = yes
 		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 		effect = { 
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 		add_trait_xp = {
 			trait = lifestyle_blademaster
@@ -5480,7 +5482,7 @@ lineofglorfindel = { # Glorfindel of Gondolin, Lord of the House of the Golden F
 			value = 100
 		}
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 
@@ -5847,7 +5849,7 @@ lineofpenlod3 = { # Maicasáma of Gondolin, Eldest son of Penlod. He managed to 
 		birth = yes
 		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 
@@ -5896,7 +5898,7 @@ lineofpenlod4 = { # Niquessiel of Gondolin, Penlod's daughter
 		birth = yes
 		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 }
@@ -6524,7 +6526,7 @@ lineofestarien = { # Estarien
 		birth = yes
 		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 
@@ -6838,7 +6840,7 @@ lineofainarion7 = { # Tyrion
 		birth = yes
 		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 
@@ -7915,7 +7917,7 @@ lineofinglor3 = { # Hirvegil of Lindon, born in the early second age
 		birth = yes
 		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 		add_trait_xp = {
 			trait = lifestyle_blademaster
@@ -7959,7 +7961,7 @@ lineofinglor4 = { # wife of Hirvegil
 	2035.5.30 = {
 		birth = yes
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 
@@ -7998,7 +8000,7 @@ lineofinglor5 = { # Esgaldil, current ruler
 		birth = yes
 		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 }
@@ -8034,7 +8036,7 @@ lineofinglor6 = { # Sister of Esgaldil
 		birth = yes
 		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 }
@@ -8068,7 +8070,7 @@ lineofsarisse = { # Formerly of Gondolin, now a lady in north Lindon
 		birth = yes
 		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 
@@ -8118,7 +8120,7 @@ lineoflauriel = { # A former compatriot of Maglor, who took up leadership of wha
 		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 		set_relation_friend = character:lineoffeanor2
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 
@@ -8204,8 +8206,8 @@ lineofmithrimion2 = {
 	}
 
 	4026.2.30 = {
-		employer = lineoffinwe8
 		trait = sailed_west
+		employer = lineoffinwe8
 		set_variable = {
 			name = sailed_west_date
 			value = current_year
@@ -8329,7 +8331,7 @@ lineofmithrimion5 = {
 		birth = yes
 		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 
@@ -8375,7 +8377,7 @@ lineofmithrimion6 = {
 		birth = yes
 		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 
@@ -9148,6 +9150,14 @@ lineofolwe5 = { # Eärwen, daughter of Olwe and wife of Finarfin
 			trait = lifestyle_mariner
 			value = 80
 		}
+	}
+
+	597.3.8 = { # Sailed back west after the War of Wrath (theoretically, at least. Just to keep her from being Galadriel's heir)
+		trait = sailed_west
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
 		create_character_memory = {
 			type = sailed_west_memory
 		}
@@ -9511,7 +9521,7 @@ lineofcirdan = { # Cirdan the Shipwright
 		effect = {
 			add_character_flag = has_scripted_appearance
 			add_character_flag = ai_immune_to_mental_breaks
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 
@@ -9658,7 +9668,7 @@ lineofamdir3 = { # Amroth, Last King of Lorien
 		set_relation_lover = { reason = lover_history target = character:lineofamdir4 }
 		set_relation_soulmate = character:lineofamdir4
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 
@@ -10060,7 +10070,7 @@ lineoforopher6 = { # Legolas of the Nine Walkers
 		effect = {
 			add_character_flag = has_scripted_appearance
 			add_character_flag = ai_immune_to_mental_breaks
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 
@@ -10618,7 +10628,7 @@ lineofaearwen = { # Keeper of Tol Galen
 		learn_language = language_quenya
 		learn_language = language_adunaic
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 
@@ -11579,8 +11589,8 @@ lineofcethlond = { # Led three ships of the Falathrim south from the Sack of Bri
 		birth = yes
 	}
 
-	2291.4.3 = {
-		trait = sailed_west # Fled west after Sauron's strength grew on the coasts
+	2291.4.3 = { # Fled west after Sauron's strength grew on the coasts
+		trait = sailed_west
 		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
@@ -11623,8 +11633,8 @@ lineofmallien = {
 	}
 
 	7061.1.30 = {
-		employer = lineofolwe1
 		trait = sailed_west
+		employer = lineofolwe1
 		set_variable = {
 			name = sailed_west_date
 			value = current_year
@@ -11639,6 +11649,154 @@ lineofmallien = {
 #### Nandor and Laiquendi ####
 ##############################
 
+### Belweg ###
+
+lineofbelweg1 = {
+	name = Belweg
+
+	religion = faith_eldar
+	culture = nelyar
+
+	sexuality = heterosexual
+
+	trait = shy
+	trait = honest
+	trait = gluttonous
+
+	# diplomacy = 
+	# martial = 
+	# stewardship = 
+	# intrigue = 
+	# learning = 
+	# prowess = 
+
+	trait = education_diplomacy_2
+	trait = physique_good_2
+
+	2.1.1 = { #-4072.1.1
+		birth = yes
+	}
+
+	2.2.1 = {
+		add_spouse = lineofbelweg2
+		set_relation_soulmate = character:lineofbelweg2
+	}
+
+	2.12.1 = { #-3991.1.1
+		death = {
+			death_reason = death_vanished
+		}
+	}
+}
+
+lineofbelweg2 = {
+	name = Terenye
+	female = yes
+
+	religion = faith_eldar
+	culture = nandor
+
+	sexuality = heterosexual
+
+	trait = arrogant
+	trait = temperate
+	trait = stubborn
+
+	# diplomacy = 
+	# martial = 
+	# stewardship = 
+	# intrigue = 
+	# learning = 
+	# prowess = 
+
+	trait = education_learning_3
+	trait = intellect_good_2
+
+	2.1.1 = { #-4068.1.1
+		birth = yes
+	}
+
+	2.12.1 = { #-1045.1.1
+		death = {
+			death_reason = death_raid
+		}
+	}
+}
+
+lineofbelweg3 = {
+	name = Terenmir
+	female = yes
+
+	religion = faith_eldar
+	culture = nelyar
+
+	father = lineofbelweg1
+	mother = lineofbelweg2
+
+	sexuality = heterosexual
+
+	trait = just
+	trait = patient
+	trait = eccentric
+
+	# diplomacy = 
+	# martial = 
+	# stewardship = 
+	# intrigue = 
+	# learning = 
+	# prowess = 
+
+	trait = education_intrigue_2
+	trait = physique_good_1
+
+	2.1.1 = { #-4012.1.1
+		birth = yes
+	}
+
+	2.12.1 = { #-3900.1.1 Vanished days after her son was born
+		death = {
+			death_reason = death_vanished
+		}
+	}
+}
+
+lineofbelweg4 = {
+	name = Elvorn
+
+	religion = faith_eldar
+	culture = teleri
+
+	sexuality = heterosexual
+
+	trait = diligent
+	trait = gregarious
+	trait = compassionate
+
+	# diplomacy = 
+	# martial = 
+	# stewardship = 
+	# intrigue = 
+	# learning = 
+	# prowess = 
+
+	trait = education_diplomacy_3
+
+	2.1.1 = { #-4009.1.1
+		birth = yes
+	}
+
+	2.2.1 = { #-3912.1.1
+		add_spouse = lineofbelweg3
+		set_relation_soulmate = character:lineofbelweg3
+	}
+
+	2.12.1 = { #-3850.1.1 Nandor resistence to crossing the Misty Mountains strengthened by his death
+		death = {
+			death_reason = death_fall
+		}
+	}
+}
+
 ### Nos Lenwe ###
 
 lineoflenwe1 = {
@@ -11647,6 +11805,9 @@ lineoflenwe1 = {
 	dynasty = dynasty_lenwe
 	religion = faith_eldar
 	culture = nandor
+
+	father = lineofbelweg1
+	mother = lineofbelweg2
 
 	sexuality = heterosexual
 
@@ -11662,15 +11823,14 @@ lineoflenwe1 = {
 	# prowess = 
 
 	trait = education_diplomacy_4
-	trait = beauty_good_1
 	trait = physique_good_2
 	trait = intellect_good_2
 
-	2.1.1 = { #-3900.1.1
+	2.1.1 = { #-4000.1.1
 		birth = yes
 	}
 
-	2.2.1 = {
+	2.2.1 = { #-3960.1.1
 		add_spouse = lineoflenwe2
 		set_relation_soulmate = character:lineoflenwe2
 	}
@@ -11705,9 +11865,8 @@ lineoflenwe2 = {
 	trait = education_stewardship_3
 	trait = beauty_good_3
 	trait = physique_good_1
-	trait = intellect_good_1
 
-	2.1.1 = { #-3929.1.1
+	2.1.1 = { #-4029.1.1
 		birth = yes
 	}
 
@@ -11747,7 +11906,7 @@ lineoflenwe3 = {
 	trait = physique_good_3
 	trait = intellect_good_2
 
-	2.1.1 = { #-3850.1.1
+	2.1.1 = { #-3950.1.1
 		birth = yes
 	}
 
@@ -11760,12 +11919,15 @@ lineoflenwe3 = {
 
 ### Nos Bornmir ###
 
-lineofbornmir1 = { # Bornmîr, King of the Sîrrandrai, allegedly the cousin of Denethor of Ossiriand, through Lenwe's sibling
+lineofbornmir1 = { # Bornmîr, King of the Sîrrandrai, cousin of Denethor of Ossiriand through Lenwe's sister
 	name = Bornmir
 
 	dynasty = dynasty_bornmir
 	religion = faith_eldar
 	culture = sirrandrai
+
+	father = lineofbelweg4
+	mother = lineofbelweg3
 
 	sexuality = heterosexual
 
@@ -11782,7 +11944,7 @@ lineofbornmir1 = { # Bornmîr, King of the Sîrrandrai, allegedly the cousin of 
 
 	trait = education_diplomacy_4 
 
-	2.3.18 = { #-3100.1.1
+	2.3.18 = { #-3900.1.1
 		birth = yes
 	}
 
@@ -11941,7 +12103,7 @@ lineofbornmir5 = { # Warden of the Tower Hills, Lord of the Sîrrandrai, son of 
 	1644.5.22 = {
 		birth = yes
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 
@@ -11989,7 +12151,7 @@ lineofbornmir6 = { # Daughter of Merethorn and Eliniel
 	1734.2.18 = {
 		birth = yes
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 
@@ -12700,7 +12862,7 @@ lineofeltariel = { # Eltariel, Blade of Galadriel
 	3129.5.3 = {
 		birth = yes
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 			lotr_set_signature_weapon_history_effect = { WEAPON = flag:sword }
 			if = {
 				limit = {
@@ -12784,7 +12946,7 @@ lineofrumilien = { # Rumilien, a Warrior of the Galadhrim
 	5144.4.4 = {
 		birth = yes
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 	
@@ -12853,7 +13015,7 @@ lineofmirwen = { # Mirwen, a Warrior of the Galadhrim
 	5133.3.3 = {
 		birth = yes
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 	
@@ -12922,7 +13084,7 @@ lineofcuilebeth = { # Cuilebeth, a Warrior of the Galadhrim
 	5177.7.7 = {
 		birth = yes
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 	
@@ -13073,7 +13235,7 @@ lineoftirneldor3 = { # Haldir, Marchwarden of Lorien
 	3321.8.7 = {
 		birth = yes
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 		add_trait_xp = {
 			trait = logistician
@@ -13178,7 +13340,7 @@ lineoftirneldor5 = { # Orophin
 	3442.3.29 = {
 		birth = yes
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 
@@ -13232,7 +13394,7 @@ lineoftirneldor6 = { # Rumil of Lorien
 	3446.5.2 = {
 		birth = yes
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 
@@ -13280,7 +13442,7 @@ lineoftirneldor7 = { # Uruviel of Lorien, handmaiden of Arhendhiril (LOTR TCG, 2
 	3787.10.15 = {
 		birth = yes
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 
@@ -13328,7 +13490,7 @@ lineoftirneldor8 = {
 	4195.12.5 = {
 		birth = yes
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 			add_character_flag = has_scripted_appearance
 			add_character_flag = ai_immune_to_mental_breaks
 		}
@@ -14387,7 +14549,7 @@ lineoftaurion5 = { # Tauriel, one of the guard-captains and head of the border u
 	4912.8.27 = {
 		birth = yes
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 }
@@ -14579,7 +14741,7 @@ lineofindossa5 = { # The Dark-Haired, named for his pitch-black hair. Has often 
 		birth = yes
 	}
 
-	7114.8.21 = { #Finally gave in to what he desired, travelling to Lindon, and then west
+	7114.8.21 = { # Finally gave in to what he desired, travelling to Lindon, and then west
 		trait = sailed_west
 		employer = lineofolwe1
 		set_variable = {

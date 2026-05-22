@@ -320,7 +320,7 @@ scripted_effect ep3_story_cycle_admin_eunuch_create_family_effect = {
 						}
 						scope:eunuch ?= { set_house = scope:parent.house }
 						if = {
-							limit = { age > 65 }
+							limit = { health_age_equivalent > 65 } #LotR
 							death = { death_reason = death_natural_causes }
 						}
 					}

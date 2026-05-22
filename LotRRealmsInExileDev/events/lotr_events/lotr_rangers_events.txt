@@ -7295,6 +7295,14 @@ rangers.0703 = { # Sarn Ford: Lorniel
             REASON = lover_followed_around
             OPINION = 25
         }
+		if = { 
+			limit = { has_character_flag = flirted_with_lorniel } 
+			add_courtier = scope:lorniel
+		}
+		else = {
+			
+			add_character_flag = flirted_with_lorniel
+		}
     }
     option = { # Could you take a look at my wound?
         name = rangers.0703.c

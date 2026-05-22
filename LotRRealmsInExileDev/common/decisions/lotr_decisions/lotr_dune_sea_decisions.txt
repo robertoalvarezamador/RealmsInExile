@@ -454,9 +454,27 @@ decision_pust_revival = {
 				}
 			}
 		}
-		root.culture = {
-			add_culture_tradition = tradition_ancient_miners
+		if = {
+			limit = {
+				NOT = {
+					root.culture = {
+						has_cultural_tradition = tradition_ancient_miners
+					}
+				}
+			}
+			root.culture = {
+				add_culture_tradition = tradition_ancient_miners
+			}
 		}
+		if = {
+			limit = {
+				root.culture = { has_cultural_tradition = tradition_ancient_miners }
+			}
+			add_prestige_level = 1
+			add_legitimacy_effect = { LEGITIMACY = medium_legitimacy_gain }
+		}
+		
+		
 		if = {
 			limit = { 
 				OR = {

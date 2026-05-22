@@ -420,7 +420,10 @@ elven_racial.0006 = { #Birth - single baby
 				age = 0
 				save_scope_as = child
 				after_creation = {
-					scope:child = { replace_unelven_traits = yes }
+					scope:child = { 
+						replace_unelven_traits = yes 
+						add_character_modifier = evil_racial_hatred
+					}
 				}
 			}
 			hidden_effect = {
@@ -721,7 +724,10 @@ elven_racial.0007 = { #Birth - twins
 				trait = twin
 				save_scope_as = child
 				after_creation = {
-					scope:child = { replace_unelven_traits = yes }
+					scope:child = {
+						replace_unelven_traits = yes
+						add_character_modifier = evil_racial_hatred
+					}
 				}
 			}
 			create_character = {
@@ -735,7 +741,10 @@ elven_racial.0007 = { #Birth - twins
 				trait = twin
 				save_scope_as = child_2
 				after_creation = {
-					scope:child_2 = { replace_unelven_traits = yes }
+					scope:child_2 = {
+						replace_unelven_traits = yes
+						add_character_modifier = evil_racial_hatred
+					}
 				}
 			}
 			hidden_effect = {
@@ -1760,19 +1769,32 @@ elven_racial.0100 = { #Correct historical elf ages
 		}
 
 		### The Nandor and Laiquendi ###
+		# Belweg
+		character:lineofbelweg1 = { # Belweg, father of Lenwe, grandfather of Bornmir
+			change_age = 81
+		}
+		character:lineofbelweg2 = { # Terenye, mother of Lenwe, grandmother of Bornmir
+			change_age = 3023
+		}
+		character:lineofbelweg3 = { # Terenmir, mother of Bornmir, sister of Lenwe
+			change_age = 112
+		}
+		character:lineofbelweg4 = { # Elvorn, father of Bornmir
+			change_age = 159
+		}
 		# Nos Lenwe
-		character:lineoflenwe1 = { # Lenwe
-			change_age = 3000
+		character:lineoflenwe1 = { # Lenwe, Leader of the Nandor
+			change_age = 3100
 		}
 		character:lineoflenwe2 = { # Eliniel, wife of Lenwe
-			change_age = 3319
+			change_age = 3419
 		}
 		character:lineoflenwe3 = { # Denethor, King of the Laiquendi
-			change_age = 3820
+			change_age = 3920
 		}
 		# Nos Bornmir
 		character:lineofbornmir1 = { # Bornmir, King of the Sirrandrai
-			change_age = 3100
+			change_age = 3900
 		}
 		# Nos Ithilbor
 		character:lineofithilbor1 = { # Ithilbor, chief of the Guest-elves
@@ -2258,7 +2280,7 @@ elven_racial.0320 = { # Attempt to convert evil neighbors to a good faith
 			duel = {
 				skills = { martial prowess }
 				target = scope:conversion_target
-				50 = { # Succeed
+				30 = { # Succeed
 					desc = elven_racial.0320.a.success
 					compare_modifier = {
 						value = scope:duel_value
@@ -2276,10 +2298,7 @@ elven_racial.0320 = { # Attempt to convert evil neighbors to a good faith
 						scope:conversion_target = { save_scope_as = recipient }
 						trigger_event = religious_interaction.2002
 						scope:conversion_target.capital_county = {
-							generate_new_good_faith = {
-								CHAR_SCOPE = flag:no
-								TITLE_SCOPE = flag:yes
-							}
+							generate_new_good_faith = yes
 						}
 						scope:new_faith ?= { save_scope_as = conversion_faith }
 						hidden_effect = {
@@ -2339,7 +2358,7 @@ elven_racial.0320 = { # Attempt to convert evil neighbors to a good faith
 						}
 					}
 				}
-				50 = { # Failure
+				70 = { # Failure
 					desc = elven_racial.0320.a.failure
 					compare_modifier = {
 						value = scope:duel_value
@@ -2382,7 +2401,7 @@ elven_racial.0320 = { # Attempt to convert evil neighbors to a good faith
 			duel = {
 				skills = { intrigue diplomacy }
 				target = scope:conversion_target
-				50 = { # Succeed
+				30 = { # Succeed
 					desc = elven_racial.0320.a.success
 					compare_modifier = {
 						value = scope:duel_value
@@ -2400,10 +2419,7 @@ elven_racial.0320 = { # Attempt to convert evil neighbors to a good faith
 						scope:conversion_target = { save_scope_as = recipient }
 						trigger_event = religious_interaction.2002
 						scope:conversion_target.capital_county = {
-							generate_new_good_faith = {
-								CHAR_SCOPE = flag:no
-								TITLE_SCOPE = flag:yes
-							}
+							generate_new_good_faith = yes
 						}
 						scope:new_faith ?= { save_scope_as = conversion_faith }
 						hidden_effect = {
@@ -2464,7 +2480,7 @@ elven_racial.0320 = { # Attempt to convert evil neighbors to a good faith
 						}
 					}
 				}
-				50 = { # Failure
+				70 = { # Failure
 					desc = elven_racial.0320.a.failure
 					compare_modifier = {
 						value = scope:duel_value
@@ -2507,7 +2523,7 @@ elven_racial.0320 = { # Attempt to convert evil neighbors to a good faith
 			duel = {
 				skills = { learning stewardship }
 				target = scope:conversion_target
-				50 = { # Succeed
+				30 = { # Succeed
 					desc = elven_racial.0320.a.success
 					compare_modifier = {
 						value = scope:duel_value
@@ -2525,10 +2541,7 @@ elven_racial.0320 = { # Attempt to convert evil neighbors to a good faith
 						scope:conversion_target = { save_scope_as = recipient }
 						trigger_event = religious_interaction.2002
 						scope:conversion_target.capital_county = { 
-							generate_new_good_faith = {
-								CHAR_SCOPE = flag:no
-								TITLE_SCOPE = flag:yes
-							}
+							generate_new_good_faith = yes
 						}
 						scope:new_faith ?= { save_scope_as = conversion_faith }
 						hidden_effect = {
@@ -2589,7 +2602,7 @@ elven_racial.0320 = { # Attempt to convert evil neighbors to a good faith
 						}
 					}
 				}
-				50 = { # Failure
+				70 = { # Failure
 					desc = elven_racial.0320.a.failure
 					compare_modifier = {
 						value = scope:duel_value

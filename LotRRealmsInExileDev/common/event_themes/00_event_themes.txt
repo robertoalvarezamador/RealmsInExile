@@ -2253,22 +2253,44 @@ pilgrimage_destination = {
 	sound = {
 		reference = "event:/DLC/EP2/SFX/Events/Grand_Activities/Pilgrimages/ep2_event_revamp_pilgrimage_arrive"
 	}
-	# background = { #LotR
-	# 	trigger = {
-	# 		OR = {
-	# 			AND = {
-	# 				exists = scope:activity
-	# 				scope:activity.activity_location.county = title:c_jerusalem
-	# 			}
-	# 			AND = {
-	# 				exists = scope:activity
-	# 				scope:activity.activity_location.county = title:c_mecca
-	# 			}
-	# 		}
-			
-	# 	}
-	# 	reference = holy_site_unique
-	# }
+	background = { #LotR
+		trigger = {
+			# OR = {
+				# AND = {
+				# 	exists = scope:activity
+				# 	scope:activity.activity_location.county = title:c_jerusalem
+				# }
+				# AND = {
+				# 	exists = scope:activity
+				# 	scope:activity.activity_location.county = title:c_mecca
+				# }
+			# }
+			#LotR
+			exists = scope:activity
+			scope:activity.activity_location.county = {
+				OR = {
+					#Dunedain
+					this = title:c_minas_tirith
+					this = title:c_dol_amroth
+					this = title:c_annuminas
+					#Elves
+					this = title:c_aradhrynd
+					this = title:c_imladris
+					this = title:c_caras_galadhon
+					this = title:c_ost_in_edhil
+					this = title:c_sirannon
+					this = title:c_mithannunlond
+					this = title:c_mithrhulond
+					this = title:c_forlond
+					this = title:c_harlond
+					#Others
+					this = title:c_kingstead
+					this = title:c_barad_dur
+				}
+			}
+		}
+		reference = holy_site_unique
+	}
 	background = {
 		reference = holy_site_generic
 	}
