@@ -15754,7 +15754,7 @@ lineostomir811 = {
 	4191.1.1 = {
 		birth = yes
 	}
-	4428.12.12 = {
+	4428.12.12 = { # 237
 		death = { death_reason = death_troll }
 	}
 }
@@ -56708,8 +56708,10 @@ linepalantirFoA31 = {
 # House of Alagos
 # Ancient family of the Pelargirian league, feel out of favour with Falastur, who gave the dukedom to Nepos. Died out in the Great Plague
 
+
 # House of Astandurionath
 # Dukes of Harithilien after the Long Winter, orginaly a merchant family from Glorel that was elevated by Beregond after the fall of the Morvegil dynasty.
+
 lineastandur1 = {
 	name = Astandur # Merchant and mayor of Glorel, elevated by Beregond.
 	dynasty = dynasty_harithilien
@@ -57048,6 +57050,7 @@ lineastandur12 = {
 #### House of Arandal #### Ruled Arandal and the Nindalf (Dukes of Cormalthen), died out in the great plauge. Married into Northmen c. 1450
 
 	# Trig TBD
+
 
 lineofarandalKS1 = {
     name = Ausir
@@ -57633,10 +57636,954 @@ lineofarandalKS15 = {
     }
 }
 
-#### House of Drinbar #### Defenders of the northern frontier of Ithilien, long suffered from Rhunnic attacks. Originally a cadet of Faedur founded c.500, landed by Turambar, unlanded in 1944
 
-lineofdrinbarfinal = {
-	name = Artamir  # Artamir of Drinbar, ranger of Ithilien. Fell in battle near the Morannon, as Ithilien fell into shadow.
+#### House of Faerdur #### Controlled the western slopes of the Ered Lithui. The last of the house fell by storm in 2475 as the watchful peace ended.
+
+lineoffaerdur0 = { # A theologian of some renown in Armenlos, protested strongly against the Melkorist movement and was martyred for his efforts as deaths stepped up in the last two years.
+    name = Artamir
+
+	dynasty = dynasty_faerdur
+	religion = faith_numenorean
+	culture = numenorean
+
+    trait = zealous
+    trait = stubborn
+    trait = honest
+
+    trait = education_learning_2
+    trait = theologian
+
+    trait = blood_of_numenor_9
+    trait = born_on_numenor
+
+    3755.8.15 = {
+        birth = yes
+    }
+    3910.1.1 = { # Sacrificed in the temple in Numenor
+        death = { death_reason = death_sacrificed_to_gods killer = lineofsauron }
+    }
+}
+
+lineoffaerdur0wife = {
+    name = Glorwen
+
+    female = yes
+	religion = faith_numenorean
+	culture = numenorean
+
+    trait = generous
+    trait = compassionate
+    trait = honest
+
+    trait = education_learning_3
+    trait = lifestyle_herbalist
+
+    trait = blood_of_numenor_9
+    trait = born_on_numenor
+
+    3758.5.8 = {
+        birth = yes
+    }
+    3910.1.1 = { # Sacrificed in the temple in Numenor
+        death = { death_reason = death_sacrificed_to_gods killer = lineofsauron }
+    }
+}
+
+lineoffaerdur1sister = { # Faedor's sister, friends with Isildur's wife, betrothed to her younger brother, but died shorly before they were to marry
+    name = Arien
+
+    female = yes
+	dynasty = dynasty_faerdur
+	religion = faith_numenorean
+	culture = numenorean
+
+    father = lineoffaerdur0
+    mother = lineoffaerdur0wife
+
+    trait = zealous
+    trait = stubborn
+    trait = generous
+
+    trait = education_diplomacy_2
+
+    trait = blood_of_numenor_9
+    trait = born_on_numenor
+
+    3830.7.1 = {
+        birth = yes
+        set_relation_friend = character:wifeofisildur
+    }
+    3910.1.1 = { # Sacrificed in the temple in Numenor
+        death = { death_reason = death_sacrificed_to_gods killer = lineofsauron }
+    }
+}
+
+lineoffaerdur1 = { # First lord of Faerdur, landed by Isildur upon his arrival. A quiet man, he was scared by the sacrifice of his parents and sister durring the Melkorist reign of Sauron in Numenor
+    name = Faedor
+	dynasty = dynasty_faerdur
+	religion = faith_edain
+	culture = gondorian
+    
+    father = lineoffaerdur0
+    mother = lineoffaerdur0wife
+
+    trait = compassionate
+    trait = honest
+    trait = shy
+
+    trait = education_learning_4 # Turned heavily to books and theology after the Downfall and his families death
+    trait = depressed_1
+
+    trait = blood_of_numenor_9
+
+    3840.1.1 = {
+        birth = yes
+    }
+
+    3920.7.1 = {
+        # add_spouse = # Married after arriving in Middle Earth
+    }
+    4110.1.1 = { # 270
+        death = { death_reason = death_laid_down_life }
+    }
+}
+
+lineoffaerdur2 = { # Dies in battle in the Last Alliance
+    name = Haldor
+	dynasty = dynasty_faerdur
+	religion = faith_edain
+	culture = gondorian
+    
+    father = lineoffaerdur1
+
+    trait = compassionate
+    trait = brave
+    trait = zealous
+
+    trait = education_martial_3
+
+    trait = blood_of_numenor_9
+
+    3925.6.1 = {
+        birth = yes
+    }
+    4023.1.1 = { # Died defending Minas Ithil and Ithilien from Sauron's invasion
+        death = { death_reason = death_battle }
+    }
+}
+
+lineoffaerdur3 = { # Second lord of Faerdur, has only a daughter
+    name = Gwaedor
+	dynasty = dynasty_faerdur
+	religion = faith_edain
+	culture = gondorian
+    
+    father = lineoffaerdur2
+
+    trait = honest
+    trait = just
+    trait = zealous
+
+    trait = education_stewardship_2
+
+    trait = blood_of_numenor_9
+
+    4002.10.2 = {
+        birth = yes
+    }
+    4266.6.6 = { # 264
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffaerdur3daughter = {
+    name = Gwaewen
+	dynasty = dynasty_faerdur
+	religion = faith_edain
+	culture = gondorian
+    
+    father = lineoffaerdur3
+
+    trait = temperate
+    trait = generous
+    trait = zealous
+
+    trait = education_stewardship_3
+
+    trait = blood_of_numenor_9
+
+    4075.7.15 = {
+        birth = yes
+    }
+    4336.12.6 = { # 261
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffaerdur4 = { # Brother of Haldor
+    name = Halmir
+	dynasty = dynasty_faerdur
+	religion = faith_edain
+	culture = gondorian
+    
+    father = lineoffaerdur1
+
+    trait = compassionate
+    trait = generous
+    trait = zealous
+
+    trait = education_learning_2
+
+    trait = blood_of_numenor_9
+
+    3940.3.25 = {
+        birth = yes
+    }
+    4206.9.1 = { # 266
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffaerdur5 = {
+    name = Boromir
+	dynasty = dynasty_faerdur
+	religion = faith_edain
+	culture = gondorian
+    
+    father = lineoffaerdur4
+
+    trait = gregarious
+    trait = generous
+    trait = zealous
+
+    trait = education_diplomacy_3
+    trait = poet # Famed orator and court poet of Meneldil
+
+    trait = blood_of_numenor_9
+
+    4012.1.12 = {
+        birth = yes
+    }
+    4276.8.19 = { # 264
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffaerdur6 = {
+    name = Mirion
+	dynasty = dynasty_faerdur
+	religion = faith_edain
+	culture = gondorian
+    
+    father = lineoffaerdur5
+
+    trait = temperate
+    trait = generous
+    trait = ambitious
+
+    trait = education_diplomacy_2
+
+    trait = blood_of_numenor_9
+
+    4095.9.25 = {
+        birth = yes
+    }
+    4355.5.5 = { # 260
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffaerdur7 = { # A well regarded singer, he specialised in songs and rhymes of lore, and the great lays of the First Age
+    name = Linnar
+	dynasty = dynasty_faerdur
+	religion = faith_edain
+	culture = gondorian
+    
+    father = lineoffaerdur6
+
+    trait = temperate
+    trait = gregarious
+    trait = humble
+
+    trait = education_learning_3
+
+    trait = blood_of_numenor_9
+
+    4176.7.26 = {
+        birth = yes
+    }
+    4434.3.14 = { # 258
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffaerdur8 = { # Older brother of Linnar
+    name = Arachon
+	dynasty = dynasty_faerdur
+	religion = faith_edain
+	culture = gondorian
+    
+    father = lineoffaerdur6
+
+    trait = temperate
+    trait = content
+    trait = humble
+
+    trait = education_stewardship_2
+
+    trait = blood_of_numenor_9
+
+    4170.5.10 = {
+        birth = yes
+    }
+    4427.10.5 = { # 257
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffaerdur9 = {
+    name = Linnarion
+	dynasty = dynasty_faerdur
+	religion = faith_edain
+	culture = gondorian
+    
+    father = lineoffaerdur7
+
+    trait = shy
+    trait = content
+    trait = humble
+
+    trait = reclusive
+
+    trait = education_learning_1
+
+    trait = blood_of_numenor_9
+
+    4225.2.15 = {
+        birth = yes
+    }
+    4477.7.7 = { # 252
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffaerdur10 = { # Girion the Great
+    name = Girion
+	dynasty = dynasty_faerdur
+	religion = faith_edain
+	culture = gondorian
+    
+    father = lineoffaerdur9
+
+    trait = just
+    trait = temperate
+    trait = humble
+
+    trait = education_diplomacy_4
+
+    trait = blood_of_numenor_9
+
+    4304.1.4 = {
+        birth = yes
+    }
+    4554.5.4 = { # 250
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffaerdur11 = {
+    name = Galador
+	dynasty = dynasty_faerdur
+	religion = faith_edain
+	culture = gondorian
+    
+    father = lineoffaerdur10
+
+    trait = just
+    trait = compassionate
+    trait = honest
+
+    trait = education_diplomacy_2
+
+    trait = blood_of_numenor_8
+
+    4380.8.20 = {
+        birth = yes
+    }
+    4627.2.7 = { # 247
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffaerdur12 = {
+    name = Galmir
+	dynasty = dynasty_faerdur
+	religion = faith_edain
+	culture = gondorian
+    
+    father = lineoffaerdur11
+
+    trait = just
+    trait = generous
+    trait = diligent
+
+    trait = education_stewardship_3
+
+    trait = blood_of_numenor_8
+
+    4452.5.20 = {
+        birth = yes
+    }
+    4697.9.17 = { # 245
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffaerdur13 = {
+    name = Malthir
+	dynasty = dynasty_faerdur
+	religion = faith_edain
+	culture = gondorian
+    
+    father = lineoffaerdur12
+
+    trait = paranoid
+    trait = generous
+    trait = diligent
+
+    trait = education_stewardship_2
+
+    trait = blood_of_numenor_8
+
+    4520.2.2 = {
+        birth = yes
+    }
+    4762.6.27 = { # 242
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffaerdur14 = {
+    name = Malthir # II
+	dynasty = dynasty_faerdur
+	religion = faith_edain
+	culture = gondorian
+    
+    father = lineoffaerdur13
+
+    trait = paranoid
+    trait = deceitful
+    trait = vengeful
+
+    trait = education_intrigue_2
+
+    trait = blood_of_numenor_8
+
+    4587.2.2 = {
+        birth = yes
+    }
+    4825.8.25 = { # 238
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffaerdur15 = { # Brother of Malthir
+    name = Arothir
+	dynasty = dynasty_faerdur
+	religion = faith_edain
+	culture = gondorian
+    
+    father = lineoffaerdur12
+
+    trait = forgiving
+    trait = generous
+    trait = diligent
+
+    trait = education_diplomacy_3
+
+    trait = blood_of_numenor_8
+
+    4528.2.2 = {
+        birth = yes
+    }
+    4769.6.9 = { # 241
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffaerdur16 = {
+    name = Hirchil
+	dynasty = dynasty_faerdur
+	religion = faith_edain
+	culture = gondorian
+    
+    father = lineoffaerdur15
+
+    trait = forgiving
+    trait = trusting
+    trait = generous
+
+    trait = education_diplomacy_4
+
+    trait = blood_of_numenor_8
+
+    4584.8.4 = {
+        birth = yes
+    }
+    4821.6.9 = { # 237
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffaerdur17 = {
+    name = Edrahil
+	dynasty = dynasty_faerdur
+	religion = faith_edain
+	culture = gondorian
+    
+    father = lineoffaerdur16
+
+    trait = forgiving
+    trait = trusting
+    trait = content
+
+    trait = education_learning_2
+
+    trait = blood_of_numenor_8
+
+    4663.6.30 = {
+        birth = yes
+    }
+    4898.9.28 = { # 235
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffaerdur18 = {
+    name = Edhelvir
+	dynasty = dynasty_faerdur
+	religion = faith_edain
+	culture = gondorian
+    
+    father = lineoffaerdur17
+
+    trait = just
+    trait = trusting
+    trait = humble
+
+    trait = education_stewardship_3
+
+    trait = blood_of_numenor_8
+
+    4740.4.20 = {
+        birth = yes
+    }
+    4972.7.27 = { # 232
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffaerdur19 = {
+    name = Elendir
+	dynasty = dynasty_faerdur
+	religion = faith_edain
+	culture = gondorian
+    
+    father = lineoffaerdur18
+
+    trait = just
+    trait = patient
+    trait = diligent
+
+    trait = education_stewardship_3
+
+    trait = blood_of_numenor_8
+
+    4814.8.14 = {
+        birth = yes
+    }
+    5044.4.4 = { # 230
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffaerdur20 = {
+    name = Elenthorn
+	dynasty = dynasty_faerdur
+	religion = faith_edain
+	culture = gondorian
+    
+    father = lineoffaerdur19
+
+    trait = ambitious
+    trait = patient
+    trait = diligent
+
+    trait = education_diplomacy_4
+
+    trait = blood_of_numenor_7
+
+    4880.10.8 = {
+        birth = yes
+    }
+    5107.1.7 = { # 227
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffaerdur21 = {
+    name = Thorondir
+	dynasty = dynasty_faerdur
+	religion = faith_edain
+	culture = gondorian
+    
+    father = lineoffaerdur20
+
+    trait = ambitious
+    trait = patient
+    trait = stubborn
+
+    trait = education_martial_3
+
+    trait = blood_of_numenor_7
+
+    4952.5.28 = {
+        birth = yes
+    }
+    5177.7.17 = { # 225
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffaerdur22 = {
+    name = Adanhir
+	dynasty = dynasty_faerdur
+	religion = faith_edain
+	culture = gondorian
+    
+    father = lineoffaerdur21
+
+    trait = zealous
+    trait = callous
+    trait = stubborn
+
+    trait = education_martial_2
+
+    trait = blood_of_numenor_7
+
+    5020.5.2 = {
+        birth = yes
+    }
+    5244.4.24 = { # 224
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffaerdur23 = {
+    name = Angbor
+	dynasty = dynasty_faerdur
+	religion = faith_edain
+	culture = gondorian
+    
+    father = lineoffaerdur22
+
+    trait = zealous
+    trait = gregarious
+    trait = lustful
+
+    trait = education_martial_4
+
+    trait = blood_of_numenor_7
+
+    5086.8.6 = {
+        birth = yes
+    }
+    5307.4.24 = { # 221
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffaerdur24 = {
+    name = Angdan
+	dynasty = dynasty_faerdur
+	religion = faith_edain
+	culture = gondorian
+    
+    father = lineoffaerdur23
+
+    trait = arrogant
+    trait = gregarious
+    trait = lustful
+
+    trait = education_intrigue_2
+
+    trait = blood_of_numenor_7
+
+    5152.2.5 = {
+        birth = yes
+    }
+    5208.7.1 = { #Married young
+        # add_spouse = 
+    }
+    5370.3.7 = { # 218
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffaerdur25sister = {
+    name = Engiel
+
+    female = yes
+	dynasty = dynasty_faerdur
+	religion = faith_edain
+	culture = gondorian
+    
+    father = lineoffaerdur24
+
+    trait = gregarious
+    trait = ambitious
+    trait = lustful
+
+    trait = education_intrigue_4
+    trait = seducer
+
+    trait = blood_of_numenor_7
+
+    5209.1.9 = { # A little early here...
+        birth = yes
+    }
+    5424.2.27 = { # 215
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffaerdur25 = { # ROA ruler
+    name = Eradan
+	dynasty = dynasty_faerdur
+	religion = faith_edain
+	culture = gondorian
+    
+    father = lineoffaerdur24
+
+    trait = gregarious
+    trait = temperate
+    trait = chaste
+
+    trait = education_learning_2
+    trait = celibate
+
+    trait = blood_of_numenor_7
+
+    5212.1.12 = {
+        birth = yes
+    }
+    5429.9.2 = { # 217
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffaerdur26 = { # Fights for Eldacar
+    name = Eremir
+	dynasty = dynasty_faerdur
+	religion = faith_edain
+	culture = gondorian
+    
+    father = lineoffaerdur25
+
+    trait = gregarious
+    trait = gluttonous
+    trait = generous
+
+    trait = education_stewardship_1
+
+    trait = blood_of_numenor_7
+
+    5292.9.5 = {
+        birth = yes
+    }
+    5470.6.20 = { # Dies at Osgiliath 
+        death = { death_reason = death_battle }
+    }
+}
+
+lineoffaerdur27twin = {
+    name = Egleriel
+    female = yes
+	dynasty = dynasty_faerdur
+	religion = faith_edain
+	culture = gondorian
+    
+    father = lineoffaerdur24
+
+    trait = twin
+
+    trait = deceitful
+    trait = arrogant
+    trait = stubborn
+
+    trait = education_diplomacy_3
+
+    trait = blood_of_numenor_7
+
+    5216.1.20 = {
+        birth = yes
+    }
+    5432.9.2 = { # 216
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffaerdur27 = {
+    name = Adanaglar
+	dynasty = dynasty_faerdur
+	religion = faith_edain
+	culture = gondorian
+    
+    father = lineoffaerdur24
+
+    trait = twin
+
+    trait = gregarious
+    trait = arrogant
+    trait = stubborn
+
+    trait = education_intrigue_2
+
+    trait = blood_of_numenor_7
+
+    5216.1.20 = {
+        birth = yes
+    }
+    5431.7.3 = { # 215
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffaerdur27daughter = {
+    name = Dirwen
+	dynasty = dynasty_faerdur
+	religion = faith_edain
+	culture = gondorian
+    
+    father = lineoffaerdur27
+
+    trait = ambitious
+    trait = arrogant
+    trait = deceitful
+
+    trait = education_intrigue_4
+
+    trait = blood_of_numenor_7
+
+    5287.9.1 = {
+        birth = yes
+    }
+    5499.3.27 = { # 212
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffaerdur28 = {
+    name = Tegilbor
+	dynasty = dynasty_faerdur
+	religion = faith_edain
+	culture = gondorian
+    
+    father = lineoffaerdur23
+
+    trait = arrogant
+    trait = ambitious
+    trait = brave
+
+    trait = education_martial_3
+
+    trait = blood_of_numenor_7
+
+    5160.12.15 = {
+        birth = yes
+    }
+    5378.9.7 = { # 218
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+#### House of Drinbar #### Defenders of the northern frontier of Ithilien, long suffered from Rhunnic attacks. Originally a cadet of Faedur founded c.500, landed by Turambar in 630, unlanded in 1944
+
+lineofdrinbar1 = { # Second son of Girion of Faerdur, goes to the army
+    name = Glorvegil
+	dynasty = dynasty_faerdur
+	religion = faith_edain
+	culture = gondorian
+    
+    father = lineoffaerdur10
+
+    trait = just
+    trait = zealous
+    trait = compassionate
+
+    trait = education_martial_3
+
+    trait = blood_of_numenor_8
+
+    4390.9.10 = {
+        birth = yes
+    }
+    4636.3.26 = { # 246
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofdrinbar2 = {
+    name = Malvegil
+	dynasty = dynasty_faerdur
+	religion = faith_edain
+	culture = gondorian
+    
+    father = lineofdrinbar1
+
+    trait = brave
+    trait = honest
+    trait = compassionate
+
+    trait = education_martial_1
+
+    trait = blood_of_numenor_8
+
+    4465.6.15 = {
+        birth = yes
+    }
+    4709.5.9 = { # 244
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofdrinbar3 = { # Founder of the cadet, landed in Drinbar c. 630 by Turambar for his service
+    name = D_ulin
+	dynasty_house = house_drinbar
+	religion = faith_edain
+	culture = gondorian
+    
+    father = lineofdrinbar2
+
+    trait = brave
+    trait = diligent
+    trait = zealous
+    trait = loyal
+
+    trait = education_martial_4
+
+    trait = blood_of_numenor_8
+
+    4525.2.10 = {
+        birth = yes
+    }
+    4765.6.25 = { # 240
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofdrinbarfinal = {  # Artamir of Drinbar, ranger of Ithilien. Fell in battle near the Morannon, as Ithilien fell into shadow.
+	name = Artamir 
 	dynasty_house = house_drinbar
 	religion = faith_edain
 	culture = gondorian
@@ -57660,171 +58607,846 @@ lineofdrinbarfinal = {
 }
 
 #### House of Finnarphen #### Original rulers of Henneth Annun, died out in the wainrider invasion of 1944, which overran their estate.
-
-	#Trig TBD
     
-# lineoffinnarphen1 = { # Noble Yeomen who came with Elendil
-#     name = Finnarphen
+lineoffinnarphen1 = { # Noble Yeomen who came with Isildur
+    name = Finnarphen
 
-#     religion = faith_edain
-#     culture = gondorian
-#     dynasty = dynasty_finnarphen  
+    religion = faith_edain
+    culture = gondorian
+    dynasty = dynasty_finnarphen  
 
-#     trait = brave
-#     trait = stubborn
-#     trait = honest
+    trait = brave
+    trait = stubborn
+    trait = honest
 
-#     trait = education_martial_3
+    trait = education_martial_3
 
-#     trait = blood_of_numenor_8 
-#     trait = born_on_numenor
+    trait = blood_of_numenor_8 
+    trait = born_on_numenor
 
-#     3900.1.1 = {
-#         birth = yes
-#     }
+    3900.1.1 = {
+        birth = yes
+    }
 
-#     4150.1.1 = { # 250
-#         death = { death_reason = death_natural_causes }
-#     }
-# }
+    4150.1.1 = { # 250
+        death = { death_reason = death_natural_causes }
+    }
+}
 
-# lineoffinnarphen2 = {
-#     name = Hirchil
+lineoffinnarphen2 = {
+    name = Hirchil
 
-#     religion = faith_edain
-#     culture = gondorian
-#     dynasty = dynasty_finnarphen
+    religion = faith_edain
+    culture = gondorian
+    dynasty = dynasty_finnarphen
 
-#     trait = honest
-#     trait = compassionate
-#     trait = impatient
+    father = lineoffinnarphen1
 
-#     trait = education_martial_2
+    trait = honest
+    trait = compassionate
+    trait = impatient
 
-#     trait = blood_of_numenor_8
+    trait = education_martial_2
 
-#     3980.5.3 = {
-#         birth = yes
-#     }
-#     4226.8.3 = { # 246
-#         death = { death_reason = death_natural_causes }
-#     }
-# }
+    trait = blood_of_numenor_8
 
-# lineoffinnarphen3 = {
-#     name = Adanaglar
+    3980.5.3 = {
+        birth = yes
+    }
+    4226.8.3 = { # 246
+        death = { death_reason = death_natural_causes }
+    }
+}
 
-#     religion = faith_edain
-#     culture = gondorian
-#     dynasty = dynasty_finnarphen
+lineoffinnarphen3 = {
+    name = Adanaglar
 
-#     trait = callous
-#     trait = diligent
-#     trait = impatient
+    religion = faith_edain
+    culture = gondorian
+    dynasty = dynasty_finnarphen
 
-#     trait = education_stewardship_2
+    father = lineoffinnarphen2
 
-#     trait = blood_of_numenor_8
+    trait = callous
+    trait = diligent
+    trait = impatient
 
-#     4046.3.13 = {
-#         birth = yes
-#     }
-#     4289.8.21 = { # 243
-#         death = { death_reason = death_natural_causes }
-#     }
-# }
+    trait = education_stewardship_2
 
-# lineoffinnarphen4 = {
-#     name = T_urin
+    trait = blood_of_numenor_8
 
-#     religion = faith_edain
-#     culture = gondorian
-#     dynasty = dynasty_finnarphen
+    4046.3.13 = {
+        birth = yes
+    }
+    4289.8.21 = { # 243
+        death = { death_reason = death_natural_causes }
+    }
+}
 
-#     trait = callous
-#     trait = paranoid
-#     trait = ambitious
+lineoffinnarphen4 = {
+    name = T_urin
 
-#     trait = education_intrigue_3
+    religion = faith_edain
+    culture = gondorian
+    dynasty = dynasty_finnarphen
 
-#     trait = blood_of_numenor_8
+    father = lineoffinnarphen3
 
-#     4109.12.30 = {
-#         birth = yes
-#     }
-#     4347.2.30 = { # 238
-#         death = { death_reason = death_natural_causes }
-#     }
-# }
+    trait = callous
+    trait = paranoid
+    trait = ambitious
 
-# lineoffinnarphen5 = {
-#     name = H_urin
+    trait = education_intrigue_3
 
-#     religion = faith_edain
-#     culture = gondorian
-#     dynasty = dynasty_finnarphen
+    trait = blood_of_numenor_8
 
-#     trait = stubborn
-#     trait = craven
-#     trait = ambitious
+    4109.12.30 = {
+        birth = yes
+    }
+    4347.2.30 = { # 238
+        death = { death_reason = death_natural_causes }
+    }
+}
 
-#     trait = education_intrigue_1
+lineoffinnarphen5 = {
+    name = H_urin
 
-#     trait = blood_of_numenor_8
+    religion = faith_edain
+    culture = gondorian
+    dynasty = dynasty_finnarphen
 
-#     4185.2.25 = {
-#         birth = yes
-#     }
-#     4420.6.3 = { # 235
-#         death = { death_reason = death_natural_causes }
-#     }
-# }
+    father = lineoffinnarphen4
 
-# lineoffinnarphen6 = {
-#     name = T_urin
+    trait = stubborn
+    trait = craven
+    trait = ambitious
 
-#     religion = faith_edain
-#     culture = gondorian
-#     dynasty = dynasty_finnarphen
+    trait = education_intrigue_1
 
-#     trait = humble
-#     trait = craven
-#     trait = content
+    trait = blood_of_numenor_8
 
-#     trait = education_learning_2
+    4185.2.25 = {
+        birth = yes
+    }
+    4420.6.3 = { # 235
+        death = { death_reason = death_natural_causes }
+    }
+}
 
-#     trait = blood_of_numenor_7
+lineoffinnarphen6 = {
+    name = T_urin
 
-#     4270.12.5 = {
-#         birth = yes
-#     }
-#     4500.12.18 = { # 230
-#         death = { death_reason = death_natural_causes }
-#     }
-# }
+    religion = faith_edain
+    culture = gondorian
+    dynasty = dynasty_finnarphen
 
-# lineoffinnarphen7 = {
-#     name = Barahir
+    father = lineoffinnarphen5
 
-#     religion = faith_edain
-#     culture = gondorian
-#     dynasty = dynasty_finnarphen
+    trait = humble
+    trait = craven
+    trait = content
 
-#     trait = humble
-#     trait = craven
-#     trait = content
+    trait = education_learning_2
 
-#     trait = education_learning_3
+    trait = blood_of_numenor_7
 
-#     trait = blood_of_numenor_7
+    4270.12.5 = {
+        birth = yes
+    }
+    4500.12.18 = { # 230
+        death = { death_reason = death_natural_causes }
+    }
+}
 
-#     4350.11.20 = {
-#         birth = yes
-#     }
-#     4577.12.18 = { # 227
-#         death = { death_reason = death_natural_causes }
-#     }
-# }
+lineoffinnarphen7 = { # Never married, died without heirs
+    name = Barahir
+
+    religion = faith_edain
+    culture = gondorian
+    dynasty = dynasty_finnarphen
+
+    father = lineoffinnarphen6
+
+    trait = humble
+    trait = craven
+    trait = content
+
+    trait = education_learning_3
+
+    trait = blood_of_numenor_7
+
+    4350.11.20 = {
+        birth = yes
+    }
+    4577.1.8 = { # 227
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffinnarphen8 = {
+    name = Baragund
+
+    religion = faith_edain
+    culture = gondorian
+    dynasty = dynasty_finnarphen
+
+    father = lineoffinnarphen6
+
+    trait = patient
+    trait = calm
+    trait = ambitious
+
+    trait = education_martial_2
+
+    trait = blood_of_numenor_7
+
+    4357.9.14 = {
+        birth = yes
+    }
+    4585.2.8 = { # 228
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffinnarphen9 = { # A noted political mover
+    name = Beregund
+
+    religion = faith_edain
+    culture = gondorian
+    dynasty = dynasty_finnarphen
+
+    father = lineoffinnarphen8
+
+    trait = gregarious
+    trait = ambitious
+    trait = patient
+
+    trait = shrewd
+
+    trait = education_diplomacy_4
+
+    trait = blood_of_numenor_7
+
+    4420.1.4 = {
+        birth = yes
+    }
+    4644.6.18 = { # 224
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffinnarphen10 = { 
+    name = Beregar
+
+    religion = faith_edain
+    culture = gondorian
+    dynasty = dynasty_finnarphen
+
+    father = lineoffinnarphen9
+
+    trait = gregarious
+    trait = arrogant
+    trait = ambitious
+
+    trait = education_diplomacy_2
+
+    trait = blood_of_numenor_7
+
+    4484.5.11 = {
+        birth = yes
+    }
+    4605.8.14 = { # 221
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffinnarphen11 = { # Ended the politcal dynasty of the Finnerphin for a time
+    name = Baragund
+
+    religion = faith_edain
+    culture = gondorian
+    dynasty = dynasty_finnarphen
+
+    father = lineoffinnarphen10
+
+    trait = arbitrary
+    trait = arrogant
+    trait = stubborn
+
+    trait = education_intrigue_1
+
+    trait = blood_of_numenor_7
+
+    4557.6.1 = {
+        birth = yes
+    }
+    4776.4.24 = { # 219
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffinnarphen12 = {
+    name = Belecthor
+
+    religion = faith_edain
+    culture = gondorian
+    dynasty = dynasty_finnarphen
+
+    father = lineoffinnarphen11
+
+    trait = arrogant
+    trait = greedy
+    trait = gluttonous
+
+    trait = education_stewardship_2
+
+    trait = blood_of_numenor_7
+
+    4630.2.21 = {
+        birth = yes
+    }
+    4845.7.19 = { # 215
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffinnarphen13 = { # Retreated to the estate in the wake of his grandfather's failures, but died without children, leaving the title to his cousin
+    name = Belegorn
+
+    religion = faith_edain
+    culture = gondorian
+    dynasty = dynasty_finnarphen
+
+    father = lineoffinnarphen12
+
+    trait = content
+    trait = patient
+    trait = chaste
+
+    trait = reclusive 
+
+    trait = education_learning_3
+
+    trait = blood_of_numenor_7
+
+    4698.6.2 = {
+        birth = yes
+    }
+    4910.8.3 = { # 212
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffinnarphen14 = {
+    name = Thorondir
+
+    religion = faith_edain
+    culture = gondorian
+    dynasty = dynasty_finnarphen
+
+    father = lineoffinnarphen11
+
+    trait = arbitrary
+    trait = stubborn
+    trait = wrathful
+
+    trait = education_martial_2
+
+    trait = blood_of_numenor_7
+
+    4636.7.17 = {
+        birth = yes
+    }
+    4852.7.29 = { # 216
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffinnarphen15 = {
+    name = Thalion
+
+    religion = faith_edain
+    culture = gondorian
+    dynasty = dynasty_finnarphen
+
+    father = lineoffinnarphen14
+
+    trait = vengeful
+    trait = stubborn
+    trait = wrathful
+
+    trait = education_martial_3
+
+    trait = blood_of_numenor_7
+
+    4702.2.6 = {
+        birth = yes
+    }
+    4919.9.9 = { # 214
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffinnarphen16 = {
+    name = Galion
+
+    religion = faith_edain
+    culture = gondorian
+    dynasty = dynasty_finnarphen
+
+    father = lineoffinnarphen15
+
+    trait = vengeful
+    trait = stubborn
+    trait = arrogant
+
+    trait = education_martial_3
+
+    trait = blood_of_numenor_7
+
+    4775.12.16 = {
+        birth = yes
+    }
+    4986.7.19 = { # 211
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffinnarphen17 = {
+    name = Galdor
+
+    religion = faith_edain
+    culture = gondorian
+    dynasty = dynasty_finnarphen
+
+    father = lineoffinnarphen16
+
+    trait = cynical
+    trait = callous
+    trait = arrogant
+
+    trait = education_martial_1
+
+    trait = blood_of_numenor_6
+
+    4840.11.1 = {
+        birth = yes
+    }
+    4966.6.19 = { # Dies in capture of Umbar
+        death = { death_reason = death_battle }
+    }
+}
+
+lineoffinnarphen18 = { # Gets the duchy back
+    name = Hador
+
+    religion = faith_edain
+    culture = gondorian
+    dynasty = dynasty_finnarphen
+
+    father = lineoffinnarphen16
+
+    trait = cynical
+    trait = stubborn
+    trait = ambitious
+
+    trait = education_stewardship_3
+
+    trait = blood_of_numenor_6
+
+    4850.5.13 = {
+        birth = yes
+    }
+    5059.9.6 = { # 209
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffinnarphen19 = { 
+    name = Haldir
+
+    religion = faith_edain
+    culture = gondorian
+    dynasty = dynasty_finnarphen
+
+    father = lineoffinnarphen18
+
+    trait = gregarious
+    trait = stubborn
+    trait = impatient
+
+    trait = education_diplomacy_2
+
+    trait = blood_of_numenor_6
+
+    4915.7.3 = {
+        birth = yes
+    }
+    5121.3.19 = { # 206
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffinnarphen20 = { 
+    name = Dorondir
+
+    religion = faith_edain
+    culture = gondorian
+    dynasty = dynasty_finnarphen
+
+    father = lineoffinnarphen19
+
+    trait = greedy
+    trait = diligent
+    trait = impatient
+
+    trait = education_stewardship_4
+
+    trait = blood_of_numenor_6
+
+    4992.4.25 = {
+        birth = yes
+    }
+    5195.6.3 = { # 203
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffinnarphen21 = { # Wastes his father's gains, and is not granted the duchy
+    name = Dorlas
+
+    religion = faith_edain
+    culture = gondorian
+    dynasty = dynasty_finnarphen
+
+    father = lineoffinnarphen20
+
+    trait = gluttonous
+    trait = eccentric
+    trait = shy
+
+    trait = depressed_genetic
+
+    trait = education_stewardship_1
+
+    trait = blood_of_numenor_6
+
+    5060.6.20 = {
+        birth = yes
+    }
+    5259.5.19 = { # 199
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffinnarphen22 = { # Recovers the duchy
+    name = Hallas
+
+    religion = faith_edain
+    culture = gondorian
+    dynasty = dynasty_finnarphen
+
+    father = lineoffinnarphen21
+
+    trait = greedy
+    trait = compassionate
+    trait = just
+
+    trait = stuttering
+
+    trait = education_learning_2
+
+    trait = blood_of_numenor_6
+
+    5125.7.15 = {
+        birth = yes
+    }
+    5322.7.25 = { # 197
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffinnarphen23sister = { # Died young from health complications
+    name = Laewen
+
+    female = yes
+    religion = faith_edain
+    culture = gondorian
+    dynasty = dynasty_finnarphen
+
+    father = lineoffinnarphen22
+
+    trait = curious
+
+    trait = depressed_genetic 
+    trait = intellect_bad_1
+
+    trait = blood_of_numenor_6
+
+    5205.3.5 = {
+        birth = yes
+    }
+    5211.11.11 = { # 6
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffinnarphen23 = { # ROA ruler - born late and suffered heavily from health problems and birth complcations. Generally fairly incapable and considered 'ill-witted'. Likely rather autistic
+    name = Borlas
+
+    religion = faith_edain
+    culture = gondorian
+    dynasty = dynasty_finnarphen
+
+    father = lineoffinnarphen22
+
+    fertility = 0
+
+    trait = content
+    trait = eccentric
+    trait = shy
+
+    trait = depressed_genetic 
+    trait = stuttering
+    trait = incapable
+
+    trait = education_learning_1
+
+    trait = blood_of_numenor_6
+
+    5215.2.15 = {
+        birth = yes
+    }
+    5405.4.5 = { # 190
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffinnarphen24 = { # Brother of Borlas, ends up being his regent and caretaker and replacing his line. Got the lucky roll of his family's genetic lotery
+    name = Borthand
+
+    religion = faith_edain
+    culture = gondorian
+    dynasty = dynasty_finnarphen
+
+    father = lineoffinnarphen22
+
+    trait = diligent
+    trait = compassionate
+    trait = just
+
+    trait = intellect_good_1 
+
+    trait = education_learning_4
+    trait = lifestyle_physician
+
+    trait = blood_of_numenor_6
+
+    5221.2.15 = {
+        birth = yes
+    }
+    5412.4.12 = { # 191
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffinnarphen25 = { # Followed his father's footsteps and studied medicine
+    name = Thannion
+
+    religion = faith_edain
+    culture = gondorian
+    dynasty = dynasty_finnarphen
+
+    father = lineoffinnarphen24
+
+    trait = lazy
+    trait = compassionate
+    trait = humble
+
+    trait = depressed_genetic
+
+    trait = education_learning_3
+    trait = lifestyle_physician
+
+    trait = blood_of_numenor_5
+
+    5290.9.20 = {
+        birth = yes
+    }
+    5478.4.5 = { # 188
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffinnarphen26 = { # Goes into the military to crub his behavior problems as a child, finds out he quite enjoys the regimin. Ends up being a Castamir supporter
+    name = Findegil
+
+    religion = faith_edain
+    culture = gondorian
+    dynasty = dynasty_finnarphen
+
+    father = lineoffinnarphen24
+
+    trait = arbitrary
+    trait = wrathful
+    trait = stubborn
+
+    trait = stuttering
+    trait = intellect_bad_1
+
+    trait = education_martial_2
+
+    trait = blood_of_numenor_5
+
+    5298.9.28 = {
+        birth = yes
+    }
+    5485.8.15 = { # 187
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffinnarphen27 = { # Brightest spark of the Finnarphen tree, dies in the Kin-strife supporting Castamir
+    name = Finnin
+
+    religion = faith_edain
+    culture = gondorian
+    dynasty = dynasty_finnarphen
+
+    father = lineoffinnarphen25
+
+    trait = forgiving
+    trait = impatient
+    trait = lazy
+
+    trait = depressed_genetic
+    trait = intellect_good_3
+
+    trait = education_learning_4
+
+    trait = blood_of_numenor_5
+
+    5361.6.11 = {
+        birth = yes
+    }
+    5480.6.10 = { # Died as Eldacar invaded Gondor
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffinnarphen27daughter = {
+    name = Finduilas
+
+    female = yes
+    religion = faith_edain
+    culture = gondorian
+    dynasty = dynasty_finnarphen
+
+    father = lineoffinnarphen27
+
+    trait = shy
+    trait = impatient
+    trait = greedy
+
+    trait = depressed_genetic
+    trait = intellect_good_2
+
+    trait = education_stewardship_2
+
+    trait = blood_of_numenor_5
+
+    5425.2.25 = {
+        birth = yes
+    }
+    5607.6.7 = { # 182
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffinnarphen28sister = {
+    name = Findis
+
+    religion = faith_edain
+    culture = gondorian
+    dynasty = dynasty_finnarphen
+
+    father = lineoffinnarphen26
+
+    trait = arbitrary
+    trait = deceitful
+    trait = fickle
+
+    trait = intellect_bad_1
+
+    trait = education_intrigue_2
+
+    trait = blood_of_numenor_5
+
+    5364.6.4 = {
+        birth = yes
+    }
+    5549.4.19 = { # 185
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffinnarphen28 = { # Important captain under Castamir, survives by being stationed in Minas Ithil and avoiding most of the war. Ends up converting away from Castamirism and settles into obscurity in Gondor
+    name = Finvegil
+
+    religion = faith_edain
+    culture = gondorian
+    dynasty = dynasty_finnarphen
+
+    father = lineoffinnarphen26
+
+    trait = arbitrary
+    trait = wrathful
+    trait = fickle
+    trait = rowdy
+
+    trait = stuttering
+    trait = depressed_genetic
+
+    trait = education_martial_4
+
+    trait = blood_of_numenor_5
+
+    5370.7.10 = {
+        birth = yes
+    }
+    5555.5.14 = { # 184
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoffinnarphen29 = {
+    name = Mormegil
+
+    religion = faith_edain
+    culture = gondorian
+    dynasty = dynasty_finnarphen
+
+    father = lineoffinnarphen28
+
+    trait = arrogant
+    trait = impatient
+    trait = fickle
+
+    trait = depressed_genetic
+
+    trait = education_diplomacy_2
+
+    trait = blood_of_numenor_5
+
+    5445.5.4 = {
+        birth = yes
+    }
+    5625.6.25 = { # 180
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+# To be continued
 
 #### House of Asgaril #### Lords of Asgaril, a younger house that rose to promince for aiding Eldacar in the Kinstrife, and became dukes of Forithilien. Died out in 2890 as Ithilien was deserted. Their lands would be used by Turin II as the first base for his rangers.
 
@@ -57998,6 +59620,7 @@ lineofasgaril3 = {
         death = { death_reason = death_old_age }
     }
 }
+
 lineofasgaril3wife = {
 	name = Damrodiel
 
@@ -58065,6 +59688,7 @@ lineofasgaril4 = {
         death = { death_reason = death_old_age }
     }
 }
+
 lineofasgaril4wife = {
 	name = Laewen
 
@@ -58097,6 +59721,7 @@ lineofasgaril4wife = {
         death = { death_reason = death_battle }
     }
 }
+
 lineofasgaril5 = {
 	name = Edrahil
 
@@ -58131,6 +59756,7 @@ lineofasgaril5 = {
         death = { death_reason = death_old_age }
     }
 }
+
 lineofasgaril5wife = {
 	name = Gilraen
 
@@ -58159,9 +59785,6 @@ lineofasgaril5wife = {
         death = { death_reason = death_old_age }
     }
 }
-#### House of Faerdur #### Controlled the western slopes of the Ered Lithui. The last of the house fell by storm in 2475 as the watchful peace ended.
-
-	# Trig TBD
 
 #### House of Wilwarin #### Second line of Coruvegil, related to the last count, lasted until War of the Ring.
 
@@ -59227,7 +60850,6 @@ lineoftiridonKS12sister = {
     }
 }
 
-
 lineoftiridonKS12 = {
     name = Gunthor
 
@@ -60081,6 +61703,7 @@ lineoftiridon5 = {
 #### House of Faron #### Minor house of Harithilien, rulers of Porosir before the downfall. Married into Morvegil and Tiridon, died out in the mid 1500s.
 
 	# Trig TBD Angmar Start date
+
 # Add wife for lineofelaran64
 lineoffarontemp = {
 	name = Rhimdir # Angmar Start Date ruler
