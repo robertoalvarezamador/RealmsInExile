@@ -1458,4 +1458,16 @@ lotr_WAC_add_story_cycle_to_visualisation = {
 			}
 		}
 	}
+
+	if = {
+		limit = {
+			scope:visualisation_story = { 
+				variable_list_size = {
+					name = WAC_LIST_OF_TITLES
+					value = 0
+				}
+			} 
+		}
+		scope:visualisation_story = { end_story = yes }
+	}
 }
