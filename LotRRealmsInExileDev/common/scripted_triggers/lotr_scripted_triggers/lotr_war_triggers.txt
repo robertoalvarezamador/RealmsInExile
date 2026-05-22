@@ -263,11 +263,10 @@ lotr_fi_elf_can_declare_war = {
 			has_game_rule = apocalyptic_gondor_strength
 			has_game_rule = limited_elven_expansion
 		}
-	}
-	scope:defender ?= {
-		NOT = {
-			faith_is_good = yes
+		scope:defender ?= {
+			NOT = {
+				faith_is_good = yes
+			}
 		}
 	}
-	
 }
