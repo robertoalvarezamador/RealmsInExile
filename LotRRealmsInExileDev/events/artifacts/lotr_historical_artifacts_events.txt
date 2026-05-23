@@ -636,6 +636,16 @@ lotr_historical_artifacts.0001 = { # Moved to scripted effect
 				create_artifact_durins_helm_effect = { OWNER = this }
 			}
 		}
+		if = {
+			limit = {
+				title:k_khazad_dum.holder ?= { is_dwarf = yes }
+				current_date >= 3769.3.5 #Dwalin IV the Maganimous sends a gift to the Longbeards
+				current_date < 6014.4.22 #Destruction of Khazad-dûm
+			}
+			title:k_khazad_dum.holder = { # The king of Khazad-dûm receives the Wildwood Cupboard
+				create_artifact_wildwood_cupboard_effect = { OWNER = this }
+			}
+		}
 		else_if = {
 			limit = {
 				title:c_chamber_of_mazarbul.holder ?= { is_dwarf = yes }
@@ -644,6 +654,16 @@ lotr_historical_artifacts.0001 = { # Moved to scripted effect
 			title:c_chamber_of_mazarbul.holder = { # Balin receives Durin's artifacts
 				create_artifact_axe_of_durin_effect = { OWNER = this }
 				create_artifact_durins_helm_effect = { OWNER = this }
+			}
+		}
+
+		if = {
+			limit = {
+				title:k_uris_folk.holder ?= { is_dwarf = yes }
+				current_date >= 3775.10.12 #Dwalin IV the Maganimous sends a gift to the Firebeards
+			}
+			title:k_uris_folk.holder = { # The king of Úri's Folk receives the Creation of the Seven Fathers tapestry
+				create_artifact_creation_of_the_seven_fathers_effect = { OWNER = this }
 			}
 		}
 
