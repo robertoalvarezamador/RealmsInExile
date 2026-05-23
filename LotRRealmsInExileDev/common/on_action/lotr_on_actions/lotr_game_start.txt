@@ -342,6 +342,9 @@ lotr_on_game_start = {
 		### Sorcery Setup ###
 		generate_sorcery_list_on_start = yes
 
+		### Establish house relations
+		lotr_apply_posthistory_house_relations_effect = yes
+
 		title:k_wastelands.holder = { create_story = story_artifact_crafting }
 
 		title:d_tamska_main.holder = { create_story = story_cycle_tamskangi }
@@ -486,7 +489,7 @@ lotr_on_game_start = {
 			set_global_variable = {
 				name = bellakar_south_focus
 				value = yes
-			}			
+			}
 		}
 		else = {
 			set_global_variable = {
@@ -497,7 +500,7 @@ lotr_on_game_start = {
 		set_global_variable = {
 			name = bellakar_north_focus
 			value = no
-		}				
+		}
 		set_global_variable = {
 			name = ray_rebellion_started
 			value = no
@@ -763,7 +766,7 @@ lotr_on_game_start = {
 					desc = clan_unity_historical_circumstances.desc
 				}
 			}
-			
+
 			## Thorin's Tomb in Erebor
 			title:c_throne_of_erebor = { add_county_modifier = thorins_tomb_modifier }
 		}
@@ -1161,7 +1164,7 @@ lotr_on_game_start_after_lobby = {
 		}
 	character:havrilofkhand = {
             set_dead_character_variable = {
-				years = 1 
+				years = 1
 				name = reincarnation_of
 				value = character:lineofovatha_hero_maiden
        		}
