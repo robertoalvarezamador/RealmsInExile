@@ -32,7 +32,7 @@
 # Swamp, jungle, coastal.
 mangrove = { # UNUSED. DO NOT USE
 	color = { 0 0 0 }
-	
+
 	province_modifier = {
 		supply_limit_mult = -0.3
 	}
@@ -40,16 +40,16 @@ mangrove = { # UNUSED. DO NOT USE
 	county_capital_modifier = {
 		development_growth_factor = -0.3
 	}
-	
+
 	# defender_combat_effects = {
 	# 	name = combat_mangrove
 	# 	image = defender_mangrove
 	# 	advantage = 4
 	# }
-	
+
 	movement_speed = 0.5
 	combat_width = 0.5
-	
+
 	audio_parameter = 3.0
 }
 
@@ -57,7 +57,7 @@ mangrove = { # UNUSED. DO NOT USE
 # Flooded regularily by shallow tides, dominated by thick, salt-tolerant coastal shrubs.
 littoral = { # UNUSED. DO NOT USE
 	color = { 25 100 200 }
-	
+
 	province_modifier = {
 		supply_limit_mult = 0.3
 	}
@@ -67,7 +67,7 @@ littoral = { # UNUSED. DO NOT USE
 	}
 
 	combat_width = 0.8
-	
+
 	audio_parameter = 3.0
 }
 
@@ -76,7 +76,7 @@ littoral = { # UNUSED. DO NOT USE
 # The vast endless sand of the Dune Sea. Punishingly hot and inhospitable. Only the hardiest men can survive here.
 dune_sea = {
 	color = { 255 70 0 }
-	
+
 	province_modifier = {
 		supply_limit_mult = -0.7
 		travel_danger = dune_sea_danger_value
@@ -90,14 +90,14 @@ dune_sea = {
 		hard_casualty_modifier = 0.3
 		retreat_losses = 0.25
 	}
-	
+
 	defender_modifier = {
 		hard_casualty_modifier = 0.3
 		retreat_losses = 0.25
 	}
-	
+
 	movement_speed = 0.35
-	
+
 	audio_parameter = 2.0
 }
 
@@ -131,7 +131,7 @@ red_desert = {
 # Like desert, yet no movement speed restriction. Wetland attacker and defender debuffs.
 saltflats = {
 	color = { 242 242 224 }
-	
+
 	province_modifier = {
 		supply_limit_mult = -0.3
 		travel_danger = saltflats_danger_value
@@ -140,7 +140,7 @@ saltflats = {
 	county_capital_modifier = {
 		development_growth_factor = -0.5
 	}
-	
+
 	attacker_modifier = {
 		hard_casualty_modifier = 0.2
 		retreat_losses = 0.25
@@ -149,15 +149,15 @@ saltflats = {
 		hard_casualty_modifier = 0.2
 		retreat_losses = 0.25
 	}
-	
+
 	audio_parameter = 2.0
 }
 
 # Savanna
-# 
+#
 savanna = {
 	color = { 230 70 30 }
-	
+
 	province_modifier = {
 		supply_limit_mult = 0.05
 	}
@@ -165,11 +165,11 @@ savanna = {
 	county_capital_modifier = {
 		development_growth_factor = 0.05
 	}
-	
+
 	attacker_modifier = {
 		#army_pursuit_mult = 0.2 - JJ - 'army_pursuit_mult' cannot be used in a 'terrain' modifier
 	}
-	
+
 	defender_modifier = {
 		#army_pursuit_mult = 0.2 - JJ - 'army_pursuit_mult' cannot be used in a 'terrain' modifier
 	}
@@ -231,9 +231,10 @@ deep_forest = {
 
 # Myrtle Forest
 # Matt note: alternative taiga
-myrtle_forest = { # UNUSED. DO NOT USE
+# Hybrid note: Reused for Crafting Success Chance
+myrtle_forest = {
 	color = rgb { 166 183 173 }
-	
+
 	province_modifier = {
 		supply_limit_mult = -0.2
 		travel_danger = forest_danger_value
@@ -242,16 +243,16 @@ myrtle_forest = { # UNUSED. DO NOT USE
 	county_capital_modifier = {
 		development_growth_factor = -0.05
 	}
-	
+
 	# defender_combat_effects = {
 	# 	name = combat_myrtle
 	# 	image = defender_myrtle
 	# 	advantage = 4
 	# }
-	
+
 	movement_speed = 0.8
 	combat_width = 0.8
-	
+
 	audio_parameter = 9.0
 }
 
@@ -285,7 +286,7 @@ volcanic_plains = {
 # The far northern wastes of Middle-earth are prone to long, ice-held winters and an evil cold, further south than it should be. (Due to Morgoth’s remaining influence in Middle-earth, and the presence of the Witch King of Angmar.)
 arctic = {
 	color = { 240 255 250 }
-	
+
 	province_modifier = {
 		supply_limit_mult = -0.3
 	}
@@ -293,9 +294,9 @@ arctic = {
 	county_capital_modifier = {
 		development_growth_factor = -0.5
 	}
-	
+
 	movement_speed = 0.7
-	
+
 	audio_parameter = 6.0
 }
 
@@ -303,7 +304,7 @@ arctic = {
 # Ancient subterranean natural caves, tunnels and fissures. Below even the deepest delving of Dwarves and Goblins lies a primordial underworld.
 caverns = { # UNUSED. DO NOT USE
 	color = { 10 15 32 }
-	
+
 	province_modifier = {
 		supply_limit_mult = -0.5
 		travel_danger = halls_danger_value #LotR
@@ -311,8 +312,8 @@ caverns = { # UNUSED. DO NOT USE
 
 	county_capital_modifier = {
 		development_growth_factor = -0.25
-	} 
-	
+	}
+
 	defender_combat_effects = {
 		name = combat_mountain
 		image = combat_mountain
@@ -323,10 +324,10 @@ caverns = { # UNUSED. DO NOT USE
 	# 	image = combat_cavern
 	# 	advantage = 12
 	# }
-	
+
 	movement_speed = 0.25
 	combat_width = 0.25
-	
+
 	audio_parameter = 6.0
 }
 
@@ -334,7 +335,7 @@ caverns = { # UNUSED. DO NOT USE
 # A subterranean complex of tunnels comprised of vast and labyrinthine networks of chambers - some natural, some dug. An entire world hidden beneath the surface.
 halls = {
 	color = { 28 15 15 }
-	
+
 	province_modifier = {
 		supply_limit_mult = -0.5
 		travel_danger = halls_danger_value #LotR
@@ -343,7 +344,7 @@ halls = {
 	county_capital_modifier = {
 		development_growth_factor = -0.25
 	}
-	
+
 	defender_combat_effects = {
 		name = combat_mountain
 		image = combat_mountain
@@ -354,10 +355,10 @@ halls = {
 	# 	image = combat_cavern
 	# 	advantage = 12
 	# }
-	
+
 	movement_speed = 0.25
 	combat_width = 0.25
-	
+
 	audio_parameter = 6.0
 }
 
@@ -365,7 +366,7 @@ halls = {
 # The way is shut. It was made by those who are dead, and the dead keep it.
 pathsofthedead = { # UNUSED. DO NOT USE
 	color = { 10 15 32 }
-	
+
 	province_modifier = {
 		supply_limit_mult = -0.5
 		travel_danger = halls_danger_value #LotR
@@ -373,8 +374,8 @@ pathsofthedead = { # UNUSED. DO NOT USE
 
 	county_capital_modifier = {
 		development_growth_factor = -0.25
-	} 
-	
+	}
+
 	defender_combat_effects = {
 		name = combat_mountain
 		image = combat_mountain
@@ -385,9 +386,9 @@ pathsofthedead = { # UNUSED. DO NOT USE
 	# 	image = combat_cavern
 	# 	advantage = 12
 	# }
-	
+
 	movement_speed = 0.05
 	combat_width = 0.05
-	
+
 	audio_parameter = 6.0
 }

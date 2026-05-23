@@ -1,7 +1,7 @@
 ﻿#################################
 ### Success + Failure chances ###
 #################################
- 
+
 base_success_chance = 64
 base_critical_success_chance = 14
 
@@ -29,7 +29,7 @@ failed_craft_xp_gain = 2
 ##################################
 
 base_wealth_gain = 25
- 
+
 ########################################
 ### Success chance to craft artifact ###
 ########################################
@@ -58,7 +58,7 @@ total_success_chance = { # The combined success chances, used in sGUI
 	add = {
 		value = 0
 
-		if = { 
+		if = {
 			limit = { calc_edited_success_chance > 0 }
 			add = calc_edited_success_chance
 		}
@@ -66,7 +66,7 @@ total_success_chance = { # The combined success chances, used in sGUI
 	add = {
 		value = 0
 
-		if = { 
+		if = {
 			limit = { calc_edited_critical_success_chance > 0 }
 			add = calc_edited_critical_success_chance
 		}
@@ -78,7 +78,7 @@ critical_failure_chance = { # Critical failure chance, used in sGUI
 	add = {
 		value = 0
 
-		if = { 
+		if = {
 			limit = { calc_edited_success_chance > 0 }
 			add = calc_edited_success_chance
 		}
@@ -86,7 +86,7 @@ critical_failure_chance = { # Critical failure chance, used in sGUI
 	add = {
 		value = 0
 
-		if = { 
+		if = {
 			limit = { calc_edited_success_chance > 0 }
 			add = calc_edited_critical_success_chance
 		}
@@ -94,7 +94,7 @@ critical_failure_chance = { # Critical failure chance, used in sGUI
 	add = {
 		value = 0
 
-		if = { 
+		if = {
 			limit = { calc_edited_success_chance > 0 }
 			add = calc_edited_failure_chance
 		}
@@ -108,15 +108,15 @@ critical_failure_chance = { # Critical failure chance, used in sGUI
 gui_success_chance = {
 	value = 0
 
-	if = { 
-		limit = { 
-			calc_edited_success_chance > 0 
+	if = {
+		limit = {
+			calc_edited_success_chance > 0
 			calc_edited_success_chance <= 100
 		}
 		add = calc_edited_success_chance
 	}
-	if = { 
-		limit = {  
+	if = {
+		limit = {
 			calc_edited_success_chance > 100
 		}
 		add = 100
@@ -125,15 +125,15 @@ gui_success_chance = {
 gui_crit_success_chance = {
 	value = 0
 
-	if = { 
-		limit = { 
-			calc_edited_critical_success_chance > 0 
+	if = {
+		limit = {
+			calc_edited_critical_success_chance > 0
 			calc_edited_critical_success_chance <= 100
 		}
 		add = calc_edited_critical_success_chance
 	}
-	if = { 
-		limit = {  
+	if = {
+		limit = {
 			calc_edited_critical_success_chance > 100
 		}
 		add = 100
@@ -142,15 +142,15 @@ gui_crit_success_chance = {
 gui_failure_chance = {
 	value = 0
 
-	if = { 
-		limit = { 
-			calc_edited_failure_chance > 0 
+	if = {
+		limit = {
+			calc_edited_failure_chance > 0
 			calc_edited_failure_chance <= 100
 		}
 		add = calc_edited_failure_chance
 	}
-	if = { 
-		limit = {  
+	if = {
+		limit = {
 			calc_edited_failure_chance > 100
 		}
 		add = 100
@@ -159,15 +159,15 @@ gui_failure_chance = {
 gui_crit_failure_chance = {
 	value = 0
 
-	if = { 
-		limit = { 
-			calc_edited_critical_failure_chance > 0 
+	if = {
+		limit = {
+			calc_edited_critical_failure_chance > 0
 			calc_edited_critical_failure_chance <= 100
 		}
 		add = calc_edited_critical_failure_chance
 	}
-	if = { 
-		limit = {  
+	if = {
+		limit = {
 			calc_edited_critical_failure_chance > 100
 		}
 		add = 100
@@ -181,7 +181,7 @@ gui_crit_failure_chance = {
 calc_edited_success_chance = { # Calculate success chance based off of number of enchants
 	value = base_success_chance
 
-	add = perk_increased_success_chance 
+	add = perk_increased_success_chance
 	# add = artifact_increased_success_chance
 
 	# Trait track XP success chance additions
@@ -218,6 +218,15 @@ calc_edited_success_chance = { # Calculate success chance based off of number of
 		add = elven_forged_success_chance
 	}
 
+	if = {
+		limit = {
+			any_equipped_character_artifact = {
+				has_artifact_modifier = ring_of_mortals_dwarves_modifier
+			}
+		}
+		add = dwarven_ring_success_chance
+	}
+
 	if = { # When enchanting modifiers are added
 		limit = {
 			exists = var:num_enchants_used
@@ -225,7 +234,7 @@ calc_edited_success_chance = { # Calculate success chance based off of number of
 		}
 		add = {
 			value = success_add
-			multiply = var:num_enchants_used 
+			multiply = var:num_enchants_used
 		}
 
 		if = {
@@ -253,7 +262,7 @@ calc_edited_critical_success_chance = { # Calculate critical success chance base
 		}
 		add = {
 			value = critical_success_add
-			multiply = var:num_enchants_used 
+			multiply = var:num_enchants_used
 		}
 
 		if = {
@@ -312,6 +321,15 @@ calc_edited_failure_chance = { # Calculate failure chance based off of number of
 		subtract = elven_forged_success_chance
 	}
 
+	if = {
+		limit = {
+			any_equipped_character_artifact = {
+				has_artifact_modifier = ring_of_mortals_dwarves_modifier
+			}
+		}
+		subtract = dwarven_ring_success_chance
+	}
+
 	if = { # When enchanting modifiers are added
 		limit = {
 			exists = var:num_enchants_used
@@ -319,7 +337,7 @@ calc_edited_failure_chance = { # Calculate failure chance based off of number of
 		}
 		add = {
 			value = failure_add
-			multiply = var:num_enchants_used 
+			multiply = var:num_enchants_used
 		}
 
 		if = {
@@ -334,11 +352,11 @@ calc_edited_failure_chance = { # Calculate failure chance based off of number of
 		}
 	}
 
-	if = { # Decrease failure 
+	if = { # Decrease failure
 		limit = { calc_edited_critical_success_chance <= 0 }
 		add = calc_edited_critical_success_chance
 	}
-	if = { # Decrease failure 
+	if = { # Decrease failure
 		limit = { calc_edited_success_chance <= 0 }
 		add = calc_edited_success_chance
 	}
@@ -356,7 +374,7 @@ calc_edited_critical_failure_chance = { # Calculate critical failure chance base
 		}
 		add = {
 			value = critical_failure_add
-			multiply = var:num_enchants_used 
+			multiply = var:num_enchants_used
 		}
 
 		if = {
@@ -385,7 +403,7 @@ perk_increased_success_chance = { # Adds 5% success chance
 	value = 0
 
 	if = { # Weapon artifact
-		limit = { 
+		limit = {
 			OR = {
 				has_perk = weapons_of_war_perk
 				AND = {
@@ -402,7 +420,7 @@ perk_increased_success_chance = { # Adds 5% success chance
 		add = perk_success_chance_increase
 	}
 	else_if = { # Regalia artifact
-		limit = { 
+		limit = {
 			OR = {
 				has_perk = weapons_of_war_perk
 				AND = {
@@ -475,7 +493,7 @@ perk_increased_crit_success_chance = { # Adds an extra 3% crit success chance
 	value = 0
 
 	if = { # Weapon/Regalia artifact
-		limit = { 
+		limit = {
 			has_perk = deadly_edge_perk
 			has_variable = artifact_craft
 			OR = {
@@ -486,7 +504,7 @@ perk_increased_crit_success_chance = { # Adds an extra 3% crit success chance
 		add = perk_crit_success_chance_increase
 	}
 	else_if = { # Helmet/Armour artifact
-		limit = { 
+		limit = {
 			has_perk = expert_protection_perk
 			has_variable = artifact_craft
 			OR = {
@@ -1013,7 +1031,7 @@ jewelsmith_track_xp_success_chance = {
 
 dwarven_forged_success_chance = {
 	value = 0
-	
+
 	if = {
 		limit = { any_held_title = { title_province ?= { has_building = dwarven_forge_01 } } }
 		add = 2
@@ -1078,6 +1096,20 @@ elven_forged_critical_success_chance = {
 	}
 }
 
+dwarven_ring_success_chance = {
+	value = 0
+
+	every_equipped_character_artifact = {
+		if = {
+			limit = {
+				has_artifact_modifier = ring_of_mortals_dwarves_modifier
+				character:lineofsauron = { is_alive = yes }
+			}
+			prev = { add = 20 }
+		}
+	}
+}
+
 #########################################################
 ### Decreasing Time and Crafting Cost, based on perks ###
 #########################################################
@@ -1096,7 +1128,7 @@ decrease_crafting_time = { # Used for localization
 }
 
 decrease_gold_cost = { # Used for localization
-	value = 0 
+	value = 0
 
 	if = {
 		limit = { has_perk = experienced_hands_perk }
@@ -1171,7 +1203,7 @@ artifact_craft_total_gold_cost = {
 		}
 	}
 	else_if = {
-		limit = { 
+		limit = {
 			dynasty = { has_dynasty_perk = lotr_crafting_legacy_2 }
 		}
 		add = {
@@ -1193,7 +1225,7 @@ artifact_craft_total_gold_cost = {
 
 artifact_craft_material_gold_cost = {
 	value = 0
-	
+
 	if = {
 		limit = { has_variable = material_gold_value }
 		add = var:material_gold_value
@@ -1208,7 +1240,7 @@ artifact_craft_enchanting_gold_cost = {
 	value = 0
 
 	if = {
-		limit = { 
+		limit = {
 			has_perk = archive_frequenter_perk
 			has_variable = num_enchants_used
 			var:num_enchants_used > 1
@@ -1234,7 +1266,7 @@ artifact_craft_normal_xp = {
 	if = {
 		limit = {
 			OR = {
-				this.house ?= house:house_feanor 
+				this.house ?= house:house_feanor
 				is_dwarf ?= yes
 				culture ?= culture:noldor
 			}
@@ -1243,7 +1275,7 @@ artifact_craft_normal_xp = {
 	}
 
 	if = {
-		limit = { this.house ?= house:house_feanor  } 
+		limit = { this.house ?= house:house_feanor  }
 		add = 1
 	}
 }
@@ -1254,7 +1286,7 @@ artifact_craft_failed_xp = {
 	if = {
 		limit = {
 			OR = {
-				this.house ?= house:house_feanor 
+				this.house ?= house:house_feanor
 				is_dwarf ?= yes
 				culture ?= culture:noldor
 			}
@@ -1263,7 +1295,7 @@ artifact_craft_failed_xp = {
 	}
 
 	if = {
-		limit = { this.house ?= house:house_feanor  } 
+		limit = { this.house ?= house:house_feanor  }
 		add = 1
 	}
 }
@@ -1282,7 +1314,7 @@ artifact_craft_advanced_xp = {
 	}
 
 	if = {
-		limit = { this.house ?= house:house_feanor  } 
+		limit = { this.house ?= house:house_feanor  }
 		add = 1
 	}
 }
@@ -1297,33 +1329,33 @@ crafted_artifact_quality_and_wealth = {
 	if = {
 		limit = { exists = var:num_enchants_used }
 		if = { # Common quality/wealth
-			limit = { 
+			limit = {
 				OR = {
-					var:num_enchants_used = 0 
+					var:num_enchants_used = 0
 					var:num_enchants_used = 1
-					var:num_enchants_used = 2 
+					var:num_enchants_used = 2
 					var:num_enchants_used = 3
 				}
 			}
 			add = 15
 		}
 		else_if = { # Masterwork quality/wealth
-			limit = { 
+			limit = {
 				OR = {
-					var:num_enchants_used = 4 
+					var:num_enchants_used = 4
 					var:num_enchants_used = 5
-					var:num_enchants_used = 6 
+					var:num_enchants_used = 6
 					var:num_enchants_used = 7
 				}
 			}
 			add = 30
 		}
 		else_if = { # Famed quality/wealth
-			limit = { 
+			limit = {
 				OR = {
-					var:num_enchants_used = 8 
+					var:num_enchants_used = 8
 					var:num_enchants_used = 9
-					var:num_enchants_used = 10 
+					var:num_enchants_used = 10
 					var:num_enchants_used = 11
 				}
 			}
@@ -1344,16 +1376,16 @@ crafted_artifact_quality_and_wealth = {
 
 artifact_craft_time = { # Current num of days (decreases as time goes on)
 	if = { ### Default value ###
-		limit = { 
-			NOT = { 
+		limit = {
+			NOT = {
 				OR = {
 					has_perk = experienced_hands_perk
-					dynasty = { has_dynasty_perk = lotr_crafting_legacy_5 } 
+					dynasty = { has_dynasty_perk = lotr_crafting_legacy_5 }
 				}
-			} 
+			}
 		}
-		value = 90 # Time is in days, base time will be months 
-	} 
+		value = 90 # Time is in days, base time will be months
+	}
 	else = { ### Changed value due to perk ###
 		value = {
 			value = 90
@@ -1362,11 +1394,11 @@ artifact_craft_time = { # Current num of days (decreases as time goes on)
 	}
 
 	if = { ### Convert Failure chance to crafting time ###
-		limit = { 
-			NOT = { 
+		limit = {
+			NOT = {
 				OR = {
 					has_perk = experienced_hands_perk
-					dynasty = { has_dynasty_perk = lotr_crafting_legacy_5 } 
+					dynasty = { has_dynasty_perk = lotr_crafting_legacy_5 }
 				}
 			}
 			calc_edited_failure_chance > 0
@@ -1379,14 +1411,14 @@ artifact_craft_time = { # Current num of days (decreases as time goes on)
 	}
 	else = {
 		if = {
-			limit = { 
+			limit = {
 				OR = {
 					has_perk = experienced_hands_perk
-					dynasty = { has_dynasty_perk = lotr_crafting_legacy_5 } 
-				}  
+					dynasty = { has_dynasty_perk = lotr_crafting_legacy_5 }
+				}
 				calc_edited_failure_chance > 0
 			}
-				
+
 			add = {
 				value = {
 					add = calc_edited_failure_chance
@@ -1399,13 +1431,13 @@ artifact_craft_time = { # Current num of days (decreases as time goes on)
 
 	if = { ### Convert Critical Failure chance to crafting time ###
 		limit = {
-			NOT = { 
+			NOT = {
 				OR = {
 					has_perk = experienced_hands_perk
-					dynasty = { has_dynasty_perk = lotr_crafting_legacy_5 } 
+					dynasty = { has_dynasty_perk = lotr_crafting_legacy_5 }
 				}
-			} 
-			
+			}
+
 			calc_edited_critical_failure_chance <= 100
 			calc_edited_critical_failure_chance > 0
 		}
@@ -1419,12 +1451,12 @@ artifact_craft_time = { # Current num of days (decreases as time goes on)
 		limit = {
 			OR = {
 				has_perk = experienced_hands_perk
-				dynasty = { has_dynasty_perk = lotr_crafting_legacy_5 } 
+				dynasty = { has_dynasty_perk = lotr_crafting_legacy_5 }
 			}
 			calc_edited_critical_failure_chance <= 100
 			calc_edited_critical_failure_chance > 0
 		}
-				
+
 		add = {
 			value = {
 				add = calc_edited_critical_failure_chance
