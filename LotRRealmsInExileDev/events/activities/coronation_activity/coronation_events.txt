@@ -1562,6 +1562,13 @@ coronation_events.0200 = {
 	}
 	left_portrait = {
 		character = scope:attendee
+		triggered_animation = { #LotR
+			trigger = { 
+				is_dwarf = yes
+			}
+			animation = throne_room_applaud_1
+			camera = camera_event_left_to_the_left
+		}
 		animation = standing_horse
 		camera = camera_event_standing_with_horse_left_angled_in
 	}
@@ -2045,14 +2052,30 @@ coronation_events.0205 = {
 						government_has_flag = government_is_steppe_admin
 					}
 				}
+				scope:host = { #LotR
+					is_dwarf = no
+				}
 			}
 			animation = jockey_walk
 		}
 		triggered_animation = {
 			trigger = {
 				scope:activity.var:activity_special_type_progression >= 25
+				scope:host = { #LotR
+					is_dwarf = no
+				}
 			}
 			animation = jockey_wave
+		}
+		triggered_animation = { #LotR
+			trigger = {
+				scope:activity.var:activity_special_type_progression >= 25
+				scope:host = {
+					is_dwarf = yes
+				}
+			}
+			animation = personality_honorable
+			camera = camera_event_center
 		}
 		camera = camera_event_horse_left_centered
 	}
