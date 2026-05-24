@@ -28,10 +28,22 @@ crown = {
 					culture = { has_cultural_pillar = heritage_stiffbeard }
 					culture = { has_cultural_pillar = heritage_blacklock }
 					culture = { has_cultural_pillar = heritage_stonefoot }
-				} 
+				}
+				NOT = { has_title = title:k_erebor }
 			}
 		}
 		reference = "artifact_dwarven_crown.dds"
+	}
+	icon = { #LotR
+		trigger = { 
+			scope:owner = {
+				OR = {
+					culture = { has_cultural_pillar = heritage_longbeard }
+				}
+				has_title = title:k_erebor
+			}
+		}
+		reference = "artifact_erebor_crown.dds"
 	}
 	icon = {
 		trigger = {
