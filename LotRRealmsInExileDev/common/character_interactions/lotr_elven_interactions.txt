@@ -1217,7 +1217,7 @@ reclaim_homeland_interaction = {
 					limit = {
 						scope:recipient = { is_ruler = yes }
 					}
-					scope:return_elf_homelands_war = {
+					scope:return_elf_homelands_war ?= {
 						add_attacker = scope:recipient
 					}
 				}

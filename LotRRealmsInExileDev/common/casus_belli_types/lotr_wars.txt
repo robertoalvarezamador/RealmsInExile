@@ -3894,48 +3894,6 @@ elven_homelands_claim_cb = { # Useable by non-elves to reclaim elven homelands f
 				always = no
 			}
 		}
-
-		#Under Byzantine law, a ruler must be unblemished
-		trigger_if = {
-			limit = {
-				scope:defender.culture = { has_cultural_parameter = physical_disfigurement_blocks_inheritance }
-			}
-			scope:claimant = {
-				custom_description = {
-					text = "byzantine_claimant_is_disfigured"
-					object = scope:claimant
-					NOR = {
-						has_trait = incapable
-						has_trait = blind
-						has_trait = disfigured
-						has_trait = eunuch
-						has_trait = maimed
-						has_trait = one_eyed
-						has_trait = one_legged
-						has_trait = clubfooted
-						has_trait = hunchbacked
-						has_trait = dwarf
-					}
-				}
-			}
-		}
-		#Under Byzantine law, a ruler must be able to produce children.
-		trigger_if = {
-			limit = {
-				scope:defender.culture = { has_cultural_parameter = physical_disfigurement_blocks_inheritance }
-			}
-			scope:claimant = {
-				custom_description = {
-					text = "byzantine_claimant_is_celibate"
-					object = scope:claimant
-					NOR = {
-						has_trait = eunuch
-						has_trait = devoted
-						has_trait = celibate
-					}
-				}
-			}
-		}
 	}
 
 	should_invalidate = {
@@ -3957,18 +3915,18 @@ elven_homelands_claim_cb = { # Useable by non-elves to reclaim elven homelands f
 			scope:defender = {
 				has_culture = culture:wastelands
 			}
-			AND = { 
-				scope:claimant != scope:attacker
-				scope:claimant = {
-					OR = {
-						is_alive = no 
-						NOR = { 
-							is_vassal_or_below_of = scope:attacker 
-							is_courtier_of = scope:attacker
-						}
-					}
-				}
-			}
+			# AND = { 
+				# scope:claimant != scope:attacker
+				# scope:claimant = {
+					# OR = {
+						# is_alive = no 
+						# NOR = { 
+							# is_vassal_or_below_of = scope:attacker 
+							# is_courtier_of = scope:attacker
+						# }
+					# }
+				# }
+			# }
 		}
 	}
 
