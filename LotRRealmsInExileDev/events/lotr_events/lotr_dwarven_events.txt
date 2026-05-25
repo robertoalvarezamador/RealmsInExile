@@ -3301,6 +3301,169 @@ dwarven.6300 = { # Light the Deepest Darkness event
 ### Dwarven Mansion Reclamation Events ###
 ##########################################
 
+scripted_effect return_kingdom_vassal_effect = {
+	create_title_and_vassal_change = {
+		type = created
+		save_scope_as = change
+		add_claim_on_loss = no
+	}
+	change_title_holder = {
+		holder = $KING$
+		change = scope:change
+	}
+	resolve_title_and_vassal_change = scope:change
+	every_in_de_jure_hierarchy = {
+		limit = {
+			tier = tier_duchy
+			holder ?= root
+			NOT = { this = $TITLE_KEPT$ }
+		}
+		create_title_and_vassal_change = {
+			type = returned
+			save_scope_as = change_2
+			add_claim_on_loss = no
+		}
+		change_title_holder = {
+			holder = $KING$
+			change = scope:change_2
+		}
+		resolve_title_and_vassal_change = scope:change_2
+	}
+	every_de_jure_county = {
+		limit = {
+			duchy = $TITLE_KEPT$
+			tier = tier_county
+			is_wastelands = no
+			holder.top_liege = root
+		}
+		create_title_and_vassal_change = {
+			type = returned
+			save_scope_as = change_3
+			add_claim_on_loss = no
+		}
+		change_title_holder = {
+			holder = root
+			change = scope:change_3
+		}
+		resolve_title_and_vassal_change = scope:change_3
+	}
+	every_de_jure_county = {
+		limit = {
+			NOT = {
+				duchy = $TITLE_KEPT$
+			}
+			tier = tier_county
+			is_wastelands = no
+			holder.top_liege = root
+		}
+		create_title_and_vassal_change = {
+			type = returned
+			save_scope_as = change_3
+			add_claim_on_loss = no
+		}
+		change_title_holder = {
+			holder = $KING$
+			change = scope:change_3
+		}
+		resolve_title_and_vassal_change = scope:change_3
+	}
+	every_de_jure_county = {
+		limit = {
+			NOT = {
+				duchy = $TITLE_KEPT$
+			}
+			tier = tier_county
+			is_wastelands = no
+			holder.top_liege = root
+		}
+		create_title_and_vassal_change = {
+			type = returned
+			save_scope_as = change_4
+			add_claim_on_loss = no
+		}
+		change_title_holder = {
+			holder = $KING$
+			change = scope:change_4
+		}
+		resolve_title_and_vassal_change = scope:change_4
+	}
+	every_de_jure_county = {
+		limit = {
+			title_province = { terrain = halls }
+		}
+		set_county_culture = $CULTURE$
+	}
+	if = {
+		limit = {
+			NOT = { exists = $TITLE_KEPT$.holder }
+		}
+		$TITLE_KEPT$ = {
+			create_title_and_vassal_change = {
+				type = created
+				save_scope_as = change
+				add_claim_on_loss = no
+			}
+			change_title_holder = {
+				holder = root
+				change = scope:change
+			}
+			resolve_title_and_vassal_change = scope:change
+		}
+	}
+}
+
+scripted_effect return_kingdom_effect = {
+	create_title_and_vassal_change = {
+		type = created
+		save_scope_as = change
+		add_claim_on_loss = no
+	}
+	change_title_holder = {
+		holder = $KING$
+		change = scope:change
+	}
+	resolve_title_and_vassal_change = scope:change
+	every_in_de_jure_hierarchy = {
+		limit = {
+			tier = tier_duchy
+			holder ?= root
+		}
+		create_title_and_vassal_change = {
+			type = returned
+			save_scope_as = change_2
+			add_claim_on_loss = no
+		}
+		change_title_holder = {
+			holder = $KING$
+			change = scope:change_2
+		}
+		resolve_title_and_vassal_change = scope:change_2
+	}
+	every_de_jure_county = {
+		limit = {
+			tier = tier_county
+			is_wastelands = no
+			holder.top_liege = root
+		}
+		create_title_and_vassal_change = {
+			type = returned
+			save_scope_as = change_3
+			add_claim_on_loss = no
+		}
+		change_title_holder = {
+			holder = $KING$
+			change = scope:change_3
+		}
+		resolve_title_and_vassal_change = scope:change_3
+	}
+	every_de_jure_county = {
+		limit = {
+			title_province = { terrain = halls }
+		}
+		set_county_culture = $CULTURE$
+	}
+}
+
 dwarven.7001 = { # Reclaim Khazad-dum event - not Durin's Folk holder
 	content_source = realms_dlc
 	type = character_event
@@ -3344,7 +3507,7 @@ dwarven.7001 = { # Reclaim Khazad-dum event - not Durin's Folk holder
 			}
 			title:k_durins_folk.holder = { save_scope_as = durin }
 		}
-		if = {
+		else_if = {
 			limit = {
 				exists = title:e_durins_folk.holder
 				root != title:e_durins_folk.holder
@@ -3365,118 +3528,60 @@ dwarven.7001 = { # Reclaim Khazad-dum event - not Durin's Folk holder
 		add_gold = massive_gold_value
 		custom_tooltip = {
 			text = dwarven.7001.a.tt_1
-			scope:durin = {
-				get_title = title:k_khazad_dum
-				if = {
-					limit = {
-						exists = title:d_zirakzigil.holder
-						title:d_zirakzigil.holder = root
-					}
-					get_title = title:d_zirakzigil
-				}
-				if = {
-					limit = {
-						exists = title:d_azanulbizar.holder
-						title:d_azanulbizar.holder = root
-					}
-					get_title = title:d_azanulbizar
-				}
-				# if = { # Players gains this realm as a fiefdom if they pick this option
-				# 	limit = {
-				# 		exists = title:d_barazinbar.holder
-				# 		title:d_barazinbar.holder = root
-				# 	}
-				# 	get_title = title:d_barazinbar
-				# }
-				if = {
-					limit = {
-						exists = title:d_bundushathur.holder
-						title:d_bundushathur.holder = root
-					}
-					get_title = title:d_bundushathur
-				}
-				if = {
-					limit = {
-						exists = title:d_fuhmdusha.holder
-						title:d_fuhmdusha.holder = root
-					}
-					get_title = title:d_fuhmdusha
-				}
-				add_opinion = {
-					modifier = approving_opinion
-					target = root
-					opinion = 80
-				}
+			title:k_khazad_dum = {
+				return_kingdom_vassal_effect = { TITLE_KEPT = title:d_barazinbar KING = scope:durin CULTURE = culture:longbeards }
 			}
-			root = {
-				add_hook = {
-					type = indebted_hook
-					target = scope:durin
-				}
+		}
+		scope:durin = {
+			add_opinion = {
+				modifier = approving_opinion
+				target = root
+				opinion = 80
 			}
-			every_sub_realm_county = {
-				limit = {
-					title_province = { terrain = halls }
-				}
-				set_county_culture = culture:longbeards
+		}
+		root = {
+			add_hook = {
+				type = indebted_hook
+				target = scope:durin
 			}
-			every_sub_realm_county = {
-				limit = {
-					duchy = title:d_barazinbar
-					tier = tier_county
-					is_wastelands = no
-				}
-				create_title_and_vassal_change = {
-					type = revoked
-					save_scope_as = title_change
-					add_claim_on_loss = no
-				}
-				change_title_holder = {
-					holder = root
-					change = scope:title_change
-				}
-				resolve_title_and_vassal_change = scope:title_change
-			}
-			every_sub_realm_county = {
-				limit = {
-					NOT = {
-						duchy = title:d_barazinbar
-					}
-					tier = tier_county
-					is_wastelands = no
-				}
-				create_title_and_vassal_change = {
-					type = revoked
-					save_scope_as = title_change
-					add_claim_on_loss = no
-				}
-				change_title_holder = {
-					holder = scope:durin
-					change = scope:title_change
-				}
-				resolve_title_and_vassal_change = scope:title_change
+		}
+		if = {
+			limit = {
+				scope:durin.highest_held_title_tier = tier_kingdom
 			}
 			every_held_title = {
 				limit = {
-					tier > tier_county
+					tier > tier_duchy
 				}
 				holder = { # Destroy that title
 					destroy_title = prev
 				}
 			}
-			root = {
-				create_title_and_vassal_change = {
-					type = swear_fealty
-					save_scope_as = change
-					add_claim_on_loss = no
-				}
-				change_liege = {
-					liege = scope:durin
-					change = scope:change
-				}
-				resolve_title_and_vassal_change = scope:change
+		}
+		else_if = {
+			limit = {
+				scope:durin.highest_held_title_tier > tier_kingdom
 			}
-
+			every_held_title = {
+				limit = {
+					tier > tier_kingdom
+				}
+				holder = { # Destroy that title
+					destroy_title = prev
+				}
+			}
+		}
+		root = {
+			create_title_and_vassal_change = {
+				type = swear_fealty
+				save_scope_as = change
+				add_claim_on_loss = no
+			}
+			change_liege = {
+				liege = scope:durin
+				change = scope:change
+			}
+			resolve_title_and_vassal_change = scope:change
 		}
 		custom_tooltip = dwarven.7001.a.tt_2
 		custom_tooltip = dwarven.7001.a.tt_3
@@ -3484,6 +3589,11 @@ dwarven.7001 = { # Reclaim Khazad-dum event - not Durin's Folk holder
 	}
 	option = {
 		name = dwarven.7001.b
+		trigger = {
+			any_sub_realm_county = {
+				NOT = { kingdom = title:k_khazad_dum }
+			}
+		}
 		root.dynasty = {
 			add_dynasty_modifier = {
 				modifier = heroes_of_the_longbeards
@@ -3493,77 +3603,21 @@ dwarven.7001 = { # Reclaim Khazad-dum event - not Durin's Folk holder
 		add_gold = massive_gold_value
 		custom_tooltip = {
 			text = dwarven.7001.b.tt_1
-			scope:durin = {
-				get_title = title:k_khazad_dum
-				if = {
-					limit = {
-						exists = title:d_zirakzigil.holder
-						title:d_zirakzigil.holder = root
-					}
-					get_title = title:d_zirakzigil
-				}
-				if = {
-					limit = {
-						exists = title:d_azanulbizar.holder
-						title:d_azanulbizar.holder = root
-					}
-					get_title = title:d_azanulbizar
-				}
-				if = {
-					limit = {
-						exists = title:d_barazinbar.holder
-						title:d_barazinbar.holder = root
-					}
-					get_title = title:d_barazinbar
-				}
-				if = {
-					limit = {
-						exists = title:d_bundushathur.holder
-						title:d_bundushathur.holder = root
-					}
-					get_title = title:d_bundushathur
-				}
-				if = {
-					limit = {
-						exists = title:d_fuhmdusha.holder
-						title:d_fuhmdusha.holder = root
-					}
-					get_title = title:d_fuhmdusha
-				}
-				add_opinion = {
-					modifier = approving_opinion
-					target = root
-					opinion = 80
-				}
+			title:k_khazad_dum = {
+				return_kingdom_effect = { KING = scope:durin CULTURE = culture:longbeards }
 			}
-			root = {
-				add_hook = {
-					type = indebted_hook
-					target = scope:durin
-				}
+		}
+		scope:durin = {
+			add_opinion = {
+				modifier = approving_opinion
+				target = root
+				opinion = 80
 			}
-			every_sub_realm_county = {
-				limit = {
-					title_province = { terrain = halls }
-				}
-				set_county_culture = culture:longbeards
-			}
-			every_sub_realm_county = {
-				limit = {
-					kingdom = title:k_khazad_dum
-					tier = tier_county
-					is_wastelands = no
-				}
-				create_title_and_vassal_change = {
-					type = revoked
-					save_scope_as = title_change
-					add_claim_on_loss = no
-				}
-				change_title_holder = {
-					holder = scope:durin
-					change = scope:title_change
-				}
-				resolve_title_and_vassal_change = scope:title_change
+		}
+		root = {
+			add_hook = {
+				type = indebted_hook
+				target = scope:durin
 			}
 		}
 		custom_tooltip = dwarven.7001.a.tt_3
@@ -3724,118 +3778,70 @@ dwarven.7004 = { # Reclaim Nogrod event - not Uri's Folk holder
 		add_gold = massive_gold_value
 		custom_tooltip = {
 			text = dwarven.7004.a.tt_1
-			scope:uri = {
-				get_title = title:k_nogrod
-				if = {
-					limit = {
-						exists = title:d_nogrod.holder
-						title:d_nogrod.holder = root
-					}
-					get_title = title:d_nogrod
-				}
-				# if = { # Players gains this realm as a fiefdom if they pick this option
-				# 	limit = {
-				# 		exists = title:d_hadnul_dum.holder
-				# 		title:d_hadnul_dum.holder = root
-				# 	}
-				# 	get_title = title:d_hadnul_dum
-				# }
-				if = {
-					limit = {
-						exists = title:d_khaglakhjuruk.holder
-						title:d_khaglakhjuruk.holder = root
-					}
-					get_title = title:d_khaglakhjuruk
-				}
-				if = {
-					limit = {
-						exists = title:d_mount_dolmed.holder
-						title:d_mount_dolmed.holder = root
-					}
-					get_title = title:d_mount_dolmed
-				}
-				add_opinion = {
-					modifier = approving_opinion
-					target = root
-					opinion = 80
-				}
+			title:k_nogrod = {
+				return_kingdom_vassal_effect = { TITLE_KEPT = title:d_hadnul_dum KING = scope:uri CULTURE = culture:firebeards }
 			}
-			root = {
-				add_hook = {
-					type = indebted_hook
-					target = scope:uri
-				}
-			}
-			every_sub_realm_county = {
-				limit = {
-					title_province = { terrain = halls }
-				}
-				set_county_culture = culture:firebeards
-			}
-			every_sub_realm_county = {
-				limit = {
-					duchy = title:d_hadnul_dum
-					tier = tier_county
-					is_wastelands = no
-				}
-				create_title_and_vassal_change = {
-					type = revoked
-					save_scope_as = title_change
-					add_claim_on_loss = no
-				}
-				change_title_holder = {
-					holder = root
-					change = scope:title_change
-				}
-				resolve_title_and_vassal_change = scope:title_change
-			}
-			every_sub_realm_county = {
-				limit = {
-					NOT = {
-						duchy = title:d_hadnul_dum
-					}
-					tier = tier_county
-					is_wastelands = no
-				}
-				create_title_and_vassal_change = {
-					type = revoked
-					save_scope_as = title_change
-					add_claim_on_loss = no
-				}
-				change_title_holder = {
-					holder = scope:uri
-					change = scope:title_change
-				}
-				resolve_title_and_vassal_change = scope:title_change
+		}
+		if = {
+			limit = {
+				scope:uri.highest_held_title_tier = tier_kingdom
 			}
 			every_held_title = {
 				limit = {
-					tier > tier_county
+					tier > tier_duchy
 				}
 				holder = { # Destroy that title
 					destroy_title = prev
 				}
 			}
-			root = {
-				create_title_and_vassal_change = {
-					type = swear_fealty
-					save_scope_as = change
-					add_claim_on_loss = no
-				}
-				change_liege = {
-					liege = scope:uri
-					change = scope:change
-				}
-				resolve_title_and_vassal_change = scope:change
-			}
-
 		}
+		else_if = {
+			limit = {
+				scope:uri.highest_held_title_tier > tier_kingdom
+			}
+			every_held_title = {
+				limit = {
+					tier > tier_kingdom
+				}
+				holder = { # Destroy that title
+					destroy_title = prev
+				}
+			}
+		}
+		scope:uri = {
+			add_opinion = {
+				modifier = approving_opinion
+				target = root
+				opinion = 80
+			}
+		}
+		root = {
+			add_hook = {
+				type = indebted_hook
+				target = scope:uri
+			}
+		}
+		create_title_and_vassal_change = {
+			type = swear_fealty
+			save_scope_as = change
+			add_claim_on_loss = no
+		}
+		change_liege = {
+			liege = scope:uri
+			change = scope:change
+		}
+		resolve_title_and_vassal_change = scope:change
 		custom_tooltip = dwarven.7004.a.tt_2
 		custom_tooltip = dwarven.7004.a.tt_3
 		trigger_event = dwarven.7005
 	}
 	option = {
 		name = dwarven.7004.b
+		trigger = {
+			any_sub_realm_county = {
+				NOT = { kingdom = title:k_nogrod }
+			}
+		}
 		root.dynasty = {
 			add_dynasty_modifier = {
 				modifier = heroes_of_the_firebeards
@@ -3845,75 +3851,21 @@ dwarven.7004 = { # Reclaim Nogrod event - not Uri's Folk holder
 		add_gold = massive_gold_value
 		custom_tooltip = {
 			text = dwarven.7004.b.tt_1
-			scope:uri = {
-				get_title = title:k_nogrod
-				if = {
-					limit = {
-						exists = title:d_nogrod.holder
-						title:d_nogrod.holder = root
-					}
-					get_title = title:d_nogrod
-				}
-				if = {
-					limit = {
-						exists = title:d_hadnul_dum.holder
-						title:d_hadnul_dum.holder = root
-					}
-					get_title = title:d_hadnul_dum
-				}
-				if = {
-					limit = {
-						exists = title:d_khaglakhjuruk.holder
-						title:d_khaglakhjuruk.holder = root
-					}
-					get_title = title:d_khaglakhjuruk
-				}
-				if = {
-					limit = {
-						exists = title:d_mount_dolmed.holder
-						title:d_mount_dolmed.holder = root
-					}
-					get_title = title:d_mount_dolmed
-				}
-				add_opinion = {
-					modifier = approving_opinion
-					target = root
-					opinion = 80
-				}
+			title:k_khazad_dum = {
+				return_kingdom_effect = { KING = scope:uri CULTURE = culture:firebeards }
 			}
-			root = {
-				add_hook = {
-					type = indebted_hook
-					target = scope:uri
-				}
+		}
+		scope:uri = {
+			add_opinion = {
+				modifier = approving_opinion
+				target = root
+				opinion = 80
 			}
-			every_sub_realm_county = {
-				limit = {
-					title_province = { terrain = halls }
-				}
-				set_county_culture = culture:firebeards
-			}
-			every_sub_realm_county = {
-				limit = {
-					kingdom = title:k_nogrod
-					trigger_if = {
-						limit = {
-							this = title:c_lugnaurdsir
-							holder.dynasty = dynasty:dynasty_eldran
-						}
-						NOT = { this = title:c_lugnaurdsir }
-					}
-				}
-				create_title_and_vassal_change = {
-					type = revoked
-					save_scope_as = title_change
-					add_claim_on_loss = no
-				}
-				change_title_holder = {
-					holder = scope:uri
-					change = scope:title_change
-				}
-				resolve_title_and_vassal_change = scope:title_change
+		}
+		root = {
+			add_hook = {
+				type = indebted_hook
+				target = scope:uri
 			}
 		}
 		custom_tooltip = dwarven.7004.a.tt_3
@@ -4064,119 +4016,59 @@ dwarven.7007 = { # Reclaim Belegost event - not Dwalin's Folk holder
 		add_gold = massive_gold_value
 		custom_tooltip = {
 			text = dwarven.7007.a.tt_1
-			scope:dwalin = {
-				get_title = title:k_belegost
-				if = {
-					limit = {
-						exists = title:d_belegost.holder
-						title:d_belegost.holder = root
-					}
-					get_title = title:d_belegost
-				}
-				if = {
-					limit = {
-						exists = title:d_tagakhgershad.holder
-						title:d_tagakhgershad.holder = root
-					}
-					get_title = title:d_tagakhgershad
-				}
-				# if = { # Players gains this realm as a fiefdom if they pick this option
-				# 	limit = {
-				# 		exists = title:d_kallkizdin.holder
-				# 		title:d_kallkizdin.holder = root
-				# 	}
-				# 	get_title = title:d_kallkizdin
-				# }
-				if = {
-					limit = {
-						exists = title:d_hadhodor.holder
-						title:d_hadhodor.holder = root
-					}
-					get_title = title:d_hadhodor
-				}
-				if = {
-					limit = {
-						exists = title:d_fahamgathol.holder
-						title:d_fahamgathol.holder = root
-					}
-					get_title = title:d_fahamgathol
-				}
-				add_opinion = {
-					modifier = approving_opinion
-					target = root
-					opinion = 80
-				}
+			title:k_nogrod = {
+				return_kingdom_vassal_effect = { TITLE_KEPT = title:d_kallkizdin KING = scope:dwalin CULTURE = culture:broadbeams }
 			}
-			root = {
-				add_hook = {
-					type = indebted_hook
-					target = scope:dwalin
-				}
-			}
-			every_sub_realm_county = {
-				limit = {
-					title_province = { terrain = halls }
-				}
-				set_county_culture = culture:broadbeams
-			}
-			every_sub_realm_county = {
-				limit = {
-					duchy = title:d_kallkizdin
-					tier = tier_county
-					is_wastelands = no
-				}
-				create_title_and_vassal_change = {
-					type = revoked
-					save_scope_as = title_change
-					add_claim_on_loss = no
-				}
-				change_title_holder = {
-					holder = root
-					change = scope:title_change
-				}
-				resolve_title_and_vassal_change = scope:title_change
-			}
-			every_sub_realm_county = {
-				limit = {
-					NOT = {
-						duchy = title:d_kallkizdin
-					}
-					tier = tier_county
-					is_wastelands = no
-				}
-				create_title_and_vassal_change = {
-					type = revoked
-					save_scope_as = title_change
-					add_claim_on_loss = no
-				}
-				change_title_holder = {
-					holder = scope:dwalin
-					change = scope:title_change
-				}
-				resolve_title_and_vassal_change = scope:title_change
+		}
+		if = {
+			limit = {
+				scope:dwalin.highest_held_title_tier = tier_kingdom
 			}
 			every_held_title = {
 				limit = {
-					tier > tier_county
+					tier > tier_duchy
 				}
 				holder = { # Destroy that title
 					destroy_title = prev
 				}
 			}
-			root = {
-				create_title_and_vassal_change = {
-					type = swear_fealty
-					save_scope_as = change
-					add_claim_on_loss = no
-				}
-				change_liege = {
-					liege = scope:dwalin
-					change = scope:change
-				}
-				resolve_title_and_vassal_change = scope:change
-			}
-
 		}
+		else_if = {
+			limit = {
+				scope:dwalin.highest_held_title_tier > tier_kingdom
+			}
+			every_held_title = {
+				limit = {
+					tier > tier_kingdom
+				}
+				holder = { # Destroy that title
+					destroy_title = prev
+				}
+			}
+		}
+		scope:dwalin = {
+			add_opinion = {
+				modifier = approving_opinion
+				target = root
+				opinion = 80
+			}
+		}
+		root = {
+			add_hook = {
+				type = indebted_hook
+				target = scope:dwalin
+			}
+		}
+		create_title_and_vassal_change = {
+			type = swear_fealty
+			save_scope_as = change
+			add_claim_on_loss = no
+		}
+		change_liege = {
+			liege = scope:dwalin
+			change = scope:change
+		}
+		resolve_title_and_vassal_change = scope:change
 		custom_tooltip = dwarven.7007.a.tt_2
 		custom_tooltip = dwarven.7007.a.tt_3
 		trigger_event = dwarven.7008
@@ -4192,77 +4084,21 @@ dwarven.7007 = { # Reclaim Belegost event - not Dwalin's Folk holder
 		add_gold = massive_gold_value
 		custom_tooltip = {
 			text = dwarven.7007.b.tt_1
-			scope:dwalin = {
-				get_title = title:k_belegost
-				if = {
-					limit = {
-						exists = title:d_belegost.holder
-						title:d_belegost.holder = root
-					}
-					get_title = title:d_belegost
-				}
-				if = {
-					limit = {
-						exists = title:d_tagakhgershad.holder
-						title:d_tagakhgershad.holder = root
-					}
-					get_title = title:d_tagakhgershad
-				}
-				if = {
-					limit = {
-						exists = title:d_kallkizdin.holder
-						title:d_kallkizdin.holder = root
-					}
-					get_title = title:d_kallkizdin
-				}
-				if = {
-					limit = {
-						exists = title:d_hadhodor.holder
-						title:d_hadhodor.holder = root
-					}
-					get_title = title:d_hadhodor
-				}
-				if = {
-					limit = {
-						exists = title:d_fahamgathol.holder
-						title:d_fahamgathol.holder = root
-					}
-					get_title = title:d_fahamgathol
-				}
-				add_opinion = {
-					modifier = approving_opinion
-					target = root
-					opinion = 80
-				}
+			title:k_khazad_dum = {
+				return_kingdom_effect = { KING = scope:dwalin CULTURE = culture:broadbeams }
 			}
-			root = {
-				add_hook = {
-					type = indebted_hook
-					target = scope:dwalin
-				}
+		}
+		scope:dwalin = {
+			add_opinion = {
+				modifier = approving_opinion
+				target = root
+				opinion = 80
 			}
-			every_sub_realm_county = {
-				limit = {
-					title_province = { terrain = halls }
-				}
-				set_county_culture = culture:broadbeams
-			}
-			every_sub_realm_county = {
-				limit = {
-					kingdom = title:k_belegost
-					tier = tier_county
-					is_wastelands = no
-				}
-				create_title_and_vassal_change = {
-					type = revoked
-					save_scope_as = title_change
-					add_claim_on_loss = no
-				}
-				change_title_holder = {
-					holder = scope:dwalin
-					change = scope:title_change
-				}
-				resolve_title_and_vassal_change = scope:title_change
+		}
+		root = {
+			add_hook = {
+				type = indebted_hook
+				target = scope:uri
 			}
 		}
 		custom_tooltip = dwarven.7007.a.tt_3
