@@ -228,7 +228,7 @@ castle_01 = {
 			illustration = @holding_illustration_norse
 			soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/nordic_castle" soundparameter = { "Tier" = 0 } }
 			graphical_cultures = { norse_building_gfx }
-			graphical_regions = { graphical_western }
+			graphical_regions = { graphical_western graphical_steppe }
 		}
 		asset = {
 			type = pdxmesh
@@ -424,7 +424,7 @@ castle_01 = {
 				name = "arnor_castle_01_mesh"
 				illustration = @holding_illustration_numenorean
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/mediterranean_castle" soundparameter = { "Tier" = 0 } }
-				graphical_cultures = { arnorian_building_gfx numenorean_building_gfx }
+				graphical_cultures = { arnorian_building_gfx }
 				graphical_regions = { graphical_western graphical_siberia }
 			}
 
@@ -434,8 +434,8 @@ castle_01 = {
 				name = "building_dunedain_castle_01_mesh"
 				illustration = @holding_illustration_numenorean
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/mediterranean_castle" soundparameter = { "Tier" = 0 } }
-				graphical_cultures = { dunedain_building_gfx kharadunaic_building_gfx elven_building_gfx } ##elven_building_gfx for Good Sauruman
-				graphical_regions = { graphical_western graphical_underground}
+				graphical_cultures = { dunedain_building_gfx numenorean_building_gfx graphical_siberia kharadunaic_building_gfx elven_building_gfx } ##elven_building_gfx for Good Sauruman
+				graphical_regions = { graphical_western graphical_siberia graphical_steppe graphical_underground}
 			}
 
 		### Umbarean ###
@@ -485,7 +485,7 @@ castle_01 = {
 				illustration = @holding_illustration_norse
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 0 } }
 				graphical_cultures = { rohirrim_building_gfx }
-				graphical_regions = { graphical_western graphical_underground }
+				graphical_regions = { graphical_western graphical_steppe graphical_underground }
 			}
 
 		### Baradhrim ###
@@ -495,7 +495,7 @@ castle_01 = {
 				illustration = @holding_illustration_lossoth
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 0 } }
 				graphical_cultures = { baradhrim_building_gfx }
-				graphical_regions = { graphical_siberia graphical_western graphical_underground }
+				graphical_regions = { graphical_siberia graphical_western graphical_steppe graphical_underground }
 			}
 
 			#Siberian Fallback
@@ -504,7 +504,7 @@ castle_01 = {
 				names = { "slavic_castle_01_mesh" }
 				illustration = @holding_illustration_lossoth
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 0 } }
-				graphical_cultures = { mena_building_gfx indian_building_gfx mediterranean_building_gfx western_building_gfx steppe_building_gfx iranian_building_gfx norse_building_gfx }
+				graphical_cultures = { mena_building_gfx indian_building_gfx mediterranean_building_gfx western_building_gfx steppe_building_gfx iranian_building_gfx norse_building_gfx rohirrim_building_gfx }
 				graphical_regions = { graphical_siberia }
 			}
 
@@ -515,7 +515,7 @@ castle_01 = {
 				illustration = @holding_illustration_hobbit
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 0 } }
 				graphical_cultures = { hobbit_building_gfx }
-				graphical_regions = { graphical_western graphical_mediterranean graphical_india graphical_underground }
+				graphical_regions = { graphical_western graphical_steppe graphical_mediterranean graphical_india graphical_underground }
 			}
 
 		### Daen ###
@@ -525,7 +525,7 @@ castle_01 = {
 				illustration = @holding_illustration_goidelic
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 0 } }
 				graphical_cultures = { daen_building_gfx }
-				graphical_regions = { graphical_western graphical_underground }
+				graphical_regions = { graphical_western graphical_steppe graphical_underground }
 			}
 
 		### Druedain ###
@@ -535,7 +535,7 @@ castle_01 = {
 				illustration = @holding_illustration_celtic
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 0 } }
 				graphical_cultures = { druedain_building_gfx }
-				graphical_regions = { graphical_western graphical_india graphical_underground }
+				graphical_regions = { graphical_western graphical_steppe graphical_india graphical_underground }
 			}
 
 		### Rhun ###
@@ -555,7 +555,7 @@ castle_01 = {
 				illustration = @holding_illustration_india
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/indian_castle" soundparameter = { "Tier" = 0 } }
 				graphical_cultures = { lynerian_building_gfx }
-				graphical_regions = { graphical_western graphical_underground }
+				graphical_regions = { graphical_western graphical_steppe graphical_underground }
 			}
 
 		### Harshandatt ###
@@ -565,7 +565,7 @@ castle_01 = {
 				illustration = @holding_illustration_ethiopian
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/mena_castle" soundparameter = { "Tier" = 0 } }
 				graphical_cultures = { harshandatt_building_gfx nafarati_building_gfx }
-				graphical_regions = { graphical_western graphical_india graphical_mena graphical_thani_hazad graphical_underground }
+				graphical_regions = { graphical_western graphical_steppe graphical_india graphical_mena graphical_thani_hazad graphical_underground }
 			}
 			
 		### Tamfukan ###
@@ -594,7 +594,7 @@ castle_01 = {
 				illustration = @holding_illustration_berber
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/mena_castle" soundparameter = { "Tier" = 0 } }
 				graphical_cultures = { arabic_group_building_gfx berber_group_building_gfx }
-				graphical_regions = { graphical_mena graphical_western graphical_umbarian graphical_adunaic graphical_thani_hazad graphical_underground }
+				graphical_regions = { graphical_mena graphical_western graphical_steppe graphical_umbarian graphical_adunaic graphical_thani_hazad graphical_underground }
 			}
 		### Old Easterling ###
 			asset = {
@@ -621,7 +621,7 @@ castle_01 = {
 				illustration = @holding_illustration_western
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 3 } }
 				graphical_cultures = { dwarven_building_gfx }
-				graphical_regions = { graphical_underground graphical_western }
+				graphical_regions = { graphical_underground graphical_western graphical_steppe }
 			}
 			
 		#Created so that cultures that culture convert in the new Umbar, Adunaic, and Thani Hazad regions get building models that ARE NOT the Numenorean ones. 
@@ -1033,7 +1033,7 @@ castle_02 = {
 			illustration = @holding_illustration_norse
 			soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/nordic_castle" soundparameter = { "Tier" = 1 } }
 			graphical_cultures = { norse_building_gfx }
-			graphical_regions = { graphical_western }
+			graphical_regions = { graphical_western graphical_steppe }
 		}
 		asset = {
 			type = pdxmesh
@@ -1218,13 +1218,13 @@ castle_02 = {
 				provinces = { 199 }
 			}
 
-		### Númenórean ###
+		### Arnor ###
 			asset = {
 				type = pdxmesh
 				name = "arnor_castle_02_mesh"
 				illustration = @holding_illustration_numenorean
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/mediterranean_castle" soundparameter = { "Tier" = 1 } }
-				graphical_cultures = { arnorian_building_gfx numenorean_building_gfx }
+				graphical_cultures = { arnorian_building_gfx }
 				graphical_regions = { graphical_western graphical_siberia}
 			}
 
@@ -1234,8 +1234,8 @@ castle_02 = {
 				name = "building_dunedain_castle_02_mesh"
 				illustration = @holding_illustration_numenorean
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/mediterranean_castle" soundparameter = { "Tier" = 1 } }
-				graphical_cultures = { dunedain_building_gfx kharadunaic_building_gfx elven_building_gfx }
-				graphical_regions = { graphical_western graphical_underground }
+				graphical_cultures = { dunedain_building_gfx numenorean_building_gfx graphical_siberia kharadunaic_building_gfx elven_building_gfx }
+				graphical_regions = { graphical_western graphical_steppe graphical_underground }
 			}
 
 		### Umbarean ###
@@ -1285,7 +1285,7 @@ castle_02 = {
 				illustration = @holding_illustration_norse
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 1 } }
 				graphical_cultures = { rohirrim_building_gfx }
-				graphical_regions = { graphical_western graphical_underground }
+				graphical_regions = { graphical_western graphical_steppe graphical_underground }
 			}
 
 		### Baradhrim ###
@@ -1295,7 +1295,7 @@ castle_02 = {
 				illustration = @holding_illustration_lossoth
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 1 } }
 				graphical_cultures = { baradhrim_building_gfx }
-				graphical_regions = { graphical_siberia graphical_western graphical_underground }
+				graphical_regions = { graphical_siberia graphical_western graphical_steppe graphical_underground }
 			}	
 			
 			#Siberian Fallback
@@ -1304,7 +1304,7 @@ castle_02 = {
 				names = { "slavic_castle_02_mesh" }
 				illustration = @holding_illustration_lossoth
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 1 } }
-				graphical_cultures = { mena_building_gfx indian_building_gfx mediterranean_building_gfx western_building_gfx steppe_building_gfx iranian_building_gfx norse_building_gfx }
+				graphical_cultures = { mena_building_gfx indian_building_gfx mediterranean_building_gfx western_building_gfx steppe_building_gfx iranian_building_gfx norse_building_gfx rohirrim_building_gfx }
 				graphical_regions = { graphical_siberia }
 			}
 
@@ -1315,7 +1315,7 @@ castle_02 = {
 				illustration = @holding_illustration_hobbit
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 1 } }
 				graphical_cultures = { hobbit_building_gfx }
-				graphical_regions = { graphical_western graphical_mediterranean graphical_india graphical_underground }
+				graphical_regions = { graphical_western graphical_steppe graphical_mediterranean graphical_india graphical_underground }
 			}
 
 		### Daen ###
@@ -1325,7 +1325,7 @@ castle_02 = {
 				illustration = @holding_illustration_goidelic
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 1 } }
 				graphical_cultures = { daen_building_gfx }
-				graphical_regions = { graphical_western graphical_underground }
+				graphical_regions = { graphical_western graphical_steppe graphical_underground }
 			}
 
 		### Druedain ###
@@ -1335,7 +1335,7 @@ castle_02 = {
 				illustration = @holding_illustration_celtic
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 1 } }
 				graphical_cultures = { druedain_building_gfx }
-				graphical_regions = { graphical_western graphical_india graphical_underground }
+				graphical_regions = { graphical_western graphical_steppe graphical_india graphical_underground }
 			}
 
 		### Rhun ###
@@ -1355,7 +1355,7 @@ castle_02 = {
 				illustration = @holding_illustration_india
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/indian_castle" soundparameter = { "Tier" = 1 } }
 				graphical_cultures = { lynerian_building_gfx }
-				graphical_regions = { graphical_western graphical_underground }
+				graphical_regions = { graphical_western graphical_steppe graphical_underground }
 			}
 
 		### Harshandatt ###
@@ -1365,7 +1365,7 @@ castle_02 = {
 				illustration = @holding_illustration_ethiopian
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 1 } }
 				graphical_cultures = { harshandatt_building_gfx nafarati_building_gfx }
-				graphical_regions = { graphical_western graphical_india graphical_mena graphical_thani_hazad graphical_underground }
+				graphical_regions = { graphical_western graphical_steppe graphical_india graphical_mena graphical_thani_hazad graphical_underground }
 			}
 			
 		### Tamfukan ###
@@ -1395,7 +1395,7 @@ castle_02 = {
 				illustration = @holding_illustration_berber
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/mena_castle" soundparameter = { "Tier" = 1 } }
 				graphical_cultures = { arabic_group_building_gfx berber_group_building_gfx }
-				graphical_regions = { graphical_mena graphical_western graphical_umbarian graphical_adunaic graphical_thani_hazad graphical_underground }
+				graphical_regions = { graphical_mena graphical_western graphical_steppe graphical_umbarian graphical_adunaic graphical_thani_hazad graphical_underground }
 			}
 
 		### Old Easterling ###
@@ -1425,7 +1425,7 @@ castle_02 = {
 				illustration = @holding_illustration_western
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 3 } }
 				graphical_cultures = { dwarven_building_gfx }
-				graphical_regions = { graphical_underground graphical_western }
+				graphical_regions = { graphical_underground graphical_western graphical_steppe }
 			}
 			
 		#Created so that cultures that culture convert in the new Umbar, Adunaic, and Thani Hazad regions get building models that ARE NOT the Numenorean ones. 
@@ -1785,7 +1785,7 @@ castle_03 = {
 			illustration = @holding_illustration_norse
 			soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/nordic_castle" soundparameter = { "Tier" = 2 } }
 			graphical_cultures = { norse_building_gfx }
-			graphical_regions = { graphical_western }
+			graphical_regions = { graphical_western graphical_steppe }
 		}
 		asset = {
 			type = pdxmesh
@@ -1974,7 +1974,7 @@ castle_03 = {
 				name = "arnor_castle_03_mesh"
 				illustration = @holding_illustration_numenorean
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/mediterranean_castle" soundparameter = { "Tier" = 2 } }
-				graphical_cultures = { arnorian_building_gfx numenorean_building_gfx }
+				graphical_cultures = { arnorian_building_gfx }
 				graphical_regions = { graphical_western graphical_siberia }
 			}
 
@@ -1984,8 +1984,8 @@ castle_03 = {
 				name = "building_dunedain_castle_03_mesh"
 				illustration = @holding_illustration_numenorean
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/mediterranean_castle" soundparameter = { "Tier" = 2 } }
-				graphical_cultures = { dunedain_building_gfx kharadunaic_building_gfx elven_building_gfx }
-				graphical_regions = { graphical_western graphical_underground }
+				graphical_cultures = { dunedain_building_gfx numenorean_building_gfx graphical_siberia kharadunaic_building_gfx elven_building_gfx }
+				graphical_regions = { graphical_western graphical_steppe graphical_underground }
 			}
 
 		### Umbarean ###
@@ -2035,7 +2035,7 @@ castle_03 = {
 				illustration = @holding_illustration_western
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 2 } }
 				graphical_cultures = { rohirrim_building_gfx }
-				graphical_regions = { graphical_western graphical_underground }
+				graphical_regions = { graphical_western graphical_steppe graphical_underground }
 			}
 
 		### Baradhrim ###
@@ -2045,7 +2045,7 @@ castle_03 = {
 				illustration = @holding_illustration_lossoth
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 2 } }
 				graphical_cultures = { baradhrim_building_gfx }
-				graphical_regions = { graphical_siberia graphical_western graphical_underground }
+				graphical_regions = { graphical_siberia graphical_western graphical_steppe graphical_underground }
 			}	
 			
 			#Siberian Fallback
@@ -2054,7 +2054,7 @@ castle_03 = {
 				names = { "slavic_castle_03_mesh" }
 				illustration = @holding_illustration_lossoth
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 2 } }
-				graphical_cultures = { mena_building_gfx indian_building_gfx mediterranean_building_gfx western_building_gfx steppe_building_gfx iranian_building_gfx norse_building_gfx }
+				graphical_cultures = { mena_building_gfx indian_building_gfx mediterranean_building_gfx western_building_gfx steppe_building_gfx iranian_building_gfx norse_building_gfx rohirrim_building_gfx }
 				graphical_regions = { graphical_siberia }
 			}
 
@@ -2065,7 +2065,7 @@ castle_03 = {
 				illustration = @holding_illustration_hobbit
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 2 } }
 				graphical_cultures = { hobbit_building_gfx }
-				graphical_regions = { graphical_western graphical_mediterranean graphical_india graphical_underground }
+				graphical_regions = { graphical_western graphical_steppe graphical_mediterranean graphical_india graphical_underground }
 			}
 
 		### Daen ###
@@ -2075,7 +2075,7 @@ castle_03 = {
 				illustration = @holding_illustration_goidelic
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 2 } }
 				graphical_cultures = { daen_building_gfx }
-				graphical_regions = { graphical_western graphical_underground }
+				graphical_regions = { graphical_western graphical_steppe graphical_underground }
 			}
 		### Druedain ###
 			asset = {
@@ -2084,7 +2084,7 @@ castle_03 = {
 				illustration = @holding_illustration_celtic
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 2 } }
 				graphical_cultures = { druedain_building_gfx }
-				graphical_regions = { graphical_western graphical_india graphical_underground }
+				graphical_regions = { graphical_western graphical_steppe graphical_india graphical_underground }
 			}
 			
 		### Rhun ###
@@ -2104,7 +2104,7 @@ castle_03 = {
 				illustration = @holding_illustration_india
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/indian_castle" soundparameter = { "Tier" = 2 } }
 				graphical_cultures = { lynerian_building_gfx }
-				graphical_regions = { graphical_western graphical_underground }
+				graphical_regions = { graphical_western graphical_steppe graphical_underground }
 			}
 
 		### Harshandatt ###
@@ -2114,7 +2114,7 @@ castle_03 = {
 				illustration = @holding_illustration_ethiopian
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/mena_castle" soundparameter = { "Tier" = 2 } }
 				graphical_cultures = { harshandatt_building_gfx nafarati_building_gfx }
-				graphical_regions = { graphical_western graphical_india graphical_mena graphical_thani_hazad graphical_underground }
+				graphical_regions = { graphical_western graphical_steppe graphical_india graphical_mena graphical_thani_hazad graphical_underground }
 			}
 
 		### Tamfukan ###
@@ -2144,7 +2144,7 @@ castle_03 = {
 				illustration = @holding_illustration_berber
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/mena_castle" soundparameter = { "Tier" = 2 } }
 				graphical_cultures = { arabic_group_building_gfx berber_group_building_gfx }
-				graphical_regions = { graphical_mena graphical_western graphical_umbarian graphical_adunaic graphical_thani_hazad graphical_underground }
+				graphical_regions = { graphical_mena graphical_western graphical_steppe graphical_umbarian graphical_adunaic graphical_thani_hazad graphical_underground }
 			}
 
 		### Old Easterling ###
@@ -2173,7 +2173,7 @@ castle_03 = {
 				illustration = @holding_illustration_western
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 3 } }
 				graphical_cultures = { dwarven_building_gfx }
-				graphical_regions = { graphical_underground graphical_western }
+				graphical_regions = { graphical_underground graphical_western graphical_steppe }
 			}
 			
 		#Created so that cultures that culture convert in the new Umbar, Adunaic, and Thani Hazad regions get building models that ARE NOT the Numenorean ones. 
@@ -2524,7 +2524,7 @@ castle_04 = {
 			illustration = @holding_illustration_norse
 			soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/nordic_castle" soundparameter = { "Tier" = 3 } }
 			graphical_cultures = { norse_building_gfx }
-			graphical_regions = { graphical_western }
+			graphical_regions = { graphical_western graphical_steppe }
 		}
 		asset = {
 			type = pdxmesh
@@ -2713,7 +2713,7 @@ castle_04 = {
 				name = "arnor_castle_04_mesh"
 				illustration = @holding_illustration_numenorean
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/mediterranean_castle" soundparameter = { "Tier" = 3 } }
-				graphical_cultures = { arnorian_building_gfx numenorean_building_gfx }
+				graphical_cultures = { arnorian_building_gfx }
 				graphical_regions = { graphical_western graphical_siberia }
 			}
 
@@ -2723,8 +2723,8 @@ castle_04 = {
 				name = "building_dunedain_castle_04_mesh"
 				illustration = @holding_illustration_numenorean
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/mediterranean_castle" soundparameter = { "Tier" = 3 } }
-				graphical_cultures = { dunedain_building_gfx kharadunaic_building_gfx elven_building_gfx }
-				graphical_regions = { graphical_western graphical_underground }
+				graphical_cultures = { dunedain_building_gfx numenorean_building_gfx graphical_siberia kharadunaic_building_gfx elven_building_gfx }
+				graphical_regions = { graphical_western graphical_steppe graphical_underground }
 			}
 
 		### Umbarean ###
@@ -2774,7 +2774,7 @@ castle_04 = {
 				illustration = @holding_illustration_western
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 3 } }
 				graphical_cultures = { rohirrim_building_gfx  }
-				graphical_regions = { graphical_western graphical_underground }
+				graphical_regions = { graphical_western graphical_steppe graphical_underground }
 			}
 
 		### Baradhrim ###
@@ -2784,7 +2784,7 @@ castle_04 = {
 				illustration = @holding_illustration_lossoth
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 3 } }
 				graphical_cultures = { baradhrim_building_gfx }
-				graphical_regions = { graphical_siberia graphical_western graphical_underground }
+				graphical_regions = { graphical_siberia graphical_western graphical_steppe graphical_underground }
 			}	
 			
 			#Siberian Fallback
@@ -2793,7 +2793,7 @@ castle_04 = {
 				name = "slavic_castle_04_mesh"
 				illustration = @holding_illustration_lossoth
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 3 } }
-				graphical_cultures = { mena_building_gfx indian_building_gfx mediterranean_building_gfx western_building_gfx steppe_building_gfx iranian_building_gfx norse_building_gfx }
+				graphical_cultures = { mena_building_gfx indian_building_gfx mediterranean_building_gfx western_building_gfx steppe_building_gfx iranian_building_gfx norse_building_gfx rohirrim_building_gfx }
 				graphical_regions = { graphical_siberia }
 			}
 
@@ -2804,7 +2804,7 @@ castle_04 = {
 				illustration = @holding_illustration_hobbit
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 3 } }
 				graphical_cultures = { hobbit_building_gfx }
-				graphical_regions = { graphical_western graphical_mediterranean graphical_india graphical_underground }
+				graphical_regions = { graphical_western graphical_steppe graphical_mediterranean graphical_india graphical_underground }
 			}
 
 		### Daen ###
@@ -2814,7 +2814,7 @@ castle_04 = {
 				illustration = @holding_illustration_goidelic
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 3 } }
 				graphical_cultures = { daen_building_gfx }
-				graphical_regions = { graphical_western graphical_underground }
+				graphical_regions = { graphical_western graphical_steppe graphical_underground }
 			}
 
 		### Druedain ###
@@ -2824,7 +2824,7 @@ castle_04 = {
 				illustration = @holding_illustration_celtic
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 3 } }
 				graphical_cultures = { druedain_building_gfx }
-				graphical_regions = { graphical_western graphical_india graphical_underground }
+				graphical_regions = { graphical_western graphical_steppe graphical_india graphical_underground }
 			}
 	
 		### Rhun ###
@@ -2844,7 +2844,7 @@ castle_04 = {
 				illustration = @holding_illustration_india
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/indian_castle" soundparameter = { "Tier" = 3 } }
 				graphical_cultures = { lynerian_building_gfx }
-				graphical_regions = { graphical_western graphical_underground }
+				graphical_regions = { graphical_western graphical_steppe graphical_underground }
 			}
 
 		### Harshandatt ###
@@ -2854,7 +2854,7 @@ castle_04 = {
 				illustration = @holding_illustration_ethiopian
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/mena_castle" soundparameter = { "Tier" = 3 } }
 				graphical_cultures = { harshandatt_building_gfx nafarati_building_gfx }
-				graphical_regions = { graphical_western graphical_india graphical_mena graphical_thani_hazad graphical_underground }
+				graphical_regions = { graphical_western graphical_steppe graphical_india graphical_mena graphical_thani_hazad graphical_underground }
 			}
 			
 		### Tamfukan ###
@@ -2884,7 +2884,7 @@ castle_04 = {
 				illustration = @holding_illustration_berber
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/mena_castle" soundparameter = { "Tier" = 3 } }
 				graphical_cultures = { arabic_group_building_gfx berber_group_building_gfx }
-				graphical_regions = { graphical_mena graphical_western graphical_umbarian graphical_adunaic graphical_thani_hazad graphical_underground }
+				graphical_regions = { graphical_mena graphical_western graphical_steppe graphical_umbarian graphical_adunaic graphical_thani_hazad graphical_underground }
 			}
 
 		### Old Easterling ###
@@ -2914,7 +2914,7 @@ castle_04 = {
 				illustration = @holding_illustration_western
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 3 } }
 				graphical_cultures = { dwarven_building_gfx }
-				graphical_regions = { graphical_underground graphical_western }
+				graphical_regions = { graphical_underground graphical_western graphical_steppe }
 			}
 			
 		#Created so that cultures that culture convert in the new Umbar, Adunaic, and Thani Hazad regions get building models that ARE NOT the Numenorean ones. 
