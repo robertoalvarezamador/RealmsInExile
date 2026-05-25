@@ -6,8 +6,8 @@ settle_wilderness_county_or_duchy_decision = {
 	picture = { reference = "gfx/interface/illustrations/decisions/decision_destiny_goal.dds" }
 	desc = settle_wilderness_county_or_duchy_decision_desc
 	selection_tooltip = settle_wilderness_county_or_duchy_decision_tooltip
-	sort_order = 200
-	decision_group_type = adventurer_minor
+	sort_order = 250
+	decision_group_type = realms_in_exile_minor
 
 	#The cooldown is set separately, if you only entered and left you shouldn't get punished for it
 
@@ -180,6 +180,29 @@ settle_wilderness_county_or_duchy_decision = {
 				domicile ?= { has_domicile_building_or_higher = settlement_supplies_03 }
 			}
 		}
+		item = { # Settle 1 county for a courtier
+			value = settle_one_county_courtier
+			current_description = settle_one_county_courtier_desc
+			localization = settle_one_county_courtier
+			icon = "gfx/interface/icons/message_feed/adventurer.dds"
+			is_valid = {
+				custom_tooltip = {
+					text = settle_wilderness_county_or_duchy_not_enough_maa_tt
+					lotr_current_maa_count >= 100
+				}
+
+				trigger_if = {
+					limit = { location =  { terrain = halls } }
+					OR = {
+						is_dwarf = yes
+						is_orc = yes 
+					}
+				}
+			}
+			is_shown = {
+				domicile ?= { has_domicile_building_or_higher = settlement_supplies_01 }
+			}
+		}
 	}
 	
 	effect = {
@@ -191,21 +214,27 @@ settle_wilderness_county_or_duchy_decision = {
 			player = root
 		}
 		if = {
-			limit = {
-				NOT = { has_trait = adventurer }
-			}
-			add_trait = adventurer
+			limit = { scope:settle_one_county_courtier = yes }
+			trigger_event = wastelands.0200
 		}
-		every_courtier = {
+		else = {
+			if = {
+				limit = {
+					NOT = { has_trait = adventurer }
+				}
+				add_trait = adventurer
+			}
+			every_courtier = {
+				set_variable = {
+					name = former_camp_leader
+					value = root
+				}
+				add_trait = adventurer_follower
+			}
 			set_variable = {
-				name = former_camp_leader
-				value = root
+				name = settle_county_count
+				value = lotr_settle_wilderness_as_adventurer_county_limit
 			}
-			add_trait = adventurer_follower
-		}
-		set_variable = {
-			name = settle_county_count
-			value = lotr_settle_wilderness_as_adventurer_county_limit
 		}
 
 		if = {

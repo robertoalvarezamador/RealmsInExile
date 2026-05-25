@@ -435,6 +435,125 @@ ai_colonisation_effect = {
 	# debug_log = "lotr_wastelands_effects: -- COLONISATION FINISHED!" # Only needed for testing
 }
 
+# Colonise as a laamp effect including government and development changes 
+lotr_laamp_colonisation_effect = {
+	root.location.county = { save_scope_as = target_county }
+	if = {
+		limit = {
+			NOT = { has_trait = adventurer }
+		}
+		add_trait = adventurer
+	}
+		ai_colonisation_effect = { WASTELANDS = scope:target_county ROOT_SCOPE = scope:actor }
+		add_gold = 250
+		if = {
+			limit = { is_elf = yes }
+			change_government = elven_government
+		} 
+		else_if = {
+			limit = { is_hobbit = yes }
+			change_government = hobbit_government
+		} 
+		else_if = {
+			limit = { is_orc = yes }
+			change_government = orcish_government
+		} 
+		else = {
+			if = {
+				limit = { 
+					exists = culture.culture_head
+					culture.culture_head = { has_government = feudal_government }
+				}
+				change_government = feudal_government
+			} 
+			else_if = {
+				limit = { 
+					exists = culture.culture_head
+					culture.culture_head = { has_government = clan_government }
+				}
+				change_government = clan_government
+			} 
+			else_if = {
+				limit = { 
+					exists = culture.culture_head
+					culture.culture_head = { has_government = wanua_government }
+				}
+				change_government = wanua_government
+			} 
+			else_if = {
+				limit = { 
+					exists = culture.culture_head
+					culture.culture_head = { has_government = tribal_government }
+				}
+				change_government = tribal_government
+			} 
+			else_if = {
+				limit = { 
+					exists = culture.culture_head
+					culture.culture_head = { has_government = oligarchy_government }
+				}
+				change_government = oligarchy_government
+			}
+			else = {
+				change_government = feudal_government
+			}
+		}
+		scope:target_county = {
+			random_list = {
+				33 = { change_development_level = 2 }
+				33 = { change_development_level = 3 }
+				33 = { change_development_level = 4 }
+			}
+			if = {
+				limit = { root = { is_elf = yes } }
+				title_province = { set_holding_type = elven_holding }
+			} 
+			else_if = {
+				limit = { root.location = { terrain = halls } }
+				title_province = { set_holding_type = dwarven_holding }
+			} 
+			else_if = {
+				limit = { root = { is_hobbit = yes } }
+				title_province = { set_holding_type = city_holding }
+			} 
+			else = {
+				if = {
+					limit = { 
+						OR = {
+							root = { has_government = tribal_government } 
+							root = { has_government = wanua_government }
+						}
+					}
+					title_province = { set_holding_type = tribal_holding }
+				}
+				else = {
+					title_province = { set_holding_type = castle_holding }
+				}
+			}
+		}
+
+		if = { #Fallback
+			limit = { scope:target_county.faith = faith:faith_wastelands_pagan }
+			scope:target_county = { set_county_faith = root.faith }
+		}
+		if = { #Fallback
+			limit = { scope:target_county.culture = culture:wastelands }
+			scope:target_county = { set_county_culture = root.culture }
+		}
+		
+	hidden_effect = {	
+		create_title_and_vassal_change = {
+			type = independency
+			save_scope_as = change
+			add_claim_on_loss = no
+		}
+		becomes_independent = { change = scope:change }
+		resolve_title_and_vassal_change = scope:change
+		
+		correct_wastelands_tracker = yes
+	}
+}
+
 halve_development = {
 	change_development_level = {
 		subtract = county.development_level
