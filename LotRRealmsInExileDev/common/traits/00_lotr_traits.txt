@@ -2733,3 +2733,32 @@ burned = { # AGOT
 		}
 	}
 }
+
+education_martial_prowess_5 = {
+	#category = education
+	minimum_age = 16
+	prowess = 8
+	
+	culture_modifier = {
+		parameter = prowess_traits_more_valued
+		same_culture_opinion = 10
+		monthly_prestige = 1
+	}
+
+	group = education_martial_prowess
+	level = 5
+	
+	shown_in_ruler_designer = no
+	
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_education_martial_prowess_5_desc
+			}
+			desc = trait_education_martial_prowess_5_character_desc
+		}
+	}
+}
