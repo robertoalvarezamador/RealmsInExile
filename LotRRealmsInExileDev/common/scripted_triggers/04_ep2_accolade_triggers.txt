@@ -336,23 +336,27 @@ vanguard_attribute_trigger = {
 	}
 	custom_tooltip = {
 		text = vanguard_attribute.unlock_tt_2
-		culture ?= {
-			OR = {
-				has_innovation = innovation_quilted_armor
-				has_cultural_tradition = tradition_fp1_coastal_warriors
-				has_cultural_tradition = tradition_hird
-				has_cultural_tradition = tradition_futuwaa
-				has_cultural_tradition = tradition_druzhina
-				has_cultural_tradition = tradition_khadga_puja
-				has_cultural_tradition = tradition_garuda_warriors
-				has_cultural_tradition = tradition_himalayan_settlers
-				has_cultural_tradition = tradition_mubarizuns
-				has_cultural_tradition = tradition_burman_royal_army
-				has_cultural_tradition = tradition_mountaineer_ruralism
-				# has_innovation = innovation_sarawit
-				# has_innovation = innovation_legionnaires
-				has_cultural_parameter = unlock_zhanmadao
-				has_cultural_parameter = unlock_burenjia
+		OR = {
+			lotr_isengard_urukai_maa_trigger = yes
+			culture ?= {
+				OR = {
+					has_innovation = innovation_quilted_armor
+					# has_cultural_tradition = tradition_fp1_coastal_warriors #LOTR
+					# has_cultural_tradition = tradition_hird
+					# has_cultural_tradition = tradition_futuwaa
+					# has_cultural_tradition = tradition_druzhina
+					# has_cultural_tradition = tradition_khadga_puja
+					# has_cultural_tradition = tradition_garuda_warriors
+					# has_cultural_tradition = tradition_himalayan_settlers
+					# has_cultural_tradition = tradition_mubarizuns
+					# has_cultural_tradition = tradition_burman_royal_army
+					# has_cultural_tradition = tradition_mountaineer_ruralism
+					# # has_innovation = innovation_sarawit
+					# # has_innovation = innovation_legionnaires
+					# has_cultural_parameter = unlock_zhanmadao
+					# has_cultural_parameter = unlock_burenjia
+					culture_has_heavy_infantry_maa = yes
+				}
 			}
 		}
 	}
@@ -387,14 +391,15 @@ lancer_attribute_trigger = {
 		culture ?= {
 			OR = {
 				has_innovation = innovation_arched_saddle
-				has_cultural_tradition = tradition_caucasian_wolves
-				has_cultural_tradition = tradition_roman_legacy
-				# has_innovation = innovation_valets
-				has_cultural_tradition = tradition_ep3_audacious_cadets
-				has_cultural_tradition = tradition_ep3_imperial_tagmata
-				has_cultural_parameter = unlock_maa_cataphract_archers
-				has_innovation = innovation_tiefutu
-				has_cultural_parameter = unlock_maa_black_armor_cavalry
+				# has_cultural_tradition = tradition_caucasian_wolves
+				# has_cultural_tradition = tradition_roman_legacy
+				# # has_innovation = innovation_valets
+				# has_cultural_tradition = tradition_ep3_audacious_cadets
+				# has_cultural_tradition = tradition_ep3_imperial_tagmata
+				# has_cultural_parameter = unlock_maa_cataphract_archers
+				# has_innovation = innovation_tiefutu
+				# has_cultural_parameter = unlock_maa_black_armor_cavalry
+				culture_has_heavy_cavalry_maa = yes
 			}
 		}
 	}
@@ -426,10 +431,20 @@ crossbowmen_attribute_trigger = {
 	}
 	custom_tooltip = {
 		text = crossbowmen_attribute.unlock_tt_2
-		culture ?= {
-			OR = {
-				has_innovation = innovation_advanced_bowmaking
-				# has_innovation = innovation_repeating_crossbow
+		OR = {
+			lotr_isengard_urukai_maa_trigger = yes
+			culture ?= {
+				OR = {
+					has_innovation = innovation_advanced_bowmaking
+					# has_innovation = innovation_repeating_crossbow
+					# LOTR
+					has_innovation = innovation_longbeard_warfare
+					has_innovation = innovation_broadbeam_warfare
+					has_innovation = innovation_blacklock_warfare
+					has_innovation = innovation_ironfist_warfare
+					has_innovation = innovation_stiffbeard_warfare
+					has_innovation = innovation_stonefoot_warfare
+				}
 			}
 		}
 	}
@@ -551,6 +566,7 @@ horse_archer_attribute_trigger = {
 					has_cultural_parameter = unlock_emishi_horse_archers_units
 					has_cultural_parameter = unlock_mounted_samurai_units
 					has_cultural_parameter = unlock_maa_cataphract_archers
+					culture_has_archer_cavalry_maa = yes #LOTR
 				}
 			}
 			culture ?= {
@@ -902,23 +918,27 @@ vanguard_attribute_acceptable_trigger = {
 		}
 		martial >= decent_skill_rating
 	}
-	culture ?= {
-		OR = {
-			has_innovation = innovation_quilted_armor
-			has_cultural_tradition = tradition_fp1_coastal_warriors
-			has_cultural_tradition = tradition_hird
-			has_cultural_tradition = tradition_futuwaa
-			has_cultural_tradition = tradition_druzhina
-			has_cultural_tradition = tradition_khadga_puja
-			has_cultural_tradition = tradition_garuda_warriors
-			has_cultural_tradition = tradition_himalayan_settlers
-			has_cultural_tradition = tradition_mubarizuns
-			has_cultural_tradition = tradition_burman_royal_army
-			has_cultural_tradition = tradition_mountaineer_ruralism
-			# has_innovation = innovation_sarawit
-			# has_innovation = innovation_legionnaires
-			has_cultural_parameter = unlock_zhanmadao
-			has_cultural_parameter = unlock_burenjia
+	OR = {
+		lotr_isengard_urukai_maa_trigger = yes
+		culture ?= {
+			OR = {
+				has_innovation = innovation_quilted_armor
+				# has_cultural_tradition = tradition_fp1_coastal_warriors #LOTR
+				# has_cultural_tradition = tradition_hird
+				# has_cultural_tradition = tradition_futuwaa
+				# has_cultural_tradition = tradition_druzhina
+				# has_cultural_tradition = tradition_khadga_puja
+				# has_cultural_tradition = tradition_garuda_warriors
+				# has_cultural_tradition = tradition_himalayan_settlers
+				# has_cultural_tradition = tradition_mubarizuns
+				# has_cultural_tradition = tradition_burman_royal_army
+				# has_cultural_tradition = tradition_mountaineer_ruralism
+				# # has_innovation = innovation_sarawit
+				# # has_innovation = innovation_legionnaires
+				# has_cultural_parameter = unlock_zhanmadao
+				# has_cultural_parameter = unlock_burenjia
+				culture_has_heavy_infantry_maa = yes
+			}
 		}
 	}
 }
@@ -936,14 +956,15 @@ lancer_attribute_acceptable_trigger = {
 	culture ?= {
 		OR = {
 			has_innovation = innovation_arched_saddle
-			has_cultural_tradition = tradition_caucasian_wolves
-			has_cultural_tradition = tradition_roman_legacy
-			# has_innovation = innovation_valets
-			has_cultural_tradition = tradition_ep3_audacious_cadets
-			has_cultural_tradition = tradition_ep3_imperial_tagmata
-			has_cultural_parameter = unlock_maa_cataphract_archers
-			has_innovation = innovation_tiefutu
-			has_cultural_parameter = unlock_maa_black_armor_cavalry
+			# has_cultural_tradition = tradition_caucasian_wolves
+			# has_cultural_tradition = tradition_roman_legacy
+			# # has_innovation = innovation_valets
+			# has_cultural_tradition = tradition_ep3_audacious_cadets
+			# has_cultural_tradition = tradition_ep3_imperial_tagmata
+			# has_cultural_parameter = unlock_maa_cataphract_archers
+			# has_innovation = innovation_tiefutu
+			# has_cultural_parameter = unlock_maa_black_armor_cavalry
+			culture_has_heavy_cavalry_maa = yes
 		}
 	}
 }
@@ -958,10 +979,20 @@ crossbowmen_attribute_acceptable_trigger = {
 		has_trait = cautious_leader
 		martial >= decent_skill_rating
 	}
-	culture ?= {
-		OR = {
-			has_innovation = innovation_advanced_bowmaking
-			# has_innovation = innovation_repeating_crossbow
+	OR = {
+		lotr_isengard_urukai_maa_trigger = yes
+		culture ?= {
+			OR = {
+				has_innovation = innovation_advanced_bowmaking
+				# has_innovation = innovation_repeating_crossbow
+				# LOTR
+				has_innovation = innovation_longbeard_warfare
+				has_innovation = innovation_broadbeam_warfare
+				has_innovation = innovation_blacklock_warfare
+				has_innovation = innovation_ironfist_warfare
+				has_innovation = innovation_stiffbeard_warfare
+				has_innovation = innovation_stonefoot_warfare
+			}
 		}
 	}
 }
@@ -1024,6 +1055,7 @@ horse_archer_attribute_acceptable_trigger = {
 				has_cultural_parameter = unlock_emishi_horse_archers_units
 				has_cultural_parameter = unlock_mounted_samurai_units
 				has_cultural_parameter = unlock_maa_cataphract_archers
+				culture_has_archer_cavalry_maa = yes #LOTR
 			}
 		}
 		culture ?= {
