@@ -2295,19 +2295,31 @@ seregul.0251 = { # Five years to stabilize Pél!
 	immediate = {
 		title:d_barasi = {
 			every_de_jure_county_holder = {
-				limit = { is_independent_ruler = yes }
+				limit = { 
+					is_independent_ruler = yes
+					this != root
+					NOT = { any_truce_holder = { this = root } }
+				}
 				add_to_list = target_character
 			}
 		}
 		title:d_shanwo = {
 			every_de_jure_county_holder = {
-				limit = { is_independent_ruler = yes }
+				limit = {
+					is_independent_ruler = yes
+					this != root
+					NOT = { any_truce_holder = { this = root } }
+				}
 				add_to_list = target_character_2
 			}
 		}
 		title:d_pel = {
 			every_de_jure_county_holder = {
-				limit = { is_independent_ruler = yes }
+				limit = {
+					is_independent_ruler = yes
+					this != root
+					NOT = { any_truce_holder = { this = root } }
+				}
 				add_to_list = target_character_3
 			}
 		}
@@ -2330,7 +2342,7 @@ seregul.0251 = { # Five years to stabilize Pél!
 			title:d_barasi = { 
 				any_de_jure_county_holder = { 
 					is_independent_ruler = yes
-					NOT = { is_at_war_with = character:lineofagathohin173 } 
+					NOT = { is_at_war_with = character:lineofagathohin173 }
 				}
 			}
 		}
