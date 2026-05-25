@@ -3305,7 +3305,17 @@ dwarven.7001 = { # Reclaim Khazad-dum event - not Durin's Folk holder
 	content_source = realms_dlc
 	type = character_event
 	title = dwarven.7001.t
-	desc = dwarven.7001.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					game_start_date >= 6014.4.22
+				}
+				desc = dwarven.7001.desc.balrog
+			}
+			desc = dwarven.7001.desc
+		}
+	}
 	theme = dwarven
 	window = visit_settlement_window
 	override_background = { reference = throne_room_dwarf }
@@ -3540,13 +3550,7 @@ dwarven.7001 = { # Reclaim Khazad-dum event - not Durin's Folk holder
 			}
 			every_sub_realm_county = {
 				limit = {
-					OR = {
-						duchy = title:d_zirakzigil
-						duchy = title:d_azanulbizar
-						duchy = title:d_barazinbar
-						duchy = title:d_bundushathur
-						duchy = title:d_fuhmdusha
-					}
+					kingdom = title:k_khazad_dum
 					tier = tier_county
 					is_wastelands = no
 				}
@@ -3594,7 +3598,7 @@ dwarven.7002 = { # Decide to switch to Durin's Folk leader, or stay as a vassal
 	}
 	right_portrait = {
 		character = scope:durin
-		animation = marshal
+		animation = marshal_longaxe
 	}
 
 	immediate = {
@@ -3631,7 +3635,357 @@ dwarven.7003 = { # Reclaim Khazad-dum event - Durin's Folk holder
 	content_source = realms_dlc
 	type = character_event
 	title = dwarven.7003.t
-	desc = dwarven.7003.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					game_start_date >= 6014.4.22
+				}
+				desc = dwarven.7003.desc.balrog
+			}
+			desc = dwarven.7003.desc
+		}
+	}
+	theme = dwarven
+	window = visit_settlement_window
+	override_background = { reference = throne_room_dwarf }
+	immediate = {
+		play_music_cue = lotr_cue_dwarves
+	}
+	left_portrait = {
+		character = root
+		animation = celebrate_longaxe
+	}
+
+	option = {
+		name = dwarven.7003.a
+		get_title = title:k_khazad_dum
+		root.dynasty = {
+			add_dynasty_modifier = {
+				modifier = heirs_of_durin
+			}
+		}
+		add_piety = massive_piety_gain
+		add_gold = massive_gold_value
+	}
+}
+
+dwarven.7004 = { # Reclaim Nogrod event - not Uri's Folk holder
+	content_source = realms_dlc
+	type = character_event
+	title = dwarven.7004.t
+	desc = dwarven.7004.desc
+	theme = dwarven
+	window = visit_settlement_window
+	override_background = { reference = throne_room_dwarf }
+
+	left_portrait = {
+		character = root
+		animation = celebrate_axe
+	}
+	right_portrait = {
+		trigger = {
+			AND = {
+				root != title:k_uris_folk.holder
+				root != title:e_uris_folk.holder
+			}
+		}
+		character = scope:uri
+		animation = happiness
+	}
+
+	immediate = {
+		play_music_cue = lotr_cue_dwarves
+		if = {
+			limit = {
+				exists = title:k_uris_folk.holder
+				root != title:k_uris_folk.holder
+			}
+			title:k_uris_folk.holder = { save_scope_as = uri }
+		}
+		if = {
+			limit = {
+				exists = title:e_uris_folk.holder
+				root != title:e_uris_folk.holder
+			}
+			title:e_uris_folk.holder = { save_scope_as = uri }
+		}
+		primary_title = { save_scope_as = main_title }
+	}
+
+	option = {
+		name = dwarven.7004.a
+		root.dynasty = {
+			add_dynasty_modifier = {
+				modifier = heroes_of_the_firebeards
+			}
+		}
+		add_piety = massive_piety_gain
+		add_gold = massive_gold_value
+		custom_tooltip = {
+			text = dwarven.7004.a.tt_1
+			scope:uri = {
+				get_title = title:k_nogrod
+				if = {
+					limit = {
+						exists = title:d_nogrod.holder
+						title:d_nogrod.holder = root
+					}
+					get_title = title:d_nogrod
+				}
+				# if = { # Players gains this realm as a fiefdom if they pick this option
+				# 	limit = {
+				# 		exists = title:d_hadnul_dum.holder
+				# 		title:d_hadnul_dum.holder = root
+				# 	}
+				# 	get_title = title:d_hadnul_dum
+				# }
+				if = {
+					limit = {
+						exists = title:d_khaglakhjuruk.holder
+						title:d_khaglakhjuruk.holder = root
+					}
+					get_title = title:d_khaglakhjuruk
+				}
+				if = {
+					limit = {
+						exists = title:d_mount_dolmed.holder
+						title:d_mount_dolmed.holder = root
+					}
+					get_title = title:d_mount_dolmed
+				}
+				add_opinion = {
+					modifier = approving_opinion
+					target = root
+					opinion = 80
+				}
+			}
+			root = {
+				add_hook = {
+					type = indebted_hook
+					target = scope:uri
+				}
+			}
+			every_sub_realm_county = {
+				limit = {
+					title_province = { terrain = halls }
+				}
+				set_county_culture = culture:firebeards
+			}
+			every_sub_realm_county = {
+				limit = {
+					duchy = title:d_hadnul_dum
+					tier = tier_county
+					is_wastelands = no
+				}
+				create_title_and_vassal_change = {
+					type = revoked
+					save_scope_as = title_change
+					add_claim_on_loss = no
+				}
+				change_title_holder = {
+					holder = root
+					change = scope:title_change
+				}
+				resolve_title_and_vassal_change = scope:title_change
+			}
+			every_sub_realm_county = {
+				limit = {
+					NOT = {
+						duchy = title:d_hadnul_dum
+					}
+					tier = tier_county
+					is_wastelands = no
+				}
+				create_title_and_vassal_change = {
+					type = revoked
+					save_scope_as = title_change
+					add_claim_on_loss = no
+				}
+				change_title_holder = {
+					holder = scope:uri
+					change = scope:title_change
+				}
+				resolve_title_and_vassal_change = scope:title_change
+			}
+			every_held_title = {
+				limit = {
+					tier > tier_county
+				}
+				holder = { # Destroy that title
+					destroy_title = prev
+				}
+			}
+			root = {
+				create_title_and_vassal_change = {
+					type = swear_fealty
+					save_scope_as = change
+					add_claim_on_loss = no
+				}
+				change_liege = {
+					liege = scope:uri
+					change = scope:change
+				}
+				resolve_title_and_vassal_change = scope:change
+			}
+
+		}
+		custom_tooltip = dwarven.7004.a.tt_2
+		custom_tooltip = dwarven.7004.a.tt_3
+		trigger_event = dwarven.7005
+	}
+	option = {
+		name = dwarven.7004.b
+		root.dynasty = {
+			add_dynasty_modifier = {
+				modifier = heroes_of_the_firebeards
+			}
+		}
+		add_piety = massive_piety_gain
+		add_gold = massive_gold_value
+		custom_tooltip = {
+			text = dwarven.7004.b.tt_1
+			scope:uri = {
+				get_title = title:k_nogrod
+				if = {
+					limit = {
+						exists = title:d_nogrod.holder
+						title:d_nogrod.holder = root
+					}
+					get_title = title:d_nogrod
+				}
+				if = {
+					limit = {
+						exists = title:d_hadnul_dum.holder
+						title:d_hadnul_dum.holder = root
+					}
+					get_title = title:d_hadnul_dum
+				}
+				if = {
+					limit = {
+						exists = title:d_khaglakhjuruk.holder
+						title:d_khaglakhjuruk.holder = root
+					}
+					get_title = title:d_khaglakhjuruk
+				}
+				if = {
+					limit = {
+						exists = title:d_mount_dolmed.holder
+						title:d_mount_dolmed.holder = root
+					}
+					get_title = title:d_mount_dolmed
+				}
+				add_opinion = {
+					modifier = approving_opinion
+					target = root
+					opinion = 80
+				}
+			}
+			root = {
+				add_hook = {
+					type = indebted_hook
+					target = scope:uri
+				}
+			}
+			every_sub_realm_county = {
+				limit = {
+					title_province = { terrain = halls }
+				}
+				set_county_culture = culture:firebeards
+			}
+			every_sub_realm_county = {
+				limit = {
+					kingdom = title:k_nogrod
+					trigger_if = {
+						limit = {
+							this = title:c_lugnaurdsir
+							holder.dynasty = dynasty:dynasty_eldran
+						}
+						NOT = { this = title:c_lugnaurdsir }
+					}
+				}
+				create_title_and_vassal_change = {
+					type = revoked
+					save_scope_as = title_change
+					add_claim_on_loss = no
+				}
+				change_title_holder = {
+					holder = scope:uri
+					change = scope:title_change
+				}
+				resolve_title_and_vassal_change = scope:title_change
+			}
+		}
+		custom_tooltip = dwarven.7004.a.tt_3
+		trigger_event = dwarven.7005
+	}
+	option = {
+		name = dwarven.7004.c
+		add_piety = massive_piety_loss
+		add_prestige = massive_prestige_gain
+		scope:uri = {
+			set_relation_nemesis = {
+				target = root
+				reason = rival_broke_fealty
+			}
+			add_pressed_claim = title:k_nogrod
+		}
+	}
+}
+
+dwarven.7005 = { # Decide to switch to Uri's Folk leader, or stay as a vassal
+	content_source = realms_dlc
+	type = character_event
+	title = dwarven.7005.t
+	desc = dwarven.7005.desc
+	theme = dwarven
+	window = visit_settlement_window
+	override_background = { reference = throne_room_dwarf }
+
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:uri
+		animation = marshal_axe
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				exists = title:e_uris_folk.holder
+			}
+			title:e_uris_folk.holder = { save_scope_as = uri }
+		}
+		else = {
+			title:k_uris_folk.holder = { save_scope_as = uri }
+		}
+		primary_title = { save_scope_as = main_title }
+	}
+
+	option = {
+		name = dwarven.7005.a
+		if = {
+			limit = {
+				exists = title:e_uris_folk.holder
+			}
+			set_player_character = title:e_uris_folk.holder
+		}
+		else = {
+			set_player_character = title:k_uris_folk.holder
+		}
+	}
+	option = {
+		name = dwarven.7005.b
+	}
+}
+
+dwarven.7006 = { # Reclaim Nogrod event - Uri's Folk holder
+	content_source = realms_dlc
+	type = character_event
+	title = dwarven.7006.t
+	desc = dwarven.7006.desc
 	theme = dwarven
 	window = visit_settlement_window
 	override_background = { reference = throne_room_dwarf }
@@ -3644,10 +3998,360 @@ dwarven.7003 = { # Reclaim Khazad-dum event - Durin's Folk holder
 	}
 
 	option = {
-		name = dwarven.7003.a
+		name = dwarven.7006.a
+		get_title = title:k_nogrod
 		root.dynasty = {
 			add_dynasty_modifier = {
-				modifier = heirs_of_durin
+				modifier = heirs_of_uri
+			}
+		}
+		add_piety = massive_piety_gain
+		add_gold = massive_gold_value
+	}
+}
+
+dwarven.7007 = { # Reclaim Belegost event - not Dwalin's Folk holder
+	content_source = realms_dlc
+	type = character_event
+	title = dwarven.7007.t
+	desc = dwarven.7007.desc
+	theme = dwarven
+	window = visit_settlement_window
+	override_background = { reference = throne_room_dwarf }
+
+	left_portrait = {
+		character = root
+		animation = celebrate_axe
+	}
+	right_portrait = {
+		trigger = {
+			AND = {
+				root != title:k_dwalins_folk.holder
+				root != title:e_dwalins_folk.holder
+			}
+		}
+		character = scope:dwalin
+		animation = happiness
+	}
+
+	immediate = {
+		play_music_cue = lotr_cue_dwarves
+		if = {
+			limit = {
+				exists = title:k_dwalins_folk.holder
+				root != title:k_dwalins_folk.holder
+			}
+			title:k_dwalins_folk.holder = { save_scope_as = dwalin }
+		}
+		if = {
+			limit = {
+				exists = title:e_dwalins_folk.holder
+				root != title:e_dwalins_folk.holder
+			}
+			title:e_dwalins_folk.holder = { save_scope_as = dwalin }
+		}
+		primary_title = { save_scope_as = main_title }
+	}
+
+	option = {
+		name = dwarven.7007.a
+		root.dynasty = {
+			add_dynasty_modifier = {
+				modifier = heroes_of_the_broadbeams
+			}
+		}
+		add_piety = massive_piety_gain
+		add_gold = massive_gold_value
+		custom_tooltip = {
+			text = dwarven.7007.a.tt_1
+			scope:dwalin = {
+				get_title = title:k_belegost
+				if = {
+					limit = {
+						exists = title:d_belegost.holder
+						title:d_belegost.holder = root
+					}
+					get_title = title:d_belegost
+				}
+				if = {
+					limit = {
+						exists = title:d_tagakhgershad.holder
+						title:d_tagakhgershad.holder = root
+					}
+					get_title = title:d_tagakhgershad
+				}
+				# if = { # Players gains this realm as a fiefdom if they pick this option
+				# 	limit = {
+				# 		exists = title:d_kallkizdin.holder
+				# 		title:d_kallkizdin.holder = root
+				# 	}
+				# 	get_title = title:d_kallkizdin
+				# }
+				if = {
+					limit = {
+						exists = title:d_hadhodor.holder
+						title:d_hadhodor.holder = root
+					}
+					get_title = title:d_hadhodor
+				}
+				if = {
+					limit = {
+						exists = title:d_fahamgathol.holder
+						title:d_fahamgathol.holder = root
+					}
+					get_title = title:d_fahamgathol
+				}
+				add_opinion = {
+					modifier = approving_opinion
+					target = root
+					opinion = 80
+				}
+			}
+			root = {
+				add_hook = {
+					type = indebted_hook
+					target = scope:dwalin
+				}
+			}
+			every_sub_realm_county = {
+				limit = {
+					title_province = { terrain = halls }
+				}
+				set_county_culture = culture:broadbeams
+			}
+			every_sub_realm_county = {
+				limit = {
+					duchy = title:d_kallkizdin
+					tier = tier_county
+					is_wastelands = no
+				}
+				create_title_and_vassal_change = {
+					type = revoked
+					save_scope_as = title_change
+					add_claim_on_loss = no
+				}
+				change_title_holder = {
+					holder = root
+					change = scope:title_change
+				}
+				resolve_title_and_vassal_change = scope:title_change
+			}
+			every_sub_realm_county = {
+				limit = {
+					NOT = {
+						duchy = title:d_kallkizdin
+					}
+					tier = tier_county
+					is_wastelands = no
+				}
+				create_title_and_vassal_change = {
+					type = revoked
+					save_scope_as = title_change
+					add_claim_on_loss = no
+				}
+				change_title_holder = {
+					holder = scope:dwalin
+					change = scope:title_change
+				}
+				resolve_title_and_vassal_change = scope:title_change
+			}
+			every_held_title = {
+				limit = {
+					tier > tier_county
+				}
+				holder = { # Destroy that title
+					destroy_title = prev
+				}
+			}
+			root = {
+				create_title_and_vassal_change = {
+					type = swear_fealty
+					save_scope_as = change
+					add_claim_on_loss = no
+				}
+				change_liege = {
+					liege = scope:dwalin
+					change = scope:change
+				}
+				resolve_title_and_vassal_change = scope:change
+			}
+
+		}
+		custom_tooltip = dwarven.7007.a.tt_2
+		custom_tooltip = dwarven.7007.a.tt_3
+		trigger_event = dwarven.7008
+	}
+	option = {
+		name = dwarven.7007.b
+		root.dynasty = {
+			add_dynasty_modifier = {
+				modifier = heroes_of_the_broadbeams
+			}
+		}
+		add_piety = massive_piety_gain
+		add_gold = massive_gold_value
+		custom_tooltip = {
+			text = dwarven.7007.b.tt_1
+			scope:dwalin = {
+				get_title = title:k_belegost
+				if = {
+					limit = {
+						exists = title:d_belegost.holder
+						title:d_belegost.holder = root
+					}
+					get_title = title:d_belegost
+				}
+				if = {
+					limit = {
+						exists = title:d_tagakhgershad.holder
+						title:d_tagakhgershad.holder = root
+					}
+					get_title = title:d_tagakhgershad
+				}
+				if = {
+					limit = {
+						exists = title:d_kallkizdin.holder
+						title:d_kallkizdin.holder = root
+					}
+					get_title = title:d_kallkizdin
+				}
+				if = {
+					limit = {
+						exists = title:d_hadhodor.holder
+						title:d_hadhodor.holder = root
+					}
+					get_title = title:d_hadhodor
+				}
+				if = {
+					limit = {
+						exists = title:d_fahamgathol.holder
+						title:d_fahamgathol.holder = root
+					}
+					get_title = title:d_fahamgathol
+				}
+				add_opinion = {
+					modifier = approving_opinion
+					target = root
+					opinion = 80
+				}
+			}
+			root = {
+				add_hook = {
+					type = indebted_hook
+					target = scope:dwalin
+				}
+			}
+			every_sub_realm_county = {
+				limit = {
+					title_province = { terrain = halls }
+				}
+				set_county_culture = culture:broadbeams
+			}
+			every_sub_realm_county = {
+				limit = {
+					kingdom = title:k_belegost
+					tier = tier_county
+					is_wastelands = no
+				}
+				create_title_and_vassal_change = {
+					type = revoked
+					save_scope_as = title_change
+					add_claim_on_loss = no
+				}
+				change_title_holder = {
+					holder = scope:dwalin
+					change = scope:title_change
+				}
+				resolve_title_and_vassal_change = scope:title_change
+			}
+		}
+		custom_tooltip = dwarven.7007.a.tt_3
+		trigger_event = dwarven.7008
+	}
+	option = {
+		name = dwarven.7007.c
+		add_piety = massive_piety_loss
+		add_prestige = massive_prestige_gain
+		scope:dwalin = {
+			set_relation_nemesis = {
+				target = root
+				reason = rival_broke_fealty
+			}
+			add_pressed_claim = title:k_belegost
+		}
+	}
+}
+
+dwarven.7008 = { # Decide to switch to Dwalin's Folk leader, or stay as a vassal
+	content_source = realms_dlc
+	type = character_event
+	title = dwarven.7008.t
+	desc = dwarven.7008.desc
+	theme = dwarven
+	window = visit_settlement_window
+	override_background = { reference = throne_room_dwarf }
+
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:dwalin
+		animation = marshal_axe
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				exists = title:e_dwalins_folk.holder
+			}
+			title:e_dwalins_folk.holder = { save_scope_as = dwalin }
+		}
+		else = {
+			title:k_dwalins_folk.holder = { save_scope_as = dwalin }
+		}
+		primary_title = { save_scope_as = main_title }
+	}
+
+	option = {
+		name = dwarven.7008.a
+		if = {
+			limit = {
+				exists = title:e_dwalins_folk.holder
+			}
+			set_player_character = title:e_dwalins_folk.holder
+		}
+		else = {
+			set_player_character = title:k_dwalins_folk.holder
+		}
+	}
+	option = {
+		name = dwarven.7008.b
+	}
+}
+
+dwarven.7009 = { # Reclaim Belegost event - Dwalin's Folk holder
+	content_source = realms_dlc
+	type = character_event
+	title = dwarven.7009.t
+	desc = dwarven.7009.desc
+	theme = dwarven
+	window = visit_settlement_window
+	override_background = { reference = throne_room_dwarf }
+	immediate = {
+		play_music_cue = lotr_cue_dwarves
+	}
+	left_portrait = {
+		character = root
+		animation = celebrate_axe
+	}
+
+	option = {
+		name = dwarven.7009.a
+		get_title = title:k_belegost
+		root.dynasty = {
+			add_dynasty_modifier = {
+				modifier = heirs_of_dwalin
 			}
 		}
 		add_piety = massive_piety_gain

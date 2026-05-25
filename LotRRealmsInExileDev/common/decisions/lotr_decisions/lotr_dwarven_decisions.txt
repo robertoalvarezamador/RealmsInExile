@@ -3544,9 +3544,12 @@ decision_reclaim_khazaddum = {
 	decision_group_type = realms_in_exile_major
 
 	is_shown = {
+		OR = {
+			NOT = { exists = title:k_khazad_dum.holder }
+			title:k_khazad_dum.holder = { is_dwarf = no }
+		}
 		is_landed = yes
 		culture = { has_cultural_pillar = heritage_longbeard }
-		game_start_date >= 6014.4.22
 		NOT = {
 			is_target_in_global_variable_list = {
 				name = unavailable_unique_decisions
@@ -3610,6 +3613,204 @@ decision_reclaim_khazaddum = {
 		}
 		custom_tooltip = {
 			text = decision_reclaim_khazaddum.tt_3
+		}
+
+	}
+}
+
+decision_reclaim_nogrod = {
+	title = decision_reclaim_nogrod
+	desc = decision_reclaim_nogrod_desc
+	confirm_text = decision_reclaim_nogrod_confirm
+	selection_tooltip = decision_reclaim_nogrod_tooltip
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_dwarves_02.dds"
+	}
+
+	# AI
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 24
+		kingdom = 24
+		empire = 24
+		hegemony = 0
+	}
+	ai_potential = {
+		always = yes
+	}
+	ai_will_do = {
+		base = 100
+	}
+
+	# IS SHOWN
+	decision_group_type = realms_in_exile_major
+
+	is_shown = {
+		OR = {
+			NOT = { exists = title:k_nogrod.holder }
+			title:k_nogrod.holder = { is_dwarf = no }
+		}
+		is_landed = yes
+		culture = { has_cultural_pillar = heritage_firebeard }
+		NOT = {
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:decision_reclaim_nogrod
+			}
+		}
+	}
+
+	# IS VALID
+	is_valid = {
+		prestige_level >= 4
+		custom_tooltip = {
+			text = control_percentage_of_nogrod_desc
+			title:k_nogrod = {
+				any_de_jure_county = {
+					percent > 0.9
+					holder.top_liege = root
+				}
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_available_adult = yes
+		is_at_war = no
+		NOR = {
+			has_trait = beardless_plague
+			has_trait = beardless
+		}
+	}
+
+	# EFFECT
+	effect = {
+		add_to_global_variable_list = {
+			name = unavailable_unique_decisions
+			target = flag:decision_reclaim_nogrod
+		}
+		dynasty = { add_dynasty_prestige = 1000 }
+		if = {
+			limit = {
+				AND = {
+					root != title:k_uris_folk.holder
+					root != title:e_uris_folk.holder
+				}
+			}
+			trigger_event = dwarven.7004
+		}
+		if = {
+			limit = {
+				OR = {
+					root = title:k_uris_folk.holder
+					root = title:e_uris_folk.holder
+				}
+			}
+			trigger_event = dwarven.7006
+		}
+		custom_tooltip = {
+			text = decision_reclaim_nogrod.tt_3
+		}
+
+	}
+}
+
+decision_reclaim_belegost = {
+	title = decision_reclaim_belegost
+	desc = decision_reclaim_belegost_desc
+	confirm_text = decision_reclaim_belegost_confirm
+	selection_tooltip = decision_reclaim_belegost_tooltip
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_dwarves_02.dds"
+	}
+
+	# AI
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 24
+		kingdom = 24
+		empire = 24
+		hegemony = 0
+	}
+	ai_potential = {
+		always = yes
+	}
+	ai_will_do = {
+		base = 100
+	}
+
+	# IS SHOWN
+	decision_group_type = realms_in_exile_major
+
+	is_shown = {
+		OR = {
+			NOT = { exists = title:k_belegost.holder }
+			title:k_belegost.holder = { is_dwarf = no }
+		}
+		is_landed = yes
+		culture = { has_cultural_pillar = heritage_broadbeam }
+		NOT = {
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:decision_reclaim_belegost
+			}
+		}
+	}
+
+	# IS VALID
+	is_valid = {
+		prestige_level >= 4
+		custom_tooltip = {
+			text = control_percentage_of_belegost_desc
+			title:k_belegost = {
+				any_de_jure_county = {
+					percent > 0.9
+					holder.top_liege = root
+				}
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_available_adult = yes
+		is_at_war = no
+		NOR = {
+			has_trait = beardless_plague
+			has_trait = beardless
+		}
+	}
+
+	# EFFECT
+	effect = {
+		add_to_global_variable_list = {
+			name = unavailable_unique_decisions
+			target = flag:decision_reclaim_belegost
+		}
+		dynasty = { add_dynasty_prestige = 1000 }
+		if = {
+			limit = {
+				AND = {
+					root != title:k_dwalins_folk.holder
+					root != title:e_dwalins_folk.holder
+				}
+			}
+			trigger_event = dwarven.7007
+		}
+		if = {
+			limit = {
+				OR = {
+					root = title:k_dwalins_folk.holder
+					root = title:e_dwalins_folk.holder
+				}
+			}
+			trigger_event = dwarven.7009
+		}
+		custom_tooltip = {
+			text = decision_reclaim_belegost.tt_3
 		}
 
 	}
