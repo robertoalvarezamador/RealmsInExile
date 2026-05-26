@@ -443,7 +443,7 @@ istari.0100 = { # Choose who to play as
 	option = { # I'll stay with Pallando
 		name = istari.0100.a
 		scope:current_leader = {
-			set_designated_heir = scope:other_wizard
+			set_designated_heir_unsafe = scope:other_wizard
 		}
 		ai_chance = { 
 			base = 100
@@ -453,7 +453,7 @@ istari.0100 = { # Choose who to play as
 	option = { # Swap to Alatar
 		name = istari.0100.b
 		scope:current_leader = {
-			set_designated_heir = scope:other_wizard
+			set_designated_heir_unsafe = scope:other_wizard
 			depose = yes
 			add_prestige = minor_prestige_gain
 		}
