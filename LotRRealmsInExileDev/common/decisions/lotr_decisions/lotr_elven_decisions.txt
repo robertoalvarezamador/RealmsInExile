@@ -2764,7 +2764,10 @@ decision_restore_suza_sumar_elven = {
 	# EFFECT
 	effect = {
 		add_prestige = 1000
-		remove_character_flag = visited_terilaen_library
+		if = { 
+			limit = { has_character_flag = visited_terilaen_library }
+			remove_character_flag = visited_terilaen_library
+		}
 		hidden_effect = {
 			title:d_suza_sumar = {
 				set_de_jure_liege_title = title:k_sumarieth
@@ -2778,7 +2781,7 @@ decision_restore_suza_sumar_elven = {
 			title:c_sanma = {
 				set_de_jure_liege_title = title:d_suza_sumar
 			}
-			#set_realm_capital = title:c_pred - Aerien note: dropped, they can move their capital via vanilla means
+			#set_realm_capital = title:c_pred - Aerien note: moved to an optional event choice
 		}
 		title:k_sumarieth = {
 			set_de_jure_liege_title = title:e_bozisha_miraz
@@ -2804,6 +2807,11 @@ decision_restore_suza_sumar_elven = {
 		add_to_global_variable_list = {
 			name = unavailable_unique_decisions
 			target = flag:decision_restore_suza_sumar_elven
+		}
+		
+		trigger_event = {
+			id = elven.0902
+			days = 1 
 		}
 	}
 }
