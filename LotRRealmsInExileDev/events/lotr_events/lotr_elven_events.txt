@@ -2529,6 +2529,10 @@ elven.0902 = { # Restoring Sumarieth
 	option = { # Make this our new capital
 		name = elven.0902.b
 		add_legitimacy = minor_legitimacy_gain
+		if = {
+			limit = { NOT = { has_title = title:c_pred } }
+			get_title = title:c_pred
+		}
 		set_realm_capital = title:c_pred
 	}
 }
