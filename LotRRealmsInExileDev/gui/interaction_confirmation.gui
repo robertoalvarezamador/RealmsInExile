@@ -401,7 +401,7 @@ window = {
 
 
 				button_primary_big = {
-					visible = "[Not( CharacterInteractionConfirmationWindow.ShouldShowScheme )]"
+					visible = "[And( Not( CharacterInteractionConfirmationWindow.ShouldShowScheme ),Not( GetScriptedGui('dismantle_artifact').IsValid( GuiScope.SetRoot( CharacterInteractionConfirmationWindow.GetSelectedArtifact.MakeScope ).AddScope('player_scope', GetPlayer.MakeScope).AddScope('recipient_scope',CharacterInteractionConfirmationWindow.GetRecipient.MakeScope).End)))]"
 					text = "[CharacterInteractionConfirmationWindow.GetSendName]"
 
 					onclick = "[CharacterInteractionConfirmationWindow.Send]"
@@ -409,12 +409,12 @@ window = {
 					tooltip = "[CharacterInteractionConfirmationWindow.GetCanSendDescription]"
 					clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_confirm"
 				}
-				widget = {
-					size = { 1 1 }
-					visible = "[And(CharacterInteractionConfirmationWindow.HasSelectedArtifact, Not(GetVariableSystem.Exists( 'character_interaction_change_artifact' )))]"
-        			lotr_tinkerer_perk_button = { } #LotR
-				}
-
+				
+        		lotr_tinkerer_perk_button = {
+        			visible = "[And(And(CharacterInteractionConfirmationWindow.HasSelectedArtifact,Not(GetVariableSystem.Exists( 'character_interaction_change_artifact' ))),GetScriptedGui('dismantle_artifact').IsValid( GuiScope.SetRoot( CharacterInteractionConfirmationWindow.GetSelectedArtifact.MakeScope ).AddScope('player_scope', GetPlayer.MakeScope).AddScope('recipient_scope',CharacterInteractionConfirmationWindow.GetRecipient.MakeScope).End))]"
+					onclick = "[CharacterInteractionConfirmationWindow.Send]"
+				} #LotR
+				
 				## Send button Schemes
 				button_primary_big = {
 					visible = "[CharacterInteractionConfirmationWindow.ShouldShowScheme]"
