@@ -6,44 +6,39 @@
 crown = {
 	icon = { #LotR
 		trigger = { 
-			scope:owner = {
-				OR = {
-					culture = { has_cultural_pillar = heritage_quendi }
-					culture = { has_cultural_pillar = heritage_calaquendi }
-					culture = { has_cultural_pillar = heritage_lomiquendi }
-					culture = { has_cultural_pillar = heritage_moriquendi }
-				} 
-			}
+			artifact_should_use_gfx_type_trigger = { TYPE = elven_building }
 		}
 		reference = "artifact_elven_circlet.dds"
 	}
 	icon = { #LotR
 		trigger = { 
-			scope:owner = {
-				OR = {
-					culture = { has_cultural_pillar = heritage_longbeard }
-					culture = { has_cultural_pillar = heritage_firebeard }
-					culture = { has_cultural_pillar = heritage_broadbeam }
-					culture = { has_cultural_pillar = heritage_ironfist }
-					culture = { has_cultural_pillar = heritage_stiffbeard }
-					culture = { has_cultural_pillar = heritage_blacklock }
-					culture = { has_cultural_pillar = heritage_stonefoot }
-				}
-				NOT = { has_title = title:k_erebor }
-			}
+			artifact_should_use_gfx_type_trigger = { TYPE = dwarven_building }
+			NOT = { capital_province = { geographical_region = middleearth_mountains_misty_khazad_dum } }
+			NOT = { capital_province = { geographical_region = middleearth_mountains_iron_erebor } }
 		}
 		reference = "artifact_dwarven_crown.dds"
 	}
 	icon = { #LotR
-		trigger = { 
+		trigger = {
+			artifact_should_use_gfx_type_trigger = { TYPE = dwarven_building }
 			scope:owner = {
-				OR = {
-					culture = { has_cultural_pillar = heritage_longbeard }
-				}
-				has_title = title:k_erebor
+				culture = { has_cultural_pillar = heritage_longbeard }
+				capital_province = { geographical_region = middleearth_mountains_iron_erebor }
+				NOT = { capital_province = { geographical_region = middleearth_mountains_misty_khazad_dum } }
 			}
 		}
 		reference = "artifact_erebor_crown.dds"
+	}
+	icon = { #LotR
+		trigger = {
+			artifact_should_use_gfx_type_trigger = { TYPE = dwarven_building }
+			scope:owner = {
+				culture = { has_cultural_pillar = heritage_longbeard }
+				capital_province = { geographical_region = middleearth_mountains_misty_khazad_dum }
+				NOT = { capital_province = { geographical_region = middleearth_mountains_iron_erebor } }
+			}
+		}
+		reference = "artifact_longbeard_crown.dds"
 	}
 	icon = {
 		trigger = {
@@ -61,8 +56,20 @@ crown = {
 				artifact_should_use_gfx_type_trigger = { TYPE = western_building }
 				artifact_should_use_gfx_type_trigger = { TYPE = norse_building }
 			}
+			NOR = { #LotR
+				artifact_should_use_gfx_type_trigger = { TYPE = elven_building }
+				artifact_should_use_gfx_type_trigger = { TYPE = dwarven_building }
+				artifact_should_use_gfx_type_trigger = { TYPE = orc_building }
+			}
+
 		}
 		reference = "artifact_crown_leaf.dds"
+	}
+	icon = { #LotR
+		trigger = {
+			artifact_should_use_gfx_type_trigger = { TYPE = orc_building } #LotR
+		}
+		reference = "artifact_uruk_crown.dds"
 	}
 	icon = {
 		trigger = {
@@ -74,7 +81,7 @@ crown = {
 				artifact_should_use_gfx_type_trigger = { TYPE = rhun_building } #LotR
 				artifact_should_use_gfx_type_trigger = { TYPE = elven_building } #LotR
 				artifact_should_use_gfx_type_trigger = { TYPE = dwarven_building } #LotR
-				#artifact_should_use_gfx_type_trigger = { TYPE = orc_building } #LotR
+				artifact_should_use_gfx_type_trigger = { TYPE = orc_building } #LotR
 			}
 		}
 		reference = "artifact_crown.dds"
