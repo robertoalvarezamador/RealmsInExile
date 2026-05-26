@@ -35,6 +35,12 @@ namespace = health
 #	7000		You've become infirm
 #	7100		You become depressed while infirm
 
+#ELDERLY HEALTH EVENTS: by Alexander Oltner
+#	7200		Your mind starts to wither
+#	7300		Your eyes start to cloud
+#	7400		Your heart starts faltering
+#	7500		Your bones start weakening
+
 #PULSE MANAGEMENT:
 #	9998-9999: Pulse management
 
@@ -1589,10 +1595,6 @@ health.1003 = {
 		modifier = { #LotR
 			health_age_equivalent < 60
 			factor = 0.5
-		}
-		modifier = { #LotR
-			health_age_equivalent < 50
-			factor = 0.5
 		}			
 		modifier = { #LotR
 			health_age_equivalent < 40
@@ -2455,8 +2457,8 @@ health.1007 = {
 			is_female = yes
 			factor = 2
 		}
-		modifier = { #Increasingly common after 60
-			health_age_equivalent >= 60
+		modifier = { #Increasingly common after 65
+			health_age_equivalent >= 65
 			factor = 2
 		}
 		modifier = { #Increasingly common after 70
@@ -6736,7 +6738,7 @@ scripted_trigger health_3001_physician_basic_requirements_trigger = {
 	is_imprisoned = no
 	is_alive = yes # Because apparently there can be dead characters in the pool (remove when fixed)
 	is_claimant = no # We don't want recruiting physicians to be a cheap way of getting claimants
-	same_race = { TARGET = root } # LotR We don't want recruiting physicians to be a cheap way of getting Elves to your court
+	root = { lotr_can_recruit = { CHARACTER = prev } } # LotR We don't want recruiting physicians to be a cheap way of getting Elves to your court
 	learning >= low_skill_rating
 }
 
