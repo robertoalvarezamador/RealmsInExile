@@ -44,20 +44,37 @@ saruman_event_chain.0001 = { # My Search for the One
 		trigger = { exists = scope:palantir_orthanc }
 	}
 
+	trigger = {
+		character:lineofsauron ?= {
+			is_alive = yes 
+		}
+		OR = {
+			any_character_artifact = { # You own any Palantir
+				has_variable = palantir
+			}
+			NOT = { # Either you own the Palantir of Orthanc or no one owns the Palantir
+				any_artifact = {
+					has_variable = palantir_orthanc
+					NOT = { owner ?= root }
+				}
+			}
+		}
+	}
+
 	immediate = {
 		character:lineofsauron = { save_scope_as = sauron }
 		if = {
 			limit = {
 				NOT = {
 					any_artifact = {
-						has_variable = palantir_orthanc
+						has_variable = palantir # If you've got another Palantir somehow, just use it
 					}
 				}
 			}
 			create_artifact_palantir_orthanc_effect = { OWNER = this }
 		}
 		random_character_artifact = {
-			limit = { has_variable = palantir_orthanc }
+			limit = { has_variable = palantir }
 			save_scope_as = palantir_orthanc
 		}
 		remove_character_flag = saruman_undecided
