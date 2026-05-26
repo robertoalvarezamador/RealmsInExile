@@ -318,15 +318,21 @@ crown = {
 		reference = male_headgear_secular_mena_imperial_01_artifact_entity
 	}
 	# Sassanid
-	# asset = {	#LotR
-	# 	trigger = {
-	# 		artifact_use_mena_building_visuals_trigger = yes #this trigger cuts out the maker
-	# 		scope:owner = {
-	# 			culture = { has_cultural_pillar = heritage_iranian }
-	# 		}
-	# 	}
-	# 	reference = male_headgear_secular_ep1_sassanid_crown_artifact_entity
-	# }
+	asset = {	#LotR
+		trigger = {
+			artifact_use_mena_building_visuals_trigger = yes #this trigger cuts out the maker
+			scope:owner = {
+				# culture = { has_cultural_pillar = heritage_iranian }
+				culture = { 
+					OR = {
+						has_cultural_pillar = heritage_north_khailuza
+						has_cultural_pillar = heritage_south_khailuza
+					}
+				}
+			}
+		}
+		reference = male_headgear_secular_ep1_sassanid_crown_artifact_entity
+	}
 	#Western and Medi not Byz/Iberian 
 	asset = {		
 		trigger = {
@@ -442,14 +448,20 @@ crown = {
 	#Steppe
 	asset = {
 		trigger = {
-			artifact_use_mongol_unit_visuals_trigger = yes #this trigger cuts out the maker
+			OR = {
+				artifact_use_mongol_unit_visuals_trigger = yes #this trigger cuts out the maker
+				culture = { has_clothing_gfx = variag_clothing_gfx }
+			}
 			scope:owner = { highest_held_title_tier <= tier_kingdom }
 		}
 		reference = male_headgear_secular_steppe_royalty_01_artifact_entity
 	}
 	asset = {
 		trigger = {
-			artifact_use_mongol_unit_visuals_trigger = yes #this trigger cuts out the maker
+			OR = {
+				artifact_use_mongol_unit_visuals_trigger = yes #this trigger cuts out the maker
+				culture = { has_clothing_gfx = variag_clothing_gfx }
+			}
 			scope:owner = { highest_held_title_tier = tier_empire }
 		}
 		reference = male_headgear_secular_steppe_imperial_01_artifact_entity
