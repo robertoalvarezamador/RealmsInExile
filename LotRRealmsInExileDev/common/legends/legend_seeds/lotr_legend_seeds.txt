@@ -115,45 +115,56 @@ anarion = {
 		title = title:e_gondor
 	}
 }
-# anarion_ai = {
-# 	type = legitimizing
-# 	quality = mythical
-# 	is_shown = {
-# 		is_ai = yes
-# 		has_dlc_feature = legends
-# 		game_start_date >= 4032.4.17 #Anarion gotta be dead !
-# 		NOT = {
-# 			has_global_variable = anarion_legend
-# 		}
-# 		culture = { 
-# 			has_cultural_pillar = heritage_dunedain
-# 			NOR = {
-# 				any_parent_culture_or_above = { this = culture:dunedain_ranger }
-# 				this = culture:dunedain_ranger
-# 			}
-# 		}
-# 	}
-# 	is_valid = {
-# 		prestige_level >= high_prestige_level
-# 		custom_tooltip = {
-# 			text = must_be_a_king_in_greater_gondor_tt
-# 			capital_province = { geographical_region = custom_greater_gondor }
-# 			highest_held_title_tier >= tier_kingdom
-# 		}
-# 		trigger_if = {
-# 			limit = {
-# 				primary_title = title:e_gondor_steward
-# 			}
-# 			completely_controls = title:e_gondor_steward
-# 		}
-# 	}
+anarion_ai = {
+	type = legitimizing
+	quality = mythical
+	is_shown = {
+		is_ai = yes
+		has_dlc_feature = legends
+		game_start_date >= 4032.4.17 #Anarion gotta be dead !
+		NOT = {
+			has_global_variable = anarion_legend
+		}
+		culture = { 
+			has_cultural_pillar = heritage_dunedain
+			NOR = {
+				any_parent_culture_or_above = { this = culture:dunedain_ranger }
+				this = culture:dunedain_ranger
+			}
+		}
+	}
+	is_valid = {
+		prestige_level >= high_prestige_level
+		custom_tooltip = {
+			text = must_be_a_king_in_greater_gondor_tt
+			capital_province = { geographical_region = custom_greater_gondor }
+			highest_held_title_tier >= tier_kingdom
+		}
+		trigger_if = {
+			limit = {
+				primary_title = title:e_gondor_steward
+			}
+			completely_controls = title:e_gondor_steward
+		}
+		trigger_if = {
+			limit = {
+				house = house:house_gondorstewards
+			}
+			OR = {
+				has_trait = ambitious
+				has_trait = arrogant
+				has_trait = arbitrary
+				has_trait = disloyal
+			}
+		}
+	}
 
-# 	chronicle = ancestral_glory
-# 	chronicle_properties = {
-# 		ancestor = character:lineofanarion1 # "Anarion"
-# 		title = title:e_gondor
-# 	}
-# }
+	chronicle = ancestral_glory
+	chronicle_properties = {
+		ancestor = character:lineofanarion1 # "Anarion"
+		title = title:e_gondor
+	}
+}
 isildur = {
 	type = legitimizing
 	quality = famed
