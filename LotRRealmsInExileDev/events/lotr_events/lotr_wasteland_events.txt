@@ -1732,45 +1732,75 @@ wastelands.0200 = {
 
 	option = { # Candidate 1
 		name = wastelands.0200.a
+		lotr_delete_settlers_train_effect = yes
 		scope:first_candidate = { 
 			save_scope_as = actor
 			lotr_laamp_colonisation_effect = yes
+		}
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = wastelands.0200.a.tt
+			left_icon = scope:actor
 		}
 	}
 
 	option = { # Candidate 2
 		name = wastelands.0200.b
 		trigger = { exists = scope:second_candidate }
+		lotr_delete_settlers_train_effect = yes
 		scope:second_candidate = { 
 			save_scope_as = actor
 			lotr_laamp_colonisation_effect = yes
+		}
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = wastelands.0200.b.tt
+			left_icon = scope:actor
 		}
 	}
 
 	option = { # Candidate 3
 		name = wastelands.0200.c
 		trigger = { exists = scope:third_candidate }
+		lotr_delete_settlers_train_effect = yes
 		scope:third_candidate = { 
 			save_scope_as = actor
 			lotr_laamp_colonisation_effect = yes
+		}
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = wastelands.0200.c.tt
+			left_icon = scope:actor
 		}
 	}
 
 	option = { # Candidate 4
 		name = wastelands.0200.d
 		trigger = { exists = scope:fourth_candidate }
+		lotr_delete_settlers_train_effect = yes
 		scope:fourth_candidate = { 
 			save_scope_as = actor
 			lotr_laamp_colonisation_effect = yes
+		}
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = wastelands.0200.d.tt
+			left_icon = scope:actor
 		}
 	}
 
 	option = { # Candidate 5
 		name = wastelands.0200.e
 		trigger = { exists = scope:fifth_candidate }
+		lotr_delete_settlers_train_effect = yes
 		scope:fifth_candidate = { 
 			save_scope_as = actor
 			lotr_laamp_colonisation_effect = yes
+		}
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = wastelands.0200.e.tt
+			left_icon = scope:actor
 		}
 	}
 	

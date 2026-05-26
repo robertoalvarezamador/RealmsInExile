@@ -554,6 +554,36 @@ lotr_laamp_colonisation_effect = {
 	}
 }
 
+# Remove settler's train domicile building if you settle a courtier
+lotr_delete_settlers_train_effect = {
+	domicile ?= {
+		if = {
+			limit = { has_domicile_building = settlement_supplies_06 }
+			remove_domicile_building = settlement_supplies_06
+		}
+		if = {
+			limit = { has_domicile_building = settlement_supplies_05 }
+			remove_domicile_building = settlement_supplies_05
+		}
+		if = {
+			limit = { has_domicile_building = settlement_supplies_04 }
+			remove_domicile_building = settlement_supplies_04
+		}
+		if = {
+			limit = { has_domicile_building = settlement_supplies_03 }
+			remove_domicile_building = settlement_supplies_03
+		}
+		if = {
+			limit = { has_domicile_building = settlement_supplies_02 }
+			remove_domicile_building = settlement_supplies_02
+		}
+		if = {
+			limit = { has_domicile_building = settlement_supplies_01 }
+			remove_domicile_building = settlement_supplies_01
+		}
+	}
+}
+
 halve_development = {
 	change_development_level = {
 		subtract = county.development_level
