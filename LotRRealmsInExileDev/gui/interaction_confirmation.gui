@@ -409,12 +409,12 @@ window = {
 					tooltip = "[CharacterInteractionConfirmationWindow.GetCanSendDescription]"
 					clicksound = "event:/SFX/UI/Generic/sfx_ui_generic_confirm"
 				}
-				
-        		lotr_tinkerer_perk_button = {
-        			visible = "[And(And(CharacterInteractionConfirmationWindow.HasSelectedArtifact,Not(GetVariableSystem.Exists( 'character_interaction_change_artifact' ))),GetScriptedGui('dismantle_artifact').IsValid( GuiScope.SetRoot( CharacterInteractionConfirmationWindow.GetSelectedArtifact.MakeScope ).AddScope('player_scope', GetPlayer.MakeScope).AddScope('recipient_scope',CharacterInteractionConfirmationWindow.GetRecipient.MakeScope).End))]"
-					onclick = "[CharacterInteractionConfirmationWindow.Send]"
-				} #LotR
-				
+				widget = { #LotR
+					size = { 250 42 }
+					visible = "[And(CharacterInteractionConfirmationWindow.HasSelectedArtifact, Not(GetVariableSystem.Exists( 'character_interaction_change_artifact' )))]"
+        			lotr_tinkerer_perk_button = { }
+				}
+
 				## Send button Schemes
 				button_primary_big = {
 					visible = "[CharacterInteractionConfirmationWindow.ShouldShowScheme]"
