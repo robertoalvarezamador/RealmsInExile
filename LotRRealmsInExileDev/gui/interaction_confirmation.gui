@@ -401,7 +401,7 @@ window = {
 
 
 				button_primary_big = {
-					visible = "[And( Not( CharacterInteractionConfirmationWindow.ShouldShowScheme ),Not( GetScriptedGui('dismantle_artifact').IsValid( GuiScope.SetRoot( CharacterInteractionConfirmationWindow.GetSelectedArtifact.MakeScope ).AddScope('player_scope', GetPlayer.MakeScope).AddScope('recipient_scope',CharacterInteractionConfirmationWindow.GetRecipient.MakeScope).End)))]"
+					visible = "[Not( CharacterInteractionConfirmationWindow.ShouldShowScheme )]"
 					text = "[CharacterInteractionConfirmationWindow.GetSendName]"
 
 					onclick = "[CharacterInteractionConfirmationWindow.Send]"
