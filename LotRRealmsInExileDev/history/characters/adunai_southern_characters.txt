@@ -59064,6 +59064,14 @@ lineofgimilthani21 = { # RoA ruler
 	5369.6.19 = {
 		add_spouse = linegimilurush20sister
 	}
+	5382.1.1 = {
+		effect = {
+			appoint_court_position = {
+				recipient = character:lineofimrathori1
+				court_position = chronicler_court_position
+			}
+		}
+	}
 	5470.1.1 = {
 		death = { death_reason = death_natural_causes }
 	}
@@ -111622,5 +111630,60 @@ linesirkukhor121 = {
 
     5454.9.20 = {
         death = { death_reason = death_natural_causes }
+    }
+}
+
+### Hendrix vanity 
+lineofimrathori1 = {
+    name = Adu_u_nuzi_i_r
+
+    religion = faith_gimileth
+    culture = kharadunaim
+	dna = hendrix_dna
+
+	dynasty = dynasty_imrathori
+    sexuality = bisexual
+
+    trait = blood_of_numenor_4
+
+    trait = ambitious
+    trait = diligent
+    trait = lustful
+
+    diplomacy = 4
+    martial = 11
+    stewardship = 7
+    intrigue = 5
+    learning = 2
+    prowess = 8
+
+    trait = education_learning_4
+	trait = irritable
+	trait = beauty_good_1
+	trait = strong
+	trait = shrewd
+	trait = lifestyle_traveler
+
+    5357.1.14 = {
+        birth = yes
+    }
+	5382.1.1 = {
+		employer = lineofgimilthani21
+		effect = {
+			set_relation_friend = character:lineofgimilthani21middlebrother
+			add_trait_xp = {
+				trait = lifestyle_traveler
+				track = travel
+				value = 5
+			}
+			add_trait_xp = {
+				trait = lifestyle_traveler
+				track = danger
+				value = 75
+			}
+		}
+	}
+    5505.5.15 = {
+        death = { death_reason = death_vanished } # Ooooo mysteeeeriouus where'd he goooo (Alrain snatched him)
     }
 }
