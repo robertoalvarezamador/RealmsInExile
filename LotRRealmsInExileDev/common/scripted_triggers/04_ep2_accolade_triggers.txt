@@ -524,7 +524,12 @@ elephantry_attribute_trigger = {
 			has_trait = jungle_stalker
 		}
 	}
-	culture ?= { has_innovation = innovation_elephantry }
+	culture ?= {
+		OR = {
+			has_innovation = innovation_elephantry
+			has_innovation = innovation_kinnlai_warfare
+		}
+	}
 	custom_tooltip = {
 		text = single_maa_attribute_allowance
 		trigger_if = {
@@ -1029,7 +1034,12 @@ elephantry_attribute_acceptable_trigger = {
 		has_trait = jungle_stalker
 		martial >= decent_skill_rating
 	}
-	culture ?= { has_innovation = innovation_elephantry }
+	culture ?= {
+		OR = {
+			has_innovation = innovation_elephantry
+			has_innovation = innovation_kinnlai_warfare
+		}
+	}
 }
 
 horse_archer_attribute_acceptable_trigger = {
