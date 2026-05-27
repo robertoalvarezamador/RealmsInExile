@@ -747,6 +747,10 @@ saruman_event_chain.2001 = { # The Palantír
 			limit = { has_game_rule = apocalyptic_sauron_strength }
 			add_character_modifier = sauron_strengthened_4_modifier
 		}
+		if = { #Buff Saruman if the "Flame of Udûn" game rule is selected
+			limit = { has_game_rule = apocalyptic_gondor_strength }
+			remove_character_modifier = gondor_strengthened_4_modifier
+		}
 		trigger_event = { # Build me an army worth of Mordor
 			id = saruman_event_chain.2002
 			months = 6
