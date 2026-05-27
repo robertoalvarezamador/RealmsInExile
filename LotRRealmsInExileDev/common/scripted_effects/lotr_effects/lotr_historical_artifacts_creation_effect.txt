@@ -15802,7 +15802,7 @@ create_artifact_goblin_crown_effect = {
 		name = goblin_crown_name
 		description = goblin_crown_description
 		type = helmet
-		visuals = crown_bountig
+		visuals = goblin_crown
 		wealth = scope:wealth
 		quality = scope:quality
 		modifier = goblin_crown_modifier
@@ -16593,3 +16593,29 @@ create_artifact_holy_circlet_of_mythra_effect = {
 	}
 }
 
+create_artifact_crown_of_amav_effect = {
+	# Get the character the artifact is being made for.
+	$OWNER$ = { save_scope_as = owner }
+	# Not really used, but if we don't set the scopes we get errors in the feature selection
+	set_artifact_rarity_masterwork = yes
+
+	# Create the artifact
+	create_artifact = {
+		name = crown_of_amav_name
+		description = crown_of_amav_description
+		type = helmet
+		visuals = crown
+		template = crown_of_amav_template
+		wealth = scope:wealth
+		quality = scope:quality
+		modifier = crown_of_amav_modifier
+		save_scope_as = newly_created_artifact
+	}
+
+	scope:newly_created_artifact ?= {
+		set_variable = { name = historical_unique_artifact value = yes }
+		set_variable = crown_of_amav
+		set_variable = relic
+		save_scope_as = epic
+	}
+}
