@@ -3798,426 +3798,431 @@ dismantle_artifact = {
 		recipient_scope
 	}
 	is_valid = {
-		exists = root
-		scope:player_scope ?= { has_perk = tinkerer_perk }
-		scope:recipient_scope ?= scope:player_scope
-		trigger_if = {
-			limit = { exists = root }
-			NOT = {
-				# Metals
-				has_variable = lead
-				has_variable = tin
-				has_variable = copper
-				has_variable = bronze
-				has_variable = iron
-				has_variable = steel
-				has_variable = silver
-				has_variable = gold
-				has_variable = mithril
-				# Gems
-				has_variable = quartz
-				has_variable = peridot
-				has_variable = onyx
-				has_variable = amethyst
-				has_variable = ruby
-				has_variable = sapphire
-				has_variable = emerald
-				has_variable = diamond
-				has_variable = elven_gems
+		custom_tooltip = {
+			text = CRAFTING_DOES_NOT_HAVE_DISMANTLING_PERK
+			exists = root
+			scope:player_scope ?= { has_perk = tinkerer_perk }
+			scope:recipient_scope ?= scope:player_scope
+			trigger_if = {
+				limit = { exists = root }
+				NOT = {
+					# Metals
+					has_variable = lead
+					has_variable = tin
+					has_variable = copper
+					has_variable = bronze
+					has_variable = iron
+					has_variable = steel
+					has_variable = silver
+					has_variable = gold
+					has_variable = mithril
+					# Gems
+					has_variable = quartz
+					has_variable = peridot
+					has_variable = onyx
+					has_variable = amethyst
+					has_variable = ruby
+					has_variable = sapphire
+					has_variable = emerald
+					has_variable = diamond
+					has_variable = elven_gems
+				}
 			}
 		}
 	}
 	effect = {
-		if = {
-			limit = { rarity = common }
-			random_list = { # Metals
-				20 = {
-					scope:player_scope = {
-						create_metal_gem_artifact = {
-							METAL = lead
-							MODIFIER = artifact_monthly_minor_prestige_1_modifier
+		hidden_effect = {
+			if = {
+				limit = { rarity = common }
+				random_list = { # Metals
+					20 = {
+						scope:player_scope = {
+							create_metal_gem_artifact = {
+								METAL = lead
+								MODIFIER = artifact_monthly_minor_prestige_1_modifier
+							}
+							set_metal_gem_variable = { METAL = lead }
 						}
-						set_metal_gem_variable = { METAL = lead }
+					}
+					20 = {
+						scope:player_scope = {
+							create_metal_gem_artifact = {
+								METAL = tin
+								MODIFIER = artifact_monthly_minor_prestige_1_modifier
+							}
+							set_metal_gem_variable = { METAL = tin }
+						}
+					}
+					20 = {
+						scope:player_scope = {
+							create_metal_gem_artifact = {
+								METAL = copper
+								MODIFIER = artifact_monthly_minor_prestige_1_modifier
+							}
+							set_metal_gem_variable = { METAL = copper }
+						}
+					}
+					15 = {
+						scope:player_scope = {
+							create_metal_gem_artifact = {
+								METAL = iron
+								MODIFIER = artifact_monthly_minor_prestige_1_modifier
+							}
+							set_metal_gem_variable = { METAL = iron }
+						}
 					}
 				}
-				20 = {
-					scope:player_scope = {
-						create_metal_gem_artifact = {
-							METAL = tin
-							MODIFIER = artifact_monthly_minor_prestige_1_modifier
+				random_list = { # Gems
+					20 = {
+						scope:player_scope = {
+							create_metal_gem_artifact = {
+								METAL = quartz
+								MODIFIER = artifact_monthly_minor_prestige_1_modifier
+							}
+							set_metal_gem_variable = { METAL = quartz }
 						}
-						set_metal_gem_variable = { METAL = tin }
 					}
-				}
-				20 = {
-					scope:player_scope = {
-						create_metal_gem_artifact = {
-							METAL = copper
-							MODIFIER = artifact_monthly_minor_prestige_1_modifier
+					20 = {
+						scope:player_scope = {
+							create_metal_gem_artifact = {
+								METAL = peridot
+								MODIFIER = artifact_monthly_minor_prestige_1_modifier
+							}
+							set_metal_gem_variable = { METAL = peridot }
 						}
-						set_metal_gem_variable = { METAL = copper }
 					}
-				}
-				15 = {
-					scope:player_scope = {
-						create_metal_gem_artifact = {
-							METAL = iron
-							MODIFIER = artifact_monthly_minor_prestige_1_modifier
+					20 = {
+						scope:player_scope = {
+							create_metal_gem_artifact = {
+								METAL = onyx
+								MODIFIER = artifact_monthly_minor_prestige_1_modifier
+							}
+							set_metal_gem_variable = { METAL = onyx }
 						}
-						set_metal_gem_variable = { METAL = iron }
 					}
-				}
-			}
-			random_list = { # Gems
-				20 = {
-					scope:player_scope = {
-						create_metal_gem_artifact = {
-							METAL = quartz
-							MODIFIER = artifact_monthly_minor_prestige_1_modifier
+					15 = {
+						scope:player_scope = {
+							create_metal_gem_artifact = {
+								METAL = ruby
+								MODIFIER = artifact_monthly_minor_prestige_1_modifier
+							}
+							set_metal_gem_variable = { METAL = ruby }
 						}
-						set_metal_gem_variable = { METAL = quartz }
-					}
-				}
-				20 = {
-					scope:player_scope = {
-						create_metal_gem_artifact = {
-							METAL = peridot
-							MODIFIER = artifact_monthly_minor_prestige_1_modifier
-						}
-						set_metal_gem_variable = { METAL = peridot }
-					}
-				}
-				20 = {
-					scope:player_scope = {
-						create_metal_gem_artifact = {
-							METAL = onyx
-							MODIFIER = artifact_monthly_minor_prestige_1_modifier
-						}
-						set_metal_gem_variable = { METAL = onyx }
-					}
-				}
-				15 = {
-					scope:player_scope = {
-						create_metal_gem_artifact = {
-							METAL = ruby
-							MODIFIER = artifact_monthly_minor_prestige_1_modifier
-						}
-						set_metal_gem_variable = { METAL = ruby }
-					}
-				}
-			}
-		}
-		else_if = {
-			limit = { rarity = masterwork }
-			random_list = { # Metals
-				15 = {
-					scope:player_scope = {
-						create_metal_gem_artifact = {
-							METAL = lead
-							MODIFIER = artifact_monthly_minor_prestige_1_modifier
-						}
-						set_metal_gem_variable = { METAL = lead }
-					}
-				}
-				15 = {
-					scope:player_scope = {
-						create_metal_gem_artifact = {
-							METAL = tin
-							MODIFIER = artifact_monthly_minor_prestige_1_modifier
-						}
-						set_metal_gem_variable = { METAL = tin }
-					}
-				}
-				15 = {
-					scope:player_scope = {
-						create_metal_gem_artifact = {
-							METAL = copper
-							MODIFIER = artifact_monthly_minor_prestige_1_modifier
-						}
-						set_metal_gem_variable = { METAL = copper }
-					}
-				}
-				30 = {
-					scope:player_scope = {
-						create_metal_gem_artifact = {
-							METAL = iron
-							MODIFIER = artifact_monthly_minor_prestige_1_modifier
-						}
-						set_metal_gem_variable = { METAL = iron }
-					}
-				}
-				5 = {
-					scope:player_scope = {
-						create_metal_gem_artifact = {
-							METAL = silver
-							MODIFIER = artifact_monthly_minor_prestige_1_modifier
-						}
-						set_metal_gem_variable = { METAL = silver }
-					}
-				}
-				5 = {
-					scope:player_scope = {
-						create_metal_gem_artifact = {
-							METAL = gold
-							MODIFIER = artifact_monthly_minor_prestige_1_modifier
-						}
-						set_metal_gem_variable = { METAL = gold }
 					}
 				}
 			}
-			random_list = { # Gems
-				10 = {
-					scope:player_scope = {
-						create_metal_gem_artifact = {
-							METAL = quartz
-							MODIFIER = artifact_monthly_minor_prestige_1_modifier
+			else_if = {
+				limit = { rarity = masterwork }
+				random_list = { # Metals
+					15 = {
+						scope:player_scope = {
+							create_metal_gem_artifact = {
+								METAL = lead
+								MODIFIER = artifact_monthly_minor_prestige_1_modifier
+							}
+							set_metal_gem_variable = { METAL = lead }
 						}
-						set_metal_gem_variable = { METAL = quartz }
+					}
+					15 = {
+						scope:player_scope = {
+							create_metal_gem_artifact = {
+								METAL = tin
+								MODIFIER = artifact_monthly_minor_prestige_1_modifier
+							}
+							set_metal_gem_variable = { METAL = tin }
+						}
+					}
+					15 = {
+						scope:player_scope = {
+							create_metal_gem_artifact = {
+								METAL = copper
+								MODIFIER = artifact_monthly_minor_prestige_1_modifier
+							}
+							set_metal_gem_variable = { METAL = copper }
+						}
+					}
+					30 = {
+						scope:player_scope = {
+							create_metal_gem_artifact = {
+								METAL = iron
+								MODIFIER = artifact_monthly_minor_prestige_1_modifier
+							}
+							set_metal_gem_variable = { METAL = iron }
+						}
+					}
+					5 = {
+						scope:player_scope = {
+							create_metal_gem_artifact = {
+								METAL = silver
+								MODIFIER = artifact_monthly_minor_prestige_1_modifier
+							}
+							set_metal_gem_variable = { METAL = silver }
+						}
+					}
+					5 = {
+						scope:player_scope = {
+							create_metal_gem_artifact = {
+								METAL = gold
+								MODIFIER = artifact_monthly_minor_prestige_1_modifier
+							}
+							set_metal_gem_variable = { METAL = gold }
+						}
 					}
 				}
-				10 = {
-					scope:player_scope = {
-						create_metal_gem_artifact = {
-							METAL = peridot
-							MODIFIER = artifact_monthly_minor_prestige_1_modifier
+				random_list = { # Gems
+					10 = {
+						scope:player_scope = {
+							create_metal_gem_artifact = {
+								METAL = quartz
+								MODIFIER = artifact_monthly_minor_prestige_1_modifier
+							}
+							set_metal_gem_variable = { METAL = quartz }
 						}
-						set_metal_gem_variable = { METAL = peridot }
 					}
-				}
-				10 = {
-					scope:player_scope = {
-						create_metal_gem_artifact = {
-							METAL = onyx
-							MODIFIER = artifact_monthly_minor_prestige_1_modifier
+					10 = {
+						scope:player_scope = {
+							create_metal_gem_artifact = {
+								METAL = peridot
+								MODIFIER = artifact_monthly_minor_prestige_1_modifier
+							}
+							set_metal_gem_variable = { METAL = peridot }
 						}
-						set_metal_gem_variable = { METAL = onyx }
 					}
-				}
-				20 = {
-					scope:player_scope = {
-						create_metal_gem_artifact = {
-							METAL = ruby
-							MODIFIER = artifact_monthly_minor_prestige_1_modifier
+					10 = {
+						scope:player_scope = {
+							create_metal_gem_artifact = {
+								METAL = onyx
+								MODIFIER = artifact_monthly_minor_prestige_1_modifier
+							}
+							set_metal_gem_variable = { METAL = onyx }
 						}
-						set_metal_gem_variable = { METAL = ruby }
 					}
-				}
-				20 = {
-					scope:player_scope = {
-						create_metal_gem_artifact = {
-							METAL = emerald
-							MODIFIER = artifact_monthly_minor_prestige_1_modifier
+					20 = {
+						scope:player_scope = {
+							create_metal_gem_artifact = {
+								METAL = ruby
+								MODIFIER = artifact_monthly_minor_prestige_1_modifier
+							}
+							set_metal_gem_variable = { METAL = ruby }
 						}
-						set_metal_gem_variable = { METAL = ruby }
 					}
-				}
-				20 = {
-					scope:player_scope = {
-						create_metal_gem_artifact = {
-							METAL = amethyst
-							MODIFIER = artifact_monthly_minor_prestige_1_modifier
+					20 = {
+						scope:player_scope = {
+							create_metal_gem_artifact = {
+								METAL = emerald
+								MODIFIER = artifact_monthly_minor_prestige_1_modifier
+							}
+							set_metal_gem_variable = { METAL = ruby }
 						}
-						set_metal_gem_variable = { METAL = ruby }
 					}
-				}
-			}
-		}
-		else_if = {
-			limit = { rarity = famed }
-			random_list = { # Metals
-				10 = {
-					scope:player_scope = {
-						create_metal_gem_artifact = {
-							METAL = lead
-							MODIFIER = artifact_monthly_minor_prestige_1_modifier
+					20 = {
+						scope:player_scope = {
+							create_metal_gem_artifact = {
+								METAL = amethyst
+								MODIFIER = artifact_monthly_minor_prestige_1_modifier
+							}
+							set_metal_gem_variable = { METAL = ruby }
 						}
-						set_metal_gem_variable = { METAL = lead }
-					}
-				}
-				10 = {
-					scope:player_scope = {
-						create_metal_gem_artifact = {
-							METAL = tin
-							MODIFIER = artifact_monthly_minor_prestige_1_modifier
-						}
-						set_metal_gem_variable = { METAL = tin }
-					}
-				}
-				10 = {
-					scope:player_scope = {
-						create_metal_gem_artifact = {
-							METAL = copper
-							MODIFIER = artifact_monthly_minor_prestige_1_modifier
-						}
-						set_metal_gem_variable = { METAL = copper }
-					}
-				}
-				20 = {
-					scope:player_scope = {
-						create_metal_gem_artifact = {
-							METAL = iron
-							MODIFIER = artifact_monthly_minor_prestige_1_modifier
-						}
-						set_metal_gem_variable = { METAL = iron }
-					}
-				}
-				15 = {
-					scope:player_scope = {
-						create_metal_gem_artifact = {
-							METAL = silver
-							MODIFIER = artifact_monthly_minor_prestige_1_modifier
-						}
-						set_metal_gem_variable = { METAL = silver }
-					}
-				}
-				15 = {
-					scope:player_scope = {
-						create_metal_gem_artifact = {
-							METAL = gold
-							MODIFIER = artifact_monthly_minor_prestige_1_modifier
-						}
-						set_metal_gem_variable = { METAL = gold }
-					}
-				}
-			}
-			random_list = { # Gems
-				5 = {
-					scope:player_scope = {
-						create_metal_gem_artifact = {
-							METAL = quartz
-							MODIFIER = artifact_monthly_minor_prestige_1_modifier
-						}
-						set_metal_gem_variable = { METAL = quartz }
-					}
-				}
-				5 = {
-					scope:player_scope = {
-						create_metal_gem_artifact = {
-							METAL = peridot
-							MODIFIER = artifact_monthly_minor_prestige_1_modifier
-						}
-						set_metal_gem_variable = { METAL = peridot }
-					}
-				}
-				5 = {
-					scope:player_scope = {
-						create_metal_gem_artifact = {
-							METAL = onyx
-							MODIFIER = artifact_monthly_minor_prestige_1_modifier
-						}
-						set_metal_gem_variable = { METAL = onyx }
-					}
-				}
-				15 = {
-					scope:player_scope = {
-						create_metal_gem_artifact = {
-							METAL = ruby
-							MODIFIER = artifact_monthly_minor_prestige_1_modifier
-						}
-						set_metal_gem_variable = { METAL = ruby }
-					}
-				}
-				15 = {
-					scope:player_scope = {
-						create_metal_gem_artifact = {
-							METAL = emerald
-							MODIFIER = artifact_monthly_minor_prestige_1_modifier
-						}
-						set_metal_gem_variable = { METAL = ruby }
-					}
-				}
-				15 = {
-					scope:player_scope = {
-						create_metal_gem_artifact = {
-							METAL = amethyst
-							MODIFIER = artifact_monthly_minor_prestige_1_modifier
-						}
-						set_metal_gem_variable = { METAL = ruby }
-					}
-				}
-				25 = {
-					scope:player_scope = {
-						create_metal_gem_artifact = {
-							METAL = diamond
-							MODIFIER = artifact_monthly_minor_prestige_1_modifier
-						}
-						set_metal_gem_variable = { METAL = diamond }
 					}
 				}
 			}
-		}
-		else_if = {
-			limit = { rarity = illustrious }
-			random_list = { # Metals
-				10 = {
-					scope:player_scope = {
-						create_metal_gem_artifact = {
-							METAL = silver
-							MODIFIER = artifact_monthly_minor_prestige_1_modifier
+			else_if = {
+				limit = { rarity = famed }
+				random_list = { # Metals
+					10 = {
+						scope:player_scope = {
+							create_metal_gem_artifact = {
+								METAL = lead
+								MODIFIER = artifact_monthly_minor_prestige_1_modifier
+							}
+							set_metal_gem_variable = { METAL = lead }
 						}
-						set_metal_gem_variable = { METAL = silver }
+					}
+					10 = {
+						scope:player_scope = {
+							create_metal_gem_artifact = {
+								METAL = tin
+								MODIFIER = artifact_monthly_minor_prestige_1_modifier
+							}
+							set_metal_gem_variable = { METAL = tin }
+						}
+					}
+					10 = {
+						scope:player_scope = {
+							create_metal_gem_artifact = {
+								METAL = copper
+								MODIFIER = artifact_monthly_minor_prestige_1_modifier
+							}
+							set_metal_gem_variable = { METAL = copper }
+						}
+					}
+					20 = {
+						scope:player_scope = {
+							create_metal_gem_artifact = {
+								METAL = iron
+								MODIFIER = artifact_monthly_minor_prestige_1_modifier
+							}
+							set_metal_gem_variable = { METAL = iron }
+						}
+					}
+					15 = {
+						scope:player_scope = {
+							create_metal_gem_artifact = {
+								METAL = silver
+								MODIFIER = artifact_monthly_minor_prestige_1_modifier
+							}
+							set_metal_gem_variable = { METAL = silver }
+						}
+					}
+					15 = {
+						scope:player_scope = {
+							create_metal_gem_artifact = {
+								METAL = gold
+								MODIFIER = artifact_monthly_minor_prestige_1_modifier
+							}
+							set_metal_gem_variable = { METAL = gold }
+						}
 					}
 				}
-				10 = {
-					scope:player_scope = {
-						create_metal_gem_artifact = {
-							METAL = gold
-							MODIFIER = artifact_monthly_minor_prestige_1_modifier
+				random_list = { # Gems
+					5 = {
+						scope:player_scope = {
+							create_metal_gem_artifact = {
+								METAL = quartz
+								MODIFIER = artifact_monthly_minor_prestige_1_modifier
+							}
+							set_metal_gem_variable = { METAL = quartz }
 						}
-						set_metal_gem_variable = { METAL = gold }
 					}
-				}
-				5 = {
-					scope:player_scope = {
-						create_metal_gem_artifact = {
-							METAL = mithril
-							MODIFIER = artifact_monthly_minor_prestige_1_modifier
+					5 = {
+						scope:player_scope = {
+							create_metal_gem_artifact = {
+								METAL = peridot
+								MODIFIER = artifact_monthly_minor_prestige_1_modifier
+							}
+							set_metal_gem_variable = { METAL = peridot }
 						}
-						set_metal_gem_variable = { METAL = mithril }
+					}
+					5 = {
+						scope:player_scope = {
+							create_metal_gem_artifact = {
+								METAL = onyx
+								MODIFIER = artifact_monthly_minor_prestige_1_modifier
+							}
+							set_metal_gem_variable = { METAL = onyx }
+						}
+					}
+					15 = {
+						scope:player_scope = {
+							create_metal_gem_artifact = {
+								METAL = ruby
+								MODIFIER = artifact_monthly_minor_prestige_1_modifier
+							}
+							set_metal_gem_variable = { METAL = ruby }
+						}
+					}
+					15 = {
+						scope:player_scope = {
+							create_metal_gem_artifact = {
+								METAL = emerald
+								MODIFIER = artifact_monthly_minor_prestige_1_modifier
+							}
+							set_metal_gem_variable = { METAL = ruby }
+						}
+					}
+					15 = {
+						scope:player_scope = {
+							create_metal_gem_artifact = {
+								METAL = amethyst
+								MODIFIER = artifact_monthly_minor_prestige_1_modifier
+							}
+							set_metal_gem_variable = { METAL = ruby }
+						}
+					}
+					25 = {
+						scope:player_scope = {
+							create_metal_gem_artifact = {
+								METAL = diamond
+								MODIFIER = artifact_monthly_minor_prestige_1_modifier
+							}
+							set_metal_gem_variable = { METAL = diamond }
+						}
 					}
 				}
 			}
-			random_list = { # Gems
-				10 = {
-					scope:player_scope = {
-						create_metal_gem_artifact = {
-							METAL = ruby
-							MODIFIER = artifact_monthly_minor_prestige_1_modifier
+			else_if = {
+				limit = { rarity = illustrious }
+				random_list = { # Metals
+					10 = {
+						scope:player_scope = {
+							create_metal_gem_artifact = {
+								METAL = silver
+								MODIFIER = artifact_monthly_minor_prestige_1_modifier
+							}
+							set_metal_gem_variable = { METAL = silver }
 						}
-						set_metal_gem_variable = { METAL = ruby }
+					}
+					10 = {
+						scope:player_scope = {
+							create_metal_gem_artifact = {
+								METAL = gold
+								MODIFIER = artifact_monthly_minor_prestige_1_modifier
+							}
+							set_metal_gem_variable = { METAL = gold }
+						}
+					}
+					5 = {
+						scope:player_scope = {
+							create_metal_gem_artifact = {
+								METAL = mithril
+								MODIFIER = artifact_monthly_minor_prestige_1_modifier
+							}
+							set_metal_gem_variable = { METAL = mithril }
+						}
 					}
 				}
-				10 = {
-					scope:player_scope = {
-						create_metal_gem_artifact = {
-							METAL = emerald
-							MODIFIER = artifact_monthly_minor_prestige_1_modifier
+				random_list = { # Gems
+					10 = {
+						scope:player_scope = {
+							create_metal_gem_artifact = {
+								METAL = ruby
+								MODIFIER = artifact_monthly_minor_prestige_1_modifier
+							}
+							set_metal_gem_variable = { METAL = ruby }
 						}
-						set_metal_gem_variable = { METAL = ruby }
 					}
-				}
-				10 = {
-					scope:player_scope = {
-						create_metal_gem_artifact = {
-							METAL = amethyst
-							MODIFIER = artifact_monthly_minor_prestige_1_modifier
+					10 = {
+						scope:player_scope = {
+							create_metal_gem_artifact = {
+								METAL = emerald
+								MODIFIER = artifact_monthly_minor_prestige_1_modifier
+							}
+							set_metal_gem_variable = { METAL = ruby }
 						}
-						set_metal_gem_variable = { METAL = ruby }
 					}
-				}
-				40 = {
-					scope:player_scope = {
-						create_metal_gem_artifact = {
-							METAL = diamond
-							MODIFIER = artifact_monthly_minor_prestige_1_modifier
+					10 = {
+						scope:player_scope = {
+							create_metal_gem_artifact = {
+								METAL = amethyst
+								MODIFIER = artifact_monthly_minor_prestige_1_modifier
+							}
+							set_metal_gem_variable = { METAL = ruby }
 						}
-						set_metal_gem_variable = { METAL = diamond }
+					}
+					40 = {
+						scope:player_scope = {
+							create_metal_gem_artifact = {
+								METAL = diamond
+								MODIFIER = artifact_monthly_minor_prestige_1_modifier
+							}
+							set_metal_gem_variable = { METAL = diamond }
+						}
 					}
 				}
 			}
-		}
 
-		destroy_artifact = root
+			destroy_artifact = root
+		}
 	}
 }
 
