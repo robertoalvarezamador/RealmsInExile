@@ -2005,7 +2005,7 @@ saruman_event_chain.2030 = { # The Petty Kings of Dunland
 	}
 	lower_left_portrait = scope:dunlandfellsruler
 	lower_right_portrait = scope:dathabharuler
-	lower_center_portrait = scope:thirdruler
+	lower_center_portrait = scope:dunfearanruler
 	right_portrait = {
 		character = scope:warmonger
 		animation = anger
@@ -2018,7 +2018,7 @@ saruman_event_chain.2030 = { # The Petty Kings of Dunland
 				exists = title:d_dunlandfells.holder
 				NOT = {
 					title:d_dunlandfells.holder = root
-				}
+				}	
 			}
 			title:d_dunlandfells.holder = { save_scope_as = dunlandfellsruler }
 		}
@@ -2041,7 +2041,7 @@ saruman_event_chain.2030 = { # The Petty Kings of Dunland
 					root = { has_title = title:d_dunfearan }
 				}
 			}
-			title:d_dunfearan.holder = { save_scope_as = thirdruler }
+			title:d_dunfearan.holder = { save_scope_as = dunfearanruler }
 		}
 		if = {
 			limit = {
@@ -2096,6 +2096,7 @@ saruman_event_chain.2030 = { # The Petty Kings of Dunland
 				days = 1
 			}
 		}
+		
 		ai_chance = {
 			base = 0 # LotR: This should be tied to WotR mode.
 			modifier = { # Game Rule
@@ -2146,12 +2147,12 @@ saruman_event_chain.2030 = { # The Petty Kings of Dunland
 		}
 	}
 
-	option = { # Send Emissary to potential third ruler
+	option = { # Send Emissary to potential ruler of Dunfearan
 		name = saruman_event_chain.2030.c
-		trigger = { exists = scope:thirdruler }
+		trigger = { exists = scope:dunfearanruler }
 		custom_tooltip = saruman_event_chain.2030.c.tt
-		add_character_flag = offer_to_thirdruler
-		scope:thirdruler = {
+		add_character_flag = offer_to_dunfearan
+		scope:dunfearanruler = {
 			trigger_event = {
 				id = saruman_event_chain.2031
 				days = 1
@@ -2200,14 +2201,14 @@ saruman_event_chain.2030 = { # The Petty Kings of Dunland
 			if = {
 				limit ={
 					exists = scope:dunlandfellsruler
-					exists = scope:thirdruler
+					exists = scope:dunfearanruler
 					scope:dunlandfellsruler = {
-						NOT = { any_war_enemy = { this = scope:thirdruler } }
+						NOT = { any_war_enemy = { this = scope:dunfearanruler } }
 					}
 				}
 				scope:dunlandfellsruler = {
-					create_alliance = scope:thirdruler
-					scope:thirdruler = {
+					create_alliance = scope:dunfearanruler
+					scope:dunfearanruler = {
 						add_opinion = {
 							target = scope:dunlandfellsruler
 							modifier = event_negotiated_alliance_opinion
@@ -2218,14 +2219,14 @@ saruman_event_chain.2030 = { # The Petty Kings of Dunland
 			if = {
 				limit ={
 					exists = scope:dathabharuler
-					exists = scope:thirdruler
+					exists = scope:dunfearanruler
 					scope:dathabharuler = {
-						NOT = { any_war_enemy = { this = scope:thirdruler } }
+						NOT = { any_war_enemy = { this = scope:dunfearanruler } }
 					}
 				}
 				scope:dathabharuler = {
-					create_alliance = scope:thirdruler
-					scope:thirdruler = {
+					create_alliance = scope:dunfearanruler
+					scope:dunfearanruler = {
 						add_opinion = {
 							target = scope:dathabharuler
 							modifier = event_negotiated_alliance_opinion
@@ -2487,7 +2488,7 @@ saruman_event_chain.2032 = { # A High King Bends the Knee
 
 		remove_character_flag = offer_to_dunlandfells
 		remove_character_flag = offer_to_dathabha
-		remove_character_flag = offer_to_thirdruler
+		remove_character_flag = offer_to_dunfearan
 	}
 }
 
@@ -2510,8 +2511,8 @@ saruman_event_chain.2033 = { # An Offer Refused
 							has_character_flag = offer_to_dathabha
 						}
 						OR = {
-							NOT = { exists = scope:thirdruler }
-							has_character_flag = offer_to_thirdruler
+							NOT = { exists = scope:dunfearanruler }
+							has_character_flag = offer_to_dunfearan
 						}
 					}
 				}
@@ -2604,16 +2605,16 @@ saruman_event_chain.2033 = { # An Offer Refused
 		}
 	}
 
-	option = { # Send Emissary to potential third ruler
+	option = { # Send Emissary to potential ruler of Dunfearan
 		name = saruman_event_chain.2030.c
 		trigger = {
-			exists = scope:thirdruler
-			NOT = { has_character_flag = offer_to_thirdruler }
+			exists = scope:dunfearanruler
+			NOT = { has_character_flag = offer_to_dunfearan }
 		}
 		custom_tooltip = saruman_event_chain.2030.c.tt
-		add_character_flag = offer_to_thirdruler
+		add_character_flag = offer_to_dunfearan
 		add_character_flag = saruman_dunlendings_bent
-		scope:thirdruler = {
+		scope:dunfearanruler = {
 			trigger_event = {
 				id = saruman_event_chain.2031
 				days = 1
@@ -2662,14 +2663,14 @@ saruman_event_chain.2033 = { # An Offer Refused
 			if = {
 				limit ={
 					exists = scope:dunlandfellsruler
-					exists = scope:thirdruler
+					exists = scope:dunfearanruler
 					scope:dunlandfellsruler = {
-						NOT = { any_war_enemy = { this = scope:thirdruler } }
+						NOT = { any_war_enemy = { this = scope:dunfearanruler } }
 					}
 				}
 				scope:dunlandfellsruler = {
-					create_alliance = scope:thirdruler
-					scope:thirdruler = {
+					create_alliance = scope:dunfearanruler
+					scope:dunfearanruler = {
 						add_opinion = {
 							target = scope:dunlandfellsruler
 							modifier = event_negotiated_alliance_opinion
@@ -2680,14 +2681,14 @@ saruman_event_chain.2033 = { # An Offer Refused
 			if = {
 				limit ={
 					exists = scope:dathabharuler
-					exists = scope:thirdruler
+					exists = scope:dunfearanruler
 					scope:dathabharuler = {
-						NOT = { any_war_enemy = { this = scope:thirdruler } }
+						NOT = { any_war_enemy = { this = scope:dunfearanruler } }
 					}
 				}
 				scope:dathabharuler = {
-					create_alliance = scope:thirdruler
-					scope:thirdruler = {
+					create_alliance = scope:dunfearanruler
+					scope:dunfearanruler = {
 						add_opinion = {
 							target = scope:dathabharuler
 							modifier = event_negotiated_alliance_opinion
@@ -2706,7 +2707,7 @@ saruman_event_chain.2033 = { # An Offer Refused
 		add_character_flag = saruman_dunlendings_crushed
 		remove_character_flag = offer_to_dunlandfells
 		remove_character_flag = offer_to_dathabha
-		remove_character_flag = offer_to_thirdruler
+		remove_character_flag = offer_to_dunfearan
 		ai_chance = {
 			base = 0 # LotR: This should be tied to WotR mode.
 			modifier = { # Game Rule

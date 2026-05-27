@@ -722,12 +722,27 @@ ach_coronation.0010 = {
 
 	left_portrait = {
 		character = scope:greeter_2
+		triggered_animation = { #LotR
+			trigger = { 
+				scope:greeter_2 = { is_dwarf = yes }
+			}
+			
+			animation = throne_room_conversation_1
+			camera = camera_event_left_to_the_left
+		}
 		animation = horse_conversing_right
 		camera = camera_event_horse_left_facing_left_far
 	}
 
 	center_portrait = {
 		character = scope:greeter
+		triggered_animation = { #LotR
+			trigger = { 
+				scope:greeter = { is_dwarf = yes }
+			}
+			animation = throne_room_conversation_1
+			camera = camera_event_left_to_the_left
+		}
 		animation = horse_conversing_left
 		camera = camera_event_horse_left_facing_left_very_far
 	}
@@ -735,8 +750,18 @@ ach_coronation.0010 = {
 	right_portrait = {
 		character = scope:hof
 		# Are they the type to wave at peasants?
+		triggered_animation = { #LotR
+			trigger = { 
+				scope:hof = { is_dwarf = yes }
+			}
+			animation = personality_zealous
+			camera = camera_event_left_to_the_left
+		}
 		triggered_animation = {
-			trigger = { ai_compassion >= medium_positive_compassion }
+			trigger = { 
+				ai_compassion >= medium_positive_compassion
+				scope:hof = { is_dwarf = yes } #LotR
+			}
 			animation = jockey_wave
 		}
 		triggered_animation = {
