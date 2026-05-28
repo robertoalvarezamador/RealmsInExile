@@ -709,6 +709,7 @@ lotr_on_title_gain = {
 		if = {
 			limit = {
 				NOT = { scope:previous_holder ?= character:k_wastelands_holder }
+				root = character:k_wastelands_holder
 				scope:title.tier >= tier_duchy
 			}
 			if = {
