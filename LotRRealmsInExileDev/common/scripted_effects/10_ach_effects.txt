@@ -47,7 +47,6 @@ coronation_reset_realm_law_variable_effect = {
 			}
 			has_variable = crowned_emperor_var
 		}
-		remove_variable = crowned_king_var
 		remove_variable = crowned_emperor_var
 		remove_variable = crowned_elf_var #LotR
 	}
@@ -3054,7 +3053,7 @@ coronation_create_artifact_game_start_effect = {
 			coronation_proper_artifact_crown_trigger = yes
 		}
 		save_scope_value_as = {
-			name = artifact_slot_type
+			name = artifact_type
 			value = flag:crown
 		}
 	}
@@ -3063,7 +3062,7 @@ coronation_create_artifact_game_start_effect = {
 			coronation_proper_artifact_regalia_trigger = yes
 		}
 		save_scope_value_as = {
-			name = artifact_slot_type
+			name = artifact_type
 			value = flag:regalia
 		}
 	}
@@ -3072,7 +3071,7 @@ coronation_create_artifact_game_start_effect = {
 			coronation_proper_artifact_throne_trigger = yes
 		}
 		save_scope_value_as = {
-			name = artifact_slot_type
+			name = artifact_type
 			value = flag:throne
 		}
 	}
@@ -3080,13 +3079,13 @@ coronation_create_artifact_game_start_effect = {
 		random_list = {
 			1 = {
 				save_scope_value_as = {
-					name = artifact_slot_type
+					name = artifact_type
 					value = flag:crown
 				}
 			}
 			1 = {
 				save_scope_value_as = {
-					name = artifact_slot_type
+					name = artifact_type
 					value = flag:regalia
 				}
 			}
@@ -3204,7 +3203,7 @@ coronation_create_artifact_game_start_effect = {
 coronation_create_artifact_date_effect = {
 	if = {
 		limit = {
-			scope:artifact_slot_type = flag:crown
+			scope:artifact_type = flag:crown
 		}
 		create_artifact = {
 			name = ach_spawned_crown_name
@@ -3239,7 +3238,7 @@ coronation_create_artifact_date_effect = {
 	}
 	else_if = {
 		limit = {
-			scope:artifact_slot_type = flag:regalia
+			scope:artifact_type = flag:regalia
 		}
 		create_artifact = {
 			name = ach_spawned_regalia_name
@@ -3274,7 +3273,7 @@ coronation_create_artifact_date_effect = {
 	}
 	else_if = { #LotR
 		limit = {
-			scope:artifact_slot_type = flag:throne
+			scope:artifact_type = flag:throne
 		}
 		create_artifact = {
 			name = lotr_spawned_throne_name
@@ -6351,7 +6350,7 @@ coronation_create_artifact_yearly_effect = {
 			coronation_proper_artifact_regalia_trigger = yes
 		}
 		save_scope_value_as = {
-			name = artifact_slot_type
+			name = artifact_type
 			value = flag:regalia
 		}
 	}
@@ -6360,7 +6359,7 @@ coronation_create_artifact_yearly_effect = {
 			coronation_proper_artifact_throne_trigger = yes
 		}
 		save_scope_value_as = {
-			name = artifact_slot_type
+			name = artifact_type
 			value = flag:throne
 		}
 	}
@@ -6368,13 +6367,13 @@ coronation_create_artifact_yearly_effect = {
 		random_list = {
 			1 = {
 				save_scope_value_as = {
-					name = artifact_slot_type
+					name = artifact_type
 					value = flag:crown
 				}
 			}
 			1 = {
 				save_scope_value_as = {
-					name = artifact_slot_type
+					name = artifact_type
 					value = flag:regalia
 				}
 			}
@@ -6382,7 +6381,7 @@ coronation_create_artifact_yearly_effect = {
 	}
 	if = {
 		limit = {
-			scope:artifact_slot_type = flag:crown
+			scope:artifact_type = flag:crown
 		}
 		create_artifact = {
 			name = ach_yearly_crown_name
@@ -6405,7 +6404,7 @@ coronation_create_artifact_yearly_effect = {
 	}
 	else_if = {
 		limit = {
-			scope:artifact_slot_type = flag:regalia
+			scope:artifact_type = flag:regalia
 		}
 		create_artifact = {
 			name = ach_yearly_regalia_name
@@ -6428,7 +6427,7 @@ coronation_create_artifact_yearly_effect = {
 	}
 	else_if = {
 		limit = {
-			scope:artifact_slot_type = flag:throne
+			scope:artifact_type = flag:throne
 		}
 		create_artifact = {
 			name = lotr_yearly_throne_name

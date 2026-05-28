@@ -30,6 +30,11 @@ create_title_counties_percentage = {
 					tier = tier_duchy
 					tier = tier_kingdom
 				}
+				#LOTR Added
+				trigger_if = {
+					limit = { is_wastelands = yes }
+					is_wastelands = no
+				}
 			}
 			add = {
 				value = 0.5
@@ -121,6 +126,11 @@ create_title_counties_percentage = {
 					tier = tier_empire
 					tier = tier_hegemony
 				}
+				#LOTR Added
+				trigger_if = {
+					limit = { is_wastelands = yes }
+					is_wastelands = no
+				}
 			}
 			add = {
 				value = 0.8
@@ -183,12 +193,33 @@ create_title_counties_percentage = {
 # root = creating character
 # scope:title = the title
 usurp_title_counties_percentage = {
+	#LOTR Modified
+	#scope:title = {
+	#	if = {
+	#		limit = {
+	#			OR = {
+	#				tier = tier_duchy
+	#				tier = tier_kingdom
+	#			}
+	#		}
+	#		add = 0.5
+	#	}
+	#	else_if = {
+	#		limit = {
+	#			OR = {
+	#				tier = tier_empire
+	#				tier = tier_hegemony
+	#			}
+	#		}
+	#		add = 0.8
+	#	}
+	#}
 	scope:title = {
 		if = { #LotR
 			limit = { root = { has_title = title:k_wastelands } }
-			add = 1
+			add = 1.1
 		}
-		if = {
+		else_if = {
 			limit = {
 				OR = {
 					tier = tier_duchy

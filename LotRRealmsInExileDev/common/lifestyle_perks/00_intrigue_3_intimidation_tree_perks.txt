@@ -296,8 +296,8 @@ fear_tax_perk = {
 		cowed_vassal_levy_contribution_mult = 0.3
 	}
 
-	culture_character_modifier = { #LOTR
-		parameter = is_elven_heritage
+	government_character_modifier = {
+		flag = government_is_elven
 		vassal_tax_contribution_mult = 0.15
 		vassal_levy_contribution_mult = 0.15
 		intimidated_vassal_tax_contribution_mult = -0.15 #Counteract vanilla buffs
@@ -321,6 +321,7 @@ fear_tax_perk = {
 		if = {
 			limit = {
 				government_has_flag = government_is_landless_adventurer
+				is_elf = no
 			}	
 			custom_tooltip = {
 				text = adventurer_fear_tax_perk_effect

@@ -17449,48 +17449,37 @@ linesteward31brother1 = {
 	}
 }
 
-linesteward32 = { # **3rd** child of Beren according to POME. Trig to revise
-	name = Beregond
+linesteward32sister0 = {
+	name = Morwen
+	female = yes
 
 	dynasty_house = house_gondorstewards
 	religion = faith_edain
 	culture = gondorian
-	dna = steward_beregond_dna
 
 	father = linesteward31
 	mother = lineoflauremacil55sister
 
-	trait = education_martial_4
-
 	trait = diligent
-	trait = brave
-	trait = gregarious
-	trait = strong
-    trait = aggressive_attacker
+	trait = stubborn
+	trait = generous
 
-    diplomacy = 7
-    martial = 12
-    stewardship = 6
-    intrigue = 3
-    learning = 3
-    prowess = 11
+    trait = education_diplomacy_2
+
+    diplomacy = 6
+    martial = 5
+    stewardship = 4
+    intrigue = 1
+    learning = 2
+    prowess = 6
 
 	trait = blood_of_numenor_2
-	6733.1.1 = {
+
+	6726.8.15 = {
 		birth = yes
 	}
 
-	6768.6.8 = {
-		add_spouse = lineofmanwedur65sister
-        effect = {
-            add_trait_xp = {
-                trait = aggressive_attacker
-                value =70
-            }
-        }
-	}
-
-	6844.1.1 = {
+	6838.4.2 = {
 		death = { death_reason = death_natural_causes }
 	}
 }
@@ -17515,17 +17504,63 @@ linesteward32sister = {
 
     diplomacy = 5
     martial = 3
-    stewardship = 12
+    stewardship = 10
     intrigue = 9
-    learning = 13
+    learning = 10
     prowess = 1
 
 	trait = blood_of_numenor_2
-	6739.3.9 = {
+	6730.3.9 = {
 		birth = yes
 	}
 
-	6849.9.12 = {
+	6840.9.12 = {
+		death = { death_reason = death_natural_causes }
+	}
+}
+
+linesteward32 = { # **3rd** child of Beren according to POME
+	name = Beregond
+
+	dynasty_house = house_gondorstewards
+	religion = faith_edain
+	culture = gondorian
+	dna = steward_beregond_dna
+
+	father = linesteward31
+	mother = lineoflauremacil55sister
+
+	trait = education_martial_4
+
+	trait = diligent
+	trait = brave
+	trait = gregarious
+	trait = strong
+    trait = aggressive_attacker
+
+    diplomacy = 7
+    martial = 10
+    stewardship = 6
+    intrigue = 3
+    learning = 3
+    prowess = 11
+
+	trait = blood_of_numenor_2
+	6733.1.1 = {
+		birth = yes
+	}
+
+	6768.6.8 = {
+		add_spouse = lineofmanwedur65sister
+        effect = {
+            add_trait_xp = {
+                trait = aggressive_attacker
+                value = 70
+            }
+        }
+	}
+
+	6844.1.1 = {
 		death = { death_reason = death_natural_causes }
 	}
 }
@@ -17549,11 +17584,11 @@ linesteward32brother = {
 	trait = education_martial_prowess_4
 
     diplomacy = 3
-    martial = 11
+    martial = 10
     stewardship = 8
     intrigue = 2
     learning = 1
-    prowess = 15
+    prowess = 10
 
 	trait = blood_of_numenor_2
 	6744.4.4 = {

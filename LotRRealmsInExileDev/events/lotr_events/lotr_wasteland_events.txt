@@ -1660,6 +1660,163 @@ wastelands.0100 = {
 	}
 }
 
+### Settling Wastelands as Laamp, leaving a courtier in charge
+wastelands.0200 = {
+	content_source = realms_dlc
+	type = character_event
+	title = wastelands.0200.t
+	desc = wastelands.0200.desc
+	theme = laamp
+
+	left_portrait = {
+		character = scope:first_candidate
+		animation = personality_compassionate
+	}
+
+	right_portrait = {
+		character = scope:second_candidate
+		animation = personality_rational
+	}
+
+	lower_right_portrait = {
+		character = scope:third_candidate
+	}
+	lower_center_portrait = {
+		character = scope:fourth_candidate
+	}
+	lower_left_portrait = {
+		character = scope:fifth_candidate
+	}
+
+	immediate = {
+		root.location.county = { save_scope_as = new_settlement_county }
+		random_courtier_or_guest = { 
+			limit = { is_lotr_adult = yes }
+			save_scope_as = first_candidate 
+		}
+		random_courtier_or_guest = {
+			limit = { 
+				NOT = { this = scope:first_candidate }
+				is_lotr_adult = yes
+			}
+			save_scope_as = second_candidate
+		}
+		random_courtier_or_guest = {
+			limit = { 
+				NOT = { this = scope:first_candidate }
+				NOT = { this = scope:second_candidate }
+				is_lotr_adult = yes
+			}
+			save_scope_as = third_candidate
+		}
+		random_courtier_or_guest = {
+			limit = { 
+				NOT = { this = scope:first_candidate }
+				NOT = { this = scope:second_candidate }
+				NOT = { this = scope:third_candidate }
+				is_lotr_adult = yes
+			}
+			save_scope_as = fourth_candidate
+		}
+		random_courtier_or_guest = {
+			limit = { 
+				NOT = { this = scope:first_candidate }
+				NOT = { this = scope:second_candidate }
+				NOT = { this = scope:third_candidate }
+				NOT = { this = scope:fourth_candidate }
+				is_lotr_adult = yes
+			}
+			save_scope_as = fifth_candidate
+		}
+	}
+
+	option = { # Candidate 1
+		name = wastelands.0200.a
+		lotr_delete_settlers_train_effect = yes
+		scope:first_candidate = { 
+			save_scope_as = actor
+			lotr_laamp_colonisation_effect = yes
+		}
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = wastelands.0200.a.tt
+			left_icon = scope:actor
+		}
+	}
+
+	option = { # Candidate 2
+		name = wastelands.0200.b
+		trigger = { exists = scope:second_candidate }
+		lotr_delete_settlers_train_effect = yes
+		scope:second_candidate = { 
+			save_scope_as = actor
+			lotr_laamp_colonisation_effect = yes
+		}
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = wastelands.0200.b.tt
+			left_icon = scope:actor
+		}
+	}
+
+	option = { # Candidate 3
+		name = wastelands.0200.c
+		trigger = { exists = scope:third_candidate }
+		lotr_delete_settlers_train_effect = yes
+		scope:third_candidate = { 
+			save_scope_as = actor
+			lotr_laamp_colonisation_effect = yes
+		}
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = wastelands.0200.c.tt
+			left_icon = scope:actor
+		}
+	}
+
+	option = { # Candidate 4
+		name = wastelands.0200.d
+		trigger = { exists = scope:fourth_candidate }
+		lotr_delete_settlers_train_effect = yes
+		scope:fourth_candidate = { 
+			save_scope_as = actor
+			lotr_laamp_colonisation_effect = yes
+		}
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = wastelands.0200.d.tt
+			left_icon = scope:actor
+		}
+	}
+
+	option = { # Candidate 5
+		name = wastelands.0200.e
+		trigger = { exists = scope:fifth_candidate }
+		lotr_delete_settlers_train_effect = yes
+		scope:fifth_candidate = { 
+			save_scope_as = actor
+			lotr_laamp_colonisation_effect = yes
+		}
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = wastelands.0200.e.tt
+			left_icon = scope:actor
+		}
+	}
+	
+	option = { # New candidates please
+		name = wastelands.0200.f
+		custom_tooltip = wastelands.0200.f.tt
+		clear_saved_scope = first_candidate
+		clear_saved_scope = second_candidate
+		clear_saved_scope = third_candidate
+		clear_saved_scope = fourth_candidate
+		clear_saved_scope = fifth_candidate
+		trigger_event = wastelands.0200
+	}
+}
+	
+
 ######################
 #					 #
 #	Blocker Events 	 #

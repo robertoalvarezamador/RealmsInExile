@@ -3129,7 +3129,7 @@ offer_fealty_interaction_effect = {
                 }
 			}
 			if = {
-				limit = { scope:high_obligations = yes }
+				limit = { scope:high_obligations ?= yes }
 				hidden_effect = {
 					if = {
 						limit = { top_liege != this } # To avoid errors during tooltip generation (prior to the contract being generated)
@@ -3153,7 +3153,7 @@ offer_fealty_interaction_effect = {
 				custom_tooltip = low_obligations_levies
 			}
 			else_if = {
-				limit = { scope:religious_taxation = yes }
+				limit = { scope:religious_taxation ?= yes }
 				hidden_effect = {
 					if = {
 						limit = { top_liege != this } # To avoid errors during tooltip generation (prior to the contract being generated)

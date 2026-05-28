@@ -85,12 +85,12 @@
 	# Base Chances
 	base_success_chance = {
 		base = 0
-
+		
 		# LotR - Children of the Father Dynasty Perk
 		modifier = {
 			add = 10
-			desc = "CHILDREN_OF_THE_FATHER_SCHEME_BONUS"
-			scope:owner.dynasty = {
+			desc = CHILDREN_OF_THE_FATHER_SCHEME_BONUS
+			scope:owner.dynasty ?= {
 				has_dynasty_perk = lotr_khazad_legacy_1
 			}
 			scope:owner.culture = {

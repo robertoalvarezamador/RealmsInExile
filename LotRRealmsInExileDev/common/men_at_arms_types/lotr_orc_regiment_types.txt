@@ -787,7 +787,66 @@ grond = { # Grond special siege engine
     icon = grond
 }
 
+## Angmar MaA
+angmar_ironclaws = {
+    access_through_subject = { lotr_orc_can_recruit_from_subject = yes } #For orcs
+    can_recruit = {
+        OR = {
+            culture ?= { has_cultural_parameter = unlock_maa_angmar_ironclaws }
+			AND = {
+				OR = {
+					is_nazgul = yes
+					is_maiar_fallen = yes
+					is_evil_istari = yes
+				}
+				any_vassal_or_below = {
+					culture ?= { has_cultural_parameter = unlock_maa_angmar_ironclaws }
+				}
+			}
+        }
+		NOT = {
+			culture = { has_cultural_parameter = strength_in_numbers_heavy_maa_ban }
+		}
+    }
+    type = heavy_infantry
+    buy_cost = { gold = 85 }
+    low_maintenance_cost = { gold = 0.28 }
+    high_maintenance_cost = { gold = 0.85 }
+    provision_cost = @provisions_cost_infantry_moderate
 
+    stack = 150
+    damage = 15
+    toughness = 32
+    pursuit = 0
+    screen = 0
+
+    counters = {
+        peasant_militia = 2
+        pikemen = 1
+		archers = 1
+    }
+
+	terrain_bonus = {
+		mountains = { damage = 5 toughness = 9 }
+		arctic = { damage = 5 toughness = 9 }
+		desert_mountains = { damage = -8 toughness = -14 }
+		hills = { damage = 3 toughness = 5 }
+		taiga = { damage = 3 toughness = 5 }
+		
+		red_desert = { damage = -8 toughness = -14 }
+		desert = { damage = -8 toughness = -14 }
+		dune_sea = { damage = -16 toughness = -30 }
+	}
+
+    winter_bonus = {
+        normal_winter = { damage = 12 toughness = 12 pursuit = 10 screen = 20 }	#Extremely dangerous in the ice and cold
+        harsh_winter = { damage = 16 toughness = 16 pursuit = 10 screen = 20 }
+    }
+
+    ai_quality = { value = @cultural_maa_extra_ai_score }
+    allowed_in_hired_troops = no
+    icon = angmar_ironclaws
+}
 
 ## Isengard MaA
 urukhai_skirmishers = {
@@ -1455,7 +1514,7 @@ gundabad_blackshields = { #Gundabad Blackshields, based on the Age of the Ring u
 
     ai_quality = { value = @cultural_maa_extra_ai_score }
     allowed_in_hired_troops = no
-    icon = orc_warriors
+    icon = gundabad_blackshields
 }
 
 gundabad_war_troll = { # Gundabad War Troll, based on the Hobbit movies and games workshop units
@@ -1560,7 +1619,7 @@ gundabad_war_troll = { # Gundabad War Troll, based on the Hobbit movies and game
 # }
 
 ## Grey Mountain MaA ##
-net_raiders = {		#Stats based off of Uruk-hai Spearmen
+net_raiders = {
     type = pikemen	#Inspired by Roman Retiarius Gladiators- armed with net and spear
     access_through_subject = { lotr_orc_can_recruit_from_subject = yes } #For orcs
     can_recruit = {
@@ -1638,7 +1697,7 @@ net_raiders = {		#Stats based off of Uruk-hai Spearmen
     icon = net_raiders
 }
 
-dragon_orc_berserkers = {	#stats based off of Hillmen Heavy Infantry
+dragon_orc_berserkers = {
 	type = heavy_infantry
     buy_cost = {
         gold = 70
@@ -1705,7 +1764,7 @@ dragon_orc_berserkers = {	#stats based off of Hillmen Heavy Infantry
 }
 
 ## Mirkwood MaA ##
-wood_trolls = {		#Stats based off of Mountain Troll, but more geared towards sieging
+wood_trolls = {
     type = monster
     buy_cost = {
         gold = 300

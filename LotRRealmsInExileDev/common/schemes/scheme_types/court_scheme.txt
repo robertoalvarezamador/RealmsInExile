@@ -242,18 +242,6 @@ courting = {
 	base_success_chance = {
 		base = 0
 
-		# LotR - Children of the Father Dynasty Perk
-		modifier = {
-			add = 10
-			desc = "CHILDREN_OF_THE_FATHER_SCHEME_BONUS"
-			scope:owner.dynasty ?= {
-				has_dynasty_perk = lotr_khazad_legacy_1
-			}
-			scope:owner.culture ?= {
-				has_same_culture_heritage = scope:target.culture 
-			}
-		}
-
 		scheme_type_skill_success_chance_modifier = { SKILL = DIPLOMACY }
 		
 		# Countermeasures.
@@ -703,6 +691,18 @@ courting = {
 				has_dynasty_perk = kin_legacy_4
 			}
 			scope:target.dynasty = scope:owner.dynasty
+		}
+		
+		# LotR - Children of the Father Dynasty Perk
+		modifier = {
+			add = 10
+			desc = CHILDREN_OF_THE_FATHER_SCHEME_BONUS
+			scope:owner.dynasty ?= {
+				has_dynasty_perk = lotr_khazad_legacy_1
+			}
+			scope:owner.culture = {
+				has_same_culture_heritage = scope:target.culture 
+			}
 		}
 
 		# House Personal Scheme Success Chance on Cultural Parameter
