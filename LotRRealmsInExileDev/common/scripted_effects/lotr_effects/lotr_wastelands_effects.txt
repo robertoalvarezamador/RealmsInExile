@@ -390,14 +390,38 @@ lotr_reset_or_generate_coa = {
 		generate_coa = yes
 		update_dynamic_coa = yes
 	}
-	else_if = {
+	if = {
 		limit = { 
 			has_user_set_coa = yes 
+			NOT = { 
+				has_variable_list = has_dynamic_coa_dwarven 
+				has_variable_list = has_dynamic_coa_numenorean 
+				has_variable_list = has_dynamic_coa_elven 
+				has_variable_list = has_dynamic_coa_orc 
+				has_variable_list = has_dynamic_coa_haradrim 
+				has_variable_list = has_dynamic_coa_easterling 
+				has_variable_list = has_dynamic_coa_northron 
+				has_variable_list = has_dynamic_coa_baradhrim 
+				has_variable_list = has_dynamic_coa_daen
+			}
 		}
 		reset_coa = yes
 		update_dynamic_coa = yes
 	}
-	else = {
+	else_if = {
+		limit = { 
+			NOT = { 
+				has_variable_list = has_dynamic_coa_dwarven 
+				has_variable_list = has_dynamic_coa_numenorean 
+				has_variable_list = has_dynamic_coa_elven 
+				has_variable_list = has_dynamic_coa_orc 
+				has_variable_list = has_dynamic_coa_haradrim 
+				has_variable_list = has_dynamic_coa_easterling 
+				has_variable_list = has_dynamic_coa_northron 
+				has_variable_list = has_dynamic_coa_baradhrim 
+				has_variable_list = has_dynamic_coa_daen
+			}
+		}
 		generate_coa = yes
 		update_dynamic_coa = yes
 	}
@@ -490,8 +514,6 @@ set_has_coa_effect = { ### Add all Starting Wasteland Counties with a Unique CoA
 	}
 	title:c_dead_marshes = { 
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
-		add_to_variable_list = { name = has_dynamic_coa_elven target = this }
-		add_to_variable_list = { name = has_dynamic_coa_northron target = this }
 	}
 	title:c_dagorlad = { 
 		add_to_variable_list = { name = has_dynamic_coa_easterling target = this }
@@ -774,7 +796,6 @@ set_has_coa_effect = { ### Add all Starting Wasteland Counties with a Unique CoA
 	}
 	title:c_weduluma = { 
 		add_to_variable_list = { name = has_dynamic_coa_easterling target = this }
-		add_to_variable_list = { name = has_dynamic_coa_haradrim target = this }
 	}
 	title:c_baugatsor_i_sauron = { 
 		add_to_variable_list = { name = has_dynamic_coa_orc target = this }
