@@ -705,6 +705,33 @@ lotr_on_title_gain = {
 			debug_log = "Wilderness: Tom tried to give away Wilderness - Vanquished Version"
 		}
 
+		### Stop Tom revoking
+		if = {
+			limit = {
+				NOT = { scope:previous_holder ?= character:k_wastelands_holder }
+				root = character:k_wastelands_holder
+				scope:title.tier >= tier_duchy
+			}
+			if = {
+				limit = {
+					scope:previous_holder ?= { is_alive = yes }
+					scope:transfer_type = flag:revoked
+				}
+				create_title_and_vassal_change = {
+					type = returned
+					save_scope_as = change
+					add_claim_on_loss = no
+				}
+				scope:title = {
+					change_title_holder = {
+						holder = scope:previous_holder
+						change = scope:change
+					}
+				}
+				resolve_title_and_vassal_change = scope:change
+			}
+		}
+
 		# Trig Note - Commented out for history purposes, as it makes all Tom's counties wilderness on game start, making it dificult to test history code. Reenable before releasing beta.
 		## Clean up culture, faith, and holding type of Tom's counties
 		# character:k_wastelands_holder = {
@@ -1030,7 +1057,7 @@ lotr_on_title_gain = {
 					remove_duchy_building_any_level = { BUILDING = dwarven_bank_economic }
 					remove_duchy_building_any_level = { BUILDING = dwarven_kings_armory_military }
 					remove_duchy_building_any_level = { BUILDING = dwarven_grand_library }
-					
+
 					# Orcs
 					remove_duchy_building_any_level = { BUILDING = liquor_stills }
 					remove_duchy_building_any_level = { BUILDING = orc_barracks }
@@ -1287,7 +1314,7 @@ lotr_on_title_gain = {
 											geographical_region = middleearth_west_eregion
 											geographical_region = middleearth_mountains_blue
 											geographical_region = middleearth_west_beleriand
-										}										
+										}
 									}
 								}
 								set_county_culture = culture:uruk_ongmair
@@ -1808,7 +1835,7 @@ lotr_on_title_gain = {
 				}
 				exists = title:d_watch_on_mordor.holder
 				scope:title ?= {
-					kingdom = title:k_gorgoroth
+					kingdom ?= title:k_gorgoroth
 				}
 				scope:title ?= {
 					tier = tier_duchy
@@ -1885,8 +1912,8 @@ lotr_on_title_gain = {
 				any_held_title = { has_title_law = oligarchic_elective_succession_law }
 			}
 			every_held_title = {
-				limit = { 
-					has_title_law = oligarchic_elective_succession_law 
+				limit = {
+					has_title_law = oligarchic_elective_succession_law
 					NOT = { this = title:k_dorwinion }
 					NOT = { this = title:e_celduin }
 				}
@@ -1894,7 +1921,7 @@ lotr_on_title_gain = {
 			}
 		}
 		if = {
-			limit = { 
+			limit = {
 				OR = {
 					scope:title.tier = tier_hegemony
 					has_title = title:e_noldor
@@ -1962,7 +1989,7 @@ lotr_on_title_gain = {
 			else = { add_character_modifier = elven_child_legitimacy_boost_modifier }
 		}
 		if = { # Seregul does not like other people getting elected
-            limit = { 
+            limit = {
                 scope:title = title:d_balan_lai_leader
                 title:d_balan_lai_leader.holder != character:lineofagathohin173
                 title:k_pel.holder ?= character:lineofagathohin173
@@ -1975,7 +2002,7 @@ lotr_on_title_gain = {
             }
         }
 		if = { # Seregul inherits the Balan Lai on the canon path
-            limit = { 
+            limit = {
                 scope:title = title:d_balan_lai_leader
                 character:lineofagathohin173 ?= {
 					this = title:d_balan_lai_leader.holder
@@ -1999,8 +2026,8 @@ lotr_on_title_gain = {
 			}
 			title:k_pel.holder = { add_character_modifier = pel_destabilized_modifier }
 		}
-		if = { 
-			limit = { is_gondor =yes }
+		if = {
+			limit = { is_gondor = yes }
 			gondor_strength_gamerule_buffs = yes
 		}
 		if = {
@@ -2010,6 +2037,25 @@ lotr_on_title_gain = {
 				scope:previous_holder ?= character:lineoftirdahan7
 			}
 			add_character_modifier = gondor_strengthened_4_modifier
+		}
+		if = { # Passing the Mispir protectorate to whoever is leader of the Balan-Lai
+			limit = {
+				scope:title = title:d_balan_lai_leader
+				title:d_balan_lai_leader.previous_holder.player_heir != title:d_balan_lai_leader.holder
+				title:c_mispir.holder ?= {
+					is_independent_ruler = yes
+					culture = {
+						OR = {
+							this = culture:kharadunaim
+							any_parent_culture_or_above = { this = culture:kharadunaim }
+						}
+					}
+					highest_held_title_tier = tier_duchy
+					is_tributary_of = title:d_balan_lai_leader.previous_holder
+				}
+			}
+			title:c_mispir.holder = { end_tributary = yes }
+			title:c_mispir.holder = { start_tributary = { contract_group = tributary_protectorate suzerain = title:d_balan_lai_leader.holder } }
 		}
 	}
 	events = {
@@ -3168,6 +3214,12 @@ lotr_on_vassal_gained = {
 # scope:liege = the person who wanted them created
 # scope:title = the barony
 lotr_on_baron_found_or_created_for_title = {
+	effect = {
+		lotr_character_template_age_traits_effect = { #LOTR trait/lifespan fixes
+			MAX = middle_age
+			MIN = young_age
+		}
+	}
 	events = {
 		race.0001 #set up races
 	}

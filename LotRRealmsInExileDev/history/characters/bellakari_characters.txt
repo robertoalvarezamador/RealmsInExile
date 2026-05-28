@@ -9550,7 +9550,7 @@ lineofisilithor1349char1a1 = {
     }
 }
 
-lineofisilithor28 = {
+lineofisilithor28 = { # RoA ruler
     name = Sakalkha_a_d 
 
     dynasty = dynasty_isilitoreth
@@ -9562,11 +9562,10 @@ lineofisilithor28 = {
 
     sexuality = heterosexual
 
-    
-
     trait = just
     trait = ambitious
     trait = humble
+	trait = lifestyle_mariner
 
     diplomacy = 7
     martial = 8
@@ -9575,9 +9574,9 @@ lineofisilithor28 = {
     learning = 5
     prowess = 3
 
-    trait = education_martial_1
-
+    trait = education_martial_2
     trait = blood_of_numenor_6
+	
     5220.7.26 = {
         birth = yes
     }
@@ -22446,7 +22445,7 @@ lineofinzilur1 = { # Inzilzu_u_r of Urezayan, childhood friend of I_I_shtrazimbe
         birth = yes
     }
 	6094.1.1 = {
-        #Autonomy of Urezayan declared. Charged with defense of the western passes into Felaya, made exempt from taxation and levees.
+        #Autonomy of Urezayan declared. Charged with defense of the western passes into Felaya, made exempt from taxation and levies.
         effect = {
             vassal_contract_set_obligation_level = {
                 type = title_revocation_rights
@@ -23293,7 +23292,7 @@ lineofinzilur24 = {
     learning = 4
     prowess = 8
 
-    trait = education_intrigue_2
+    trait = education_intrigue_3
 
     6708.1.26 = {
         birth = yes
@@ -30142,7 +30141,7 @@ lineofsujanir_adventurer = { # Arkhâd, errant brother of the lord of sulaj-dar,
         give_nickname = nick_the_lookout_unique
         effect = {
             add_character_flag = had_nickname_event
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 			add_trait_xp = {
 				trait = lifestyle_mariner
 				value = 80
@@ -41978,7 +41977,7 @@ lineofgimlan43 = {
     learning = 8
     prowess = 4
 
-    trait = education_stewardship_3
+    trait = education_stewardship_4
 
     6751.1.28 = {
         birth = yes
@@ -45401,7 +45400,7 @@ lineofstarik17 = {
     learning = 7
     prowess = 4
 
-    trait = education_stewardship_2
+    trait = education_stewardship_3
 
     6705.10.6 = {
         birth = yes
@@ -47881,7 +47880,7 @@ lineofsiranet5 = {
     learning = 4
     prowess = 11
 
-    trait = education_diplomacy_1
+    trait = education_diplomacy_3
 
     6732.6.20 = {
         birth = yes
@@ -50566,7 +50565,7 @@ dummymardruak1 = {
     6985.1.1 = {        
         birth = yes
         effect = {
-            add_character_flag = no_auto_family    
+            add_character_flag = do_not_generate_starting_family    
             set_relation_rival = character:dummymardruak3
             set_relation_rival = character:dummymardruak4
             set_relation_rival = character:dummymardruak6
@@ -50618,7 +50617,7 @@ dummymardruak3 = {
     7001.1.1 = {        
         birth = yes
         effect = {
-            add_character_flag = no_auto_family    
+            add_character_flag = do_not_generate_starting_family    
             set_relation_rival = character:dummymardruak4
             set_relation_rival = character:dummymardruak6
 		}
@@ -50652,7 +50651,7 @@ dummymardruak4 = {
     6991.1.1 = {        
         birth = yes
         effect = {
-            add_character_flag = no_auto_family    
+            add_character_flag = do_not_generate_starting_family    
             set_relation_rival = character:dummymardruak6    
 		}
 	}
@@ -50699,7 +50698,7 @@ dummymardruak6 = {
     6980.1.1 = {        
         birth = yes    
 			effect = {
-                add_character_flag = no_auto_family 
+                add_character_flag = do_not_generate_starting_family 
 			}
 	}
             
@@ -54106,7 +54105,7 @@ lineofthonuzir95 = {
     learning = 9
     prowess = 6
 
-    trait = education_diplomacy_2
+    trait = education_diplomacy_3
 
     6989.5.20 = {
         birth = yes
@@ -66930,7 +66929,7 @@ lininzilloniadventurer1 = { # Lowborn adventurer travelling with lineofsujanir_a
 	
 	7014.9.13 = {
         effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 			add_trait_xp = {
 				trait = lifestyle_traveler
 				track = travel
@@ -66985,7 +66984,7 @@ lininzilloniadventurer2 = { # Lowborn adventurer travelling with lineofsujanir_a
 	
 	7018.1.1 = {
         effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 			add_trait_xp = {
 				trait = lifestyle_traveler
 				track = travel
@@ -86901,12 +86900,54 @@ lineofzabathan77 = {
 ## Lords of Dejka ## - Contributed by Ragumeatsauce from TFE
 
 ### House of Azruzu_u_ro_o_hini_i_, Lords of Dejka ###
+lineofazruzur01 = {
+    name = Lo_o_mihil
+
+    dynasty = dynasty_azruzurohini
+
+    religion = faith_infinite_wisdom
+    culture = bellakaze
+	
+	trait = blood_of_numenor_2
+	
+    5260.4.12 = {
+        birth = yes
+    }
+
+    5300.7.14 = {
+        add_spouse = lineofazruzur02
+    }
+
+    5377.1.19 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+lineofazruzur02 = {
+    name = Sinrafel
+    female = yes
+
+    religion = faith_infinite_wisdom
+    culture = bellakaze
+	
+	trait = blood_of_numenor_3
+
+    5255.6.6 = {
+        birth = yes
+    }
+
+    5375.2.14 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
 lineofazruzur1 = { # Originator of the Azruzu_u_ro_o_hini_i_ line 
     name = Azruzu_u_r
 
     dynasty = dynasty_azruzurohini
     religion = faith_infinite_wisdom
     culture = bellakaze
+	
+	father = lineofazruzur01
+	mother = lineofazruzur02
 
     sexuality = bisexual
 
@@ -86922,7 +86963,7 @@ lineofazruzur1 = { # Originator of the Azruzu_u_ro_o_hini_i_ line
 
     trait = education_martial_3
 
-    trait = blood_of_numenor_1
+    trait = blood_of_numenor_2
 
     diplomacy = 7
     martial = 9
@@ -86948,6 +86989,47 @@ lineofazruzur1 = { # Originator of the Azruzu_u_ro_o_hini_i_ line
         death = { death_reason = death_natural_causes }
     }
 }
+lineofazruzur1brother = { # Corsair brother of Azruzûr
+    name = Bala_a_ka_a_n
+
+    dynasty = dynasty_azruzurohini
+    religion = faith_infinite_wisdom
+    culture = bellakaze
+	
+	father = lineofazruzur01
+	mother = lineofazruzur02
+
+    sexuality = heterosexual
+
+    trait = impatient
+    trait = ambitious
+    trait = greedy
+    trait = reaver
+    trait = beauty_good_1
+    trait = lifestyle_mariner
+
+    trait = education_diplomacy_4
+    trait = blood_of_numenor_2
+
+    diplomacy = 10
+    martial = 7
+    stewardship = 6
+    intrigue = 3
+    learning = 3
+    prowess = 9
+
+    5333.3.3 = {
+        birth = yes
+    }
+	
+	5370.6.1 = { # Leave for Sunira, establishes a corsair-haven
+		religion = faith_corsair
+	}
+
+    5444.4.4 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
 lineofazruzur2 = {
     name = Azruthor #Son of Azru
 
@@ -86967,7 +87049,7 @@ lineofazruzur2 = {
     father = lineofazruzur1
     mother = lineoftumakveh48
 
-    trait = blood_of_numenor_1
+    trait = blood_of_numenor_2
 
     diplomacy = 5
     martial = 4
@@ -87005,7 +87087,7 @@ lineofazruzur3 = {
     father = lineofazruzur1
     mother = lineoftumakveh48
 
-    trait = blood_of_numenor_1
+    trait = blood_of_numenor_2
 
     trait = pensive
 
@@ -92067,7 +92149,7 @@ lineofnilubel22 = {
     }
 }
 
-lineofnilubel23 = {
+lineofnilubel23 = { # RoA ruler
     name = A_A_ruakku_u_ra_a_n
 
     dynasty = dynasty_nilubelohin
@@ -92176,6 +92258,44 @@ lineofnilubel25 = {
     }
 
     5443.12.18 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofnilubel25littlebrother = { # One of three main characters of the Bellakar Expedition
+    name = Be_e_lphe_e_go_o_r
+
+    dynasty = dynasty_nilubelohin
+    religion = faith_infinite_wisdom
+    culture = bellakaze
+
+    father = lineofnilubel23
+    mother = lineofnilubel24
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_3
+
+    trait = impatient
+    trait = stubborn
+    trait = brave
+	trait = lifestyle_mariner
+	trait = physique_good_1
+
+    diplomacy = 5
+    martial = 8
+    stewardship = 4
+    intrigue = 4
+    learning = 4
+    prowess = 9
+
+    trait = education_martial_4
+
+    5314.4.14 = {
+        birth = yes
+    }
+
+    5455.5.15 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -107711,6 +107831,45 @@ lineofostiohincadet23 = {
     }
 
     5512.3.26 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofostiohincadet23littlesister = { # One of three main characters of the Bellakar Expedition
+    name = Lo_o_minzil
+	female = yes
+
+    dynasty_house = house_ostirohincadet
+    religion = faith_conservative_eruism
+    culture = bellakarani
+
+    father = lineofostiohincadet21
+    mother = lineofostiohincadet22
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_4
+
+    trait = diligent
+    trait = ambitious
+    trait = gregarious
+    trait = beauty_good_1
+	trait = lifestyle_mariner
+
+    diplomacy = 6
+    martial = 4
+    stewardship = 8
+    intrigue = 5
+    learning = 6
+    prowess = 4
+
+    trait = education_stewardship_4
+
+    5341.4.24 = {
+        birth = yes
+    }
+
+    5522.2.22 = {
         death = { death_reason = death_natural_causes }
     }
 }

@@ -720,6 +720,74 @@ hobbit.200 = { # No Second Breakfast
 	}
 }
 
+hobbit.201 = { # Lalia's Last Outing
+	type = character_event
+	content_source = realms_dlc
+	title = hobbit.201.t
+	desc = hobbit.201.desc
+	theme = intrigue
+
+	override_background = {
+		reference = study
+	}
+
+	immediate = {
+		character:lineofclayhanger1 = { save_scope_as = lalia }
+		character:lineoftook27 = { save_scope_as = pearl }
+	}
+	
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+
+	right_portrait = {
+		character = scope:lalia
+		animation = pain
+	}
+
+	lower_center_portrait = {
+		character = scope:pearl
+	}
+
+	option = { # Perhaps I can now finally marry?
+		name = hobbit.201.a
+		remove_trait = cannot_marry
+		scope:lalia = {
+			death = { death_reason = death_fall }
+		}
+		hidden_effect = {
+			scope:pearl = {
+				add_secret = {
+					type = secret_murder
+					target = scope:lalia
+				}
+			}
+		}
+		ai_chance = {
+			base = 0
+		}
+	}
+	
+	option = { # Rest well, mother.
+		name = hobbit.201.b
+		scope:lalia = {
+			death = { death_reason = death_fall }
+		}
+		hidden_effect = {
+			scope:pearl = {
+				add_secret = {
+					type = secret_murder
+					target = scope:lalia
+				}
+			}
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
 hobbit.300 = {
 	scope = none
 	hidden = yes

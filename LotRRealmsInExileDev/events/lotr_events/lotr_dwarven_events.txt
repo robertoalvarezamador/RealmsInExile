@@ -1040,7 +1040,7 @@ dwarven.2001 = { # Dwarf King decides who to send to the White Mountains
 		}
 		random_courtier_or_guest = {
 			limit = {
-			    is_dwarf = yes
+				is_dwarf = yes
 				NOT = { is_player_heir_of = root }
 				NOT = { is_close_family_of = root }
 				is_lotr_adult = yes
@@ -1509,7 +1509,7 @@ dwarven.2004 = { # The colony is completed
 				target = root
 			}
 		}
-        hidden_effect = {
+		hidden_effect = {
 			scope:mountainssettler = { # Make them a protectorate
 				start_tributary = {
 					contract_group = tributary_protectorate
@@ -1531,9 +1531,9 @@ dwarven.2004 = { # The colony is completed
 			limit = {
 				has_defensive_alliance = no
 			}
-            lotr_create_defensive_alliance = {
+			lotr_create_defensive_alliance = {
 				DEFENSIVE_ALLY = scope:mountainssettler
-                LOC_KEY = no
+				LOC_KEY = no
 			}
 		}
 		set_player_character = scope:mountainssettler
@@ -1699,6 +1699,203 @@ dwarven.2005 = { # Receive the news of the completed colony
 	}
 }
 
+### Dwarven De Jure Capital
+
+dwarven.3000 = {
+	content_source = realms_dlc
+	type = character_event
+	title = {
+		triggered_desc = {
+			trigger = { dynasty = dynasty:dynasty_durin }
+			desc = dwarven.3000.t_durin
+		}
+		triggered_desc = {
+			trigger = { dynasty = dynasty:dynasty_uri }
+			desc = dwarven.3000.t_uri
+		}
+		triggered_desc = {
+			trigger = { dynasty = dynasty:dynasty_dwalin }
+			desc = dwarven.3000.t_dwalin
+		}
+		triggered_desc = {
+			trigger = { dynasty = dynasty:dynasty_sindri }
+			desc = dwarven.3000.t_sindri
+		}
+		triggered_desc = {
+			trigger = { dynasty = dynasty:dynasty_thulin }
+			desc = dwarven.3000.t_thulin
+		}
+		triggered_desc = {
+			trigger = { dynasty = dynasty:dynasty_thrar }
+			desc = dwarven.3000.t_thrar
+		}
+		triggered_desc = {
+			trigger = { dynasty = dynasty:dynasty_bavor }
+			desc = dwarven.3000.t_bavor
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					dynasty = dynasty:dynasty_durin
+					completely_controls = title:c_durins_hall
+				}
+				desc = dwarven.3000.desc_durin_owns
+			}
+			triggered_desc = {
+				trigger = {
+					dynasty = dynasty:dynasty_durin
+					NOT = { completely_controls = title:c_durins_hall }
+				}
+				desc = dwarven.3000.desc_durin_doesnt_own
+			}
+			triggered_desc = {
+				trigger = {
+					dynasty = dynasty:dynasty_uri
+					completely_controls = title:c_luznakuz
+				}
+				desc = dwarven.3000.desc_uri_owns
+			}
+			triggered_desc = {
+				trigger = {
+					dynasty = dynasty:dynasty_uri
+					NOT = { completely_controls = title:c_luznakuz }
+				}
+				desc = dwarven.3000.desc_uri_doesnt_own
+			}
+			triggered_desc = {
+				trigger = {
+					dynasty = dynasty:dynasty_dwalin
+					completely_controls = title:c_azelanduzur
+				}
+				desc = dwarven.3000.desc_dwalin_owns
+			}
+			triggered_desc = {
+				trigger = {
+					dynasty = dynasty:dynasty_dwalin
+					NOT = { completely_controls = title:c_azelanduzur }
+				}
+				desc = dwarven.3000.desc_dwalin_doesnt_own
+			}
+		#	triggered_desc = {
+		#		trigger = {
+		#			dynasty = dynasty:dynasty_sindri
+		#			completely_controls = title:
+		#		}
+		#		desc = dwarven.3000.desc_sindri_owns
+		#	}
+		#	triggered_desc = {
+		#		trigger = {
+		#			dynasty = dynasty:dynasty_sindri
+		#			NOT = { completely_controls = title: }
+		#		}
+		#		desc = dwarven.3000.desc_sindri_doesnt_own
+		#	}
+		#	triggered_desc = {
+		#		trigger = {
+		#			dynasty = dynasty:dynasty_thulin
+		#			completely_controls = title:
+		#		}
+		#		desc = dwarven.3000.desc_thulin_owns
+		#	}
+		#	triggered_desc = {
+		#		trigger = {
+		#			dynasty = dynasty:dynasty_thulin
+		#			NOT = { completely_controls = title: }
+		#		}
+		#		desc = dwarven.3000.desc_thulin_doesnt_own
+		#	}
+			triggered_desc = {
+				trigger = {
+					dynasty = dynasty:dynasty_thrar
+					completely_controls = title:c_ursulbazari
+				}
+				desc = dwarven.3000.desc_thrar_owns
+			}
+			triggered_desc = {
+				trigger = {
+					dynasty = dynasty:dynasty_thrar
+					NOT = { completely_controls = title:c_ursulbazari }
+				}
+				desc = dwarven.3000.desc_thrar_doesnt_own
+			}
+		#	triggered_desc = {
+		#		trigger = {
+		#			dynasty = dynasty:dynasty_bavors
+		#			completely_controls = title:
+		#		}
+		#		desc = dwarven.3000.desc_bavor_owns
+		#	}
+		#	triggered_desc = {
+		#		trigger = {
+		#			dynasty = dynasty:dynasty_bavors
+		#			NOT = { completely_controls = title: }
+		#		}
+		#		desc = dwarven.3000.desc_bavor_doesnt_own
+		#	}
+		}
+	}
+	theme = dwarven
+	override_background = {
+		reference = market_dwarven
+	}
+	left_portrait = {
+		character = root
+		animation = steward
+	}
+
+	immediate = {
+		save_scope_as = dwarven_ruler
+		if = {
+			limit = { dynasty = dynasty:dynasty_durin }
+			title:k_durins_folk = { save_scope_as = royal_title }
+		}
+		else_if = {
+			limit = { dynasty = dynasty:dynasty_uri }
+			title:k_uris_folk = { save_scope_as = royal_title }
+		}
+		else_if = {
+			limit = { dynasty = dynasty:dynasty_dwalin }
+			title:k_dwalins_folk = { save_scope_as = royal_title }
+		}
+		else_if = {
+			limit = { dynasty = dynasty:dynasty_sindri }
+			title:k_sindris_folk = { save_scope_as = royal_title }
+		}
+		else_if = {
+			limit = { dynasty = dynasty:dynasty_thulin }
+			title:k_thulins_folk = { save_scope_as = royal_title }
+		}
+		else_if = {
+			limit = { dynasty = dynasty:dynasty_thrar }
+			title:k_thrars_folk = { save_scope_as = royal_title }
+		}
+		else_if = {
+			limit = { dynasty = dynasty:dynasty_bavor }
+			title:k_bavors_folk = { save_scope_as = royal_title }
+		}
+	}
+
+	option = {
+		name = dwarven.3000.a
+		custom_tooltip = dwarven.3000.a.tt
+		scope:royal_title = {
+			set_capital_county = scope:capital
+			empire = { set_capital_county = scope:capital }
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+
+	option = {
+		name = dwarven.3000.b
+		ai_chance = {
+			base = 0
+		}
+	}
+}
 
 ####################################################
 ###  Dwarven Fathers Reincarnation System by Juke ##
@@ -2931,7 +3128,7 @@ dwarven.6200 = { # Send my call for Unity!
 		custom_tooltip = dwarven.6200.a.tt
 		title:e_blue_mountains = {
 			every_de_jure_county_holder = {
-            	limit = {
+				limit = {
 					is_independent_ruler = yes
 					is_landed = yes
 					is_dwarf = yes
@@ -3100,6 +3297,903 @@ dwarven.6300 = { # Light the Deepest Darkness event
 	}
 }
 
+##########################################
+### Dwarven Mansion Reclamation Events ###
+##########################################
+
+scripted_effect return_kingdom_vassal_effect = {
+	create_title_and_vassal_change = {
+		type = created
+		save_scope_as = change
+		add_claim_on_loss = no
+	}
+	change_title_holder = {
+		holder = $KING$
+		change = scope:change
+	}
+	resolve_title_and_vassal_change = scope:change
+	every_in_de_jure_hierarchy = {
+		limit = {
+			tier = tier_duchy
+			holder ?= root
+			NOT = { this = $TITLE_KEPT$ }
+		}
+		create_title_and_vassal_change = {
+			type = returned
+			save_scope_as = change_2
+			add_claim_on_loss = no
+		}
+		change_title_holder = {
+			holder = $KING$
+			change = scope:change_2
+		}
+		resolve_title_and_vassal_change = scope:change_2
+	}
+	every_de_jure_county = {
+		limit = {
+			duchy = $TITLE_KEPT$
+			tier = tier_county
+			is_wastelands = no
+			holder.top_liege = root
+		}
+		create_title_and_vassal_change = {
+			type = returned
+			save_scope_as = change_3
+			add_claim_on_loss = no
+		}
+		change_title_holder = {
+			holder = root
+			change = scope:change_3
+		}
+		resolve_title_and_vassal_change = scope:change_3
+	}
+	every_de_jure_county = {
+		limit = {
+			NOT = {
+				duchy = $TITLE_KEPT$
+			}
+			tier = tier_county
+			is_wastelands = no
+			holder.top_liege = root
+		}
+		create_title_and_vassal_change = {
+			type = returned
+			save_scope_as = change_3
+			add_claim_on_loss = no
+		}
+		change_title_holder = {
+			holder = $KING$
+			change = scope:change_3
+		}
+		resolve_title_and_vassal_change = scope:change_3
+	}
+	every_de_jure_county = {
+		limit = {
+			NOT = {
+				duchy = $TITLE_KEPT$
+			}
+			tier = tier_county
+			is_wastelands = no
+			holder.top_liege = root
+		}
+		create_title_and_vassal_change = {
+			type = returned
+			save_scope_as = change_4
+			add_claim_on_loss = no
+		}
+		change_title_holder = {
+			holder = $KING$
+			change = scope:change_4
+		}
+		resolve_title_and_vassal_change = scope:change_4
+	}
+	every_de_jure_county = {
+		limit = {
+			title_province = { terrain = halls }
+		}
+		set_county_culture = $CULTURE$
+	}
+	if = {
+		limit = {
+			NOT = { exists = $TITLE_KEPT$.holder }
+		}
+		$TITLE_KEPT$ = {
+			create_title_and_vassal_change = {
+				type = created
+				save_scope_as = change
+				add_claim_on_loss = no
+			}
+			change_title_holder = {
+				holder = root
+				change = scope:change
+			}
+			resolve_title_and_vassal_change = scope:change
+		}
+	}
+}
+
+scripted_effect return_kingdom_effect = {
+	create_title_and_vassal_change = {
+		type = created
+		save_scope_as = change
+		add_claim_on_loss = no
+	}
+	change_title_holder = {
+		holder = $KING$
+		change = scope:change
+	}
+	resolve_title_and_vassal_change = scope:change
+	every_in_de_jure_hierarchy = {
+		limit = {
+			tier = tier_duchy
+			holder ?= root
+		}
+		create_title_and_vassal_change = {
+			type = returned
+			save_scope_as = change_2
+			add_claim_on_loss = no
+		}
+		change_title_holder = {
+			holder = $KING$
+			change = scope:change_2
+		}
+		resolve_title_and_vassal_change = scope:change_2
+	}
+	every_de_jure_county = {
+		limit = {
+			tier = tier_county
+			is_wastelands = no
+			holder.top_liege = root
+		}
+		create_title_and_vassal_change = {
+			type = returned
+			save_scope_as = change_3
+			add_claim_on_loss = no
+		}
+		change_title_holder = {
+			holder = $KING$
+			change = scope:change_3
+		}
+		resolve_title_and_vassal_change = scope:change_3
+	}
+	every_de_jure_county = {
+		limit = {
+			title_province = { terrain = halls }
+		}
+		set_county_culture = $CULTURE$
+	}
+}
+
+dwarven.7001 = { # Reclaim Khazad-dum event - not Durin's Folk holder
+	content_source = realms_dlc
+	type = character_event
+	title = dwarven.7001.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					game_start_date >= 6014.4.22
+				}
+				desc = dwarven.7001.desc.balrog
+			}
+			desc = dwarven.7001.desc
+		}
+	}
+	theme = dwarven
+	window = visit_settlement_window
+	override_background = { reference = throne_room_dwarf }
+
+	left_portrait = {
+		character = root
+		animation = celebrate_axe
+	}
+	right_portrait = {
+		trigger = {
+			AND = {
+				root != title:k_durins_folk.holder
+				root != title:e_durins_folk.holder
+			}
+		}
+		character = scope:durin
+		animation = happiness
+	}
+
+	immediate = {
+		play_music_cue = lotr_cue_dwarves
+		if = {
+			limit = {
+				exists = title:k_durins_folk.holder
+				root != title:k_durins_folk.holder
+			}
+			title:k_durins_folk.holder = { save_scope_as = durin }
+		}
+		else_if = {
+			limit = {
+				exists = title:e_durins_folk.holder
+				root != title:e_durins_folk.holder
+			}
+			title:e_durins_folk.holder = { save_scope_as = durin }
+		}
+		primary_title = { save_scope_as = main_title }
+	}
+
+	option = {
+		name = dwarven.7001.a
+		root.dynasty = {
+			add_dynasty_modifier = {
+				modifier = heroes_of_the_longbeards
+			}
+		}
+		add_piety = massive_piety_gain
+		add_gold = massive_gold_value
+		custom_tooltip = {
+			text = dwarven.7001.a.tt_1
+			title:k_khazad_dum = {
+				return_kingdom_vassal_effect = { TITLE_KEPT = title:d_barazinbar KING = scope:durin CULTURE = culture:longbeards }
+			}
+		}
+		scope:durin = {
+			add_opinion = {
+				modifier = approving_opinion
+				target = root
+				opinion = 80
+			}
+		}
+		root = {
+			add_hook = {
+				type = loyalty_hook
+				target = scope:durin
+			}
+		}
+		if = {
+			limit = {
+				scope:durin.highest_held_title_tier = tier_kingdom
+			}
+			every_held_title = {
+				limit = {
+					tier > tier_duchy
+				}
+				holder = { # Destroy that title
+					destroy_title = prev
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				scope:durin.highest_held_title_tier > tier_kingdom
+			}
+			every_held_title = {
+				limit = {
+					tier > tier_kingdom
+				}
+				holder = { # Destroy that title
+					destroy_title = prev
+				}
+			}
+		}
+		root = {
+			create_title_and_vassal_change = {
+				type = swear_fealty
+				save_scope_as = change
+				add_claim_on_loss = no
+			}
+			change_liege = {
+				liege = scope:durin
+				change = scope:change
+			}
+			resolve_title_and_vassal_change = scope:change
+		}
+		custom_tooltip = dwarven.7001.a.tt_2
+		custom_tooltip = dwarven.7001.a.tt_3
+		trigger_event = dwarven.7002
+	}
+	option = {
+		name = dwarven.7001.b
+		trigger = {
+			any_sub_realm_county = {
+				NOT = { kingdom = title:k_khazad_dum }
+			}
+		}
+		root.dynasty = {
+			add_dynasty_modifier = {
+				modifier = heroes_of_the_longbeards
+			}
+		}
+		add_piety = massive_piety_gain
+		add_gold = massive_gold_value
+		custom_tooltip = {
+			text = dwarven.7001.b.tt_1
+			title:k_khazad_dum = {
+				return_kingdom_effect = { KING = scope:durin CULTURE = culture:longbeards }
+			}
+		}
+		scope:durin = {
+			add_opinion = {
+				modifier = approving_opinion
+				target = root
+				opinion = 80
+			}
+		}
+		root = {
+			add_hook = {
+				type = loyalty_hook
+				target = scope:durin
+			}
+		}
+		custom_tooltip = dwarven.7001.a.tt_3
+		trigger_event = dwarven.7002
+	}
+	option = {
+		name = dwarven.7001.c
+		add_piety = massive_piety_loss
+		add_prestige = massive_prestige_gain
+		scope:durin = {
+			set_relation_nemesis = {
+				target = root
+				reason = rival_broke_fealty
+			}
+			add_pressed_claim = title:k_khazad_dum
+		}
+	}
+}
+
+dwarven.7002 = { # Decide to switch to Durin's Folk leader, or stay as a vassal
+	content_source = realms_dlc
+	type = character_event
+	title = dwarven.7002.t
+	desc = dwarven.7002.desc
+	theme = dwarven
+	window = visit_settlement_window
+	override_background = { reference = throne_room_dwarf }
+
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:durin
+		animation = marshal_longaxe
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				exists = title:e_durins_folk.holder
+			}
+			title:e_durins_folk.holder = { save_scope_as = durin }
+		}
+		else = {
+			title:k_durins_folk.holder = { save_scope_as = durin }
+		}
+		primary_title = { save_scope_as = main_title }
+	}
+
+	option = {
+		name = dwarven.7002.a
+		if = {
+			limit = {
+				exists = title:e_durins_folk.holder
+			}
+			set_player_character = title:e_durins_folk.holder
+		}
+		else = {
+			set_player_character = title:k_durins_folk.holder
+		}
+	}
+	option = {
+		name = dwarven.7002.b
+	}
+}
+
+dwarven.7003 = { # Reclaim Khazad-dum event - Durin's Folk holder
+	content_source = realms_dlc
+	type = character_event
+	title = dwarven.7003.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					game_start_date >= 6014.4.22
+				}
+				desc = dwarven.7003.desc.balrog
+			}
+			desc = dwarven.7003.desc
+		}
+	}
+	theme = dwarven
+	window = visit_settlement_window
+	override_background = { reference = throne_room_dwarf }
+	immediate = {
+		play_music_cue = lotr_cue_dwarves
+	}
+	left_portrait = {
+		character = root
+		animation = celebrate_longaxe
+	}
+
+	option = {
+		name = dwarven.7003.a
+		get_title = title:k_khazad_dum
+		root.dynasty = {
+			add_dynasty_modifier = {
+				modifier = heirs_of_durin
+			}
+		}
+		add_piety = massive_piety_gain
+		add_gold = massive_gold_value
+	}
+}
+
+dwarven.7004 = { # Reclaim Nogrod event - not Uri's Folk holder
+	content_source = realms_dlc
+	type = character_event
+	title = dwarven.7004.t
+	desc = dwarven.7004.desc
+	theme = dwarven
+	window = visit_settlement_window
+	override_background = { reference = throne_room_dwarf }
+
+	left_portrait = {
+		character = root
+		animation = celebrate_axe
+	}
+	right_portrait = {
+		trigger = {
+			AND = {
+				root != title:k_uris_folk.holder
+				root != title:e_uris_folk.holder
+			}
+		}
+		character = scope:uri
+		animation = happiness
+	}
+
+	immediate = {
+		play_music_cue = lotr_cue_dwarves
+		if = {
+			limit = {
+				exists = title:k_uris_folk.holder
+				root != title:k_uris_folk.holder
+			}
+			title:k_uris_folk.holder = { save_scope_as = uri }
+		}
+		if = {
+			limit = {
+				exists = title:e_uris_folk.holder
+				root != title:e_uris_folk.holder
+			}
+			title:e_uris_folk.holder = { save_scope_as = uri }
+		}
+		primary_title = { save_scope_as = main_title }
+	}
+
+	option = {
+		name = dwarven.7004.a
+		root.dynasty = {
+			add_dynasty_modifier = {
+				modifier = heroes_of_the_firebeards
+			}
+		}
+		add_piety = massive_piety_gain
+		add_gold = massive_gold_value
+		custom_tooltip = {
+			text = dwarven.7004.a.tt_1
+			title:k_nogrod = {
+				return_kingdom_vassal_effect = { TITLE_KEPT = title:d_hadnul_dum KING = scope:uri CULTURE = culture:firebeards }
+			}
+		}
+		if = {
+			limit = {
+				scope:uri.highest_held_title_tier = tier_kingdom
+			}
+			every_held_title = {
+				limit = {
+					tier > tier_duchy
+				}
+				holder = { # Destroy that title
+					destroy_title = prev
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				scope:uri.highest_held_title_tier > tier_kingdom
+			}
+			every_held_title = {
+				limit = {
+					tier > tier_kingdom
+				}
+				holder = { # Destroy that title
+					destroy_title = prev
+				}
+			}
+		}
+		scope:uri = {
+			add_opinion = {
+				modifier = approving_opinion
+				target = root
+				opinion = 80
+			}
+		}
+		root = {
+			add_hook = {
+				type = loyalty_hook
+				target = scope:uri
+			}
+		}
+		create_title_and_vassal_change = {
+			type = swear_fealty
+			save_scope_as = change
+			add_claim_on_loss = no
+		}
+		change_liege = {
+			liege = scope:uri
+			change = scope:change
+		}
+		resolve_title_and_vassal_change = scope:change
+		custom_tooltip = dwarven.7004.a.tt_2
+		custom_tooltip = dwarven.7004.a.tt_3
+		trigger_event = dwarven.7005
+	}
+	option = {
+		name = dwarven.7004.b
+		trigger = {
+			any_sub_realm_county = {
+				NOT = { kingdom = title:k_nogrod }
+			}
+		}
+		root.dynasty = {
+			add_dynasty_modifier = {
+				modifier = heroes_of_the_firebeards
+			}
+		}
+		add_piety = massive_piety_gain
+		add_gold = massive_gold_value
+		custom_tooltip = {
+			text = dwarven.7004.b.tt_1
+			title:k_khazad_dum = {
+				return_kingdom_effect = { KING = scope:uri CULTURE = culture:firebeards }
+			}
+		}
+		scope:uri = {
+			add_opinion = {
+				modifier = approving_opinion
+				target = root
+				opinion = 80
+			}
+		}
+		root = {
+			add_hook = {
+				type = loyalty_hook
+				target = scope:uri
+			}
+		}
+		custom_tooltip = dwarven.7004.a.tt_3
+		trigger_event = dwarven.7005
+	}
+	option = {
+		name = dwarven.7004.c
+		add_piety = massive_piety_loss
+		add_prestige = massive_prestige_gain
+		scope:uri = {
+			set_relation_nemesis = {
+				target = root
+				reason = rival_broke_fealty
+			}
+			add_pressed_claim = title:k_nogrod
+		}
+	}
+}
+
+dwarven.7005 = { # Decide to switch to Uri's Folk leader, or stay as a vassal
+	content_source = realms_dlc
+	type = character_event
+	title = dwarven.7005.t
+	desc = dwarven.7005.desc
+	theme = dwarven
+	window = visit_settlement_window
+	override_background = { reference = throne_room_dwarf }
+
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:uri
+		animation = marshal_axe
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				exists = title:e_uris_folk.holder
+			}
+			title:e_uris_folk.holder = { save_scope_as = uri }
+		}
+		else = {
+			title:k_uris_folk.holder = { save_scope_as = uri }
+		}
+		primary_title = { save_scope_as = main_title }
+	}
+
+	option = {
+		name = dwarven.7005.a
+		if = {
+			limit = {
+				exists = title:e_uris_folk.holder
+			}
+			set_player_character = title:e_uris_folk.holder
+		}
+		else = {
+			set_player_character = title:k_uris_folk.holder
+		}
+	}
+	option = {
+		name = dwarven.7005.b
+	}
+}
+
+dwarven.7006 = { # Reclaim Nogrod event - Uri's Folk holder
+	content_source = realms_dlc
+	type = character_event
+	title = dwarven.7006.t
+	desc = dwarven.7006.desc
+	theme = dwarven
+	window = visit_settlement_window
+	override_background = { reference = throne_room_dwarf }
+	immediate = {
+		play_music_cue = lotr_cue_dwarves
+	}
+	left_portrait = {
+		character = root
+		animation = celebrate_axe
+	}
+
+	option = {
+		name = dwarven.7006.a
+		get_title = title:k_nogrod
+		root.dynasty = {
+			add_dynasty_modifier = {
+				modifier = heirs_of_uri
+			}
+		}
+		add_piety = massive_piety_gain
+		add_gold = massive_gold_value
+	}
+}
+
+dwarven.7007 = { # Reclaim Belegost event - not Dwalin's Folk holder
+	content_source = realms_dlc
+	type = character_event
+	title = dwarven.7007.t
+	desc = dwarven.7007.desc
+	theme = dwarven
+	window = visit_settlement_window
+	override_background = { reference = throne_room_dwarf }
+
+	left_portrait = {
+		character = root
+		animation = celebrate_axe
+	}
+	right_portrait = {
+		trigger = {
+			AND = {
+				root != title:k_dwalins_folk.holder
+				root != title:e_dwalins_folk.holder
+			}
+		}
+		character = scope:dwalin
+		animation = happiness
+	}
+
+	immediate = {
+		play_music_cue = lotr_cue_dwarves
+		if = {
+			limit = {
+				exists = title:k_dwalins_folk.holder
+				root != title:k_dwalins_folk.holder
+			}
+			title:k_dwalins_folk.holder = { save_scope_as = dwalin }
+		}
+		if = {
+			limit = {
+				exists = title:e_dwalins_folk.holder
+				root != title:e_dwalins_folk.holder
+			}
+			title:e_dwalins_folk.holder = { save_scope_as = dwalin }
+		}
+		primary_title = { save_scope_as = main_title }
+	}
+
+	option = {
+		name = dwarven.7007.a
+		root.dynasty = {
+			add_dynasty_modifier = {
+				modifier = heroes_of_the_broadbeams
+			}
+		}
+		add_piety = massive_piety_gain
+		add_gold = massive_gold_value
+		custom_tooltip = {
+			text = dwarven.7007.a.tt_1
+			title:k_nogrod = {
+				return_kingdom_vassal_effect = { TITLE_KEPT = title:d_kallkizdin KING = scope:dwalin CULTURE = culture:broadbeams }
+			}
+		}
+		if = {
+			limit = {
+				scope:dwalin.highest_held_title_tier = tier_kingdom
+			}
+			every_held_title = {
+				limit = {
+					tier > tier_duchy
+				}
+				holder = { # Destroy that title
+					destroy_title = prev
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				scope:dwalin.highest_held_title_tier > tier_kingdom
+			}
+			every_held_title = {
+				limit = {
+					tier > tier_kingdom
+				}
+				holder = { # Destroy that title
+					destroy_title = prev
+				}
+			}
+		}
+		scope:dwalin = {
+			add_opinion = {
+				modifier = approving_opinion
+				target = root
+				opinion = 80
+			}
+		}
+		root = {
+			add_hook = {
+				type = loyalty_hook
+				target = scope:dwalin
+			}
+		}
+		create_title_and_vassal_change = {
+			type = swear_fealty
+			save_scope_as = change
+			add_claim_on_loss = no
+		}
+		change_liege = {
+			liege = scope:dwalin
+			change = scope:change
+		}
+		resolve_title_and_vassal_change = scope:change
+		custom_tooltip = dwarven.7007.a.tt_2
+		custom_tooltip = dwarven.7007.a.tt_3
+		trigger_event = dwarven.7008
+	}
+	option = {
+		name = dwarven.7007.b
+		root.dynasty = {
+			add_dynasty_modifier = {
+				modifier = heroes_of_the_broadbeams
+			}
+		}
+		add_piety = massive_piety_gain
+		add_gold = massive_gold_value
+		custom_tooltip = {
+			text = dwarven.7007.b.tt_1
+			title:k_khazad_dum = {
+				return_kingdom_effect = { KING = scope:dwalin CULTURE = culture:broadbeams }
+			}
+		}
+		scope:dwalin = {
+			add_opinion = {
+				modifier = approving_opinion
+				target = root
+				opinion = 80
+			}
+		}
+		root = {
+			add_hook = {
+				type = loyalty_hook
+				target = scope:uri
+			}
+		}
+		custom_tooltip = dwarven.7007.a.tt_3
+		trigger_event = dwarven.7008
+	}
+	option = {
+		name = dwarven.7007.c
+		add_piety = massive_piety_loss
+		add_prestige = massive_prestige_gain
+		scope:dwalin = {
+			set_relation_nemesis = {
+				target = root
+				reason = rival_broke_fealty
+			}
+			add_pressed_claim = title:k_belegost
+		}
+	}
+}
+
+dwarven.7008 = { # Decide to switch to Dwalin's Folk leader, or stay as a vassal
+	content_source = realms_dlc
+	type = character_event
+	title = dwarven.7008.t
+	desc = dwarven.7008.desc
+	theme = dwarven
+	window = visit_settlement_window
+	override_background = { reference = throne_room_dwarf }
+
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:dwalin
+		animation = marshal_axe
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				exists = title:e_dwalins_folk.holder
+			}
+			title:e_dwalins_folk.holder = { save_scope_as = dwalin }
+		}
+		else = {
+			title:k_dwalins_folk.holder = { save_scope_as = dwalin }
+		}
+		primary_title = { save_scope_as = main_title }
+	}
+
+	option = {
+		name = dwarven.7008.a
+		if = {
+			limit = {
+				exists = title:e_dwalins_folk.holder
+			}
+			set_player_character = title:e_dwalins_folk.holder
+		}
+		else = {
+			set_player_character = title:k_dwalins_folk.holder
+		}
+	}
+	option = {
+		name = dwarven.7008.b
+	}
+}
+
+dwarven.7009 = { # Reclaim Belegost event - Dwalin's Folk holder
+	content_source = realms_dlc
+	type = character_event
+	title = dwarven.7009.t
+	desc = dwarven.7009.desc
+	theme = dwarven
+	window = visit_settlement_window
+	override_background = { reference = throne_room_dwarf }
+	immediate = {
+		play_music_cue = lotr_cue_dwarves
+	}
+	left_portrait = {
+		character = root
+		animation = celebrate_axe
+	}
+
+	option = {
+		name = dwarven.7009.a
+		get_title = title:k_belegost
+		root.dynasty = {
+			add_dynasty_modifier = {
+				modifier = heirs_of_dwalin
+			}
+		}
+		add_piety = massive_piety_gain
+		add_gold = massive_gold_value
+	}
+}
 
 ##############################
 ### Dwarven Shaving Events ###
@@ -3282,11 +4376,11 @@ dwarven.9002 = { # Bearded Again !
 scripted_trigger dwarven_9500_youngest_brother_all_brothers_celibate_trigger = {
 	is_male = yes
 	trigger_if = {
-		limit = { 
+		limit = {
 			any_sibling = {
 				is_male = yes
 				is_alive = yes
-			} 
+			}
 		}
 		NOR = {
 			any_sibling = { #All older brothers are celibate

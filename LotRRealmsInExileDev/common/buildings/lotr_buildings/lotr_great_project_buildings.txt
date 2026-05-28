@@ -1878,7 +1878,7 @@ lotr_great_citadel_03 = {
 
 	# This building is the result of a great project
 	can_construct_potential = {
-		has_building = lotr_great_fleet_02
+		has_building = lotr_great_citadel_02
 	}
 
 	show_disabled = yes
@@ -3640,9 +3640,11 @@ wonder_tharbad_01 = {
 	}
 
 	can_rebuild = {
-		OR = {
-			is_human = yes
-			is_good_undying = yes
+		scope:holder = {
+			OR = {
+				is_human = yes
+				is_good_undying = yes
+			}
 		}
 		OR = {
 			building_requirement_castle_city_church = { LEVEL = 01 }
@@ -3681,9 +3683,11 @@ wonder_tharbad_02 = {
 	}
 
 	can_rebuild = {
-		OR = {
-			is_human = yes
-			is_good_undying = yes
+		scope:holder = {
+			OR = {
+				is_human = yes
+				is_good_undying = yes
+			}
 		}
 		OR = {
 			building_requirement_castle_city_church = { LEVEL = 01 }
@@ -3771,9 +3775,11 @@ wonder_tharbad_03 = {
 	}
 
 	can_rebuild = {
-		OR = {
-			is_human = yes
-			is_good_undying = yes
+		scope:holder = {
+			OR = {
+				is_human = yes
+				is_good_undying = yes
+			}
 		}
 		OR = {
 			building_requirement_castle_city_church = { LEVEL = 01 }
@@ -3878,9 +3884,11 @@ wonder_amon_sul_01 = {
 	}
 
 	can_rebuild = {
-		OR = {
-			is_human = yes
-			is_elf = yes
+		scope:holder = {
+			OR = {
+				is_human = yes
+				is_good_undying = yes
+			}
 		}
 		OR = {
 			building_requirement_castle_city_church = { LEVEL = 01 }
@@ -3912,7 +3920,7 @@ wonder_amon_sul_02 = {
 	can_construct_potential = {
 		OR = {
 			is_human = yes
-			is_elf = yes
+			is_good_undying = yes
 		}
 		OR = {
 			building_requirement_castle_city_church = { LEVEL = 02 }
@@ -3922,9 +3930,11 @@ wonder_amon_sul_02 = {
 	}
 
 	can_rebuild = {
-		OR = {
-			is_human = yes
-			is_elf = yes
+		scope:holder = {
+			OR = {
+				is_human = yes
+				is_good_undying = yes
+			}
 		}
 		OR = {
 			building_requirement_castle_city_church = { LEVEL = 01 }
@@ -3962,7 +3972,7 @@ wonder_amon_sul_02 = {
 	is_enabled = {
 		OR = {
 			is_human = yes
-			is_elf = yes
+			is_good_undying = yes
 		}
 	}
 	show_disabled = yes
@@ -4010,9 +4020,11 @@ wonder_amon_sul_03 = {
 	}
 
 	can_rebuild = {
-		OR = {
-			is_human = yes
-			is_elf = yes
+		scope:holder = {
+			OR = {
+				is_human = yes
+				is_good_undying = yes
+			}
 		}
 		OR = {
 			building_requirement_castle_city_church = { LEVEL = 01 }
@@ -4050,7 +4062,7 @@ wonder_amon_sul_03 = {
 	is_enabled = {
 		OR = {
 			is_human = yes
-			is_elf = yes
+			is_good_undying = yes
 		}
 	}
 	show_disabled = yes
@@ -4119,8 +4131,10 @@ wonder_mistalonde_01 = {
 
 	can_rebuild = {
 		OR = {
-			is_human = yes
-			is_elf = yes
+			scope:holder = {
+				is_human = yes
+				is_good_undying = yes
+			}
 		}
 		OR = {
 			building_requirement_castle_city_church = { LEVEL = 01 }
@@ -4150,9 +4164,11 @@ wonder_mistalonde_02 = {
 	effect_desc = sailing_activity_cost_discount_minor_desc
 
 	can_construct_potential = {
-		OR = {
-			is_human = yes
-			is_elf = yes
+		scope:holder = {
+			OR = {
+				is_human = yes
+				is_good_undying = yes
+			}
 		}
 		OR = {
 			building_requirement_castle_city_church = { LEVEL = 02 }
@@ -4162,9 +4178,11 @@ wonder_mistalonde_02 = {
 	}
 
 	can_rebuild = {
-		OR = {
-			is_human = yes
-			is_elf = yes
+		scope:holder = {
+			OR = {
+				is_human = yes
+				is_good_undying = yes
+			}
 		}
 		OR = {
 			building_requirement_castle_city_church = { LEVEL = 01 }
@@ -4202,7 +4220,7 @@ wonder_mistalonde_02 = {
 	is_enabled = {
 		OR = {
 			is_human = yes
-			is_elf = yes
+			is_good_undying = yes
 		}
 	}
 	show_disabled = yes
@@ -4251,9 +4269,11 @@ wonder_mistalonde_03 = {
 	}
 
 	can_rebuild = {
-		OR = {
-			is_human = yes
-			is_elf = yes
+		scope:holder = {
+			OR = {
+				is_human = yes
+				is_good_undying = yes
+			}
 		}
 		OR = {
 			building_requirement_castle_city_church = { LEVEL = 01 }
@@ -4291,7 +4311,7 @@ wonder_mistalonde_03 = {
 	is_enabled = {
 		OR = {
 			is_human = yes
-			is_elf = yes
+			is_good_undying = yes
 		}
 	}
 	show_disabled = yes
@@ -4805,6 +4825,51 @@ great_building_arminalethor = {
 			fort_level = 2
 			travel_danger = -20
 		}
+	}
+
+	type = great_building
+	flag = travel_point_of_interest_martial
+}
+
+great_building_nilulonde = {
+	type_icon = "icon_structure_iron_pillar_of_dhar.dds"
+
+	can_construct = {
+		always = no
+	}
+
+	show_disabled = yes
+
+	rebuild_cost = {
+		gold = {
+			if = {
+				limit = { is_ai = yes }
+				value = ai_rebuild_value
+			}
+			else = { value = standard_rebuild_value }
+		}
+		piety = {
+			if = {
+				limit = { is_ai = yes }
+				value = ai_rebuild_value
+			}
+			else = { value = standard_rebuild_value }
+		}
+	}
+	
+	county_modifier = {
+		county_opinion_add = 10
+		development_growth_factor = 0.1
+	}
+
+	province_modifier = {
+		supply_limit = normal_building_supply_limit_tier_5
+	}
+	character_modifier = {
+		monthly_dynasty_prestige = 0.1
+		martial = 1
+		knight_effectiveness_mult = 0.1
+		knight_limit = 1
 	}
 
 	type = great_building

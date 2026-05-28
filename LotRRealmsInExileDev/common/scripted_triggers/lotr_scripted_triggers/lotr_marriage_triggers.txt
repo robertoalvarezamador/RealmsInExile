@@ -1,9 +1,5 @@
 ﻿## Lotr Marriage triggers
 
-lotr_children_allowed = {
-	cannot_be_killed = no
-}
-
 lotr_children_with_allowed = { #example lotr_children_with_allowed = { TARGET = scope:lover }
 	lotr_marriage_allowed = yes
 	$TARGET$ = { lotr_marriage_allowed = yes }
@@ -39,16 +35,11 @@ lotr_children_with_allowed = { #example lotr_children_with_allowed = { TARGET = 
 }
 
 lotr_marriage_allowed = { #this and the next one are inserted into vanilla marriage_triggers, best use those when you deal with marriage in events, etc.
-	NOR = {
-		has_trait = widowed
-		has_trait = cannot_marry
-		has_trait = beardless
-	}
+	NOT = { has_trait_with_flag = can_not_marry }
 	OR = { # Necessary to avoid marrying adult but non-nubile characters
 		is_adult = no
 		is_nubile = yes
 	}
-	lotr_children_allowed = yes
 }
 
 lotr_marriage_to_allowed = { #example lotr_marriage_to_allowed = { TARGET = scope:lover }
@@ -167,10 +158,6 @@ lotr_marriage_to_allowed = { #example lotr_marriage_to_allowed = { TARGET = scop
 	# }
 }
 
-lotr_extramarital_allowed = {
-	lotr_children_allowed = yes
-}
-
 lotr_extramarital_to_allowed = { #example lotr_extramarital_to_allowed = { TARGET = scope:lover }
 	lotr_children_with_allowed = { TARGET = $TARGET$ }
 }
@@ -183,12 +170,9 @@ is_nubile = {
 }
 
 lotr_betrothal_allowed = {
-	lotr_children_allowed = yes
 	NOR = {
 		is_elf = yes
-		has_trait = widowed
-		has_trait = cannot_marry
-		has_trait = devoted
+		has_trait_with_flag = can_not_marry
 	}
 }
 
@@ -425,12 +409,12 @@ is_any_family_relation_trigger = {
 }
 
 lotr_can_adopt = {
+	is_nubile = yes
 	same_race = { TARGET = $ADOPTED$ }
 	cannot_be_killed = no
 	is_in_valinor = no
 	NOR = { 
 		culture = culture:wastelands
-		has_trait = cannot_marry
 		# Shouldn't adopt for story reasons
 		this = character:lineisildur42 # Aragorn
 		this = character:lineofeorl28 # Theoden

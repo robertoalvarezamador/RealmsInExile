@@ -245,6 +245,16 @@ offer_vassalization_interaction = {
 				}
 			}
 		}
+		modifier = { # Mispir shouldn't be easily vassalized
+			add = -100
+			desc = thani_hazad_struggle_mispir_vassalization_reason
+			trigger = {
+				scope:recipient = {
+					primary_title = title:d_mispir
+					any_character_struggle = { has_struggle_phase_parameter = unlikely_to_accept_vassalisation }
+				}
+			}
+		}
 
 		#LotR - Khand Head of Faith Vassalization
 		modifier = { # Vassalization of the Vracarath by Khand

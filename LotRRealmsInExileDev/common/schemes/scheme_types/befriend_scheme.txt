@@ -82,19 +82,7 @@
 	# Base Chances
 	base_success_chance = {
 		base = 5
-
-		# LotR - Children of the Father Dynasty Perk
-		modifier = {
-			add = 10
-			desc = "CHILDREN_OF_THE_FATHER_SCHEME_BONUS"
-			scope:owner.dynasty ?= {
-				has_dynasty_perk = lotr_khazad_legacy_1
-			}
-			scope:owner.culture ?= {
-				has_same_culture_heritage = scope:target.culture 
-			}
-		}
-
+		
 		scheme_type_skill_success_chance_modifier = { SKILL = DIPLOMACY }
 		#SCHEME OWNER#
 		opinion_modifier = {
@@ -603,6 +591,18 @@
 			}
 			scope:target.dynasty = scope:owner.dynasty
 		}
+		
+		# LotR - Children of the Father Dynasty Perk
+		modifier = {
+			add = 10
+			desc = CHILDREN_OF_THE_FATHER_SCHEME_BONUS
+			scope:owner.dynasty ?= {
+				has_dynasty_perk = lotr_khazad_legacy_1
+			}
+			scope:owner.culture = {
+				has_same_culture_heritage = scope:target.culture 
+			}
+		}
 
 		# House Personal Scheme Success Chance on Cultural Parameter
 		modifier = {
@@ -631,9 +631,7 @@
 			add = -30
 			scope:owner = {
 				faith_is_good = yes
-				is_maiar = no
-				is_istari = no
-				is_nazgul = no
+				cannot_be_killed = no
 				NOT = { is_elf = yes }
 			}
 			scope:target = { 

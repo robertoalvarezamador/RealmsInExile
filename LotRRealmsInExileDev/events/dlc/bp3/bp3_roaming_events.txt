@@ -556,12 +556,7 @@ bp3_roaming.0100 = {
 		scope:ancient_traveler = {
 			if = {
 				limit = {
-					OR = {
-						is_istari = yes
-						is_nazgul = yes
-						is_maiar = yes
-						is_maiar_fallen = yes
-					}
+					cannot_be_killed = yes
 				}
 				set_culture = root.location.culture
 				set_character_faith = root.location.faith

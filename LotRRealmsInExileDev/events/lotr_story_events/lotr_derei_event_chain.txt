@@ -1915,11 +1915,13 @@ derei.1027 = { # Terilaen comes to congratulate Derei
     content_source = realms_dlc
     title = derei.1027.t
     desc = {
-        triggered_desc = {
-            trigger = { character:lineofmeglasul3 = title:k_drel.holder }
-            desc = derei.1027.desc
+        first_valid = {
+            triggered_desc = {
+                trigger = { character:lineofmeglasul3 = title:k_drel.holder }
+                desc = derei.1027.desc
+            }
+            desc = derei.1027.trigger.desc
         }
-        desc = derei.1027.trigger.desc
     }
     theme = elven
     override_background = { reference = docks_adunai }
@@ -1972,7 +1974,90 @@ derei.1028 = {
             title = derei.1028.toast
             left_icon = root
             right_icon = character:lineofgimilethtwo107
-            add_elven_hope_effect = { VALUE = massive_elven_hope_value HOPE_EFFECT = effect_elven_hope_global_evil_decreased }
+            root = { add_elven_hope_effect = { VALUE = massive_elven_hope_value HOPE_EFFECT = effect_elven_hope_global_evil_decreased } }
+        }
+    }
+}
+
+derei.1029 = { # Derei grieves for Amali if she dies
+    content_source = realms_dlc
+    title = derei.1029.t
+    desc = derei.1029.desc
+    theme = death
+    left_portrait = {
+        character = root
+        animation = wailing
+    }
+    right_portrait = {
+        character = scope:amali
+        animation = dead
+    }
+    option = { # Become a widower
+        name = derei.1029.a
+        add_trait = widowed
+        add_piety = major_piety_gain
+        every_child = {
+            limit = { this.mother = scope:amali }
+            add_opinion = {
+                modifier = pleased_opinion
+                opinion = 50
+                target = root
+            }
+        }
+        ai_chance = {
+            base = 0
+            modifier = {
+                add = 100
+                any_child = {
+                    count >= 3
+                }
+            }
+            modifier = {
+                add = 50
+                any_child = {
+                    count = 2
+                }
+            }
+        }
+    }
+    option = { # Still much to live for
+        name = derei.1029.b
+        add_prestige = minor_prestige_gain
+        random_list = {
+            65 = { 
+                add_trait = depressed_1
+                add_stress = minor_stress_gain
+            }
+            25 = {
+                add_stress = major_stress_gain
+            }
+            10 = {
+                remove_trait = forgiving
+                add_trait = callous
+            }
+        }
+        every_child = {
+            limit = { this.mother = scope:amali }
+            add_opinion = {
+                modifier = disappointed_opinion
+                opinion = -50
+                target = root
+            }
+        }
+        ai_chance = {
+            base = 0
+            modifier = {
+                add = 100
+                any_child = {
+                    count < 2
+                }
+            }
+            modifier = {
+                add = 50
+                any_child = {
+                    count = 2
+                }
+            }
         }
     }
 }

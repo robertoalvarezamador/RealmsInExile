@@ -85,8 +85,8 @@ is_important_hof_trigger = {
 coronation_has_proper_artifact_trigger = {
 	trigger_if = {
 		limit = {
-			coronation_proper_artifact_regalia_trigger = yes
-			coronation_proper_artifact_crown_trigger = no
+			coronation_proper_artifact_regalia_trigger = no
+			coronation_proper_artifact_crown_trigger = yes
 			coronation_proper_artifact_throne_trigger = no #LotR
 		}
 		any_character_artifact = {
@@ -178,7 +178,6 @@ coronation_proper_artifact_regalia_trigger = {
 
 #LotR
 coronation_proper_artifact_throne_trigger = {
-	has_dlc_feature = royal_court
 	OR = {
 		faith.religion = {
 			OR = {

@@ -32,6 +32,8 @@ lineofuriI = { # Úri the Scarred, born and died in the years of the Trees
 
     dna = uri_dna
 
+    sexuality = heterosexual
+
     trait = impatient
     trait = stubborn
     trait = wrathful
@@ -587,6 +589,8 @@ lineofuriII = {
 
     father = lineofuri5
     mother = lineofuri6
+
+    sexuality = heterosexual
 
     trait = education_diplomacy_3
 	trait = dwarf_father
@@ -1941,6 +1945,8 @@ lineofuriIII = {
     father = lineofuri27
     mother = lineofuri28
 
+    sexuality = heterosexual
+
     trait = education_stewardship_3
 	trait = dwarf_father
 
@@ -2865,6 +2871,8 @@ lineofuriIV = {
 
     father = lineofuri45
     mother = lineofuri46
+    
+    sexuality = heterosexual
 
     trait = education_diplomacy_3
 	trait = dwarf_father
@@ -3403,6 +3411,8 @@ lineofuriV = {
     father = lineofuri59
     mother = lineofuri60
 
+    sexuality = heterosexual
+
     trait = education_diplomacy_4
 	trait = dwarf_father
 
@@ -3677,6 +3687,8 @@ lineofuri65b = {
     religion = faith_khazad
     culture = firebeards
 
+    dna = farli_grandfather_of_fror_II_dna
+
     father = lineofuri65
     mother = lineofuri66
 
@@ -3738,6 +3750,8 @@ lineofuri65bwife = {
 lineofuri65c = {
     name = Fulan
 
+    dna = fulan_father_of_fror_II_dna
+
     dynasty = dynasty_uri
     religion = faith_khazad
     culture = firebeards
@@ -3774,6 +3788,8 @@ lineofuri65c = {
 lineofuri65d = {
     name = Fl_oi
 
+    dna = floi_son_of_farli_dna
+
     dynasty = dynasty_uri
     religion = faith_khazad
     culture = firebeards
@@ -3797,7 +3813,7 @@ lineofuri65d = {
     5233.5.21 = {
         birth = yes
         effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
     }
 
@@ -3929,9 +3945,16 @@ lineofuri67 = { # Fror II, from whom the Ring of the Firebeards is stolen
     5334.7.3 = {
         birth = yes
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
     }
+
+    5372.4.10 = { # Fror II's uncle Flói becomes his regent until he comes of age
+		effect = { 
+			designate_diarch = character:lineofuri65d
+			try_start_diarchy = regency
+		}
+	}
 
     5442.10.5 = {
         death = { death_reason = death_murder_known killer = lineofdourhand17 } # Killed by Skorgrim
@@ -3944,6 +3967,8 @@ lineofuri68 = {
     dynasty = dynasty_uri
     religion = faith_khazad
     culture = firebeards
+
+    dna = fain_son_of_floi_dna
 
     father = lineofuri65d
     mother = lineofuri65dwife
@@ -3966,7 +3991,7 @@ lineofuri68 = {
     5327.1.15 = {
         birth = yes
         effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
     }
 
@@ -4115,6 +4140,8 @@ lineofuri69c = {
     dynasty = dynasty_uri
     religion = faith_khazad
     culture = firebeards
+
+    dna = bragi_of_akhurstarag_ROA_dna
 
     father = lineofuri69b
     mother = lineofuri69bwife
@@ -5107,8 +5134,12 @@ lineofuriVI = {
     religion = faith_broadbeams
     culture = firebeards
 
+    dna = uri_dna
+
     father = lineofuri85
     mother = lineofuri86
+
+    sexuality = heterosexual
 
     trait = education_diplomacy_5
 
@@ -5118,8 +5149,6 @@ lineofuriVI = {
 
     trait = twin
     trait = intellect_good_3
-
-    dna = uri_dna
 
     diplomacy = 3
     martial = 6
@@ -5202,6 +5231,8 @@ lineofuri90 = {
 
     father = lineofuriVI
     mother = lineofuri89
+
+    sexuality = heterosexual
 
     trait = education_stewardship_3
 
@@ -6387,6 +6418,8 @@ lineofuri125 = {
     father = lineofuri90
     mother = lineofhersarbinshmur83
 
+    sexuality = heterosexual
+
     trait = brave
     trait = zealous
     trait = callous
@@ -6553,6 +6586,8 @@ lineofuriVII = { # Úri VII the Last, reclaims Nogrod with the help of Durin VII
 
     father = lineofuri125
     mother = lineofubraz43
+
+    sexuality = heterosexual
 
     trait = education_stewardship_4
 
@@ -9752,6 +9787,8 @@ lineofkhathzaibriz69 = {
     religion = faith_firebeards
     culture = firebeards
 
+    dna = siar_II_of_ibriz_garan_ROA_dna
+
     father = lineofkhathzaibriz67
     mother = lineofkhathzaibriz68
 
@@ -9816,6 +9853,8 @@ lineofkhathzaibriz71 = {
     dynasty = dynasty_khathzaibriz
     religion = faith_firebeards
     culture = firebeards
+
+    dna = haugar_of_ibriz_garan_ROA_dna
 
     father = lineofkhathzaibriz69
     mother = lineofkhathzaibriz70
@@ -11011,7 +11050,7 @@ lineofubraz3 = {
         birth = yes
     }
 
-    5365.6.20 = {
+    5335.6.20 = {
         add_spouse = lineofubraz4
     }
 
@@ -11044,7 +11083,7 @@ lineofubraz4 = {
         birth = yes
     }
 
-    5505.5.9 = {
+    5456.5.9 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -11055,6 +11094,8 @@ lineofubraz5 = {
     dynasty = dynasty_ubraz
     religion = faith_khazad
     culture = firebeards
+
+    dna = wigur_of_amakh_arasi_ROA_dna
 
     father = lineofubraz3
     mother = lineofubraz4
@@ -11072,7 +11113,7 @@ lineofubraz5 = {
 
     trait = education_diplomacy_4
 
-    5365.8.28 = {
+    5337.8.28 = {
         birth = yes
     }
 
@@ -11080,7 +11121,7 @@ lineofubraz5 = {
         add_spouse = lineofubraz6
     }
 
-    5680.1.26 = {
+    5600.1.26 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -11101,14 +11142,8 @@ lineofubraz6 = {
 
     trait = education_martial_4
 
-    5380.2.7 = {
+    5400.2.7 = {
         birth = yes
-    }
-
-    5396.2.7 = {
-        trait = humble
-        trait = stubborn
-        trait = content
     }
 
     5673.12.20 = {
@@ -11147,7 +11182,7 @@ lineofubraz7 = {
         add_spouse = lineofubraz8
     }
 
-    5862.4.16 = {
+    5822.4.16 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -11212,7 +11247,7 @@ lineofubraz9 = {
         add_spouse = lineofubraz10
     }
 
-    6083.4.11 = {
+    6023.4.11 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -11277,7 +11312,7 @@ lineofubraz11 = {
         add_spouse = lineofubraz12
     }
 
-    6258.11.15 = {
+    6222.11.15 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -12884,6 +12919,8 @@ lineofarsan25 = {
     dynasty = dynasty_arsan
     religion = faith_khazad
     culture = firebeards
+
+    dna = althor_of_rasinut_ROA_dna
 
     father = lineofarsan23
     mother = lineofarsan24
@@ -14705,6 +14742,8 @@ lineofidagazay25 = {
     dynasty = dynasty_idagazay
     religion = faith_khazad
     culture = firebeards
+
+    dna = dori_of_agzarasi_ROA_dna
 
     father = lineofidagazay23
     mother = lineofidagazay24
@@ -18256,6 +18295,8 @@ lineofstonewall25 = {
     dynasty = dynasty_stonewall
     religion = faith_khazad
     culture = firebeards
+
+    dna = thrasir_of_mekhem_ursel_ROA_dna
 
     father = lineofstonewall23
     mother = lineofstonewall24
@@ -25132,6 +25173,8 @@ lineofhersarbinshmur55 = {
     religion = faith_khazad
     culture = firebeards
 
+    dna = bafur_II_of_athak_zirin_ROA_dna
+
     father = lineofhersarbinshmur53
     mother = lineofhersarbinshmur54
 
@@ -27936,6 +27979,7 @@ lineofaugurtheoldtemp = {
 
     7026.9.6 = {
 		set_relation_friend = { target = character:linegorin18 }
+        employer = lineofkhathzaibriz92
 	}
 
     7032.9.6 = {

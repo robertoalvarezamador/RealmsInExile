@@ -18,17 +18,18 @@
 	}
 	effect_group = { # Remove blockers - WAI
 		months = 3
+		# days = 5
 		trigger = { 
 			has_variable = title_to_colonise
 		}
 		triggered_effect = {
 			effect = {
-				story_owner = { save_scope_as = original_title_holder }
 				create_character = {
+					name = "temp_holder"
 					employer = root.story_owner
-					culture = root.story_owner.culture
-					faith = root.story_owner.faith
 					gender_female_chance = 0
+					culture = culture:wastelands
+					faith = faith:faith_wastelands_pagan
 					save_scope_as = temporary_title_holder
 				}
 				if = {
@@ -65,15 +66,16 @@
 				every_in_list = {
 					list = settlement_counties
 					save_scope_as = scoped_county
-					scope:temporary_title_holder = { trigger_event = wastelands.9999 }
+					scope:temporary_title_holder = { trigger_event = wastelands.9999 trigger_event = wastelands.9997 }
 				}
-				scope:temporary_title_holder = { trigger_event = wastelands.9998 }
+				# scope:temporary_title_holder = { trigger_event = wastelands.9998 }
 			}
 		}
 	}
 	
 	effect_group = { # Colonise a wastelands county + Upgrade holding
 		months = 6
+		# days = 5
 		triggered_effect = { #Colonise wastelands county - WAI
 			trigger = {
 				story_owner = {
@@ -174,6 +176,7 @@
 
 	effect_group = { #Settlement Buildings - WAI
 		years = 1
+		# days = 5
 		trigger = {
 			story_owner = {
 				any_owned_story = {
@@ -771,18 +774,13 @@
 						story_owner.faith = { save_scope_as = holder_faith }
 						create_character = {
 							age = { 20 30 }
+							name = "temp_holder"
 							location = root.story_owner.capital_province
-							gender_female_chance = holder_faith_dominant_gender_female_chance
-							culture = root.story_owner.culture
-							faith = root.story_owner.faith
+							gender_female_chance = 0
+							culture = culture:wastelands
+							faith = faith:faith_wastelands_pagan
 							random_traits = yes
 							save_scope_as = generated_ruler
-							after_creation = { 
-								lotr_character_template_age_traits_effect = {
-									MAX = middle_age
-									MIN = young_age
-								}
-							}
 						}
 						
 						if = {

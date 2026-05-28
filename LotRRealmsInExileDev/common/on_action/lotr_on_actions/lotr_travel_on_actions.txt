@@ -103,6 +103,25 @@ terilaen_library_on_action = {
 	}
 }
 
+korlea_ray_on_action = {
+	effect = {
+		if = {
+			limit = { current_travel_plan ?= { current_location = title:c_bozisha_dar.title_province } } 
+			trigger_event = korlea.0006
+		}
+	}
+}
+
+korlea_anbalkumagan_on_action = {
+	effect = {
+		if = {
+			limit = { current_travel_plan ?= { current_location = title:c_adunazain.title_province } } 
+			trigger_event = korlea.0100
+		}
+	}
+}
+
+
 lotr_on_travel_plan_movement = {
 	effect = {
 		if = { #LotR
@@ -294,7 +313,6 @@ lotr_travel_danger_events_on_action = {
 		20 = lotr_travel_events.0023 # You killed the orc (Cheats Death)
 		20 = lotr_travel_events.0024 # You dominated the orc 
 		20 = lotr_travel_events.0025 # The Orc beat you
-		# 100 = lotr_travel_events.0026 # Danger! Dead Marshes
 		100 = lotr_travel_events.0101 # Danger! Corsair Attack - Greater Corsair Coast only
 		100 = lotr_travel_events.0103 # Danger! Anbaluk Slavers - Neighbors of An-Balkumagan Only
 	}
@@ -329,6 +347,7 @@ lotr_travel_events_on_action = {
 		200 = lotr_travel_events.0016 # The Haunted Ruins
 		15 = lotr_travel_events.0018 # A Gruesome Cave
 		200 = lotr_travel_events.0020 # Trans-Haradric Merchants: The Tongue of Trade
+		100 = lotr_travel_events.0026 # Dwarven Toymaker Encounter
 		200 = lotr_travel_events.0102 # Nothing Ever Happens in Thani Hazad
 		100 = lotr_travel_events.0200 # Old Flames
 		# LotR Elven Travel Events
@@ -394,7 +413,7 @@ lotr_on_travel_plan_arrival = {
 					}
 				}
 			}
-			add_character_flag = wayward_ranger 
+			add_character_flag = wayward_ranger
 			trigger_event = {
 				id = rangers.9100
 				months = 1
@@ -456,5 +475,18 @@ derei_vassals_on_action = {
 			limit = { current_travel_plan ?= { current_location = province:5407 } }
 			trigger_event = derei.1017
 		}
+	}
+}
+
+dunlending_crone_events = {
+	random_events = {
+		100 = dunland.1801 
+		100 = dunland.1802
+		100 = dunland.1803
+		100 = dunland.1804
+		100 = dunland.1805
+		100 = dunland.1806
+		100 = dunland.1807
+		5000 = dunland.1808
 	}
 }

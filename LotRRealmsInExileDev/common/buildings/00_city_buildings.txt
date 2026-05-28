@@ -124,6 +124,7 @@ city_01 = {
 			illustration = @holding_illustration_western
 			soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/indian_city" soundparameter = { "Tier" = 0 } }
 			graphical_cultures = { indian_building_gfx tibetan_building_gfx }
+			graphical_regions = { graphical_western graphical_steppe }
 		}
 		asset = {
 			type = pdxmesh
@@ -287,42 +288,7 @@ city_01 = {
 			graphical_regions = { graphical_mediterranean }
 		}
 
-		#Steppe fallbacks
-		#In steppe
-		asset = {
-			type = pdxmesh
-			names = {
-				"building_mena_city_01_mesh"
-			}
-			illustration = @holding_illustration_mena
-			soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/mena_city" soundparameter = { "Tier" = 0 } }
-			graphical_cultures = { steppe_building_gfx }
-			graphical_regions = { graphical_steppe }
-		}
-		asset = {
-			type = pdxmesh
-			names = {
-				"building_mena_city_01_mesh"
-			}
-			illustration = @holding_illustration_mena
-			soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/mena_city" soundparameter = { "Tier" = 0 } }
-			graphical_cultures = { steppe_building_gfx }
-			graphical_regions = { graphical_siberia }
-		}
-
 		#Elsewhere
-		asset = {
-			type = pdxmesh
-			names = {
-				"western_city_01_a_mesh"
-				"western_city_01_b_mesh"
-				"western_city_01_c_mesh"
-			}
-			illustration = @holding_illustration_western
-			soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/western_city" soundparameter = { "Tier" = 0 } }
-			graphical_regions = { graphical_western }
-			graphical_cultures = { steppe_building_gfx }
-		}
 		asset = {
 			type = pdxmesh
 			names = {
@@ -410,8 +376,8 @@ city_01 = {
 				name = building_dunedain_city_01_mesh
 				illustration = @holding_illustration_numenorean
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/mediterranean_city" soundparameter = { "Tier" = 0 } }
-				graphical_cultures = { arnorian_building_gfx numenorean_building_gfx }
-				graphical_regions = { graphical_western }
+				graphical_cultures = { arnorian_building_gfx }
+				graphical_regions = { graphical_western graphical_siberia }
 			}
 
 		### Dunedain ###
@@ -420,8 +386,8 @@ city_01 = {
 				name = gondor_city_01_mesh
 				illustration = @holding_illustration_numenorean
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/mediterranean_city" soundparameter = { "Tier" = 0 } }
-				graphical_cultures = { dunedain_building_gfx kharadunaic_building_gfx }
-				graphical_regions = { graphical_western }
+				graphical_cultures = { dunedain_building_gfx numenorean_building_gfx kharadunaic_building_gfx elven_building_gfx }
+				graphical_regions = { graphical_western graphical_siberia graphical_mediterranean graphical_steppe graphical_underground }
 			}
 
 		### Umbarian ###
@@ -461,7 +427,7 @@ city_01 = {
 				illustration = @holding_illustration_orc
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/western_city" soundparameter = { "Tier" = 0 } }
 				graphical_cultures = { orc_building_gfx }
-				graphical_regions = { graphical_western graphical_steppe graphical_underground }
+				graphical_regions = { graphical_western graphical_steppe graphical_underground graphical_siberia }
 			}
 
 		### Rohirrim ###
@@ -471,7 +437,7 @@ city_01 = {
 				illustration = @holding_illustration_western
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/western_city" soundparameter = { "Tier" = 0 } }
 				graphical_cultures = { rohirrim_building_gfx }
-				graphical_regions = { graphical_western }
+				graphical_regions = { graphical_western graphical_steppe }
 			}
 
 		### Baradhrim ###
@@ -481,8 +447,18 @@ city_01 = {
 				illustration = @holding_illustration_lossoth
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/western_city" soundparameter = { "Tier" = 0 } }
 				graphical_cultures = { baradhrim_building_gfx }
-				graphical_regions = { graphical_siberia graphical_western }
+				graphical_regions = { graphical_siberia graphical_western graphical_steppe }
 			}	
+			
+			#Siberian Fallback
+			asset = {
+				type = pdxmesh
+				names = { slavic_city_01_a_mesh slavic_city_01_b_mesh slavic_city_01_c_mesh }
+				illustration = @holding_illustration_lossoth
+				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/western_city" soundparameter = { "Tier" = 0 } }
+				graphical_cultures = { mena_building_gfx indian_building_gfx mediterranean_building_gfx western_building_gfx steppe_building_gfx iranian_building_gfx norse_building_gfx }
+				graphical_regions = { graphical_siberia }
+			}
 
 		### Hobbit ###
 			asset = {
@@ -491,7 +467,7 @@ city_01 = {
 				illustration = @holding_illustration_hobbit
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 0 } }
 				graphical_cultures = { hobbit_building_gfx }
-				graphical_regions = { graphical_western graphical_mediterranean graphical_india }
+				graphical_regions = { graphical_western graphical_steppe graphical_mediterranean graphical_india }
 			}
 
 		### Druedain & Daen ###
@@ -501,7 +477,7 @@ city_01 = {
 				illustration = @holding_illustration_celtic
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 0 } }
 				graphical_cultures = { druedain_building_gfx daen_building_gfx }
-				graphical_regions = { graphical_western graphical_india }
+				graphical_regions = { graphical_western graphical_steppe graphical_india }
 			}
 	
 		### Rhun ###
@@ -510,7 +486,7 @@ city_01 = {
 				name = building_japanese_city_01_mesh
 				illustration = @holding_illustration_india
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/indian_city" soundparameter = { "Tier" = 0 } }
-				graphical_cultures = { rhun_building_gfx }
+				graphical_cultures = { steppe_building_gfx rhun_building_gfx }
 				graphical_regions = { graphical_western graphical_mediterranean graphical_mena graphical_india graphical_steppe }
 			}
 	
@@ -521,7 +497,7 @@ city_01 = {
 				illustration = @holding_illustration_ethiopian
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/mena_castle" soundparameter = { "Tier" = 0 } }
 				graphical_cultures = { harshandatt_building_gfx nafarati_building_gfx }
-				graphical_regions = { graphical_western graphical_india graphical_mena graphical_thani_hazad }
+				graphical_regions = { graphical_western graphical_steppe graphical_india graphical_mena graphical_thani_hazad }
 			}
 			
 		### Tamfukan ###
@@ -551,7 +527,7 @@ city_01 = {
 				illustration = @holding_illustration_berber
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/mena_castle" soundparameter = { "Tier" = 0 } }
 				graphical_cultures = { arabic_group_building_gfx berber_group_building_gfx }
-				graphical_regions = { graphical_mena graphical_western graphical_umbarian graphical_adunaic graphical_thani_hazad }
+				graphical_regions = { graphical_mena graphical_western graphical_steppe graphical_umbarian graphical_adunaic graphical_thani_hazad }
 			}
 	
 		### Old Easterling ###
@@ -581,7 +557,7 @@ city_01 = {
 				illustration = @holding_illustration_western
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 3 } }
 				graphical_cultures = { dwarven_building_gfx }
-				graphical_regions = { graphical_underground graphical_western }
+				graphical_regions = { graphical_underground graphical_western graphical_steppe }
 			}
 			
 		#Created so that cultures that culture convert in the new Umbar, Adunaic, and Thani Hazad regions get building models that ARE NOT the Numenorean ones. 
@@ -883,6 +859,7 @@ city_02 = {
 			illustration = @holding_illustration_western
 			soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/indian_city" soundparameter = { "Tier" = 1 } }
 			graphical_cultures = { indian_building_gfx tibetan_building_gfx }
+			graphical_regions = { graphical_western graphical_steppe }
 		}
 		asset = {
 			type = pdxmesh
@@ -1045,42 +1022,7 @@ city_02 = {
 			graphical_regions = { graphical_mediterranean }
 		}
 
-		#Steppe fallbacks
-		### Steppe ###
-		asset = {
-			type = pdxmesh
-			names = {
-				"building_mena_city_01_mesh"
-			}
-			illustration = @holding_illustration_mena
-			soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/mena_city" soundparameter = { "Tier" = 1 } }
-			graphical_cultures = { steppe_building_gfx }
-			graphical_regions = { graphical_steppe }
-		}
-		asset = {
-			type = pdxmesh
-			names = {
-				"building_mena_city_01_mesh"
-			}
-			illustration = @holding_illustration_mena
-			soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/mena_city" soundparameter = { "Tier" = 1 } }
-			graphical_cultures = { steppe_building_gfx }
-			graphical_regions = { graphical_siberia }
-		}
-
 		#elsewhere
-		asset = {
-			type = pdxmesh
-			names = {
-				"western_city_01_a_mesh"
-				"western_city_01_b_mesh"
-				"western_city_01_c_mesh"
-			}
-			illustration = @holding_illustration_western
-			soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/western_city" soundparameter = { "Tier" = 1 } }
-			graphical_cultures = { steppe_building_gfx }
-			graphical_regions = { graphical_western }
-		}
 		asset = {
 			type = pdxmesh
 			names = {
@@ -1169,8 +1111,8 @@ city_02 = {
 				name = building_dunedain_city_01_mesh
 				illustration = @holding_illustration_numenorean
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/mediterranean_city" soundparameter = { "Tier" = 1 } }
-				graphical_cultures = { arnorian_building_gfx numenorean_building_gfx }
-				graphical_regions = { graphical_western }
+				graphical_cultures = { arnorian_building_gfx }
+				graphical_regions = { graphical_western graphical_siberia }
 			}
 
 		### Dunedain ###
@@ -1179,8 +1121,8 @@ city_02 = {
 				name = gondor_city_01_mesh
 				illustration = @holding_illustration_numenorean
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/mediterranean_city" soundparameter = { "Tier" = 1 } }
-				graphical_cultures = { dunedain_building_gfx kharadunaic_building_gfx }
-				graphical_regions = { graphical_western }
+				graphical_cultures = { dunedain_building_gfx numenorean_building_gfx kharadunaic_building_gfx elven_building_gfx }
+				graphical_regions = { graphical_western graphical_steppe graphical_siberia graphical_mediterranean graphical_underground }
 			}
 
 		### Umbarian ###
@@ -1220,7 +1162,7 @@ city_02 = {
 				illustration = @holding_illustration_orc
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/western_city" soundparameter = { "Tier" = 1 } }
 				graphical_cultures = { orc_building_gfx }
-				graphical_regions = { graphical_western graphical_steppe graphical_underground }
+				graphical_regions = { graphical_western graphical_steppe graphical_underground graphical_siberia }
 			}
 
 		### Rohirrim ###
@@ -1230,7 +1172,7 @@ city_02 = {
 				illustration = @holding_illustration_western
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/western_city" soundparameter = { "Tier" = 1 } }
 				graphical_cultures = { rohirrim_building_gfx }
-				graphical_regions = { graphical_western }
+				graphical_regions = { graphical_western graphical_steppe }
 			}
 
 		### Baradhrim ###
@@ -1240,7 +1182,17 @@ city_02 = {
 				illustration = @holding_illustration_lossoth
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/western_city" soundparameter = { "Tier" = 1 } }
 				graphical_cultures = { baradhrim_building_gfx }
-				graphical_regions = { graphical_siberia graphical_western }
+				graphical_regions = { graphical_siberia graphical_western graphical_steppe }
+			}
+			
+			#Siberian Fallback
+			asset = {
+				type = pdxmesh
+				names = { slavic_city_01_a_mesh slavic_city_01_b_mesh slavic_city_01_c_mesh }
+				illustration = @holding_illustration_lossoth
+				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/western_city" soundparameter = { "Tier" = 1 } }
+				graphical_cultures = { mena_building_gfx indian_building_gfx mediterranean_building_gfx western_building_gfx steppe_building_gfx iranian_building_gfx norse_building_gfx }
+				graphical_regions = { graphical_siberia }
 			}
 
 		### Hobbit ###
@@ -1250,7 +1202,7 @@ city_02 = {
 				illustration = @holding_illustration_hobbit
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 1 } }
 				graphical_cultures = { hobbit_building_gfx }
-				graphical_regions = { graphical_western graphical_mediterranean graphical_india }
+				graphical_regions = { graphical_western graphical_steppe graphical_mediterranean graphical_india }
 			}
 
 		### Druedain & Daen ###
@@ -1260,7 +1212,7 @@ city_02 = {
 				illustration = @holding_illustration_celtic
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 1 } }
 				graphical_cultures = { druedain_building_gfx daen_building_gfx }
-				graphical_regions = { graphical_western graphical_india }
+				graphical_regions = { graphical_western graphical_steppe graphical_india }
 			}
 	
 		### Rhun ###
@@ -1269,7 +1221,7 @@ city_02 = {
 				name = building_japanese_city_01_mesh
 				illustration = @holding_illustration_india
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/indian_city" soundparameter = { "Tier" = 1 } }
-				graphical_cultures = { rhun_building_gfx }
+				graphical_cultures = { steppe_building_gfx rhun_building_gfx }
 				graphical_regions = { graphical_western graphical_mediterranean graphical_mena graphical_india graphical_steppe }
 			}
 	
@@ -1280,7 +1232,7 @@ city_02 = {
 				illustration = @holding_illustration_ethiopian
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/mena_castle" soundparameter = { "Tier" = 1 } }
 				graphical_cultures = { harshandatt_building_gfx nafarati_building_gfx }
-				graphical_regions = { graphical_western graphical_india graphical_mena graphical_thani_hazad }
+				graphical_regions = { graphical_western graphical_steppe graphical_india graphical_mena graphical_thani_hazad }
 			}
 			
 		### Tamfukan ###
@@ -1310,7 +1262,7 @@ city_02 = {
 				illustration = @holding_illustration_berber
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/mena_castle" soundparameter = { "Tier" = 1 } }
 				graphical_cultures = { arabic_group_building_gfx berber_group_building_gfx }
-				graphical_regions = { graphical_mena graphical_western graphical_umbarian graphical_adunaic graphical_thani_hazad }
+				graphical_regions = { graphical_mena graphical_western graphical_steppe graphical_umbarian graphical_adunaic graphical_thani_hazad }
 			}
 	
 		### Old Easterling ###
@@ -1340,7 +1292,7 @@ city_02 = {
 				illustration = @holding_illustration_western
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 1 } }
 				graphical_cultures = { dwarven_building_gfx }
-				graphical_regions = { graphical_underground graphical_western }
+				graphical_regions = { graphical_underground graphical_western graphical_steppe }
 			}
 			
 		#Created so that cultures that culture convert in the new Umbar, Adunaic, and Thani Hazad regions get building models that ARE NOT the Numenorean ones. 
@@ -1598,6 +1550,7 @@ city_03 = {
 			illustration = @holding_illustration_western
 			soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/indian_city" soundparameter = { "Tier" = 2 } }
 			graphical_cultures = { indian_building_gfx tibetan_building_gfx }
+			graphical_regions = { graphical_western graphical_steppe }
 		}
 		asset = {
 			type = pdxmesh
@@ -1761,40 +1714,7 @@ city_03 = {
 			graphical_regions = { graphical_mediterranean }
 		}
 
-		#Steppe fallbacks
-		#in steppe
-		asset = {
-			type = pdxmesh
-			names = {
-				"building_mena_city_02_mesh"
-			}
-			illustration = @holding_illustration_mena
-			soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/mena_city" soundparameter = { "Tier" = 2 } }
-			graphical_cultures = { steppe_building_gfx }
-			graphical_regions = { graphical_steppe }
-		}
-		asset = {
-			type = pdxmesh
-			names = {
-				"building_mena_city_02_mesh"
-			}
-			illustration = @holding_illustration_mena
-			soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/mena_city" soundparameter = { "Tier" = 2 } }
-			graphical_cultures = { steppe_building_gfx }
-			graphical_regions = { graphical_siberia }
-		}
-
 		#Elsewhere
-		asset = {
-			type = pdxmesh
-			names = {
-				"building_western_city_02_mesh"
-			}
-			illustration = @holding_illustration_western
-			soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/western_city" soundparameter = { "Tier" = 2 } }
-			graphical_cultures = { steppe_building_gfx }
-			graphical_regions = { graphical_western }
-		}
 		asset = {
 			type = pdxmesh
 			names = {
@@ -1882,8 +1802,8 @@ city_03 = {
 				name = building_dunedain_city_02_mesh
 				illustration = @holding_illustration_numenorean
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/mediterranean_city" soundparameter = { "Tier" = 2 } }
-				graphical_cultures = { arnorian_building_gfx numenorean_building_gfx }
-				graphical_regions = { graphical_western }
+				graphical_cultures = { arnorian_building_gfx }
+				graphical_regions = { graphical_western graphical_siberia }
 			}
 
 		### Dunedain ###
@@ -1892,8 +1812,8 @@ city_03 = {
 				name = gondor_city_02_mesh
 				illustration = @holding_illustration_numenorean
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/mediterranean_city" soundparameter = { "Tier" = 2 } }
-				graphical_cultures = { dunedain_building_gfx kharadunaic_building_gfx }
-				graphical_regions = { graphical_western }
+				graphical_cultures = { dunedain_building_gfx numenorean_building_gfx kharadunaic_building_gfx elven_building_gfx }
+				graphical_regions = { graphical_western graphical_steppe graphical_siberia graphical_mediterranean graphical_underground }
 			}
 
 		### Umbarian ###
@@ -1933,7 +1853,7 @@ city_03 = {
 				illustration = @holding_illustration_orc
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/western_city" soundparameter = { "Tier" = 2 } }
 				graphical_cultures = { orc_building_gfx }
-				graphical_regions = { graphical_western graphical_steppe graphical_underground }
+				graphical_regions = { graphical_western graphical_steppe graphical_underground graphical_siberia }
 			}
 
 		### Rohirrim ###
@@ -1943,7 +1863,7 @@ city_03 = {
 				illustration = @holding_illustration_western
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/western_city" soundparameter = { "Tier" = 2 } }
 				graphical_cultures = { rohirrim_building_gfx }
-				graphical_regions = { graphical_western }
+				graphical_regions = { graphical_western graphical_steppe }
 			}
 
 		### Baradhrim ###
@@ -1953,8 +1873,18 @@ city_03 = {
 				illustration = @holding_illustration_lossoth
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/western_city" soundparameter = { "Tier" = 2 } }
 				graphical_cultures = { baradhrim_building_gfx }
-				graphical_regions = { graphical_siberia graphical_western }
+				graphical_regions = { graphical_siberia graphical_western graphical_steppe }
 			}	
+			
+			#Siberian Fallback
+			asset = {
+				type = pdxmesh
+				names = { slavic_city_02_a_mesh slavic_city_02_b_mesh }
+				illustration = @holding_illustration_lossoth
+				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/western_city" soundparameter = { "Tier" = 2 } }
+				graphical_cultures = { mena_building_gfx indian_building_gfx mediterranean_building_gfx western_building_gfx steppe_building_gfx iranian_building_gfx norse_building_gfx }
+				graphical_regions = { graphical_siberia }
+			}
 
 		### Hobbit ###
 			asset = {
@@ -1963,7 +1893,7 @@ city_03 = {
 				illustration = @holding_illustration_hobbit
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 2 } }
 				graphical_cultures = { hobbit_building_gfx }
-				graphical_regions = { graphical_western graphical_mediterranean graphical_india }
+				graphical_regions = { graphical_western graphical_steppe graphical_mediterranean graphical_india }
 			}
 
 		### Druedain & Daen ###
@@ -1973,7 +1903,7 @@ city_03 = {
 				illustration = @holding_illustration_celtic
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 2 } }
 				graphical_cultures = { druedain_building_gfx daen_building_gfx }
-				graphical_regions = { graphical_western graphical_india }
+				graphical_regions = { graphical_western graphical_steppe graphical_india }
 			}
 	
 		### Rhun ###
@@ -1982,7 +1912,7 @@ city_03 = {
 				name = building_japanese_city_02_mesh
 				illustration = @holding_illustration_india
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/indian_city" soundparameter = { "Tier" = 2 } }
-				graphical_cultures = { rhun_building_gfx }
+				graphical_cultures = { steppe_building_gfx rhun_building_gfx }
 				graphical_regions = { graphical_western graphical_mediterranean graphical_mena graphical_india graphical_steppe }
 			}
 
@@ -1993,7 +1923,7 @@ city_03 = {
 				illustration = @holding_illustration_ethiopian
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/mena_castle" soundparameter = { "Tier" = 2 } }
 				graphical_cultures = { harshandatt_building_gfx nafarati_building_gfx }
-				graphical_regions = { graphical_western graphical_india graphical_mena graphical_thani_hazad }
+				graphical_regions = { graphical_western graphical_steppe graphical_india graphical_mena graphical_thani_hazad }
 			}
 			
 		### Tamfukan ###
@@ -2023,7 +1953,7 @@ city_03 = {
 				illustration = @holding_illustration_berber
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/mena_castle" soundparameter = { "Tier" = 2 } }
 				graphical_cultures = { arabic_group_building_gfx berber_group_building_gfx }
-				graphical_regions = { graphical_mena graphical_western graphical_umbarian graphical_adunaic graphical_thani_hazad }
+				graphical_regions = { graphical_mena graphical_western graphical_steppe graphical_umbarian graphical_adunaic graphical_thani_hazad }
 			}
 	
 		### Old Easterling ###
@@ -2053,7 +1983,7 @@ city_03 = {
 				illustration = @holding_illustration_western
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 2 } }
 				graphical_cultures = { dwarven_building_gfx }
-				graphical_regions = { graphical_underground graphical_western }
+				graphical_regions = { graphical_underground graphical_western graphical_steppe }
 			}
 			
 		#Created so that cultures that culture convert in the new Umbar, Adunaic, and Thani Hazad regions get building models that ARE NOT the Numenorean ones. 
@@ -2307,6 +2237,7 @@ city_04 = {
 			illustration = @holding_illustration_western
 			soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/indian_city" soundparameter = { "Tier" = 2 } }
 			graphical_cultures = { indian_building_gfx tibetan_building_gfx }
+			graphical_regions = { graphical_western graphical_steppe }
 		}
 		asset = {
 			type = pdxmesh
@@ -2469,40 +2400,7 @@ city_04 = {
 			graphical_regions = { graphical_mediterranean }
 		}
 
-		#Steppe fallbacks
-		#In steppe
-		asset = {
-			type = pdxmesh
-			names = {
-				"building_mena_city_02_mesh"
-			}
-			illustration = @holding_illustration_mena
-			soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/mena_city" soundparameter = { "Tier" = 3 } }
-			graphical_cultures = { steppe_building_gfx }
-			graphical_regions = { graphical_steppe }
-		}
-		asset = {
-			type = pdxmesh
-			names = {
-				"building_mena_city_02_mesh"
-			}
-			illustration = @holding_illustration_mena
-			soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/mena_city" soundparameter = { "Tier" = 3 } }
-			graphical_cultures = { steppe_building_gfx }
-			graphical_regions = { graphical_siberia }
-		}
-
 		#Elsewhere
-		asset = {
-			type = pdxmesh
-			names = {
-				"building_western_city_02_mesh"
-			}
-			illustration = @holding_illustration_western
-			soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/western_city" soundparameter = { "Tier" = 2 } }
-			graphical_cultures = { steppe_building_gfx }
-			graphical_regions = { graphical_western }
-		}
 		asset = {
 			type = pdxmesh
 			names = {
@@ -2590,8 +2488,8 @@ city_04 = {
 				name = building_dunedain_city_02_mesh
 				illustration = @holding_illustration_numenorean
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/mediterranean_city" soundparameter = { "Tier" = 2 } }
-				graphical_cultures = { arnorian_building_gfx numenorean_building_gfx }
-				graphical_regions = { graphical_western }
+				graphical_cultures = { arnorian_building_gfx }
+				graphical_regions = { graphical_western graphical_siberia }
 			}
 
 		### Dunedain ###
@@ -2600,8 +2498,8 @@ city_04 = {
 				name = gondor_city_02_mesh
 				illustration = @holding_illustration_numenorean
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/mediterranean_city" soundparameter = { "Tier" = 2 } }
-				graphical_cultures = { dunedain_building_gfx kharadunaic_building_gfx }
-				graphical_regions = { graphical_western }
+				graphical_cultures = { dunedain_building_gfx numenorean_building_gfx kharadunaic_building_gfx elven_building_gfx }
+				graphical_regions = { graphical_western graphical_steppe graphical_siberia graphical_mediterranean graphical_underground }
 			}
 
 		### Umbarian ###
@@ -2641,7 +2539,7 @@ city_04 = {
 				illustration = @holding_illustration_orc
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/western_city" soundparameter = { "Tier" = 2 } }
 				graphical_cultures = { orc_building_gfx }
-				graphical_regions = { graphical_western graphical_steppe graphical_underground }
+				graphical_regions = { graphical_western graphical_steppe graphical_underground graphical_siberia }
 			}
 
 		### Rohirrim ###
@@ -2651,7 +2549,7 @@ city_04 = {
 				illustration = @holding_illustration_western
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/western_city" soundparameter = { "Tier" = 2 } }
 				graphical_cultures = { rohirrim_building_gfx }
-				graphical_regions = { graphical_western }
+				graphical_regions = { graphical_western graphical_steppe }
 			}
 
 		### Baradhrim ###
@@ -2661,7 +2559,17 @@ city_04 = {
 				illustration = @holding_illustration_lossoth
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/western_city" soundparameter = { "Tier" = 2 } }
 				graphical_cultures = { baradhrim_building_gfx }
-				graphical_regions = { graphical_siberia graphical_western }
+				graphical_regions = { graphical_siberia graphical_western graphical_steppe }
+			}
+			
+			#Siberian Fallback
+			asset = {
+				type = pdxmesh
+				names = { slavic_city_02_a_mesh slavic_city_02_b_mesh }
+				illustration = @holding_illustration_lossoth
+				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/western_city" soundparameter = { "Tier" = 2 } }
+				graphical_cultures = { mena_building_gfx indian_building_gfx mediterranean_building_gfx western_building_gfx steppe_building_gfx iranian_building_gfx norse_building_gfx }
+				graphical_regions = { graphical_siberia }
 			}
 
 		### Hobbit ###
@@ -2671,7 +2579,7 @@ city_04 = {
 				illustration = @holding_illustration_hobbit
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 2 } }
 				graphical_cultures = { hobbit_building_gfx }
-				graphical_regions = { graphical_western graphical_mediterranean graphical_india }
+				graphical_regions = { graphical_western graphical_steppe graphical_mediterranean graphical_india }
 			}
 
 		### Druedain & Daen ###
@@ -2681,7 +2589,7 @@ city_04 = {
 				illustration = @holding_illustration_celtic
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 2 } }
 				graphical_cultures = { druedain_building_gfx daen_building_gfx }
-				graphical_regions = { graphical_western graphical_india }
+				graphical_regions = { graphical_western graphical_steppe graphical_india }
 			}
 	
 		### Rhun ###
@@ -2690,7 +2598,7 @@ city_04 = {
 				name = building_japanese_city_02_mesh
 				illustration = @holding_illustration_india
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/City/indian_city" soundparameter = { "Tier" = 2 } }
-				graphical_cultures = { rhun_building_gfx }
+				graphical_cultures = { steppe_building_gfx rhun_building_gfx }
 				graphical_regions = { graphical_western graphical_mediterranean graphical_mena graphical_india graphical_steppe }
 			}
 
@@ -2701,7 +2609,7 @@ city_04 = {
 				illustration = @holding_illustration_ethiopian
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/mena_castle" soundparameter = { "Tier" = 3 } }
 				graphical_cultures = { harshandatt_building_gfx nafarati_building_gfx }
-				graphical_regions = { graphical_western graphical_india graphical_mena graphical_thani_hazad }
+				graphical_regions = { graphical_western graphical_steppe graphical_india graphical_mena graphical_thani_hazad }
 			}
 			
 		### Tamfukan ###
@@ -2731,7 +2639,7 @@ city_04 = {
 				illustration = @holding_illustration_berber
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/mena_castle" soundparameter = { "Tier" = 3 } }
 				graphical_cultures = { arabic_group_building_gfx berber_group_building_gfx }
-				graphical_regions = { graphical_mena graphical_western graphical_umbarian graphical_adunaic graphical_thani_hazad }
+				graphical_regions = { graphical_mena graphical_western graphical_steppe graphical_umbarian graphical_adunaic graphical_thani_hazad }
 			}
 	
 		### Old Easterling ###
@@ -2761,7 +2669,7 @@ city_04 = {
 				illustration = @holding_illustration_western
 				soundeffect = { soundeffect = "event:/SFX/Ambience/3DMapEmitters/Holdings/Castle/western_castle" soundparameter = { "Tier" = 3 } }
 				graphical_cultures = { dwarven_building_gfx }
-				graphical_regions = { graphical_underground graphical_western }
+				graphical_regions = { graphical_underground graphical_western graphical_steppe }
 			}
 			
 		#Created so that cultures that culture convert in the new Umbar, Adunaic, and Thani Hazad regions get building models that ARE NOT the Numenorean ones. 

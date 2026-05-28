@@ -7,7 +7,7 @@
  rohan.0100.b: "Let them handle the Orcs alone, if they care not for their oaths."
 
  rohan.0101.opening: "My Errant Subjects,"
- rohan.0101.desc: "[sender.GetTitledFirstName] calls upon you to uphold your allegiance to Eorl's line and safeguard the territories of [GetTitleByKey('k_rohan').GetNameNoTier]. Not long ago, we allowed you to settle our northern frontier, as we recognized you as kin of the Éothéod. The time has come to renew your oaths, to protect the lands of [GetTitleByKey('d_thewold').GetNameNoTier] against the rising threat from Mirkwood."
+ rohan.0101.desc: "[sender.GetTitledFirstName] calls upon you to uphold your allegiance to Eorl's line and safeguard the territories of [GetTitleByKey('k_rohan').GetNameNoTier]. Not long ago, we allowed you to settle our northern frontier, as we recognised you as kin of the [GetCultureByKey('eotheod').GetName]. The time has come to renew your oaths, to protect the lands of [GetTitleByKey('d_thewold').GetNameNoTier] against the rising threat from Mirkwood."
  rohan.0101.a: "We swear fealty to you, [sender.GetFirstNameNoTooltip], King of Rohan."
  rohan.0101.b: "We owe you no loyalty!"
  
@@ -18,6 +18,9 @@
  rohan.0103.opening: "King of the Mark,"
  rohan.0103.desc: "You cannot protect us from the rising shadow! We will find our own path, without you. We owe you no loyalty."
  rohan.0103.a: "Fools."
+
+ rohan.0104.opening: "My Errant Kinsman,"
+ rohan.0104.desc: "Word has reached the Golden Hall of your growing sympathies, and [sender.GetTitledFirstName] calls upon you to remember the heritage that binds us. Though you dwell on the volatile marches of [GetTitleByKey('k_dunland').GetNameNoTier], you are an Eorling by blood, not a wild man of the hills. The King recognises you as true kin of the [GetCultureByKey('eotheod').GetName] and offers you a chance to return fully to the fold, to renew your ancient oaths, and to safeguard the [GetTitleByKey('d_westmarches').GetNameNoTier] under the banner of the Mark."
  
  rohan.1100.t: "The [ROOT.Char.GetTitleAsNameNoTooltip] in the Golden Hall"
  rohan.1100.desc: "Biting wind greets me as the heavy doors of the Meduseld are opened before me. Flags bearing my insignia whip in the cool morning air, and my breath comes out in a white vapor. Dawn lights the rim of the [whitemountains|E] with a pure fire, casting long shadows of the peaks across the plains of Harrowdale.  The long silver line of the Snowbourn courses dimly through the steppe, at this early hour yet untouched by the eye of the sun. A member of my council appears at my side and greets me. “My lord, your people work diligently, but their hands would find new strength if they had sight of their king. Would you deign to make an appearance for your people?”"
@@ -302,7 +305,7 @@
  rohan.4000.c.tt: "You decide to send no one.\n#N This ends this story content#!"
 
  rohan.4002.t: "An Offer from the Dark Lord"
- rohan.4002.desc: "A messenger has come from Mordor, bearing tidings from [GetTitleByKey('e_mordor').GetHolder.GetTitledFirstName] to my liege.\n\n #italic [ROOT.Char.GetTitledFirstName], I commend you on the size and majesty of your herds, unparalleled throughout Middle-earth. As such, I am interested in purchasing some number of the finest black stalions from your royal herds, at whatever price you deam worthy. Surely it would benefit us both to engage in such trade, and I eagerly await your response.#!\n\nAfter a pause, [GetTitleByKey('k_rohan').GetHolder.GetTitledFirstName] turns to me. "What is #italic your #! adivce, [ROOT.Char.GetName]?""
+ rohan.4002.desc: "A messenger has come from Mordor, bearing tidings from [GetTitleByKey('e_mordor').GetHolder.GetTitledFirstName] to my liege.\n\n#italic [ROOT.Char.GetTitledFirstName], I commend you on the size and majesty of your herds, unparalleled throughout Middle-earth. As such, I am interested in purchasing some number of the finest black stalions from your royal herds, at whatever price you deam worthy. Surely it would benefit us both to engage in such trade, and I eagerly await your response.#!\n\nAfter a pause, [GetTitleByKey('k_rohan').GetHolder.GetTitledFirstName] turns to me. "What is #italic your #! adivce, [ROOT.Char.GetName]?""
  rohan.4002.a: "This #italic is#! a good offer..."
  rohan.4002.a.tt: "You advise [GetTitleByKey('k_rohan').GetHolder.GetFirstName] to accept"
  rohan.4002.b: "Since when has [GetTitleByKey('e_mordor').GetHolder.GetFirstName] ever dealt truthfuly?"
@@ -311,7 +314,7 @@
  rohan.4002.c.tt: "You advise [GetTitleByKey('k_rohan').GetHolder.GetFirstName] to reject the offer and slay its bearer"
 
  rohan.4003.t: "An Offer from the Dark Lord"
- rohan.4003.desc: "A messenger has come from Mordor, bearing tidings from [GetTitleByKey('e_mordor').GetHolder.GetTitledFirstName].\n\n #italic [ROOT.Char.GetTitledFirstName], I commend you on the size and majesty of your herds, unparalleled throughout Middle-earth. As such, I am interested in purchasing some number of the finest black stalions from your royal herds, at whatever price you deam worthy. Surely it would benefit us both to engage in such trade, and I eagerly await your response.#!\n\n"
+ rohan.4003.desc: "A messenger has come from Mordor, bearing tidings from [GetTitleByKey('e_mordor').GetHolder.GetTitledFirstName].\n\n#italic [ROOT.Char.GetTitledFirstName], I commend you on the size and majesty of your herds, unparalleled throughout Middle-earth. As such, I am interested in purchasing some number of the finest black stalions from your royal herds, at whatever price you deam worthy. Surely it would benefit us both to engage in such trade, and I eagerly await your response.#!\n\n"
  rohan.4003.desc.accept: "As the messenger finishes reading his statement, [rohan_councillor.GetName] interjects. "Such a wonderful offer, my king, surely we will fetch no better bargin elsewhere, and no better way to gain Mordor's favor!""
  rohan.4003.desc.refuse: "As the messenger finishes reading his statement, [rohan_councillor.GetName] interjects. "Surely not, my king! We know how the Dark Lord treats his beasts, we cannot in good faith send our steeds to such misuse!""
  rohan.4003.desc.refuse_with_sword: "Before even the messenger finishes reading his statement, [rohan_councillor.GetName] leaps to his feet, brandishing his sword.\n\n"Such lies have never before been heard in Meduseld! My king, just give your word and I shall strike this foul creature down where he stands! We cannot trust these vile spawn of [morgothcharacter|E]!""

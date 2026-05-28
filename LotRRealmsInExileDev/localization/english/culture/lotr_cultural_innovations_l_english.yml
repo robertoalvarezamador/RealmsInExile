@@ -5,7 +5,7 @@
  innovation_numenorean_architecture_01_tooltip: "Can construct [buildings|E] [GetBuilding('garrison_tower_01').GetName] and [GetBuilding('courier_stables_01').GetName]\n$EFFECT_LIST_BULLET$Can construct some [special_buildings|E]"
  innovation_numenorean_architecture_02: "Númenórean Architecture II"
  innovation_numenorean_architecture_02_desc: "Númenórean structures were aesthetically pleasing, solidly built and well-adapted to the local conditions."
- innovation_numenorean_architecture_02_tooltip: "Can construct [buildings|E] [GetBuilding('trebuchet_tower_01').GetName] and [GetBuilding('citadel_01').GetName]"
+ innovation_numenorean_architecture_02_tooltip: "Can construct [buildings|E] [GetBuilding('trebuchet_tower_01').GetName]"
  innovation_numenorean_architecture_03: "Númenórean Architecture III" 
  innovation_numenorean_architecture_03_desc: "On Elenna-nórë, the legendary island of Númenor, were built the splendorous houses of the Edain, and beside them grew lush gardens, blessed by the land of the gift. Their handiwork is a reflection of Tol Eressëa."
  innovation_numenorean_architecture_03_tooltip: "Can construct highest levels of [buildings|E] [GetBuilding('trebuchet_tower_01').GetName] and [GetBuilding('citadel_01').GetName]"
@@ -272,6 +272,11 @@
  innovation_axe_hunters: "Axe Hunters"
  innovation_axe_hunters_desc: "Hunting is a necessity, but the game is scarce and well-adapted to the terrain of Dunland. These hunters are experts with their long knives and throwing axes."
  
+ innovation_armored_dunmen_warfare: "Armored Dunmen Warfare"
+ innovation_armored_dunmen_warfare_desc: "The Dunmen warriors have begun to adopt heavier armor forged by the [dwarves|E], allowing them to better withstand the blows of their enemies and fight more effectively in close combat."
+ dunmen_heavy_infantry_unlock: "Dunmen Ironclads"
+ dunmen_heavy_infantry_unlock_flavor: "The Dunmen Ironclads are heavily armored infantry, equipped with sturdy shields and powerful dwarf-made armaments. They are trained to hold the line against enemy charges and protect their comrades in battle."
+
  innovation_daen_shipbuilding: "[daen|E] Boatbuilding"
  innovation_daen_shipbuilding_desc: "The longboats of the [daen|E] are used for both trade and war, being able to navigate the rough tributaries of the Gwathló."
 
@@ -300,13 +305,11 @@
  hillmen_pikemen: "Hillmen Longpikes"
  hillmen_pikemen_flavor: "The terrain of Rhudaur has forced the Hillmen to become proficient in the use of long spears to employ the elevations to their advantage and reach over their enemies."
 
-
  ### Gwaithurim ###
  innovation_gwathuirim_warriors: "Warriors of the Gwathuirim"
  innovation_gwathuirim_warriors_desc: "The Gwathuirim, often skirmishing with each other and their neighbours, have developed a martial culture that produces potent men. Each of them willing to give their lives for their home."
  innovation_mountain_riders: "Mountain Riders"
  innovation_mountain_riders_desc: "Their horses, bred for mountain terrain, are sturdy in battle. The riders outfitted with heirloom heavy armour."
-
 
  culture_parameter_unlock_maa_clan_swordsmen: "Can recruit [GetMaA('clan_swordsmen').GetName] as [men_at_arms|E]"
  clan_swordsmen: "Claidmor Warriors"
@@ -454,6 +457,10 @@
  risen_carrion_flavor: "Dugout from the desert, these dry-corpses reanimated are thirsty for the living. Perhaps only those who serve [zigur|E] should raise them, yet the unnatural process is known to the Pûstic."
  karna_watchers: "Watchers of Kârna"
  karna_watchers_flavor: ""
+ innovation_qarsa_warfare: "Qarsa Warfare"
+ innovation_qarsa_warfare_desc: "In the borderlands between Bellakar and the Dune Sea, war is fought often, and swiftly. Deadly riders scout their enemies and bring reports to their masters, wielding spears and sabres in combat with deadly skill."
+ qarsag_outriders: "Qarsag Outriders"
+ qarsag_outriders_flavor: "These outriders can maneuver the treacherous borderlands of the Dune Sea with ease, striking swift and expectedly when an uprepared enemy dares to enter their domain."
 
  innovation_scorpion_domestication: "Scorpion Domestication"
  innovation_scorpion_domestication_desc: "This culture has a tradition of domesticating the great Giant Scorpion of the Dune Sea."
@@ -594,8 +601,8 @@
  knights_of_kharadune_flavor: "Hailing from the flat, windswept lands of Kharadûnê, the Knights in many ways are the cream of southern Adûnâi nobility, in whom flows purest the blood of Númenor."
  
  ### Indentured Conscripts ###
- innovation_conscripts_warfare: "Indentured Conscripts"
- innovation_conscripts_warfare_desc: "These conscripts, often drawn from the lower echelons of society or conquered territories by the lords of [anbalkumagan|e], are bound by rigorous contracts that demand years of unwavering service in exchange for the promise of eventual freedom or land ownership. The conscripts are driven more by fear of their overseers and the harsh punishments for disobedience than by any sense of loyalty or duty. Morale is perpetually low, and desertion is a common occurrence, though few manage to escape the iron grip of the [anbalukkhori|E] enforcers. Their training is of a bare minimum, often rushed and inadequate, leaving them ill-suited for the brutality of war. They are most often used as human shields by the more armored core of Anbalûkkhôri armies."
+  #  innovation_conscripts_warfare: "Indentured Conscripts"
+  #  innovation_conscripts_warfare_desc: "These conscripts, often drawn from the lower echelons of society or conquered territories by the lords of [anbalkumagan|e], are bound by rigorous contracts that demand years of unwavering service in exchange for the promise of eventual freedom or land ownership. The conscripts are driven more by fear of their overseers and the harsh punishments for disobedience than by any sense of loyalty or duty. Morale is perpetually low, and desertion is a common occurrence, though few manage to escape the iron grip of the [anbalukkhori|E] enforcers. Their training is of a bare minimum, often rushed and inadequate, leaving them ill-suited for the brutality of war. They are most often used as human shields by the more armored core of Anbalûkkhôri armies."
  indentured_conscripts: "Indentured Conscripts"
  indentured_conscripts_flavor: "Whether through debt or warfare, these poor souls have, in one way or another, become indentured servants to the state, which has assigned them the duties of foot soldiers in its armies."
  
@@ -642,6 +649,8 @@
  wainriders_flavor: "Companies of great wains, these semi-nomadic people are fierce in the field, training even their women in feats of arms to defend their camps."
  logath_horsearchers: "Logath Horse Archers"
  logath_horsearchers_flavor: "The semi-nomadic Logath tribes often travel great distances across the northern plains, using bows as their preferred weapon in mounted combat."
+ rhunnic_war_drakes: "Rhúnnic War Drakes"
+ rhunnic_war_drakes_flavor: "War Drakes of [rhun|E] are an extraordinarily rare sight, even in the eastern lands of [middleearth|E]. These territorial reptilian creatures harbour a vicious nature – their powerful jaws can snap a man’s arm in two and the venom they inject leaves their prey weakened and helpless. Sometimes, a particularly wealthy - or zealous - Easterling leader will purchase some of these beasts when they go to war. Not only are they dangerous creatures but they are also the pride of the Cult of Kerkassk."
 
  ### Dale ###
  culture_parameter_unlock_maa_dale_bowmen: "Can recruit [GetMaA('dale_bowmen').GetName] as [men_at_arms|E]"
@@ -943,6 +952,7 @@
  unlock_maa_hasharin: "Can recruit [GetMaA('hasharin').GetName] as [men_at_arms|E]" 
  unlock_maa_desert_screamers: "Can recruit [GetMaA('desert_screamers').GetName] as [men_at_arms|E]" 
  unlock_maa_giant_scorpions: "Can recruit [GetMaA('giant_scorpions').GetName] as [men_at_arms|E]" 
+ unlock_maa_qarsag_outriders: "Can recruit [GetMaA('qarsag_outriders').GetName] as [men_at_arms|E]" 
  ### Dalringi ###
  unlock_maa_dale_bowmen: "Can recruit [GetMaA('dale_bowmen').GetName] as [men_at_arms|E]"
  unlock_maa_dale_pikes: "Can recruit [GetMaA('dale_pikes').GetName] as [men_at_arms|E]"

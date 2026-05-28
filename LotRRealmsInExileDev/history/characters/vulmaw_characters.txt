@@ -7,17 +7,85 @@
 #### Contents ####
 # Szôranh's Crew - "The Dragon at World's End" hidden raiders of Thani hazad 
 
+lineofszoranh0 = {
+	name = Khua_a_n
+	
+    religion = faith_nlkum_kadir
+    culture = vulmaw
 
+	sexuality = heterosexual
+	
+    trait = sadistic
+    trait = vengeful
+    trait = gregarious
+
+    trait = education_learning_1
+
+    diplomacy = 4
+    martial = 6
+    stewardship = 3
+    intrigue = 5
+    learning = 6
+
+    prowess = 4
+    
+	6971.1.1 = {
+        birth = yes
+    }
+
+    6995.1.1 = {
+		add_spouse = lineofszoranh0wife
+    }	
+
+    7023.9.20 = {
+        death = { death_reason = death_drowned } 
+    }
+}
+
+lineofszoranh0wife = {
+	name = Shuri_i_n
+    female = yes
+
+    religion = faith_nlkum_kadir
+    culture = vulmaw
+
+	sexuality = heterosexual
+	
+    trait = honest
+    trait = callous
+    trait = shy
+
+    trait = education_stewardship_2
+
+    diplomacy = 5
+    martial = 4
+    stewardship = 7
+    intrigue = 2
+    learning = 6
+
+    prowess = 4
+    
+	6974.1.1 = {
+        birth = yes
+    }
+
+    7023.9.20 = {
+        death = { death_reason = death_drowned } 
+    }
+}
 
 # Szôranh's Crew
 
 lineofszoranh1 = {
 	name = Szo_o_ranh
 	
+    dynasty = dynasty_kebtsiihta
     religion = faith_nlkum_kadir
     culture = vulmaw
-	
-    dynasty = dynasty_kebtsiihta
+
+    father = lineofszoranh0
+    mother = lineofszoranh0wife
+
 	dna = szoranh_dna
 
 	sexuality = homosexual
@@ -51,11 +119,11 @@ lineofszoranh1 = {
         give_nickname = nick_dragon_at_world_end
         # add_character_flag = converted_culture_this_lifetime
         add_character_flag = converted_culture_this_lifetime_ai
-        add_character_flag = no_auto_family
+        add_character_flag = do_not_generate_starting_family
     }
 
     7026.1.1 = {
-		add_spouse = lineofszoranh3
+		add_spouse = lineofszoranh2
     }	
 
     7071.9.20 = {
@@ -63,64 +131,10 @@ lineofszoranh1 = {
     }
 }
 
-lineofszoranh2 = { # Bhalrîm
-	name = Bhalri_i_m
-	dna = bhalrim_dna
-	
-    dynasty = dynasty_kebtsiihta
-    religion = faith_nlkum_kadir
-    culture = vulmaw
-	
-	sexuality = homosexual
-	
-    trait = patient
-    trait = sadistic
-    trait = stubborn
-
-    trait = education_martial_4
-
-    trait = torturer
-    trait = physique_good_2
-    trait = viking
-    trait = lifestyle_blademaster
-    trait = aggressive_attacker
-    trait = deviant
-	trait = scarred
-
-    diplomacy = 5
-    martial = 14
-    stewardship = 2
-    intrigue = 6
-    learning = 14
-
-    prowess = 7
-    
-	7000.1.1 = {
-        birth = yes
-        add_trait_xp = {
-            trait = lifestyle_blademaster
-            value = 65
-        }
-        give_nickname = nick_scarlet_sword
-        add_character_flag = converted_culture_this_lifetime_ai
-        add_character_flag = no_auto_family
-    }
-    7026.1.1 = {
-        effect = {
-			set_relation_soulmate = character:lineofszoranh1
-		}
-	}
-
-    7071.9.20 = {
-        death = { death_reason = death_vanished } 
-    }
-}
-
-lineofszoranh3 = {
+lineofszoranh2 = {
 	name = Zhi_i_rl
     female= yes
 	
-    #dynasty = dynasty_kebtsiihta
     religion = faith_nlkum_kadir
     culture = vulmaw
 	
@@ -154,7 +168,7 @@ lineofszoranh3 = {
             value = 65
         }
         add_character_flag = converted_culture_this_lifetime_ai
-        add_character_flag = no_auto_family
+        add_character_flag = do_not_generate_starting_family
     }
 
     7030.1.1 = {
@@ -171,13 +185,119 @@ lineofszoranh3 = {
     }
 }
 
+lineofbhalrimscarletsword = { # Bhalrîm
+	name = Bhalri_i_m
+	dna = bhalrim_dna
+
+    religion = faith_nlkum_kadir
+    culture = vulmaw
+	
+	sexuality = homosexual
+	
+    trait = patient
+    trait = sadistic
+    trait = stubborn
+
+    trait = education_martial_4
+
+    trait = torturer
+    trait = physique_good_2
+    trait = viking
+    trait = lifestyle_blademaster
+    trait = aggressive_attacker
+    trait = deviant
+	trait = scarred
+
+    diplomacy = 5
+    martial = 14
+    stewardship = 2
+    intrigue = 6
+    learning = 14
+
+    prowess = 7
+    
+	7003.1.1 = {
+        birth = yes
+        add_trait_xp = {
+            trait = lifestyle_blademaster
+            value = 65
+        }
+        give_nickname = nick_scarlet_sword
+        add_character_flag = converted_culture_this_lifetime_ai
+        add_character_flag = do_not_generate_starting_family
+    }
+    7026.1.1 = {
+        effect = {
+			set_relation_soulmate = character:lineofszoranh1
+		}
+	}
+
+    7071.9.20 = {
+        death = { death_reason = death_vanished } 
+    }
+}
+
 ### Line of Akvulmes ###
-lineofakvulmes1 = {
+lineofakvulmes0 = {
+    name = Dhara_a_m
+
+    religion = faith_nlkum_kadir
+    culture = vulmaw
+
+    sexuality = heterosexual
+
+    trait = brave
+    trait = gregarious
+    trait = stubborn
+
+    diplomacy = 4
+    martial = 7
+    stewardship = 5
+    intrigue = 5
+    learning = 5
+    prowess = 9
+
+    trait = education_martial_2
+
+    5300.1.19 = {
+        birth = yes
+    }
+
+    5328.8.27 = {
+        add_spouse = lineofakvulmes0wife
+    }
+
+    5384.9.18 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+lineofakvulmes0wife = {
+    name = Lho_o_adu_u_r
+    female = yes
+
+    religion = faith_nlkum_kadir
+    culture = vulmaw
+
+    sexuality = heterosexual
+
+    5306.5.21 = {
+        birth = yes
+    }
+
+    5373.9.18 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofakvulmes1 = { # Rise of Angmar start date ruler
     name = Tha_a_nselo_o_
 
     dynasty = dynasty_akvulmes
     religion = faith_nlkum_kadir
     culture = vulmaw
+
+    father = lineofakvulmes0
+    mother = lineofakvulmes0wife
 
     sexuality = heterosexual
 

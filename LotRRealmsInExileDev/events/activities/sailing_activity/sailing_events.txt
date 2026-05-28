@@ -6340,7 +6340,7 @@ sailing.3202 = {
 					}
 				}
 				custom_tooltip = sailing.3202.a.failure.tt
-				hidden_effect = { death = { death_reason = death_perished_at_sea } }
+				hidden_effect = { death = { death_reason = death_drowned } }
 			}
 		}
 	}
@@ -6396,7 +6396,7 @@ sailing.3202 = {
 					}
 				}
 				custom_tooltip = sailing.3202.a.failure.tt
-				hidden_effect = { death = { death_reason = death_perished_at_sea } }
+				hidden_effect = { death = { death_reason = death_drowned } }
 			}
 		}
 	}
@@ -6682,7 +6682,7 @@ sailing.3304 = {
 	}
 	right_portrait = {
 		character = scope:mutiny_leader
-		animation = callous
+		animation = personality_callous
 	}
 
 	immediate = {
@@ -18420,7 +18420,7 @@ sailing.5207 = { # Border of the Woodland realm - Raft-elves
 		}
 	}
 	trigger = { title:k_lasgalen.holder = { is_elf = yes } }
-	on_trigger_fail = { trigger_event = { id = sailing.9001 days = 15 } }
+	on_trigger_fail = { trigger_event = { id = sailing.9001 days = 15 } } # Aerien note: make an event for this edge case
 	immediate = {
 		hidden_effect = {
 			create_character = {
@@ -19521,11 +19521,11 @@ sailing.9110 = {
 
 	left_portrait = {
 		character = root
-		animation = rage
+		animation = personality_rational
 	}
 	right_portrait = {
 		character = scope:first_mate
-		animation = rage
+		animation = personality_callous
 	}
 
 	immediate = {
@@ -19702,11 +19702,11 @@ sailing.9111 = {
 
 	left_portrait = {
 		character = root
-		animation = anger
+		animation = survey
 	}
 	right_portrait = {
 		character = scope:first_mate
-		animation = anger
+		animation = marshal
 	}
 
 	option = { # Attack
@@ -19894,11 +19894,11 @@ sailing.9114 = {
 
 	left_portrait = {
 		character = root
-		animation = rage
+		animation = marshal
 	}
 	right_portrait = {
 		character = scope:first_mate
-		animation = rage
+		animation = personality_callous
 	}
 
 	immediate = {
@@ -20142,11 +20142,11 @@ sailing.9120 = {
 
 	left_portrait = {
 		character = root
-		animation = anger
+		animation = survey
 	}
 	right_portrait = {
 		character = scope:first_mate
-		animation = anger
+		animation = pondering
 	}
 
 	option = { # Attack
@@ -20435,11 +20435,11 @@ sailing.9130 = {
 
 	left_portrait = {
 		character = root
-		animation = anger
+		animation = marshal
 	}
 	right_portrait = {
 		character = scope:first_mate
-		animation = anger
+		animation = throne_room_two_handed_passive_1
 	}
 	trigger = {
 		exists = scope:selected_piracy_destination
@@ -20710,7 +20710,7 @@ sailing.9131 = {
 
 	left_portrait = {
 		character = root
-		animation = anger
+		animation = celebrate_sword
 	}
 	right_portrait = {
 		character = scope:dueled_pirate

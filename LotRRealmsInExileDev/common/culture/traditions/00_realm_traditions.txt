@@ -267,6 +267,9 @@ tradition_republican_legacy = {
 				}
 			}
 		}
+		scope:character = {
+			NOT = { is_elf = yes }
+		}
 		trigger_if = { #LotR
             limit = {
                 scope:replacing ?= culture_tradition:tradition_variag_succession
@@ -1994,7 +1997,9 @@ tradition_fervent_temple_builders = {
 				}
 			}
 		}
-
+		scope:character = {
+			NOT = { is_elf = yes }
+		}
 		trigger_if = { #LotR
             limit = {
                 scope:replacing ?= culture_tradition:tradition_variag_succession
@@ -2402,7 +2407,9 @@ tradition_parochialism = {
 				}
 			}
 		}
-	
+		scope:character = {
+			NOT = { is_elf = yes }
+		}
 		trigger_if = { #LotR
             limit = {
                 scope:replacing ?= culture_tradition:tradition_variag_succession

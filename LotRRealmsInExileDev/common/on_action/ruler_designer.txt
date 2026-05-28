@@ -141,5 +141,32 @@ on_ruler_designer_finished = {
 			}
 			assign_completed_exams_based_on_title_tier_effect = yes
 		}
+		if = {
+			limit =  {
+				OR = {
+					culture = culture:istari
+					culture = culture:istari_evil
+				}
+				NOT = { has_trait = istari }
+			}
+			add_trait = istari
+		}
+		if = {
+			limit =  {
+				OR = {
+					culture = culture:maiar
+					culture = culture:maiar_fallen
+				}
+				NOT = { has_trait = maiar }
+			}
+			add_trait = maiar
+		}
+		if = {
+			limit =  {
+				has_culture = culture:ringwraith
+				NOT = { has_trait = nazgul }
+			}
+			add_trait = nazgul
+		}
 	}
 }

@@ -2577,7 +2577,7 @@ ancestor_veneration.0204 = { # Úri IV
 		animate_if_dead = yes
     }
 	left_portrait = {
-      	character = character:lineofuriIV
+      	character = character:lineofdurinIV
        	animation = aggressive_longaxe
 		animate_if_dead = yes
 		triggered_outfit = {
@@ -3121,11 +3121,11 @@ ancestor_veneration.0304 = { # Dwálin IV
         animation = admiration
 		animate_if_dead = yes
     }
-	lower_right_portrait = { # Add Wildwood Queen Dardariann later
+	lower_right_portrait = {
 		character = character:lineofnurwe3
 	}
 	lower_center_portrait = {
-		character = character:lineofdurin44
+		character = character:lineofdurin42
 	}
 	lower_left_portrait = {
 		character = character:lineofbavorIV
@@ -3603,7 +3603,7 @@ ancestor_veneration.0404 = { # Sindri IV, the Burned
 		}
     }
 	left_portrait = {
-     	character = character:lineofsindriIV
+     	character = character:lineofdurinIV
         animation = personality_vengeful
 		animate_if_dead = yes
     }
@@ -9460,5 +9460,221 @@ ancestor_veneration.9020 = { # The Broadbeam Implication
 	option = { # When will Elves and Dwarves ever forget their ancient grudges?
 		name = ancestor_veneration.9020.c 
 		add_diplomacy_lifestyle_xp = 100 
+	}
+}
+
+ancestor_veneration.9021 = { # A Lasting Language
+	type = activity_event
+	content_source = realms_dlc
+	title = ancestor_veneration.9021.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { is_good_undying = yes }
+				desc = ancestor_veneration.9021.desc.saruman
+			}
+			desc = ancestor_veneration.9021.desc
+		}
+	}
+	theme = ancestor_veneration_activity
+	
+	right_portrait = {
+		character = root
+		animation = boredom
+	}
+	
+	cooldown = { years = 1 }
+
+	option = { # What a silly piece! Our language is as hardy as our people.
+		name = {
+			text = {
+				first_valid = {
+					triggered_desc = { # Saruman version
+						trigger = { is_good_undying = yes }
+						desc = ancestor_veneration.9021.a.saruman
+					}
+					desc = ancestor_veneration.9021.a
+				}
+			}
+		}
+		if = {
+			limit = { has_trait = lifestyle_archivist }
+			if = {
+				limit = {
+					OR = {
+						scope:activity = {
+							has_activity_option = {
+								category = special_type
+								option = ancestor_veneration_type_standard
+							}
+						}
+						scope:activity = {
+							has_activity_option = {
+								category = special_type
+								option = ancestor_veneration_type_saruman
+							}
+						}
+					}
+				}
+				random = {
+					chance = 50
+					add_trait_xp = {
+						trait = lifestyle_archivist
+						track = historian
+						value = 5
+					}
+				}
+			}
+		}	
+		else = {
+			random = {
+				chance = 25
+				add_trait = lifestyle_archivist
+			}
+		}
+	}
+}
+
+ancestor_veneration.9022 = { # The Language of the Anvils
+	type = activity_event
+	content_source = realms_dlc
+	title = ancestor_veneration.9022.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { is_good_undying = yes }
+				desc = ancestor_veneration.9022.desc.saruman
+			}
+			desc = ancestor_veneration.9022.desc
+		}
+	}
+	theme = ancestor_veneration_activity
+	
+	right_portrait = {
+		character = root
+		animation = war_defender
+	}
+	
+	cooldown = { years = 1 }
+
+	option = { # What a silly piece! Our language is as hardy as our people.
+		name = {
+			text = {
+				first_valid = {
+					triggered_desc = { # Saruman version
+						trigger = { is_good_undying = yes }
+						desc = ancestor_veneration.9022.a.saruman
+					}
+					desc = ancestor_veneration.9022.a
+				}
+			}
+		}
+		if = {
+			limit = { has_trait = lifestyle_archivist }
+			if = {
+				limit = {
+					OR = {
+						scope:activity = {
+							has_activity_option = {
+								category = special_type
+								option = ancestor_veneration_type_standard
+							}
+						}
+						scope:activity = {
+							has_activity_option = {
+								category = special_type
+								option = ancestor_veneration_type_saruman
+							}
+						}
+					}
+				}
+				random = {
+					chance = 50
+					add_trait_xp = {
+						trait = lifestyle_archivist
+						track = historian
+						value = 5
+					}
+				}
+			}
+		}	
+		else = {
+			random = {
+				chance = 25
+				add_trait = lifestyle_archivist
+			}
+		}
+	}
+}
+
+ancestor_veneration.9023 = { # The Stone Fleets of the Deep
+	type = activity_event
+	content_source = realms_dlc
+	title = ancestor_veneration.9023.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { is_good_undying = yes }
+				desc = ancestor_veneration.9023.desc.saruman
+			}
+			desc = ancestor_veneration.9023.desc
+		}
+	}
+	theme = ancestor_veneration_activity
+	
+	right_portrait = {
+		character = root
+		animation = boredom
+	}
+	
+	cooldown = { years = 1 }
+
+	option = { # What a silly piece! Our language is as hardy as our people.
+		name = {
+			text = {
+				first_valid = {
+					triggered_desc = { # Saruman version
+						trigger = { is_good_undying = yes }
+						desc = ancestor_veneration.9023.a.saruman
+					}
+					desc = ancestor_veneration.9023.a
+				}
+			}
+		}
+		if = {
+			limit = { has_trait = lifestyle_archivist }
+			if = {
+				limit = {
+					OR = {
+						scope:activity = {
+							has_activity_option = {
+								category = special_type
+								option = ancestor_veneration_type_standard
+							}
+						}
+						scope:activity = {
+							has_activity_option = {
+								category = special_type
+								option = ancestor_veneration_type_saruman
+							}
+						}
+					}
+				}
+				random = {
+					chance = 50
+					add_trait_xp = {
+						trait = lifestyle_archivist
+						track = historian
+						value = 5
+					}
+				}
+			}
+		}	
+		else = {
+			random = {
+				chance = 25
+				add_trait = lifestyle_archivist
+			}
+		}
 	}
 }

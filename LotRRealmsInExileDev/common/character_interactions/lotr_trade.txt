@@ -16,12 +16,12 @@ buy_resource_interaction = {
 		NOT = {
 			scope:recipient = scope:actor
 		}
-		scope:actor = {			
+		scope:actor = {
 			NOT = { has_culture = culture:wastelands }
 			is_in_valinor = no
 			has_perk = material_knowledge_perk
 		}
-		scope:recipient = {			
+		scope:recipient = {
 			NOT = { has_culture = culture:wastelands }
 			is_in_valinor = no
 		}
@@ -90,6 +90,28 @@ buy_resource_interaction = {
 				scope:actor = { NOT = { culture = culture:noldor } }
 				scope:recipient = { culture = culture:noldor }
 			}
+			AND = {
+				scope:actor = { is_landless_adventurer = yes }
+				scope:recipient = {
+					OR = {
+						scope:recipient = { contains_prospecting_modifier = { PROSPECTING_MODIFIER = mining_mithril_province_modifier } }
+						scope:recipient = { contains_prospecting_modifier = { PROSPECTING_MODIFIER = mining_gold_province_modifier } }
+						scope:recipient = { contains_prospecting_modifier = { PROSPECTING_MODIFIER = mining_silver_province_modifier } }
+						scope:recipient = { contains_prospecting_modifier = { PROSPECTING_MODIFIER = mining_iron_province_modifier } }
+						scope:recipient = { contains_prospecting_modifier = { PROSPECTING_MODIFIER = mining_copper_province_modifier } }
+						scope:recipient = { contains_prospecting_modifier = { PROSPECTING_MODIFIER = mining_tin_province_modifier } }
+						scope:recipient = { contains_prospecting_modifier = { PROSPECTING_MODIFIER = mining_lead_province_modifier } }
+						scope:recipient = { contains_prospecting_modifier = { PROSPECTING_MODIFIER = mining_diamond_province_modifier } }
+						scope:recipient = { contains_prospecting_modifier = { PROSPECTING_MODIFIER = mining_ruby_province_modifier } }
+						scope:recipient = { contains_prospecting_modifier = { PROSPECTING_MODIFIER = mining_sapphire_province_modifier } }
+						scope:recipient = { contains_prospecting_modifier = { PROSPECTING_MODIFIER = mining_emerald_province_modifier } }
+						scope:recipient = { contains_prospecting_modifier = { PROSPECTING_MODIFIER = mining_amethyst_province_modifier } }
+						scope:recipient = { contains_prospecting_modifier = { PROSPECTING_MODIFIER = mining_onyx_province_modifier } }
+						scope:recipient = { contains_prospecting_modifier = { PROSPECTING_MODIFIER = mining_peridot_province_modifier } }
+						scope:recipient = { contains_prospecting_modifier = { PROSPECTING_MODIFIER = mining_quartz_province_modifier } }
+					}
+				}
+			}
 		}
 		# has_trait = lifestyle_artifact_crafting
 		# NOTE - may link to perk in the future, possibly condition sharing vassal resources on vassal contract
@@ -105,7 +127,7 @@ buy_resource_interaction = {
 
 	auto_accept = {
 		# custom_description = {
-		# 	text = auto_accept_interaction_ai	
+		# 	text = auto_accept_interaction_ai
 		# 	object = scope:recipient
 		# 	scope:recipient = {
 		# 		is_ai = yes
@@ -161,7 +183,7 @@ buy_resource_interaction = {
 			scope:actor = { trigger_event = crafting_mechanic.1002 }
 		}
 	}
-	
+
 	ai_accept = {
 		base = 0
 		modifier = {
@@ -204,7 +226,7 @@ buy_resource_interaction = {
 			}
 		}
 	}
-	
+
 	ai_potential = {
 		is_available_at_peace_ai_adult = yes
 		ai_greed < medium_positive_ai_value
@@ -232,14 +254,14 @@ buy_resource_interaction = {
 	ai_target_quick_trigger = {
 		adult = yes
 	}
-	ai_frequency = 60	
-	
+	ai_frequency = 60
+
 	ai_min_reply_days = 1
 	ai_max_reply_days = 1
-	
+
 	ai_will_do = {
 		base = 100
-		
+
 		modifier = { # Do not send double-gifts
 			factor = 0
 			scope:recipient = {
@@ -249,7 +271,7 @@ buy_resource_interaction = {
 				}
 			}
 		}
-		
+
 		modifier = { # Basic Filtering
 			factor = 0
 			scope:recipient = {
@@ -461,7 +483,7 @@ buy_resource_interaction = {
 				}
 			}
 		}
-		
+
 		modifier = {
 			factor = 0.1
 			scope:recipient = {
@@ -499,7 +521,7 @@ buy_blacklock_mercentary_interaction = {
 			scope:recipient = scope:actor
 		}
 		scope:recipient = { is_landless_adventurer = no }
-		scope:actor = {			
+		scope:actor = {
 			NOT = { has_culture = culture:wastelands }
 			is_in_valinor = no
 			NOR = {
@@ -507,7 +529,7 @@ buy_blacklock_mercentary_interaction = {
 				culture = { any_parent_culture_or_above = { this = culture:blacklocks } }
 			}
 		}
-		scope:recipient = {			
+		scope:recipient = {
 			NOT = { has_culture = culture:wastelands }
 			is_in_valinor = no
 			OR = {
@@ -571,7 +593,7 @@ buy_blacklock_mercentary_interaction = {
 				}
 			}
 		}
-		else_if = { 
+		else_if = {
 			limit = { scope:medium_mercenaries = yes }
 			scope:actor = {
 				spawn_army = {
@@ -593,7 +615,7 @@ buy_blacklock_mercentary_interaction = {
 					}
 				}
 			}
-		} 
+		}
 		else_if = {
 			limit = { scope:large_mercenaries = yes }
 			scope:actor = {
@@ -618,9 +640,9 @@ buy_blacklock_mercentary_interaction = {
 			}
 		}
 
-		
+
 	}
-	
+
 	can_send = {
 		custom_tooltip = {
 			text = lotr_can_send_release_as_tributary_tt
@@ -639,19 +661,19 @@ buy_blacklock_mercentary_interaction = {
 	}
 
 	# Release vassal as tributary state
-	send_option = {		
+	send_option = {
 		flag = medium_mercenaries
 		localization = medium_mercenaries
 		is_valid = { scope:recipient = { highest_held_title_tier >= tier_duchy } }
 	}
 
 	# Release vassal as protectorate
-	send_option = {		
+	send_option = {
 		flag = large_mercenaries
 		localization = large_mercenaries
 		is_valid = { scope:recipient = { highest_held_title_tier >= tier_kingdom } }
 	}
-	
+
 	ai_accept = {
 		base = 0
 		modifier = {
@@ -709,7 +731,7 @@ buy_blacklock_mercentary_interaction = {
 		modifier = {
 			desc = buy_blacklock_mercentary_interaction_already_has_blacklock_mercenaries
 			add = -30
-			any_maa_regiment = { 
+			any_maa_regiment = {
 				is_maa_type = blacklock_mercenaries
 				is_event_maa_regiment = yes
 			}
@@ -828,7 +850,7 @@ buy_blacklock_mercentary_interaction = {
 			scope:recipient = { has_trait = content }
 		}
 	}
-	
+
 	ai_potential = {
 		is_available_at_peace_ai_adult = yes
 		ai_greed < medium_positive_ai_value
@@ -848,14 +870,14 @@ buy_blacklock_mercentary_interaction = {
 	ai_target_quick_trigger = {
 		adult = yes
 	}
-	ai_frequency = 60	
-	
+	ai_frequency = 60
+
 	ai_min_reply_days = 1
 	ai_max_reply_days = 1
-	
+
 	ai_will_do = {
 		base = 100
-		
+
 		modifier = {
 			factor = 0.1
 			scope:recipient = {

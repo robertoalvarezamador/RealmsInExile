@@ -1722,10 +1722,16 @@ decision_reclaim_sirgala = {
 	# IS VALID
 	is_valid = {
 		prestige_level >= high_prestige_level
-		has_title = title:d_siragale # Completely controls the old heartland of the Kingdom / Aerien note: changed to holding the title due to Dwarves getting in the way
-		#completely_controls = title:d_sarn_athrad # Completely controls the old heartland of the Kingdom
+		OR = { # Completely controls the old heartland of the Kingdom / Aerien note: changed to holding the title due to Dwarves getting in the way
+			has_title = title:d_siragale
+			any_vassal_or_below = { has_title = title:d_siragale }
+		}
 		# Vector note - Sarn Athrad had slipped out of Sirgala's control by the mid-late Second Age. More fitting to make this an optional objective.
-		has_title = title:d_hyarromenya # Completely controls the old heartland of the Kingdom / Aerien note: changed to holding the title due to Dwarves getting in the way
+		#completely_controls = title:d_sarn_athrad # Completely controls the old heartland of the Kingdom
+		OR = { # Completely controls the old heartland of the Kingdom / Aerien note: changed to holding the title due to Dwarves getting in the way
+			has_title = title:d_hyarromenya
+			any_vassal_or_below = { has_title = title:d_hyarromenya }
+		}
 		has_medium_hope_or_higher = yes
 	}
 
@@ -2758,7 +2764,10 @@ decision_restore_suza_sumar_elven = {
 	# EFFECT
 	effect = {
 		add_prestige = 1000
-		remove_character_flag = visited_terilaen_library
+		if = { 
+			limit = { has_character_flag = visited_terilaen_library }
+			remove_character_flag = visited_terilaen_library
+		}
 		hidden_effect = {
 			title:d_suza_sumar = {
 				set_de_jure_liege_title = title:k_sumarieth
@@ -2772,7 +2781,7 @@ decision_restore_suza_sumar_elven = {
 			title:c_sanma = {
 				set_de_jure_liege_title = title:d_suza_sumar
 			}
-			set_realm_capital = title:c_pred
+			#set_realm_capital = title:c_pred - Aerien note: moved to an optional event choice
 		}
 		title:k_sumarieth = {
 			set_de_jure_liege_title = title:e_bozisha_miraz
@@ -2793,11 +2802,16 @@ decision_restore_suza_sumar_elven = {
 			}
 		}
 		resolve_title_and_vassal_change = scope:title_change
-		set_primary_title_to = title:k_sumarieth
+		#set_primary_title_to = title:k_sumarieth
 
 		add_to_global_variable_list = {
 			name = unavailable_unique_decisions
 			target = flag:decision_restore_suza_sumar_elven
+		}
+		
+		trigger_event = {
+			id = elven.0902
+			days = 1 
 		}
 	}
 }
@@ -4559,6 +4573,13 @@ decision_sail_to_valinor = {
 				root = { remove_claim = prev }
 			}
 			add_trait = sailed_west
+			set_variable = {
+				name = sailed_west_date
+				value = current_year
+			}
+			create_character_memory = {
+				type = sailed_west_memory
+			}
 			custom_tooltip = {
 				text = sail_to_valinor
 				set_employer = title:k_tirion.holder
@@ -5225,6 +5246,70 @@ decision_delve_ardinak = {
 				return_trip = yes
 				players_use_planner = no
 				#on_arrival_destinations = all
+			}
+		}
+	}
+}
+
+################################
+# Kinn-lai Temple Prowess Training
+# by naugrim04
+################################
+
+decision_temple_training = {
+	title = decision_temple_training
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_arwen_01.dds"}
+	decision_group_type = realms_in_exile_minor
+	ai_potential = {
+		always = no
+	}
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 60
+		duchy = 60
+		kingdom = 60
+		empire = 60
+		hegemony = 60
+	}
+	ai_will_do = {
+		base = 0
+	}
+	selection_tooltip = decision_temple_training_tooltip
+	desc = decision_temple_training_desc
+	confirm_text = decision_temple_training_confirm
+
+	cooldown = { days = 1825 }
+
+	is_shown = {
+		title:c_kelun = {
+			title_province = { has_building_or_higher = wonder_kinnlai_sanctum_of_the_valiant_03 }
+		}
+		has_title = title:c_kelun
+	}
+	is_valid = {
+		piety_level >= 2
+		prowess >= 10
+	}
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_available_adult = yes
+		is_at_war = no
+	}
+
+	cost = {
+		piety = {
+			value = 150
+		}
+	}
+
+	effect = {
+		send_interface_toast = {
+			title = decision_temple_training.toast
+			left_icon = root
+			add_character_modifier = {
+				modifier = kinnlai_training_modifier
+				years = 5
 			}
 		}
 	}

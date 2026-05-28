@@ -74,6 +74,7 @@
 # Nos Oropher, King of the Greenwood
 
 ## Non-Royals
+# Eol
 # Daeron
 # Nos Mablung
 # Cuthalion
@@ -94,6 +95,7 @@
 
 ### Nandor and Laiquendi ###
 ## Royals
+# Belweg, Ancestor to the Kings of the Nandor
 # Nos Lenwe, King of the Laiquendi
 # Nos Bornmir, King of the Sirrandrai
 
@@ -144,6 +146,7 @@
 # Nos Elan
 # Nos Rian
 # Nos Ninaer
+# Malion
 
 
 ### Hisildi ###
@@ -213,7 +216,7 @@ lineofimin1 = { # Head of the Minyar of Cuivienen
 	# Base stats assigned through lotr_posthistory_effects because character dies during Years of the Trees
 	diplomacy = 0
 	martial = 0
-	stewardship = 0 
+	stewardship = 0
 	intrigue = 0
 	learning = 0
 	prowess = 0
@@ -233,8 +236,8 @@ lineofimin1 = { # Head of the Minyar of Cuivienen
 		set_relation_soulmate = character:lineofimin2
 	}
 
-	2.3.1 = { # TEMP DEATH
-		death = { death_reason = death_sailed_west }
+	2.3.1 = { #-3670.1.1 Disappeared shortly after Tol Eressea arrived in Aman for the Vanyar and Noldor
+		death = { death_reason = death_disappearance }
 	}
 }
 
@@ -254,7 +257,7 @@ lineofimin2 = {
 	# Base stats assigned through lotr_posthistory_effects because character dies during Years of the Trees
 	diplomacy = 0
 	martial = 0
-	stewardship = 0 
+	stewardship = 0
 	intrigue = 0
 	learning = 0
 	prowess = 0
@@ -269,8 +272,8 @@ lineofimin2 = {
 		birth = yes
 	}
 
-	2.3.1 = { # TEMP DEATH
-		death = { death_reason = death_sailed_west }
+	2.3.1 = { #-3670.1.1 Disappeared shortly after Tol Eressea arrived in Aman for the Vanyar and Noldor
+		death = { death_reason = death_disappearance }
 	}
 }
 
@@ -1044,7 +1047,7 @@ lineofenel2 = {
 	culture = nelyar
 
 	sexuality = heterosexual
-	
+
 	trait = compassionate
 	trait = stubborn
 	trait = brave
@@ -1555,7 +1558,7 @@ lineofingwe1 = {
 	# Base stats assigned through lotr_posthistory_effects because character dies during Years of the Trees
 	diplomacy = 0
 	martial = 0
-	stewardship = 0 
+	stewardship = 0
 	intrigue = 0
 	learning = 0
 	prowess = 0
@@ -1574,8 +1577,8 @@ lineofingwe1 = {
 		set_relation_soulmate = character:lineofgilmandur3
 	}
 
-	2.3.1 = { # TEMP DEATH
-		death = { death_reason = death_sailed_west }
+	2.3.1 = { #-3670.1.1 Disappeared shortly after Tol Eressea arrived in Aman for the Vanyar and Noldor
+		death = { death_reason = death_disappearance }
 	}
 }
 
@@ -1591,7 +1594,7 @@ lineofingwe2 = {
 	mother = lineofgilmandur3
 
 	sexuality = heterosexual
-	
+
 	trait = compassionate
 	trait = just
 	trait = zealous
@@ -1612,12 +1615,16 @@ lineofingwe2 = {
 		birth = yes
 	}
 
-	2.2.1 = {	#-3515.1.1
+	2.2.1 = {	#-3962.1.1
 		add_spouse = lineofmalantur3
 		set_relation_soulmate = character:lineofmalantur3
 		give_nickname = nick_ingweron
 		effect = {
 			add_character_flag = had_nickname_event
+
+		}
+		create_character_memory = {
+			type = sailed_west_memory
 		}
 	}
 }
@@ -1667,6 +1674,9 @@ lineofingwe3 = {
 
 	100.1.1 = {
 		employer = lineofingwe2
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -1705,8 +1715,12 @@ lineofingwe4 = {
 		birth = yes
 		give_nickname = nick_prince_of_all_elves
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 			add_character_flag = had_nickname_event
+
+		}
+		create_character_memory = {
+			type = sailed_west_memory
 		}
 	}
 }
@@ -1737,7 +1751,6 @@ lineofingwe5 = {
 
 	trait = education_diplomacy_3
 	trait = beauty_good_3
-	trait = sailed_west
 	trait = twotreeslight
 
 	2.1.2 = {	#-3641.1.1
@@ -1771,7 +1784,6 @@ lineofingwe6 = {
 
 	trait = education_stewardship_4
 	trait = beauty_good_3
-	trait = sailed_west
 	trait = twotreeslight
 
 	2.1.2 = { #-3301.1.1
@@ -1804,7 +1816,6 @@ lineofingwe7 = {
 
 	trait = education_learning_3
 	trait = beauty_good_3
-	trait = sailed_west
 	trait = twotreeslight
 
 	2.1.2 = { #-3178.1.1
@@ -1849,6 +1860,9 @@ lineofingwe8 = { # Indis, niece of Ingwe, second wife of Finwe
 
 	2289.1.1 = {
 		employer = lineoffinwe8
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -1966,6 +1980,9 @@ lineofgilmandur3 = {
 
 	3.1.1 = {
 		employer = lineofingwe2
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -2007,11 +2024,14 @@ lineofmalantur1 = {
 
 	3.1.1 = {
 		employer = lineofingwe2
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
 lineofmalantur2 = {
-	name = Iliniel 
+	name = Iliniel
 	female = yes
 
 	religion = faith_eldar
@@ -2041,6 +2061,9 @@ lineofmalantur2 = {
 
 	3.1.1 = {
 		employer = lineofingwe2
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -2079,11 +2102,14 @@ lineofmalantur3 = {
 
 	3.1.1 = {
 		employer = lineofingwe2
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
 lineofmalantur4 = {
-	name = Palacendo 
+	name = Palacendo
 
 	dynasty = dynasty_malantur
 	religion = faith_eldar
@@ -2124,6 +2150,9 @@ lineofmalantur4 = {
 
 	3.1.1 = {
 		employer = lineofingwe2
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -2159,6 +2188,9 @@ lineofmalantur5 = {
 
 	3.1.1 = {
 		employer = lineofingwe2
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -2190,7 +2222,6 @@ lineofmalantur6 = {
 	trait = beauty_good_1
 	trait = physique_good_3
 	trait = lifestyle_blademaster
-	trait = sailed_west
 	trait = twotreeslight
 
 	2.1.1 = { #-3600.1.1
@@ -2236,7 +2267,6 @@ lineofmalantur7 = {
 	trait = education_stewardship_3
 	trait = beauty_good_3
 	trait = physique_bad_1
-	trait = sailed_west
 	trait = twotreeslight
 
 	2.1.1 = { #-3340.1.1
@@ -2275,7 +2305,6 @@ lineofmalantur8 = {
 	trait = logistician
 	trait = beauty_good_2
 	trait = physique_good_2
-	trait = sailed_west
 	trait = twotreeslight
 
 	2.1.1 = { #-2824.1.1
@@ -2320,7 +2349,6 @@ lineofmalantur9 = {
 	# prowess = 
 
 	trait = education_martial_2
-	trait = sailed_west
 	trait = twotreeslight
 
 	2.1.1 = { #-2440.1.1
@@ -2361,7 +2389,6 @@ lineofmalantur10 = {
 	trait = beauty_good_1
 	trait = physique_good_1
 	trait = lifestyle_mystic
-	trait = sailed_west
 	trait = twotreeslight
 
 	2.1.1 = { #-1990.1.1
@@ -2451,6 +2478,9 @@ lineofincanus1 = {
 
 	3.1.1 = {
 		employer = lineofingwe2
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -2485,6 +2515,9 @@ lineofincanus2 = {
 
 	3.1.1 = {
 		employer = lineofingwe2
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -2522,6 +2555,9 @@ lineofincanus3 = {
 
 	3.1.1 = {
 		employer = lineofingwe2
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -2550,7 +2586,6 @@ lineofamarie = {
 
 	trait = education_learning_4
 	trait = beauty_good_3
-	trait = sailed_west
 	trait = twotreeslight
 
 	2.1.1 = { #-2106.1.1
@@ -2559,7 +2594,7 @@ lineofamarie = {
 
 	3.1.1 = {
 		employer = lineofingwe2
-	}	
+	}
 
 	650.6.12 = { # Married her beloved, Finrod Felagund
 		employer = lineoffinwe8
@@ -2574,7 +2609,7 @@ lineofamarie = {
 
 lineoffinwe1 = {
 	name = Finw_e_e # High King of the Noldor
-	
+
 	dynasty = dynasty_finwe
 	religion = faith_eldar
 	culture = noldor
@@ -2592,7 +2627,7 @@ lineoffinwe1 = {
 	# Base stats assigned through lotr_posthistory_effects because character dies during Years of the Trees
 	diplomacy = 0
 	martial = 0
-	stewardship = 0 
+	stewardship = 0
 	intrigue = 0
 	learning = 0
 	prowess = 0
@@ -2600,6 +2635,7 @@ lineoffinwe1 = {
 	trait = education_diplomacy_4
 	trait = beauty_good_3
 	trait = physique_good_3
+	trait = sailed_west
 	trait = twotreeslight
 
 	2.1.1 = {	#-3979.1.1
@@ -2642,7 +2678,7 @@ lineoffinwe2 = {
 	# Base stats assigned through lotr_posthistory_effects because character dies during Years of the Trees
 	diplomacy = 0
 	martial = 0
-	stewardship = 0 
+	stewardship = 0
 	intrigue = 0
 	learning = 0
 	prowess = 0
@@ -2662,7 +2698,7 @@ lineoffinwe2 = {
 	2.3.1 = {	#-3161.1.1
 		death = {
 			death_reason = death_childbirth
-		}	
+		}
 	}
 }
 
@@ -2686,7 +2722,7 @@ lineoffinwe3 = { # Feanor, the Creator of the Silmarils
 	# Base stats assigned through lotr_posthistory_effects because character dies during Years of the Trees
 	diplomacy = 0
 	martial = 0
-	stewardship = 0 
+	stewardship = 0
 	intrigue = 0
 	learning = 0
 	prowess = 0
@@ -2745,7 +2781,6 @@ lineoffinwe4 = {
 
 	trait = education_learning_3
 	trait = beauty_good_3
-	trait = sailed_west
 	trait = twotreeslight
 
 	2.1.2 = {	#-3016.1.1
@@ -2754,6 +2789,7 @@ lineoffinwe4 = {
 	}
 
 	2289.1.1 = {
+		trait = disinherited # She didn't sail west, but she can't be Maglor or Galadriel's heir either
 		employer = lineoffinwe8
 	}
 }
@@ -2783,6 +2819,7 @@ lineoffinwe5 = {
 	prowess = 25
 
 	trait = education_martial_4
+	trait = education_martial_prowess_5
 	trait = physique_good_3
 	trait = strong
 	trait = lifestyle_blademaster
@@ -2903,21 +2940,20 @@ lineoffinwe8 = {
 	trait = compassionate
 
 	diplomacy = 12
-	martial = 8
-	stewardship = 10
+	martial = 3
+	stewardship = 8
 	intrigue = 2
 	learning = 9
-	prowess = 8
+	prowess = 5
 
 	trait = education_diplomacy_4
 	trait = beauty_good_3
-	trait = lifestyle_blademaster
-	trait = sailed_west
+	trait = cautious_leader
 	trait = twotreeslight
 
 	2.1.2 = {	#-2873.1.1
 		birth = yes
-		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth		
+		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 	}
 
 	2.3.3 = {
@@ -2927,11 +2963,23 @@ lineoffinwe8 = {
 		give_nickname = nick_ingoldo
 		effect = {
 			add_character_flag = had_nickname_event
+
 		}
 	}
 
 	3.1.1 = {
 		add_character_modifier = elf_child_limit_modifier
+	}
+
+	597.3.8 = { # Sailed back west after the War of Wrath
+		trait = sailed_west
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 
 	# 3000.1.1 = { #Throws an error
@@ -3031,8 +3079,8 @@ lineoffeanor2 = { # Maglor the Second son of Feanor, only to survive beyond the 
 	trait = oath_of_feanor
 	trait = twotreeslight
 	trait = lifestyle_poet
-				
-	2.1.2 = {	#-1915.1.1		
+
+	2.1.2 = {	#-1915.1.1
 		birth = yes
 		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 	}
@@ -3083,7 +3131,7 @@ lineoffeanor2 = { # Maglor the Second son of Feanor, only to survive beyond the 
 	589.12.31 = { # F.A 587
 		trait = depressed_1
 	}
-	
+
     5021.3.21 = {
 		effect = {
             start_tributary = {
@@ -3132,7 +3180,7 @@ lineoffeanor3 = { # Celegorm
 
 	2.1.2 = {	#-1886.1.1
 		birth = yes
-		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth		
+		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 	}
 
 	2.2.1 = {
@@ -3272,7 +3320,7 @@ lineoffeanor6 = { # Curufin
 
 	2.1.2 = {	#-1771.1.1
 		birth = yes
-		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth	
+		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 	}
 
 	2.1.30 = {
@@ -3328,8 +3376,15 @@ lineoffeanor7 = { # Wife of Curufin
 	}
 
 	2289.1.1 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -3367,7 +3422,7 @@ lineoffeanor8 = { # Amrod
 
 	2.1.2 = {	#-1531.1.1
 		birth = yes
-		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth		
+		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 	}
 
 	2.2.1 = {
@@ -3466,7 +3521,7 @@ lineoffeanor10 = { # Celebrimbor, forger of the Rings of Power
 
 	2.1.2 = {	#-621.1.1
 		birth = yes
-		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth		
+		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 	}
 
 	2.2.1 = {
@@ -3512,7 +3567,7 @@ lineoffingolfin1 = { # Fingon
 
 	2.1.2 = {	#-2106.1.1
 		birth = yes
-		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth	
+		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 	}
 
 	2.2.1 = {
@@ -3560,7 +3615,7 @@ lineoffingolfin2 = { # Turgon
 
 	2.1.2 = {	#-1914.1.1
 		birth = yes
-		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth	
+		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 	}
 
 	2.1.30 = {
@@ -3613,7 +3668,7 @@ lineoffingolfin3 = { # Aredhel
 
 	2.1.2 = {	#-1320.1.1
 		birth = yes
-		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth			
+		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 	}
 
 	2.2.1 = {
@@ -3625,8 +3680,7 @@ lineoffingolfin3 = { # Aredhel
     }
 
 	318.1.1 = {
-		add_spouse = lineoffingolfin4 # Eol
-		set_relation_soulmate = character:lineoffingolfin4
+		add_spouse = lineofeol # Never make them soulmates. Ever.
 	}
 
 	402.1.1 = { # Killed by her husband Eol when he tried to kill their son
@@ -3634,43 +3688,7 @@ lineoffingolfin3 = { # Aredhel
 	}
 }
 
-lineoffingolfin4 = { # Eol
-	name = E_o_ol
-
-	religion = faith_eldar
-	culture = sindar
-	dna = eol_dna
-
-	sexuality = heterosexual
-
-	trait = callous
-	trait = deceitful
-	trait = cynical
-
-	diplomacy = 7
-	martial = 7
-	stewardship = 13
-	intrigue = 10
-	learning = 8
-	prowess = 24
-
-	trait = education_intrigue_3
-	trait = beauty_good_2
-	trait = lifestyle_artifact_crafting
-
-	2.1.1 = {	#-3795.1.1
-		birth = yes
-	}
-
-	402.1.1 = {
-		death = { # Executed by Turgon for killing his own wife, Turgon's sister
-			death_reason = death_execution
-			killer = lineoffingolfin2
-		}
-	}
-}
-
-lineoffingolfin5 = { # Argon the fourth son of Fingolfin
+lineoffingolfin4 = { # Argon the fourth son of Fingolfin
 	name = Arak_Ano
 
 	dynasty_house = house_fingolfin
@@ -3702,7 +3720,7 @@ lineoffingolfin5 = { # Argon the fourth son of Fingolfin
 
 	2.1.2 = {	#-1110.1.1
 		birth = yes
-		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth	
+		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 	}
 
 	2.2.1 = {
@@ -3714,7 +3732,7 @@ lineoffingolfin5 = { # Argon the fourth son of Fingolfin
 	}
 }
 
-lineoffingolfin6 = { # Idril, daughter of Turgon, wife of Tuor
+lineoffingolfin5 = { # Idril, daughter of Turgon, wife of Tuor
 	name = Itarill_e_e
 	female = yes
 
@@ -3746,7 +3764,7 @@ lineoffingolfin6 = { # Idril, daughter of Turgon, wife of Tuor
 
 	2.1.2 = {	#-201.1.1
 		birth = yes
-		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth	
+		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 	}
 
 	2.2.1 = {
@@ -3758,12 +3776,19 @@ lineoffingolfin6 = { # Idril, daughter of Turgon, wife of Tuor
 	}
 
 	2289.1.1 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
-lineoffingolfin7 = {
+lineoffingolfin6 = {
 	name = Maeglin
 
 	dynasty_house = house_fingolfin
@@ -3771,7 +3796,7 @@ lineoffingolfin7 = {
 	culture = noldor
 	dna = maeglin_dna_2
 
-	father = lineoffingolfin4
+	father = lineofeol
 	mother = lineoffingolfin3
 
 	sexuality = heterosexual
@@ -3804,7 +3829,7 @@ lineoffingolfin7 = {
 	}
 }
 
-lineoffingolfin8 = {
+lineoffingolfin7 = {
 	name = E_a_arendil
 
 	dynasty_house = house_fingolfin
@@ -3813,7 +3838,7 @@ lineoffingolfin8 = {
 	dna = earendil_dna_2
 
 	father = lineofhador10
-	mother = lineoffingolfin6
+	mother = lineoffingolfin5
 
 	sexuality = heterosexual
 
@@ -3835,7 +3860,7 @@ lineoffingolfin8 = {
 
 	505.8.8 = {
 		birth = yes
-		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth		
+		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 	}
 
 	529.8.2 = { # Marries Elwing
@@ -3854,9 +3879,16 @@ lineoffingolfin8 = {
 		}
 	}
 
-	2289.1.1 = {
-		add_trait = sailed_west
+	538.9.10 = {
+		trait = sailed_west
 		employer = lineoffinwe8
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -3870,7 +3902,7 @@ lineofelrond1 = {
 	culture = noldor
 	dna = elrond_dna
 
-	father = lineoffingolfin8
+	father = lineoffingolfin7
 	mother = lineofelwe6
 
 	sexuality = heterosexual
@@ -4001,8 +4033,15 @@ lineofelrond1 = {
 	}
 
 	7054.9.29 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -4056,8 +4095,15 @@ lineofelrond2 = {
 	}
 
 	7154.9.29 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -4094,7 +4140,7 @@ lineofelrond3 = {
 
 	4163.3.20 = {
 		birth = yes
-		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth	
+		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 		learn_language = language_westron
 		effect = {
 			add_character_flag = has_scripted_appearance
@@ -4111,8 +4157,15 @@ lineofelrond3 = {
 	}
 
 	7154.9.29 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -4147,7 +4200,7 @@ lineofelrond4 = {
 
 	4274.11.28 = {
 		birth = yes
-		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth	
+		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 		learn_language = language_westron
 		effect = {
 			add_character_flag = has_scripted_appearance
@@ -4164,7 +4217,7 @@ lineofelrond4 = {
 	}
 
 	7011.1.1 = { # Arwen and Aragorn swear their love
-		add_trait = cannot_marry 
+		add_trait = cannot_marry
 	}
 
 	7057.6.24 = { #Married Aragorn on Midsummer's Day
@@ -4238,12 +4291,23 @@ lineoffinarfin1 = { # Finrod
 		}
     }
 
-	467.1.1 = {
-		add_trait = sailed_west # death = { death_reason = death_battle killer = lineofsauron } # Slain at Tol-in-Gaurhoth
-	}
-	
+	# 467.1.1 = {
+	# 	death = { death_reason = death_battle killer = lineofsauron } # Slain at Tol-in-Gaurhoth
+	# }
+
 	487.1.1 = { #Finrod walks with his father beneath the trees in Eldamar
 		employer = lineoffinwe8
+	}
+
+	597.3.8 = { # Sailed back west after the War of Wrath
+		trait = sailed_west
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 
 	650.6.12 = { # Married to his beloved
@@ -4414,7 +4478,7 @@ lineoffinarfin5 = { # Galadriel
 
 	2.1.2 = {	#-1292.1.1
 		birth = yes
-		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth	
+		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 		effect = {
 			add_character_flag = has_scripted_appearance
 			add_character_flag = ai_immune_to_mental_breaks
@@ -4476,7 +4540,7 @@ lineoffinarfin5 = { # Galadriel
             add_character_flag = {
                 flag = had_nickname_event
             }
-        } 
+        }
 	}
 
 	# 6014.7.9 = {
@@ -4495,8 +4559,15 @@ lineoffinarfin5 = { # Galadriel
 	7054.9.29 = {
 		remove_character_modifier = valar_ban_modifier
 		culture = noldor
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -4553,8 +4624,15 @@ lineoffinarfin6 = { # Celebrian
 	}
 
 	6543.1.1 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -4592,7 +4670,7 @@ lineoforodreth1 = { # Orodreth
 
 	2.1.2 = { #-50.1.1
 		birth = yes
-		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth		
+		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 	}
 
 	100.3.1 = {
@@ -4706,6 +4784,7 @@ lineoforodreth4 = { # Gil-galad
 	trait = beauty_good_3
 	trait = physique_good_3
 	trait = lifestyle_blademaster
+	trait = education_martial_prowess_5
 
 	392.8.25 = {
 		birth = yes
@@ -4720,6 +4799,10 @@ lineoforodreth4 = { # Gil-galad
 		name = "Gil_galad" #USE IT TO EXPRESS ORIGINAL FORM OF NAME
 		set_relation_friend = character:lineofcirdan
 		add_prestige = 10000
+		add_trait_xp = {
+			trait = lifestyle_blademaster
+			value = 100
+		}
 	}
 
 	4033.7.12 = {
@@ -4743,23 +4826,23 @@ lineofnacilionvector = { # Vector Vanity (retainer of Fingon)
 	trait = just
 	trait = content
 	trait = calm
-	
+
 	diplomacy = 6
 	martial = 4
 	stewardship = 8
 	intrigue = 4
 	learning = 7
 	# prowess = 
-	
+
 	trait = education_learning_4
 	trait = shrewd
 	trait = twotreeslight
-	
+
 	2.7.8 = { #-1977.1.1
 		birth = yes
 		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 		effect = {
-			add_character_flag = no_auto_family 
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 
@@ -4806,8 +4889,8 @@ lineofnemcraft = { # Nemcraft Vanity
 	2.1.1 = {	#-1359.1.1
 		birth = yes
 		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
-		effect = { 
-			add_character_flag = no_auto_family
+		effect = {
+			add_character_flag = do_not_generate_starting_family
 		}
 		add_trait_xp = {
 			trait = lifestyle_blademaster
@@ -4842,11 +4925,11 @@ lineoffalgond1 = { # Falgond "Telpemaite" Ambano aka Brice Underhill vanity char
 	# intrigue = 
 	# learning = 
 	# prowess = 
-	
+
 	trait = education_learning_3
 	trait = intellect_good_2
 	trait = lifestyle_archivist
-	
+
 	1988.1.1 = {
 		birth = yes
 		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
@@ -4859,7 +4942,7 @@ lineoffalgond1 = { # Falgond "Telpemaite" Ambano aka Brice Underhill vanity char
 		}
 	}
 
-	2289.1.1 = { #Fled the ruin of Ost-in-Edhil to Rivendell with Elrond 
+	2289.1.1 = { #Fled the ruin of Ost-in-Edhil to Rivendell with Elrond
 		employer = lineofelrond1
 		add_trait_xp = {
 			trait = lifestyle_archivist
@@ -4884,8 +4967,15 @@ lineoffalgond1 = { # Falgond "Telpemaite" Ambano aka Brice Underhill vanity char
 	}
 
 	7154.9.29 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -4915,7 +5005,7 @@ lineoffalgond2 = { # Elena Heledhen, wife of Falgond
 	trait = beauty_good_2
 	trait = intellect_good_2
 	trait = lifestyle_traveler
-	
+
 	1992.1.1 = {
 		birth = yes
 	}
@@ -4934,8 +5024,15 @@ lineoffalgond2 = { # Elena Heledhen, wife of Falgond
 	}
 
 	7154.9.29 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -4964,8 +5061,16 @@ lineoffalgond3 = { # Basilion, son of Falgond
 	}
 
 	7154.9.29 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
+
 	}
 }
 
@@ -5001,6 +5106,9 @@ lineofmahtan1 = {
 		birth = yes
 		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 		give_nickname = nick_urundil
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 
 	2.2.1 = {
@@ -5050,6 +5158,9 @@ lineofmahtan2 = {
 	2.1.1 = { #-3799.1.1
 		birth = yes
 		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 
 	2289.1.1 = {
@@ -5085,13 +5196,12 @@ lineofmahtan3 = {
 	trait = education_learning_3
 	trait = physique_good_1
 	trait = intellect_good_2
-	trait = sailed_west
 	trait = twotreeslight
 	trait = widowed
 
 	2.1.1 = {	#-3112.1.1
 		birth = yes
-		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth		
+		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 	}
 
 	2289.1.1 = {
@@ -5139,7 +5249,6 @@ lineofrumil1 = { # Rumil of Tirion, teacher of Feanor, Loremaster of the Noldor 
 			track = historian
 			value = 100
         }
-		trait = sailed_west
 	}
 
 	2289.1.1 = {
@@ -5174,7 +5283,6 @@ lineofrumil2 = {
 	2.1.1 = { #-3450.1.1
 		birth = yes
 		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
-		trait = sailed_west
 	}
 
 	2289.1.1 = {
@@ -5211,7 +5319,7 @@ lineofrumil3 = { # Lindisse, Wife of Maglor, daughter of Rumil
 	trait = beauty_good_2
 	trait = twotreeslight
 	trait = lifestyle_poet
-	
+
 	2.1.1 = {	#-1922.1.1
 		birth = yes
 		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
@@ -5253,8 +5361,15 @@ lineofguilin1 = {
 	}
 
 	500.1.1 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -5283,7 +5398,7 @@ lineofguilin2 = {
 	trait = education_martial_4
 	trait = lifestyle_blademaster
 
-	260.9.9 = { 
+	260.9.9 = {
 		birth = yes
 		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 	}
@@ -5353,14 +5468,15 @@ lineofglorfindel = { # Glorfindel of Gondolin, Lord of the House of the Golden F
 	intrigue = 4
 	learning = 5
 	prowess = 20
-	
+
 	trait = education_martial_4
+	trait = education_martial_prowess_5
 	trait = holy_warrior # Zealous foe of all darkness, few of the servants of the Enemy can stand against Glorfindel
 	trait = physique_good_2
 	trait = beauty_good_2
 	trait = lifestyle_blademaster
 	trait = twotreeslight
-	
+
 	2.1.1 = { #-1900.1.1
 		birth = yes
 		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
@@ -5373,7 +5489,7 @@ lineofglorfindel = { # Glorfindel of Gondolin, Lord of the House of the Golden F
 			value = 100
 		}
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 
@@ -5390,8 +5506,15 @@ lineofglorfindel = { # Glorfindel of Gondolin, Lord of the House of the Golden F
 	}
 
 	7154.9.29 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -5431,7 +5554,7 @@ lineofrauggoth = { # Rauggoth 'Rog' Lord of the House of the Hammer of Wrath of 
 	20.2.1 = {
 		name = "Rauggoth"
 		give_nickname = nick_of_the_hammer_of_wrath
-		effect = { 
+		effect = {
 			add_character_flag = had_nickname_event
 		}
 	}
@@ -5473,11 +5596,11 @@ lineofegalmoth = { # Egalmoth of Gondolin, Lord of the House of the Heavenly Arc
 
 	20.2.1 = {
 		give_nickname = nick_of_the_heavenly_arch
-		effect = { 
+		effect = {
 			add_character_flag = had_nickname_event
 		}
     }
-	
+
 	540.1.1 = { # Slain in the 3rd Kinslaying
 		death = { death_reason = death_battle }
 	}
@@ -5512,14 +5635,14 @@ lineofduilin = { # Duilin of Gondolin, Lord of the House of the Swallow
 		birth = yes
 		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 	}
-	
+
 	30.2.1 = {
 		give_nickname = nick_of_the_swallow
-		effect = { 
+		effect = {
 			add_character_flag = had_nickname_event
 		}
 	}
-	
+
 	512.1.1 = { # Slain in the Fall of Gondolin
 		death = { death_reason = death_battle }
 	}
@@ -5555,10 +5678,10 @@ lineofgaldortree = { # Galdor of Gondolin, Lord of the House of the Tree
 		birth = yes
 		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 	}
-	
+
 	30.2.1 = {
 		give_nickname = nick_of_the_tree
-		effect = { 
+		effect = {
 			add_character_flag = had_nickname_event
 		}
 		add_trait_xp = {
@@ -5566,10 +5689,17 @@ lineofgaldortree = { # Galdor of Gondolin, Lord of the House of the Tree
 			value = 66
 		}
 	}
-	
+
 	588.4.22 = { # dwells now in Tol Eressea
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofingwe4
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -5609,7 +5739,7 @@ lineofsalgant = { # Salgant of Gondolin, Lord of the House of the Harp
 			add_character_flag = had_nickname_event
 		}
     }
-	
+
 	512.1.1 = { # Slain in the Fall of Gondolin
 		death = { death_reason = death_battle }
 	}
@@ -5660,7 +5790,7 @@ lineofpenlod1 = { # Penlod of Gondolin, Lord of the House of the Pillar and the 
 
 	512.1.1 = { # Slain in the Fall of Gondolin
 		death = { death_reason = death_battle }
-	} 
+	}
 }
 
 lineofpenlod2 = { # Lossewen of Gondolin, Lady of the House of the Pillar and the House of the Tower of Snow
@@ -5693,7 +5823,7 @@ lineofpenlod2 = { # Lossewen of Gondolin, Lady of the House of the Pillar and th
 
 	512.1.1 = { # Slain in the Fall of Gondolin
 		death = { death_reason = death_battle }
-	} 
+	}
 }
 
 lineofpenlod3 = { # Maicasáma of Gondolin, Eldest son of Penlod. He managed to survive the fall alongside his sister, and guided the remnants of his house out. With the departure of Egalmoth and Galdor, he was the highest ranking surviving Gondolindrim to remain in Middle-earth, becoming Lord of Forlond. Also noted for becoming a close personal friend of both Celebrimbor and Elrond
@@ -5726,7 +5856,7 @@ lineofpenlod3 = { # Maicasáma of Gondolin, Eldest son of Penlod. He managed to 
 		birth = yes
 		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 
@@ -5763,7 +5893,7 @@ lineofpenlod4 = { # Niquessiel of Gondolin, Penlod's daughter
 
 	diplomacy = 5
 	martial = 7
-	stewardship = 7 
+	stewardship = 7
 	intrigue = 4
 	learning = 10
 	prowess = 8
@@ -5775,7 +5905,7 @@ lineofpenlod4 = { # Niquessiel of Gondolin, Penlod's daughter
 		birth = yes
 		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 }
@@ -5871,6 +6001,7 @@ lineofecthelion = { # Ecthelion of the Fountain
 	prowess = 12
 
 	trait = education_martial_4
+	trait = education_martial_prowess_5
 	trait = physique_good_3
 	trait = lifestyle_blademaster
 
@@ -5888,7 +6019,7 @@ lineofecthelion = { # Ecthelion of the Fountain
 
 	512.1.1 = { # Slain by Gothmog
 		death = { death_reason = death_gothmog }
-	} 
+	}
 }
 
 ### Nos Amonnil ###
@@ -5960,8 +6091,15 @@ lineofamonnil2 = {
 	}
 
 	597.3.8 = { # Sailed west after the War of Wrath, stopped off in Tol Eressea and stayed there
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofingwe4
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -6005,8 +6143,15 @@ lineofamonnil3 = { # Pengolodh, Loremaster of the Noldor and Author of the Annal
 	}
 
 	2292.5.1 = { # dwells now in Tol Eressea
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofingwe4
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -6045,8 +6190,15 @@ lineofaranwe1 = {
 	}
 
 	588.4.22 = { # dwells now in Tirion
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -6084,8 +6236,15 @@ lineofaranwe2 = {
 	}
 
 	2289.1.1 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 		give_nickname = nick_the_mariner_voronwe
 		effect = {
 			add_character_flag = had_nickname_event
@@ -6116,7 +6275,7 @@ lineoferestor = { # Erestor, steward and councilor of Elrond, formerly supply-ma
 	trait = diligent
 	trait = content
 	trait = cynical
-	
+
 	diplomacy = 10
 	martial = 7
 	stewardship = 7
@@ -6132,7 +6291,7 @@ lineoferestor = { # Erestor, steward and councilor of Elrond, formerly supply-ma
 	2.8.9 = { #-1906.8.9
 		birth = yes
 	}
-	
+
 	# 3.3.3 = { # Becomes logistician under Maglor
 	# 	employer = lineoffeanor2
 	# }
@@ -6175,7 +6334,7 @@ lineoflindir = { # Lindir, court minstrel of Rivendell
 	trait = education_learning_3
 	trait = intellect_good_2
 	trait = lifestyle_poet
-	
+
 	4227.8.24 = {
 		birth = yes
 	}
@@ -6189,8 +6348,15 @@ lineoflindir = { # Lindir, court minstrel of Rivendell
 	}
 
 	7154.9.29 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -6230,7 +6396,7 @@ lineofgildor = { # Gildor Inglorion, servant of House of Finarfin, Third Age met
 	# 	employer = lineoffingolfin1
 	# }
 
-	# 2289.1.1 = { #Fled the ruin of Ost-in-Edhil to Rivendell with Elrond 
+	# 2289.1.1 = { #Fled the ruin of Ost-in-Edhil to Rivendell with Elrond
 	# 	employer = lineofelrond1 #Juke note: Landed, cannot have an employer
 	# }
 }
@@ -6269,7 +6435,7 @@ lineofandriel = { # Andriel of Rivendell - War in the North
 		lotr_set_signature_weapon_history_effect = { WEAPON = flag:spear }
 	}
 
-	2289.1.1 = { #Fled the ruin of Ost-in-Edhil to Rivendell with Elrond 
+	2289.1.1 = { #Fled the ruin of Ost-in-Edhil to Rivendell with Elrond
 		employer = lineofelrond1
 	}
 
@@ -6278,8 +6444,15 @@ lineofandriel = { # Andriel of Rivendell - War in the North
 	}
 
 	7562.8.14 = {
-		add_trait = sailed_west 
+		trait = sailed_west
 		employer = lineoffinwe8
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -6314,13 +6487,20 @@ lineoflumiel = {
 		birth = yes
 	}
 
-	4827.1.1 = { 
+	4827.1.1 = {
 		employer = lineofelrond1
 	}
 
 	7100.1.1 = {
-		add_trait = sailed_west 
+		trait = sailed_west
 		employer = lineoffinwe8
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -6354,7 +6534,7 @@ lineofestarien = { # Estarien
 		birth = yes
 		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 
@@ -6371,8 +6551,15 @@ lineofestarien = { # Estarien
 	}
 
 	7124.11.24 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -6559,13 +6746,20 @@ lineofainarion5 = {
 		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 	}
 
-	4029.5.12 = { 
+	4029.5.12 = {
 		trait = widowed
 	}
 
 	7120.8.20 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -6611,8 +6805,15 @@ lineofainarion6 = { # Findobar
 	}
 
 	7120.8.20 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -6647,13 +6848,20 @@ lineofainarion7 = { # Tyrion
 		birth = yes
 		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 
 	7120.8.20 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -6781,8 +6989,15 @@ lineoffaelivrin3 = { # Lachglin
 	}
 
 	4034.2.3 = { #leaves for the West after the death of Gil-galad
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -6815,8 +7030,15 @@ lineoffaelivrin4 = {
 	}
 
 	4034.2.3 = { #accompanied her husband
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -7083,8 +7305,15 @@ lineoffaelivrin10 = { # Silamer
 	}
 
 	7124.11.24 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -7118,8 +7347,15 @@ lineoffaelivrin11 = {
 	}
 
 	7124.11.24 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -7156,8 +7392,15 @@ lineoffaelivrin12 = {
 	}
 
 	7120.8.20 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -7336,8 +7579,15 @@ lineoffaelivrin16 = { # Veandir
 	}
 
 	7124.11.24 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -7391,8 +7641,15 @@ lineoffaelivrin17 = { # Amrith
 	}
 
 	7124.11.24 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -7439,8 +7696,15 @@ lineoffaelivrin18 = { # Endolin
 	}
 
 	7124.11.24 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -7473,8 +7737,15 @@ lineoffaelivrin19 = {
 	}
 
 	7124.11.24 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -7518,8 +7789,15 @@ lineoffaelivrin20 = { # Emelduin
 	}
 
 	7124.11.24 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -7647,7 +7925,7 @@ lineofinglor3 = { # Hirvegil of Lindon, born in the early second age
 		birth = yes
 		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 		add_trait_xp = {
 			trait = lifestyle_blademaster
@@ -7691,7 +7969,7 @@ lineofinglor4 = { # wife of Hirvegil
 	2035.5.30 = {
 		birth = yes
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 
@@ -7730,7 +8008,7 @@ lineofinglor5 = { # Esgaldil, current ruler
 		birth = yes
 		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 }
@@ -7753,7 +8031,7 @@ lineofinglor6 = { # Sister of Esgaldil
 	trait = content
 
 	diplomacy = 9
-	martial = 6 
+	martial = 6
 	stewardship = 8
 	intrigue = 5
 	learning = 7
@@ -7766,7 +8044,7 @@ lineofinglor6 = { # Sister of Esgaldil
 		birth = yes
 		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 }
@@ -7800,13 +8078,20 @@ lineofsarisse = { # Formerly of Gondolin, now a lady in north Lindon
 		birth = yes
 		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 
 	7132.6.1 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofingwe4
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -7843,13 +8128,20 @@ lineoflauriel = { # A former compatriot of Maglor, who took up leadership of wha
 		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 		set_relation_friend = character:lineoffeanor2
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 
 	7087.11.2 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofingwe4
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -7890,7 +8182,7 @@ lineofmithrimion1 = { # Of Fingolfin's Host, he served in Fingolfin's court and 
 
 	457.1.1 = { # Slain in the Dagor Bragollach
 		death = { death_reason = death_battle }
-	} 
+	}
 }
 
 lineofmithrimion2 = {
@@ -7922,9 +8214,16 @@ lineofmithrimion2 = {
 	}
 
 	4026.2.30 = {
+		trait = sailed_west
 		employer = lineoffinwe8
-		add_trait = sailed_west
-	} 
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
+	}
 }
 
 lineofmithrimion3 = {
@@ -7964,7 +8263,7 @@ lineofmithrimion3 = {
 
 	2300.3.2 = { # Dies the War of Sauron and the Elves
 		death = { death_reason = death_battle }
-	} 
+	}
 }
 
 lineofmithrimion4 = {
@@ -7999,8 +8298,15 @@ lineofmithrimion4 = {
 	}
 
 	7099.8.24 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -8033,13 +8339,20 @@ lineofmithrimion5 = {
 		birth = yes
 		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 
 	7099.8.24 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -8072,13 +8385,20 @@ lineofmithrimion6 = {
 		birth = yes
 		learn_language = language_quenya # Accounting for Noldor culture using Sindarin as primary on account of the Noldor of Middle-earth
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 
 	7078.3.19 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -8105,7 +8425,7 @@ lineofeariel = {
 	intrigue = 7
 	learning = 5
 	prowess = 10
-	
+
 	trait = education_martial_3
 	trait = lifestyle_mariner
 
@@ -8134,7 +8454,7 @@ lineofilinsor1 = {
 	culture = noldor
 
 	sexuality = heterosexual
-	
+
 	trait = brave
 	trait = stubborn
 	trait = wrathful
@@ -8195,8 +8515,15 @@ lineofilinsor2 = {
 	}
 
 	4069.8.1 = {
-		add_trait = sailed_west 
+		trait = sailed_west
 		employer = lineoffinwe8
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -8289,8 +8616,15 @@ lineofsulimo = {
 
 	6471.5.16 = {
 		culture = noldor
-		add_trait = sailed_west 
+		trait = sailed_west
 		employer = lineoffinwe8
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -8468,8 +8802,8 @@ lineofelwe3 = { # Dior Eluchil
 	}
 
 	508.2.6 = { # Slain in the Sack of Doriath
-		death = { 
-			death_reason = death_battle 
+		death = {
+			death_reason = death_battle
 			killer = lineoffeanor6
 		}
 	}
@@ -8573,11 +8907,20 @@ lineofelwe6 = { # Elwing
 	trait = education_learning_3
 	trait = beauty_good_3
 	trait = physique_good_3
-	trait = sailed_west
 
 	503.7.9 = { #F.A. 501
 		birth = yes
+	}
+	538.9.10 = {
+		trait = sailed_west
 		employer = lineoffinwe8
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -8625,6 +8968,10 @@ lineofolwe1 = { # Olwe, King of the Teleri of Alqualonde
 		give_nickname = nick_ciriaran
 		effect = {
 			add_character_flag = had_nickname_event
+
+		}
+		create_character_memory = {
+			type = sailed_west_memory
 		}
 		add_character_modifier = elf_child_limit_modifier
 		add_trait_xp = {
@@ -8672,6 +9019,9 @@ lineofolwe2 = { # Tinelun, Wife of Olwe
 			trait = lifestyle_mariner
 			value = 50
 		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -8702,7 +9052,6 @@ lineofolwe3 = { # Elulindo, First son of Olwe and prince of Alqualonde
 	trait = beauty_good_1
 	trait = physique_good_1
 	trait = lifestyle_mariner
-	trait = sailed_west
 	trait = twotreeslight
 
 	2.1.1 = {	#-2884.1.1
@@ -8745,7 +9094,6 @@ lineofolwe4 = { # Gilitiro, second son of Olwe (and father of Celeborn in other 
 	trait = beauty_good_1
 	trait = physique_good_1
 	trait = lifestyle_mariner
-	trait = sailed_west
 	trait = twotreeslight
 
 	2.1.1 = {	#-2803.1.1
@@ -8790,7 +9138,6 @@ lineofolwe5 = { # Eärwen, daughter of Olwe and wife of Finarfin
 	trait = beauty_good_2
 	trait = physique_good_2
 	trait = lifestyle_mariner
-	trait = sailed_west
 	trait = twotreeslight
 
 	2.1.1 = {	#-2754.1.1
@@ -8810,6 +9157,17 @@ lineofolwe5 = { # Eärwen, daughter of Olwe and wife of Finarfin
 		add_trait_xp = {
 			trait = lifestyle_mariner
 			value = 80
+		}
+	}
+
+	597.3.8 = { # Sailed back west after the War of Wrath (theoretically, at least. Just to keep her from being Galadriel's heir)
+		trait = sailed_west
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
 		}
 	}
 }
@@ -9128,8 +9486,8 @@ lineofelmo8 = { # Nimloth
 	}
 
 	508.2.6 = { # Slain in the Sack of Doriath
-		death = { 
-			death_reason = death_battle 
+		death = {
+			death_reason = death_battle
 			killer = lineoffeanor3
 		}
 	}
@@ -9171,7 +9529,7 @@ lineofcirdan = { # Cirdan the Shipwright
 		effect = {
 			add_character_flag = has_scripted_appearance
 			add_character_flag = ai_immune_to_mental_breaks
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 
@@ -9266,8 +9624,15 @@ lineofamdir2 = { # Queen of Lorinand
 	}
 
 	4039.1.1 = { # Sailed west shortly after Amdir's demise
-		add_trait = sailed_west 
+		trait = sailed_west
 		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -9311,7 +9676,7 @@ lineofamdir3 = { # Amroth, Last King of Lorien
 		set_relation_lover = { reason = lover_history target = character:lineofamdir4 }
 		set_relation_soulmate = character:lineofamdir4
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 
@@ -9342,7 +9707,7 @@ lineofamdir4 = { # Nimrodel, Silvan lover of Amroth
 	prowess = 4
 
 	trait = education_stewardship_4
-	trait = beauty_good_2
+	trait = beauty_good_3
 
 	1050.9.30 = {
 		birth = yes
@@ -9374,7 +9739,7 @@ lineofamdir4 = { # Nimrodel, Silvan lover of Amroth
 
 	6014.10.25 = {
 		death = { death_reason = death_disappearance }
-	} 
+	}
 }
 
 ### Nos Oropher ###
@@ -9713,7 +10078,7 @@ lineoforopher6 = { # Legolas of the Nine Walkers
 		effect = {
 			add_character_flag = has_scripted_appearance
 			add_character_flag = ai_immune_to_mental_breaks
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 
@@ -9732,15 +10097,61 @@ lineoforopher6 = { # Legolas of the Nine Walkers
 	}
 
 	7052.1.1 = {
-		set_relation_best_friend = { 
+		set_relation_best_friend = {
 			reason = best_friend_sworn
 			target = character:lineofdurin100 # Gimli Gloinsson
 		}
 	}
 
 	7174.2.5 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofingwe4
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
+	}
+}
+
+### Eol ###
+
+lineofeol = { # Eol
+	name = E_o_ol
+
+	dynasty = dynasty_eol
+	religion = faith_eldar
+	culture = sindar
+	dna = eol_dna
+
+	sexuality = heterosexual
+
+	trait = callous
+	trait = deceitful
+	trait = cynical
+
+	diplomacy = 7
+	martial = 7
+	stewardship = 13
+	intrigue = 10
+	learning = 8
+	prowess = 24
+
+	trait = education_intrigue_3
+	trait = beauty_good_2
+	trait = lifestyle_artifact_crafting
+
+	2.1.1 = {	#-3795.1.1
+		birth = yes
+	}
+
+	402.1.1 = {
+		death = { # Executed by Turgon for killing his own wife, Turgon's sister
+			death_reason = death_execution
+			killer = lineoffingolfin2
+		}
 	}
 }
 
@@ -9886,8 +10297,15 @@ lineofnellas1 = { #Nellas of Doriath
 	}
 
 	2071.2.3 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -9929,13 +10347,20 @@ lineofnellas2 = {
 	}
 
 	2071.2.3 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
 lineofnellas3 = {
-	name = Oronel 
+	name = Oronel
 
 	religion = faith_eldar
 	culture = sindar
@@ -10009,8 +10434,15 @@ lineofnellas4 = {
 	}
 
 	3885.2.4 = {
-		add_trait = sailed_west 
+		trait = sailed_west
 		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -10018,7 +10450,7 @@ lineofnellas4 = {
 
 lineofauredhir1 = { # Auredhir Artanor, Lord of Harlond after the departure of Celeborn, his pupil and understudy. Lore note - Auredhir was the original brother of Elwing before Tolkien made Elured and Elurin to replace him
 	name = Auredhir
-	dna = auredhir_dna 
+	dna = auredhir_dna
 
 	dynasty = dynasty_artanor
 	religion = faith_eldar
@@ -10080,7 +10512,7 @@ lineofauredhir2 = {
 	}
 }
 
-lineofauredhir3 = { 
+lineofauredhir3 = {
 	name = L_Oranna # TEMP NAME, ALRAIN NAME CHANGE
 	female = yes
 
@@ -10112,7 +10544,7 @@ lineofauredhir3 = {
 	}
 }
 
-lineofauredhir4 = { 
+lineofauredhir4 = {
 	name = Feren # TEMP NAME, ALRAIN PROBABLY NAME CHANGE
 
 	dynasty = dynasty_artanor
@@ -10143,7 +10575,7 @@ lineofauredhir4 = {
 	}
 }
 
-lineofauredhir5 = { 
+lineofauredhir5 = {
 	name = Arador # TEMP NAME, ALRAIN NAME CHANGE
 
 	dynasty = dynasty_artanor
@@ -10204,13 +10636,20 @@ lineofaearwen = { # Keeper of Tol Galen
 		learn_language = language_quenya
 		learn_language = language_adunaic
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 
 	7079.8.20 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -10237,7 +10676,7 @@ lineoflamril1 = {
 	prowess = 8
 
 	trait = education_intrigue_2
-	
+
 	224.8.8 = {
 		birth = yes
 	}
@@ -10279,8 +10718,15 @@ lineoflamril2 = {
 	}
 
 	4099.2.6 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -10319,8 +10765,15 @@ lineoflamril3 = {
 	}
 
 	7099.12.31 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -10351,12 +10804,19 @@ lineoflamril4 = {
 	}
 
 	7099.12.31 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
-lineoflamril5 = { 
+lineoflamril5 = {
 	name = Annaniel
 	female = yes
 
@@ -10388,12 +10848,19 @@ lineoflamril5 = {
 	}
 
 	7099.12.31 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
-lineoflamril6 = { 
+lineoflamril6 = {
 	name = Megilhir
 
 	dynasty = dynasty_eldalomril
@@ -10423,8 +10890,15 @@ lineoflamril6 = {
 	}
 
 	7099.12.31 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -10540,14 +11014,21 @@ lineofalwedon3 = {
 
 	4030.1.1 = {
 		add_trait_xp = {
-			trait = lifestyle_blademaster 
+			trait = lifestyle_blademaster
 			value = 50
 		}
 	}
 
 	7128.4.16 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -10580,14 +11061,21 @@ lineofalwedon4 = {
 	}
 
 	7128.4.16 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
 ### Galador ###
 
-lineofgaldor = { #Emissary from the Grey Havens, attended Elrond's council 
+lineofgaldor = { #Emissary from the Grey Havens, attended Elrond's council
 	name = Galdor
 
 	religion = faith_eldar
@@ -10649,8 +11137,15 @@ lineofbarthuron = { # A Thindron of Doriath, moved south after the War of Wrath 
 	}
 
 	4899.4.3 = { # Sails west as the Gondorians continue to encroach more on his lands.
-		add_trait = sailed_west 
+		trait = sailed_west
 		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -10693,7 +11188,7 @@ lineoftalanthir1 = { # Companion of King Amdir, perished alongside him at Dagorl
 	}
 }
 
-lineoftalanthir2 = { 
+lineoftalanthir2 = {
 	name = Lethrien
 	female = yes
 
@@ -10720,8 +11215,15 @@ lineoftalanthir2 = {
 	}
 
 	4039.5.19 = {
-		add_trait = sailed_west 
+		trait = sailed_west
 		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -10757,8 +11259,15 @@ lineoftalanthir3 = { # Friend of Nimrodel, remained with Amroth's company and wa
 	}
 
 	6014.7.9 = { # Sailed west with Amroth
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -10799,8 +11308,15 @@ lineofmeldir1 = {
 	}
 
 	6784.6.19 = { # Sailed west to go be with his wife
-		add_trait = sailed_west 
+		trait = sailed_west
 		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -10835,8 +11351,15 @@ lineofmeldir2 = {
 	}
 
 	7136.9.3 = {
-		add_trait = sailed_west 
+		trait = sailed_west
 		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -11026,15 +11549,22 @@ lineofurindo4 = {
 	prowess = 10
 
 	trait = education_intrigue_2
-	trait = physique_good_1 
+	trait = physique_good_1
 
 	2.1.1 = { #-578.1.1
 		birth = yes
 	}
 
 	588.4.22 = { # dwells now in Tirion
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -11067,9 +11597,16 @@ lineofcethlond = { # Led three ships of the Falathrim south from the Sack of Bri
 		birth = yes
 	}
 
-	2291.4.3 = {
-		add_trait = sailed_west # Fled west after Sauron's strength grew on the coasts
+	2291.4.3 = { # Fled west after Sauron's strength grew on the coasts
+		trait = sailed_west
 		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -11104,14 +11641,169 @@ lineofmallien = {
 	}
 
 	7061.1.30 = {
-		employer = lineofolwe1
 		trait = sailed_west
+		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
 ##############################
 #### Nandor and Laiquendi ####
 ##############################
+
+### Belweg ###
+
+lineofbelweg1 = {
+	name = Belweg
+
+	religion = faith_eldar
+	culture = nelyar
+
+	sexuality = heterosexual
+
+	trait = shy
+	trait = honest
+	trait = gluttonous
+
+	# diplomacy = 
+	# martial = 
+	# stewardship = 
+	# intrigue = 
+	# learning = 
+	# prowess = 
+
+	trait = education_diplomacy_2
+	trait = physique_good_2
+
+	2.1.1 = { #-4072.1.1
+		birth = yes
+	}
+
+	2.2.1 = {
+		add_spouse = lineofbelweg2
+		set_relation_soulmate = character:lineofbelweg2
+	}
+
+	2.12.1 = { #-3991.1.1
+		death = {
+			death_reason = death_vanished
+		}
+	}
+}
+
+lineofbelweg2 = {
+	name = Terenye
+	female = yes
+
+	religion = faith_eldar
+	culture = nandor
+
+	sexuality = heterosexual
+
+	trait = arrogant
+	trait = temperate
+	trait = stubborn
+
+	# diplomacy = 
+	# martial = 
+	# stewardship = 
+	# intrigue = 
+	# learning = 
+	# prowess = 
+
+	trait = education_learning_3
+	trait = intellect_good_2
+
+	2.1.1 = { #-4068.1.1
+		birth = yes
+	}
+
+	2.12.1 = { #-1045.1.1
+		death = {
+			death_reason = death_raid
+		}
+	}
+}
+
+lineofbelweg3 = {
+	name = Terenmir
+	female = yes
+
+	religion = faith_eldar
+	culture = nelyar
+
+	father = lineofbelweg1
+	mother = lineofbelweg2
+
+	sexuality = heterosexual
+
+	trait = just
+	trait = patient
+	trait = eccentric
+
+	# diplomacy = 
+	# martial = 
+	# stewardship = 
+	# intrigue = 
+	# learning = 
+	# prowess = 
+
+	trait = education_intrigue_2
+	trait = physique_good_1
+
+	2.1.1 = { #-4012.1.1
+		birth = yes
+	}
+
+	2.12.1 = { #-3900.1.1 Vanished days after her son was born
+		death = {
+			death_reason = death_vanished
+		}
+	}
+}
+
+lineofbelweg4 = {
+	name = Elvorn
+
+	religion = faith_eldar
+	culture = teleri
+
+	sexuality = heterosexual
+
+	trait = diligent
+	trait = gregarious
+	trait = compassionate
+
+	# diplomacy = 
+	# martial = 
+	# stewardship = 
+	# intrigue = 
+	# learning = 
+	# prowess = 
+
+	trait = education_diplomacy_3
+
+	2.1.1 = { #-4009.1.1
+		birth = yes
+	}
+
+	2.2.1 = { #-3912.1.1
+		add_spouse = lineofbelweg3
+		set_relation_soulmate = character:lineofbelweg3
+	}
+
+	2.12.1 = { #-3850.1.1 Nandor resistence to crossing the Misty Mountains strengthened by his death
+		death = {
+			death_reason = death_fall
+		}
+	}
+}
 
 ### Nos Lenwe ###
 
@@ -11121,6 +11813,9 @@ lineoflenwe1 = {
 	dynasty = dynasty_lenwe
 	religion = faith_eldar
 	culture = nandor
+
+	father = lineofbelweg1
+	mother = lineofbelweg2
 
 	sexuality = heterosexual
 
@@ -11136,15 +11831,14 @@ lineoflenwe1 = {
 	# prowess = 
 
 	trait = education_diplomacy_4
-	trait = beauty_good_1
 	trait = physique_good_2
 	trait = intellect_good_2
 
-	2.1.1 = { #-3900.1.1
+	2.1.1 = { #-4000.1.1
 		birth = yes
 	}
 
-	2.2.1 = {
+	2.2.1 = { #-3960.1.1
 		add_spouse = lineoflenwe2
 		set_relation_soulmate = character:lineoflenwe2
 	}
@@ -11179,9 +11873,8 @@ lineoflenwe2 = {
 	trait = education_stewardship_3
 	trait = beauty_good_3
 	trait = physique_good_1
-	trait = intellect_good_1
 
-	2.1.1 = { #-3929.1.1
+	2.1.1 = { #-4029.1.1
 		birth = yes
 	}
 
@@ -11221,7 +11914,7 @@ lineoflenwe3 = {
 	trait = physique_good_3
 	trait = intellect_good_2
 
-	2.1.1 = { #-3850.1.1
+	2.1.1 = { #-3950.1.1
 		birth = yes
 	}
 
@@ -11234,12 +11927,15 @@ lineoflenwe3 = {
 
 ### Nos Bornmir ###
 
-lineofbornmir1 = { # Bornmîr, King of the Sîrrandrai, allegedly the cousin of Denethor of Ossiriand, through Lenwe's sibling
+lineofbornmir1 = { # Bornmîr, King of the Sîrrandrai, cousin of Denethor of Ossiriand through Lenwe's sister
 	name = Bornmir
 
 	dynasty = dynasty_bornmir
 	religion = faith_eldar
 	culture = sirrandrai
+
+	father = lineofbelweg4
+	mother = lineofbelweg3
 
 	sexuality = heterosexual
 
@@ -11254,9 +11950,9 @@ lineofbornmir1 = { # Bornmîr, King of the Sîrrandrai, allegedly the cousin of 
 	learning = 5
 	# prowess = 
 
-	trait = education_diplomacy_4 
+	trait = education_diplomacy_4
 
-	2.3.18 = { #-3100.1.1
+	2.3.18 = { #-3900.1.1
 		birth = yes
 	}
 
@@ -11297,8 +11993,15 @@ lineofbornmir2 = {
 	}
 
 	4322.3.21 = { # Sailed west after the death of her son in the Last Alliance and her grandchildren were secure in their leadership
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -11339,7 +12042,7 @@ lineofbornmir3 = { # Prince of the Sîrrandrai, who took over leadership of them
 	4029.2.30 = { # Died in the Last Alliance
 		death = { death_reason = death_battle }
 	}
-} 
+}
 
 lineofbornmir4 = { # Lady of the Sîrrandrai, wife of Merethorn. Half Sindar and Noldor - Gildor's sister?
 	name = Eliniel
@@ -11368,10 +12071,17 @@ lineofbornmir4 = { # Lady of the Sîrrandrai, wife of Merethorn. Half Sindar and
 	}
 
 	4322.3.21 = { # Sailed west after the death of her husband in the Last Alliance and her children were secure in their leadership
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
-} 
+}
 
 lineofbornmir5 = { # Warden of the Tower Hills, Lord of the Sîrrandrai, son of Merethorn and Eliniel
 	name = Karamar
@@ -11401,15 +12111,22 @@ lineofbornmir5 = { # Warden of the Tower Hills, Lord of the Sîrrandrai, son of 
 	1644.5.22 = {
 		birth = yes
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 
 	7069.12.25 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
-} 
+}
 
 lineofbornmir6 = { # Daughter of Merethorn and Eliniel
 	name = _Irith
@@ -11442,13 +12159,20 @@ lineofbornmir6 = { # Daughter of Merethorn and Eliniel
 	1734.2.18 = {
 		birth = yes
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 
 	7069.12.25 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -11559,7 +12283,7 @@ lineofithilbor3 = {
 
 ### Nos Daelavar ###
 
-lineofmenelrana1 = { 
+lineofmenelrana1 = {
 	name = Menelrana
 
 	dynasty = dynasty_daelavar
@@ -11591,12 +12315,19 @@ lineofmenelrana1 = {
 	}
 
 	7102.4.14 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
-lineofmenelrana2 = { 
+lineofmenelrana2 = {
 	name = T_ari_Laisi
 	female = yes
 
@@ -11623,12 +12354,19 @@ lineofmenelrana2 = {
 	}
 
 	7102.4.14 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
-lineofmenelrana3 = { 
+lineofmenelrana3 = {
 	name = Lairathin
 
 	dynasty = dynasty_daelavar
@@ -11669,7 +12407,7 @@ lineofmenelrana3 = {
 	}
 }
 
-lineofmenelrana4 = { 
+lineofmenelrana4 = {
 	name = Yaventur
 
 	dynasty = dynasty_daelavar
@@ -11704,7 +12442,7 @@ lineofmenelrana4 = {
 	}
 }
 
-lineofmenelrana5 = { 
+lineofmenelrana5 = {
 	name = Featiriel
 	female = yes
 
@@ -11735,14 +12473,21 @@ lineofmenelrana5 = {
 	}
 
 	7102.4.14 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
 ### Nos Garthagolas ###
 
-lineofmegilhir1 = { 
+lineofmegilhir1 = {
 	name = Megilhir
 
 	dynasty = dynasty_garthagolas
@@ -11774,12 +12519,19 @@ lineofmegilhir1 = {
 	}
 
 	7102.10.15 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
-lineofmegilhir2 = { 
+lineofmegilhir2 = {
 	name = T_ari_Laisi
 	female = yes
 
@@ -11806,12 +12558,19 @@ lineofmegilhir2 = {
 	}
 
 	7102.10.15 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
-lineofmegilhir3 = { 
+lineofmegilhir3 = {
 	name = Ferevellon
 
 	dynasty = dynasty_garthagolas
@@ -11841,12 +12600,19 @@ lineofmegilhir3 = {
 	}
 
 	7102.10.15 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
-lineofmegilhir4 = { 
+lineofmegilhir4 = {
 	name = Aearwen
 	female = yes
 
@@ -11940,8 +12706,15 @@ lineoflhachglin = {
 	}
 
 	6756.4.23 = {
-		add_trait = sailed_west 
+		trait = sailed_west
 		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -12021,8 +12794,15 @@ lineofnathir = {
 	}
 
 	6354.10.12 = {
-		add_trait = sailed_west 
+		trait = sailed_west
 		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -12084,13 +12864,14 @@ lineofeltariel = { # Eltariel, Blade of Galadriel
 	trait = education_intrigue_4
 	trait = physique_good_2
 	trait = lifestyle_blademaster
-	trait = athletic
+	trait = education_martial_prowess_5 # Play SoW to know that it's true
+	#trait = athletic
 	trait = loyal
 
 	3129.5.3 = {
 		birth = yes
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 			lotr_set_signature_weapon_history_effect = { WEAPON = flag:sword }
 			if = {
 				limit = {
@@ -12122,10 +12903,17 @@ lineofeltariel = { # Eltariel, Blade of Galadriel
 	}
 
 	7136.9.3 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
-	
+
 	#portrait_override = {
 	#	portrait_modifier_overrides = {
 	#		custom_clothes=f_clothes_noldor_war_valinor
@@ -12167,10 +12955,10 @@ lineofrumilien = { # Rumilien, a Warrior of the Galadhrim
 	5144.4.4 = {
 		birth = yes
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
-	
+
 	5350.3.6 = {
 		add_trait_xp = {
 			trait = lifestyle_blademaster
@@ -12180,15 +12968,22 @@ lineofrumilien = { # Rumilien, a Warrior of the Galadhrim
 		set_relation_friend = character:lineofmirwen
 		set_relation_friend = character:lineofcuilebeth
 	}
-	
+
 	6784.6.19 = {
 		employer = lineofmeldir2
 	}
 	7136.9.3 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
-	
+
 	# portrait_override = {
 		# portrait_modifier_overrides = {
 			# custom_clothes=f_clothes_noldor_war_glorfindel
@@ -12229,10 +13024,10 @@ lineofmirwen = { # Mirwen, a Warrior of the Galadhrim
 	5133.3.3 = {
 		birth = yes
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
-	
+
 	5350.3.6 = {
 		add_trait_xp = {
 			trait = cautious_leader
@@ -12241,15 +13036,22 @@ lineofmirwen = { # Mirwen, a Warrior of the Galadhrim
 		employer = lineofmeldir1
 		set_relation_friend = character:lineofcuilebeth
 	}
-	
+
 	6784.6.19 = {
 		employer = lineofmeldir2
 	}
 	7136.9.3 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
-	
+
 	# portrait_override = {
 		# portrait_modifier_overrides = {
 			# custom_clothes=f_clothes_noldor_war_glorfindel
@@ -12285,16 +13087,16 @@ lineofcuilebeth = { # Cuilebeth, a Warrior of the Galadhrim
 	trait = education_diplomacy_3
 	trait = logistician
 	trait = beauty_good_2 # The cutest maknae
-	trait = intellect_good_1 
+	trait = intellect_good_1
 	trait = lifestyle_blademaster
 
 	5177.7.7 = {
 		birth = yes
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
-	
+
 	5350.3.6 = {
 		add_trait_xp = {
 			trait = logistician
@@ -12302,15 +13104,23 @@ lineofcuilebeth = { # Cuilebeth, a Warrior of the Galadhrim
 		}
 		employer = lineofmeldir1
 	}
-	
+
 	6784.6.19 = {
 		employer = lineofmeldir2
 	}
+
 	7136.9.3 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineoffinwe8
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
-	
+
 	# portrait_override = {
 		# portrait_modifier_overrides = {
 			# custom_clothes=f_clothes_noldor_war_glorfindel
@@ -12392,8 +13202,15 @@ lineoftirneldor2 = { # Celebtîn, wife of Tirneldor
 	}
 
 	7094.10.30 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -12427,7 +13244,7 @@ lineoftirneldor3 = { # Haldir, Marchwarden of Lorien
 	3321.8.7 = {
 		birth = yes
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 		add_trait_xp = {
 			trait = logistician
@@ -12456,8 +13273,15 @@ lineoftirneldor3 = { # Haldir, Marchwarden of Lorien
 	}
 
 	7094.10.30 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -12525,7 +13349,7 @@ lineoftirneldor5 = { # Orophin
 	3442.3.29 = {
 		birth = yes
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 
@@ -12537,8 +13361,15 @@ lineoftirneldor5 = { # Orophin
 	}
 
 	7094.10.30 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -12572,13 +13403,20 @@ lineoftirneldor6 = { # Rumil of Lorien
 	3446.5.2 = {
 		birth = yes
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 
 	7094.10.30 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -12613,13 +13451,20 @@ lineoftirneldor7 = { # Uruviel of Lorien, handmaiden of Arhendhiril (LOTR TCG, 2
 	3787.10.15 = {
 		birth = yes
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 
 	7094.10.30 = {
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -12654,7 +13499,7 @@ lineoftirneldor8 = {
 	4195.12.5 = {
 		birth = yes
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 			add_character_flag = has_scripted_appearance
 			add_character_flag = ai_immune_to_mental_breaks
 		}
@@ -12681,7 +13526,7 @@ lineoftirneldor8 = {
 			value = 25
 		}
 		effect = {
-			add_character_flag = lord_of_lorien #IDK how to make this work, but he wouldn't call himself king of East Lorien.
+			add_character_flag = lord_of_lorien
 		}
 	}
 }
@@ -12874,8 +13719,15 @@ lineofcobastiron = { # Elf of Lothlorien, moved south in the second age and took
 	}
 
 	6014.9.21 = { # Sailed west with(out) Amroth
-		add_trait = sailed_west
+		trait = sailed_west
 		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -13314,8 +14166,15 @@ lineoflothwen = {
 	}
 
 	6559.12.21 = {
-		add_trait = sailed_west 
+		trait = sailed_west
 		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -13384,7 +14243,7 @@ lineofferen1 = { # Feren, commander of the Kingsguard
 	4026.1.1 = {
 		employer = lineoforopher3
 		add_trait_xp = {
-			trait = lifestyle_blademaster 
+			trait = lifestyle_blademaster
 			value = 50
 		}
 	}
@@ -13429,7 +14288,7 @@ lineofferen2 = { # Ferens wife
 
 	4026.1.1 = {
 		add_trait_xp = {
-			trait = lifestyle_blademaster 
+			trait = lifestyle_blademaster
 			value = 25
 		}
 	}
@@ -13699,7 +14558,7 @@ lineoftaurion5 = { # Tauriel, one of the guard-captains and head of the border u
 	4912.8.27 = {
 		birth = yes
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
 }
@@ -13891,9 +14750,16 @@ lineofindossa5 = { # The Dark-Haired, named for his pitch-black hair. Has often 
 		birth = yes
 	}
 
-	7114.8.21 = { #Finally gave in to what he desired, travelling to Lindon, and then west
-		add_trait = sailed_west
+	7114.8.21 = { # Finally gave in to what he desired, travelling to Lindon, and then west
+		trait = sailed_west
 		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -14109,7 +14975,7 @@ lineofelrosmirkwood = { # Elros the Guard (Desolation of Smaug, 2013)
 	dna = elrosmirkwood_dna
 
 	sexuality = heterosexual
-	
+
 	trait = gregarious
 	trait = trusting
 	trait = brave
@@ -14169,8 +15035,15 @@ lineofgwendil1 = {
 	}
 
 	5450.4.11 = {
-		add_trait = sailed_west 
+		trait = sailed_west
 		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -14201,8 +15074,15 @@ lineofgwendil2 = {
 	}
 
 	5450.4.11 = {
-		add_trait = sailed_west 
+		trait = sailed_west
 		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -14279,7 +15159,7 @@ lineofgwendil4 = { # Mell, from the game LotR: Gollum
 
 ### Nos Auredhir ###
 
-lineoflaerdan1 = { 
+lineoflaerdan1 = {
 	name = Auredhir
 
 	dynasty = dynasty_laerdan
@@ -14312,12 +15192,19 @@ lineoflaerdan1 = {
 	}
 
 	5033.4.12 = {
-		add_trait = sailed_west 
+		trait = sailed_west
 		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
-lineoflaerdan2 = { 
+lineoflaerdan2 = {
 	name = Lothwen
 	female = yes
 
@@ -14345,12 +15232,19 @@ lineoflaerdan2 = {
 	}
 
 	5033.4.12 = {
-		add_trait = sailed_west 
+		trait = sailed_west
 		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
-lineoflaerdan3 = { 
+lineoflaerdan3 = {
 	name = Laerdan
 
 	dynasty = dynasty_laerdan
@@ -14389,7 +15283,7 @@ lineoflaerdan3 = {
 	}
 }
 
-lineoflaerdan4 = { 
+lineoflaerdan4 = {
 	name = Vair_e_e
 	female = yes
 
@@ -14416,7 +15310,7 @@ lineoflaerdan4 = {
 	}
 }
 
-lineoflaerdan5 = { 
+lineoflaerdan5 = {
 	name = Narmeleth
 	female = yes
 
@@ -14542,7 +15436,7 @@ lineofsilinde = { # Silinde, Emissary of Mirkwood (LOTR TCG, 2001)
 
 	trait = education_diplomacy_4 # Attended the Council of Elrond with Legolas
 	trait = lifestyle_reveler
-	trait = loyal 
+	trait = loyal
 
 	2986.1.28 = {
 		birth = yes
@@ -14617,8 +15511,15 @@ lineofelan = {
 	}
 
 	6093.10.12 = {
-		add_trait = sailed_west 
+		trait = sailed_west
 		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -14659,7 +15560,7 @@ lineofrian = {
 	}
 }
 
-### Line of Ninaer ###
+### Nos Ninaer ###
 
 lineofninaer = {
 	name = Ninaer
@@ -14692,6 +15593,41 @@ lineofninaer = {
 	6692.5.12 = {
 		death = { death_reason = death_disappearance }
 	}
+}
+
+### Malion ###
+
+lineofmalion = {
+	name = Malion
+
+    religion = faith_eldar
+	culture = lasgalendrim
+
+	sexuality = heterosexual
+
+	trait = just
+	trait = greedy
+	trait = impatient
+
+	diplomacy = 9
+	martial = 6
+	stewardship = 8
+	intrigue = 11
+	learning = 9
+	prowess = 4
+
+	trait = education_martial_1
+	trait = reckless
+
+	4876.11.18 = {
+		birth = yes
+	}
+
+	5367.11.12 = {
+        death = {
+			death_reason = death_battle killer = linegrozablokh3
+		}
+    }
 }
 
 #################
@@ -14735,7 +15671,7 @@ lineofnurwe1 = { # Nurwe, leader of the Tatyarin Avari who remained at Cuivienen
 	}
 }
 
-lineofnurwe2 = { # Tu (or Tuvo), eldest son of Nurwe, king of the Hisildi at the dawn of the sun 
+lineofnurwe2 = { # Tu (or Tuvo), eldest son of Nurwe, king of the Hisildi at the dawn of the sun
 	name = T_uvo # Tû - implement as nickname
 
 	dynasty = dynasty_nurwe
@@ -14915,7 +15851,7 @@ lineoflanthir1 = { # Ruler of Nelornieth, followers of Tareg's host, they went n
 			recipient = character:lineoflanthir4
 			court_position = master_of_horse_court_position
 		}
-		effect = { set_designated_heir = character:lineoflanthir3 }
+		#effect = { set_designated_heir = character:lineoflanthir3 } # throwing errors
 	}
 }
 
@@ -15269,8 +16205,15 @@ lineoftoril = {
 
 	6233.6.27 = { # An eccentric among the Avari, chose to travel to the west and take up the Valar's invitation after a long time pondering the idea for herself.
 		religion = faith_eldar
-		add_trait = sailed_west 
+		trait = sailed_west
 		employer = lineofolwe1
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -15591,7 +16534,7 @@ lineofmeglasul3 = {
 	}
 
 	7032.10.12 = {
-		create_character_memory = { 
+		create_character_memory = {
 			type = ward_education_completed
 			participants = {
 				ward = character:lineofgimilethtwo107
@@ -15668,7 +16611,7 @@ lineofmeglasul5 = {
 lineofmeglasul6 = {
 	name = Calmiriel
 	female = yes
-	
+
 	dynasty = dynasty_meglasul
 	religion = faith_cuind
 	culture = cuind
@@ -16012,7 +16955,7 @@ lineofnestraden5 = {
 
 	sexuality = heterosexual
 
-	trait = diligent 
+	trait = diligent
 	trait = gregarious
 	trait = compassionate
 
@@ -16049,7 +16992,7 @@ lineofnestraden6 = {
 
 	sexuality = heterosexual
 
-	trait = calm 
+	trait = calm
 	trait = content
 	trait = generous
 
@@ -16182,7 +17125,7 @@ lineofsaelor3 = {
 }
 
 lineofsaelor4 = {
-	name = Eldal_ot_e_e # Strange name for a male? 
+	name = Eldal_ot_e_e # Strange name for a male?
 
 	religion = faith_cuind
 	culture = cuind
@@ -16283,7 +17226,7 @@ lineofarculas2 = {
 	3712.1.1 = {
 		add_trait_xp = {
 			trait = lifestyle_blademaster
-			value = 50	
+			value = 50
 		}
 	}
 }
@@ -16536,8 +17479,15 @@ lineofethetariel = {
 	}
 
 	5003.1.7 = { # After long-suffering a plague of the mind, Ethetariel chose to travel, seeking a way to the uttermost-west, like what was once offered to her ancestors, hoping for the healing of Este, the patron of her people.
-		add_trait = sailed_west 
+		trait = sailed_west
 		employer = lineoffinwe8
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 
@@ -16593,7 +17543,7 @@ lineoftainalann1 = {
 
 	sexuality = heterosexual
 
-	trait = just 
+	trait = just
 	trait = humble
 	trait = brave
 
@@ -16762,7 +17712,7 @@ lineoftainalann5 = { # Ruler of the Kinn-lai in Mumakan (early start dates)
 
 	sexuality = heterosexual
 
-	trait = ambitious 
+	trait = ambitious
 	trait = gregarious
 	trait = trusting
 
@@ -17104,7 +18054,7 @@ lineoftainalann13 = {
 		add_character_modifier = elf_child_limit_modifier
 	}
 
-	6907.2.2 = { 
+	6907.2.2 = {
 		trait = widowed
 	}
 }
@@ -17774,7 +18724,7 @@ lineoflodveg1 = {
 	}
 
 	4297.1.1 = {
-		death = { death_reason = death_mysterious } 
+		death = { death_reason = death_mysterious }
 	}
 
 }
@@ -17806,7 +18756,7 @@ lineoflodveg2 = {
 	}
 
 	4297.1.1 = {
-		death = { death_reason = death_mysterious } 
+		death = { death_reason = death_mysterious }
 	}
 }
 
@@ -17890,11 +18840,11 @@ lineoflodveg5 = {
 	culture = kinnlai
 
 	father = lineoflodveg1
-	mother = lineoflodveg2 
+	mother = lineoflodveg2
 
 	sexuality = heterosexual
 
-	trait = chaste 
+	trait = chaste
 	trait = temperate
 	trait = trusting
 
@@ -17920,7 +18870,7 @@ lineoflodveg6 = {
 	culture = kinnlai
 
 	father = lineoflodveg1
-	mother = lineoflodveg2 
+	mother = lineoflodveg2
 
 	sexuality = heterosexual
 
@@ -18166,7 +19116,7 @@ lineoflodveg14 = {
 	dynasty = dynasty_lodveg
 	religion = faith_kinnlai_martial
 	culture = kinnlai
-	
+
 	father = lineoflodveg6
 	mother = lineoflodveg7
 
@@ -19094,7 +20044,7 @@ lineoflatanal16 = {
 	4600.1.1 = {
 		add_trait_xp = {
 			trait = lifestyle_blademaster
-			value = 70	
+			value = 70
 		}
 	}
 
@@ -19974,7 +20924,7 @@ lineofastald1 = {
 		birth = yes
 	}
 
-	1230.1.1 = { 
+	1230.1.1 = {
 		add_spouse = lineofastald2
 		set_relation_soulmate = character:lineofastald2
 	}
@@ -20023,7 +20973,7 @@ lineofastald3 = {
 	religion = faith_kinnlai_martial
 	culture = kinnlai
 
-	father = lineofastald1 
+	father = lineofastald1
 	mother = lineofastald2
 
 	sexuality = heterosexual
@@ -20059,7 +21009,7 @@ lineofastald4 = {
 	religion = faith_kinnlai_martial
 	culture = kinnlai
 
-	father = lineofastald1 
+	father = lineofastald1
 	mother = lineofastald2
 
 	sexuality = heterosexual
@@ -20077,7 +21027,7 @@ lineofastald4 = {
 
 	trait = education_learning_2
 	trait = intellect_good_2
-	trait = reclusive 
+	trait = reclusive
 
 	1889.1.23 = {
 		birth = yes
@@ -20467,14 +21417,14 @@ lineoflungom5 = {
 ### Alilel-lai ###
 
 lineofalilel = {
-	name = Alileel 
+	name = Alileel
 	female = yes
 
 	dynasty = dynasty_alilel
 	religion = faith_kinnlai_tree
 	culture = kinnlai
 
-	# father =  - Feel free to add deceased parents 
+	# father =  - Feel free to add deceased parents
 	# mother =
 
 	sexuality = heterosexual
@@ -20491,7 +21441,7 @@ lineofalilel = {
 	prowess = 12
 
 	trait = education_martial_4
-	trait = jungle_stalker 
+	trait = jungle_stalker
 
 	3577.7.27 = {
 		birth = yes
@@ -20514,10 +21464,10 @@ lineofalilel = {
 
 lineofjellinn = {
 	name = Jellinn
-	
+
     religion = faith_kinnlai_tree
     culture = kinnlai
-	
+
 	sexuality = heterosexual
 
 	trait = just
@@ -20532,7 +21482,7 @@ lineofjellinn = {
 	prowess = 4
 
 	trait = education_diplomacy_2
-	
+
 	4665.8.14 = {
         birth = yes
 		employer = lineofellokkel1
@@ -20547,10 +21497,10 @@ lineofjellinn = {
 
 lineoftalamker = {
 	name = Talamker
-	
+
     religion = faith_kinnlai_tree
     culture = kinnlai
-	
+
 	sexuality = heterosexual
 
 	trait = content
@@ -20566,7 +21516,7 @@ lineoftalamker = {
 
 	trait = education_martial_3
 	trait = military_engineer
-	
+
 	4957.12.12 = {
         birth = yes
 		employer = lineoflatanal1

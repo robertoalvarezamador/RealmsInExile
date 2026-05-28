@@ -17,7 +17,7 @@ gui_not_is_character_wastelands = {
 
 gui_not_is_province_wastelands = {
 	scope = province
-	
+
 	is_shown = {
 		trigger_if = {
 			limit = {
@@ -46,10 +46,10 @@ gui_is_character_wastelands = {
 
 gui_is_province_wastelands = {
 	scope = province
-	
+
 	is_shown = {
 		trigger_if = {
-			limit = { 
+			limit = {
 				exists = county
 				NOR = {
 					county.tier = tier_duchy
@@ -64,19 +64,19 @@ gui_is_province_wastelands = {
 
 gui_can_colonise = {
 	scope = character
-	
+
 	# Triggered at yearly_on_action.txt -> and then wastelands.006 at lotr_wastelands_events.txt
 	ai_is_valid = {	always = no }
-	
+
 	is_valid = {
 		exists = root
 
 		gold >= colonise_cost_val
 
 		trigger_if = {
-			limit = { 
+			limit = {
 				AND = {
-					scope:wastelands = { terrain = halls } 
+					scope:wastelands = { terrain = halls }
 					NOR = {
 						is_dwarf = yes
 						is_orc = yes
@@ -99,16 +99,19 @@ gui_can_colonise = {
 
 		# Elves need at least hope tier 3 to colonize
 		trigger_if = {
-		    limit = {
-			    is_elf = yes
+			limit = {
+				is_elf = yes
 			}
 			custom_tooltip = {
-			    text = elven_colonize_hope_level
+				text = elven_colonize_hope_level
 				has_medium_hope_or_higher = yes
 			}
 		}
-		
-		
+
+		NOT = {
+			scope:wastelands.county ?= { has_county_modifier = block_settlement_ability }
+		}
+
 		custom_tooltip = {
 			text = colonise_border_county_trigger_tooltip
 			# Only surrounding lands
@@ -166,7 +169,7 @@ gui_settlement_count = {
 			limit = { exists = root }
 			trigger_if = {
 				limit = { is_alive = yes }
-				has_variable = num_settled_wilderness 
+				has_variable = num_settled_wilderness
 				var:num_settled_wilderness > settlement_title_tier_limit
 			}
 		}
@@ -177,8 +180,8 @@ gui_settlement_count = {
 			limit = { exists = root }
 			trigger_if = {
 				limit = { is_alive = yes }
-				has_variable = num_settled_wilderness 
-				var:num_settled_wilderness > 0 
+				has_variable = num_settled_wilderness
+				var:num_settled_wilderness > 0
 			}
 		}
 	}
@@ -217,7 +220,7 @@ lotr_WAC_toast_visibility = {
 	is_shown = {
 		trigger_if = {
 			limit = {
-				exists = scope:title_scope 
+				exists = scope:title_scope
 				scope:title_scope.tier = tier_county
 			}
 			scope:title_scope = {
@@ -253,7 +256,7 @@ lotr_WAC_rotation_button = {
 lotr_WAC_effect_button = {
 	effect = {
 		if = { #If already colonising, stop it
-			limit = { 
+			limit = {
 				any_owned_story = {
 					story_type = story_cycle_automated_colonisation
 					has_variable = title_to_colonise
@@ -287,6 +290,24 @@ lotr_WAC_effect_button = {
 			}
 			create_story = story_cycle_automated_colonisation
 		}
+		lotr_WAC_add_story_cycle_to_visualisation = yes
+	}
+}
+
+lotr_WAC_no_valid_counties_tooltip = {
+	saved_scopes = {
+		targeted_title
+	}
+
+	is_valid = {
+		scope:targeted_title = {
+			any_de_jure_county = {
+				OR = {
+					is_wastelands = yes
+					title_province = { has_holding_type = settlement_holding }
+				}
+			}
+		}
 	}
 }
 
@@ -297,37 +318,37 @@ lotr_WAC_higher_title_already_selected_tooltip = {
 
 	is_valid = {
 		trigger_if = {
-			limit = {
-				scope:targeted_title = {
-					any_de_jure_county = { 
-						OR = {
-							is_wastelands = yes	
-							title_province = { has_holding_type = settlement_holding }
+			limit = { owns_story_of_type = story_cycle_automated_colonisation }
+			any_owned_story = {
+				story_type = story_cycle_automated_colonisation
+				has_variable = title_to_colonise
+				trigger_if = {
+					limit = { var:title_to_colonise != scope:targeted_title }
+					NOT = {
+						var:title_to_colonise = {
+							any_in_de_jure_hierarchy = { this = scope:targeted_title }
 						}
 					}
 				}
-			}
-			trigger_if = {
-				limit = { owns_story_of_type = story_cycle_automated_colonisation }
-				any_owned_story = {
-					story_type = story_cycle_automated_colonisation
-					has_variable = title_to_colonise
-					trigger_if = {
-						limit = { var:title_to_colonise != scope:targeted_title }
-						NOT = {
-							var:title_to_colonise = {
-								any_in_de_jure_hierarchy = { this = scope:targeted_title }
-							}
-						}
-					}
-				}
-			}
-			trigger_else = {
-				always = yes
 			}
 		}
 		trigger_else = {
-			always = no
+			always = yes
+		}
+	}
+}
+
+lotr_WAC_non_landed_title_tooltip = {
+	saved_scopes = {
+		targeted_title
+	}
+
+	is_valid = {
+		scope:targeted_title = {
+			OR = {
+				is_titular = yes
+				is_landless_type_title = yes
+			}
 		}
 	}
 }
@@ -493,7 +514,7 @@ lotr_WAC_increase_gold_settings = {
 			text = "WASTELANDS_AUTOMATION_SETTINGS_INREASE_GOLD_LIMIT_VALID_TT"
 			trigger_if = {
 				limit = {
-					any_owned_story = { 
+					any_owned_story = {
 						story_type = story_cycle_automated_colonisation_settings
 						has_variable = lotr_WAC_gold_setting
 					}

@@ -12,7 +12,7 @@
  activity_firstfruits_festival: "Fête des prémices"
  activity_firstfruits_festival_desc: "Célébrée au temps des premières moissons, à la fin de l'été, la Fête des Prémices est un rite à la fois sacré et populaire autour de la [bayoftulwang|E], où l'on célèbre et implore une récolte généreuse.\n\nIl est d'usage d'offrir les premiers grains de la moisson, présents rendus aux cieux en témoignage de gratitude pour leurs bienfaits."
  activity_firstfruits_festival_selection_tooltip: "Participez à une Fête des Prémices, antique célébration de la moisson propre aux [haradric|E].\n\nRécompenses anticipées :\n$BULLET_WITH_TAB$[prestige|E] [prestige_i]\n$BULLET_WITH_TAB$Gain de [piety|El] [piety_i]\n$BULLET_WITH_TAB$Perte de [stress|El] [stress_loss_i|E]\n$BULLET_WITH_TAB$#P Effets bénéfiques#! [character_modifiers|El]\n#indent_newline:7 $BULLET_WITH_TAB$[modifier|E] [GetModifier('firstfruits_festival_county_modifier').GetNameWithTooltip] pour les [domains|El] des [counties|El] dotés de [GetFaithDoctrine('tenet_bellakari_syncretism').GetBaseName]#!"
- activity_firstfruits_festival_host_desc: "\n$BULLET_WITH_TAB$Peut gagner du [prestige|El] [prestige_i|E]\n$BULLET_WITH_TAB$Gain de [piety|El] [piety_i|E]\n$BULLET_WITH_TAB$Réduit le [stress|El][stress_loss_i|E]\n$BULLET_WITH_TAB$Peut gagner des [character_modifiers|El] #P bénéfiques#!\n#indent_newline:6 $BULLET_WITH_TAB$Les [domains|El] des [counties|El] dotés de [GetFaithDoctrine('tenet_bellakari_syncretism').GetBaseName] reçoivent le [county_modifier|El] [GetModifier('firstfruits_festival_county_modifier').GetNameWithTooltip]"
+ activity_firstfruits_festival_host_desc: "\n$BULLET_WITH_TAB$Peut gagner du [prestige|El] [prestige_i|E]\n$BULLET_WITH_TAB$Gain de [piety|El] [piety_i|E]\n$BULLET_WITH_TAB$Réduit le [stress|El][stress_loss_i|E]\n$BULLET_WITH_TAB$Peut gagner des [character_modifiers|El] #P bénéfiques#!\n#indent_newline:6 $BULLET_WITH_TAB$Les [domains|El] des [counties|El] dotés de [GetFaithDoctrine('tenet_bellakari_syncretism').GetBaseName] reçoivent le [county_modifier|El] [GetModifier('firstfruits_festival_county_modifier').GetNameWithTooltip]\n\nCertains [artifacts|El] de la [decision|El] [GetDecisionWithKey('decision_kathasaptha_manuscript').GetName] améliorera les récompenses d'activité"
  activity_firstfruits_festival_guest_desc: "$activity_firstfruits_festival_host_desc$"
  activity_firstfruits_festival_province_desc: ""
  activity_firstfruits_festival_destination_selection: "$activity_firstfruits_festival_province_desc$"
@@ -61,8 +61,8 @@
  firstfruits_fast_health_malus_modifier: "Jeûne excessif"
  firstfruits_fast_health_malus_modifier_desc: "Le corps de ce personnage n'a pas su endurer les rigueurs du jeûne observé en préparation de la $activity_firstfruits_festival$."
  firstfruits_festival_county_modifier: "Réjouissances des Prémices"
- firstfruits_festival_county_modifier_desc: "Le peuple de ce comté recueille les bienfaits de la récente $activity_firstfruits_festival$."
- firstfruits_festival_county_modifier_scale_desc: "\t#weak Amélioré par l'[activity_option|E]#! $lotr_firstfruits_fruit_alms_type_small$#! "
+ firstfruits_festival_county_modifier_desc: "Le peuple de ce comté recueille les bienfaits de la récente [GetActivityType( 'activity_firstfruits_festival' ).GetName]."
+ firstfruits_festival_county_modifier_scale_desc: "\t#weak Par niveau d'[activity_option|El] pour les $lotr_firstfruits_fruit_alms_type|l$! "
 
  # Effect Loc
  EVERY_ZEALOT_AND_THEOCRAT_VASSAL_AND_COURTIER_EFFECT: "Chaque [vassal|El] [GetVassalStance( 'zealot' ).GetName|l][GetVassalStance( 'zealot' ).GetTextIcon] ou [vassal|El] [theocratic|El] et [courtier|El] fidèle à la doctrine [GetFaithDoctrine('tenet_bellakari_syncretism').GetBaseName]"
@@ -70,11 +70,12 @@
  activity_firstfruits_because_of_alms_type_small: "En raison de l'[activity_option|E] #V $lotr_firstfruits_fruit_alms_type_small$#! :"
  activity_firstfruits_because_of_alms_type_medium: "En raison de l'[activity_option|E] #V $lotr_firstfruits_fruit_alms_type_medium$#! :"
  activity_firstfruits_because_of_alms_type_large: "En raison de l'[activity_option|E] #V $lotr_firstfruits_fruit_alms_type_large$#! :"
- activity_firstfruits_because_of_artifact_urenanvale: "En vertu de votre [artifact|El] [manuscript_artifact.GetName] :"
- activity_firstfruits_because_of_artifact_missingmountain: "En vertu de votre [artifact|El] [manuscript_artifact.GetName] et de votre [piety_level|El] :"
- activity_firstfruits_because_of_artifact_gatarazay: "En vertu de votre [artifact|El] [manuscript_artifact.GetName] :"
- activity_firstfruits_because_of_artifact_emissariesinnature: "En vertu de votre [artifact|El] [manuscript_artifact.GetName] :"
- activity_firstfruits_because_of_artifact_scoldingtheflames: "En vertu de votre [artifact|El] [manuscript_artifact.GetName] :"
+ activity_firstfruits_because_of_alms_type_huge: "En raison de l'[activity_option|El] #V $lotr_firstfruits_fruit_alms_type_huge$#! :"
+ activity_firstfruits_because_of_artifact_urenanvale: "En raison de votre [artifact|El] #V $kathasaptha_artifact_urenanvale_name$#! :"
+ activity_firstfruits_because_of_artifact_missingmountain: "En raison de votre [artifact|El] #V $kathasaptha_manuscript_missingmountain_name$#! et de votre [piety_level|El] :"
+ activity_firstfruits_because_of_artifact_gatarazay: "En raison de votre [artifact|El] #V $kathasaptha_artifact_gatarazay_name$#! :"
+ activity_firstfruits_because_of_artifact_emissariesinnature: "En raison de votre [artifact|El] #V $kathasaptha_artifact_emissariesinnature_name$#! :"
+ activity_firstfruits_because_of_artifact_scoldingtheflames: "En raison de votre [artifact|El] #V $kathasaptha_artifact_scoldingtheflames_name$#! :"
 
  # Events
  firstfruits.0030.t: "Le Jeûne commence"

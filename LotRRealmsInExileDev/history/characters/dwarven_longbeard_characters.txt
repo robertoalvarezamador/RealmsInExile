@@ -47,6 +47,7 @@ lineofdurinI = { # Durin the Deathless
     dynasty = dynasty_durin
     religion = faith_khazad
     culture = longbeards
+    
 	dna = durin_dna
 
     sexuality = heterosexual
@@ -697,7 +698,7 @@ lineofdurin12wife = {
 }
 
 lineofdurin13 = {
-    name = Munin
+    name = Fr_ar
     dynasty = dynasty_durin
     religion = faith_khazad
     culture = longbeards
@@ -1910,7 +1911,7 @@ lineofdurin32c = {
 }
 
 lineofdurin32cwife = {
-    name = Idmisi
+    name = N_isi
     female = yes
 
     religion = faith_khazad
@@ -2398,6 +2399,8 @@ lineofdurin44 = { # Father of Durin IV
     religion = faith_khazad
     culture = longbeards
 
+    dna = dari_father_of_durin_IV_dna
+
     father = lineofdurin42
     mother = lineofdurin43
 
@@ -2476,7 +2479,7 @@ lineofdurinIV = { # Durin IV. King during the Last Alliance, he made cause with 
     mother = lineofdurin44wife
 
     trait = education_martial_4
-
+    trait = education_martial_prowess_5
     trait = brave
     trait = diligent
     trait = just
@@ -2485,7 +2488,7 @@ lineofdurinIV = { # Durin IV. King during the Last Alliance, he made cause with 
     3823.8.12 = { # S.A. 3271
         birth = yes
 		effect =  {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
             lotr_set_signature_weapon_history_effect = { WEAPON = flag:longaxe }
 		}
     }
@@ -3453,23 +3456,25 @@ lineofdurin62 = {
     religion = faith_khazad
     culture = longbeards
 
+    dna = borin_VII_dna
+
     father = lineofdurin60
     mother = lineofdurin61
 
     sexuality = heterosexual
 
-    trait = arrogant
-    trait = content
-    trait = wrathful
+    trait = stubborn
+    trait = diligent
+    trait = callous
 
-    diplomacy = 6
-    martial = 6
-    stewardship = 6
+    diplomacy = 8
+    martial = 7
+    stewardship = 9
     intrigue = 4
-    learning = 2
+    learning = 6
     prowess = 8
 
-    trait = education_diplomacy_3
+    trait = education_stewardship_3
 
     5100.9.7 = {
         birth = yes
@@ -3529,18 +3534,18 @@ lineofdurin64 = { #Angmar start date ruler
 
     sexuality = heterosexual
 
-    trait = gluttonous
-    trait = ambitious
-    trait = vengeful
+    trait = just
+    trait = content
+    trait = impatient
 
-    diplomacy = 3
+    diplomacy = 9
     martial = 7
-    stewardship = 3
-    intrigue = 3
-    learning = 8
-    prowess = 8
+    stewardship = 5
+    intrigue = 8
+    learning = 10
+    prowess = 6
 
-    trait = education_learning_2
+    trait = education_diplomacy_2
 
     5279.3.26 = {
         birth = yes
@@ -3579,14 +3584,15 @@ lineofdurin641 = {
     trait = brave
     trait = wrathful
 
-    diplomacy = 3
+    diplomacy = 4
     martial = 8
     stewardship = 8
-    intrigue = 7
-    learning = 2
+    intrigue = 6
+    learning = 3
     prowess = 9
 
     trait = education_martial_3
+    trait = reckless
 
     5292.12.3 = {
         birth = yes
@@ -3597,6 +3603,11 @@ lineofdurin641 = {
 		effect = {
 			add_character_flag = had_nickname_event
 		}
+        add_trait_xp ={
+            trait = reckless
+			value = 10
+        }
+        trait = cannot_marry
 	}
     5481.9.21 = {
         death = { death_reason = death_mysterious }
@@ -3635,11 +3646,13 @@ lineofdurin65 = {
 }
 
 lineofdurin66 = {
-    name = Fr_ar
+    name = G_isli
 
     dynasty = dynasty_durin
     religion = faith_khazad
     culture = longbeards
+
+    dna = gisli_son_of_gloni_III_dna
 
     father = lineofdurin64
     mother = lineofdurin65
@@ -4851,6 +4864,7 @@ lineofdurin90 = {
 	trait = aggressive_attacker
     trait = organizer
 	trait = lifestyle_blademaster
+    trait = education_martial_prowess_5
 
 	trait = brave
 	trait = gregarious
@@ -4895,6 +4909,10 @@ lineofdurin90 = {
             add_trait_xp = {
 				trait = organizer
 				value = 34
+			}
+            add_trait_xp = {
+				trait = lifestyle_blademaster
+				value = 100
 			}
         }
     }
@@ -5383,8 +5401,17 @@ lineofdurin100 = { #Gimli of the Nine Walkers
         }
     }
     7174.2.5 = {
-		add_trait = sailed_west
+		trait = sailed_west
         employer = lineofingwe4
+        character:lineofdurin100.dynasty = {
+            set_variable = {
+			    name = sailed_west_date
+			    value = current_year
+		    }
+        }
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 	7224.6.7 = {
 		death = { death_reason = death_natural_causes }
@@ -5755,9 +5782,17 @@ lineofdurin107 = {
 	trait = intellect_good_1
 	trait = physique_good_1
 
-	6933.4.4 = {
+	6913.4.4 = {
 		birth = yes
         lotr_set_signature_weapon_history_effect = { WEAPON = flag:hammer } # wields a mattock in LOTRO
+    }
+    6953.4.4 = {
+		effect = {
+            set_relation_friend = {
+                reason = friend_matters_of_culture
+                target = character:lineofdurin91
+            }
+        }
     }
     6974.11.30 = { # The Battle of Five Armies
         trait = scarred
@@ -5773,6 +5808,22 @@ lineofdurin107 = {
             }
         }
 	}
+    7000.1.1 = {
+		effect = {
+			appoint_court_position = { # LOTRO, Advisor to Náin the Slakeless
+                recipient = character:lineoffeli
+				court_position = travel_leader_court_position
+			}
+            appoint_court_position = { # LOTRO, Advisor to Náin the Slakeless
+				recipient = character:lineofaldin
+				court_position = seneschal_court_position
+			}
+            appoint_court_position = { # LOTRO, Advisor to Náin the Slakeless
+				recipient = character:lineofhogur
+				court_position = first_axe_court_position
+			}
+		}
+    }
     7045.8.11 = {
 		add_spouse = lineoffalna49
     }
@@ -10937,187 +10988,6 @@ lineofuni69 = {
     }
 }
 
-lineofuni70 = {
-    name = Siar
-
-    dynasty = dynasty_uni
-    religion = faith_khazad
-    culture = longbeards
-
-    father = lineofuni63
-    mother = lineofuni64
-
-    trait = gluttonous
-    trait = lustful
-    trait = generous
-
-    diplomacy = 3
-    martial = 5
-    stewardship = 4
-    intrigue = 5
-    learning = 8
-    prowess = 4
-
-    trait = education_learning_3
-
-    6757.3.16 = {
-        birth = yes
-        employer = lineofhor29
-    }
-
-    6827.3.16 = {
-        employer = linegorin7
-    }
-
-    6875.5.4 = {
-        add_spouse = lineofuni71
-    }
-
-    7034.12.10 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
-
-lineofuni71 = {
-    name = Edda
-    female = yes
-
-    religion = faith_khazad
-    culture = longbeards
-
-    trait = patient
-    trait = cynical
-    trait = arrogant
-
-    diplomacy = 5
-    martial = 2
-    stewardship = 5
-    intrigue = 5
-    learning = 5
-    prowess = 4
-
-    trait = education_diplomacy_2
-
-    6755.6.4 = {
-        birth = yes
-    }
-
-    6875.5.4 = {
-        employer = linegorin7
-    }
-
-    6979.6.12 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
-
-lineofuni72 = {
-    name = Frosti
-
-    dynasty = dynasty_uni
-    religion = faith_khazad
-    culture = longbeards
-
-    father = lineofuni70
-    mother = lineofuni71
-
-    trait = wrathful
-    trait = greedy
-    trait = vengeful
-
-    diplomacy = 7
-    martial = 7
-    stewardship = 5
-    intrigue = 1
-    learning = 4
-    prowess = 4
-
-    trait = education_diplomacy_3
-
-    6893.6.27 = {
-        birth = yes
-        employer = linegorin7
-    }
-
-    6963.6.27 = {
-        trait = cannot_marry
-    }
-
-    7166.3.18 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
-
-lineofuni73 = {
-    name = _Asla
-    female = yes
-
-    religion = faith_khazad
-    culture = longbeards
-
-    father = lineofuni70
-    mother = lineofuni71
-
-    trait = vengeful
-    trait = chaste
-    trait = ambitious
-
-    diplomacy = 5
-    martial = 3
-    stewardship = 5
-    intrigue = 5
-    learning = 1
-    prowess = 1
-
-    trait = education_diplomacy_4
-
-    6903.2.21 = {
-        birth = yes
-        employer = linegorin7
-    }
-
-    6973.2.21 = {
-        trait = cannot_marry
-    }
-
-    7212.12.7 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
-
-lineofuni74 = {
-    name = Haugin
-
-    dynasty = dynasty_uni
-    religion = faith_khazad
-    culture = longbeards
-
-    father = lineofuni70
-    mother = lineofuni71
-
-    trait = ambitious
-    trait = arrogant
-    trait = zealous
-
-    diplomacy = 6
-    martial = 7
-    stewardship = 7
-    intrigue = 1
-    learning = 1
-    prowess = 8
-
-    trait = education_martial_2
-
-    6909.11.5 = {
-        birth = yes
-        employer = linegorin7
-    }
-
-    7084.7.12 = {
-        death = { death_reason = death_horse_riding_accident  }
-    }
-}
-
 lineofuni75 = {
     name = Bildur
 
@@ -12975,10 +12845,13 @@ linegorin1 = {
     dynasty = dynasty_gorin
     religion = faith_khazad
     culture = longbeards
-    sexuality = heterosexual
+
+    dna = morgrim_of_house_gorin_dna
 
     father = linegorin0
     mother = linegorin0wife
+
+    sexuality = heterosexual
 
     trait = content
     trait = gregarious
@@ -13001,7 +12874,7 @@ linegorin1 = {
         add_spouse = linegorin2
     }
 
-    6554.1.24 = {
+    6504.1.24 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -13032,17 +12905,19 @@ linegorin2 = {
         birth = yes
     }
 
-    6633.11.9 = {
+    6593.11.9 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 linegorin3 = {
-    name = Bifur
+    name = Ginar
 
     dynasty = dynasty_gorin
     religion = faith_khazad
     culture = longbeards
+
+    dna = ginar_of_house_gorin_dna
 
     father = linegorin1
     mother = linegorin2
@@ -13070,7 +12945,7 @@ linegorin3 = {
         add_spouse = linegorin4
     }
 
-    6757.6.5 = {
+    6712.6.5 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -13107,11 +12982,13 @@ linegorin4 = {
 }
 
 linegorin5 = {
-    name = Farli
+    name = Gamil
 
     dynasty = dynasty_gorin
     religion = faith_khazad
     culture = longbeards
+
+    dna = gamil_of_house_gorin_dna
 
     father = linegorin3
     mother = linegorin4
@@ -13170,7 +13047,7 @@ linegorin6 = {
         birth = yes
     }
 
-    6914.7.28 = {
+    6874.7.28 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -13281,6 +13158,7 @@ linegorin9 = { # Ruler of Nordinbad in Fourth Age
 
     trait = education_martial_4
     trait = unyielding_defender
+    trait = lifestyle_miner
 
     6935.3.3 = {
         birth = yes
@@ -13291,6 +13169,11 @@ linegorin9 = { # Ruler of Nordinbad in Fourth Age
             add_trait_xp = {
 				trait = unyielding_defender
 				value = 34
+			}
+            add_trait_xp = {
+				trait = lifestyle_miner
+				track = prospector
+				value = 50
 			}
         }
     }
@@ -13330,7 +13213,7 @@ linegorin10 = {
         birth = yes
     }
 
-    7245.2.15 = {
+    7215.2.15 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -13341,6 +13224,8 @@ linegorin11 = {
     dynasty = dynasty_gorin
     religion = faith_khazad
     culture = longbeards
+
+    dna = farin_of_house_gorin_dna
 
 	father = linegorin1
     mother = linegorin2
@@ -13368,7 +13253,7 @@ linegorin11 = {
         add_spouse = linegorin12
     }
 
-    6772.10.23 = {
+    6742.10.23 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -13403,7 +13288,7 @@ linegorin11sister = {
         birth = yes
     }
 
-    6786.12.13 = {
+    6749.12.13 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -13434,7 +13319,7 @@ linegorin12 = {
         birth = yes
     }
 
-    6855.9.11 = {
+    6825.9.11 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -13445,6 +13330,8 @@ linegorin13 = {
     dynasty = dynasty_gorin
     religion = faith_khazad
     culture = longbeards
+
+    dna = bari_of_house_gorin_dna
 
     father = linegorin11
     mother = linegorin12
@@ -13472,7 +13359,7 @@ linegorin13 = {
         add_spouse = linegorin14
     }
 
-    7016.10.25 = {
+    6956.10.25 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -13503,17 +13390,19 @@ linegorin14 = {
         birth = yes
     }
 
-    7030.8.28 = {
+    6977.8.28 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 linegorin15 = {
-    name = Br_uni
+    name = Barin
 
     dynasty = dynasty_gorin
     religion = faith_khazad
     culture = longbeards
+
+    dna = barin_of_house_gorin_dna
 
     father = linegorin13
     mother = linegorin14
@@ -13582,11 +13471,13 @@ linegorin16 = {
 }
 
 linegorin17 = {
-    name = Farin
+    name = B_osi
 
 	dynasty = dynasty_gorin
     religion = faith_khazad
     culture = longbeards
+
+    dna = bosi_of_house_gorin_dna
 
 	father = linegorin15
     mother = linegorin16
@@ -13657,8 +13548,12 @@ linegorin18 = {
     }
 
     7026.9.6 = {
-		employer = lineofaugurtheoldtemp
+		employer = lineofkhathzaibriz92
 	}
+
+    # 7026.9.6 = { # re-enable when new Firebeards Khathza-zul courtier family is in @AresOrion
+	# 	employer = lineofaugurtheoldtemp
+	# }
 
     7210.5.19 = {
         death = { death_reason = death_natural_causes }
@@ -13672,19 +13567,21 @@ linegorin19 = {
     religion = faith_khazad
     culture = longbeards
 
+    dna = heri_of_house_gorin_dna
+
 	father = linegorin5
     mother = linegorin6
 
     sexuality = heterosexual
 
-    trait = trusting
+    trait = vengeful
     trait = ambitious
     trait = wrathful
 
-    diplomacy = 2
+    diplomacy = 3
     martial = 6
     stewardship = 4
-    intrigue = 8
+    intrigue = 9
     learning = 3
     prowess = 4
 
@@ -13698,8 +13595,8 @@ linegorin19 = {
         add_spouse = linegorin20
     }
 
-    7028.1.3 = {
-        death = { death_reason = death_natural_causes }
+    6993.1.3 = {
+        death = { death_reason = death_battle }
     }
 }
 
@@ -13731,6 +13628,10 @@ linegorin20 = {
 
     6874.12.13 = {
         employer = linegorin7
+    }
+
+    6993.1.3 = {
+        trait = widowed
     }
 
     7021.1.5 = {
@@ -13792,6 +13693,8 @@ linegorin22 = {
     religion = faith_khazad
     culture = longbeards
 
+    dna = frar_of_house_gorin_dna
+
     father = linegorin19
     mother = linegorin20
 
@@ -13815,7 +13718,7 @@ linegorin22 = {
         employer = linegorin7
     }
 
-    7267.1.13 = {
+    7247.1.13 = {
         death = { death_reason = death_natural_causes  }
     }
 }
@@ -14059,7 +13962,7 @@ linebrokur7 = { #Long winter start date character
     6711.8.8 = {
         birth = yes
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
     }
 
@@ -14101,7 +14004,7 @@ linebrokur7sister = {
     6732.7.3 = {
         birth = yes
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
     }
 
@@ -17298,6 +17201,94 @@ lineofeskil3 = { # Reference to Fastrith Hawkfeast from LOTRO
         employer = lineofdurin99
     }
 	7257.5.10 = {
+		death = { death_reason = death_natural_causes }
+	}
+}
+
+lineoffeli = { # LOTRO, Advisor to Náin the Slakeless
+	name = F_eli
+
+	religion = faith_khazad
+	culture = iron_hills
+
+    dna = feli_dna
+
+	sexuality = heterosexual
+
+    trait = patient
+    trait = compassionate
+    trait = trusting
+
+    trait = education_diplomacy_3
+
+    trait = diplomat
+
+	6921.7.21 = {
+		birth = yes
+	}
+    7000.1.1 = {
+		employer = lineofdurin107
+	}
+	7187.8.21 = {
+		death = { death_reason = death_natural_causes }
+	}
+}
+
+lineofaldin = { # LOTRO, Advisor to Náin the Slakeless
+	name = Aldin
+
+	religion = faith_khazad
+	culture = iron_hills
+
+    dna = aldin_dna
+
+	sexuality = heterosexual
+
+    trait = just
+    trait = diligent
+    trait = stubborn
+
+    trait = education_stewardship_4
+
+    trait = administrator
+
+	6930.7.10 = {
+		birth = yes
+	}
+    7000.1.1 = {
+		employer = lineofdurin107
+	}
+	7198.4.18 = {
+		death = { death_reason = death_natural_causes }
+	}
+}
+
+lineofhogur = { # LOTRO, Advisor to Náin the Slakeless
+	name = H_ogur
+
+	religion = faith_khazad
+	culture = iron_hills
+
+    dna = hogur_dna
+
+	sexuality = heterosexual
+
+    trait = ambitious
+    trait = generous
+    trait = brave
+
+    trait = education_martial_3
+
+    trait = strategist
+    trait = logistician
+
+	6895.9.14 = {
+		birth = yes
+	}
+    7000.1.1 = {
+		employer = lineofdurin107
+	}
+	7178.9.19 = {
 		death = { death_reason = death_natural_causes }
 	}
 }
@@ -31752,7 +31743,7 @@ lineofmorthain42 = {
     }
 }
 
-lineofmorthain43 = {
+lineofmorthain43 = { # Realms in Exile ruler
     name =  L_oin
 
     dynasty = dynasty_morthain
@@ -31782,6 +31773,15 @@ lineofmorthain43 = {
     3805.1.19 = {
         add_spouse = lineofmorthain44
     }
+
+    3912.1.1 = {
+		effect = {
+            start_tributary = {
+				contract_group = tributary_protectorate
+				suzerain = character:lineofdurinIV
+			}
+		}
+	}
 
     3989.3.25 = {
         death = { death_reason = death_natural_causes }
@@ -31817,7 +31817,7 @@ lineofmorthain44 = {
     }
 }
 
-lineofmorthain45 = {
+lineofmorthain45 = { # War of the Last Alliance ruler
     name =  _Iwaldi
 
     dynasty = dynasty_morthain
@@ -31847,6 +31847,15 @@ lineofmorthain45 = {
     4012.7.6 = {
         add_spouse = lineofmorthain46
     }
+
+    4022.1.1 = {
+		effect = {
+            start_tributary = {
+				contract_group = tributary_protectorate
+				suzerain = character:lineofdurinIV
+			}
+		}
+	}
 
     4137.5.13 = {
         death = { death_reason = death_natural_causes }
@@ -32142,7 +32151,7 @@ lineofmorthain54 = {
     }
 }
 
-lineofmorthain55 = {
+lineofmorthain55 = { # Arnor Broken ruler
     name =  Suthri
 
     dynasty = dynasty_morthain
@@ -32172,6 +32181,15 @@ lineofmorthain55 = {
     4868.9.17 = {
         add_spouse = lineofmorthain56
     }
+
+    4894.1.1 = {
+		effect = {
+            start_tributary = {
+				contract_group = tributary_protectorate
+				suzerain = character:lineofdurin58
+			}
+		}
+	}
 
     5041.10.2 = {
         death = { death_reason = death_wounds }
@@ -32373,7 +32391,7 @@ lineofmorthain61 = { #Angmar start date ruler
 	5382.1.1 = {
 		effect = {
             start_tributary = {
-				contract_group = tributary_subjugated
+				contract_group = tributary_protectorate
 				suzerain = character:lineofdurin64
 			}
 		}
@@ -33047,6 +33065,8 @@ lineofmorthain82 = {
     religion = faith_khazad
     culture = iron_hills
 
+    dna = gurer_of_ibriz_idzab_dna
+
     father = lineofmorthain80
     mother = lineofmorthain81
 
@@ -33117,7 +33137,7 @@ lineofmorthain84 = {
     father = lineofmorthain82
     mother = lineofmorthain83
 
-    trait = trusting
+    trait = generous
 
     diplomacy = 4
     martial = 6
@@ -33136,8 +33156,8 @@ lineofmorthain84 = {
     }
 
     6832.9.13 = {
-        trait = patient
-        trait = lazy
+        trait = just
+        trait = trusting
     }
 
     6901.10.17 = {
@@ -33188,8 +33208,10 @@ lineofmorthain86 = {
     father = lineofmorthain84
     mother = lineofmorthain85
 
-    trait = generous
-    trait = just
+    dna = regar_son_of_mondul_dna
+
+    trait = brave
+    trait = stubborn
     trait = deceitful
 
     diplomacy = 3
@@ -33253,8 +33275,10 @@ lineofmorthain89 = {
     father = lineofmorthain84
     mother = lineofmorthain85
 
-    trait = craven
-    trait = trusting
+    dna = litar_son_of_mondul_dna
+
+    trait = greedy
+    trait = callous
     trait = cynical
 
     diplomacy = 4
@@ -36583,7 +36607,7 @@ lineoftherrel77 = {
 # line of Zabdîth. Young lords of the western hills
 
 lineofzabdith1 = {
-    name =  Dolgur
+    name = Dolgur
 
     dynasty = dynasty_zabdith
     religion = faith_khazad
@@ -40898,137 +40922,11 @@ lineofloni5 = { # Loni
 }
 
 # Balfor
-lineofbalfor1 = {
-    name = Balfor
-
-    dynasty = dynasty_balfor
-    religion = faith_khazad
-    culture = iron_hills
-
-    sexuality = heterosexual
-
-    6354.1.22 = {
-        birth = yes
-    }
-    6396.8.18 = {
-        add_spouse = lineofbalfor2
-    }
-    6603.7.3 = {
-        death = { death_reason = death_natural_causes }
-    }
-
-}
-
-lineofbalfor2 = {
-    name = _Arna
-    female = yes
-
-    religion = faith_khazad
-    culture = iron_hills
-
-    sexuality = heterosexual
-
-    6356.6.18 = {
-        birth = yes
-    }
-
-    6601.1.29 = {
-        death = { death_reason = death_natural_causes }
-    }
-
-}
-
-lineofbalfor3 = {
-    name = B_ari
-
-    dynasty = dynasty_balfor
-    religion = faith_khazad
-    culture = iron_hills
-
-    father = lineofbalfor1
-    mother = lineofbalfor2
-
-    sexuality = heterosexual
-
-    6479.9.10 = {
-        birth = yes
-    }
-    6581.6.20 = {
-        add_spouse = lineofbalfor4
-    }
-    6722.5.18 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
-
-lineofbalfor4 = {
-    name = Nanna
-    female = yes
-
-    religion = faith_khazad
-    culture = iron_hills
-
-    sexuality = heterosexual
-
-    6501.7.21 = {
-        birth = yes
-    }
-
-    6761.12.12 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
-
-lineofbalfor5 = {
-    name = Filar
-
-    dynasty = dynasty_balfor
-    religion = faith_khazad
-    culture = iron_hills
-
-    father = lineofbalfor3
-    mother = lineofbalfor4
-
-    sexuality = heterosexual
-
-    6604.7.18 = {
-        birth = yes
-    }
-    6701.6.20 = {
-        add_spouse = lineofbalfor6
-    }
-    6843.2.15 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
-
-lineofbalfor6 = {
-    name = Ulla
-    female = yes
-
-    religion = faith_khazad
-    culture = iron_hills
-
-    sexuality = heterosexual
-
-    6629.11.7 = {
-        birth = yes
-    }
-
-    6864.2.14 = {
-        death = { death_reason = death_natural_causes }
-    }
-}
-
-lineofbalfor7 = {
+lineofbalfor0 = {
     name = Brogur
 
-    dynasty = dynasty_balfor
     religion = faith_khazad
     culture = iron_hills
-
-    father = lineofbalfor5
-    mother = lineofbalfor6
 
     sexuality = heterosexual
 
@@ -41036,7 +40934,7 @@ lineofbalfor7 = {
         birth = yes
     }
     6823.6.20 = {
-        add_spouse = lineofbalfor8
+        add_spouse = lineofbalfor0wife
     }
     6881.9.9 = {
         employer = lineofmorthain84
@@ -41047,7 +40945,7 @@ lineofbalfor7 = {
 
 }
 
-lineofbalfor8 = {
+lineofbalfor0wife = {
     name = Dagn_i
     female = yes
 
@@ -41070,26 +40968,25 @@ lineofbalfor8 = {
 
 }
 
-lineofbalfor9 = { # Balfor of the Iron Hills (The Hobbit, 2003)
+lineofbalfor1 = { # Balfor of the Iron Hills (The Hobbit, 2003)
     # Dwarven captive in Goblin Town forced to work on Dwarven mining contraptions until Bilbo frees him
     # Later joined Balin's Expedition
     # https://lotrfanon.fandom.com/wiki/Balfor
     # Made as a content contribution by Jaguaism
     name = Balfor
 
-    dynasty = dynasty_balfor
     religion = faith_khazad
     culture = iron_hills # Grew up in the Iron Hills
 
     dna = balfor_dna
 
-    father = lineofbalfor7
-    mother = lineofbalfor8
+    father = lineofbalfor0
+    mother = lineofbalfor0wife
 
     sexuality = heterosexual
 
     trait = just # Honor demands their destruction.
-    trait = brave # Freedom! Baruk-Khazâd! *Goblin death noises*
+    trait = brave # Freedom! Baruk Khazâd! *Goblin death noises*
     trait = impatient # Bilbo, is that you? Get me out of this cage!
 
     diplomacy = 4
@@ -41112,7 +41009,7 @@ lineofbalfor9 = { # Balfor of the Iron Hills (The Hobbit, 2003)
     }
 
     6950.6.20 = {
-        add_spouse = lineofbalfor10
+        add_spouse = lineofbalfor2
     }
 
     6930.1.1 = {
@@ -41141,7 +41038,7 @@ lineofbalfor9 = { # Balfor of the Iron Hills (The Hobbit, 2003)
 }
 
 ### Balfor wife
-lineofbalfor10 = {
+lineofbalfor2 = {
     name = Vald_is
     female = yes
 
@@ -41167,17 +41064,16 @@ lineofbalfor10 = {
     }
 }
 
-lineofbalfor11 = {
+lineofbalfor3 = {
     name = Bafur
 
-    dynasty = dynasty_balfor
     religion = faith_khazad
     culture = iron_hills
 
     dna = bafur_son_of_balfor_dna
 
-    father = lineofbalfor9
-    mother = lineofbalfor10
+    father = lineofbalfor1
+    mother = lineofbalfor2
 
     sexuality = heterosexual
 
@@ -41199,17 +41095,16 @@ lineofbalfor11 = {
     }
 }
 
-lineofbalfor12 = {
+lineofbalfor4 = {
     name = Dolgar
 
-    dynasty = dynasty_balfor
     religion = faith_khazad
     culture = iron_hills
 
     dna = dolgar_son_of_balfor_dna
 
-    father = lineofbalfor9
-    mother = lineofbalfor10
+    father = lineofbalfor1
+    mother = lineofbalfor2
 
     sexuality = heterosexual
 
@@ -41380,7 +41275,7 @@ lineofurdak3 = { #Realms-in-exile start date ruler
     3824.4.18 = {
         birth = yes
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
     }
 
@@ -42489,11 +42384,20 @@ linewili5 = { # Vighar Roadwalker, Angmar start date ruler
 
     5308.2.16 = {
         add_spouse = linewili6
-		give_nickname = nick_roadwalker
+    }
+    5382.1.1 = {
+		effect = {
+            start_tributary = {
+				contract_group = tributary_protectorate
+				suzerain = character:lineofdurin64
+			}
+		}
+        give_nickname = nick_roadwalker
 		effect = {
 			add_character_flag = had_nickname_event
 		}
-    }
+	}
+
 
     5463.3.3 = {
         death = { death_reason = death_natural_causes }
@@ -43284,7 +43188,7 @@ linewili28 = { # Long winter start date ruler
     6715.10.14 = {
         birth = yes
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
     }
 
@@ -45124,7 +45028,7 @@ lineofnarin44 = {
     }
 }
 
-lineofnarin45 = {
+lineofnarin45 = { # Realms in Exile ruler
     name = _Alvur
 
     dynasty = dynasty_narin
@@ -45156,6 +45060,15 @@ lineofnarin45 = {
     3787.1.26 = {
         add_spouse = lineofnarin46
     }
+
+    3912.1.1 = {
+		effect = {
+            start_tributary = {
+				contract_group = tributary_protectorate
+				suzerain = character:lineofdurinIV
+			}
+		}
+	}
 
     3974.8.3 = {
         death = { death_reason = death_natural_causes }
@@ -45193,7 +45106,7 @@ lineofnarin46 = {
     }
 }
 
-lineofnarin47 = {
+lineofnarin47 = { # War of the Last Alliance ruler
     name = Narin
 
     dynasty = dynasty_narin
@@ -45225,6 +45138,15 @@ lineofnarin47 = {
     3883.3.23 = {
         add_spouse = lineofnarin48
     }
+
+    4022.1.1 = {
+		effect = {
+            start_tributary = {
+				contract_group = tributary_protectorate
+				suzerain = character:lineofdurinIV
+			}
+		}
+	}
 
     4069.5.8 = {
         death = { death_reason = death_natural_causes }
@@ -45916,7 +45838,7 @@ lineofgruni2 = {
     }
 }
 
-lineofgruni3 = {
+lineofgruni3 = { # Arnor Broken ruler
     name = F_ain
 
     dynasty = dynasty_gruni
@@ -45948,6 +45870,15 @@ lineofgruni3 = {
     4800.3.13 = {
         add_spouse = lineofgruni4
     }
+
+    4894.1.1 = {
+		effect = {
+            start_tributary = {
+				contract_group = tributary_protectorate
+				suzerain = character:lineofdurin58
+			}
+		}
+	}
 
     4935.8.5 = {
         death = { death_reason = death_natural_causes }
@@ -46230,7 +46161,7 @@ lineofgruni11 = { #Angmar start date ruler
 	5382.1.1 = {
 		effect = {
             start_tributary = {
-				contract_group = tributary_subjugated
+				contract_group = tributary_protectorate
 				suzerain = character:lineofdurin64
 			}
 		}
@@ -51783,7 +51714,7 @@ linemardin0c = { #Realms-in-exile start date ruler
     3803.12.12 = {
         birth = yes
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
     }
 
@@ -53074,7 +53005,7 @@ linegrosi01 = { #Realms-in-exile start date ruler
     3781.12.11 = {
         birth = yes
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
     }
 
@@ -65246,7 +65177,7 @@ linesamar3 = { #Realms-in-exile start date ruler
     3819.10.3 = {
         birth = yes
 		effect =  {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
     }
 
@@ -66079,7 +66010,7 @@ linesamar27 = { #Angmar start date ruler
     5297.1.2 = {
         birth = yes
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
     }
 
@@ -66843,10 +66774,19 @@ lineofgundri1 = { # Gundri, Veteran of Nordinbad, from WitN
 
     sexuality = heterosexual
 
-    trait = education_martial_3
 	trait = brave
 	trait = just
 	trait = honest
+
+    diplomacy = 2
+	martial = 10
+	stewardship = 5
+	intrigue = 4
+	learning = 6
+	prowess = 11
+
+    trait = education_martial_3
+
     trait = loyal
     trait = education_martial_prowess_3
 
@@ -66863,6 +66803,98 @@ lineofgundri1 = { # Gundri, Veteran of Nordinbad, from WitN
 	}
 	7057.5.17 = { # Dies in the defence of Nordinbad
 		death = { death_reason = death_battle }
+	}
+}
+
+lineofburi = { # Buri, Blacksmith of Nordinbad, from WitN
+	name = Buri
+
+	religion = faith_khazad
+	culture = longbeards
+
+    dna = buri_of_nordinbad_dna
+
+    sexuality = heterosexual
+
+	trait = diligent
+	trait = greedy
+	trait = ambitious
+
+	diplomacy = 4
+	martial = 6
+	stewardship = 7
+	intrigue = 3
+	learning = 9
+	prowess = 8
+
+    trait = education_learning_4
+
+    trait = lifestyle_artifact_crafting
+
+    trait = physique_good_2
+
+	6845.2.20 = {
+		birth = yes
+		employer = linegorin7 # Gorin of Nordinbad
+	}
+    6945.2.20 = {
+        give_nickname = nick_burntbeard
+        effect = {
+            add_trait_xp = {
+                trait = lifestyle_artifact_crafting
+                track = weapon_smith
+                value = 67
+            }
+            add_trait_xp = {
+                trait = lifestyle_artifact_crafting
+                track = armour_smith
+                value = 67
+            }
+            add_character_flag = {
+                flag = had_nickname_event
+            }
+        }
+	}
+    
+	7128.2.21 = {
+		death = { death_reason = death_natural_causes }
+	}
+}
+
+lineofgalar = { # Galar, Trader of Nordinbad, from WitN: Speak up, time's a wasting!
+	name = Galar
+
+	religion = faith_khazad
+	culture = longbeards
+
+    dna = galar_of_nordinbad_dna
+
+    sexuality = heterosexual
+
+	trait = callous
+	trait = honest
+	trait = impatient
+
+	diplomacy = 2
+	martial = 4
+	stewardship = 8
+	intrigue = 5
+	learning = 7
+	prowess = 8
+
+    trait = education_stewardship_3
+
+    trait = irritable
+
+    trait = avaricious
+
+	6829.8.10 = {
+		birth = yes
+		employer = linegorin7 # Gorin of Nordinbad
+	}
+    
+	7101.4.29 = {
+		death = { death_reason = death_natural_causes }
 	}
 }
 
@@ -67026,6 +67058,7 @@ lineofnarbilbo = { # Nar, accompanied Bilbo to Rivendell
 
     6843.5.12 = {
         birth = yes
+        add_character_flag = do_not_generate_starting_family
     }
 
     6878.8.18 = {

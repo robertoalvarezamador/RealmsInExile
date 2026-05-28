@@ -208,8 +208,11 @@ rangers.0200 = { # Death of Gilraen
 
     option = { # Farewell, Mother
         name = rangers.0200.a
-        character:linegilraen1 = {
-            death = { death_reason = death_natural_causes }
+        if = {
+            limit = { character:linegilraen1 = { is_alive = yes } }
+            character:linegilraen1 = {
+                death = { death_reason = death_natural_causes }
+            }
         }
     }
 }
@@ -261,6 +264,7 @@ rangers.0300 = { # Growing Orc Activity
     window = visit_settlement_window
     cooldown = { years = 150 }
     override_background = { reference = wilderness_forest }
+    trigger = { title:c_durins_hall.holder.top_liege = { is_orc = yes } }
     left_portrait = {
         character = root
         animation = worry
@@ -1427,6 +1431,16 @@ rangers.0388 = { # Win the war
         title:c_durins_hall.holder.top_liege = { save_scope_as = azog }
         hidden_effect = {
             title:d_zirakzigil = {
+                every_in_de_jure_hierarchy = {
+                    limit = {
+                        #this.title_province = { has_holding_type = dwarven_holding }
+                        tier = tier_county
+                        holder = { faith_is_evil = yes } # don't kick out any dwarves
+                    }
+                    make_settlement_county_wilderness = { COUNTY = this }
+                }
+            }
+            title:d_azanulbizar = {
                 every_in_de_jure_hierarchy = {
                     limit = {
                         #this.title_province = { has_holding_type = dwarven_holding }
@@ -4766,6 +4780,14 @@ rangers.0442 = { # Mirkwood: The Forest Gate
             limit = { has_character_flag = spoken_with_gundri }
             remove_character_flag = spoken_with_gundri
         }
+        if = {
+            limit = { has_character_flag = spoken_with_galar }
+            remove_character_flag = spoken_with_galar
+        }
+        if = {
+            limit = { has_character_flag = spoken_with_buri }
+            remove_character_flag = spoken_with_buri
+        }
     }
     option = { # We must stay on the path
         name = rangers.0442.a
@@ -7273,6 +7295,14 @@ rangers.0703 = { # Sarn Ford: Lorniel
             REASON = lover_followed_around
             OPINION = 25
         }
+		if = { 
+			limit = { has_character_flag = flirted_with_lorniel } 
+			add_courtier = scope:lorniel
+		}
+		else = {
+			
+			add_character_flag = flirted_with_lorniel
+		}
     }
     option = { # Could you take a look at my wound?
         name = rangers.0703.c
@@ -7839,6 +7869,8 @@ rangers.0731 = { # Nordinbad: Main
         character:linegorin7 = { save_scope_as = gorin }
         character:linegorin9 = { save_scope_as = nordri }
         character:lineofgundri1 = { save_scope_as = gundri }
+        character:lineofgalar = { save_scope_as = galar }
+        character:lineofburi = { save_scope_as = buri }
     }
 
     option = { # Talk to Gorin, Lord of Nordinbad
@@ -7859,9 +7891,21 @@ rangers.0731 = { # Nordinbad: Main
         custom_tooltip = rangers.0731.c.tt
         trigger_event = rangers.0734
     }
-    option = { # I'm done here
+    option = { # Talk to Galar
+        trigger = { NOT = { has_character_flag = spoken_with_galar } }
         name = rangers.0731.d
         custom_tooltip = rangers.0731.d.tt
+        trigger_event = rangers.0735
+    }
+    option = { # Talk to Buri Burntbeard
+        trigger = { NOT = { has_character_flag = spoken_with_buri } }
+        name = rangers.0731.e
+        custom_tooltip = rangers.0731.e.tt
+        trigger_event = rangers.0736
+    }
+    option = { # I'm done here
+        name = rangers.0731.f
+        custom_tooltip = rangers.0731.f.tt
     }
 }
 
@@ -7915,7 +7959,7 @@ rangers.0733 = { # Nordinbad: Nordri
     desc = rangers.0733.desc
     theme = diplomacy_family_focus
     window = visit_settlement_window
-    override_background = { reference = kitchen_dwarven }
+    override_background = { reference = mining_activity }
     left_portrait = {
         character = root
         animation = throne_room_conversation_1
@@ -7926,70 +7970,36 @@ rangers.0733 = { # Nordinbad: Nordri
     }
     right_portrait = {
         character = scope:nordri
-        animation = happiness
+        animation = lantern
+        triggered_outfit = {
+			outfit_tags = {
+                mining_headgear
+            }
+		}
     }
     lower_left_portrait = {
         character = scope:andriel
     }
-    option = { # I'll choose an axe for Farin
-        name = rangers.0733.a
-        custom_tooltip = rangers.0733.a.tt
-        create_artifact_weapon_effect = {
-            OWNER = scope:farin
-            CREATOR = scope:nordri
-            SET_WEAPON_TYPE = flag:artifact_weapon_type_axe
-        }
-        hidden_effect = {
-            if = {
-                limit = { exists = scope:newly_created_artifact } # To avoid errors
-                send_interface_toast = {
-                    title = rangers.0733.a.tt
-                    left_icon = scope:farin
-                    right_icon = scope:newly_created_artifact
-                    scope:newly_created_artifact = {
-                        set_owner = {
-                            target = scope:farin
-                            history = {
-                                location = title:c_nordinbad.title_province
-                                actor = scope:nordri
-                                recipient = scope:farin
-                                type = given
-                            }
-                        }
-                    }
-                }
-            }
-        }
+    lower_center_portrait = {
+        character = scope:gorin
     }
-    option = { # I'll choose a staff for Andriel
+    option = { # A ruler must indeed know the source of his wealth.
+        name = rangers.0733.a
+        add_stewardship_skill = 1
+    }
+    option = { # We could use this iron to great effect.
         name = rangers.0733.b
-        custom_tooltip = rangers.0733.b.tt
-        create_artifact_weapon_effect = {
-            OWNER = scope:andriel
-            CREATOR = scope:nordri
-            SET_WEAPON_TYPE = flag:artifact_weapon_type_spear
-        }
-        hidden_effect = {
-            if = {
-                limit = { exists = scope:newly_created_artifact } # To avoid errors
-                send_interface_toast = {
-                    title = rangers.0733.b.tt
-                    left_icon = scope:andriel
-                    right_icon = scope:newly_created_artifact
-                    scope:newly_created_artifact = {
-                        set_owner = {
-                            target = scope:andriel
-                            history = {
-                                location = title:c_nordinbad.title_province
-                                actor = scope:nordri
-                                recipient = scope:andriel
-                                type = given
-                            }
-                        }
-                    }
-                }
-            }
-        }
+        scope:farin = {
+			if = {
+				limit = { has_trait = lifestyle_miner }
+				add_trait_xp = {
+					trait = lifestyle_miner
+					track = prospector
+					value = 20
+				}
+			}
+			else = { add_trait = lifestyle_miner }
+		}
     }
     after = {
         add_character_flag = spoken_with_nordri
@@ -8032,6 +8042,148 @@ rangers.0734 = { # Nordinbad: Gundri
     }
     after = {
         add_character_flag = spoken_with_gundri
+        trigger_event = rangers.0731 # Back to main
+    }
+}
+
+rangers.0735 = { # Nordinbad: Galar
+    content_source = realms_dlc
+    type = character_event
+    title = rangers.0735.t
+    desc = rangers.0735.desc
+    theme = diplomacy_family_focus
+    window = visit_settlement_window
+    override_background = { reference = corridor_dwarven }
+    immediate = {
+        character:lineofandriel = { save_scope_as = andriel }
+        character:lineofnorin2 = { save_scope_as = farin }
+        character:linegorin7 = { save_scope_as = gorin }
+        character:linegorin9 = { save_scope_as = nordri }
+        character:lineofgundri1 = { save_scope_as = gundri }
+        character:lineofgalar = { save_scope_as = galar }
+        character:lineofburi = { save_scope_as = buri }
+    }
+    left_portrait = {
+        character = root
+        animation = personality_callous
+    }
+    center_portrait = {
+        character = scope:farin
+        animation = thinking
+    }
+    right_portrait = {
+        character = scope:galar
+        animation = dismissal
+    }
+    lower_left_portrait = {
+        character = scope:andriel
+    }
+    option = { # Some supplies for the road would do us good.
+        name = rangers.0735.a
+        remove_short_term_gold = minor_gold_value
+        domicile ?= {
+            change_provisions = minor_provisions_gain
+        }
+    }
+    option = { # I'll pay you for a lesson in how to drive a hard bargain.
+        name = rangers.0735.b
+        remove_short_term_gold = medium_gold_value
+        add_stewardship_lifestyle_perk_points = 1
+    }
+    after = {
+        add_character_flag = spoken_with_galar
+        trigger_event = rangers.0731 # Back to main
+    }
+}
+
+rangers.0736 = { # Nordinbad: Buri Burntbeard
+    content_source = realms_dlc
+    type = character_event
+    title = rangers.0736.t
+    desc = rangers.0736.desc
+    theme = diplomacy_family_focus
+    window = visit_settlement_window
+    override_background = { reference = armory }
+    left_portrait = {
+        character = root
+        animation = throne_room_conversation_1
+    }
+    center_portrait = {
+        character = scope:farin
+        animation = interested
+    }
+    right_portrait = {
+        character = scope:buri
+        animation = war_defender
+    }
+    lower_left_portrait = {
+        character = scope:andriel
+    }
+    lower_center_portrait = {
+        character = scope:gorin
+    }
+    option = { # I'll choose an axe for Farin
+        name = rangers.0736.a
+        custom_tooltip = rangers.0736.a.tt
+        create_artifact_weapon_effect = {
+            OWNER = scope:farin
+            CREATOR = scope:buri
+            SET_WEAPON_TYPE = flag:artifact_weapon_type_axe
+        }
+        hidden_effect = {
+            if = {
+                limit = { exists = scope:newly_created_artifact } # To avoid errors
+                send_interface_toast = {
+                    title = rangers.0736.a.tt
+                    left_icon = scope:farin
+                    right_icon = scope:newly_created_artifact
+                    scope:newly_created_artifact = {
+                        set_owner = {
+                            target = scope:farin
+                            history = {
+                                location = title:c_nordinbad.title_province
+                                actor = scope:buri
+                                recipient = scope:farin
+                                type = given
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    option = { # I'll choose a staff for Andriel
+        name = rangers.0736.b
+        custom_tooltip = rangers.0736.b.tt
+        create_artifact_weapon_effect = {
+            OWNER = scope:andriel
+            CREATOR = scope:buri
+            SET_WEAPON_TYPE = flag:artifact_weapon_type_spear
+        }
+        hidden_effect = {
+            if = {
+                limit = { exists = scope:newly_created_artifact } # To avoid errors
+                send_interface_toast = {
+                    title = rangers.0736.b.tt
+                    left_icon = scope:andriel
+                    right_icon = scope:newly_created_artifact
+                    scope:newly_created_artifact = {
+                        set_owner = {
+                            target = scope:andriel
+                            history = {
+                                location = title:c_nordinbad.title_province
+                                actor = scope:buri
+                                recipient = scope:andriel
+                                type = given
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    after = {
+        add_character_flag = spoken_with_buri
         trigger_event = rangers.0731 # Back to main
     }
 }

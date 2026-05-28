@@ -16,8 +16,10 @@
  sail_to_valinor_tt: "Vous vous embarquez pour un voyage vers l'ouest, vers Valinor.\n\nVous serez déposé à l'arrivée et votre personnage précédent deviendra injouable"
  trait_sailed_west: "A Navigué vers l'Ouest"
  trait_sailed_west_desc: "Ce personnage a emprunté la Voie Droite cachée, quittant les Sphères d'[ardaconcept|E] pour rejoindre son peuple dans les [undyinglands|E]."
- trait_sailed_west_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] a emprunté la Voie Droite cachée, quittant les Sphères d'Arda pour rejoindre son peuple dans les Terres Immortelles."
- 
+ trait_sailed_west_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] a emprunté la Voie Droite cachée, quittant les Sphères d'Arda pour rejoindre son peuple dans les Terres Immortelles. [ROOT.Char.GetSheHe|U] s’en alla en [Select_CFixedPoint(And(GreaterThan_CFixedPoint(ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, EmptyScope.ScriptValue('era_4_year')),EqualTo_CFixedPoint('(CFixedPoint)1', EmptyScope.ScriptValue('fourth_age_sauron_defeated'))), Subtract_CFixedPoint( ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, EmptyScope.ScriptValue('era_4_year') ),Select_CFixedPoint( GreaterThan_CFixedPoint( ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)4033'), Subtract_CFixedPoint( ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)4033' ) , Select_CFixedPoint( GreaterThan_CFixedPoint( ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)592'), Subtract_CFixedPoint( ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)592' ) , Select_CFixedPoint( GreaterThan_CFixedPoint( ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)2'), Subtract_CFixedPoint( ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)2' ) , Max_CFixedPoint( Select_CFixedPoint( GreaterThan_CFixedPoint( ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)1'), Subtract_CFixedPoint( ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)1' ) , ROOT.Char.MakeScope.Var('sailed_west_date').GetValue ) , '(CFixedPoint)1' ) ) ) ) )] [Localize( Select_CString(And(GreaterThan_CFixedPoint(ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, EmptyScope.ScriptValue('era_4_year')),EqualTo_CFixedPoint('(CFixedPoint)1', EmptyScope.ScriptValue('fourth_age_sauron_defeated'))), 'lotr_fourth_age',Select_CString( GreaterThan_CFixedPoint( ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)4033'), 'lotr_third_age', Select_CString( GreaterThan_CFixedPoint( ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)592'), 'lotr_second_age', Select_CString( GreaterThan_CFixedPoint( ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)2' ), 'lotr_first_age', Select_CString( GreaterThan_CFixedPoint( ROOT.Char.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)1' ), 'lotr_year_of_the_trees', 'Y.L.' ) ) ) ) ) )]"
+ trait_sailed_west_character_mortal_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] a emprunté la Voie Droite, cachée aux regards mortels, quittant les sphères d’Arda. Les Terres Immortelles ont toujours été interdites aux races mortelles, mais par la grâce des Valar, [ROOT.GetCharacter.GetFirstNameNoTooltip] a été autorisé à pénétrer dans leur royaume sacré. Pour cet exploit suprême, [ROOT.Char.GetSheHe] restera dans les mémoires comme les héros d'antan, à travers les légendes et les chants. [ROOT.Char.GetSheHe|U parta en [Select_CFixedPoint(And(GreaterThan_CFixedPoint(ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, EmptyScope.ScriptValue('era_4_year')),EqualTo_CFixedPoint('(CFixedPoint)1', EmptyScope.ScriptValue('fourth_age_sauron_defeated'))), Subtract_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, EmptyScope.ScriptValue('era_4_year') ),Select_CFixedPoint( GreaterThan_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)4033'), Subtract_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)4033' ) , Select_CFixedPoint( GreaterThan_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)592'), Subtract_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)592' ) , Select_CFixedPoint( GreaterThan_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)2'), Subtract_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)2' ) , Max_CFixedPoint( Select_CFixedPoint( GreaterThan_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)1'), Subtract_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)1' ) , ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue ) , '(CFixedPoint)1' ) ) ) ) )] [Localize( Select_CString(And(GreaterThan_CFixedPoint(ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, EmptyScope.ScriptValue('era_4_year')),EqualTo_CFixedPoint('(CFixedPoint)1', EmptyScope.ScriptValue('fourth_age_sauron_defeated'))), 'lotr_fourth_age',Select_CString( GreaterThan_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)4033'), 'lotr_third_age', Select_CString( GreaterThan_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)592'), 'lotr_second_age', Select_CString( GreaterThan_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)2' ), 'lotr_first_age', Select_CString( GreaterThan_CFixedPoint( ROOT.Char.GetDynasty.MakeScope.Var('sailed_west_date').GetValue, '(CFixedPoint)1' ), 'lotr_year_of_the_trees', 'Y.L.' ) ) ) ) ) )]."
+ trait_sailed_west_character_historical_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] a entrepris le Grand Voyage et a rejoint les Valar dans les Terres Immortelles. [ROOT.Char.GetSheHe|U] a quitté la Terre du Milieu en [ROOT.Char.Custom('sailed_west_date_dead')]."
+
  decision_wander_the_forests: "Errer dans les forêts"
  decision_wander_the_forests_tooltip: "Parcourir les bois ancestraux de votre domaine"
  decision_wander_the_forests_desc: "La plupart des [elves|E] de la [middleearth|E] entretiennent un lien profond et millénaire avec les forêts. Souvent établissent-ils leur demeure à l'orée ou au cœur même des sylves du vaste monde.\nMême pour un souverain, il n'est point inhabituel d'abandonner sa résidence pour aller passer quelque temps sous les ramures des forêts environnantes, renouant ainsi avec l'essence même de leur nature."
@@ -121,7 +123,7 @@
  decision_noldor_anduin_tooltip: "Établir la suprématie Noldorine sur le Val d'Anduin"
  no_independent_rulers_in_lorien: "Il n'existe aucun [independent_rulers|El] dans [GetGeographicalRegion('middleearth_west_rhovanion_lothlorien').GetName]"
  no_evil_rulers_in_misty_mountains_tt: "Il n'y a aucun souverain avec une [faith|El] Maléfique dans [GetGeographicalRegion('middleearth_mountains_misty').GetName]"
- no_evil_rulers_in_anduin_tt: "Il n'y a aucun souverain avec une [faith|El] Maléfique dans [GetGeographicalRegion('middleearth_west_rhovanion_anduin').GetName]"
+ no_evil_rulers_in_anduin_tt: "Il n'y a aucun souverain avec une [faith|El] Maléfique dans le [GetGeographicalRegion('middleearth_west_rhovanion_anduin').GetName]"
 
  decision_restore_suza_sumar_elven: "Restaurer le royaume elfique de Sûmarieth"
  decision_restore_suza_sumar_elven_desc: "Jadis, les Cuind [avari|E] s'établirent dans les terres de Sûza-Sûmar, y résidant un temps et enseignant aux peuples Honnin maintes connaissances sur les voies du monde, avant de partir lorsque le soleil dessécha les terres environnantes, ne devenant plus que légende dans la région. Aujourd'hui, après des milliers d'années d'absence, les [elves|E] reviennent enfin vers les jungles méridionales."
@@ -202,6 +204,12 @@
  decision_mirror_of_galadriel_tooltip: "Regarder dans le Miroir de Galadriel"
  decision_mirror_of_galadriel_confirm: "Je le veux."
  decision_mirror_of_galadriel_tt: "Vous possédez l'[artifact|El] Miroir de Galadriel"
+
+ decision_temple_training: "S'entraîner au Sanctuaire"
+ decision_temple_training_tooltip: "Augmenter votre [prowess|El]."
+ decision_temple_training_desc: "Le Sanctuaire des Vaillants est un lieu où les fidèles peuvent perfectionner leurs compétences, tant mentales que physiques, en s'entraînant au combat rapproché et en pratiquant la méditation."
+ decision_temple_training_confirm: "Commencer entraînement"
+ decision_temple_training.toast: "Entraînement rigoureux"
 
  decision_delve_ardinak: "Purifier Ardinâk"
  decision_delve_ardinak_tooltip: "Purifier l'île maudite d'Ardinâk."
@@ -867,13 +875,13 @@
  decision_reunited_kingdom_desc: "Jadis, les [dunedain|E] de la [middleearth|E] étaient unis sous un seul Haut-Roi, [elendil|E]. [isildur|E] hérita de ce titre après la mort de son père, mais les différences entre les deux royaumes aboutirent à sa cessation de facto après sa mort, avec Meneldil au [gondor|E] et Valandil en [arnor|E]. Les royaumes de l'[GetTitleByKey('e_arnor').GetNameNoTier] et du [GetTitleByKey('e_gondor').GetNameNoTier] tracèrent dès lors des voies distinctes, et des destins séparés. Pourtant c'est un fait, bien que deux royaumes, nord et sud, autrefois ils ne faisaient qu'un. Si les couronnes des deux royaumes pouvaient être réunies, peut-être que les deux [realms_in_exile|E] pourraient être réunifiés en un tout unique, comme ils étaient toujours destinés à l'être."
  decision_reunited_kingdom_tooltip: "Non plus divisés, de deux, un."
  decision_reunited_kingdom_confirm: "Non plus divisés, de deux, un."
- control_percentage_of_gondor_desc: "Contrôler au moins #V 90%#! des [counties|El] du [GetTitleByKey('e_gondor').GetName]"
- control_percentage_of_castamiri_gondor_desc: "Contrôler au moins #V 90%#! des [counties|El] du [GetTitleByKey('e_castamir').GetName]"
- control_percentage_of_arnor_desc: "Contrôler au moins #V 90%#! des [counties|El] de l'[GetTitleByKey('e_arnor').GetName]"
+ control_percentage_of_gondor_desc: "Vous devez contrôler au moins #V 90%#! des [counties|El] du [GetTitleByKey('e_gondor').GetName]"
+ control_percentage_of_castamiri_gondor_desc: "Vous devez contrôler au moins #V 90%#! des [counties|El] du [GetTitleByKey('e_castamir').GetName]"
+ control_percentage_of_arnor_desc: "Vous devez contrôler au moins #V 90%#! des [counties|El] de l'[GetTitleByKey('e_arnor').GetName]"
  cant_give_title_rk: "Seul l'[heir|El] des [GetTitleByKey('h_reunited_kingdom').GetNameNoTier] peut se voir accorder la suzeraineté sur le [GetTitleByKey('e_gondor').GetNameNoTier] ou sur l'[GetTitleByKey('e_arnor').GetNameNoTier]"
 
  decision_solidify_reunited_kingdom: "Consolider le Royaume Réuni"
- decision_solidify_reunited_kingdom_desc: "Malgré notre proclamation de [GetTitleByKey('h_reunitedkingdom').GetNameNoTier], notre manque de contrôle sur l'intégralité des royaumes d'[arnor|E] et du [gondor|E] a conduit certains à regarder avec méfiance notre prétention à être les seigneurs d'un véritable Royaume Réuni et de tous les [dunedain|E]. Si nous pouvions mettre fin à ces doutes en assurant notre contrôle sur l'ensemble des deux royaumes constitutifs, nous pourrions enfin étouffer tout régionalisme restant et le consolider de façon permanente en tant qu'entité."
+ decision_solidify_reunited_kingdom_desc: "Malgré notre proclamation de [GetTitleByKey('h_reunited_kingdom').GetNameNoTier], notre manque de contrôle sur l'intégralité des royaumes d'[arnor|E] et du [gondor|E] a conduit certains à regarder avec méfiance notre prétention à être les seigneurs d'un véritable Royaume Réuni et de tous les [dunedain|E]. Si nous pouvions mettre fin à ces doutes en assurant notre contrôle sur l'ensemble des deux royaumes constitutifs, nous pourrions enfin étouffer tout régionalisme restant et le consolider de façon permanente en tant qu'entité."
  decision_solidify_reunited_kingdom_tooltip: "Jamais plus nous ne serons séparés !"
  decision_solidify_reunited_kingdom_confirm: "Jamais plus nous ne serons séparés !"
 
@@ -980,12 +988,18 @@
  decision_new_capital.tt.new_capital_korlea: "[GetTitleByKey('c_korlea').GetNameNoTier]" 
  new_capital_korlea_tooltip: "La Grande Cité de Korlea est l'un des plus anciens ports [numenorean|E]. Les Korléens ont toujours été traditionalistes, cherchant à maintenir l'héritage de [numenor|E] après la [downfall|E]."
  
+ decision_new_capital.tt.new_capital_khorsaj: "[GetTitleByKey('c_khorsaj').GetNameNoTier]"
+ new_capital_khorsaj_tooltip: "Khorsâj est une grande forteresse des [adunai|E] du sud et la capitale traditionnelle de l'Hôte des Tempêtes. Elle se situe au centre de la [bayoftulwang|E] et a servi de bastion contre les autochtones indisciplinés pendant de nombreux siècles."
+
  decision_new_capital.tt.new_capital_tariketh_an_kharat: "[GetTitleByKey('c_tariketh_an_kharat').GetNameNoTier]" 
  new_capital_tariketh_an_kharat_tooltip: "Târikêth an-Kharat est le centre traditionnel d'[anbalkumagan|E] et en son centre se dresse Marath Kharadûnê. La grande tour s'élève au-dessus de la cité et pourrait servir de capitale imposante si elle était convenablement rénovée."
  
- decision_new_capital.tt.new_capital_khorsaj: "[GetTitleByKey('c_khorsaj').GetNameNoTier]"
- new_capital_khorsaj_tooltip: "Khorsâj est une grande forteresse des [adunai|E] du sud et la capitale traditionnelle de l'Hôte des Tempêtes. Elle se situe au centre de la [bayoftulwang|E] et a servi de bastion contre les autochtones indisciplinés pendant de nombreux siècles."
- 
+ decision_new_capital.tt.new_capital_mispir: "[GetTitleByKey('c_mispir').GetNameNoTier]"
+ new_capital_mispir_tooltip: "Mispír, le siège du [balan_lai|E] et le centre de la diplomatie et de la culture kharadûnaïque au [thanihazad|E]. C'est la cité que la plupart désigneraient comme la capitale du [thanihazad|E]."
+
+ decision_new_capital.tt.new_capital_uruloni: "[GetTitleByKey('c_uruloni').GetNameNoTier]"
+ new_capital_uruloni_tooltip: "Ûrulôni est une cité ancienne et puissante du [thanihazad|E]. Dominant le faubourg inférieur d'Ûrulômik, Ûrulôni est véritablement une cité [Concept( 'numenorean', 'númenóréenne' )|E] d'autrefois, imitant l'architecture d'Ondostar."
+
  decision_new_capital.tt.new_capital_tol_uialgaer: "[GetTitleByKey('c_tol_uialgaer').GetNameNoTier]" 
  new_capital_tol_uialgaer_tooltip: "L'archipel d'Anagzâyan a été complètement englouti par la grande cité d'Arminalêthôr. La prospérité de la forteresse [Concept('black_numenoreans','númenóréenne noire')|E] construite par les Ar-Adûnâim est alimentée par des milliers d'esclaves et elle ne peut être que la seule capitale digne de l'[anadune|E] reconstruit."
  
@@ -1363,6 +1377,12 @@
  decision_restore_saralain_confirm: "Ralliez-vous à moi, membres du clan !"
  restore_saralain_custom_warning: "#W D'autres chefs de clan suffisamment puissants pourraient contester notre revendication et tenter de s'emparer eux-mêmes du royaume !#!"
  
+ decision_consult_the_crones: "Consulter les vieilles sorcières"
+ decision_consult_the_crones_desc: "Dans les collines inexplorées de [GetTitleByKey('b_dunthuaidh').GetNameNoTier] vivent les vieilles sorcières de la montagne, un groupe de devineresses que l'on dit capables de scruter l'avenir. Leurs avis ont souvent guidé les décisions des chefs de notre peuple. Si je les traite avec respect, leurs sages conseils pourraient s'avérer être une fois de plus une bénédiction pour nous, car beaucoup sur nos terres pensent que les montagnes murmurent des vérités aux sorcières... et il arrive parfois qu'elles aient vu juste."
+ decision_consult_the_crones_tooltip: "Voyager à la rencontre des vieilles sorcières de la montagne"
+ decision_consult_the_crones_confirm: "Envoyer un message aux devineresses."
+ decision_consult_the_crones_tt: "Vous voyagerez jusqu'à [GetTitleByKey('b_dunthuaidh').GetNameNoTier] pour y trouver les vieilles sorcières de la montagne"
+
  decision_start_migration: "Appeler à la migration"
  decision_start_migration_tooltip: "Appeler à la migration"
  decision_start_migration_desc: "Placeholder - DEV POOL [GetGlobalVariable('saralain_dev_pool').GetValue]"
@@ -1389,6 +1409,13 @@
  decision_investigate_brants_murder_confirm: "Je découvrirai la vérité."
  decision_investigate_brants_murder_tt: "Vous partez en quête de réponses"
  
+ decision_eira_dwarven_armor: "Acheter des armures naines"
+ decision_eira_dwarven_armor_desc: "De vieilles légendes racontent que des [dwarves|El] vivent profondément sous les [mistymountains|E], au nord-ouest d'ici. On dit qu'ils sont des fabricants d'armes et d'armures sans pareils, et ils sont connus pour leur amour de l'or. Si nous voulons tenir tête aux armées de fer du [gondor|E], nous aurons nous aussi besoin d'armures lourdes — et quelle meilleure protection que celle forgée par un artisan nain ?"
+ decision_eira_dwarven_armor_tooltip: "Équipez vos hommes de nouvelles armures"
+ decision_eira_dwarven_armor_confirm: "Je vais me mettre en quête des nains."
+ decision_eira_dwarven_armor_tt: "Vous voyagerez jusqu'à [khazaddum|E] pour négocier avec les [dwarves|El]. Si vous réussissez, vous débloquerez les [GetMaA('dunmen_heavy_infantry_unlock').GetName] en tant que [men_at_arms|E]"
+ unlock_dunmen_heavy_infantry: "Peut recruter des [GetMaA('dunmen_heavy_infantry_unlock').GetName] en tant que [men_at_arms|E]"
+
  decision_convince_dunmen_chieftain: "Convaincre le Chef Dunlandais"
  decision_convince_dunmen_chieftain_desc: "Il me faut convaincre ce chef de rejoindre notre cause."
  decision_convince_dunmen_chieftain_tooltip: "Voyager jusqu'à un chef et lui parler."
@@ -1573,11 +1600,29 @@
  ### WIP ### issue #228 -> The Last Alliance of the Númenórean Realms decision
  decision_bellakar_x_gondor: "Envoyer des émissaires au Gondor"
  decision_bellakar_x_gondor_tooltip: "Chercher à restaurer l'ancienne alliance avec le Gondor"
- decision_bellakar_x_gondor_desc: "De longues années se sont écoulées depuis que Bellakar a reçu des nouvelles des Fidèles du nord. Pourtant, en des jours anciens, Zagarthôr de Nîlûlôni apporta l'aide de Bellakar au Gondor durant les jours les plus sombres de la Guerre de la Dernière Alliance. Et durant les années des Rois-Marins, les deux royaumes bâtirent sur les serments prêtés en ces temps, et s'aidèrent mutuellement dans leurs campagnes à Umbar, Mardurak, et sur le Harnen.\n\nMaintenant que Felaya et Mardruak sont à nouveau entre les mains de Bellakar, les communications peuvent être rétablies avec les Rois Elendili à Minas Tirith. Assurément, le temps est venu de restaurer l'ancienne alliance, et d'œuvrer ensemble contre le Grand Ennemi ? Pourtant, après tant d'années, qui sait comment le Gondor répondra..."
+ decision_bellakar_x_gondor_desc: "De longues années se sont écoulées depuis que Bellakar a reçu des nouvelles des Fidèles du nord. Pourtant, en des jours anciens, Zagarthôr de Nîlûlôni apporta l'aide de Bellakar au Gondor durant les jours les plus sombres de la Guerre de la Dernière Alliance. Et durant les années des Rois-Marins, les deux royaumes bâtirent sur les serments prêtés en ces temps, et s'aidèrent mutuellement dans leurs campagnes à Umbar, Mardrûak, et sur le Harnen.\n\nMaintenant que Felaya et Mardruak sont à nouveau entre les mains de Bellakar, les communications peuvent être rétablies avec les Rois Elendili à Minas Tirith. Assurément, le temps est venu de restaurer l'ancienne alliance, et d'œuvrer ensemble contre le Grand Ennemi ? Pourtant, après tant d'années, qui sait comment le Gondor répondra..."
  decision_bellakar_x_gondor_confirm: "Dépêchez les émissaires"
  decision_bellakar_x_gondor_custom_tooltip_a: "Vous avez réintégré Mardruak dans votre royaume" # Feel free to replace @ Red/Vector
  decision_bellakar_x_gondor_custom_tooltip_b: "Vous vous êtes réconcilié avec Felaya" # Feel free to replace @ Red/Vector
  
+ decision_launch_korlean_expedition: "Lancer l'expédition korléenne"
+ decision_launch_korlean_expedition_desc: "Les préparatifs de cette ambitieuse expédition vers l'Extrême-Sud sont achevés. Il ne reste plus qu'à choisir parmi les trois candidats les plus prometteurs qui souhaitent mener ce voyage..."
+ decision_launch_korlean_expedition_tooltip: "Commencer une expédition vers l'Extrême-Sud"
+ decision_launch_korlean_expedition_confirm: "Qu'on les amène devant moi."
+ decision_launch_korlean_expedition_tt: "Vous choisirez un candidat pour mener votre expédition à votre place"
+
+ decision_continue_korlean_expedition: "Poursuivre l'expédition korléenne"
+ decision_continue_korlean_expedition_desc: "Nous sommes restés ici un certain temps. Le moment est-il venu de reprendre notre glorieuse expédition ?"
+ decision_continue_korlean_expedition_tooltip: "Hisser à nouveau les voiles du Chasse-rêve"
+ decision_continue_korlean_expedition_confirm: "En avant vers de nouvelles aventures !"
+ decision_continue_korlean_expedition_anballukhor: "Vous voyagerez ensuite vers [GetTitleByKey('c_adunazain').GetNameNoTier]"
+ 
+ decision_explore_sunira: "Explorer Sunira"
+ decision_explore_sunira_desc: "[GetTitleByKey('c_sunira').GetNameNoTier] est un repaire de corsaires : des pirates sans foi ni loi qui pillent souvent les côtes de Tulwang et Raishoul. Bien que dangereux, une visite dans l'un de leurs ports pourrait révéler des avantages imprévus pour notre expédition."
+ decision_explore_sunira_tooltip: "Passer du temps sur l'île des corsaires"
+ decision_explore_sunira_confirm: "Terre en vue !"
+ decision_explore_sunira_tt: "Vous explorerez l'île de [GetTitleByKey('c_sunira').GetNameNoTier]"
+
  #Adopt a Cat
  decision_lotr_adopt_cat: "Adopter un chat"
  decision_lotr_adopt_cat_desc: "J'ai souvent rêvé d'avoir un chat à moi. Il est peut-être temps d'en avoir un."
@@ -1586,7 +1631,7 @@
  decision_lotr_adopt_cat_confirm: "Un chat !"
 
  #Restore Korlean League Localization##
- decision_restore_korlean_league: "Restaurer la ligue Korléenne"
+ decision_restore_korlean_league: "Restaurer la Ligue Korléenne"
  decision_restore_korlean_league_tooltip: "Vous rétablissez Korlea en tant que puissance prééminente dans la Baie de Tûlwang."
  decision_restore_korlean_league_desc: "Autrefois, Korlea était la plus grande des villes de [bellakar|E], le centre du commerce sur la [bayoftulwang|E], et le cœur des [adunai] du Sud. Pourtant, son pouvoir ne dura pas, car frappée par les puissantes vagues de la [downfall|E], Korlea fut noyée comme [anadune|E] elle-même, et notre emprise sur les peuples de ces terres fut brisée. Mais contrairement à [westernesse|E], nous avons reconstruit et grandi plus forts, et maintenant le temps est venu de reproclamer ce que nous n'avons jamais oublié. Nous allons revenir à notre leadership de ces terres, et une fois de plus le port de Korlea sera le plus riche du sud."
  decision_restore_korlean_league_confirm: "Que Korlea retourne à sa place légitime !"
@@ -1641,14 +1686,14 @@
  decision_bellakar_mardruak_corsairs_desc: "Les infâmes seigneurs-corsaires de [GetTitleByKey('k_mardruak').GetNameNoTier] harcèlent depuis longtemps les côtes de [bellakar|e] : leurs pillards causant d'importants dégâts aux cités septentrionales comme aux routes maritimes. Tant qu'ils demeureront, ils seront assurément une épine dans mon flanc lors de ma campagne vers le nord.\n\nAvec ces hommes perfides, je sais qu'il n'y aura nulle négociation, ou du moins aucune qui ne se réduise à de simples mots sur le papier. Le moment venu, ce sera la guerre et la ruine. Les corsaires ne connaissent pas d'autre voie."
  decision_bellakar_mardruak_corsairs_confirm: "Enfin, je porte la guerre jusqu'à eux !"
  bellakar_mardruak_corsairs_effects_tt: "Vous déclarerez #V guerre#! à tous les souverains indépendants de #V [GetTitleByKey('k_mardruak').GetNameNoTier]#! qui suivent la #V [GetFaithByKey('faith_corsair').GetName]#!."
- mardurak_corsairs_must_exist: "Tout souverain de #V [GetTitleByKey('k_mardruak').GetNameNoTier]#! suit la #V [GetFaithByKey('faith_corsair').GetName]#!"
+ mardruak_corsairs_must_exist: "Tout souverain de #V [GetTitleByKey('k_mardruak').GetNameNoTier]#! suit la #V [GetFaithByKey('faith_corsair').GetName]#!"
 
  decision_bellakar_umbar_invasion: "Détruire Umbar"
  decision_bellakar_umbar_invasion_tooltip: "Lancer l'invasion de [GetTitleByKey('k_umbar').GetNameNoTier] pour atteindre enfin [gondor|e]."
  decision_bellakar_umbar_invasion_desc: "[GetTitleByKey('k_umbar').GetNameNoTier], depuis longtemps fléau de tous sur les rivages de [belegaer_sea|e], est le plus grand obstacle qui se dresse sur la route de la reprise du contact avec [gondor|e]. Tant qu'il subsistera, toute tentative de restaurer nos liens ancestraux avec le Nord est vouée à l'échec.\n\nUne fois la longue route terrestre depuis [GetTitleByKey('k_mardruak').GetNameNoTier] sécurisée, j'engagerai l'invasion du sombre royaume de [GetTitleByKey('k_umbar').GetNameNoTier]. Bientôt, je l'espère, le monde sera débarrassé de l'éternelle menace corsaire, et la voie du Nord sera ouverte."
  decision_bellakar_umbar_invasion_confirm: "Je raserai cet infâme repaire !"
  umbar_must_not_be_good: "Le [ruler|e] de #V [GetTitleByKey('k_umbar').GetNameNoTier]#! ne doit #italic pas#! suivre une [faith|el] d'alignement bon"
- you_or_tributary_must_control_greater_mardruak: "#V Vous#! ou vos #V tributaires#! [Concept('completely_control','contrôlez complètement'|e] #V [GetGeographicalRegion('special_region_greater_mardruak').GetName]#!"
+ you_or_tributary_must_control_greater_mardruak: "#V Vous#! ou vos #V tributaires#! [Concept('completely_control','contrôlez complètement')|e] #V [GetGeographicalRegion('special_region_greater_mardruak').GetName]#!"
  bellakar_kingdom_cb: "Invasion"
 
  decision_bellakar_gondorian_ties: "Restaurer les liens avec Gondor"
@@ -1803,6 +1848,29 @@
  decision_tandiland_desc: "Les maîtres d'esclaves ont été entièrement chassés des arrière-pays et des forêts profondes des Tandi, et repoussés vers les côtes d'où ils vinrent initialement. Éparpillés et querelleurs, leur pouvoir s'est affaibli tandis que nous sommes devenus forts et libres, unis comme un seul peuple contre la menace venue de l'Ouest. Il est temps pour moi de proclamer Antakwêlâi, le Zaja des Côtes, et d'unir mes parents pour de bon, quoi qu'il advienne."
  decision_tandiland_confirm: "Je dépose mes lances pour des charrues, et ne fais plus la guerre."
  
+ decision_fate_of_khorsaj: "Le destin de Khorsaj"
+ decision_fate_of_khorsaj_desc: "Khorsaj est à moi, mais elle ne pourra tenir seule. Je dois chercher des alliés au-delà des bandes de corsaires peu fiables qui m'ont suivi jusqu'ici. Mais vers qui me tourner ? [bellakar|E] est puissant, mais puis-je leur faire confiance ? Ou devrais-je m'adresser à leurs ennemis, les seigneurs d'[anbalkumagan|E] ? Ou même au puissant [ray|E] ?"
+ decision_fate_of_khorsaj_tooltip: "Décider du destin de Khorsaj"
+ decision_fate_of_khorsaj_confirm: "Mon choix est fait."
+ decision_fate_of_khorsaj_confirm_selection: "Examiner nos options"
+ decision_fate_of_khorsaj_bellakar_loc: "Bellakar"
+ decision_fate_of_khorsaj_bellakar_desc: "Bellakar"
+ decision_fate_of_khorsaj_bellakar_tooltip: "Bellakar domine le nord de la [bayoftulwang|E] et entretient des contacts étroits avec le [gondor|E] au nord. S'allier avec les bellakarani serait sage, mais que feront-ils une fois que je leur aurai véritablement ouvert mes portes ?"
+ decision_fate_of_khorsaj_bellakar_tt: "Vous voyagerez jusqu'à [GetTitleByKey('c_korlea').GetNameNoTier] pour négocier"
+ decision_fate_of_khorsaj_anballukhor_loc: "An-Balkûmagân"
+ decision_fate_of_khorsaj_anballukhor_desc: "An-Balkûmagân"
+ decision_fate_of_khorsaj_anballukhor_tooltip: "Le royaume d'[anbalkumagan|E] a gagné en puissance au cours des dernières décennies et semble sur le point d'envahir Tûlwang sous peu. Devrais-je faire de ces conquérants des alliés et les aider à assujettir les terres qui nous entourent ? Puis-je vraiment faire confiance aux [adunai|El] ?"
+ decision_fate_of_khorsaj_anballukhor_tt: "Vous voyagerez jusqu'à [GetTitleByKey('c_lairan').GetNameNoTier] pour négocier"
+ decision_fate_of_khorsaj_ray_loc: "Rây"
+ decision_fate_of_khorsaj_ray_desc: "Rây"
+ decision_fate_of_khorsaj_ray_tooltip: "À l'est, à l'extrémité de la [bayoftulwang|E], se trouve le royaume de [ray|E], une plaque tournante majeure du commerce. Ses dirigeants sont riches, mais seront-ils capables de protéger Khorsaj le moment venu ?"
+ decision_fate_of_khorsaj_ray_tt: "Vous voyagerez jusqu'à [GetTitleByKey('c_bozisha_dar').GetNameNoTier] pour négocier"
+ decision_fate_of_khorsaj_corsairs_loc: "Sunira"
+ decision_fate_of_khorsaj_corsairs_desc: "Sunira"
+ decision_fate_of_khorsaj_corsairs_tooltip: "À l'ouest se trouve l'île isolée de Sunira, un repaire de pirates et de corsaires. J'ai déjà des corsaires à mon service, et en faisant une démonstration de force suffisante, je pourrais bien réussir à rallier encore plus de ces robustes guerriers..."
+ decision_fate_of_khorsaj_corsairs_tt: "Vous voyagerez jusqu'à [GetTitleByKey('c_sunira').GetNameNoTier] pour négocier"
+ decision_fate_of_khorsaj_travel_tt: "Vous sélectionnerez un [ruler|El] vers lequel vous déplacer"
+
  #################################
  #####  Ray Story Decisions  #####
  #################################
@@ -2172,7 +2240,7 @@
  you_border_mordor: "Votre domaine est limitrophe [de_jure|El] du [GetTitleByKey('e_mordor').GetNameNoTier]"
  destroy_mordor_bellakar_gondor_alliance: "Vous avez formé une [alliance|el] avec le dirigeant du [gondor|e]"
  destroy_mordor_bellakar_stormhost_gone: "[GetTitleByKey('e_thon_an_kharlokh').GetName] a été détruit"
- destroy_mordor_bellakar_harnen_requierment: "Vous [Concept('completely_control','contrôlez complètement'|e] la [region|el] de [GetGeographicalRegion('custom_harnendor').GetName]"
+ destroy_mordor_bellakar_harnen_requierment: "Vous ou le dirigeant du [gondor|E] [Concept('completely_control','contrôlez complètement')|e] la [region|el] de [GetGeographicalRegion('custom_harnendor').GetName]"
 
  decision_invade_gondor: "Envahir le Gondor"
  decision_invade_gondor_tooltip: "Lancer une invasion qui, si elle réussit, détruira le Royaume du Sud une fois pour toutes"
@@ -2188,7 +2256,7 @@
 
  tooltip_rk_nie_not_formed: "[GetTitleByKey('h_reunited_kingdom').GetName] n'a pas été établi et [GetTitleByKey('h_numenor_in_exile').GetNameNoTier] n'existe pas"
  tooltip_gondor_has_fallen: "[gondor|E] n'existe pas"
- you_or_subject_hold_minas_tirith: "Vous ou vos [subject|El] détenez [GetTitleByKey('c_minas_tirith');GetName]"
+ you_or_subject_hold_minas_tirith: "Vous ou vos [subject|El] détenez [GetTitleByKey('c_minas_tirith').GetName]"
 
  decision_dark_lord_hegemony_saruman: "Le Troisième Seigneur Sombre"
  decision_dark_lord_hegemony_saruman_desc: "Maintenant que j'ai trahi [sauroncharacter|E], il ne peut y avoir qu'un seul dessein : le renverser de son trône de Seigneur Sombre et lui succéder en tant que maître de la [middleearth|E]."
@@ -2786,7 +2854,7 @@
  decision_kultamieli_raid_taurau_negative: "#N Ils pourraient toutefois échouer, vous coûtant de précieuses ressources.#!"
 
  decision_integrate_gundalok: "Pacifier le défilé de Gundabad"
- decision_integrate_gundalok_desc: "Trop longtemps les [orcs|E] de [gundabad|E] sont descendus des [mistymountains|E] pour [Concept('raid','piller'|E] et ravager le [anduinvale|E]. Cela suffit. Marchons jusqu'aux portes mêmes de Gundabad et purgeons de tout orque le défilé qui mène en [eriador|E] ! Et lorsque ce sera fait, que des fortifications y soient établies afin que cette racaille ne puisse jamais y revenir."
+ decision_integrate_gundalok_desc: "Trop longtemps les [orcs|E] de [gundabad|E] sont descendus des [mistymountains|E] pour [Concept('raid','piller')|E] et ravager le [anduinvale|E]. Cela suffit. Marchons jusqu'aux portes mêmes de Gundabad et purgeons de tout orque le défilé qui mène en [eriador|E] ! Et lorsque ce sera fait, que des fortifications y soient établies afin que cette racaille ne puisse jamais y revenir."
  decision_integrate_gundalok_tooltip: "S'emparer du défilé de Gundalok"
  decision_integrate_gundalok_confirm: "Le Val connaîtra enfin la paix."
  gundabad_kingdom_doesn t_exist_or_is_dwarven: "Il n'existe aucun [kingdom|El] [orcish|El] à [gundabad|E]"
@@ -3473,21 +3541,21 @@
 
  decision_send_for_thorins_artifacts: "Rechercher les artefacts de Thorin"
  decision_send_for_thorins_artifacts_tooltip: "Organiser une expédition pour localiser les artefacts de Thorin"
- decision_send_for_thorins_artifacts_desc: "Thorin repose sous la Montagne depuis sa mort lors de la [battle_of_the_five_armies|E], serrant contre sa poitrine la Pierre Arcane et l'épée [Glossary('Orcrist','orcrist_gloss')] ; jusqu'à ce que son repos fût troublé et sa tombe profanée. Nous devons dépêcher des émissaires au loin pour les récupérer."
+ decision_send_for_thorins_artifacts_desc: "Thorin repose sous la Montagne depuis sa mort lors de la [battle_of_the_five_armies|E], serrant la [arkenstone|E] et l'épée [Glossary('Orcrist','orcrist_gloss')] contre sa poitrine jusqu'à ce que son repos soit troublé et son tombeau profané. Nous devrions envoyer des émissaires aux quatre coins du monde pour les récupérer."
  decision_send_for_thorins_artifacts_confirm: "Convoquer mes conseillers"
 
  decision_unify_durins_folk: "Unifier le peuple de Durin"
- decision_unify_durins_folk_desc: "Depuis que [durindeathless|E] a fondé [khazaddum|E], ses descendants ont revendiqué le manteau de seigneurie sur tous les [longbeards|E]. Cependant, il n'était pas pratique pour eux de régner directement sur les royaumes éloignés de leur peuple, et ainsi les ont laissés à leurs propres dispositifs au quotidien. Seulement quand il y avait un grand besoin se rassemblaient-ils et agissaient-ils sous le commandement direct du Roi.\n\nLes [longbeards|E] se sont installés dans de nombreuses régions au fil des âges, comme les Collines de Fer, les Montagnes Grises, et même aussi loin que les Salles de Thorin. Si ces régions lointaines pouvaient toutes être réunies sous une seule bannière, les Nains du Peuple de Durin n'égaleraient pas seulement leurs Ancêtres, mais les surpasseraient."
+ decision_unify_durins_folk_desc: "Depuis que [durindeathless|E] a fondé [khazaddum|E], ses descendants ont revendiqué le manteau de seigneurie sur tous les [longbeards|E]. Cependant, il n'était pas pratique pour eux de régner directement sur les royaumes éloignés de leur peuple, et ainsi les ont laissés à leurs propres dispositifs au quotidien. Seulement quand il y avait un grand besoin se rassemblaient-ils et agissaient-ils sous le commandement direct du Roi.\n\nLes [longbeards|E] se sont installés dans de nombreuses régions au fil des âges, comme les Collines de Fer, les Montagnes Grises, et même aussi loin que les Salles de Thorin. Si ces régions lointaines pouvaient toutes être réunies sous une seule bannière, les Nains du Peuple de Durin n'égaleraient pas seulement leurs aïeux, mais les surpasseraient."
  decision_unify_durins_folk_tooltip: "Notre Gloire est Sans Mort !"
  decision_unify_durins_folk_confirm: "Notre Gloire est Sans Mort !"
- control_percentage_of_misty_desc: "Contrôler au moins #V 90%#! des [counties|El] des [GetTitleByKey('e_misty_mountains').GetName]"
- control_percentage_of_iron_desc: "Contrôler au moins #V 90%#! des [counties|El] des [GetTitleByKey('e_iron_mountains').GetName]"
+ control_percentage_of_misty_desc: "Vous devez contrôler au moins #V 90%#! des [counties|El] des [GetTitleByKey('e_misty_mountains').GetName]"
+ control_percentage_of_iron_desc: "Vous devez contrôler au moins #V 90%#! des [counties|El] des [GetTitleByKey('e_iron_mountains').GetName]"
 
  decision_restore_thakalgund: "Restaurer Thakalgund"
- decision_restore_thakalgund_tooltip: "Reconstruire la Forteresse Naine dans les Montagnes Grises"
- decision_restore_thakalgund_desc: "Par le feu et la guerre, Thakalgund fut perdue. Après la Guerre des Nains et des Dragons, les Montagnes Grises furent largement abandonnées et Thakalgund laissée en ruine. Plus tard infestée par des Gobelins, tout espoir de restauration semblait perdu. Pourtant maintenant, avec la forteresse enfin en notre possession, nous pouvons envisager de restaurer cette demeure jadis glorieuse."
- decision_restore_thakalgund_confirm: "Restaurer notre Foyer"
- decision_restore_thakalgund_tt: "Thakalgund restauré"
+ decision_restore_thakalgund_tooltip: "Reconstruire la forteresse naine dans les Montagnes Grises"
+ decision_restore_thakalgund_desc: "Par le feu et la guerre, Thakalgund fut perdue. Après la [warofdwarvesanddragons|E], les [greymountains|E] furent largement abandonnées et Thakalgund laissée en ruine. Plus tard infestée par des [goblins|El], tout espoir de restauration semblait perdu. Pourtant maintenant, avec la forteresse enfin en notre possession, nous pouvons envisager de restaurer cette forteresse jadis glorieuse."
+ decision_restore_thakalgund_confirm: "Restaurer notre foyer"
+ decision_restore_thakalgund_tt: "Thakalgund restaurée"
 
  decision_restore_durin_throne: "Restaurer le trône de Durin"
  decision_restore_durin_throne_desc: "Le trône original de Durin était simple, taillé dans la montagne même lorsque la grande salle fut excavée. La légende dit que sur celui-ci, Durin pouvait communier avec Zirakzigil et même Mahal lui-même.\n\nComme les Longues-Barbes grandissaient en nombre et en prospérité, le Trône aussi grandissait, devenant toujours plus large et plus majestueux, placé sur une grande estrade. Sous lui se trouvaient des trônes pour la Reine, ainsi que pour les Princes du Peuple de Durin. Il était orné des joyaux les plus splendides, de mithril, de bois ancien des profondeurs de la Forêt Verte, et de merveilleuses pierres colorées des confins du monde.\n\nCe glorieux trône fut détruit lors de l'éveil du Balrog, qui ne tolérerait aucun lieu d'autorité dans son royaume. Pourtant la légende dit que le trône original a perduré, roussi et dépouillé d'ostentation. Attendant le jour où Durin y reviendrait."
@@ -3528,6 +3596,13 @@
  
  cant_give_title: "Ces titres nains ne peuvent pas être donnés"
 
+ decision_reclaim_khazaddum: "Reconquérir Khazad-dûm"
+ decision_reclaim_khazaddum_desc: "Le monde est gris, les montagnes vieilles, mais les [longbeards|E] n'ont pas oublié la demeure de leurs ancêtres. Depuis notre exil après la mort de [GetScriptedCharacterByHistoryID('lineofdurinVI').GetFirstNameRegnal] face au [Concept('balrog', 'Fléau de Durin')|E], [GetTitleByKey('k_khazad_dum').GetNameNoTier] est plongée dans le silence, profanée par les forces du mal.\n\nLe moment est venu de marcher vers les profondeurs, de rallumer les forges froides comme la cendre et de rétablir définitivement notre emprise, afin que notre peuple puisse à nouveau arpenter les salles de la [dwarrowdelf|E] et contempler [GetTitleByKey('b_mirrormere').GetNameNoTier]."
+ decision_reclaim_khazaddum_confirm: "[Glossary('Baruk Khazâd','baruk_khazad_gloss')] ! [Glossary('Khazâd ai-mênu','khazad_ai_menu_gloss')] !"
+ decision_reclaim_khazaddum_tooltip: "Purger l'ombre de notre demeure ancestrale et restaurer le Royaume des Longues-barbes."
+ decision_reclaim_khazaddum.tt_3: "Installer un nouveau dirigeant sur le trône de [GetTitleByKey('k_khazad_dum').GetNameNoTier]."
+ control_percentage_of_khazaddum_desc: "Vous devez contrôler au moins #V 90%#! des [counties|El] du [GetTitleByKey('k_khazad_dum').GetName]"
+ 
  decision_uldona_spine_dwarf: "Reprendre l'Échine d'Uldona"
  decision_uldona_spine_dwarf_tooltip: "Rétablir le royaume sous les sommets de l'Échine d'Uldona"
  decision_uldona_spine_dwarf_desc: "Ces montagnes étaient autrefois le foyer des Poings-de-Fer. Les Dragons qui les ont chassés et les Gobelins qui les ont pillées ont été repoussés, et les Nains sont de retour !"
@@ -3871,6 +3946,7 @@
  focused_south: "Vous avez concentré vos efforts au sud"
  focused_west: "Vous avez concentré vos efforts à l'ouest"
  focused_east: "Vous avez concentré vos efforts à l'est"
+ seregul_had_event: "Vous avez effectué votre geste"
  focused_everywhere: "Vous n'avez pas encore fixé de priorité"
 
  decision_beat_mag: "Repousser les Mag"
@@ -4217,7 +4293,7 @@
  CHOOSE_TAYEE_FAITH: "Sélectionner un nouveau Patron"
  choose_new_tayee_patron_loose_access: "@warning_icon! #X Cette nouvelle foi n'a pas accès à la décision #V Choisir un nouveau patron Tayee#! !#!"
  decision_choose_new_tayee_patron_desc: "Mon ancien patron ne convient plus à la situation dans laquelle je me trouve. Le Tarat Balazayn enseigne que tous les dieux promettent l'entrée dans l'au-delà à leurs serviteurs, s'ils suivent fidèlement leurs commandements. Ma nouvelle foi sera sûrement une meilleure façon d'assurer l'avenir de mon âme ! Il est temps de changer."
- fervor_gain_sirayn_fervor: "Choisi par un dirigeant comme son patron"
+ fervor_gain_sirayn_fervor: "Choisi par un [ruler|El] comme son patron"
  decision_choose_new_tayee_patron_confirm: "Affirmer ma dévotion"
 
  restore_ardacheran_hegemony_decision: "Restaurer l'hégémonie Ardâchérane"
@@ -4231,7 +4307,7 @@
  decision_khy_dynastic_mausoleum_confirm: "Faites venir les architectes"
 
  decision_bulchyades_marches: "Établir les Marches Bulchyades"
- decision_bulchyades_marches_desc: "Les centres de pouvoir de Khy ont toujours été les vallées centrales et les cités côtières des Bulchyades. Entre les deux s'étend une terre vallonnée, longtemps disputée et souvent théâtre de conflits. Jadis, le Râshanashân a établi la région comme une domination indépendante, distincte de ses voisines, confiée à l'un de ses serviteurs de confiance."
+ decision_bulchyades_marches_desc: "Les centres de pouvoir de Khy ont toujours été les vallées centrales et les cités côtières des Bulchyades. Entre les deux s'étend une terre vallonnée, longtemps disputée et souvent théâtre de conflits. Jadis, le $emperor_administrative_khy$ a établi la région comme une domination indépendante, distincte de ses voisines, confiée à l'un de ses serviteurs de confiance."
  decision_bulchyades_marches_desc.vassal: "\n\nMaintenant que je me suis imposé comme la seule puissance de la région, ne pourrais-je pas moi aussi revendiquer ce titre de puissant Râshana ?"
  decision_bulchyades_marches_tooltip: "Vous établirez une nouvelle domination dans l'intérieur des Bulchyades"
  decision_bulchyades_marches_confirm: "De la discorde, la stabilité"
@@ -4724,26 +4800,6 @@
  ###################################
  ### Skorgrim Dourhand Decisions ###
  ###################################
- decision_skorgrim_dourhand_alliance_khathzaibriz: "Sécuriser une alliance avec la Maison Khathzâ-Ibriz"
- decision_skorgrim_dourhand_alliance_khathzaibriz_tooltip: "PLACEHOLDER"
- decision_skorgrim_dourhand_alliance_khathzaibriz_desc: "PLACEHOLDER"
- decision_skorgrim_dourhand_alliance_khathzaibriz_confirm: "Je m'alignerai à ceux qui adhèrent également aux préceptes de Khathzâ."
- decision_skorgrim_dourhand_alliance_khathzaibriz1: "PLACEHOLDER"
- decision_skorgrim_dourhand_alliance_khathzaibriz2: "PLACEHOLDER"
-
- decision_skorgrim_dourhand_alliance_dourhand: "Sécuriser une alliance avec la Maison Dourhand"
- decision_skorgrim_dourhand_alliance_dourhand_tooltip: "PLACEHOLDER"
- decision_skorgrim_dourhand_alliance_dourhand_desc: "PLACEHOLDER"
- decision_skorgrim_dourhand_alliance_dourhand_confirm: "Nous sommes de la même famille, il ne refuserait sûrement pas mon offre ??"
- decision_skorgrim_dourhand_alliance_dourhand_effects1: "PLACEHOLDER"
- decision_skorgrim_dourhand_alliance_dourhand_effects2: "PLACEHOLDER"
-
- decision_skorgrim_dourhand_alliance_kharol: "Sécuriser une alliance avec la Maison Kharol"
- decision_skorgrim_dourhand_alliance_kharol_tooltip: "PLACEHOLDER"
- decision_skorgrim_dourhand_alliance_kharol_desc: "PLACEHOLDER"
- decision_skorgrim_dourhand_alliance_kharol_confirm: "PLACEHOLDER"
- decision_skorgrim_dourhand_alliance_kharol_effects1: "PLACEHOLDER"
- decision_skorgrim_dourhand_alliance_kharol_effects2: "PLACEHOLDER"
 
  #########################
  ### Zantaka Decisions ###
@@ -4803,3 +4859,5 @@
  decision_zantaka_civil_war_desc: "À travers [GetTitleByKey('k_lyneria').GetNameNoTier], j'ai rassemblé dans l'ombre de grandes forces dont la loyauté envers ma cause est incontestable. En secret, elles se sont entraînées et ont organisé leurs rangs, se préparant pour le jour où je déclarerais ouvertement ma guerre contre l'ordre pourri de la Ligue. \n\nMes réformes ont rendu mes terres plus riches et plus grandes que toutes autres et m'ont portée vers des sommets jamais atteints par aucun souverain au-delà des trois grandes cités. La Ligue demeure forte, cependant, et la guerre à venir sera assurément âprement disputée."
  decision_zantaka_civil_war_confirm: "Voici venir mon épreuve finale."
  decision_zantaka_civil_war_effect_tt: "#P En déclenchant votre guerre pour unifier [GetTitleByKey('k_lyneria').GetNameNoTier] sous votre règne, vous recevrez une armée de #italic #bold 6 000 hommes.#!#! #N La guerre sera menée contre la puissance combinée de toute la Ligue Lynérienne. Assurez-vous d'être prête avant de tenter ce coup de dés, il n'y aura pas de seconde chance.#!"
+
+

@@ -51,12 +51,15 @@
  #########################################
  WASTELANDS_AUTOMATION_FEATURE_NAME: "Colonisation automatisée"
  WASTELANDS_AUTOMATION_TOGGLE_TT: "[SelectLocalization( GetScriptedGui('lotr_WAC_rotation_button').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('targeted_title',TitleViewWindow.GetTitle.MakeScope).End), 'WASTELANDS_AUTOMATION_TOGGLE_TT_OFF', 'WASTELANDS_AUTOMATION_TOGGLE_TT_ON' )]"
+ # Select_CString(GetScriptedGui('lotr_WAC_higher_title_already_selected_tooltip').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('targeted_title',Title.MakeScope).End), Localize('WASTELANDS_AUTOMATION_NO_COUNTIES_AVAILABLE'), SelectLocalization( GetScriptedGui('lotr_WAC_rotation_button').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('targeted_title',TitleViewWindow.GetTitle.MakeScope).End), 'WASTELANDS_AUTOMATION_TOGGLE_TT_OFF', 'WASTELANDS_AUTOMATION_TOGGLE_TT_ON' ))
  WASTELANDS_AUTOMATION_TOGGLE_TT_ON: "#T $WASTELANDS_AUTOMATION_FEATURE_NAME$ : #V Activée#!\n#!$WASTELANDS_AUTOMATION_TOGGLE_TT_DESC$\n\n#I Cliquez pour désactiver l’automatisation#!"
  WASTELANDS_AUTOMATION_TOGGLE_TT_OFF: "#T $WASTELANDS_AUTOMATION_FEATURE_NAME$ : #V Désactivée#!\n#!$WASTELANDS_AUTOMATION_TOGGLE_TT_DESC$\n\n#I Cliquez pour activer l’automatisation#!"
- WASTELANDS_AUTOMATION_TOGGLE_TT_DESC: "[SelectLocalization(GetScriptedGui('lotr_WAC_rotation_button').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('targeted_title',TitleViewWindow.GetTitle.MakeScope).End), 'WASTELANDS_AUTOMATION_TOGGLE_TT_DEFAULT_DESC' , 'WASTELANDS_AUTOMATION_TOGGLE_TT_CUSTOM_DESC')]\n\n[SelectLocalization(GetScriptedGui('lotr_WAC_higher_title_already_selected_tooltip').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('targeted_title',TitleViewWindow.GetTitle.MakeScope).End), '' , 'WASTELANDS_AUTOMATION_TOGGLE_TT_HIGHER_TITLE_SELECTED')]"
+ WASTELANDS_AUTOMATION_TOGGLE_TT_DESC: "[SelectLocalization(GetScriptedGui('lotr_WAC_rotation_button').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('targeted_title',TitleViewWindow.GetTitle.MakeScope).End), 'WASTELANDS_AUTOMATION_TOGGLE_TT_DEFAULT_DESC' , 'WASTELANDS_AUTOMATION_TOGGLE_TT_CUSTOM_DESC')]\n\n[Select_CString(Not(GetScriptedGui('lotr_WAC_no_valid_counties_tooltip').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('targeted_title',TitleViewWindow.GetTitle.MakeScope).End)), Localize('WASTELANDS_AUTOMATION_NO_COUNTIES_AVAILABLE'), Select_CString(GetScriptedGui('lotr_WAC_non_landed_title_tooltip').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('targeted_title',TitleViewWindow.GetTitle.MakeScope).End), Localize('WASTELANDS_AUTOMATION_TOGGLE_TT_TITULAR_TITLE'), SelectLocalization(GetScriptedGui('lotr_WAC_higher_title_already_selected_tooltip').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('targeted_title',TitleViewWindow.GetTitle.MakeScope).End), '' , 'WASTELANDS_AUTOMATION_TOGGLE_TT_HIGHER_TITLE_SELECTED')))]"
  WASTELANDS_AUTOMATION_TOGGLE_TT_DEFAULT_DESC: "Si activée, votre [ruler|El] entreprendra d’office de [colonise|El] le titre sélectionné ainsi que tous ses [titles|El] [de_jure|El], levant les [colonisation_blockers|El] et érigeant les bâtiments de [settlement|El] nécessaires.\n\nIl vous revient toutefois d’élever ces établissements au rang de [holding|El] de type [castle|El], [city|El] ou [temple|El].\n\n#help La Colonisation automatisée s’adresse aux joueurs peu familiers avec ces mécaniques, ou souhaitant consacrer leur attention à d’autres desseins.#!"
  WASTELANDS_AUTOMATION_TOGGLE_TT_CUSTOM_DESC: "Si activée, votre [ruler|El] mènera la colonisation de lui-même, selon les paramètres que vous avez définis."
- WASTELANDS_AUTOMATION_TOGGLE_TT_HIGHER_TITLE_SELECTED: "@warning_icon! #N Un titre de rang supérieur relevant du de jure est déjà assigné à l’automatisation#!"
+ WASTELANDS_AUTOMATION_TOGGLE_TT_HIGHER_TITLE_SELECTED: "@warning_icon! #N Un [title|E] [de_jure|E] supérieur a déjà été sélectionné pour l'automatisation# !"
+ WASTELANDS_AUTOMATION_TOGGLE_TT_TITULAR_TITLE: "@warning_icon! #N Un [title|E] titulaire a été sélectionné, sans [counties|E] [de_jure|E]# !"
+ WASTELANDS_AUTOMATION_NO_COUNTIES_AVAILABLE: "@warning_icon! #N Il n'y a pas de [counties|E] de terres sauvages sous ce [title]# !"
  WASTELANDS_AUTOMATION_OPEN_DUCHY_WINDOW: "Ouvre la fenêtre de titre afin d’automatiser la [colonisation|El] de ce [duchy|El], [kingdom|El] ou [empire|El]"
  INTERFACE_TOAST_COUNTY_COLONISED: "[county_to_colonise.GetName] a été colonisé"
  INTERFACE_TOAST_COUNTY_HANDED_OUT: "[target.GetNameNoTier] a été concédé à [generated_ruler.GetFirstName]"
@@ -65,7 +68,7 @@
  WASTELANDS_AUTOMATION_SETTINGS: "#size:20 Ouvrir les paramètres de la colonisation automatisée#!\nModifiez le comportement par défaut de la colonisation automatisée"
  WASTELANDS_AUTOMATION_SETTINGS_HEADER: "Paramètres de la $WASTELANDS_AUTOMATION_FEATURE_NAME|l$"
 
- WASTELANDS_AUTOMATION_SETTINGS_BUILDINGS: "Édifier des bâtiments"
+ WASTELANDS_AUTOMATION_SETTINGS_BUILDINGS: "Ériger bâtiment"
  WASTELANDS_AUTOMATION_SETTINGS_BUILDINGS_CASTLE: "Château"
  WASTELANDS_AUTOMATION_SETTINGS_BUILDINGS_CASTLE_VALID_TT: "Vous ne pouvez #bold pas#! avoir un [holding|El] de type [castle|E] comme structure principale"
  WASTELANDS_AUTOMATION_SETTINGS_BUILDINGS_CITY: "Cité"
@@ -78,10 +81,10 @@
  WASTELANDS_AUTOMATION_SETTINGS_BUILDINGS_DELVING_VALID_TT: "Vous n’êtes #bold ni#! un [orc|E] #bold ni#! un [dwarf|E]"
  WASTELANDS_AUTOMATION_SETTINGS_BUILDINGS_REFUGE: "Refuge elfique"
  WASTELANDS_AUTOMATION_SETTINGS_BUILDINGS_REFUGE_VALID_TT: "Vous n’êtes #bold pas#! un [elf|E]"
- WASTELANDS_AUTOMATION_SETTINGS_HOLDINGS: "Ériger des domaines"
+ WASTELANDS_AUTOMATION_SETTINGS_HOLDINGS: "Créer domaine"
  WASTELANDS_AUTOMATION_SETTINGS_TT: "Si #V coché#!, ce [building|El] ou cette [holding|El] sera édifié automatiquement si le joueur dispose de suffisamment d'[gold|El] ou de [prestige|El], selon son type de [government|El]."
 
- WASTELANDS_AUTOMATION_SETTINGS_TITLES: "Octroyer les titres"
+ WASTELANDS_AUTOMATION_SETTINGS_TITLES: "Donner les titres"
  WASTELANDS_AUTOMATION_SETTINGS_GENERATED_RULER: "Attribuer le [title|El] à un [ruler|El] généré automatiquement dès qu’il est élevé au rang de [holding|El]"
  WASTELANDS_AUTOMATION_SETTINGS_VASSAL_RULER: "Attribuer le [title|El] à un [vassal|El] dès qu’il est élevé au rang de [holding|El]"
  WASTELANDS_AUTOMATION_SETTINGS_TITLES_TT: "Les [titles|El] seront automatiquement concédés à un [ruler|El] dès qu’ils seront élevés au rang de [holding|El] (autre qu’une [settlement|El]).\n\n[SelectLocalization(Or(Not(GetScriptedGui('lotr_WAC_vassal_ruler_settings').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)), Not(GetScriptedGui('lotr_WAC_generated_ruler_settings').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))), 'WASTELANDS_AUTOMATED_SETTINGS_TITLES_LOCK' , '')]"
@@ -93,5 +96,5 @@
  WASTELANDS_AUTOMATION_SETTINGS_INREASE_GOLD_LIMIT_TT: "Permet d’#V augmenter#! la quantité d'[gold|El] devant être conservée avant d’ériger des [buildings|El]."
  WASTELANDS_AUTOMATION_SETTINGS_INREASE_GOLD_LIMIT_VALID_TT: "Impossible d’augmenter davantage la réserve d’[gold|El]"
 
- WASTELANDS_AUTOMATION_SETTINGS_COUNCILLOR: "[councillor_task|E]"
- WASTELANDS_AUTOMATION_SETTINGS_COUNCILLOR_DEVELOPMENT: "Accroître le [development|El]"
+ WASTELANDS_AUTOMATION_SETTINGS_COUNCILLOR: "[Concept('councillor_task','L’intendant doit')|E]"
+ WASTELANDS_AUTOMATION_SETTINGS_COUNCILLOR_DEVELOPMENT: "[Concept('development','développer')|E] le comté"

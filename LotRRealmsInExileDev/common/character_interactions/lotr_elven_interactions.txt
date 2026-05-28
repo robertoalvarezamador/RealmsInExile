@@ -1217,7 +1217,7 @@ reclaim_homeland_interaction = {
 					limit = {
 						scope:recipient = { is_ruler = yes }
 					}
-					scope:return_elf_homelands_war = {
+					scope:return_elf_homelands_war ?= {
 						add_attacker = scope:recipient
 					}
 				}
@@ -1363,7 +1363,9 @@ demand_good_faith_conversion = {
 		scope:actor = {
 			trigger_event = religious_interaction.2002
 		}
-		scope:recipient.capital_county = { generate_new_good_faith = yes }
+		scope:recipient.capital_county = { 
+			generate_new_good_faith = yes
+		}
 		scope:new_faith ?= { save_scope_as = conversion_faith }
 		hidden_effect = {
 			if = {
@@ -1812,6 +1814,8 @@ convince_evil_neighbor_interaction = {
 	desc = convince_evil_neighbor_interaction_desc
 	
 	auto_accept = yes
+	
+	cooldown = { years = 5 }
 
 	is_shown = {
 		scope:actor = {
@@ -1850,8 +1854,8 @@ convince_evil_neighbor_interaction = {
 			scope:actor = {
 				start_travel_plan = {
 					destination = scope:recipient.capital_province
-					on_start_on_action = petition_liege_start
-					on_travel_planner_cancel_on_action = petition_liege_travel_planner_exit 
+					#on_start_on_action = petition_liege_start
+					#on_travel_planner_cancel_on_action = petition_liege_travel_planner_exit 
 					on_arrival_event = elven_racial.0320
 					on_arrival_destinations = all_but_last
 				}
@@ -1880,7 +1884,7 @@ convince_evil_neighbor_interaction = {
 	force_notification = yes
 
 	ai_will_do = {
-		base = 5
+		base = 2
 		#MINOR MODIFIERS
 		ai_military_threat_modifier_with_cbs = {
 			SENDER = scope:actor
@@ -1890,7 +1894,7 @@ convince_evil_neighbor_interaction = {
 		#Zealous
 		modifier = {
 			scope:actor = { has_trait = zealous }
-			add = 100
+			add = 50
 		}
 		# Rivalry modifier
 		modifier = {
@@ -1957,7 +1961,7 @@ convince_evil_neighbor_interaction = {
 			add = {
 				value = scope:actor.highest_held_title_tier
 				subtract = scope:recipient.highest_held_title_tier 
-				multiply = 50
+				multiply = 20
 				multiply = -1
 			}
 		}
@@ -2018,21 +2022,21 @@ convince_evil_neighbor_interaction = {
 		# HIGH LEGITIMACY
 			modifier = {
 				desc = "HIGH_LEGITIMACY_REASON"
-				add = 25
+				add = 20
 				scope:recipient = {
 					has_legitimacy_flag = increased_tributarization_acceptance
 				}
 			}
 			modifier = {
 				desc = "HIGH_LEGITIMACY_REASON"
-				add = 50
+				add = 40
 				scope:recipient = {
 					has_legitimacy_flag = very_increased_tributarization_acceptance
 				}
 			}
 			modifier = {
 				desc = "HIGH_LEGITIMACY_REASON"
-				add = 75
+				add = 60
 				scope:recipient = {
 					has_legitimacy_flag = extra_increased_tributarization_acceptance
 				}

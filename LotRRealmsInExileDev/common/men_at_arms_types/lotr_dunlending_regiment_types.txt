@@ -348,6 +348,60 @@ clan_axemen = {
 	icon = dunlending_axe_hunters
 }
 
+dunmen_heavy_infantry_unlock = {
+	access_through_subject = { lotr_orc_can_recruit_from_subject = no } #For orcs
+
+	can_recruit = {
+		OR = {
+			culture = { has_innovation = innovation_armored_dunmen_warfare }
+			AND = {
+				is_human = yes
+				is_landless_adventurer = yes
+				has_perk = planned_cultivation_perk
+				location.culture ?= { has_innovation = innovation_armored_dunmen_warfare }
+			}
+		}
+		NOT = {
+			culture = { has_cultural_parameter = strength_in_numbers_heavy_maa_ban }
+		}
+	}
+
+	type = heavy_infantry
+	buy_cost = { gold = 130 }
+	low_maintenance_cost = { gold = 0.5 }
+	high_maintenance_cost = { gold = 1.3 }
+	provision_cost = @provisions_cost_infantry_moderate
+	
+	stack = 100
+	damage = 40
+	toughness = 60
+	pursuit = 0
+	screen = 10
+
+	counters = {
+		skirmishers = 1.5
+		pikemen = 1.5
+		light_cavalry = 1.5
+		peasant_militia = 2
+	}
+
+	terrain_bonus = {
+		hills = { damage = 14 toughness = 11 pursuit = 1 screen = 1 }
+		forest = { damage = 7 toughness = 6 pursuit = 1 screen = 1 }
+		plains = { damage = 7 toughness = 6 pursuit = 1 screen = 1 }
+		wetlands = { damage = -3 toughness = -5 pursuit = -1 screen = -1 }
+	}
+	winter_bonus = {
+		normal_winter = { damage = 7 toughness = 6 pursuit = 1 screen = 1 }
+		harsh_winter = { damage = 7 toughness = 6 pursuit = 1 screen = 1 }
+	}
+
+	allowed_in_hired_troops = yes
+	ai_quality = { value = 150 }
+	icon = merchant_heavy_infantry
+}
+
+
 # Saruman Dunlending Ally MaA Duplicates
 isengard_dunlending_huntsmen = {
 	type = skirmishers
@@ -660,7 +714,7 @@ hillmen_heavy_infantry_unlock = {
 	icon = hillmen_heavy_infantry_unlock
 }
 
- hillmen_pikemen = {
+hillmen_pikemen = {
 	type = pikemen
 	access_through_subject = { lotr_orc_can_recruit_from_subject = no } #For orcs
 

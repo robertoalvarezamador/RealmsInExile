@@ -66,10 +66,7 @@ GetRacePlural = { # Plural, i.e. "Men"
 
 	text = {
 		trigger = {
-			OR = {
-				is_maiar = yes
-				is_maiar_fallen = yes
-			}
+			is_maiar = yes
 		}
 		localization_key = race_maia_plural
 	}
@@ -157,10 +154,7 @@ GetRaceSingular = { # Singular, i.e. "Man"
 
 	text = {
 		trigger = {
-			OR = {
-				is_maiar = yes
-				is_maiar_fallen = yes
-			}
+			is_maiar = yes
 		}
 		localization_key = race_maia_singular
 	}
@@ -248,10 +242,7 @@ GetRaceAdjective = { # Adjective, i.e. "Mannish"
 
 	text = {
 		trigger = {
-			OR = {
-				is_maiar = yes
-				is_maiar_fallen = yes
-			}
+			is_maiar = yes
 		}
 		localization_key = race_maia_adjective
 	}
@@ -1181,6 +1172,10 @@ jind_RandomRoom_Type = {
 	text = { localization_key = jind_RandomRoom_Type_LargeDwelling }
 	text = { localization_key = jind_RandomRoom_Type_CivicBuilding }
 	text = { localization_key = jind_RandomRoom_Type_GreatHall }
+	text = { localization_key = jind_RandomRoom_Type_Tomb }
+	text = { localization_key = jind_RandomRoom_Type_Quarry }
+	text = { localization_key = jind_RandomRoom_Type_Farm }
+	text = { localization_key = jind_RandomRoom_Type_Tavern }
 }
 
 jind_RandomRoom_Appearance = {
@@ -1217,6 +1212,10 @@ jind_RandomRoom_Condition = {
 	text = { localization_key = jind_RandomRoom_Condition_PassageOfTime }
 	text = { localization_key = jind_RandomRoom_Condition_Intact }
 	text = { localization_key = jind_RandomRoom_Condition_CampAdventurer }
+	text = { localization_key = jind_RandomRoom_Condition_Battle }
+	text = { localization_key = jind_RandomRoom_Condition_Overgrown }
+	text = { localization_key = jind_RandomRoom_Condition_Frozen }
+	text = { localization_key = jind_RandomRoom_Condition_Lair }
 }
 
 
@@ -1309,7 +1308,7 @@ sb_RandomFacialExpression = {
 	text = {
 		trigger = {
 			OR = {
-				scope:sb_opponent = { has_trait = arrogant }
+				scope:sb_opponent ?= { has_trait = arrogant }
 				sb_cumulative_skill_score_comparison_value <= -20
 			}
 		}

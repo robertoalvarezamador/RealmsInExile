@@ -184,6 +184,15 @@ show_korlea_capital_trigger = {
 		#has_primary_title = title:e_thon_an_kharlokh
 	}
 }
+show_khorsaj_capital_trigger = {
+	NOT = { primary_title.title_capital_county = title:c_khorsaj }
+	#completely_controls = title:c_khorsaj
+	OR = {
+		has_primary_title = title:h_pharazain
+		has_primary_title = title:h_numenor_in_exile
+		#has_primary_title = title:e_thon_an_kharlokh
+	}
+}
 show_tariketh_an_kharat_capital_trigger = {
 	NOT = { primary_title.title_capital_county = title:c_tariketh_an_kharat }
 	#completely_controls = title:c_tariketh_an_kharat
@@ -194,13 +203,22 @@ show_tariketh_an_kharat_capital_trigger = {
 		#has_primary_title = title:e_thon_an_kharlokh
 	}
 }
-show_khorsaj_capital_trigger = {
-	NOT = { primary_title.title_capital_county = title:c_khorsaj }
-	#completely_controls = title:c_khorsaj
+show_mispir_capital_trigger = {
+	NOT = { primary_title.title_capital_county = title:c_mispir }
+	#completely_controls = title:c_mispir
 	OR = {
 		has_primary_title = title:h_pharazain
 		has_primary_title = title:h_numenor_in_exile
-		#has_primary_title = title:e_thon_an_kharlokh
+		has_primary_title = title:e_thani_hazad
+	}
+}
+show_uruloni_capital_trigger = {
+	NOT = { primary_title.title_capital_county = title:c_uruloni }
+	#completely_controls = title:c_uruloni
+	OR = {
+		has_primary_title = title:h_pharazain
+		has_primary_title = title:h_numenor_in_exile
+		has_primary_title = title:e_thani_hazad
 	}
 }
 show_tol_uialgaer_capital_trigger = {
@@ -347,6 +365,19 @@ valid_tariketh_an_kharat_capital_trigger = {
 	completely_controls = title:d_aruzayan
 	province:2493 = { has_building_or_higher = castle_03 }
 	province:2493 = { has_building_or_higher = wonder_marath_kharadune_03 }
+}
+valid_mispir_capital_trigger = {
+	has_title = title:c_mispir
+	completely_controls = title:d_mispir
+	province:5317 = { has_building_or_higher = castle_03 }
+	province:5317 = { has_building_or_higher = wonder_mispir }
+}
+valid_uruloni_capital_trigger = {
+	has_title = title:c_uruloni
+	completely_controls = title:k_gimilthani
+	completely_controls = title:d_mispir
+	province:5458 = { has_building_or_higher = castle_03 }
+	province:5458 = { has_building_or_higher = wonder_uruloni }
 }
 valid_tol_uialgaer_capital_trigger = {
 	has_title = title:c_tol_uialgaer

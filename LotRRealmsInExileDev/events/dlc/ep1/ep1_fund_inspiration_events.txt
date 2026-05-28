@@ -4584,7 +4584,7 @@ scripted_effect fund_inspiration_0051_pick_options_to_show_effect = {
 				}
 			}
 			1 = {
-				# Far Harad
+				# Ray
 				trigger = {
 					scope:inspiration_owner = {
 						adventurer_potential_destination_distance_check = {
@@ -4595,21 +4595,6 @@ scripted_effect fund_inspiration_0051_pick_options_to_show_effect = {
 				}
 				save_scope_value_as = {
 					name = farharad_ray_option
-					value = yes
-				}
-			}
-			1 = {
-				# Far Harad - Dune Sea
-				trigger = {
-					scope:inspiration_owner = {
-						adventurer_potential_destination_distance_check = {
-							REGION = middleearth_harad_dunesea
-						}
-					}
-					NOT = { exists = scope:farharad_dunesea_option }
-				}
-				save_scope_value_as = {
-					name = farharad_dunesea_option
 					value = yes
 				}
 			}
@@ -4630,17 +4615,92 @@ scripted_effect fund_inspiration_0051_pick_options_to_show_effect = {
 			}
 
 			1 = {
-				# Utter South
+				# Dune Sea
 				trigger = {
 					scope:inspiration_owner = {
 						adventurer_potential_destination_distance_check = {
-							REGION = middleearth_uttersouth
+							REGION = middleearth_harad_dunesea
 						}
 					}
-					NOT = { exists = scope:uttersouth_option }
+					NOT = { exists = scope:dunesea_option }
 				}
 				save_scope_value_as = {
-					name = uttersouth_option
+					name = dunesea_option
+					value = yes
+				}
+			}
+			1 = {
+				# Dune Sea - Mirror of Fire
+				trigger = {
+					scope:inspiration_owner = {
+						adventurer_potential_destination_distance_check = {
+							REGION = middleearth_harad_dunesea_mirroroffire
+						}
+					}
+					NOT = { exists = scope:dunesea_mirroroffire_option }
+				}
+				save_scope_value_as = {
+					name = dunesea_mirroroffire_option
+					value = yes
+				}
+			}
+			1 = {
+				# Dune Sea - Narak Tedja
+				trigger = {
+					scope:inspiration_owner = {
+						adventurer_potential_destination_distance_check = {
+							REGION = middleearth_harad_dunesea_naraktedja
+						}
+					}
+					NOT = { exists = scope:dunesea_naraktedja_option }
+				}
+				save_scope_value_as = {
+					name = dunesea_naraktedja_option
+					value = yes
+				}
+			}
+			1 = {
+				# Dune Sea - Qarsa Aukar
+				trigger = {
+					scope:inspiration_owner = {
+						adventurer_potential_destination_distance_check = {
+							REGION = middleearth_harad_dunesea_qarsaaukar
+						}
+					}
+					NOT = { exists = scope:dunesea_qarsaaukar_option }
+				}
+				save_scope_value_as = {
+					name = dunesea_qarsaaukar_option
+					value = yes
+				}
+			}
+			1 = {
+				# Dune Sea - Abrakhan
+				trigger = {
+					scope:inspiration_owner = {
+						adventurer_potential_destination_distance_check = {
+							REGION = middleearth_harad_dunesea_abrakhan
+						}
+					}
+					NOT = { exists = scope:dunesea_abrakhan_option }
+				}
+				save_scope_value_as = {
+					name = dunesea_abrakhan_option
+					value = yes
+				}
+			}
+			1 = {
+				# Dune Sea - Arysis
+				trigger = {
+					scope:inspiration_owner = {
+						adventurer_potential_destination_distance_check = {
+							REGION = middleearth_harad_dunesea_arysis
+						}
+					}
+					NOT = { exists = scope:dunesea_arysis_option }
+				}
+				save_scope_value_as = {
+					name = dunesea_arysis_option
 					value = yes
 				}
 			}
@@ -4706,6 +4766,21 @@ scripted_effect fund_inspiration_0051_pick_options_to_show_effect = {
 				}
 			}
 
+			1 = {
+				# Utter South
+				trigger = {
+					scope:inspiration_owner = {
+						adventurer_potential_destination_distance_check = {
+							REGION = middleearth_uttersouth
+						}
+					}
+					NOT = { exists = scope:uttersouth_option }
+				}
+				save_scope_value_as = {
+					name = uttersouth_option
+					value = yes
+				}
+			}
 			1 = {
 				# Utter South - Thani-Hazad
 				trigger = {
@@ -5712,21 +5787,6 @@ fund_inspiration.0051 = {
 		}
 	}
 	
-	option = { #Far Harad - Dune Sea
-		name = fund_inspiration.0051.farharad_dunesea
-		trigger = { exists = scope:farharad_dunesea_option }
-		custom_tooltip = fund_inspiration.you_decide_option_tt
-		scope:inspiration_owner = {
-			set_variable = {
-				name = adventure_destination
-				value = flag:farharad_dunesea
-			}
-		}
-		ai_chance = {
-			base = 50
-		}
-	}
-	
 	option = { #Far Harad - Tulwang
 		name = fund_inspiration.0051.farharad_tulwang
 		trigger = { exists = scope:farharad_tulwang_option }
@@ -5756,7 +5816,156 @@ fund_inspiration.0051 = {
 			base = 50
 		}
 	}
+
+	option = { #Dune Sea
+		name = fund_inspiration.0051.dunesea
+		trigger = { exists = scope:dunesea_option }
+		custom_tooltip = fund_inspiration.you_decide_option_tt
+		scope:inspiration_owner = {
+			set_variable = {
+				name = adventure_destination
+				value = flag:dunesea
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = { #Dune Sea - Mirror of Fire
+		name = fund_inspiration.0051.dunesea_mirroroffire
+		trigger = { exists = scope:dunesea_mirroroffire_option }
+		custom_tooltip = fund_inspiration.you_decide_option_tt
+		scope:inspiration_owner = {
+			set_variable = {
+				name = adventure_destination
+				value = flag:dunesea_mirroroffire
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = { #Dune Sea - Narak & Tedja
+		name = fund_inspiration.0051.dunesea_naraktedja
+		trigger = { exists = scope:dunesea_naraktedja_option }
+		custom_tooltip = fund_inspiration.you_decide_option_tt
+		scope:inspiration_owner = {
+			set_variable = {
+				name = adventure_destination
+				value = flag:dunesea_naraktedja
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = { #Dune Sea - Qarsa & Aukar
+		name = fund_inspiration.0051.dunesea_qarsaaukar
+		trigger = { exists = scope:dunesea_qarsaaukar_option }
+		custom_tooltip = fund_inspiration.you_decide_option_tt
+		scope:inspiration_owner = {
+			set_variable = {
+				name = adventure_destination
+				value = flag:dunesea_qarsaaukar
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = { #Dune Sea - Abrakhan
+		name = fund_inspiration.0051.dunesea_abrakhan
+		trigger = { exists = scope:dunesea_abrakhan_option }
+		custom_tooltip = fund_inspiration.you_decide_option_tt
+		scope:inspiration_owner = {
+			set_variable = {
+				name = adventure_destination
+				value = flag:dunesea_abrakhan
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = { #Dune Sea - Arysis
+		name = fund_inspiration.0051.dunesea_arysis
+		trigger = { exists = scope:dunesea_arysis_option }
+		custom_tooltip = fund_inspiration.you_decide_option_tt
+		scope:inspiration_owner = {
+			set_variable = {
+				name = adventure_destination
+				value = flag:dunesea_arysis
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
 	
+	option = { #Bay of Ormal
+		name = fund_inspiration.0051.bayoformal
+		trigger = { exists = scope:bayoformal_option }
+		custom_tooltip = fund_inspiration.you_decide_option_tt
+		scope:inspiration_owner = {
+			set_variable = {
+				name = adventure_destination
+				value = flag:bayoformal
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = { #Bay of Ormal - Khy
+		name = fund_inspiration.0051.bayoformal_khy
+		trigger = { exists = scope:bayoformal_khy_option }
+		custom_tooltip = fund_inspiration.you_decide_option_tt
+		scope:inspiration_owner = {
+			set_variable = {
+				name = adventure_destination
+				value = flag:bayoformal_khy
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = { #Bay of Ormal - Harshandatt
+		name = fund_inspiration.0051.bayoformal_harshandatt
+		trigger = { exists = scope:bayoformal_harshandatt_option }
+		custom_tooltip = fund_inspiration.you_decide_option_tt
+		scope:inspiration_owner = {
+			set_variable = {
+				name = adventure_destination
+				value = flag:bayoformal_harshandatt
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = { #Bay of Ormal - Sirayn
+		name = fund_inspiration.0051.bayoformal_sirayn
+		trigger = { exists = scope:bayoformal_sirayn_option }
+		custom_tooltip = fund_inspiration.you_decide_option_tt
+		scope:inspiration_owner = {
+			set_variable = {
+				name = adventure_destination
+				value = flag:bayoformal_sirayn
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
 	
 	option = { #Mordor
 		name = fund_inspiration.0051.mordor
@@ -6227,66 +6436,6 @@ fund_inspiration.0051 = {
 		}
 	}
 
-	option = { #Bay of Ormal
-		name = fund_inspiration.0051.bayoformal
-		trigger = { exists = scope:bayoformal_option }
-		custom_tooltip = fund_inspiration.you_decide_option_tt
-		scope:inspiration_owner = {
-			set_variable = {
-				name = adventure_destination
-				value = flag:bayoformal
-			}
-		}
-		ai_chance = {
-			base = 50
-		}
-	}
-
-	option = { #Bay of Ormal - Khy
-		name = fund_inspiration.0051.bayoformal_khy
-		trigger = { exists = scope:bayoformal_khy_option }
-		custom_tooltip = fund_inspiration.you_decide_option_tt
-		scope:inspiration_owner = {
-			set_variable = {
-				name = adventure_destination
-				value = flag:bayoformal_khy
-			}
-		}
-		ai_chance = {
-			base = 50
-		}
-	}
-
-	option = { #Bay of Ormal - Harshandatt
-		name = fund_inspiration.0051.bayoformal_harshandatt
-		trigger = { exists = scope:bayoformal_harshandatt_option }
-		custom_tooltip = fund_inspiration.you_decide_option_tt
-		scope:inspiration_owner = {
-			set_variable = {
-				name = adventure_destination
-				value = flag:bayoformal_harshandatt
-			}
-		}
-		ai_chance = {
-			base = 50
-		}
-	}
-
-	option = { #Bay of Ormal - Sirayn
-		name = fund_inspiration.0051.bayoformal_sirayn
-		trigger = { exists = scope:bayoformal_sirayn_option }
-		custom_tooltip = fund_inspiration.you_decide_option_tt
-		scope:inspiration_owner = {
-			set_variable = {
-				name = adventure_destination
-				value = flag:bayoformal_sirayn
-			}
-		}
-		ai_chance = {
-			base = 50
-		}
-	}
-
 	option = { #Go where you want to go!
 		name = fund_inspiration.0051.d
 		custom_tooltip = fund_inspiration.they_decide_option_tt
@@ -6384,7 +6533,7 @@ scripted_effect fund_adventure_inspiration_travel_progress_effect = {
 		}
 	}
 	
-	else_if = { # Orrostar Noldoro
+	else_if = { # Eregion
 		limit = {
 			var:adventure_destination = flag:eregion
 		}
@@ -6394,7 +6543,7 @@ scripted_effect fund_adventure_inspiration_travel_progress_effect = {
 			title_province = { save_scope_as = location }
 		}
 	}
-	else_if = { # Orrostar Noldoro - Eregion
+	else_if = { # Eregion - South
 		limit = {
 			var:adventure_destination = flag:eregion_south
 		}
@@ -6404,7 +6553,7 @@ scripted_effect fund_adventure_inspiration_travel_progress_effect = {
 			title_province = { save_scope_as = location }
 		}
 	}
-	else_if = { # Orrostar Noldoro - Imladris
+	else_if = { # Eregion - Imladris
 		limit = {
 			var:adventure_destination = flag:eregion_imladris
 		}
@@ -6456,6 +6605,37 @@ scripted_effect fund_adventure_inspiration_travel_progress_effect = {
 		}
 	}
 	
+	else_if = { # Forodwaith
+		limit = {
+			var:adventure_destination = flag:forodwaith
+		}
+		random_county_in_region = {
+			limit = { NOT = { culture = culture:wastelands } }
+			region = middleearth_forodwaith
+			title_province = { save_scope_as = location }
+		}
+	}
+	else_if = { # Forodwaith - Forochel
+		limit = {
+			var:adventure_destination = flag:forodwaith_forochel
+		}
+		random_county_in_region = {
+			limit = { NOT = { culture = culture:wastelands } }
+			region = middleearth_forodwaith_forochel
+			title_province = { save_scope_as = location }
+		}
+	}
+	else_if = { # Forodwaith - Angmar
+		limit = {
+			var:adventure_destination = flag:forodwaith_angmar
+		}
+		random_county_in_region = {
+			limit = { NOT = { culture = culture:wastelands } }
+			region = middleearth_forodwaith_angmar
+			title_province = { save_scope_as = location }
+		}
+	}
+	
 	else_if = { # West
 		limit = {
 			var:adventure_destination = flag:west
@@ -6476,16 +6656,6 @@ scripted_effect fund_adventure_inspiration_travel_progress_effect = {
 			title_province = { save_scope_as = location }
 		}
 	}
-	else_if = { # West - Rohan
-		limit = {
-			var:adventure_destination = flag:west_rohan
-		}
-		random_county_in_region = {
-			limit = { NOT = { culture = culture:wastelands } }
-			region = middleearth_west_rohan
-			title_province = { save_scope_as = location }
-		}
-	}
 	else_if = { # West - Isengard
 		limit = {
 			var:adventure_destination = flag:west_isengard
@@ -6496,77 +6666,17 @@ scripted_effect fund_adventure_inspiration_travel_progress_effect = {
 			title_province = { save_scope_as = location }
 		}
 	}
-	else_if = { # West - Lothlorien
+	else_if = { # West - Rohan
 		limit = {
-			var:adventure_destination = flag:rhovanion_lothlorien
+			var:adventure_destination = flag:west_rohan
 		}
 		random_county_in_region = {
 			limit = { NOT = { culture = culture:wastelands } }
-			region = middleearth_west_rhovanion_lothlorien
+			region = middleearth_west_rohan
 			title_province = { save_scope_as = location }
 		}
 	}
 	
-	else_if = { # Rhovanion
-		limit = {
-			var:adventure_destination = flag:rhovanion
-		}
-		random_county_in_region = {
-			limit = { NOT = { culture = culture:wastelands } }
-			region = middleearth_west_rhovanion
-			title_province = { save_scope_as = location }
-		}
-	}
-	else_if = { # Rhovanion - Anduin
-		limit = {
-			var:adventure_destination = flag:rhovanion_anduin
-		}
-		random_county_in_region = {
-			limit = { NOT = { culture = culture:wastelands } }
-			region = middleearth_west_rhovanion_anduin
-			title_province = { save_scope_as = location }
-		}
-	}
-	else_if = { # Rhovanion - Dalelands
-		limit = {
-			var:adventure_destination = flag:rhovanion_dalelands
-		}
-		random_county_in_region = {
-			limit = { NOT = { culture = culture:wastelands } }
-			region = middleearth_west_rhovanion_dalelands
-			title_province = { save_scope_as = location }
-		}
-	}
-	else_if = { # Rhovanion - Brownlands
-		limit = {
-			var:adventure_destination = flag:rhovanion_brownlands
-		}
-		random_county_in_region = {
-			limit = { NOT = { culture = culture:wastelands } }
-			region = middleearth_west_rhovanion_brownlands
-			title_province = { save_scope_as = location }
-		}
-	}
-	else_if = { # Rhovanion - Mirkwood
-		limit = {
-			var:adventure_destination = flag:rhovanion_mirkwood
-		}
-		random_county_in_region = {
-			limit = { NOT = { culture = culture:wastelands } }
-			region = middleearth_west_rhovanion_mirkwood
-			title_province = { save_scope_as = location }
-		}
-	}
-	else_if = { # Rhovanion - Dorwinion
-		limit = {
-			var:adventure_destination = flag:rhovanion_dorwinion
-		}
-		random_county_in_region = {
-			limit = { NOT = { culture = culture:wastelands } }
-			region = middleearth_west_rhovanion_dorwinion
-			title_province = { save_scope_as = location }
-		}
-	}
 	else_if = { # Gondor
 		limit = {
 			var:adventure_destination = flag:gondor
@@ -6587,7 +6697,7 @@ scripted_effect fund_adventure_inspiration_travel_progress_effect = {
 			title_province = { save_scope_as = location }
 		}
 	}
-	else_if = { # Gondor - White Mountains
+	else_if = { # Gondor - Highlands
 		limit = {
 			var:adventure_destination = flag:mountains_white
 		}
@@ -6628,6 +6738,149 @@ scripted_effect fund_adventure_inspiration_travel_progress_effect = {
 		}
 	}
 	
+	else_if = { # Rhovanion
+		limit = {
+			var:adventure_destination = flag:rhovanion
+		}
+		random_county_in_region = {
+			limit = { NOT = { culture = culture:wastelands } }
+			region = middleearth_west_rhovanion
+			title_province = { save_scope_as = location }
+		}
+	}
+	else_if = { # Rhovanion - Anduin
+		limit = {
+			var:adventure_destination = flag:rhovanion_anduin
+		}
+		random_county_in_region = {
+			limit = { NOT = { culture = culture:wastelands } }
+			region = middleearth_west_rhovanion_anduin
+			title_province = { save_scope_as = location }
+		}
+	}
+	else_if = { # Rhovanion - Brownlands
+		limit = {
+			var:adventure_destination = flag:rhovanion_brownlands
+		}
+		random_county_in_region = {
+			limit = { NOT = { culture = culture:wastelands } }
+			region = middleearth_west_rhovanion_brownlands
+			title_province = { save_scope_as = location }
+		}
+	}
+	else_if = { # Rhovanion - Dalelands
+		limit = {
+			var:adventure_destination = flag:rhovanion_dalelands
+		}
+		random_county_in_region = {
+			limit = { NOT = { culture = culture:wastelands } }
+			region = middleearth_west_rhovanion_dalelands
+			title_province = { save_scope_as = location }
+		}
+	}
+	else_if = { # Rhovanion - Mirkwood
+		limit = {
+			var:adventure_destination = flag:rhovanion_mirkwood
+		}
+		random_county_in_region = {
+			limit = { NOT = { culture = culture:wastelands } }
+			region = middleearth_west_rhovanion_mirkwood
+			title_province = { save_scope_as = location }
+		}
+	}
+	else_if = { # Rhovanion - Lothlorien
+		limit = {
+			var:adventure_destination = flag:rhovanion_lothlorien
+		}
+		random_county_in_region = {
+			limit = { NOT = { culture = culture:wastelands } }
+			region = middleearth_west_rhovanion_lothlorien
+			title_province = { save_scope_as = location }
+		}
+	}
+	else_if = { # Rhovanion - Dorwinion
+		limit = {
+			var:adventure_destination = flag:rhovanion_dorwinion
+		}
+		random_county_in_region = {
+			limit = { NOT = { culture = culture:wastelands } }
+			region = middleearth_west_rhovanion_dorwinion
+			title_province = { save_scope_as = location }
+		}
+	}
+
+	else_if = { # Rhûn
+		limit = {
+			var:adventure_destination = flag:rhun
+		}
+		random_county_in_region = {
+			limit = { NOT = { culture = culture:wastelands } }
+			region = middleearth_rhun
+			title_province = { save_scope_as = location }
+		}
+	}
+	else_if = { # Rhûn - Sea of Rhûn
+		limit = {
+			var:adventure_destination = flag:rhun_seaofrhun
+		}
+		random_county_in_region = {
+			limit = { NOT = { culture = culture:wastelands } }
+			region = middleearth_rhun_seaofrhun
+			title_province = { save_scope_as = location }
+		}
+	}
+	else_if = { # Rhûn - Khand
+		limit = {
+			var:adventure_destination = flag:rhun_khand
+		}
+		random_county_in_region = {
+			limit = { NOT = { culture = culture:wastelands } }
+			region = middleearth_rhun_khand
+			title_province = { save_scope_as = location }
+		}
+	}
+	else_if = { # Rhûn - Nurunkizdin
+		limit = {
+			var:adventure_destination = flag:rhun_nurunkizdin
+		}
+		random_county_in_region = {
+			limit = { NOT = { culture = culture:wastelands } }
+			region = middleearth_rhun_nurunkizdin
+			title_province = { save_scope_as = location }
+		}
+	}
+	
+	else_if = { # Mordor
+		limit = {
+			var:adventure_destination = flag:mordor
+		}
+		random_county_in_region = {
+			limit = { NOT = { culture = culture:wastelands } }
+			region = middleearth_mordor
+			title_province = { save_scope_as = location }
+		}
+	}
+	else_if = { # Mordor - Gorgoroth
+		limit = {
+			var:adventure_destination = flag:mordor_gorgoroth
+		}
+		random_county_in_region = {
+			limit = { NOT = { culture = culture:wastelands } }
+			region = middleearth_mordor_gorgoroth
+			title_province = { save_scope_as = location }
+		}
+	}
+	else_if = { # Mordor - Nurn
+		limit = {
+			var:adventure_destination = flag:mordor_nurn
+		}
+		random_county_in_region = {
+			limit = { NOT = { culture = culture:wastelands } }
+			region = middleearth_mordor_nurn
+			title_province = { save_scope_as = location }
+		}
+	}
+	
 	else_if = { # Near Harad
 		limit = {
 			var:adventure_destination = flag:nearharad
@@ -6648,7 +6901,7 @@ scripted_effect fund_adventure_inspiration_travel_progress_effect = {
 			title_province = { save_scope_as = location }
 		}
 	}
-	else_if = { # Near Harad - Haradwaith
+	else_if = { # Near Harad - Harnen
 		limit = {
 			var:adventure_destination = flag:nearharad_harnen
 		}
@@ -6689,16 +6942,6 @@ scripted_effect fund_adventure_inspiration_travel_progress_effect = {
 			title_province = { save_scope_as = location }
 		}
 	}
-	else_if = { # Far Harad - Dune Sea
-		limit = {
-			var:adventure_destination = flag:farharad_dunesea
-		}
-		random_county_in_region = {
-			limit = { NOT = { culture = culture:wastelands } }
-			region = middleearth_harad_dunesea
-			title_province = { save_scope_as = location }
-		}
-	}
 	else_if = { # Far Harad - Ray
 		limit = {
 			var:adventure_destination = flag:farharad_ray
@@ -6716,6 +6959,57 @@ scripted_effect fund_adventure_inspiration_travel_progress_effect = {
 		random_county_in_region = {
 			limit = { NOT = { culture = culture:wastelands } }
 			region = middleearth_harad_far_tulwang
+			title_province = { save_scope_as = location }
+		}
+	}
+
+	else_if = { # Dune Sea
+		limit = {
+			var:adventure_destination = flag:dunesea
+		}
+		random_county_in_region = {
+			limit = { NOT = { culture = culture:wastelands } }
+			region = middleearth_harad_dunesea
+			title_province = { save_scope_as = location }
+		}
+	}
+	else_if = { # Dune Sea - Mirror of Fire
+		limit = {
+			var:adventure_destination = flag:dunesea_mirroroffire
+		}
+		random_county_in_region = {
+			limit = { NOT = { culture = culture:wastelands } }
+			region = middleearth_harad_dunesea_mirroroffire
+			title_province = { save_scope_as = location }
+		}
+	}
+	else_if = { # Dune Sea - Narak Tedja
+		limit = {
+			var:adventure_destination = flag:dunesea_naraktedja
+		}
+		random_county_in_region = {
+			limit = { NOT = { culture = culture:wastelands } }
+			region = middleearth_harad_dunesea_naraktedja
+			title_province = { save_scope_as = location }
+		}
+	}
+	else_if = { # Dune Sea - Qarsa Aukar
+		limit = {
+			var:adventure_destination = flag:dunesea_qarsaaukar
+		}
+		random_county_in_region = {
+			limit = { NOT = { culture = culture:wastelands } }
+			region = middleearth_harad_dunesea_qarsaaukar
+			title_province = { save_scope_as = location }
+		}
+	}
+	else_if = { # Dune Sea - Abrakhan
+		limit = {
+			var:adventure_destination = flag:dunesea_abrakhan
+		}
+		random_county_in_region = {
+			limit = { NOT = { culture = culture:wastelands } }
+			region = middleearth_harad_dunesea_abrakhan
 			title_province = { save_scope_as = location }
 		}
 	}
@@ -6761,99 +7055,78 @@ scripted_effect fund_adventure_inspiration_travel_progress_effect = {
 		}
 	}
 	
-	else_if = { # Mordor
+	else_if = { # Utter South
 		limit = {
-			var:adventure_destination = flag:mordor
+			var:adventure_destination = flag:uttersouth
 		}
 		random_county_in_region = {
 			limit = { NOT = { culture = culture:wastelands } }
-			region = middleearth_mordor
+			region = middleearth_uttersouth
 			title_province = { save_scope_as = location }
 		}
 	}
-	else_if = { # Mordor - Gorgoroth
+	else_if = { # Utter South - Thani-Hazad
 		limit = {
-			var:adventure_destination = flag:mordor_gorgoroth
+			var:adventure_destination = flag:uttersouth_thanihazad
 		}
 		random_county_in_region = {
 			limit = { NOT = { culture = culture:wastelands } }
-			region = middleearth_mordor_gorgoroth
+			region = middleearth_uttersouth_thanihazad
 			title_province = { save_scope_as = location }
 		}
 	}
-	else_if = { # Mordor - Nurn
+	else_if = { # Utter South - Twin Kingdoms
 		limit = {
-			var:adventure_destination = flag:mordor_nurn
+			var:adventure_destination = flag:uttersouth_twinkingdoms
 		}
 		random_county_in_region = {
 			limit = { NOT = { culture = culture:wastelands } }
-			region = middleearth_mordor_nurn
+			region = middleearth_uttersouth_twinkingdoms
 			title_province = { save_scope_as = location }
 		}
 	}
-	
-	else_if = { # Forodwaith
+	else_if = { # Utter South - Usakan
 		limit = {
-			var:adventure_destination = flag:forodwaith
+			var:adventure_destination = flag:uttersouth_usakan
 		}
 		random_county_in_region = {
 			limit = { NOT = { culture = culture:wastelands } }
-			region = middleearth_forodwaith
+			region = middleearth_uttersouth_usakan
 			title_province = { save_scope_as = location }
 		}
 	}
-	else_if = { # Forodwaith - Forochel
+	else_if = { # Utter South - Mumakan
 		limit = {
-			var:adventure_destination = flag:forodwaith_forochel
+			var:adventure_destination = flag:uttersouth_mumakan
 		}
 		random_county_in_region = {
 			limit = { NOT = { culture = culture:wastelands } }
-			region = middleearth_forodwaith_forochel
+			region = middleearth_uttersouth_mumakan
 			title_province = { save_scope_as = location }
 		}
-	}
-	else_if = { # Forodwaith - Angmar
+	}	
+	else_if = { # Utter South - Shayn
 		limit = {
-			var:adventure_destination = flag:forodwaith_angmar
+			var:adventure_destination = flag:uttersouth_shayn
 		}
 		random_county_in_region = {
 			limit = { NOT = { culture = culture:wastelands } }
-			region = middleearth_forodwaith_angmar
-			title_province = { save_scope_as = location }
-		}
-	}
-	
-	else_if = { # Rhûn
-		limit = {
-			var:adventure_destination = flag:rhun
-		}
-		random_county_in_region = {
-			limit = { NOT = { culture = culture:wastelands } }
-			region = middleearth_rhun
-			title_province = { save_scope_as = location }
-		}
-	}
-	else_if = { # Rhûn - Sea of Rhûn
-		limit = {
-			var:adventure_destination = flag:rhun_seaofrhun
-		}
-		random_county_in_region = {
-			limit = { NOT = { culture = culture:wastelands } }
-			region = middleearth_rhun_seaofrhun
-			title_province = { save_scope_as = location }
-		}
-	}
-	else_if = { # Rhûn - Khand
-		limit = {
-			var:adventure_destination = flag:rhun_khand
-		}
-		random_county_in_region = {
-			limit = { NOT = { culture = culture:wastelands } }
-			region = middleearth_rhun_khand
+			region = middleearth_uttersouth_shayn
 			title_province = { save_scope_as = location }
 		}
 	}
 	
+	else_if = { # White Mountains
+		limit = {
+			var:adventure_destination = flag:mountains_white
+		}
+		random_county_in_region = {
+			limit = { NOT = { culture = culture:wastelands } }
+			region = middleearth_mountains_white
+			title_province = { save_scope_as = location }
+		}
+	}
+
 	else_if = { # Blue Mountains
 		limit = {
 			var:adventure_destination = flag:mountains_blue
@@ -6874,16 +7147,6 @@ scripted_effect fund_adventure_inspiration_travel_progress_effect = {
 			title_province = { save_scope_as = location }
 		}
 	}
-	else_if = { # Blue Mountains - Belegost
-		limit = {
-			var:adventure_destination = flag:mountains_blue_belegost
-		}
-		random_county_in_region = {
-			limit = { NOT = { culture = culture:wastelands } }
-			region = middleearth_mountains_blue_belegost
-			title_province = { save_scope_as = location }
-		}
-	}
 	else_if = { # Blue Mountains - Nogrod
 		limit = {
 			var:adventure_destination = flag:mountains_blue_nogrod
@@ -6891,6 +7154,16 @@ scripted_effect fund_adventure_inspiration_travel_progress_effect = {
 		random_county_in_region = {
 			limit = { NOT = { culture = culture:wastelands } }
 			region = middleearth_mountains_blue_nogrod
+			title_province = { save_scope_as = location }
+		}
+	}
+	else_if = { # Blue Mountains - Belegost
+		limit = {
+			var:adventure_destination = flag:mountains_blue_belegost
+		}
+		random_county_in_region = {
+			limit = { NOT = { culture = culture:wastelands } }
+			region = middleearth_mountains_blue_belegost
 			title_province = { save_scope_as = location }
 		}
 	}
@@ -6946,13 +7219,13 @@ scripted_effect fund_adventure_inspiration_travel_progress_effect = {
 			title_province = { save_scope_as = location }
 		}
 	}
-	else_if = { # Iron Mountains - Erebor
+	else_if = { # Iron Mountains - Grey Mountains
 		limit = {
-			var:adventure_destination = flag:mountains_iron_erebor
+			var:adventure_destination = flag:mountains_iron_greymountains
 		}
 		random_county_in_region = {
 			limit = { NOT = { culture = culture:wastelands } }
-			region = middleearth_mountains_iron_erebor
+			region = middleearth_mountains_iron_greymountains
 			title_province = { save_scope_as = location }
 		}
 	}
@@ -6966,13 +7239,13 @@ scripted_effect fund_adventure_inspiration_travel_progress_effect = {
 			title_province = { save_scope_as = location }
 		}
 	}
-	else_if = { # Iron Mountains - Grey Mountains
+	else_if = { # Iron Mountains - Erebor
 		limit = {
-			var:adventure_destination = flag:mountains_iron_greymountains
+			var:adventure_destination = flag:mountains_iron_erebor
 		}
 		random_county_in_region = {
 			limit = { NOT = { culture = culture:wastelands } }
-			region = middleearth_mountains_iron_greymountains
+			region = middleearth_mountains_iron_erebor
 			title_province = { save_scope_as = location }
 		}
 	}
@@ -6987,16 +7260,6 @@ scripted_effect fund_adventure_inspiration_travel_progress_effect = {
 			title_province = { save_scope_as = location }
 		}
 	}
-	else_if = { # Yellow Mountains - Eastern
-		limit = {
-			var:adventure_destination = flag:eastern_mountains_yellow
-		}
-		random_county_in_region = {
-			limit = { NOT = { culture = culture:wastelands } }
-			region = middleearth_mountains_yellow_east
-			title_province = { save_scope_as = location }
-		}
-	}
 	else_if = { # Yellow Mountains - Western
 		limit = {
 			var:adventure_destination = flag:western_mountains_yellow
@@ -7007,71 +7270,17 @@ scripted_effect fund_adventure_inspiration_travel_progress_effect = {
 			title_province = { save_scope_as = location }
 		}
 	}
-	
-	else_if = { # Utter South
+	else_if = { # Yellow Mountains - Eastern
 		limit = {
-			var:adventure_destination = flag:uttersouth
+			var:adventure_destination = flag:eastern_mountains_yellow
 		}
 		random_county_in_region = {
 			limit = { NOT = { culture = culture:wastelands } }
-			region = middleearth_uttersouth
-			title_province = { save_scope_as = location }
-		}
-	}
-	else_if = { # Utter South - TH
-		limit = {
-			var:adventure_destination = flag:uttersouth_thanihazad
-		}
-		random_county_in_region = {
-			limit = { NOT = { culture = culture:wastelands } }
-			region = middleearth_uttersouth_thanihazad
-			title_province = { save_scope_as = location }
-		}
-	}
-	else_if = { # Utter South - Twin Kingdoms
-		limit = {
-			var:adventure_destination = flag:uttersouth_twinkingdoms
-		}
-		random_county_in_region = {
-			limit = { NOT = { culture = culture:wastelands } }
-			region = middleearth_uttersouth_twinkingdoms
+			region = middleearth_mountains_yellow_east
 			title_province = { save_scope_as = location }
 		}
 	}
 	
-	else_if = { # Utter South - Usakan
-		limit = {
-			var:adventure_destination = flag:uttersouth_usakan
-		}
-		random_county_in_region = {
-			limit = { NOT = { culture = culture:wastelands } }
-			region = middleearth_uttersouth_usakan
-			title_province = { save_scope_as = location }
-		}
-	}
-	
-	else_if = { # Utter South - Mumakan
-		limit = {
-			var:adventure_destination = flag:uttersouth_mumakan
-		}
-		random_county_in_region = {
-			limit = { NOT = { culture = culture:wastelands } }
-			region = middleearth_uttersouth_mumakan
-			title_province = { save_scope_as = location }
-		}
-	}
-	
-	else_if = { # Utter South - Shayn
-		limit = {
-			var:adventure_destination = flag:uttersouth_shayn
-		}
-		random_county_in_region = {
-			limit = { NOT = { culture = culture:wastelands } }
-			region = middleearth_uttersouth_shayn
-			title_province = { save_scope_as = location }
-		}
-	}
-
 	scope:inspiration_owner = {
 		set_location = {
 			location = scope:location
@@ -18685,6 +18894,123 @@ fund_inspiration.5021 = {
 					}
 				}
 				1 = {
+					# Arnor
+					trigger = {
+	  					#There's a county you don't hold there
+	  					any_county_in_region = {
+							region = middleearth_west_arnor
+							holder != root
+						}
+						scope:inspiration_owner = { #Distance check - from where the adventurer is right now.
+							adventurer_potential_destination_distance_check = {
+								REGION = middleearth_west_arnor
+							}
+						}
+						#This was not the original destination of the adventurer
+	  					NOT = { scope:inspiration_owner.var:adventure_destination = flag:arnor }
+					}
+					modifier = {
+						add = 30
+						NOT = {
+							any_county_in_region = {
+								region = middleearth_west_arnor
+								holder = root 
+								count >= 1
+							}
+						}
+					}
+					random_county_in_region = {
+						limit = { NOT = { culture = culture:wastelands } }
+						region = middleearth_west_arnor
+						limit = { 
+							holder != root
+						}
+						save_scope_as = adventuring_location
+					}
+					save_scope_value_as = {
+						name = middleearth_west_arnor_location
+						value = yes
+					}
+				}
+				1 = {
+					# Beleriand
+					trigger = {
+	  					#There's a county you don't hold there
+	  					any_county_in_region = {
+							region = middleearth_west_beleriand
+							holder != root
+						}
+						scope:inspiration_owner = { #Distance check - from where the adventurer is right now.
+							adventurer_potential_destination_distance_check = {
+								REGION = middleearth_west_beleriand
+							}
+						}
+						#This was not the original destination of the adventurer
+	  					NOT = { scope:inspiration_owner.var:adventure_destination = flag:beleriand }
+					}
+					modifier = {
+						add = 30
+						NOT = {
+							any_county_in_region = {
+								region = middleearth_west_beleriand
+								holder = root 
+								count >= 1
+							}
+						}
+					}
+					random_county_in_region = {
+						limit = { NOT = { culture = culture:wastelands } }
+						region = middleearth_west_beleriand
+						limit = { 
+							holder != root
+						}
+						save_scope_as = adventuring_location
+					}
+					save_scope_value_as = {
+						name = middleearth_west_beleriand_location
+						value = yes
+					}
+				}
+				1 = {
+					# Eregion
+					trigger = {
+	  					#There's a county you don't hold there
+	  					any_county_in_region = {
+							region = middleearth_west_eregion
+							holder != root
+						}
+						scope:inspiration_owner = { #Distance check - from where the adventurer is right now.
+							adventurer_potential_destination_distance_check = {
+								REGION = middleearth_west_eregion
+							}
+						}
+						#This was not the original destination of the adventurer
+	  					NOT = { scope:inspiration_owner.var:adventure_destination = flag:eregion }
+					}
+					modifier = {
+						add = 30
+						NOT = {
+							any_county_in_region = {
+								region = middleearth_west_eregion
+								holder = root 
+								count >= 1
+							}
+						}
+					}
+					random_county_in_region = {
+						limit = { NOT = { culture = culture:wastelands } }
+						region = middleearth_west_eregion
+						limit = { 
+							holder != root
+						}
+						save_scope_as = adventuring_location
+					}
+					save_scope_value_as = {
+						name = middleearth_west_eregion_location
+						value = yes
+					}
+				}
+				1 = {
 					# Near Harad 
 					trigger = {
 	  					#There's a county you don't hold there
@@ -18764,6 +19090,279 @@ fund_inspiration.5021 = {
 				}
 
 				1 = {
+					# Dune Sea
+					trigger = {
+	  					#There's a county you don't hold there
+	  					any_county_in_region = {
+							region = middleearth_harad_dunesea
+							holder != root
+						}
+						scope:inspiration_owner = { #Distance check - from where the adventurer is right now.
+							adventurer_potential_destination_distance_check = {
+								REGION = middleearth_harad_dunesea
+							}
+						}
+						#This was not the original destination of the adventurer
+	  					NOT = { scope:inspiration_owner.var:adventure_destination = flag:dunesea }
+					}
+					modifier = {
+						add = 30
+						NOT = {
+							any_county_in_region = {
+								region = middleearth_harad_dunesea
+								holder = root 
+								count >= 1
+							}
+						}
+					}
+					random_county_in_region = {
+						limit = { NOT = { culture = culture:wastelands } }
+						region = middleearth_harad_dunesea
+						limit = { 
+							holder != root
+						}
+						save_scope_as = adventuring_location
+					}
+					save_scope_value_as = {
+						name = middleearth_harad_dunesea_location
+						value = yes
+					}
+				}
+				1 = {
+					# Bay of Ormal
+					trigger = {
+	  					#There's a county you don't hold there
+	  					any_county_in_region = {
+							region = middleearth_harad_bayoformal
+							holder != root
+						}
+						scope:inspiration_owner = { #Distance check - from where the adventurer is right now.
+							adventurer_potential_destination_distance_check = {
+								REGION = middleearth_harad_bayoformal
+							}
+						}
+						#This was not the original destination of the adventurer
+	  					NOT = { scope:inspiration_owner.var:adventure_destination = flag:bayoformal }
+					}
+					modifier = {
+						add = 30
+						NOT = {
+							any_county_in_region = {
+								region = middleearth_harad_bayoformal
+								holder = root 
+								count >= 1
+							}
+						}
+					}
+					random_county_in_region = {
+						limit = { NOT = { culture = culture:wastelands } }
+						region = middleearth_harad_bayoformal
+						limit = { 
+							holder != root
+						}
+						save_scope_as = adventuring_location
+					}
+					save_scope_value_as = {
+						name = middleearth_harad_bayoformal_location
+						value = yes
+					}
+				}
+				1 = {
+					# Thani Hazad
+					trigger = {
+	  					#There's a county you don't hold there
+	  					any_county_in_region = {
+							region = middleearth_uttersouth_thanihazad
+							holder != root
+						}
+						scope:inspiration_owner = { #Distance check - from where the adventurer is right now.
+							adventurer_potential_destination_distance_check = {
+								REGION = middleearth_uttersouth_thanihazad
+							}
+						}
+						#This was not the original destination of the adventurer
+	  					NOT = { scope:inspiration_owner.var:adventure_destination = flag:uttersouth_thanihazad }
+					}
+					modifier = {
+						add = 30
+						NOT = {
+							any_county_in_region = {
+								region = middleearth_uttersouth_thanihazad
+								holder = root 
+								count >= 1
+							}
+						}
+					}
+					random_county_in_region = {
+						limit = { NOT = { culture = culture:wastelands } }
+						region = middleearth_uttersouth_thanihazad
+						limit = { 
+							holder != root
+						}
+						save_scope_as = adventuring_location
+					}
+					save_scope_value_as = {
+						name = middleearth_uttersouth_thanihazad_location
+						value = yes
+					}
+				}
+				1 = {
+					# Twin Kingdoms
+					trigger = {
+	  					#There's a county you don't hold there
+	  					any_county_in_region = {
+							region = middleearth_uttersouth_twinkingdoms
+							holder != root
+						}
+						scope:inspiration_owner = { #Distance check - from where the adventurer is right now.
+							adventurer_potential_destination_distance_check = {
+								REGION = middleearth_uttersouth_twinkingdoms
+							}
+						}
+						#This was not the original destination of the adventurer
+	  					NOT = { scope:inspiration_owner.var:adventure_destination = flag:uttersouth_twinkingdoms }
+					}
+					modifier = {
+						add = 30
+						NOT = {
+							any_county_in_region = {
+								region = middleearth_uttersouth_twinkingdoms
+								holder = root 
+								count >= 1
+							}
+						}
+					}
+					random_county_in_region = {
+						limit = { NOT = { culture = culture:wastelands } }
+						region = middleearth_uttersouth_twinkingdoms
+						limit = { 
+							holder != root
+						}
+						save_scope_as = adventuring_location
+					}
+					save_scope_value_as = {
+						name = middleearth_uttersouth_twinkingdoms_location
+						value = yes
+					}
+				}
+				1 = {
+					# Usakan
+					trigger = {
+	  					#There's a county you don't hold there
+	  					any_county_in_region = {
+							region = middleearth_uttersouth_usakan
+							holder != root
+						}
+						scope:inspiration_owner = { #Distance check - from where the adventurer is right now.
+							adventurer_potential_destination_distance_check = {
+								REGION = middleearth_uttersouth_usakan
+							}
+						}
+						#This was not the original destination of the adventurer
+	  					NOT = { scope:inspiration_owner.var:adventure_destination = flag:uttersouth_usakan }
+					}
+					modifier = {
+						add = 30
+						NOT = {
+							any_county_in_region = {
+								region = middleearth_uttersouth_usakan
+								holder = root 
+								count >= 1
+							}
+						}
+					}
+					random_county_in_region = {
+						limit = { NOT = { culture = culture:wastelands } }
+						region = middleearth_uttersouth_usakan
+						limit = { 
+							holder != root
+						}
+						save_scope_as = adventuring_location
+					}
+					save_scope_value_as = {
+						name = middleearth_uttersouth_usakan_location
+						value = yes
+					}
+				}
+				1 = {
+					# Mumakan
+					trigger = {
+	  					#There's a county you don't hold there
+	  					any_county_in_region = {
+							region = middleearth_uttersouth_mumakan
+							holder != root
+						}
+						scope:inspiration_owner = { #Distance check - from where the adventurer is right now.
+							adventurer_potential_destination_distance_check = {
+								REGION = middleearth_uttersouth_mumakan
+							}
+						}
+						#This was not the original destination of the adventurer
+	  					NOT = { scope:inspiration_owner.var:adventure_destination = flag:mumakan }
+					}
+					modifier = {
+						add = 30
+						NOT = {
+							any_county_in_region = {
+								region = middleearth_uttersouth_mumakan
+								holder = root 
+								count >= 1
+							}
+						}
+					}
+					random_county_in_region = {
+						limit = { NOT = { culture = culture:wastelands } }
+						region = middleearth_uttersouth_mumakan
+						limit = { 
+							holder != root
+						}
+						save_scope_as = adventuring_location
+					}
+					save_scope_value_as = {
+						name = middleearth_uttersouth_mumakan_location
+						value = yes
+					}
+				}
+				1 = {
+					# Shayn
+					trigger = {
+	  					#There's a county you don't hold there
+	  					any_county_in_region = {
+							region = middleearth_uttersouth_shayn
+							holder != root
+						}
+						scope:inspiration_owner = { #Distance check - from where the adventurer is right now.
+							adventurer_potential_destination_distance_check = {
+								REGION = middleearth_uttersouth_shayn
+							}
+						}
+						#This was not the original destination of the adventurer
+	  					NOT = { scope:inspiration_owner.var:adventure_destination = flag:shayn }
+					}
+					modifier = {
+						add = 30
+						NOT = {
+							any_county_in_region = {
+								region = middleearth_uttersouth_shayn
+								holder = root 
+								count >= 1
+							}
+						}
+					}
+					random_county_in_region = {
+						limit = { NOT = { culture = culture:wastelands } }
+						region = middleearth_uttersouth_shayn
+						limit = { 
+							holder != root
+						}
+						save_scope_as = adventuring_location
+					}
+					save_scope_value_as = {
+						name = middleearth_uttersouth_shayn_location
+						value = yes
+					}
+				}
+				1 = {
 					# Mordor
 					trigger = {
 	  					#There's a county you don't hold there
@@ -18801,8 +19400,7 @@ fund_inspiration.5021 = {
 						name = middleearth_mordor_location
 						value = yes
 					}
-				}
-				
+				}	
 				1 = {
 					# Forodwaith
 					trigger = {
@@ -18878,6 +19476,201 @@ fund_inspiration.5021 = {
 					}
 					save_scope_value_as = {
 						name = middleearth_rhun_location
+						value = yes
+					}
+				}
+				1 = {
+					#  Blue Mountains
+					trigger = {
+	  					#There's a county you don't hold there
+	  					any_county_in_region = {
+							region = middleearth_mountains_blue
+							holder != root
+						}
+						scope:inspiration_owner = { #Distance check - from where the adventurer is right now.
+							adventurer_potential_destination_distance_check = {
+								REGION = middleearth_mountains_blue
+							}
+						}
+						#This was not the original destination of the adventurer
+	  					NOT = { scope:inspiration_owner.var:adventure_destination = flag:mountains_blue }
+					}
+					modifier = {
+						add = 30
+						NOT = {
+							any_county_in_region = {
+								region = middleearth_mountains_blue
+								holder = root 
+								count >= 1
+							}
+						}
+					}
+					random_county_in_region = {
+						limit = { NOT = { culture = culture:wastelands } }
+						region = middleearth_mountains_blue
+						limit = { 
+							holder != root
+						}
+						save_scope_as = adventuring_location
+					}
+					save_scope_value_as = {
+						name = middleearth_mountains_blue_location
+						value = yes
+					}
+				}
+				1 = {
+					# Misty Mountains
+					trigger = {
+	  					#There's a county you don't hold there
+	  					any_county_in_region = {
+							region = middleearth_mountains_misty
+							holder != root
+						}
+						scope:inspiration_owner = { #Distance check - from where the adventurer is right now.
+							adventurer_potential_destination_distance_check = {
+								REGION = middleearth_mountains_misty
+							}
+						}
+						#This was not the original destination of the adventurer
+	  					NOT = { scope:inspiration_owner.var:adventure_destination = flag:mountains_misty }
+					}
+					modifier = {
+						add = 30
+						NOT = {
+							any_county_in_region = {
+								region = middleearth_mountains_misty
+								holder = root 
+								count >= 1
+							}
+						}
+					}
+					random_county_in_region = {
+						limit = { NOT = { culture = culture:wastelands } }
+						region = middleearth_mountains_misty
+						limit = { 
+							holder != root
+						}
+						save_scope_as = adventuring_location
+					}
+					save_scope_value_as = {
+						name = middleearth_mountains_misty_location
+						value = yes
+					}
+				}
+				1 = {
+					# Iron Mountains
+					trigger = {
+	  					#There's a county you don't hold there
+	  					any_county_in_region = {
+							region = middleearth_mountains_iron
+							holder != root
+						}
+						scope:inspiration_owner = { #Distance check - from where the adventurer is right now.
+							adventurer_potential_destination_distance_check = {
+								REGION = middleearth_mountains_iron
+							}
+						}
+						#This was not the original destination of the adventurer
+	  					NOT = { scope:inspiration_owner.var:adventure_destination = flag:mountains_iron }
+					}
+					modifier = {
+						add = 30
+						NOT = {
+							any_county_in_region = {
+								region = middleearth_mountains_iron
+								holder = root 
+								count >= 1
+							}
+						}
+					}
+					random_county_in_region = {
+						limit = { NOT = { culture = culture:wastelands } }
+						region = middleearth_mountains_iron
+						limit = { 
+							holder != root
+						}
+						save_scope_as = adventuring_location
+					}
+					save_scope_value_as = {
+						name = middleearth_mountains_iron_location
+						value = yes
+					}
+				}
+				1 = {
+					# White Mountains
+					trigger = {
+	  					#There's a county you don't hold there
+	  					any_county_in_region = {
+							region = middleearth_mountains_white
+							holder != root
+						}
+						scope:inspiration_owner = { #Distance check - from where the adventurer is right now.
+							adventurer_potential_destination_distance_check = {
+								REGION = middleearth_mountains_white
+							}
+						}
+						#This was not the original destination of the adventurer
+	  					NOT = { scope:inspiration_owner.var:adventure_destination = flag:mountains_white }
+					}
+					modifier = {
+						add = 30
+						NOT = {
+							any_county_in_region = {
+								region = middleearth_mountains_white
+								holder = root 
+								count >= 1
+							}
+						}
+					}
+					random_county_in_region = {
+						limit = { NOT = { culture = culture:wastelands } }
+						region = middleearth_mountains_white
+						limit = { 
+							holder != root
+						}
+						save_scope_as = adventuring_location
+					}
+					save_scope_value_as = {
+						name = middleearth_mountains_white_location
+						value = yes
+					}
+				}
+				1 = {
+					# Yellow Mountains
+					trigger = {
+	  					#There's a county you don't hold there
+	  					any_county_in_region = {
+							region = middleearth_mountains_yellow
+							holder != root
+						}
+						scope:inspiration_owner = { #Distance check - from where the adventurer is right now.
+							adventurer_potential_destination_distance_check = {
+								REGION = middleearth_mountains_yellow
+							}
+						}
+						#This was not the original destination of the adventurer
+	  					NOT = { scope:inspiration_owner.var:adventure_destination = flag:mountains_yellow }
+					}
+					modifier = {
+						add = 30
+						NOT = {
+							any_county_in_region = {
+								region = middleearth_mountains_yellow
+								holder = root 
+								count >= 1
+							}
+						}
+					}
+					random_county_in_region = {
+						limit = { NOT = { culture = culture:wastelands } }
+						region = middleearth_mountains_yellow
+						limit = { 
+							holder != root
+						}
+						save_scope_as = adventuring_location
+					}
+					save_scope_value_as = {
+						name = middleearth_mountains_yellow_location
 						value = yes
 					}
 				}
@@ -18975,6 +19768,33 @@ fund_inspiration.5021 = {
 			}
 			else_if = {
 				limit = {
+					exists = scope:middleearth_west_arnor_location
+				}
+				set_variable = {
+					name = adventure_destination
+					value = flag:arnor
+				}
+			}
+			else_if = {
+				limit = {
+					exists = scope:middleearth_west_eregion_location
+				}
+				set_variable = {
+					name = adventure_destination
+					value = flag:eregion
+				}
+			}
+			else_if = {
+				limit = {
+					exists = scope:middleearth_west_beleriand_location
+				}
+				set_variable = {
+					name = adventure_destination
+					value = flag:beleriand
+				}
+			}
+			else_if = {
+				limit = {
 					exists = scope:middleearth_harad_near_location
 				}
 				set_variable = {
@@ -18989,6 +19809,69 @@ fund_inspiration.5021 = {
 				set_variable = {
 					name = adventure_destination
 					value = flag:farharad
+				}
+			}
+			else_if = {
+				limit = {
+					exists = scope:middleearth_harad_dunesea_location
+				}
+				set_variable = {
+					name = adventure_destination
+					value = flag:dunesea
+				}
+			}
+			else_if = {
+				limit = {
+					exists = scope:middleearth_harad_bayoformal_location
+				}
+				set_variable = {
+					name = adventure_destination
+					value = flag:bayoformal
+				}
+			}
+			else_if = {
+				limit = {
+					exists = scope:middleearth_uttersouth_thanihazad_location
+				}
+				set_variable = {
+					name = adventure_destination
+					value = flag:uttersouth_thanihazad
+				}
+			}
+			else_if = {
+				limit = {
+					exists = scope:middleearth_uttersouth_twinkingdoms_location
+				}
+				set_variable = {
+					name = adventure_destination
+					value = flag:uttersouth_twinkingdoms
+				}
+			}
+			else_if = {
+				limit = {
+					exists = scope:middleearth_uttersouth_usakan_location
+				}
+				set_variable = {
+					name = adventure_destination
+					value = flag:uttersouth_usakan
+				}
+			}
+			else_if = {
+				limit = {
+					exists = scope:middleearth_uttersouth_mumakan_location
+				}
+				set_variable = {
+					name = adventure_destination
+					value = flag:uttersouth_mumakan
+				}
+			}
+			else_if = {
+				limit = {
+					exists = scope:middleearth_uttersouth_shayn_location
+				}
+				set_variable = {
+					name = adventure_destination
+					value = flag:uttersouth_shayn
 				}
 			}
 			else_if = {
@@ -19016,6 +19899,51 @@ fund_inspiration.5021 = {
 				set_variable = {
 					name = adventure_destination
 					value = flag:rhun
+				}
+			}
+			else_if = {
+				limit = {
+					exists = scope:middleearth_mountains_blue_location
+				}
+				set_variable = {
+					name = adventure_destination
+					value = flag:mountains_blue
+				}
+			}
+			else_if = {
+				limit = {
+					exists = scope:middleearth_mountains_misty_location
+				}
+				set_variable = {
+					name = adventure_destination
+					value = flag:mountains_misty
+				}
+			}
+			else_if = {
+				limit = {
+					exists = scope:middleearth_mountains_iron_location
+				}
+				set_variable = {
+					name = adventure_destination
+					value = flag:mountains_iron
+				}
+			}
+			else_if = {
+				limit = {
+					exists = scope:middleearth_mountains_white_location
+				}
+				set_variable = {
+					name = adventure_destination
+					value = flag:mountains_white
+				}
+			}
+			else_if = {
+				limit = {
+					exists = scope:middleearth_mountains_yellow_location
+				}
+				set_variable = {
+					name = adventure_destination
+					value = flag:mountains_yellow
 				}
 			}
 			hidden_effect = {

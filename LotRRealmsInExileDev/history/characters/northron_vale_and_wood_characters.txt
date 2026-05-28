@@ -2186,6 +2186,7 @@ linegermund7 = { # Angmar Start date ruler
     dynasty = dynasty_germund
     religion = faith_rohan_yavanna
     culture = flodufulka
+    dna = linegermund7_dna
 
     father = linegermund5
     mother = linegermund6
@@ -2250,7 +2251,7 @@ linegermund8 = {
 }
 
 linegermund9 = {
-    name = Marhsintha
+    name = Marhsintha 
     female = yes
 
     religion = faith_rohan_yavanna
@@ -3358,7 +3359,7 @@ linewuldmar13 = { # Angmar Start date ruler
     5365.11.19 = {
         birth = yes
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
 	}
     5444.4.4 = {
@@ -7367,7 +7368,7 @@ linebaldrik9 = { # Angmar Start Date Ruler
     5360.11.26 = {
         birth = yes
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
     }
 
@@ -10372,6 +10373,7 @@ linegisilrik10 = { # Angmar Start Date Ruler
 	dynasty = dynasty_gisilrik
     religion = faith_woodmen
     culture = woodmen
+    dna = linegisilrik10_dna 
 
     father = linegisilrik7
     mother = linegisilrik8
@@ -25453,7 +25455,8 @@ lineofherimundi7 = {
 lineofherimundi8 = {				
 	name = Matheo
 	dynasty = dynasty_herimundi
-    father = lineofherimundi1	
+    father = lineofherimundi1
+    mother = lineofolphang7
 	religion = faith_woodmen				
 	culture = valemen				
 		
@@ -26971,8 +26974,27 @@ lineofwaldan1 = {
 					
 	6842.5.20 = {				
 		birth = yes			
+	}
+    6867.5.20 = {				
+		add_spouse = lineofwaldan1wife		
 	}				
 	6922.12.26 = {				
+		death = { death_reason = death_natural_causes }			
+	}				
+}
+
+lineofwaldan1wife = { 					
+	name = Elvira
+    female = yes
+
+	religion = faith_woodmen				
+	culture = woodmen				
+	sexuality = heterosexual				
+					
+	6844.7.19 = {				
+		birth = yes			
+	}				
+	6918.4.27 = {				
 		death = { death_reason = death_natural_causes }			
 	}				
 }
@@ -26981,6 +27003,7 @@ lineofwaldan2 = {
 	name = Wimarano
 	dynasty = dynasty_waldanding
     father = lineofwaldan1
+    mother = lineofwaldan1wife
 	religion = faith_woodmen				
 	culture = woodmen				
 	sexuality = heterosexual	
@@ -27049,8 +27072,26 @@ lineofwaldan3 = {
 					
 	6904.12.14 = {			
 		birth = yes			
+	}
+    6927.5.5 = {			
+		add_spouse = lineofwaldan3wife		
 	}	
 	6985.7.11 = {				
+		death = { death_reason = death_natural_causes }			
+	}				
+}
+
+lineofwaldan3wife = { 					
+	name = Gudilona
+    female = yes
+	religion = faith_woodmen				
+	culture = woodmen				
+	sexuality = heterosexual				
+					
+	6907.12.14 = {			
+		birth = yes			
+	}	
+	6982.6.8 = {				
 		death = { death_reason = death_natural_causes }			
 	}				
 }
@@ -27058,15 +27099,35 @@ lineofwaldan3 = {
 lineofwaldan4 = { 					
 	name = Wittericho
 	dynasty = dynasty_waldanding
-    father = lineofwaldan3	
+    father = lineofwaldan3
+    mother = lineofwaldan3wife
 	religion = faith_woodmen				
 	culture = woodmen				
 	sexuality = heterosexual				
 					
 	6930.6.18 = {				
 		birth = yes			
+	}
+    6948.8.21 = {				
+		add_spouse = lineofwaldan4wife		
 	}				
 	6989.8.14 = {				
+		death = { death_reason = death_natural_causes }			
+	}				
+}
+
+lineofwaldan4wife = { 					
+	name = Flamula
+    female = yes
+
+	religion = faith_woodmen				
+	culture = woodmen				
+	sexuality = heterosexual				
+					
+	6928.5.21 = {				
+		birth = yes			
+	}			
+	6988.3.17 = {				
 		death = { death_reason = death_natural_causes }			
 	}				
 }
@@ -27078,6 +27139,7 @@ lineofwaldan5 = {
 	culture = woodmen
 	dynasty = dynasty_waldanding	
 	father = lineofwaldan4
+    mother = lineofwaldan4wife
 				
 	6949.11.5 = {				
 		birth = yes			
@@ -27090,13 +27152,16 @@ lineofwaldan5 = {
 lineofwaldan6 = { 					
 	name = Waldamiro
 	dynasty = dynasty_waldanding
-    father = lineofwaldan4		
+    father = lineofwaldan4
+    mother = lineofwaldan4wife	
 	religion = faith_woodmen				
-	culture = woodmen				
+	culture = woodmen
+
+    dna = waldamiro_WOTR_dna			
 
     sexuality = heterosexual
 
-    trait = lustful
+    trait = eccentric
     trait = calm
     trait = humble
 
@@ -27104,35 +27169,112 @@ lineofwaldan6 = {
 					
 	6958.7.7 = {				
 		birth = yes			
-	}				
+	}
+    6987.7.7 = {				
+		add_spouse = lineofwaldan6wife	
+	}
+    7020.8.23 = {
+		birth = yes
+		give_nickname = nick_the_forester
+        trait = lifestyle_herbalist
+		effect = {
+			add_character_flag = had_nickname_event
+		}
+	}
 	7040.8.4 = {				
 		death = { death_reason = death_natural_causes }			
 	}				
-}	
+}
+
+lineofwaldan6wife = { 					
+	name = Ermeneberga
+    female = yes
+	religion = faith_woodmen				
+	culture = woodmen				
+
+    sexuality = heterosexual			
+					
+	6965.1.14 = {				
+		birth = yes			
+	}				
+	7031.8.4 = {				
+		death = { death_reason = death_natural_causes }			
+	}				
+}
+
+lineofwaldan6a = { 					
+	name = Veremondo
+
+    dynasty = dynasty_waldanding
+    father = lineofwaldan6
+    mother = lineofwaldan6wife
+	religion = faith_woodmen				
+	culture = woodmen				
+
+    sexuality = heterosexual
+
+    trait = vengeful
+    trait = zealous
+    trait = arrogant
+
+	trait = education_learning_4
+					
+	6993.5.20 = {				
+		birth = yes			
+	}				
+	7076.12.18 = {				
+		death = { death_reason = death_natural_causes }			
+	}				
+}
 
 lineofwaldan7 = {				
 	name = Theudis
 	dynasty = dynasty_waldanding
-    father = lineofwaldan3	
+    father = lineofwaldan3
+    mother = lineofwaldan3wife	
 	religion = faith_woodmen				
 	culture = woodmen				
 	sexuality = heterosexual				
 					
-	6935.8.1 = {				
+	6928.8.1 = {				
 		birth = yes			
-	}				
+	}
+    6960.10.11 = {				
+		add_spouse = lineofwaldan7wife			
+	}					
 	6999.4.12 = {				
 		death = { death_reason = death_duel }			
+	}				
+}
+
+lineofwaldan7wife = {				
+	name = Winidilda
+    female = yes
+	religion = faith_woodmen				
+	culture = woodmen				
+	sexuality = heterosexual				
+					
+	6938.5.12 = {				
+		birth = yes			
+	}
+	7007.4.12 = {				
+		death = { death_reason = death_natural_causes }			
 	}				
 }
 	
 lineofwaldan8 = {				
 	name = Theudigislo
+
 	dynasty = dynasty_waldanding
-    father = lineofwaldan7		
-	religion = faith_woodmen				
-	culture = woodmen				
-	sexuality = heterosexual	
+    religion = faith_woodmen				
+	culture = woodmen
+
+    dna = theudigislo_WOTR_dna
+
+    father = lineofwaldan7
+    mother = lineofwaldan7wife	
+
+	sexuality = heterosexual
 
 	trait = cynical
     trait = generous
@@ -27151,12 +27293,16 @@ lineofwaldan8 = {
 					
 	6962.8.23 = {
 		birth = yes
-		give_nickname = nick_raven_eye
+	}
+
+    6996.11.17 = {
+        add_spouse = lineofmeroaging4a
+        give_nickname = nick_raven_eye
         trait = half_blind
 		effect = {
 			add_character_flag = had_nickname_event
 		}
-	}
+    }
 	
 	7043.7.1 = {				
 		death = { death_reason = death_natural_causes }			
@@ -27166,9 +27312,12 @@ lineofwaldan8 = {
 lineofwaldan9 = {		
 	name = Theodemiro
 	dynasty = dynasty_waldanding
-    father = lineofwaldan8		
-	religion = faith_woodmen				
-	culture = woodmen				
+    religion = faith_woodmen				
+	culture = woodmen
+
+    father = lineofwaldan8
+    mother = lineofmeroaging4a
+
 	sexuality = heterosexual				
 					
 	6999.8.31 = {				
@@ -27182,15 +27331,37 @@ lineofwaldan9 = {
 lineofwaldan10 = {			
 	name = Theodefredo
 	dynasty = dynasty_waldanding
-    father = lineofwaldan8		
-	religion = faith_woodmen				
-	culture = woodmen				
+    religion = faith_woodmen				
+	culture = woodmen
+
+    father = lineofwaldan8
+    mother = lineofmeroaging4a	
+					
 	sexuality = heterosexual				
 					
 	7001.4.16 = {				
 		birth = yes			
-	}				
+	}
+    7037.2.12 = {				
+		add_spouse = lineofwaldan10wife		
+	}					
 	7086.2.2 = {				
+		death = { death_reason = death_natural_causes }			
+	}				
+}
+
+lineofwaldan10wife = {			
+	name = Theodefredo
+    female = yes
+    religion = faith_woodmen				
+	culture = woodmen
+					
+	sexuality = heterosexual				
+					
+	7007.4.16 = {				
+		birth = yes			
+	}				
+	7076.3.12 = {				
 		death = { death_reason = death_natural_causes }			
 	}				
 }
@@ -27198,31 +27369,69 @@ lineofwaldan10 = {
 lineofwaldan11 = {
 	name = Waldan
 	dynasty = dynasty_waldanding
-    father = lineofwaldan7		
+    father = lineofwaldan7
+    mother = lineofwaldan7wife		
 	religion = faith_woodmen				
 	culture = woodmen				
 	sexuality = heterosexual				
 					
 	6968.10.13 = {				
 		birth = yes			
+	}
+    6990.10.13 = {				
+		add_spouse = lineofwaldan11wife		
 	}				
 	7057.3.17 = {				
 		death = { death_reason = death_natural_causes }			
 	}				
-}		
+}
+
+lineofwaldan11wife = {
+	name = Fronilde
+    female = yes	
+	religion = faith_woodmen				
+	culture = woodmen				
+	sexuality = heterosexual				
+					
+	6970.8.3 = {				
+		birth = yes			
+	}			
+	7047.2.15 = {				
+		death = { death_reason = death_natural_causes }			
+	}				
+}	
 
 lineofwaldan12 = {			
 	name = Waldano
 	dynasty = dynasty_waldanding
-    father = lineofwaldan11		
+    father = lineofwaldan11
+    mother = lineofwaldan11wife
 	religion = faith_woodmen				
 	culture = woodmen				
 	sexuality = heterosexual				
 					
 	6992.8.8 = {				
 		birth = yes			
-	}				
+	}	
+    7032.8.8 = {				
+		add_spouse = lineofwaldan12wife		
+	}			
 	7071.2.24 = {				
+		death = { death_reason = death_natural_causes }			
+	}				
+}
+
+lineofwaldan12wife = {			
+	name = Riciberga
+    female = yes
+	religion = faith_woodmen				
+	culture = woodmen				
+	sexuality = heterosexual				
+					
+	7002.10.7 = {				
+		birth = yes			
+	}				
+	7065.2.24 = {				
 		death = { death_reason = death_natural_causes }			
 	}				
 }
@@ -27230,7 +27439,8 @@ lineofwaldan12 = {
 lineofwaldan13 = {		
 	name = Suniefredo
 	dynasty = dynasty_waldanding
-    father = lineofwaldan11		
+    father = lineofwaldan11	
+    mother = lineofwaldan11wife
 	religion = faith_woodmen				
 	culture = woodmen				
 	sexuality = heterosexual				
@@ -27248,7 +27458,7 @@ lineofwaldan14 = {
     female = yes
 
 	dynasty = dynasty_waldanding
-    religion = lidless_eye
+    religion = faith_woodmen
     culture = woodmen
 
     father = lineofwaldan2
@@ -27277,7 +27487,8 @@ lineofwaldan14 = {
         birth = yes
     }
 
-	6964.10.9 = {
+	6962.10.9 = {
+        religion = lidless_eye
         give_nickname = nick_the_sorceress_of_mirkwood
         effect = {
             add_character_flag = {
@@ -27299,6 +27510,7 @@ lineofwaldan15 = {
     culture = woodmen
 
     father = lineofwaldan10
+    mother = lineofwaldan10wife
 
     sexuality = heterosexual
 
@@ -27539,6 +27751,7 @@ lineofwaldan22 = {
     culture = woodmen
 
     father = lineofwaldan12
+    mother = lineofwaldan12wife
 
     sexuality = heterosexual
 
@@ -28326,6 +28539,26 @@ lineofmeroaging4 = {
         death = { death_reason = death_natural_causes }
     }
 }
+
+lineofmeroaging4a = { 				
+	name = Gaudiosa
+    female = yes
+
+	dynasty = dynasty_meroaging
+	father = lineofmeroaging3
+	mother = lineofmeroaging3wife
+	religion = faith_woodmen				
+	culture = woodmen				
+	sexuality = heterosexual				
+					
+	6966.3.21 = {				
+		birth = yes			
+	}
+
+	7042.10.23 = {				
+		death = { death_reason = death_natural_causes }			
+	}				
+}
 lineofmeroaging5 = { 				
 	name = Ambroz
 	dna = ambroz_dna
@@ -29022,12 +29255,288 @@ lineofmeroaging26 = {
 
 ### Fadirings of central Mirkwood ###
 
+prelineoffadiring1 = {
+    name = Fredol
+
+    dynasty = dynasty_fadiring
+    religion = faith_woodmen
+    culture = woodmen
+
+    sexuality = heterosexual
+
+    trait = content
+    trait = compassionate
+    trait = stubborn
+
+    diplomacy = 3
+    martial = 6
+    stewardship = 2
+    intrigue = 7
+    learning = 2
+    prowess = 5
+
+    trait = education_intrigue_4
+
+    6801.5.22 = {
+        birth = yes
+    }
+
+    6828.3.21 = {
+        add_spouse = prelineoffadiring2
+    }
+
+    6888.6.19 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+prelineoffadiring2 = {
+    name = Hermesind
+    female = yes
+
+    religion = faith_woodmen
+    culture = woodmen
+
+    sexuality = asexual
+
+    trait = greedy
+    trait = temperate
+    trait = patient
+
+    diplomacy = 3
+    martial = 3
+    stewardship = 5
+    intrigue = 10
+    learning = 6
+    prowess = 5
+
+    trait = education_intrigue_2
+
+    6811.7.15 = {
+        birth = yes
+    }
+
+    6893.9.27 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+prelineoffadiring3 = {
+    name = Fruella
+
+    dynasty = dynasty_fadiring
+    religion = faith_woodmen
+    culture = woodmen
+
+    father = prelineoffadiring1
+    mother = prelineoffadiring2
+
+    sexuality = heterosexual
+
+    trait = patient
+    trait = arrogant
+    trait = content
+
+    diplomacy = 6
+    martial = 6
+    stewardship = 2
+    intrigue = 5
+    learning = 2
+    prowess = 6
+
+    trait = education_diplomacy_3
+
+    6832.10.7 = {
+        birth = yes
+    }
+
+    6860.4.22 = {
+        add_spouse = prelineoffadiring4
+    }
+
+    6920.10.26 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+prelineoffadiring4 = {
+    name = Grimhild
+    female = yes
+
+    religion = faith_woodmen
+    culture = woodmen
+
+    sexuality = heterosexual
+
+    trait = honest
+    trait = arrogant
+    trait = zealous
+
+    diplomacy = 3
+    martial = 4
+    stewardship = 5
+    intrigue = 4
+    learning = 4
+    prowess = 6
+
+    trait = education_stewardship_3
+
+    6832.7.19 = {
+        birth = yes
+    }
+
+    6897.1.18 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+prelineoffadiring5 = {
+    name = Sisenando
+
+    dynasty = dynasty_fadiring
+    religion = faith_woodmen
+    culture = woodmen
+
+    father = prelineoffadiring3
+    mother = prelineoffadiring4
+
+    sexuality = homosexual
+
+    trait = gluttonous
+    trait = callous
+    trait = lustful
+
+    diplomacy = 5
+    martial = 4
+    stewardship = 8
+    intrigue = 9
+    learning = 6
+    prowess = 8
+
+    trait = education_intrigue_2
+
+    6860.10.13 = {
+        birth = yes
+    }
+
+    6882.9.7 = {
+        add_spouse = prelineoffadiring6
+    }
+
+    6947.7.15 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+prelineoffadiring6 = {
+    name = Argilo
+    female = yes
+
+    religion = faith_woodmen
+    culture = woodmen
+
+    sexuality = heterosexual
+
+    trait = gluttonous
+    trait = impatient
+    trait = compassionate
+
+    diplomacy = 4
+    martial = 8
+    stewardship = 2
+    intrigue = 5
+    learning = 4
+    prowess = 6
+
+    trait = education_martial_1
+
+    6859.5.20 = {
+        birth = yes
+    }
+
+    6935.7.20 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+prelineoffadiring7 = {
+    name = GonC_alo
+
+    dynasty = dynasty_fadiring
+    religion = faith_woodmen
+    culture = woodmen
+
+    father = prelineoffadiring5
+    mother = prelineoffadiring6
+
+    sexuality = heterosexual
+
+    trait = diligent
+    trait = calm
+    trait = paranoid
+
+    diplomacy = 6
+    martial = 9
+    stewardship = 6
+    intrigue = 5
+    learning = 5
+    prowess = 4
+
+    trait = education_martial_1
+
+    6897.3.12 = {
+        birth = yes
+    }
+
+    6942.10.1 = {
+        add_spouse = prelineoffadiring8
+    }
+
+    6982.10.12 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+prelineoffadiring8 = {
+    name = Cixillo
+    female = yes
+
+    religion = faith_woodmen
+    culture = woodmen
+
+    sexuality = heterosexual
+
+    trait = greedy
+    trait = stubborn
+    trait = just
+
+    diplomacy = 4
+    martial = 7
+    stewardship = 4
+    intrigue = 5
+    learning = 5
+    prowess = 6
+
+    trait = education_martial_4
+
+    6913.12.25 = {
+        birth = yes
+    }
+
+    6972.3.18 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
 lineoffadiring1 = { 					
 	name = Oppola
 
 	dynasty = dynasty_fadiring
 	religion = faith_woodmen				
 	culture = woodmen
+
+    father = prelineoffadiring7
+    mother = prelineoffadiring8
 				
 	6944.2.16 = {				
 		birth = yes			
@@ -29051,6 +29560,8 @@ lineoffadiring2 = {
 	culture = woodmen				
 	sexuality = heterosexual	
 
+    dna = oppas_fadiring_dna
+
     trait = cynical
     trait = shy
     trait = deceitful
@@ -29071,7 +29582,7 @@ lineoffadiring2 = {
 	}
 
     7005.4.20 = {
-        add_spouse = lineoffadering3
+        add_spouse = lineoffadiring3
     }
 
 	7067.6.9 = {				
@@ -29079,7 +29590,7 @@ lineoffadiring2 = {
 	}				
 }
 
-lineoffadering3 = {
+lineoffadiring3 = {
     name = Sisenanda 
     female = yes
 
@@ -29110,7 +29621,7 @@ lineoffadering3 = {
     }
 }
 
-lineoffadering4 = {
+lineoffadiring4 = {
     name = Aoricho
 
     dynasty = dynasty_fadiring
@@ -29118,7 +29629,7 @@ lineoffadering4 = {
     culture = woodmen
 
     father = lineoffadiring2
-    mother = lineoffadering3
+    mother = lineoffadiring3
 
     sexuality = heterosexual
 
@@ -29140,7 +29651,7 @@ lineoffadering4 = {
     }
 
     7038.5.17 = {
-        add_spouse = lineoffadering5
+        add_spouse = lineoffadiring5
     }
 
     7089.7.16 = {
@@ -29148,7 +29659,7 @@ lineoffadering4 = {
     }
 }
 
-lineoffadering5 = {
+lineoffadiring5 = {
     name = Gudilona 
     female = yes
 
@@ -29185,15 +29696,15 @@ lineoffadering5 = {
     }
 }
 
-lineoffadering6 = {
+lineoffadiring6 = {
     name = Aloito
 
     dynasty = dynasty_fadiring
     religion = faith_woodmen
     culture = woodmen
 
-    father = lineoffadering4
-    mother = lineoffadering5
+    father = lineoffadiring4
+    mother = lineoffadiring5
 
     sexuality = asexual
 
@@ -29215,7 +29726,7 @@ lineoffadering6 = {
     }
 
     7070.11.2 = {
-        add_spouse = lineoffadering7
+        add_spouse = lineoffadiring7
     }
 
     7106.4.24 = {
@@ -29223,7 +29734,7 @@ lineoffadering6 = {
     }
 }
 
-lineoffadering7 = {
+lineoffadiring7 = {
     name = Adosinda
     female = yes
 
@@ -29254,15 +29765,15 @@ lineoffadering7 = {
     }
 }
 
-lineoffadering8 = {
+lineoffadiring8 = {
     name = Athanaricho
 
     dynasty = dynasty_fadiring
     religion = faith_woodmen
     culture = woodmen
 
-    father = lineoffadering6
-    mother = lineoffadering7
+    father = lineoffadiring6
+    mother = lineoffadiring7
 
     sexuality = heterosexual
 
@@ -29284,7 +29795,7 @@ lineoffadering8 = {
     }
 
     7108.11.9 = {
-        add_spouse = lineoffadering9
+        add_spouse = lineoffadiring9
     }
 
     7118.4.15 = {
@@ -29292,7 +29803,7 @@ lineoffadering8 = {
     }
 }
 
-lineoffadering9 = {
+lineoffadiring9 = {
     name = Winidilda
     female = yes
 
@@ -29323,15 +29834,15 @@ lineoffadering9 = {
     }
 }
 
-lineoffadering10 = {
+lineoffadiring10 = {
     name = Fruella 
 
     dynasty = dynasty_fadiring
     religion = faith_woodmen
     culture = woodmen
 
-    father = lineoffadering8
-    mother = lineoffadering9
+    father = lineoffadiring8
+    mother = lineoffadiring9
 
     sexuality = heterosexual
 
@@ -29353,7 +29864,7 @@ lineoffadering10 = {
     }
 
     7141.3.3 = {
-        add_spouse = lineoffadering11
+        add_spouse = lineoffadiring11
     }
 
     7189.10.11 = {
@@ -29361,7 +29872,7 @@ lineoffadering10 = {
     }
 }
 
-lineoffadering11 = {
+lineoffadiring11 = {
     name = Gaudiosa
     female = yes
 
@@ -29392,15 +29903,15 @@ lineoffadering11 = {
     }
 }
 
-lineoffadering12 = {
+lineoffadiring12 = {
     name = Veremondo
 
     dynasty = dynasty_fadiring
     religion = faith_woodmen
     culture = woodmen
 
-    father = lineoffadering10
-    mother = lineoffadering11
+    father = lineoffadiring10
+    mother = lineoffadiring11
 
     sexuality = heterosexual
 
@@ -29422,7 +29933,7 @@ lineoffadering12 = {
     }
 
     7169.6.3 = {
-        add_spouse = lineoffadering13
+        add_spouse = lineoffadiring13
     }
 
     7179.2.28 = {
@@ -29430,7 +29941,7 @@ lineoffadering12 = {
     }
 }
 
-lineoffadering13 = {
+lineoffadiring13 = {
     name = Egilona
     female = yes
 
@@ -29461,15 +29972,15 @@ lineoffadering13 = {
     }
 }
 
-lineoffadering14 = {
+lineoffadiring14 = {
     name = Eboric
 
     dynasty = dynasty_fadiring
     religion = faith_woodmen
     culture = woodmen
 
-    father = lineoffadering10
-    mother = lineoffadering11
+    father = lineoffadiring10
+    mother = lineoffadiring11
 
     sexuality = heterosexual
 
@@ -29491,7 +30002,7 @@ lineoffadering14 = {
     }
 
     7172.4.22 = {
-        add_spouse = lineoffadering15
+        add_spouse = lineoffadiring15
     }
 
     7222.6.10 = {
@@ -29499,7 +30010,7 @@ lineoffadering14 = {
     }
 }
 
-lineoffadering15 = {
+lineoffadiring15 = {
     name = Gonterote
     female = yes
 
@@ -29530,15 +30041,15 @@ lineoffadering15 = {
     }
 }
 
-lineoffadering16 = {
+lineoffadiring16 = {
     name = Iwgar
 
     dynasty = dynasty_fadiring
     religion = faith_woodmen
     culture = woodmen
 
-    father = lineoffadering10
-    mother = lineoffadering11
+    father = lineoffadiring10
+    mother = lineoffadiring11
 
     sexuality = heterosexual
 
@@ -29564,15 +30075,15 @@ lineoffadering16 = {
     }
 }
 
-lineoffadering17 = {
+lineoffadiring17 = {
     name = Wulferd 
 
     dynasty = dynasty_fadiring
     religion = faith_woodmen
     culture = woodmen
 
-    father = lineoffadering10
-    mother = lineoffadering11
+    father = lineoffadiring10
+    mother = lineoffadiring11
 
     sexuality = heterosexual
 
@@ -29802,11 +30313,11 @@ lineofcorsech10 = {
 
 	sexuality = heterosexual				
 					
-	6962.12.19 = {				
+	6968.10.19 = {				
 		birth = yes			
 	}
 
-	6983.1.15 = {	
+	6990.1.15 = {	
 		add_spouse = lineofcorsech11
 	}
 
@@ -29917,7 +30428,7 @@ lineofcorsech15 = {
 
 	sexuality = heterosexual				
 					
-	6968.10.19 = {				
+	6962.12.19 = {				
 		birth = yes			
 	}
 
@@ -30391,7 +30902,7 @@ lineoffaderda0 = { 	#Faderda Mother
 	}
 }
 
-lineoffaderda1 = { 	#Faderda, Legendary Woodmen Leader, allegedly mythical ancestor of 	the Viduveros		
+lineoffaderda1 = { 	#Faderda, Legendary Woodmen Leader, allegedly mythical ancestor of the Viduveros		
 	name = Faderda
 	
 	dynasty = dynasty_fadarung
@@ -30456,7 +30967,7 @@ lineoffaderda2 = { 	#His Wife
 	}				
 }
 
-lineoffaderda3 = { 	#One of Fadera' Sons
+lineoffaderda3 = { 	#One of Faderda's Sons
 	name = Aoricho
 	
 	dynasty = dynasty_fadarung
@@ -30474,7 +30985,7 @@ lineoffaderda3 = { 	#One of Fadera' Sons
 	}
 }
 
-lineoffaderda4 = { 	#One of Fadera' Sons
+lineoffaderda4 = { 	#One of Faderda's Sons
 	name = Geila
 	
 	dynasty = dynasty_fadarung
@@ -30492,7 +31003,7 @@ lineoffaderda4 = { 	#One of Fadera' Sons
 	}
 }
 
-lineoffaderda5 = { 	#One of Fadera' Sons
+lineoffaderda5 = { 	#One of Faderda's Sons
 	name = Frideger
 	
 	dynasty = dynasty_fadarung
@@ -30510,7 +31021,7 @@ lineoffaderda5 = { 	#One of Fadera' Sons
 	}
 }
 
-lineoffaderda6 = { 	#One of Fadera' Sons
+lineoffaderda6 = { 	#One of Faderda's Sons
 	name = Theudigislo
 	
 	dynasty = dynasty_fadarung
@@ -30528,7 +31039,7 @@ lineoffaderda6 = { 	#One of Fadera' Sons
 	}
 }
 
-lineoffaderda7 = { 	#One of Fadera' Sons
+lineoffaderda7 = { 	#One of Faderda's Sons
 	name = Riculfo
 	
 	dynasty = dynasty_fadarung
@@ -30546,7 +31057,7 @@ lineoffaderda7 = { 	#One of Fadera' Sons
 	}
 }
 
-lineoffaderda8 = { 	#One of Fadera' Sons
+lineoffaderda8 = { 	#One of Faderda's Sons
 	name = Theodefredo
 	
 	dynasty = dynasty_fadarung
@@ -30564,7 +31075,7 @@ lineoffaderda8 = { 	#One of Fadera' Sons
 	}
 }
 
-lineoffaderda9 = { 	#One of Fadera' Sons
+lineoffaderda9 = { 	#One of Faderda's Sons
 	name = Alatheo
 	
 	dynasty = dynasty_fadarung
@@ -30584,7 +31095,7 @@ lineoffaderda9 = { 	#One of Fadera' Sons
 	}
 }
 
-lineoffaderda10 = { 	#One of Fadera' Sons
+lineoffaderda10 = { 	#One of Faderda's Sons
 	name = Alatheus
 	
 	dynasty = dynasty_fadarung
@@ -30604,7 +31115,7 @@ lineoffaderda10 = { 	#One of Fadera' Sons
 	}
 }
 
-lineoffaderda11 = { 	#One of Fadera' Sons
+lineoffaderda11 = { 	#One of Faderda's Sons
 	name = Diagero
 	
 	dynasty = dynasty_fadarung
@@ -30622,7 +31133,7 @@ lineoffaderda11 = { 	#One of Fadera' Sons
 	}
 }
 
-lineoffaderda12 = { 	#One of Fadera' Sons
+lineoffaderda12 = { 	#One of Faderda's Sons
 	name = Rekkeswintho
 	
 	dynasty = dynasty_fadarung
@@ -30640,7 +31151,7 @@ lineoffaderda12 = { 	#One of Fadera' Sons
 	}
 }
 
-lineoffaderda13 = { 	#One of Fadera' Sons
+lineoffaderda13 = { 	#One of Faderda's Sons
 	name = Eadmund
 	
 	dynasty = dynasty_fadarung
@@ -30658,7 +31169,7 @@ lineoffaderda13 = { 	#One of Fadera' Sons
 	}
 }
 
-lineoffaderda14 = { 	#One of Fadera' Sons
+lineoffaderda14 = { 	#One of Faderda's Sons
 	name = Fruella
 	
 	dynasty = dynasty_fadarung
@@ -31330,7 +31841,7 @@ linefram33 = {
 	dna = erwigiar_dna
 	martial = 9
 	trait = physique_good_1
-	trait = education_martial_2
+	trait = education_martial_3
     trait = rough_terrain_expert
 	trait = zealous
 	trait = ambitious
@@ -32611,7 +33122,7 @@ linelangburging17 = {	# Bit of a stablemaster, likes horses more than humans
     6999.3.22 = {
         birth = yes
 		effect = {	
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
     }
 
@@ -33794,12 +34305,55 @@ lineofmogdred1 = { # Mogdred from TOR - Kidnapped Woodman from Rhosgobel turncoa
 
 ### Gatoning ###
 
+lineofgatoning0 = {
+    name = Gaton 
+
+    dynasty = dynasty_gatoning
+    religion = faith_woodmen
+    culture = woodmen
+
+    sexuality = heterosexual
+
+    6972.3.1 = {
+        birth = yes
+    }
+
+    6998.1.16 = {
+        add_spouse = lineofgatoning0wife
+    }
+
+    7032.3.29 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofgatoning0wife = {
+    name = Gado
+    female = yes
+
+    religion = faith_woodmen
+    culture = woodmen
+
+    sexuality = heterosexual
+
+    6970.4.22 = {
+        birth = yes
+    }
+
+    7031.6.9 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
 lineofgatoning1 = {
     name = Gaton 
 
     dynasty = dynasty_gatoning
     religion = faith_woodmen
     culture = woodmen
+
+    father = lineofgatoning0
+    mother = lineofgatoning0wife
 
     sexuality = heterosexual
 

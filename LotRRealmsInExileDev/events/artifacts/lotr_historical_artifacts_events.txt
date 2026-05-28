@@ -459,7 +459,7 @@ lotr_historical_artifacts.0001 = { # Moved to scripted effect
 			}
 		}
 
-		character:lineoffingolfin8  = { # Earendil receives Simaril
+		character:lineoffingolfin7  = { # Earendil receives Simaril
 			create_artifact_silmaril_effect = { OWNER = this }
 		}
 
@@ -636,6 +636,16 @@ lotr_historical_artifacts.0001 = { # Moved to scripted effect
 				create_artifact_durins_helm_effect = { OWNER = this }
 			}
 		}
+		if = {
+			limit = {
+				title:k_khazad_dum.holder ?= { is_dwarf = yes }
+				current_date >= 3769.3.5 #Dwalin IV the Maganimous sends a gift to the Longbeards
+				current_date < 6014.4.22 #Destruction of Khazad-dûm
+			}
+			title:k_khazad_dum.holder = { # The king of Khazad-dûm receives the Wildwood Cupboard
+				create_artifact_wildwood_cupboard_effect = { OWNER = this }
+			}
+		}
 		else_if = {
 			limit = {
 				title:c_chamber_of_mazarbul.holder ?= { is_dwarf = yes }
@@ -644,6 +654,16 @@ lotr_historical_artifacts.0001 = { # Moved to scripted effect
 			title:c_chamber_of_mazarbul.holder = { # Balin receives Durin's artifacts
 				create_artifact_axe_of_durin_effect = { OWNER = this }
 				create_artifact_durins_helm_effect = { OWNER = this }
+			}
+		}
+
+		if = {
+			limit = {
+				title:k_uris_folk.holder ?= { is_dwarf = yes }
+				current_date >= 3775.10.12 #Dwalin IV the Maganimous sends a gift to the Firebeards
+			}
+			title:k_uris_folk.holder = { # The king of Úri's Folk receives the Creation of the Seven Fathers tapestry
+				create_artifact_creation_of_the_seven_fathers_effect = { OWNER = this }
 			}
 		}
 
@@ -984,16 +1004,20 @@ lotr_historical_artifacts.0001 = { # Moved to scripted effect
 		## Arnor ##
 
 		if = { # Elendil receives Narsil after Akallabeth
-			limit = { title:e_arnor.holder ?= { is_human = yes } }
-			if = {
-				limit = { current_date < 4033.1.1 } # Day Narsil gets broken
-			}
-			title:e_arnor.holder = { create_artifact_narsil_effect = { OWNER = this } }
-		}
-
-		if = {
 			limit = {
-				current_date < 4894.7.12
+				current_date < 4033.1.1 # Day Narsil gets broken
+				title:e_arnor.holder ?= { is_human = yes } 
+			}
+			title:e_arnor.holder = { 
+				create_artifact_sceptre_of_annuminas_effect = { OWNER = this }
+				create_artifact_elendilmir_elendil_effect = { OWNER = this }
+				create_artifact_ring_barahir_effect = { OWNER = this }
+				create_artifact_narsil_effect = { OWNER = this }
+			}
+		}
+		else_if = {
+			limit = {
+				current_date < 4894.7.12 #Arnor splits
 				title:e_arnor.holder ?= { is_human = yes }
 			}
 			title:e_arnor.holder = { # Ruler of Arnor receives his regalia
@@ -1005,7 +1029,7 @@ lotr_historical_artifacts.0001 = { # Moved to scripted effect
 		}
 		else_if = {
 			limit = {
-				current_date < 6008.12.24
+				current_date < 6008.12.24 #Arthedain is destroyed
 				title:k_arthedain.holder ?= { is_human = yes }
 			}
 			title:k_arthedain.holder = { # Ruler of Arthedain receives his regalia
@@ -1017,7 +1041,32 @@ lotr_historical_artifacts.0001 = { # Moved to scripted effect
 		}
 		else_if = {
 			limit = {
+				title:d_northern_dunedain.holder ?= { is_human = yes }
+				current_date < 7052.5.1 #Aragorn restores RK
+			}
+			title:d_northern_dunedain.holder = { # The Chieftain of Dunedain receives the shards of Narsil and the ring of Barahir
+				create_artifact_ring_barahir_effect = { OWNER = this }
+				create_artifact_shards_of_narsil_effect = { OWNER = this }
+			}
+		}
+		else_if = {
+			limit = {
+				title:d_northern_dunedain.holder ?= { is_human = yes }
+				current_date < 7052.5.1 #Aragorn restores RK
+			}
+			title:h_reunited_kingdom.holder = { # The High King of the RK receives Anduril and all his regalia
+				create_artifact_ring_barahir_effect = { OWNER = this }
+				create_artifact_anduril_effect = { OWNER = this }
+				create_artifact_sceptre_of_annuminas_effect = { OWNER = this }
+				create_artifact_elendilmir_valandil_effect = { OWNER = this }
+				create_artifact_elendilmir_elendil_effect = { OWNER = this }
+			}
+		}
+
+		if = {
+			limit = {
 				current_date > 6008.12.24
+				current_date < 7052.5.1
 				title:k_imladris.holder ?= { is_elf = yes }
 			}
 			title:k_imladris.holder = { # Ruler of Imladris receives the regalia of Arnor
@@ -1026,16 +1075,7 @@ lotr_historical_artifacts.0001 = { # Moved to scripted effect
 			}
 		}
 
-		if = {
-			limit = {
-				title:d_northern_dunedain.holder ?= { is_human = yes }
-				current_date > 6008.12.24
-			}
-			title:d_northern_dunedain.holder = { # The Chieftain of Dunedain receives the shards of Narsil and the ring of Barahir
-				create_artifact_ring_barahir_effect = { OWNER = this }
-				create_artifact_shards_of_narsil_effect = { OWNER = this }
-			}
-		}
+		
 
 		if = {
 			limit = {
@@ -1579,6 +1619,7 @@ lotr_historical_artifacts.0001 = { # Moved to scripted effect
 		}
 		if = {
 			limit = {
+				current_date > 6872.07.16
 				title:c_ambason.holder ?= { culture = culture:ambason }
 			}
 			title:c_ambason.holder ?= { # Ambason get Amba's Bow

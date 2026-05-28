@@ -21,6 +21,11 @@
 ## Jinibi Family - Vassal family of the borderlands of Bwakuta
 ## Inigi Family - Vassal family of the rural lands of Mujua
 ## Arogwe Family - Vassal family of the rugged lands of Ojua
+### Drel
+## Galavi Family - Vassal family of the coastal holding of Gidwama
+## Omoro Family - Vassal family of the coastal holding of Lumgira
+## Zandari Family - Vassal family of the coastal holding of Rukwala
+## Tagoro Family - Vassal family of the coastal holding of Thambara
 
 
 ############
@@ -28,6 +33,45 @@
 ############
 
 ### Awọn, Witch Doctor Of The Thâni-Hazâd Swamps
+lineofawon0 = {
+    name = Ayomide
+
+   	religion = faith_dark_drel
+    culture = pel
+
+    sexuality = heterosexual
+
+    6981.9.17 = {
+        birth = yes
+    }
+
+    7007.12.27 = {
+        add_spouse = lineofawon0wife
+    }
+
+    7024.9.21 = {
+        death = { death_reason = death_fall }
+    }
+}
+
+lineofawon0wife = {
+    name = Shibuzo
+    female = yes
+
+    religion = faith_dark_drel
+    culture = pel
+
+    sexuality = heterosexual
+
+    6985.5.20 = {
+        birth = yes
+    }
+
+    7026.4.19 = {
+        death = { death_reason = death_poison }
+    }
+}
+
 lineofawon1 = {
     name = Fishi
     female = yes
@@ -35,6 +79,9 @@ lineofawon1 = {
     dynasty = dynasty_awon
     religion = faith_dark_drel
     culture = adena
+
+    father = lineofawon0
+    mother = lineofawon0wife
 
     sexuality = bisexual
 
@@ -63,7 +110,7 @@ lineofawon1 = {
         birth = yes
         give_nickname = nick_the_witch_doctor_unique
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
     }
 
@@ -12452,14 +12499,58 @@ lineofarogwe56 = {
 
 
 ### The Bandit King
-lineofbandit1 = {
-    name = Ushenza
+
+lineofbandit0 = {
+    name = Ayomide
+
+   	religion = faith_dark_drel
+    culture = pel
+
+    sexuality = heterosexual
+
+    6950.11.6 = {
+        birth = yes
+    }
+
+    7003.12.27 = {
+        add_spouse = lineofbandit0wife
+    }
+
+    7021.8.21 = {
+        death = { death_reason = death_beaten }
+    }
+}
+
+lineofbandit0wife = {
+    name = Shibuzo
+    female = yes
 
     religion = faith_dark_drel
     culture = pel
-    dna = banditking_dna
+
+    sexuality = heterosexual
+
+    6970.5.20 = {
+        birth = yes
+    }
+
+    7021.8.21 = {
+        death = { death_reason = death_disappearance }
+    }
+}
+
+lineofbandit1 = { # Bandit King
+    name = Ushenza
 
     dynasty = dynasty_ushenzi
+    religion = faith_dark_drel
+    culture = pel
+
+    dna = banditking_dna
+
+    father = lineofbandit0
+    mother = lineofbandit0wife
+
     sexuality = asexual
 
     trait = gregarious
@@ -27688,89 +27779,1883 @@ linebalisar48 = {
 }
 
 
-### Metkharan Duchy Placeholders
-lineofdrelcorsair1 = {
-	name = Ghojad
-	
-    religion = faith_corsair
+### Metkharan Duchy Natives
+
+### Line of Galavi ###
+lineofgalavi1 = {
+    name = Namo_o_r
+
+    dynasty = dynasty_galavi
+    religion = faith_drel
     culture = drel
-	
-	sexuality = heterosexual
-	
-	7004.10.9 = {
+
+    sexuality = heterosexual
+
+    trait = content
+    trait = humble
+    trait = calm
+
+    diplomacy = 7
+    martial = 4
+    stewardship = 6
+    intrigue = 4
+    learning = 3
+    prowess = 8
+
+    trait = education_diplomacy_3
+
+    6925.3.20 = {
         birth = yes
     }
 
-    7071.9.20 = {
+    6952.11.6 = {
+        add_spouse = lineofgalavi2
+    }
+
+    7012.3.16 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-lineofdrelnativeone1 = {
-	name = Fa_a_lasha
-	female = yes
-	
+lineofgalavi2 = {
+    name = A_A_miya
+    female = yes
+
     religion = faith_drel
     culture = drel
-	
-	sexuality = heterosexual
-	
-	6996.6.1 = {
+
+    sexuality = heterosexual
+
+    trait = wrathful
+    trait = deceitful
+    trait = patient
+
+    diplomacy = 7
+    martial = 7
+    stewardship = 1
+    intrigue = 5
+    learning = 7
+    prowess = 5
+
+    trait = education_diplomacy_3
+
+    6935.5.11 = {
         birth = yes
     }
 
-    7054.12.20 = {
+    7006.11.5 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-lineofdrelnativetwo1 = {
-	name = Adebayo
-	
+lineofgalavi3 = {
+    name = Maksi_i_n
+
+    dynasty = dynasty_galavi
     religion = faith_drel
     culture = drel
-	
-	sexuality = heterosexual
-	
-	6991.1.29 = {
+
+    father = lineofgalavi1
+    mother = lineofgalavi2
+
+    sexuality = heterosexual
+
+    trait = forgiving
+    trait = generous
+    trait = lazy
+
+    diplomacy = 3
+    martial = 9
+    stewardship = 1
+    intrigue = 5
+    learning = 3
+    prowess = 5
+
+    trait = education_martial_1
+
+    6963.9.17 = {
         birth = yes
     }
 
-    7062.4.12 = {
+    6986.11.21 = {
+        add_spouse = lineofgalavi4
+    }
+
+    7031.5.20 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-lineofdrelnativethree1 = {
-	name = Nede_e_lkho
-	
+lineofgalavi4 = {
+    name = Nama_a_yey
+    female = yes
+
     religion = faith_drel
     culture = drel
-	
-	sexuality = heterosexual
-	
-	6983.11.2 = {
+
+    sexuality = heterosexual
+
+    trait = just
+    trait = honest
+    trait = lustful
+
+    diplomacy = 7
+    martial = 6
+    stewardship = 4
+    intrigue = 5
+    learning = 2
+    prowess = 7
+
+    trait = education_diplomacy_2
+
+    6965.2.21 = {
         birth = yes
     }
 
-    7049.5.13 = {
+    7031.9.15 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-lineofdrelnativefour1 = {
-	name = Ogwo
-	
+lineofgalavi5 = {
+    name = Gyorad
+
+    dynasty = dynasty_galavi
     religion = faith_drel
     culture = drel
-	
-	sexuality = heterosexual
-	
-	7006.8.25 = {
+
+    father = lineofgalavi3
+    mother = lineofgalavi4
+
+    sexuality = heterosexual
+
+    trait = brave
+    trait = ambitious
+    trait = calm
+
+    diplomacy = 3
+    martial = 3
+    stewardship = 1
+    intrigue = 5
+    learning = 5
+    prowess = 5
+
+    trait = education_intrigue_4
+
+    7002.5.1 = {
         birth = yes
     }
 
-    7062.9.21 = {
+    7029.6.14 = {
+        add_spouse = lineofgalavi6
+    }
+
+    7079.12.18 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofgalavi6 = {
+    name = Me_e_laya
+    female = yes
+
+    religion = faith_drel
+    culture = drel
+
+    sexuality = heterosexual
+
+    trait = greedy
+    trait = forgiving
+    trait = lustful
+
+    diplomacy = 5
+    martial = 8
+    stewardship = 4
+    intrigue = 2
+    learning = 5
+    prowess = 5
+
+    trait = education_martial_2
+
+    7002.3.16 = {
+        birth = yes
+    }
+
+    7082.7.4 = {
+        death = { death_reason = death_smallpox }
+    }
+}
+
+lineofgalavi7 = {
+    name = Rase_e_liyka
+    female = yes
+
+    religion = faith_drel
+    culture = drel
+
+    father = lineofgalavi5
+    mother = lineofgalavi6
+
+    sexuality = heterosexual
+
+    disallow_random_traits = yes
+
+    7031.7.9 = {
+        birth = yes
+    }
+
+    7065.7.9 = {
+        add_matrilineal_spouse = lineofgalavi8
+    }
+
+    7125.7.2 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofgalavi8 = {
+    name = Da_a_riyko
+
+    religion = faith_drel
+    culture = drel
+
+    sexuality = heterosexual
+
+    7037.6.12 = {
+        birth = yes
+    }
+
+    7117.5.15 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofgalavi9 = {
+    name = Doba_a_radish
+
+    dynasty = dynasty_galavi
+    religion = faith_drel
+    culture = drel
+
+    sexuality = heterosexual
+
+    7067.2.9 = {
+        birth = yes
+    }
+
+    7095.10.24 = {
+        add_spouse = lineofgalavi10
+    }
+
+    7154.2.7 = {
+        death = { death_reason = death_siege }
+    }
+}
+
+lineofgalavi10 = {
+    name = Ha_a_li_i_ma
+    female = yes
+
+    religion = faith_drel
+    culture = drel
+
+    sexuality = heterosexual
+
+    7078.11.13 = {
+        birth = yes
+    }
+
+    7143.1.17 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofgalavi11 = {
+    name = Sisaya
+    female = yes
+
+    religion = faith_drel
+    culture = drel
+
+    father = lineofgalavi9
+    mother = lineofgalavi10
+
+    sexuality = heterosexual
+
+    7107.12.8 = {
+        birth = yes
+    }
+
+    7182.11.2 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofgalavi12 = {
+    name = Sa_a_li_i_m
+
+    dynasty = dynasty_galavi
+    religion = faith_drel
+    culture = drel
+
+    father = lineofgalavi9
+    mother = lineofgalavi10
+
+    sexuality = heterosexual
+
+    7114.8.17 = {
+        birth = yes
+    }
+
+    7142.6.26 = {
+        add_spouse = lineofgalavi13
+    }
+
+    7194.3.27 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofgalavi13 = {
+    name = Qiyta
+    female = yes
+
+    religion = faith_drel
+    culture = drel
+
+    sexuality = heterosexual
+
+    7113.2.20 = {
+        birth = yes
+    }
+
+    7196.3.17 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofgalavi14 = {
+    name = Ze_e_na
+
+    dynasty = dynasty_galavi
+    religion = faith_drel
+    culture = drel
+
+    father = lineofgalavi12
+    mother = lineofgalavi13
+
+    sexuality = heterosexual
+
+    7145.8.17 = {
+        birth = yes
+    }
+
+    7210.3.27 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+### Line of Omoro ###
+lineofomoro1 = {
+    name = Akumo_o_r
+
+    dynasty = dynasty_omoro
+    religion = faith_drel
+    culture = drel
+
+    sexuality = heterosexual
+
+    trait = fickle
+    trait = diligent
+    trait = gregarious
+
+    diplomacy = 3
+    martial = 2
+    stewardship = 4
+    intrigue = 3
+    learning = 6
+    prowess = 5
+
+    trait = education_learning_3
+
+    6917.6.15 = {
+        birth = yes
+    }
+
+    6940.1.18 = {
+        add_spouse = lineofomoro2
+    }
+
+    6982.2.8 = {
+        death = { death_reason = death_battle }
+    }
+}
+
+lineofomoro2 = {
+    name = Chere_e_n
+    female = yes
+
+    religion = faith_drel
+    culture = drel
+
+    sexuality = heterosexual
+
+    trait = deceitful
+    trait = calm
+    trait = just
+
+    diplomacy = 4
+    martial = 9
+    stewardship = 2
+    intrigue = 8
+    learning = 5
+    prowess = 4
+
+    trait = education_martial_1
+
+    6923.7.14 = {
+        birth = yes
+    }
+
+    6984.11.20 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofomoro3 = {
+    name = Da_a_mor
+
+    dynasty = dynasty_omoro
+    religion = faith_drel
+    culture = drel
+
+    father = lineofomoro1
+    mother = lineofomoro2
+
+    sexuality = heterosexual
+
+    trait = craven
+    trait = forgiving
+    trait = deceitful
+
+    diplomacy = 4
+    martial = 5
+    stewardship = 6
+    intrigue = 7
+    learning = 5
+    prowess = 6
+
+    trait = education_intrigue_4
+
+    6951.6.24 = {
+        birth = yes
+    }
+
+    6976.2.1 = {
+        add_spouse = lineofomoro4
+    }
+
+    7040.12.13 = {
+        death = { death_reason = death_crushed  }
+    }
+}
+
+lineofomoro4 = {
+    name = Dyirey
+    female = yes
+
+    religion = faith_drel
+    culture = drel
+
+    sexuality = heterosexual
+
+    trait = generous
+    trait = patient
+    trait = content
+
+    diplomacy = 4
+    martial = 5
+    stewardship = 6
+    intrigue = 5
+    learning = 4
+    prowess = 5
+
+    trait = education_stewardship_2
+
+    6954.11.15 = {
+        birth = yes
+    }
+
+    7041.7.27 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofomoro5 = {
+    name = Yasiko
+
+    dynasty = dynasty_omoro
+    religion = faith_drel
+    culture = drel
+
+    father = lineofomoro3
+    mother = lineofomoro4
+
+    sexuality = heterosexual
+
+    trait = cynical
+    trait = forgiving
+    trait = fickle
+
+    diplomacy = 2
+    martial = 5
+    stewardship = 3
+    intrigue = 5
+    learning = 3
+    prowess = 7
+
+    trait = education_martial_2
+
+    6986.7.18 = {
+        birth = yes
+    }
+
+    7009.2.17 = {
+        add_spouse = lineofomoro6
+    }
+
+    7064.7.15 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofomoro6 = {
+    name = Fa_a_laya
+    female = yes
+
+    religion = faith_drel
+    culture = drel
+
+    sexuality = heterosexual
+
+    trait = temperate
+    trait = arrogant
+    trait = lustful
+
+    diplomacy = 6
+    martial = 3
+    stewardship = 8
+    intrigue = 2
+    learning = 1
+    prowess = 7
+
+    trait = education_stewardship_2
+
+    6983.3.14 = {
+        birth = yes
+    }
+
+    7073.9.18 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofomoro7 = {
+    name = Za_a_l
+
+    dynasty = dynasty_omoro
+    religion = faith_drel
+    culture = drel
+
+    father = lineofomoro5
+    mother = lineofomoro6
+
+    sexuality = heterosexual
+
+    trait = craven
+    trait = impatient
+    trait = honest
+
+    diplomacy = 3
+    martial = 5
+    stewardship = 5
+    intrigue = 6
+    learning = 4
+    prowess = 8
+
+    trait = education_intrigue_3
+
+    7014.12.24 = {
+        birth = yes
+    }
+
+    7042.2.11 = {
+        add_spouse = lineofomoro8
+    }
+
+    7086.1.25 = {
+        death = { death_reason = death_smallpox }
+    }
+}
+
+lineofomoro8 = {
+    name = Traze_e_nka
+    female = yes
+
+    religion = faith_drel
+    culture = drel
+
+    sexuality = heterosexual
+
+    trait = brave
+    trait = greedy
+    trait = lazy
+
+    diplomacy = 9
+    martial = 7
+    stewardship = 5
+    intrigue = 5
+    learning = 5
+    prowess = 4
+
+    trait = education_diplomacy_2
+
+    7015.7.17 = {
+        birth = yes
+    }
+
+    7080.4.21 = {
+        death = { death_reason = death_cancer }
+    }
+}
+
+lineofomoro9 = {
+    name = Yu_u_ma
+    female = yes
+
+    dynasty = dynasty_omoro
+    religion = faith_drel
+    culture = drel
+
+    father = lineofomoro7
+    mother = lineofomoro8
+
+    sexuality = heterosexual
+
+    7047.2.19 = {
+        birth = yes
+    }
+
+    7110.7.18 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofomoro10 = {
+    name = Ya_a_rgize_e_n
+
+    dynasty = dynasty_omoro
+    religion = faith_drel
+    culture = drel
+
+    father = lineofomoro7
+    mother = lineofomoro8
+
+    sexuality = heterosexual
+
+    7050.5.28 = {
+        birth = yes
+    }
+
+    7070.3.23 = {
+        add_spouse = lineofomoro11
+    }
+
+    7114.10.27 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofomoro11 = {
+    name = Wayaningewe_e_
+    female = yes
+
+    religion = faith_drel
+    culture = drel
+
+    sexuality = heterosexual
+
+    7049.12.5 = {
+        birth = yes
+    }
+
+    7137.5.23 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofomoro12 = {
+    name = Ewiro_o_
+
+    dynasty = dynasty_omoro
+    religion = faith_drel
+    culture = drel
+
+    father = lineofomoro10
+    mother = lineofomoro11
+
+    sexuality = heterosexual
+
+    7087.6.6 = {
+        birth = yes
+    }
+
+    7112.2.22 = {
+        add_spouse = lineofomoro13
+    }
+
+    7152.10.18 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofomoro13 = {
+    name = A_A_mha_a_ra
+    female = yes
+
+    religion = faith_drel
+    culture = drel
+
+    sexuality = bisexual
+
+    7090.8.23 = {
+        birth = yes
+    }
+
+    7170.6.21 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofomoro14 = {
+    name = Safa_a_r
+
+    dynasty = dynasty_omoro
+    religion = faith_drel
+    culture = drel
+
+    father = lineofomoro12
+    mother = lineofomoro13
+
+    sexuality = heterosexual
+
+    7131.4.10 = {
+        birth = yes
+    }
+
+    7158.12.9 = {
+        add_spouse = lineofomoro15
+    }
+
+    7204.11.24 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofomoro15 = {
+    name = Morka
+    female = yes
+
+    religion = faith_drel
+    culture = drel
+
+    sexuality = heterosexual
+
+    7133.1.7 = {
+        birth = yes
+    }
+
+    7203.10.13 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofomoro16 = {
+    name = Siya
+    female = yes
+
+    dynasty = dynasty_omoro
+    religion = faith_drel
+    culture = drel
+
+    father = lineofomoro7
+    mother = lineofomoro8
+
+    sexuality = bisexual
+
+    7052.5.2 = {
+        birth = yes
+    }
+
+    7120.11.14 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+### Line of Zandari ###
+lineofzandari1 = {
+    name = Maydo_o_
+
+    dynasty = dynasty_zandari
+    religion = faith_drel
+    culture = drel
+
+    sexuality = heterosexual
+
+    trait = fickle
+    trait = trusting
+    trait = impatient
+
+    diplomacy = 3
+    martial = 4
+    stewardship = 4
+    intrigue = 4
+    learning = 3
+    prowess = 5
+
+    trait = education_martial_3
+
+    6944.1.5 = {
+        birth = yes
+    }
+
+    6974.4.22 = {
+        add_spouse = lineofzandari2
+    }
+
+    7021.12.22 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzandari2 = {
+    name = Roustika
+    female = yes
+
+    religion = faith_drel
+    culture = drel
+
+    sexuality = heterosexual
+
+    trait = paranoid
+    trait = just
+    trait = generous
+
+    diplomacy = 3
+    martial = 5
+    stewardship = 8
+    intrigue = 6
+    learning = 4
+    prowess = 5
+
+    trait = education_stewardship_3
+
+    6957.2.19 = {
+        birth = yes
+    }
+
+    6985.9.13 = {
+        death = { death_reason = death_accident  }
+    }
+}
+
+lineofzandari3 = {
+    name = Vatrak
+
+    dynasty = dynasty_zandari
+    religion = faith_drel
+    culture = drel
+
+    father = lineofzandari1
+    mother = lineofzandari2
+
+    sexuality = heterosexual
+
+    trait = stubborn
+    trait = chaste
+    trait = generous
+
+    diplomacy = 3
+    martial = 5
+    stewardship = 5
+    intrigue = 5
+    learning = 5
+    prowess = 5
+
+    trait = education_martial_1
+
+    6980.10.12 = {
+        birth = yes
+    }
+
+    7003.6.13 = {
+        add_spouse = lineofzandari4
+    }
+
+    7034.1.13 = {
+        death = { death_reason = death_siege }
+    }
+}
+
+lineofzandari4 = {
+    name = Qe_e_liya
+    female = yes
+
+    religion = faith_drel
+    culture = drel
+
+    sexuality = heterosexual
+
+    trait = sadistic
+    trait = lazy
+    trait = arrogant
+
+    diplomacy = 3
+    martial = 7
+    stewardship = 3
+    intrigue = 7
+    learning = 2
+    prowess = 4
+
+    trait = education_martial_1
+
+    6977.4.8 = {
+        birth = yes
+    }
+
+    7065.10.10 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzandari5 = {
+    name = Ratko
+
+    dynasty = dynasty_zandari
+    religion = faith_drel
+    culture = drel
+
+    father = lineofzandari3
+    mother = lineofzandari4
+
+    sexuality = heterosexual
+
+    trait = craven
+    trait = stubborn
+    trait = chaste
+
+    diplomacy = 5
+    martial = 6
+    stewardship = 8
+    intrigue = 7
+    learning = 4
+    prowess = 6
+
+    trait = education_stewardship_2
+
+    7015.11.2 = {
+        birth = yes
+    }
+
+    7044.2.19 = {
+        add_spouse = lineofzandari6
+    }
+
+    7083.6.19 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzandari6 = {
+    name = Su_u_nkika
+    female = yes
+
+    religion = faith_drel
+    culture = drel
+
+    sexuality = heterosexual
+
+    trait = arrogant
+    trait = temperate
+    trait = impatient
+
+    diplomacy = 5
+    martial = 6
+    stewardship = 3
+    intrigue = 5
+    learning = 4
+    prowess = 5
+
+    trait = education_martial_2
+
+    7015.8.23 = {
+        birth = yes
+    }
+
+    7091.10.1 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzandari7 = {
+    name = Wayaningewo
+
+    dynasty = dynasty_zandari
+    religion = faith_drel
+    culture = drel
+
+    father = lineofzandari5
+    mother = lineofzandari6
+
+    sexuality = bisexual
+
+    7058.3.28 = {
+        birth = yes
+    }
+
+    7081.5.1 = {
+        add_spouse = lineofzandari8
+    }
+
+    7138.2.20 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzandari8 = {
+    name = Hasi_i_na
+    female = yes
+
+    religion = faith_drel
+    culture = drel
+
+    sexuality = heterosexual
+
+    7061.5.27 = {
+        birth = yes
+    }
+
+    7125.6.5 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzandari9 = {
+    name = Torna
+
+    dynasty = dynasty_zandari
+    religion = faith_drel
+    culture = drel
+
+    father = lineofzandari7
+    mother = lineofzandari8
+
+    sexuality = heterosexual
+
+    7084.6.3 = {
+        birth = yes
+    }
+
+    7114.6.10 = {
+        add_spouse = lineofzandari10
+    }
+
+    7138.5.28 = {
+        death = { death_reason = death_battle }
+    }
+}
+
+lineofzandari10 = {
+    name = Neya
+    female = yes
+
+    religion = faith_drel
+    culture = drel
+
+    sexuality = heterosexual
+
+    7086.9.10 = {
+        birth = yes
+    }
+
+    7174.2.1 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzandari11 = {
+    name = Ta_a_rouk
+
+    dynasty = dynasty_zandari
+    religion = faith_drel
+    culture = drel
+
+    father = lineofzandari9
+    mother = lineofzandari10
+
+    sexuality = heterosexual
+
+    7121.10.26 = {
+        birth = yes
+    }
+
+    7143.9.12 = {
+        add_spouse = lineofzandari12
+    }
+
+    7183.12.19 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzandari12 = {
+    name = Vatraka
+    female = yes
+
+    religion = faith_drel
+    culture = drel
+
+    sexuality = heterosexual
+
+    7124.8.12 = {
+        birth = yes
+    }
+
+    7201.10.16 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzandari13 = {
+    name = Huro_o_
+
+    dynasty = dynasty_zandari
+    religion = faith_drel
+    culture = drel
+
+    father = lineofzandari11
+    mother = lineofzandari12
+
+    sexuality = heterosexual
+
+    7162.1.26 = {
+        birth = yes
+    }
+
+    7186.7.19 = {
+        add_spouse = lineofzandari14
+    }
+
+    7228.3.23 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzandari14 = {
+    name = Pe_e_ziyka
+    female = yes
+
+    religion = faith_drel
+    culture = drel
+
+    sexuality = heterosexual
+
+    7163.9.7 = {
+        birth = yes
+    }
+
+    7236.1.22 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+### Line of Tagoro ###
+lineoftagoro1 = {
+    name = Imu_u_npo_o_
+
+    dynasty = dynasty_tagoro
+    religion = faith_drel
+    culture = drel
+
+    sexuality = homosexual
+
+    trait = just
+    trait = brave
+    trait = callous
+
+    diplomacy = 8
+    martial = 2
+    stewardship = 3
+    intrigue = 5
+    learning = 6
+    prowess = 2
+
+    trait = education_diplomacy_1
+
+    6917.7.22 = {
+        birth = yes
+    }
+
+    6940.4.26 = {
+        add_spouse = lineoftagoro2
+    }
+
+    6984.7.20 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftagoro2 = {
+    name = Su_u_nka_a_na
+    female = yes
+
+    religion = faith_drel
+    culture = drel
+
+    sexuality = heterosexual
+
+    trait = generous
+    trait = shy
+    trait = impatient
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 2
+    intrigue = 5
+    learning = 4
+    prowess = 6
+
+    trait = education_intrigue_3
+
+    6923.7.17 = {
+        birth = yes
+    }
+
+    6990.8.2 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftagoro3 = {
+    name = Boya_a_n
+
+    dynasty = dynasty_tagoro
+    religion = faith_drel
+    culture = drel
+
+    father = lineoftagoro1
+    mother = lineoftagoro2
+
+    sexuality = heterosexual
+
+    trait = gluttonous
+    trait = impatient
+    trait = content
+
+    diplomacy = 2
+    martial = 4
+    stewardship = 8
+    intrigue = 7
+    learning = 3
+    prowess = 3
+
+    trait = education_stewardship_2
+
+    6964.1.9 = {
+        birth = yes
+    }
+
+    6994.12.5 = {
+        add_spouse = lineoftagoro4
+    }
+
+    7039.7.25 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftagoro4 = {
+    name = Desa
+    female = yes
+
+    religion = faith_drel
+    culture = drel
+
+    sexuality = heterosexual
+
+    trait = diligent
+    trait = impatient
+    trait = arbitrary
+
+    diplomacy = 6
+    martial = 6
+    stewardship = 3
+    intrigue = 7
+    learning = 5
+    prowess = 8
+
+    trait = education_intrigue_2
+
+    6966.3.16 = {
+        birth = yes
+    }
+
+    7050.9.24 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftagoro5 = {
+    name = Ri_i_ya_a_n
+
+    dynasty = dynasty_tagoro
+    religion = faith_drel
+    culture = drel
+
+    father = lineoftagoro3
+    mother = lineoftagoro4
+
+    sexuality = heterosexual
+
+    trait = ambitious
+    trait = humble
+    trait = just
+
+    diplomacy = 1
+    martial = 6
+    stewardship = 6
+    intrigue = 6
+    learning = 4
+    prowess = 3
+
+    trait = education_martial_2
+
+    7002.1.23 = {
+        birth = yes
+    }
+
+    7032.11.16 = {
+        add_spouse = lineoftagoro6
+    }
+
+    7090.12.25 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftagoro6 = {
+    name = Me_e_laya
+    female = yes
+
+    religion = faith_drel
+    culture = drel
+
+    sexuality = heterosexual
+
+    trait = vengeful
+    trait = gregarious
+    trait = deceitful
+
+    diplomacy = 5
+    martial = 2
+    stewardship = 5
+    intrigue = 8
+    learning = 3
+    prowess = 3
+
+    trait = education_intrigue_2
+
+    7001.9.20 = {
+        birth = yes
+    }
+
+    7067.12.26 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftagoro7 = {
+    name = A_A_ntamo_o_r
+
+    dynasty = dynasty_tagoro
+    religion = faith_drel
+    culture = drel
+
+    father = lineoftagoro5
+    mother = lineoftagoro6
+
+    sexuality = heterosexual
+
+    7036.2.28 = {
+        birth = yes
+    }
+
+    7064.8.11 = {
+        add_spouse = lineoftagoro8
+    }
+
+    7096.7.28 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftagoro8 = {
+    name = Ze_e_nab
+    female = yes
+
+    religion = faith_drel
+    culture = drel
+
+    sexuality = heterosexual
+
+    7034.2.24 = {
+        birth = yes
+    }
+
+    7103.6.26 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftagoro9 = {
+    name = Qo_o_lo_o_nka_a_n
+
+    dynasty = dynasty_tagoro
+    religion = faith_drel
+    culture = drel
+
+    father = lineoftagoro7
+    mother = lineoftagoro8
+
+    sexuality = heterosexual
+
+    7069.11.11 = {
+        birth = yes
+    }
+
+    7090.6.25 = {
+        add_spouse = lineoftagoro10
+    }
+
+    7129.9.1 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftagoro10 = {
+    name = Adi_i_na
+    female = yes
+
+    religion = faith_drel
+    culture = drel
+
+    sexuality = heterosexual
+
+    7071.11.7 = {
+        birth = yes
+    }
+
+    7131.8.17 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftagoro11 = {
+    name = O_O_zo
+
+    dynasty = dynasty_tagoro
+    religion = faith_drel
+    culture = drel
+
+    father = lineoftagoro9
+    mother = lineoftagoro10
+
+    sexuality = heterosexual
+
+    7115.8.25 = {
+        birth = yes
+    }
+
+    7143.5.9 = {
+        add_spouse = lineoftagoro12
+    }
+
+    7187.3.25 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftagoro12 = {
+    name = Po_o_nayey
+    female = yes
+
+    religion = faith_drel
+    culture = drel
+
+    sexuality = heterosexual
+
+    7118.9.1 = {
+        birth = yes
+    }
+
+    7198.9.14 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftagoro13 = {
+    name = A_A_li_i_ma
+    female = yes
+
+    dynasty = dynasty_tagoro
+    religion = faith_drel
+    culture = drel
+
+    father = lineoftagoro11
+    mother = lineoftagoro12
+
+    sexuality = heterosexual
+
+    7149.3.25 = {
+        birth = yes
+    }
+
+    7233.12.14 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftagoro14 = {
+    name = Gu_u_lava
+    female = yes
+
+    dynasty = dynasty_tagoro
+    religion = faith_drel
+    culture = drel
+
+    father = lineoftagoro11
+    mother = lineoftagoro12
+
+    sexuality = heterosexual
+
+    7153.9.10 = {
+        birth = yes
+    }
+
+    7225.6.10 = {
+        death = { death_reason = death_consumption }
+    }
+}
+
+lineoftagoro15 = {
+    name = Mu_u_ti
+
+    dynasty = dynasty_tagoro
+    religion = faith_drel
+    culture = drel
+
+    father = lineoftagoro11
+    mother = lineoftagoro12
+
+    sexuality = heterosexual
+
+    7154.11.10 = {
+        birth = yes
+    }
+
+    7174.3.24 = {
+        add_spouse = lineoftagoro16
+    }
+
+    7203.12.20 = {
+        death = { death_reason = death_battle }
+    }
+}
+
+lineoftagoro16 = {
+    name = A_A_miya
+    female = yes
+
+    religion = faith_drel
+    culture = drel
+
+    sexuality = heterosexual
+
+    7155.9.25 = {
+        birth = yes
+    }
+
+    7240.6.23 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftagoro17 = {
+    name = Ha_a_rsa_a_l
+
+    dynasty = dynasty_tagoro
+    religion = faith_drel
+    culture = drel
+
+    father = lineoftagoro7
+    mother = lineoftagoro8
+
+    sexuality = heterosexual
+
+    7072.1.24 = {
+        birth = yes
+    }
+
+    7101.4.2 = {
+        add_spouse = lineoftagoro18
+    }
+
+    7143.9.26 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftagoro18 = {
+    name = Totith
+    female = yes
+
+    religion = faith_drel
+    culture = drel
+
+    sexuality = heterosexual
+
+    7075.10.14 = {
+        birth = yes
+    }
+
+    7142.4.27 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftagoro19 = {
+    name = Vatraka
+    female = yes
+
+    dynasty = dynasty_tagoro
+    religion = faith_drel
+    culture = drel
+
+    father = lineoftagoro17
+    mother = lineoftagoro18
+
+    sexuality = heterosexual
+
+    7110.3.4 = {
+        birth = yes
+    }
+
+    7183.5.20 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftagoro20 = {
+    name = Rato
+
+    dynasty = dynasty_tagoro
+    religion = faith_drel
+    culture = drel
+
+    father = lineoftagoro7
+    mother = lineoftagoro8
+
+    sexuality = heterosexual
+
+    7074.9.6 = {
+        birth = yes
+    }
+
+    7100.10.26 = {
+        add_spouse = lineoftagoro21
+    }
+
+    7136.8.2 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftagoro21 = {
+    name = Shahiya
+    female = yes
+
+    religion = faith_drel
+    culture = drel
+
+    sexuality = heterosexual
+
+    7075.7.28 = {
+        birth = yes
+    }
+
+    7159.2.15 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftagoro22 = {
+    name = Ratko
+
+    dynasty = dynasty_tagoro
+    religion = faith_drel
+    culture = drel
+
+    father = lineoftagoro20
+    mother = lineoftagoro21
+
+    sexuality = heterosexual
+
+    7102.9.2 = {
+        birth = yes
+    }
+
+    7129.9.7 = {
+        add_spouse = lineoftagoro23
+    }
+
+    7182.4.28 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftagoro23 = {
+    name = Qiya_a_ra
+    female = yes
+
+    religion = faith_drel
+    culture = drel
+
+    sexuality = heterosexual
+
+    7102.6.21 = {
+        birth = yes
+    }
+
+    7182.11.8 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftagoro24 = {
+    name = Qiya_a_ra
+    female = yes
+
+    dynasty = dynasty_tagoro
+    religion = faith_drel
+    culture = drel
+
+    father = lineoftagoro22
+    mother = lineoftagoro23
+
+    sexuality = heterosexual
+
+    7131.8.5 = {
+        birth = yes
+    }
+
+    7193.2.17 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftagoro25 = {
+    name = Sa_a_mi_i_lya_a_n
+
+    dynasty = dynasty_tagoro
+    religion = faith_drel
+    culture = drel
+
+    father = lineoftagoro20
+    mother = lineoftagoro21
+
+    sexuality = heterosexual
+
+    7104.5.18 = {
+        birth = yes
+    }
+
+    7134.12.6 = {
+        add_spouse = lineoftagoro26
+    }
+
+    7182.8.14 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftagoro26 = {
+    name = Roustika
+    female = yes
+
+    religion = faith_drel
+    culture = drel
+
+    sexuality = heterosexual
+
+    7103.11.20 = {
+        birth = yes
+    }
+
+    7170.6.2 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineoftagoro27 = {
+    name = Qe_e_nath
+    female = yes
+
+    dynasty = dynasty_tagoro
+    religion = faith_drel
+    culture = drel
+
+    father = lineoftagoro25
+    mother = lineoftagoro26
+
+    sexuality = heterosexual
+
+    7143.4.11 = {
+        birth = yes
+    }
+
+    7217.6.22 = {
+        death = { death_reason = death_hunting_accident  }
+    }
+}
+
+lineoftagoro28 = {
+    name = Sha_a_ni
+    female = yes
+
+    dynasty = dynasty_tagoro
+    religion = faith_drel
+    culture = drel
+
+    father = lineoftagoro20
+    mother = lineoftagoro21
+
+    sexuality = heterosexual
+
+    7110.4.3 = {
+        birth = yes
+    }
+
+    7188.10.15 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -30746,7 +32631,7 @@ linehambari7 = {
 
     trait = arbitrary
     trait = shy
-    trait = forgiving
+    trait = diligent
 
     diplomacy = 3
     martial = 2
@@ -30767,6 +32652,41 @@ linehambari7 = {
 
     5388.6.7 = {
         death = { death_reason = death_natural_causes }
+    }
+}
+
+linehambari7bro = {
+    name = Ma_a_na_a_n
+
+    dynasty = dynasty_hambari
+    religion = faith_drel
+    culture = drel
+
+    father = linehambari5
+    mother = linehambari6
+
+    sexuality = homosexual
+
+    trait = callous
+    trait = brave
+    trait = wrathful
+    trait = loyal
+
+    diplomacy = 3
+    martial = 8
+    stewardship = 5
+    intrigue = 2
+    learning = 6
+    prowess = 5
+
+    trait = education_martial_3
+
+    5335.11.8 = {
+        birth = yes
+    }
+
+    5390.8.3 = {
+        death = { death_reason = death_battle }
     }
 }
 
@@ -31210,6 +33130,10 @@ linemabaro7 = { # RoA ruler
 
     5353.6.22 = {
         add_spouse = linemabaro8
+    }
+
+    5381.1.1 = {
+        effect = { add_pressed_claim = title:d_metkharan }
     }
 
     5394.12.11 = {

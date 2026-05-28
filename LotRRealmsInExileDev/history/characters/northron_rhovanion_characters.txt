@@ -208,6 +208,7 @@ linerhovanion4b = { # Intermarried
 
 linerhovanion5 = { #Angmar start date ruler		
 	name = Fulkahari	
+	
  	dynasty = dynasty_rhovanion	
 	religion = faith_northmen				
 	culture = rhovanorim				
@@ -232,47 +233,110 @@ linerhovanion5 = { #Angmar start date ruler
 		birth = yes			
 	}		
 	5353.4.6 = {
-		add_spouse = linerhovanion5wife
+		add_spouse = lineofaloito23sister
 		give_nickname = nick_the_outrider
 		effect =  {
 			add_character_flag = had_nickname_event
 		}
 	}
 	5398.1.1 = {				
-		death = { death_reason = death_old_age }	
-	}				
-}
-
-linerhovanion5wife = { 
-	name = Ralindis	
- 	female = yes
-	religion = faith_northmen				
-	culture = rhovanorim			
-	
-	trait = education_stewardship_3
-						
-	5332.11.3 = {				
-		birth = yes			
-	}								
-	5402.6.18 = {				
-		death = { death_reason = death_old_age }	
+		death = { death_reason = death_natural_causes }	
 	}				
 }
 
 linerhovanion6 = { 				
-	name = Vidairmanagild	
+	name = Vidairmanagild
+	
  	dynasty = dynasty_rhovanion	
 	religion = faith_northmen				
 	culture = rhovanorim				
 	
 	father = linerhovanion5	
-	mother = linerhovanion5wife
-						
-	5372.1.1 = {				
+	mother = lineofaloito23sister
+
+	5362.3.10 = {				
 		birth = yes			
-	}								
+	}
+
+	trait = brave
+	trait = generous 
+	trait = patient
+	trait = physique_good_1
+	trait = education_diplomacy_3
+	
+	diplomacy = 7
+	martial = 6
+	stewardship = 6
+	intrigue = 5 
+	learning = 3
+	prowess = 6
+	
 	5440.1.1 = {				
-		death = { death_reason = death_old_age }	
+		death = { death_reason = death_natural_causes }	
+	}				
+}
+
+linerhovanion6sister = { 				
+	name = Viduquen
+	female = yes
+	
+ 	dynasty = dynasty_rhovanion	
+	religion = faith_northmen				
+	culture = rhovanorim				
+	
+	father = linerhovanion5	
+	mother = lineofaloito23sister
+
+	5364.4.14 = {				
+		birth = yes			
+	}
+
+	trait = honest
+	trait = compassionate 
+	trait = impatient
+	trait = fecund
+	trait = education_stewardship_3
+	
+	diplomacy = 6
+	martial = 3
+	stewardship = 7
+	intrigue = 5
+	learning = 6
+	prowess = 2
+	
+	5449.9.19 = {				
+		death = { death_reason = death_natural_causes }	
+	}				
+}
+
+linerhovanion6b = { 				
+	name = Biravia
+	
+ 	dynasty = dynasty_rhovanion	
+	religion = faith_northmen				
+	culture = rhovanorim				
+	
+	father = linerhovanion5	
+	mother = lineofaloito23sister
+
+	5366.4.17 = {				
+		birth = yes			
+	}
+	
+	trait = impatient
+	trait = gregarious 
+	trait = trusting
+	trait = education_martial_2
+	
+	diplomacy = 4
+	martial = 6
+	stewardship = 5
+	intrigue = 4
+	learning = 6
+	prowess = 8
+	
+	5447.7.7 = {				
+		death = { death_reason = death_natural_causes }	
 	}				
 }
 
@@ -1032,6 +1096,30 @@ lineofaloito23 = {
     5408.3.4 = {
         death = { death_reason = death_natural_causes }
     }
+}
+
+lineofaloito23sister = { 
+	name = Ralindis	
+ 	female = yes
+	
+    dynasty_house = house_siling
+    religion = faith_northmen
+    culture = rhovanorim
+
+    father = lineofaloito21
+    mother = lineofaloito22		
+	
+	trait = education_stewardship_3
+	trait = compassionate
+	trait = gregarious
+	trait = honest
+
+	5335.11.3 = {				
+		birth = yes			
+	}								
+	5408.6.18 = {				
+		death = { death_reason = death_natural_causes }	
+	}				
 }
 
 lineofaloito24 = {
@@ -13558,16 +13646,38 @@ linetoki1 = {
         birth = yes
     }
 
+    6970.3.2 = {
+        add_spouse = linetoki1wife
+    }
+
     7010.2.21 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
+linetoki1wife = { 
+    name = Godgifu
+    female = yes
+
+    religion = faith_northmen
+    culture = rhovanorim
+	
+    6952.6.16 = {
+        birth = yes
+    }
+
+    7029.3.18 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+
 linetoki2 = { 
     name = Balthild
 	female = yes
 	
-	father =linetoki1
+	father = linetoki1
+    mother = linetoki1wife
 	
 	dynasty = dynasty_toki
     religion = faith_northmen
@@ -13587,7 +13697,8 @@ linetoki3 = {
     name = Eadgifu
 	female = yes
 	
-	father =linetoki1
+	father = linetoki1
+    mother = linetoki1wife
 	
 	dynasty = dynasty_toki
     religion = faith_dale
@@ -13609,7 +13720,8 @@ linetoki4 = {	# Count
     religion = faith_northmen
     culture = rhovanorim
 	
-	father =linetoki1
+	father = linetoki1
+    mother = linetoki1wife
 	
 	sexuality = heterosexual
 
@@ -19088,7 +19200,7 @@ linemoridred9 = { #Angmar start date ruler
     5363.12.27 = {
         birth = yes
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
     }
 
@@ -21276,7 +21388,7 @@ linealdoring12 = {
     5356.11.18 = {
         birth = yes
 		effect = {
-			add_character_flag = no_auto_family
+			add_character_flag = do_not_generate_starting_family
 		}
     }
 

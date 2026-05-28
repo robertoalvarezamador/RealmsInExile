@@ -227,7 +227,8 @@ decision_bellakar_bellakar_destroy_stormhost = { # Destroy the Stormhost
 	is_shown = {
 		has_title = title:e_bellakar
 		global_var:bellakar_south_focus = yes
-		faith_is_good = yes		
+		faith_is_good = yes	
+		title:e_thon_an_kharlokh = { is_title_created = yes }
 		title:e_thon_an_kharlokh.holder = {
 			exists = yes
 			faith_is_evil = yes
@@ -710,7 +711,7 @@ decision_bellakar_mardruak_corsairs = { # Destroy the corsairs of Mardruak
 	}
 
 	is_valid = {
-		custom_tooltip = mardurak_corsairs_must_exist
+		custom_tooltip = mardruak_corsairs_must_exist
 	}
 
 	cost = {
@@ -979,13 +980,16 @@ decision_bellakar_gondorian_splinters = { # Ally with Splinters
 		sauron_is_alive = yes
 		custom_tooltip = {
 			text = no_stormhost_in_tulwang
-			title:e_thon_an_kharlokh.holder = {
-				NAND = {
-					exists = yes
-					faith_is_evil = yes
-					any_sub_realm_county = {
-						kingdom = title:k_tulwang
-					}							
+			OR = {
+				title:e_thon_an_kharlokh = { is_title_created = no }
+				title:e_thon_an_kharlokh.holder = {
+					NAND = {
+						exists = yes
+						faith_is_evil = yes
+						any_sub_realm_county = {
+							kingdom = title:k_tulwang
+						}							
+					}				
 				}				
 			}			
 		}			

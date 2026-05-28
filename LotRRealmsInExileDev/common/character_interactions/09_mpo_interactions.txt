@@ -41,6 +41,7 @@
 				is_independent_ruler = yes
 				confederation ?= { is_house_based = no }
 			}
+			NOT = { highest_held_title_tier >= tier_kingdom }
 		}
 		scope:recipient = {
 			is_playable_character = yes
@@ -50,6 +51,7 @@
 			#	government_has_flag = government_is_nomadic
 			#}
 			NOT = { this = scope:actor }
+			NOT = { highest_held_title_tier >= tier_kingdom }
 		}
 	}
 
@@ -67,11 +69,13 @@
 		}
 		scope:actor = {
 			is_imprisoned = no
+			NOT = { highest_held_title_tier >= tier_kingdom }
 		}
 		scope:recipient = {
 			valid_confederation_member_trigger = { CHARACTER = scope:actor }
 			is_imprisoned = no
 			is_at_war = no
+			NOT = { highest_held_title_tier >= tier_kingdom }
 		}
 	}
 

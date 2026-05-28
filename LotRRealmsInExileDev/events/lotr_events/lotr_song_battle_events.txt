@@ -232,10 +232,14 @@ song_battle.0001 = {
 				trigger = {
 					OR = {
 						AND = {
+							exists = scope:sb_defender
+							exists = scope:sb_attacker_move
 							this = scope:sb_defender
 							scope:sb_attacker_move = flag:diplomacy
 						}
 						AND = {
+							exists = scope:sb_attacker
+							exists = scope:sb_defender_move
 							this = scope:sb_attacker
 							scope:sb_defender_move = flag:diplomacy
 						}
@@ -315,10 +319,14 @@ song_battle.0001 = {
 				trigger = {
 					OR = {
 						AND = {
+							exists = scope:sb_defender
+							exists = scope:sb_attacker_move
 							this = scope:sb_defender
 							scope:sb_attacker_move = flag:intrigue
 						}
 						AND = {
+							exists = scope:sb_attacker
+							exists = scope:sb_defender_move
 							this = scope:sb_attacker
 							scope:sb_defender_move = flag:intrigue
 						}
@@ -398,10 +406,14 @@ song_battle.0001 = {
 				trigger = {
 					OR = {
 						AND = {
+							exists = scope:sb_defender
+							exists = scope:sb_attacker_move
 							this = scope:sb_defender
 							scope:sb_attacker_move = flag:learning
 						}
 						AND = {
+							exists = scope:sb_attacker
+							exists = scope:sb_defender_move
 							this = scope:sb_attacker
 							scope:sb_defender_move = flag:learning
 						}
@@ -491,7 +503,7 @@ song_battle.0001 = {
 			triggered_desc = {
 				trigger = {
 					exists = scope:sb_counterer
-					NOT = { this = scope:sb_counterer }
+					this != scope:sb_counterer
 				}
 				desc = song_battle.0001.desc.i_am_countered
 			}
@@ -895,22 +907,6 @@ song_battle.0001 = {
 						}
 						desc = song_battle.0001.desc.opponent_winning.match_history.recently_won_against.default
 					}
-					# triggered_desc = {
-						# trigger = {
-							# scope:sb_opponent = {
-								# exists = var:sb_recent_land_loss_to
-								# var:sb_recent_land_loss_to = scope:sb_myself
-								##Don't bring it up if you don't control it any more.
-								# var:sb_recent_land_loss_stake.holder = {
-									# OR = {
-										# this = scope:sb_opponent
-										# any_liege_or_above = { this = scope:sb_opponent }
-									# }
-								# }
-							# }
-						# }
-						# desc = song_battle.0001.desc.opponent_winning.match_history.recently_won_against.county
-					# }
 					triggered_desc = {
 						trigger = {
 							scope:sb_opponent = {
@@ -1284,15 +1280,6 @@ song_battle.0001 = {
 						}
 						desc = song_battle.0001.desc.i_am_winning.match_history.recently_won_against.default
 					}
-					# triggered_desc = {
-						# trigger = {
-							# scope:sb_opponent = {
-								# exists = var:sb_recent_land_loss_to
-								# var:sb_recent_land_loss_to = scope:sb_myself
-							# }
-						# }
-						# desc = song_battle.0001.desc.i_am_winning.match_history.recently_won_against.county
-					# }
 					triggered_desc = {
 						trigger = {
 							scope:sb_opponent = {
@@ -1311,15 +1298,6 @@ song_battle.0001 = {
 						}
 						desc = song_battle.0001.desc.i_am_winning.match_history.recently_lost_against.default
 					}
-					# triggered_desc = {
-						# trigger = {
-							# scope:sb_opponent = {
-								# exists = var:sb_recent_land_loss_to
-								# var:sb_recent_land_loss_to = scope:sb_myself
-							# }
-						# }
-						# desc = song_battle.0001.desc.i_am_winning.match_history.recently_lost_against.county
-					# }
 					triggered_desc = {
 						trigger = {
 							scope:sb_opponent = {
@@ -1468,33 +1446,6 @@ song_battle.0001 = {
 	trigger = {
 		scope:sb_defender = { can_start_board_game_eligibility_checks_trigger = yes }
 		scope:sb_attacker = { can_start_board_game_eligibility_checks_trigger = yes }
-		# Invalidate if there's a war for the wagered county or they leave your realm for any reason.
-		# trigger_if = {
-			# limit = {
-				# exists = scope:sb_stake_land_recipient
-				# exists = scope:sb_stake_land_actor
-			# }
-			# OR = {
-				# scope:sb_stake_land_recipient.holder = scope:recipient
-				# scope:sb_stake_land_actor.holder = scope:actor
-				# scope:recipient  ={
-					# is_at_war = yes
-					# any_character_war = {
-						# casus_belli = {
-							# any_target_title = { this =  scope:sb_stake_land_recipient }
-						# }
-					# }
-				# }
-				# scope:actor = {
-					# is_at_war = yes
-					# any_character_war = {
-						# casus_belli = {
-							# any_target_title = { this = scope:sb_stake_land_actor }
-						# }
-					# }
-				# }
-			# }
-		# }
 	}
 	on_trigger_fail = { sb_fire_clean_up_and_invalidate_effect = yes }
 
@@ -1779,6 +1730,7 @@ song_battle.0021 = {
 		# Inform scope:sb_defender that the game has invalidated.
 		scope:sb_defender = {
 			send_interface_toast = {
+				type = event_toast_effect_neutral
 				title = song_battle.0021.trigger_failure.sb_defender
 				left_icon = scope:sb_attacker
 			}
@@ -1790,6 +1742,7 @@ song_battle.0021 = {
 			}
 			scope:sb_initiator = {
 				send_interface_toast = {
+					type = event_toast_effect_neutral
 					title = song_battle.0021.trigger_failure.sb_initiator
 					left_icon = scope:sb_attacker
 					right_icon = scope:sb_defender
@@ -1799,6 +1752,7 @@ song_battle.0021 = {
 		# Now inform scope:sb_attacker.
 		scope:sb_attacker = {
 			send_interface_toast = {
+				type = event_toast_effect_neutral
 				title = song_battle.0021.trigger_failure.sb_attacker
 				left_icon = scope:sb_defender
 			}
@@ -1843,6 +1797,7 @@ scripted_effect sb_make_friends_after_game_effect = {
 			}
 			desc = song_battle.0031.a.tt.success
 			send_interface_toast = {
+				type = event_toast_effect_good
 				title = song_battle.0031.a.tt.success
 				left_icon = $RECIPIENT$
 				progress_towards_friend_effect = {
@@ -1861,6 +1816,7 @@ scripted_effect sb_make_friends_after_game_effect = {
 			}
 			desc = song_battle.0031.a.tt.failure
 			send_interface_toast = {
+				type = event_toast_effect_bad
 				title = song_battle.0031.a.tt.failure
 				left_icon = $RECIPIENT$
 				reverse_add_opinion = {
@@ -2037,6 +1993,23 @@ song_battle.0031 = {
 		reference = army_camp
 	}
 
+	immediate = {
+		#Hand out Hastiluder reward
+		if = {
+			limit = { has_trait = tourney_participant }
+			add_trait_xp = {
+				trait = tourney_participant
+				track = wit
+				value = {
+					integer_range = {
+						min = 1
+						max = 5
+					}
+				}
+			}
+		}
+	}
+
 	# Good game!
 	option = {
 		trigger = {
@@ -2060,7 +2033,6 @@ song_battle.0031 = {
 			gregarious = miniscule_stress_impact_loss
 			arrogant = minor_stress_impact_gain
 		}
-		
 		ai_chance = {
 			base = 100
 			ai_value_modifier = {
@@ -2319,6 +2291,23 @@ song_battle.0041 = {
 		reference = army_camp
 	}
 
+	immediate = {
+		#Hand out Hastiluder reward
+		if = {
+			limit = { has_trait = tourney_participant }
+			add_trait_xp = {
+				trait = tourney_participant
+				track = wit
+				value = {
+					integer_range = {
+						min = 1
+						max = 5
+					}
+				}
+			}
+		}
+	}
+
 	# We'll see who wins next time...
 	option = {
 		name = song_battle.0041.a
@@ -2383,6 +2372,7 @@ song_battle.0041 = {
 		# Progress towards rival.
 		scope:sb_victor = {
 			send_interface_toast = {
+				type = event_toast_effect_neutral
 				title = song_battle.0031.b.progress_towards_rival
 				left_icon = scope:sb_loser
 				scope:sb_loser = {

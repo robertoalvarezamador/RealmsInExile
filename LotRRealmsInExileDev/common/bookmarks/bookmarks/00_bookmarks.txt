@@ -462,15 +462,15 @@ bm_3000_mountains = {
 			history_id = lineofdurin107
 		}
 		character = {
-			name = "bookmark_mountains_dain_alt_zina_konatl"
+			name = "bookmark_mountains_dain_alt_argan"
 			relation = "BOOKMARK_RELATION_VASSAL"
 			dynasty = dynasty_argan
 			type = male
 			birth = 6724.5.3
 			title = c_abkan_nurtad
 			government = feudal_government
-			religion = faith_khazad
-			culture = blacklocks
+			religion = faith_blacklocks
+			culture = blacklocks_nargubraz
 			history_id = lineofargan2
 		}
 	}
@@ -809,7 +809,7 @@ bm_3000_gondor = {
 			title = d_udun
 			government = feudal_government
 			religion = lidless_eye
-			culture = black_numenorean
+			culture = mordorrim
 			history_id = mouthofsauron
 		}
 		# Witch-king of Angmar (holding Minas Tirith), Nazgûl
@@ -827,7 +827,7 @@ bm_3000_gondor = {
 		}
 	}
 
-	# Suladân, warlord of the Near Haradwaith
+	# Sûladan, warlord of the Near Haradwaith
 	character = {
 		name = "bookmark_gondor_suladan"
 		dynasty = dynasty_ayerikka
@@ -1626,7 +1626,6 @@ bm_3000_utter_south = {
 			government = orcish_government
 			culture = marketcher_goblin
 			religion = faith_marketcher
-			culture = mumakanil
 			history_id = lineofgrishok79
 			animation = marshal
 		}
@@ -2083,7 +2082,7 @@ bm_1349_angmar = {
 		culture = arnorian
 		difficulty = "BOOKMARK_CHARACTER_DIFFICULTY_EASY"
 		history_id = lineisildur18
-		position = { 450 300 }
+		position = { 550 300 }
 		animation = personality_honorable
 
 		character = {
@@ -2116,7 +2115,7 @@ bm_1349_angmar = {
 		animation = personality_vengeful
 	}
 	
-	# Mellondir II
+	# Mellondir III
 	character = {
 		name = "bookmark_angmar_mellondir"
 		dynasty = dynasty_melosse
@@ -2131,6 +2130,49 @@ bm_1349_angmar = {
 		history_id = linemelosse33
 		position = { 1050 650 }
 		animation = personality_compassionate
+	}
+	
+	# Skorgrim
+	character = {
+		name = "bookmark_angmar_skorgrim"
+		dynasty = dynasty_dourhand
+		dynasty_splendor_level = 2
+		type = male
+		birth = 5268.7.3
+		title = d_skorgrims_expedition
+		government = feudal_government
+		religion = faith_khazad
+		culture = broadbeams
+		difficulty = "BOOKMARK_CHARACTER_DIFFICULTY_MEDIUM"
+		history_id = lineofdourhand17
+		position = { 250 550 }
+		animation = personality_callous
+
+		character = {
+			name = "bookmark_angmar_skorgrim_alt_dwalin_V"
+			relation = "BOOKMARK_RELATION_LIEGE"
+			dynasty = dynasty_dwalin
+			type = male
+			birth = 5252.12.16
+			title = k_dwalins_folk
+			religion = faith_broadbeams
+			culture = broadbeam
+			history_id = lineofdwalinV
+			animation = personality_forgiving
+		}
+
+		character = {
+			name = "bookmark_angmar_skorgrim_alt_witch_king"
+			relation = "BOOKMARK_RELATION_NAZGUL"
+			dynasty = dynasty_witchking
+			type = male
+			birth = 2412.1.1
+			title = k_angmar
+			religion = faith_angmar_evil
+			culture = ringwraith
+			history_id = nazgul1
+			animation = personality_bold
+		}
 	}
 }
 
@@ -2446,6 +2488,115 @@ bm_1349_gondor = {
 	}
 }
 
+bm_1349_rhovanion = {
+	start_date = 5382.5.1
+	is_playable = yes
+	group = bm_group_1349TA
+
+	weight = {
+		value = 0
+	}
+
+	# Gloni III
+	character = {
+		name = "bookmark_angmar_gloni_III"
+		dynasty = dynasty_durin
+		dynasty_splendor_level = 5
+		type = male
+		birth = 5279.3.26
+		title = k_durins_folk
+		government = feudal_government
+		religion = faith_khazad
+		culture = longbeards
+		difficulty = "BOOKMARK_CHARACTER_DIFFICULTY_EASY"
+		history_id = lineofdurin64
+		position = { 325 325 }
+		animation = personality_forgiving
+
+		character = {
+			name = "bookmark_angmar_gloni_III_alt_loni"
+			relation = "BOOKMARK_RELATION_BROTHER"
+			dynasty = dynasty_durin
+			type = male
+			birth = 5292.12.3
+			title = c_zudra_zabad
+			government = feudal_government
+			religion = faith_khazad
+			culture = longbeards
+			history_id = lineofdurin641
+			animation = personality_bold
+		}
+	}
+
+	# Fulan of Enad Agmal
+	character = {
+		name = "bookmark_angmar_fulan"
+		dynasty = dynasty_morthain
+		dynasty_splendor_level = 4
+		type = male
+		birth = 5175.6.9
+		title = d_enad_agmal
+		government = feudal_government
+		religion = faith_khazad
+		culture = iron_hills
+		difficulty = "BOOKMARK_CHARACTER_DIFFICULTY_MEDIUM"
+		history_id = lineofmorthain61
+		position = { 1100 250 }
+		animation = personality_greedy
+	}
+
+	# Fulkahari the Outrider
+	character = {
+		name = "bookmark_angmar_fulkahari"
+		dynasty = dynasty_rhovanion
+		dynasty_splendor_level = 2
+		type = male
+		birth = 5330.1.1
+		title = k_rhovanion
+		government = tribal_government
+		religion = faith_northmen				
+		culture = rhovanorim
+		difficulty = "BOOKMARK_CHARACTER_DIFFICULTY_MEDIUM"
+		history_id = linerhovanion5
+		position = { 900 600 }
+		animation = personality_bold
+	}
+
+	# Amroth of Lothlorien
+	character = {
+		name = "bookmark_angmar_amroth"
+		dynasty = dynasty_amdir
+		dynasty_splendor_level = 5
+		type = male
+		birth = 720.8.19
+		title = k_lothlorien
+		government = elven_government
+		religion = faith_eldar
+		culture = sindar
+		difficulty = "BOOKMARK_CHARACTER_DIFFICULTY_EASY"
+		history_id = lineofamdir3
+		position = { 525 550 }
+		animation = personality_compassionate
+	}
+
+	# Gazbag the Champion of Dragons
+	character = {
+		name = "bookmark_angmar_gazbag"
+		dynasty = dynasty_grumlokh
+		dynasty_splendor_level = 1
+		type = male
+		birth = 5337.11.14
+		title = d_withered_heath
+		government = orcish_government
+		religion = dragon_cult
+    	culture = worauthai_madur
+		difficulty = "BOOKMARK_CHARACTER_DIFFICULTY_MEDIUM"
+		history_id = linegrumlokh3
+		position = { 550 200 }
+		animation = personality_zealous
+	}
+}
+
 bm_1349_sirayn = {
 	start_date = 5382.5.1
 	is_playable = yes
@@ -2489,6 +2640,24 @@ bm_1349_sirayn = {
 		position = { 700 700 }
 		animation = personality_cynical
 		
+	}
+
+	# Pharazbar (Aerien note: Just putting him here for convenience in history work, don't intend to neccesarily keep him)
+	character = {
+		name = "bookmark_angmar_pharazbar"
+		dynasty = dynasty_anballukkhorohin
+		dynasty_splendor_level = 6
+		type = male
+		birth = 5298.5.24
+		title = k_an_balkumagan
+		government = feudal_government
+		religion = faith_anballukhor
+		culture = anballukhori
+		difficulty = "BOOKMARK_CHARACTER_DIFFICULTY_MEDIUM"
+		history_id = lineofanballukkhorohin3
+		position = { 500 500 }
+		animation = personality_greedy
+
 	}
 }
 

@@ -172,6 +172,8 @@ lotr_on_game_start = {
 				add_doctrine = tenet_vidavan
 				remove_doctrine = doctrine_clerical_succession_spiritual_appointment #Power of the clergy increased
 				add_doctrine = doctrine_clerical_succession_spiritual_fixed_appointment
+				remove_doctrine = doctrine_pluralism_righteous
+				add_doctrine = doctrine_pluralism_fundamentalist
 			}
 		}
 		if = {
@@ -351,6 +353,9 @@ lotr_on_game_start = {
 		### Sorcery Setup ###
 		generate_sorcery_list_on_start = yes
 
+		### Establish house relations
+		lotr_apply_posthistory_house_relations_effect = yes
+
 		title:k_wastelands.holder = { create_story = story_artifact_crafting }
 
 		title:d_tamska_main.holder = { create_story = story_cycle_tamskangi }
@@ -391,6 +396,30 @@ lotr_on_game_start = {
 					}
 				}
 				trigger_event = lotr_general.0005 # agot_events_generic.0012, Weapon of choice setup, TODO @Jagua
+			}
+			# Setting up racial opinion modifiers
+			if = {
+				limit = {
+					OR = {
+						is_elf = yes
+						is_good_maiar = yes
+					}
+				}
+				add_character_modifier = evil_racial_hatred
+			}
+			else_if = {
+				limit = {
+					OR = {
+						is_orc = yes
+						is_maiar_fallen = yes
+						is_nazgul = yes
+					}
+				}
+				add_character_modifier = good_racial_hatred
+			}
+			else_if = {
+				limit = { is_dwarf = yes }
+				add_character_modifier = orcish_racial_hatred
 			}
 		}
 
@@ -471,7 +500,7 @@ lotr_on_game_start = {
 			set_global_variable = {
 				name = bellakar_south_focus
 				value = yes
-			}			
+			}
 		}
 		else = {
 			set_global_variable = {
@@ -482,7 +511,7 @@ lotr_on_game_start = {
 		set_global_variable = {
 			name = bellakar_north_focus
 			value = no
-		}				
+		}
 		set_global_variable = {
 			name = ray_rebellion_started
 			value = no
@@ -748,7 +777,7 @@ lotr_on_game_start = {
 					desc = clan_unity_historical_circumstances.desc
 				}
 			}
-			
+
 			## Thorin's Tomb in Erebor
 			title:c_throne_of_erebor = { add_county_modifier = thorins_tomb_modifier }
 		}
@@ -979,6 +1008,7 @@ lotr_on_game_start_after_lobby = {
 		sauron_strength_gamerule_buffs = yes
 
 		### GAME RULE: GONDOR STRENGH - FLAMES OF UDUN BUFFS ###
+		lotr_grant_gondor_strength_game_rule_buff = { CHARACTER = character:lineofsaruman }
 		#Elves
 		lotr_grant_gondor_strength_game_rule_buff = { CHARACTER = character:lineofcirdan }
 		lotr_grant_gondor_strength_game_rule_buff = { CHARACTER = character:lineofelrond1 }
@@ -1146,7 +1176,7 @@ lotr_on_game_start_after_lobby = {
 		}
 	character:havrilofkhand = {
             set_dead_character_variable = {
-				years = 1 
+				years = 1
 				name = reincarnation_of
 				value = character:lineofovatha_hero_maiden
        		}

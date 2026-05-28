@@ -14,6 +14,10 @@ bp1_doppelganger_template = {
 
 	after_creation = {
 		copy_inheritable_appearance_from = root
+		lotr_character_template_age_traits_effect = { #LOTR trait/lifespan fixes
+			MAX = middle_age
+			MIN = young_age
+		}
 		if = {
 			limit = { root.capital_province.culture = { same_race_culture = { TARGET = root.culture } } } #LotR - make sure the local race is the same as root's
 			set_culture = root.capital_province.culture # Make them a local

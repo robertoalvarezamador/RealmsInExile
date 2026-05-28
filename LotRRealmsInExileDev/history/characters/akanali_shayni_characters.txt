@@ -36540,12 +36540,54 @@ lineofelysar23 = {
 }
 
 ### Line of Thalyna ###
+lineofthalyna0 = {
+    name = Nginaraa
+
+   	religion = faith_shyra
+    culture = lynerian
+
+    sexuality = heterosexual
+
+    5316.6.9 = {
+        birth = yes
+    }
+
+    5340.8.4 = {
+        add_spouse = lineofthalyna0wife
+    }
+
+    5387.6.19 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofthalyna0wife = {
+    name = Amaak
+    female = yes
+
+    religion = faith_shyra
+    culture = lynerian
+
+    sexuality = heterosexual
+
+    5321.8.11 = {
+        birth = yes
+    }
+
+    5381.8.12 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
 lineofthalyna1 = {
     name = Lootima
 
     dynasty = dynasty_thalyna
     religion = faith_shyra
     culture = lynerian
+
+	father = lineofthalyna0
+	mother = lineofthalyna0wife
 
     sexuality = heterosexual
 
@@ -37140,12 +37182,54 @@ lineofthalyna17 = {
 }
 
 ### Line of Calisra ###
+lineofcalisra0 = {
+    name = Mbuan
+
+   	religion = faith_buradwa
+    culture = lynerian
+
+    sexuality = heterosexual
+
+    5316.6.9 = {
+        birth = yes
+    }
+
+    5340.8.4 = {
+        add_spouse = lineofcalisra0wife
+    }
+
+    5387.6.19 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofcalisra0wife = {
+    name = Nylove
+    female = yes
+
+    religion = faith_buradwa
+    culture = lynerian
+
+    sexuality = heterosexual
+
+    5321.8.11 = {
+        birth = yes
+    }
+
+    5381.8.12 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
 lineofcalisra1 = {
     name = Naktara
 
     dynasty = dynasty_calisra
     religion = faith_buradwa
     culture = lynerian
+
+	father = lineofcalisra0
+	mother = lineofcalisra0wife
 
     sexuality = heterosexual
 
@@ -39075,12 +39159,55 @@ lineofthalasor12 = {
     }
 }
 
+### Line of Rymara ###
+lineofrymara0 = {
+    name = Kal_eel
+
+   	religion = faith_shyra
+    culture = lynerian
+
+    sexuality = heterosexual
+
+    5285.9.6 = {
+        birth = yes
+    }
+
+    5315.8.4 = {
+        add_spouse = lineofrymara0wife
+    }
+
+    5345.6.19 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofrymara0wife = {
+    name = Chiinza
+    female = yes
+
+    religion = faith_shyra
+    culture = lynerian
+
+    sexuality = heterosexual
+
+    5290.7.1 = {
+        birth = yes
+    }
+
+    5367.8.12 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
 lineofrymara1 = {
     name = Elyaar
 
     dynasty = dynasty_rymara
     religion = faith_shyra
     culture = lynerian
+	
+	father = lineofrymara0
+    mother = lineofrymara0wife
 
     sexuality = heterosexual
 
@@ -86035,7 +86162,7 @@ lineofakaleema21 = {
 	prowess = 5
 
 	trait = education_martial_4
-	trait = conqueror #TEMP
+	trait = conqueror
 
 	trait = bossy
 	6729.12.09 = {
@@ -124661,16 +124788,75 @@ lineofmelynar1 = {
     }
 }
 
-### WIP ANGMAR HISTORICAL RULERS ### #Jagua note
-
 ### Line of Ganaseeyim, unifiers of Gân ###
+lineofganaseeyim0 = {
+    name = Aaraaram
+
+	dynasty = dynasty_ganaseeyim
+   	religion = faith_gan
+    culture = ganim
+
+    sexuality = heterosexual
+
+	trait = gregarious
+    trait = patient
+    trait = stubborn
+
+    diplomacy = 6
+    martial = 3
+    stewardship = 6
+    intrigue = 2
+    learning = 5
+    prowess = 8
+
+	trait = education_stewardship_2
+
+	trait = drunkard
+	trait = irritable
+
+    5276.6.9 = {
+        birth = yes
+    }
+
+    5310.8.4 = {
+        add_spouse = lineofganaseeyim0wife
+    }
+
+    5350.6.19 = {
+        death = { death_reason = death_assassination }
+    }
+}
+
+lineofganaseeyim0wife = {
+    name = Sylalen
+    female = yes
+
+	dynasty = dynasty_ganaseeyim
+    religion = faith_gan
+    culture = ganim
+
+    sexuality = heterosexual
+
+    5280.6.19 = {
+        birth = yes
+    }
+
+    5356.7.20 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
 lineofganaseeyim1 = {
     name = Enaama
 
     dynasty = dynasty_ganaseeyim
     religion = faith_gan
     culture = ganim
+	
 	dna = lineofganaseeyim1_dna
+
+	father = lineofganaseeyim0
+	mother = lineofganaseeyim0wife
 
     sexuality = heterosexual
 
@@ -124696,13 +124882,8 @@ lineofganaseeyim1 = {
         birth = yes
     }
 
-	5332.9.17 = { # Loses his eye in a dispute, which makes up his mind on the futility of violence 
+	5332.9.17 = { # Loses his eye in a dispute with his drunken father, which makes up his mind on the futility of violence 
         trait = half_blind
-    }
-
-    5338.11.24 = {
-        add_spouse = lineofganaseeyim2
-		
     }
 
 	5338.11.24 = {
@@ -124710,6 +124891,40 @@ lineofganaseeyim1 = {
         effect = {
             add_character_flag = {
                 flag = had_nickname_event
+            }
+        }
+    }
+
+	5350.5.4 = { # Marries the sister of the First Elder, becomes endorsed by the Sanctum of the Maimaki
+        add_spouse = lineofmajaraveovim15sister
+    }
+
+	5381.1.1 = {
+        effect = {
+			if = {
+                limit = {
+                    character:lineofganaseeyim1 = { is_alive = yes }
+                }
+				create_alliance = {
+                    target = character:lineofmajaraveovim15
+                	allied_through_owner = character:lineofganaseeyim1
+                	allied_through_target = character:lineofmajaraveovim15sister
+                }
+                create_alliance = {
+                    target = character:lineofpelopiri10
+                	allied_through_owner = character:lineofganaseeyim3
+                	allied_through_target = character:lineofpelopiri10
+                }
+				create_alliance = {
+                    target = character:lineofzaandaetheim5
+                	allied_through_owner = character:lineofganaseeyim4
+                	allied_through_target = character:lineofzaandaetheim5sister
+                }
+				create_alliance = {
+                    target = character:lineofmyrohaymim5
+                	allied_through_owner = character:lineofganaseeyim4a
+                	allied_through_target = character:lineofmyrohaymim15
+                }
             }
         }
     }
@@ -124723,8 +124938,12 @@ lineofganaseeyim2 = {
     name = Shayag
     female = yes
 
+	dynasty = dynasty_ganaseeyim
     religion = faith_gan
     culture = ganim
+
+	father = lineofganaseeyim0
+	mother = lineofganaseeyim0wife
 
     sexuality = heterosexual
 
@@ -124758,7 +124977,7 @@ lineofganaseeyim3 = {
     culture = ganim
 
     father = lineofganaseeyim1
-    mother = lineofganaseeyim2
+    mother = lineofmajaraveovim15sister
 
     sexuality = heterosexual
 
@@ -124775,7 +124994,9 @@ lineofganaseeyim3 = {
 
     trait = education_martial_2
 
-    5352.11.11 = {
+	trait = intellect_good_1
+
+    5354.11.11 = {
         birth = yes
     }
 
@@ -124793,7 +125014,7 @@ lineofganaseeyim4 = {
 	dna = lineofganaseeyim4_dna
 
     father = lineofganaseeyim1
-    mother = lineofganaseeyim2
+    mother = lineofmajaraveovim15sister
 
     sexuality = heterosexual
 
@@ -124802,7 +125023,7 @@ lineofganaseeyim4 = {
     trait = ambitious
 
     diplomacy = 4
-    martial = 9
+    martial = 10
     stewardship = 6
     intrigue = 5
     learning = 4
@@ -124819,7 +125040,7 @@ lineofganaseeyim4 = {
     }
 
     5375.8.13 = {
-        add_spouse = lineofganaseeyim5
+        add_spouse = lineofzaandaetheim5sister
 		effect = {
 			add_trait_xp = {
 				trait = lifestyle_blademaster
@@ -124858,7 +125079,7 @@ lineofganaseeyim4a = {
     culture = ganim
 
     father = lineofganaseeyim1
-    mother = lineofganaseeyim2
+    mother = lineofmajaraveovim15sister
 
     sexuality = heterosexual
 
@@ -124866,14 +125087,14 @@ lineofganaseeyim4a = {
     trait = impatient
     trait = eccentric
 
-    diplomacy = 7
+    diplomacy = 8
     martial = 4
     stewardship = 5
     intrigue = 3
     learning = 3
     prowess = 7
 
-    trait = education_learning_2
+    trait = education_diplomacy_2
 
     5349.11.21 = {
         birth = yes
@@ -124893,6 +125114,10 @@ lineofganaseeyim4a = {
         }
     }
 
+	5381.8.13 = {
+        add_spouse = lineofmyrohaymim15
+    }
+
     5387.7.17 = {
 		make_trait_inactive = no_eyepatch
         death = { death_reason = death_battle }
@@ -124900,32 +125125,38 @@ lineofganaseeyim4a = {
 }
 
 lineofganaseeyim5 = {
-    name = Mbaakaga
-    female = yes
+    name = Akaleema
 
+    dynasty = dynasty_ganaseeyim
     religion = faith_gan
     culture = ganim
 
-    sexuality = heterosexual
+	father = lineofganaseeyim0
+	mother = lineofganaseeyim0wife
 
-    trait = calm
-    trait = generous
+    sexuality = asexual
+
     trait = chaste
+    trait = gregarious
+    trait = eccentric
 
-    diplomacy = 2
-    martial = 4
-    stewardship = 10
-    intrigue = 6
-    learning = 3
-    prowess = 5
+    diplomacy = 5
+    martial = 3
+    stewardship = 6
+    intrigue = 3
+    learning = 5
+    prowess = 8
 
-    trait = education_stewardship_2
+    trait = education_stewardship_3
 
-    5353.12.1 = {
+	trait = drunkard
+	trait = lifestyle_herbalist
+
+    5319.6.13 = {
         birth = yes
     }
 
-    5420.10.15 = {
+    5399.5.19 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -124939,7 +125170,7 @@ lineofganaseeyim6 = {
     culture = ganim
 
     father = lineofganaseeyim4
-    mother = lineofganaseeyim5
+    mother = lineofzaandaetheim5sister
 
     sexuality = heterosexual
 
@@ -124980,7 +125211,7 @@ lineofganaseeyim7 = {
     culture = ganim
 
     father = lineofganaseeyim4
-    mother = lineofganaseeyim5
+    mother = lineofzaandaetheim5sister
 
     sexuality = heterosexual
 
@@ -125020,7 +125251,7 @@ lineofganaseeyim8 = {
     culture = ganim
 
     father = lineofganaseeyim4
-    mother = lineofganaseeyim5
+    mother = lineofzaandaetheim5sister
 
     sexuality = heterosexual
 
@@ -126629,7 +126860,7 @@ lineofvetheozandim3 = {
 
     sexuality = heterosexual
 
-    trait = lazy
+    trait = brave
     trait = greedy
     trait = humble
 
@@ -127457,18 +127688,18 @@ lineofnginaveovim7 = {
 
     sexuality = heterosexual
 
-    trait = craven
+    trait = patient
     trait = arbitrary
     trait = compassionate
 
-    diplomacy = 5
+    diplomacy = 7
     martial = 6
     stewardship = 4
     intrigue = 4
     learning = 5
-    prowess = 7
+    prowess = 5
 
-    trait = education_martial_4
+    trait = education_diplomacy_2
 
     5350.6.9 = {
         birth = yes
@@ -127477,6 +127708,10 @@ lineofnginaveovim7 = {
     5375.6.22 = {
         add_spouse = lineofnginaveovim8
     }
+
+	5381.1.1 = {
+		give_council_position = councillor_chancellor
+	}
 
     5414.3.15 = {
         death = { death_reason = death_natural_causes }
@@ -128013,13 +128248,13 @@ lineofmyrohaymim5 = {
     trait = forgiving
 
     diplomacy = 6
-    martial = 6
-    stewardship = 7
-    intrigue = 2
+    martial = 3
+    stewardship = 9
+    intrigue = 4
     learning = 5
     prowess = 2
 
-    trait = education_stewardship_2
+    trait = education_stewardship_3
 
     5328.12.17 = {
         birth = yes
@@ -128028,6 +128263,10 @@ lineofmyrohaymim5 = {
     5355.8.5 = {
         add_spouse = lineofmyrohaymim6
     }
+
+	5381.1.1 = {
+		give_council_position = councillor_steward
+	}
 
     5395.7.14 = {
         death = { death_reason = death_natural_causes }
@@ -128368,11 +128607,11 @@ lineofmyrohaymim15 = {
 
     trait = education_intrigue_3
 
-    5364.1.3 = {
+    5360.1.3 = {
         birth = yes
     }
 
-    5449.9.22 = {
+    5442.9.22 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -128565,13 +128804,13 @@ lineofzaandaetheim5 = {
     trait = trusting
 
     diplomacy = 2
-    martial = 7
+    martial = 8
     stewardship = 3
-    intrigue = 1
+    intrigue = 4
     learning = 5
     prowess = 8
 
-    trait = education_martial_1
+    trait = education_martial_3
 
     5350.7.25 = {
         birth = yes
@@ -128581,7 +128820,46 @@ lineofzaandaetheim5 = {
         add_spouse = lineofzaandaetheim6
     }
 
+	5381.1.1 = {
+		give_council_position = councillor_marshal
+	}
+
     5416.3.9 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofzaandaetheim5sister = {
+    name = Mbaakaga
+    female = yes
+
+	dynasty = dynasty_zaandaetheim
+    religion = faith_gan
+    culture = ganim
+
+	father = lineofzaandaetheim3
+	mother = lineofzaandaetheim4
+
+    sexuality = heterosexual
+
+    trait = calm
+    trait = generous
+    trait = chaste
+
+    diplomacy = 2
+    martial = 4
+    stewardship = 10
+    intrigue = 6
+    learning = 3
+    prowess = 5
+
+    trait = education_stewardship_2
+
+    5353.12.1 = {
+        birth = yes
+    }
+
+    5420.10.15 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -128993,6 +129271,10 @@ lineofsylatharaim3 = {
     5377.6.20 = {
         add_spouse = lineofsylatharaim4
     }
+
+	5381.1.1 = {
+		give_council_position = councillor_spymaster
+	}
 
     5427.9.25 = {
         death = { death_reason = death_natural_causes }
@@ -133715,8 +133997,47 @@ lineofmajaraveovim15 = { # First Elder of Majarim in RoA
         add_spouse = lineofmajaraveovim16
     }
 
+	5381.1.1 = {
+		give_council_position = councillor_court_chaplain
+	}
+
     5384.7.1 = {
         death = { death_reason = death_battle }
+    }
+}
+
+lineofmajaraveovim15sister = { # Sister of the First Elder, marries King Enaama of Gân, the Eye of the Majari
+    name = Mbaakaga
+	female = yes
+
+    dynasty = dynasty_majaraveovim
+    religion = faith_gan
+    culture = ganim
+
+    father = lineofmajaraveovim13
+    mother = lineofmajaraveovim14
+
+    sexuality = asexual
+
+    trait = gregarious
+    trait = honest
+    trait = gluttonous
+
+    diplomacy = 6
+    martial = 2
+    stewardship = 8
+    intrigue = 3
+    learning = 7
+    prowess = 3
+
+    trait = education_stewardship_3
+
+    5319.8.21 = {
+        birth = yes
+    }
+
+    5391.4.12 = {
+        death = { death_reason = death_natural_causes }
     }
 }
 

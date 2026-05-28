@@ -6523,7 +6523,10 @@ invade_bellakar_cb = {
 		}
 		if = {
 			limit = { exists = global_var:bellakar_defensive_allies }
-			title:d_balan_lai_leader.holder.confederation = { every_confederation_member = { trigger_event = seregul.0314 } }
+			random_confederation = {
+				limit = { has_variable = balan_lai_confederation } 
+				every_confederation_member = { trigger_event = seregul.0314 } 
+			}
 		}
 		if = {
 			limit = { exists = global_var:ab_rallied_to_war }
@@ -6942,8 +6945,10 @@ restore_gondor_cb = { # Liberation of Gondor cb
 	attacker_ticking_warscore = 0.15
 	attacker_wargoal_percentage = 0.5
 	defender_wargoal_percentage = 0.5
-	attacker_score_from_battles_scale = 80
-	defender_score_from_battles_scale = 50
+	attacker_score_from_battles_scale = 25
+	defender_score_from_battles_scale = 25
+    attacker_score_from_occupation_scale = 33
+    defender_score_from_occupation_scale = 33
 	landless_attacker_needs_armies = yes
 	full_occupation_by_attacker_gives_victory = yes
 
@@ -9350,6 +9355,7 @@ angle_rhudaur_invasion_war = {
 				id = rhudaur.2502
 				days = 5
 			}
+			trigger_event = rhudaur.2504 #Hwaldar decimates the remainig Dúnedain loyalist Hillmen
         }
 
 		scope:attacker = { show_pow_release_message_effect = yes }
@@ -9872,6 +9878,396 @@ saralain_invasion_war = {
 	attacker_wargoal_percentage = 0.8
 
 	max_ai_diplo_distance_to_title = 1000
+}
+
+skorgrim_war_for_dwarven_rings = {
+	icon = artifact_war
+	group = artifact
+
+	target_titles = all
+	target_title_tier = all
+	combine_into_one = yes
+
+	allowed_for_character = {
+		always = no
+	}
+
+	should_invalidate = {
+	}
+
+	on_invalidated_desc = {
+		desc = artifact_war_invalidated_desc
+	}
+
+	white_peace_possible = no
+	allow_hostages = no
+
+	on_declaration = {
+		on_declared_war = yes
+	}
+
+	on_victory_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = lotr_skorgrim_success_defender_desc
+			}
+			triggered_desc = {
+				trigger = { scope:attacker = { is_local_player = yes } }
+				desc = lotr_skorgrim_success_attacker_desc
+			}
+		}
+	}
+
+	on_victory = {
+		# Legitimacy
+		add_legitimacy_attacker_victory_effect = yes
+
+		scope:attacker = {
+			if = {
+ 				limit = {
+ 					scope:attacker = { has_character_flag = skorgrim_dourhand_war_broadbeams } 
+				}
+				title:k_dwalins_folk.holder = {
+					random_character_artifact = {
+						limit = { has_variable = ring_of_broadbeams }
+						set_owner = {
+							target = scope:attacker
+							history = {
+								type = conquest
+								actor = scope:defender
+								recipient = scope:attacker
+							}
+						}
+					}
+				}
+				scope:attacker = { 
+					remove_character_flag = skorgrim_dourhand_target_broadbeams
+					remove_character_flag = skorgrim_dourhand_war_broadbeams
+					add_character_flag = skorgrim_stole_ring_of_broadbeams 
+					if = {
+						limit = { # Skorgrim has BOTH dwarven rings
+							has_character_flag = skorgrim_stole_ring_of_firebeards 
+						}
+						trigger_event = {
+          	 				id = skorgrim_dourhand.1000 # Fate of the Rings
+         	 				weeks = 2
+     					}
+					}
+					else = { # Skorgrim has ONLY this ring and returns to the target event for the other dwarven ring
+						trigger_event = {
+          	 				id = skorgrim_dourhand.0107 # Preparing the second strike
+         	 				weeks = 1
+     					}
+					}
+				}
+			}
+			else_if = {
+ 				limit = {
+ 					scope:attacker = { has_character_flag = skorgrim_dourhand_war_firebeards } 
+				}
+				title:k_uris_folk.holder = {
+					random_character_artifact = {
+						limit = { has_variable = ring_of_firebeards }
+						set_owner = {
+							target = scope:attacker
+							history = {
+								type = conquest
+								actor = scope:defender
+								recipient = scope:attacker
+							}
+						}
+					}
+				}
+				scope:attacker = { 
+					remove_character_flag = skorgrim_dourhand_target_firebeards
+					remove_character_flag = skorgrim_dourhand_war_firebeards
+					add_character_flag = skorgrim_stole_ring_of_firebeards 
+					if = {
+						limit = { # Skorgrim has BOTH dwarven rings
+							has_character_flag = skorgrim_stole_ring_of_broadbeams 
+						}
+						trigger_event = {
+          	 				id = skorgrim_dourhand.1000 # Fate of the Rings
+         	 				weeks = 2
+     					}
+					}
+					else = { # Skorgrim has ONLY this ring and returns to the target event for the other dwarven ring
+						trigger_event = { 
+          	 				id = skorgrim_dourhand.0107 # Preparing the second strike
+         	 				weeks = 1
+     					}
+					}
+				}
+			}
+		}
+
+		# Truce
+		add_truce_attacker_victory_effect = yes
+
+		# FP1: note the victory for future memorialisation via stele (if applicable).
+		scope:attacker = { fp1_remember_recent_conquest_victory_effect = yes }
+
+		# EP3: note gold gained from military assistance/join war contracts and their war contribution threshold
+		laamp_as_mercenary_payout_tooltip_effect = yes
+
+	}
+
+	on_white_peace_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = invasion_war_white_peace_desc_defender
+			}
+			desc = invasion_war_white_peace_desc
+		}
+	}
+
+	on_white_peace = {
+		scope:attacker = { show_pow_release_message_effect = yes }
+
+		# Prestige for the attacker's war allies
+		add_from_contribution_attackers = {
+			prestige = major_prestige_value
+			opinion = {
+				modifier = contributed_in_war
+			}
+		}
+
+		# Prestige for the defender's war allies
+		add_from_contribution_defenders = {
+			prestige = major_prestige_value
+			opinion = {
+				modifier = contributed_in_war
+			}
+		}
+
+		# Truce
+		add_truce_white_peace_effect = yes
+
+		# EP3: note gold gained from military assistance/join war contracts and their war contribution threshold
+		laamp_as_mercenary_payout_tooltip_effect = yes
+	}
+
+	on_defeat_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = lotr_skorgrim_defeat_defender_desc
+			}
+			triggered_desc = {
+				trigger = { scope:attacker = { is_local_player = yes } }
+				desc = lotr_skorgrim_defeat_attacker_desc
+			}
+		}
+	}
+	on_defeat = {
+		if = {
+   			limit = { 
+				scope:attacker = { is_imprisoned = no } 
+			}
+    		imprison_character_effect = {
+				TARGET = scope:attacker
+				IMPRISONER = scope:defender
+			}
+		}
+
+		#scope:defender = {
+		#	trigger_event = {
+        #  	 	id = skorgrim_dourhand.2000 # Skorgrim is imprisoned by the King and executed, death to the traitor!
+        # 	 	days = 1
+     	#	}
+		#}
+
+ 		add_truce_attacker_defeat_effect = yes
+
+ 		scope:attacker = {
+ 			save_temporary_scope_as = loser
+ 		}
+
+ 		on_lost_aggression_war_discontent_loss = yes
+
+		# EP3: note gold gained from military assistance/join war contracts and their war contribution threshold
+		laamp_as_mercenary_payout_tooltip_effect = yes
+ 	}
+
+	war_name = "SKORGRIM_TREASON_WAR_NAME"
+	war_name_base = "SKORGRIM_TREASON_WAR_NAME"
+	cb_name = "SKORGRIM_TREASON_WAR_NAME"
+
+	interface_priority = 200
+}
+
+wk_destroy_nogrod = {
+	icon = artifact_war
+	group = artifact
+
+	target_titles = all
+	target_title_tier = all
+	combine_into_one = yes
+
+	allowed_for_character = {
+		always = no
+	}
+
+	should_invalidate = {
+	}
+
+	on_invalidated_desc = {
+		desc = artifact_war_invalidated_desc
+	}
+
+	white_peace_possible = no
+	allow_hostages = no
+
+	on_declaration = {
+		on_declared_war = yes
+	}
+
+	on_victory_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = lotr_wk_destroy_nogrod_success_defender_desc
+			}
+			triggered_desc = {
+				trigger = { scope:attacker = { is_local_player = yes } }
+				desc = lotr_wk_destroy_nogrod_success_attacker_desc
+			}
+		}
+	}
+
+	on_victory = {
+		# Legitimacy
+		add_legitimacy_attacker_victory_effect = yes
+
+		scope:attacker = {
+			if = {
+ 				limit = {
+ 					scope:attacker = { has_character_flag = wk_anger } 
+				}
+				title:k_nogrod.holder = {
+					every_character_artifact = {
+						limit = { has_variable = ring_of_dwarves }
+						set_owner = {
+							target = scope:attacker
+							history = {
+								type = conquest
+								actor = scope:defender
+								recipient = scope:attacker
+							}
+						}
+					}
+				}
+				scope:attacker = { 
+					remove_character_flag = wk_anger
+					add_character_flag = wk_got_dwarven_rings 
+
+				}
+			}
+
+			
+		}
+
+		if = {
+   			limit = { 
+				scope:defender = { is_imprisoned = no } 
+			}
+    		imprison_character_effect = {
+				TARGET = scope:defender
+				IMPRISONER = scope:attacker
+			}
+		}
+
+		#	trigger_event = {
+        #  	 	id = skorgrim_dourhand.1006 # Skorgrim is imprisoned by the WK and he decides what to do [Kill/Torture/Release]
+        # 	 	days = 1
+     	#	}
+	
+		add_to_global_variable_list = {
+			name = unavailable_unique_decisions
+			target = flag:decision_wk_destroy_nogrod
+		}
+
+		# Truce
+		add_truce_attacker_victory_effect = yes
+
+		# FP1: note the victory for future memorialisation via stele (if applicable).
+		scope:attacker = { fp1_remember_recent_conquest_victory_effect = yes }
+
+		# EP3: note gold gained from military assistance/join war contracts and their war contribution threshold
+		laamp_as_mercenary_payout_tooltip_effect = yes
+
+	}
+
+	on_white_peace_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = invasion_war_white_peace_desc_defender
+			}
+			desc = invasion_war_white_peace_desc
+		}
+	}
+
+	on_white_peace = {
+		scope:attacker = { show_pow_release_message_effect = yes }
+
+		# Prestige for the attacker's war allies
+		add_from_contribution_attackers = {
+			prestige = major_prestige_value
+			opinion = {
+				modifier = contributed_in_war
+			}
+		}
+
+		# Prestige for the defender's war allies
+		add_from_contribution_defenders = {
+			prestige = major_prestige_value
+			opinion = {
+				modifier = contributed_in_war
+			}
+		}
+
+		# Truce
+		add_truce_white_peace_effect = yes
+
+		# EP3: note gold gained from military assistance/join war contracts and their war contribution threshold
+		laamp_as_mercenary_payout_tooltip_effect = yes
+	}
+
+	on_defeat_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = lotr_wk_destroy_nogrod_defeat_defender_desc
+			}
+			triggered_desc = {
+				trigger = { scope:attacker = { is_local_player = yes } }
+				desc = lotr_wk_destroy_nogrod_defeat_attacker_desc
+			}
+		}
+	}
+
+	on_defeat = {
+
+ 		add_truce_attacker_defeat_effect = yes
+
+ 		scope:attacker = {
+ 			save_temporary_scope_as = loser
+ 		}
+
+ 		on_lost_aggression_war_discontent_loss = yes
+
+		# EP3: note gold gained from military assistance/join war contracts and their war contribution threshold
+		laamp_as_mercenary_payout_tooltip_effect = yes
+ 	}
+
+	war_name = "WK_DESTROY_NOGROD_WAR_NAME"
+	war_name_base = "WK_DESTROY_NOGROD_WAR_NAME"
+	cb_name = "WK_DESTROY_NOGROD_WAR_NAME"
+
+	interface_priority = 200
 }
 
 #####################

@@ -1307,7 +1307,7 @@ mardrukan_pikemen = {
 
 	counters = {
 		light_cavalry = 1
-		archers = 1
+		heavy_cavalry = 1
 	}
 
 	winter_bonus = {
@@ -1356,7 +1356,7 @@ mardrukan_infantry = {
 	
 	counters = {
 		pikemen = 1
-		heavy_cavalry = 1
+		archers = 1
 	}
 
 	winter_bonus = {
@@ -1683,6 +1683,53 @@ dragon_knight_horse_archers = {
 	ai_quality = { value = @cultural_maa_extra_ai_score }
 	icon = dragon_knight_horse_archers
 }
+
+rhunnic_war_drakes = {
+	access_through_subject = { lotr_orc_can_recruit_from_subject = no } #For orcs
+	can_recruit = { always = no }
+	type = monster
+
+	buy_cost = { gold = 350 }
+	low_maintenance_cost = { gold = 0.7 }
+	high_maintenance_cost = { gold = 2 }
+	provision_cost = @provisions_cost_cavalry_expensive
+
+	stack = 25
+	damage = 160
+	toughness = 80
+	pursuit = 10
+	screen = 50
+
+	counters = {
+		heavy_cavalry = 1.5
+		heavy_infantry = 1.5
+		light_cavalry = 1.5
+	}	
+
+	terrain_bonus = {
+		wetlands = { damage = -5 toughness = -5 pursuit = -5 screen = -5 }
+		plains = { damage = 10 toughness = 10 pursuit = 5 screen = 10 }
+		drylands = { damage = 20 toughness = 15 pursuit = 5 screen = 10 }
+		steppe = { damage = 20 toughness = 15 pursuit = 5 screen = 10 }
+		mountains = { damage = -5 toughness = -5 pursuit = -5 screen = -5 }
+		desert_mountains = { damage = 10 toughness = 10 pursuit = 5 screen = 10 }
+		hills = { damage = 10 toughness = 10 pursuit = 5 screen = 10 }
+		forest = { damage = -5 toughness = -5 pursuit = -5 screen = -5 }
+		mallorn_forest = { damage = -10 toughness = -10 pursuit = -5 screen = -5 }
+		deep_forest = { damage = -10 toughness = -10 pursuit = -5 screen = -5 }
+		jungle = { damage = -10 toughness = -10 pursuit = -5 screen = -5 }
+		halls = { damage = 10 toughness = 10 pursuit = 5 screen = 10 }
+	}
+
+	winter_bonus = {
+		normal_winter = { toughness = -2 damage = -5 }
+		harsh_winter = { toughness = -4 damage = -10 }
+	}
+	
+	ai_quality = { value = @cultural_maa_extra_ai_score }
+	icon = rhunnic_war_drakes
+}
+
 
 # Dale
 dale_bowmen = {

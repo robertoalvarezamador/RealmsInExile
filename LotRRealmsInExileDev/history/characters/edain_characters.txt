@@ -1062,6 +1062,7 @@ lineofhador5 = {
 	dna = hurin_dna
 
 	trait = education_martial_4
+	trait = education_martial_prowess_5
 	trait = brave
 	trait = wrathful
 	trait = diligent
@@ -1128,6 +1129,7 @@ lineofhador7 = {
 	prowess = 15
 
 	trait = education_martial_3
+	trait = education_martial_prowess_5
 	trait = compassionate
 	trait = arrogant
 	trait = wrathful
@@ -1241,6 +1243,7 @@ lineofhador10 = {
 	prowess = 27
 
 	trait = education_martial_4
+	trait = education_martial_prowess_5
 	trait = holy_warrior
 	trait = physique_good_3
 	trait = strong
@@ -1269,7 +1272,16 @@ lineofhador10 = {
 		}	
 	}	
 	504.6.8 = {
-		add_matrilineal_spouse = lineoffingolfin6
+		add_matrilineal_spouse = lineoffingolfin5
+	}
+	525.5.5 = {
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 	}
 }
 

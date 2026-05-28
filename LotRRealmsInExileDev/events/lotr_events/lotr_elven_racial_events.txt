@@ -420,7 +420,10 @@ elven_racial.0006 = { #Birth - single baby
 				age = 0
 				save_scope_as = child
 				after_creation = {
-					scope:child = { replace_unelven_traits = yes }
+					scope:child = { 
+						replace_unelven_traits = yes 
+						add_character_modifier = evil_racial_hatred
+					}
 				}
 			}
 			hidden_effect = {
@@ -721,7 +724,10 @@ elven_racial.0007 = { #Birth - twins
 				trait = twin
 				save_scope_as = child
 				after_creation = {
-					scope:child = { replace_unelven_traits = yes }
+					scope:child = {
+						replace_unelven_traits = yes
+						add_character_modifier = evil_racial_hatred
+					}
 				}
 			}
 			create_character = {
@@ -735,7 +741,10 @@ elven_racial.0007 = { #Birth - twins
 				trait = twin
 				save_scope_as = child_2
 				after_creation = {
-					scope:child_2 = { replace_unelven_traits = yes }
+					scope:child_2 = {
+						replace_unelven_traits = yes
+						add_character_modifier = evil_racial_hatred
+					}
 				}
 			}
 			hidden_effect = {
@@ -1208,10 +1217,10 @@ elven_racial.0100 = { #Correct historical elf ages
 		### The Elf-Fathers ###
 		# Nos Imin
 		character:lineofimin1 = { # Imin, first-awoken of the Elves
-			change_age = 4310
+			change_age = 640
 		}
 		character:lineofimin2 = { # Iminye, wife of Imin
-			change_age = 4307
+			change_age = 637
 		}
 		character:lineofimin3 = { # Indoglaure
 			change_age = 4260
@@ -1324,7 +1333,7 @@ elven_racial.0100 = { #Correct historical elf ages
 		### The Vanyar ###
 		# Nos Ingwe
 		character:lineofingwe1 = { # Ilion, Father of Ingwe
-			change_age = 4058
+			change_age = 388
 		}
 		character:lineofingwe2 = { # Ingwe, King of the Vanyar
 			change_age = 4005
@@ -1511,13 +1520,10 @@ elven_racial.0100 = { #Correct historical elf ages
 		character:lineoffingolfin3 = { # Aredhel
 			change_age = 1320
 		}
-		character:lineoffingolfin4 = { # Eol
-			change_age = 3795
-		}
-		character:lineoffingolfin5 = { # Argon
+		character:lineoffingolfin4 = { # Argon
 			change_age = 1110
 		}
-		character:lineoffingolfin6 = { # Idril
+		character:lineoffingolfin5 = { # Idril
 			change_age = 201
 		}
 		# Nos Finarfin
@@ -1714,9 +1720,9 @@ elven_racial.0100 = { #Correct historical elf ages
 		character:lineoforopher2 = { # Nemireth, wife of Oropher
 			change_age = 942
 		}
-		# Nos Bornmir
-		character:lineofbornmir1 = { # Bornmir, King of the Sirrandrai
-			change_age = 3100
+		# Nos Eol
+		character:lineofeol = { # Eol
+			change_age = 3795
 		}
 		# Daeron
 		character:lineofdaeron = { # Daeron, chief minstrel of Doriath
@@ -1763,15 +1769,32 @@ elven_racial.0100 = { #Correct historical elf ages
 		}
 
 		### The Nandor and Laiquendi ###
+		# Belweg
+		character:lineofbelweg1 = { # Belweg, father of Lenwe, grandfather of Bornmir
+			change_age = 81
+		}
+		character:lineofbelweg2 = { # Terenye, mother of Lenwe, grandmother of Bornmir
+			change_age = 3023
+		}
+		character:lineofbelweg3 = { # Terenmir, mother of Bornmir, sister of Lenwe
+			change_age = 112
+		}
+		character:lineofbelweg4 = { # Elvorn, father of Bornmir
+			change_age = 159
+		}
 		# Nos Lenwe
-		character:lineoflenwe1 = { # Lenwe
-			change_age = 3000
+		character:lineoflenwe1 = { # Lenwe, Leader of the Nandor
+			change_age = 3100
 		}
 		character:lineoflenwe2 = { # Eliniel, wife of Lenwe
-			change_age = 3319
+			change_age = 3419
 		}
 		character:lineoflenwe3 = { # Denethor, King of the Laiquendi
-			change_age = 3820
+			change_age = 3920
+		}
+		# Nos Bornmir
+		character:lineofbornmir1 = { # Bornmir, King of the Sirrandrai
+			change_age = 3900
 		}
 		# Nos Ithilbor
 		character:lineofithilbor1 = { # Ithilbor, chief of the Guest-elves
@@ -1828,14 +1851,14 @@ elven_racial.0100 = { #Correct historical elf ages
 		character:lineoflodveg2 = { #Laadesh
 			change_age = 110
 		}
-		# Enna-lai #TEMP
+		# Enna-lai
 		character:lineofalatatinn1 = { # Alaatatinn
 			change_age = 604
 		}
 		character:lineofalatatinn2 = { # Meleenn
 			change_age = 595
 		}
-		# Attea-lai #TEMP
+		# Attea-lai
 		character:lineoflatanal1 = { # Laatanaal
 			change_age = 201
 		}
@@ -2257,7 +2280,7 @@ elven_racial.0320 = { # Attempt to convert evil neighbors to a good faith
 			duel = {
 				skills = { martial prowess }
 				target = scope:conversion_target
-				50 = { # Succeed
+				30 = { # Succeed
 					desc = elven_racial.0320.a.success
 					compare_modifier = {
 						value = scope:duel_value
@@ -2274,7 +2297,9 @@ elven_racial.0320 = { # Attempt to convert evil neighbors to a good faith
 						root = { save_scope_as = actor }
 						scope:conversion_target = { save_scope_as = recipient }
 						trigger_event = religious_interaction.2002
-						scope:conversion_target.capital_county = { generate_new_good_faith = yes }
+						scope:conversion_target.capital_county = {
+							generate_new_good_faith = yes
+						}
 						scope:new_faith ?= { save_scope_as = conversion_faith }
 						hidden_effect = {
 							if = {
@@ -2333,7 +2358,7 @@ elven_racial.0320 = { # Attempt to convert evil neighbors to a good faith
 						}
 					}
 				}
-				50 = { # Failure
+				70 = { # Failure
 					desc = elven_racial.0320.a.failure
 					compare_modifier = {
 						value = scope:duel_value
@@ -2376,7 +2401,7 @@ elven_racial.0320 = { # Attempt to convert evil neighbors to a good faith
 			duel = {
 				skills = { intrigue diplomacy }
 				target = scope:conversion_target
-				50 = { # Succeed
+				30 = { # Succeed
 					desc = elven_racial.0320.a.success
 					compare_modifier = {
 						value = scope:duel_value
@@ -2393,7 +2418,9 @@ elven_racial.0320 = { # Attempt to convert evil neighbors to a good faith
 						root = { save_scope_as = actor }
 						scope:conversion_target = { save_scope_as = recipient }
 						trigger_event = religious_interaction.2002
-						scope:conversion_target.capital_county = { generate_new_good_faith = yes }
+						scope:conversion_target.capital_county = {
+							generate_new_good_faith = yes
+						}
 						scope:new_faith ?= { save_scope_as = conversion_faith }
 						hidden_effect = {
 							if = {
@@ -2453,7 +2480,7 @@ elven_racial.0320 = { # Attempt to convert evil neighbors to a good faith
 						}
 					}
 				}
-				50 = { # Failure
+				70 = { # Failure
 					desc = elven_racial.0320.a.failure
 					compare_modifier = {
 						value = scope:duel_value
@@ -2496,7 +2523,7 @@ elven_racial.0320 = { # Attempt to convert evil neighbors to a good faith
 			duel = {
 				skills = { learning stewardship }
 				target = scope:conversion_target
-				50 = { # Succeed
+				30 = { # Succeed
 					desc = elven_racial.0320.a.success
 					compare_modifier = {
 						value = scope:duel_value
@@ -2513,7 +2540,9 @@ elven_racial.0320 = { # Attempt to convert evil neighbors to a good faith
 						root = { save_scope_as = actor }
 						scope:conversion_target = { save_scope_as = recipient }
 						trigger_event = religious_interaction.2002
-						scope:conversion_target.capital_county = { generate_new_good_faith = yes }
+						scope:conversion_target.capital_county = { 
+							generate_new_good_faith = yes
+						}
 						scope:new_faith ?= { save_scope_as = conversion_faith }
 						hidden_effect = {
 							if = {
@@ -2573,7 +2602,7 @@ elven_racial.0320 = { # Attempt to convert evil neighbors to a good faith
 						}
 					}
 				}
-				50 = { # Failure
+				70 = { # Failure
 					desc = elven_racial.0320.a.failure
 					compare_modifier = {
 						value = scope:duel_value
@@ -3184,6 +3213,13 @@ elven_racial.1002 = { # Far Green Country
 			root = { remove_claim = prev }
 		}
 		add_trait = sailed_west
+		set_variable = {
+			name = sailed_west_date
+			value = current_year
+		}
+		create_character_memory = {
+			type = sailed_west_memory
+		}
 		#remove_character_flag = departing_for_valinor
 		custom_tooltip = {
 			text = sail_to_valinor
@@ -3333,6 +3369,13 @@ elven_racial.1004 = { # Elven lieges get a last chance to try to stop their vass
 						}
 					}
 					add_trait = sailed_west
+					set_variable = {
+						name = sailed_west_date
+						value = current_year
+					}
+					create_character_memory = {
+						type = sailed_west_memory
+					}
 					remove_character_flag = elf_trying_to_sail
 					hidden_effect = {
 						set_employer = title:k_tirion.holder
@@ -3363,6 +3406,13 @@ elven_racial.1004 = { # Elven lieges get a last chance to try to stop their vass
 				}
 			}
 			add_trait = sailed_west
+			set_variable = {
+				name = sailed_west_date
+				value = current_year
+			}
+			create_character_memory = {
+				type = sailed_west_memory
+			}
 			remove_character_flag = elf_trying_to_sail
 			hidden_effect = {
 				set_employer = title:k_tirion.holder
@@ -4606,7 +4656,7 @@ elven_racial.1228 = { # Morning chorus
 	option = { # How many songs can I recognize?
 		name = elven_racial.1228.b 
 		add_elven_hope_effect = { VALUE = medium_elven_hope_gain HOPE_EFFECT = effect_elven_hope_positive_event_choice }
-		add_learning_lifestyle_xp = 150
+		add_diplomacy_lifestyle_xp = 150
 	}
 }
 
@@ -4623,7 +4673,7 @@ elven_racial.1229 = { # A Vagrant Bird
 	}
 	option = { # How odd, but interesting
 		name = elven_racial.1229.a
-		add_learning_lifestyle_xp = 50
+		add_learning_lifestyle_xp = 150
 		stress_impact = {
 			compassionate = major_stress_impact_gain
 			callous = medium_stress_impact_loss
@@ -4632,12 +4682,11 @@ elven_racial.1229 = { # A Vagrant Bird
 	option = { # Let us at least feed it
 		name = elven_racial.1229.b
 		add_elven_hope_effect = { VALUE = minimal_elven_hope_gain HOPE_EFFECT = effect_elven_hope_positive_event_choice }
-		add_piety = minor_piety_gain
+		add_piety = major_piety_gain
 	}
 	option = { # Let's take him back, he's clearly shaken!
 		name = elven_racial.1229.c 
-		add_elven_hope_effect = { VALUE = medium_elven_hope_gain HOPE_EFFECT = effect_elven_hope_positive_event_choice }
-		add_piety = medium_piety_gain
+		add_elven_hope_effect = { VALUE = minor_elven_hope_gain HOPE_EFFECT = effect_elven_hope_positive_event_choice }
 		add_prestige = medium_prestige_gain
 	}
 }
@@ -4653,13 +4702,15 @@ elven_racial.1230 = { # Dead Fox
 		character = root
 		animation = sad
 	}
+	immediate = {
+		add_elven_hope_effect = { VALUE = minimal_elven_hope_loss HOPE_EFFECT = effect_elven_hope_negative_event_choice }
+	}
 	option = { # That sucks
-		name = elven_racial.1230.a
-		add_elven_hope_effect = { VALUE = minor_elven_hope_loss HOPE_EFFECT = effect_elven_hope_negative_event_choice }
+		name = elven_racial.1230.a 
+		add_elven_hope_effect = { VALUE = minimal_elven_hope_gain HOPE_EFFECT = effect_elven_hope_negative_event_choice }
 	}
 	option = { # Let's bury him
 		name = elven_racial.1230.b
-		add_elven_hope_effect = { VALUE = minimal_elven_hope_loss HOPE_EFFECT = effect_elven_hope_negative_event_choice }
 		add_piety = medium_piety_gain
 	}
 }

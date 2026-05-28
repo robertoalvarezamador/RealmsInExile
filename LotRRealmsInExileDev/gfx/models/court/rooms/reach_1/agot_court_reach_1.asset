@@ -1,0 +1,54 @@
+pdxmesh = {
+	name = "agot_court_reach_1_mesh"
+	file = "agot_court_reach_1.mesh"
+
+	meshsettings = {
+		name = "reach_1_floorShape"
+		index = 0
+		texture_diffuse = "highgarden_floor_2_diffuse.dds"
+		texture_normal = "highgarden_floor_normal.dds"
+		texture_specular = "highgarden_floor_2_properties.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+
+	meshsettings = {
+		name = "reach_1_wallsfrontShape"
+		index = 0
+		texture_diffuse = "highgarden_wallsfront_2_diffuse.dds"
+		texture_normal = "highgarden_wallsfront_normal.dds"
+		texture_specular = "highgarden_wallsfront_properties.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+
+
+	meshsettings = {
+		name = "reach_1_wallssidesShape"
+		index = 0
+		texture_diffuse = "highgarden_wallssides_2_diffuse.dds"
+		texture_normal = "highgarden_wallssides_normal.dds"
+		texture_specular = "highgarden_wallssides_properties.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+
+
+	meshsettings = {
+		name = "reach_1_windowsShape"
+		index = 0
+		texture_diffuse = "highgarden_windows_diffuse.dds"
+		texture_normal = "highgarden_windows_normal.dds"
+		texture_specular = "highgarden_windows_properties.dds"
+		shader = "portrait_attachment_alpha_to_coverage"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	
+	
+}
+
+
+entity = {
+	name = "agot_court_reach_1_entity"
+	pdxmesh = "agot_court_reach_1_mesh"
+}

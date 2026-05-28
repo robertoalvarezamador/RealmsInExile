@@ -99,6 +99,18 @@
  elven_racial.0300.desc: "[target.GetName] m'a rejeté."
  elven_racial.0300.a: "Les Elfes restent entre eux..."
  
+ elven_racial.0320.t: "Conseil elfique"
+ elven_racial.0320.desc: "Je me tiens devant [conversion_target.GetName], qui a accepté de mauvaise grâce de me recevoir dans sa salle. « Parle, Elfe. Dis ce que tu as à dire », exige [conversion_target.GetFirstName].\n\nJe dois veiller à choisir mes mots avec soin. Si je veux convaincre [conversion_target.GetTitledFirstName] de se détourner des ténèbres pour rejoindre la lumière et se [convert|E] à une [faith|E] d'[alignment_good|E], mes arguments devront être aussi précis et clairs que l'aube se levant sur une plaine grise."
+ elven_racial.0320.a: "Je ferai appel à son sens de l'honneur."
+ elven_racial.0320.a.tt: "Vous vous appuyez sur vos [skills|E] de [martial_i|E][martial|E] et de [prowess_i|E][prowess|E].\nSi vous #P réussissez#!, [conversion_target.GetTitledFirstName] se [Concept('convert','convertira')|E] à la foi [new_faith.GetName]."
+ elven_racial.0320.b: "Mes paroles inspireront la bonté et l'espoir en [conversion_target.GetHerHim]."
+ elven_racial.0320.b.tt: "Vous vous appuyez sur vos [skills|E] d'[intrigue_i|E][intrigue|E] et de [diplomacy_i|E][diplomacy|E].\nSi vous #P réussissez#!, [conversion_target.GetTitledFirstName] se [Concept('convert','convertira')|E] à la foi [new_faith.GetName]."
+ elven_racial.0320.c: "La splendeur de ma lumière saura [conversion_target.GetHerHim] convaincre."
+ elven_racial.0320.c.tt: "Vous vous appuyez sur vos [skills|E] d'[stewardship_i|E][stewardship|E] et d'[learning_i|E][learning|E].\nSi vous #P réussissez#!, [conversion_target.GetTitledFirstName] se [Concept('convert','convertira')|E] à la foi [new_faith.GetName]."
+ elven_racial.0320.a.success: "Vous convainquez [conversion_target.GetTitledFirstName] de se [convert|El]"
+ elven_racial.0320.a.failure: "[conversion_target.GetTitledFirstName] refuse de se [convert|El]"
+ elven_racial.0320.a.success.tt: "[conversion_target.GetTitledFirstName] s'est [converted|E] à la foi [new_faith.GetName]\n$EFFECT_LIST_BULLET$ La [faith|E] de [conversion_target.GetCapitalLocation.GetCounty.GetTitle.GetNameNoTier] devient [new_faith.GetName]"
+
 ### Introduction ###
 
  elven_racial.0500.t: "La Grâce des Premiers-Nés"
@@ -178,6 +190,7 @@
  elven_racial.1213.desc: "Dans une clairière silencieuse de la forêt de [destiny_forest_province.GetName], un oiseau rare volette, son plumage brillant une merveille fugace parmi les arbres anciens. Son chant est doux mais clair, un son rarement entendu même par ceux qui connaissent bien les bois. Pour un bref instant, tous les soucis du monde semblent s'élever, emportés sur le vol délicat de l'oiseau.\n\nUne telle vision est souvent prise comme un bon présage, un rappel que beauté et espoir perdurent même dans les plus anciens des lieux."
  elven_racial.1213.a: "Même les forêts les plus anciennes recèlent de nouvelles promesses."
  elven_racial.1213.b: "Un signe de beaux jours encore à venir."
+ elven_racial.1213.c: "C'est en effet une vision porteuse d'espoir."
 
  elven_racial.1214.t: "Errer dans les forêts : Réjouissances Enivrées"
  elven_racial.1214.desc: "Tandis que je chemine à travers les bois sereins de [destiny_forest_province.GetName], les rires de mes semblables atteignent mes oreilles bien avant que je ne les voie. Un groupe d'Elfes, leurs pas chancelants et leurs visages empourprés, titubent à travers les arbres, chantant des mélodies liliales, loin de leur composition habituelle.\n\nL'air autour d'eux est épais du parfum du vin et de la joie insouciante. Ils me saluent avec de larges sourires, m'offrant une coupe, m'exhortant à rejoindre leurs réjouissances."

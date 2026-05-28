@@ -614,23 +614,6 @@ d_korlea={
 	color2=white
 	color3=dark_purple
 	colored_emblem={
-		color1=yellow_light
-		texture="ce_tengwar_ungwe.dds"
-		instance={
-			position={ 0.775000 0.225000 }
-			scale={ 0.200000 0.200000 }
-			depth=8.010000
-		}
-
-		instance={
-			position={ 0.225000 0.775000 }
-			scale={ 0.200000 0.200000 }
-			depth=9.010000
-		}
-
-	}
-
-	colored_emblem={
 		color1=black
 		color2=white
 		texture="beta_03_a.dds"
@@ -641,22 +624,33 @@ d_korlea={
 	}
 
 	colored_emblem={
-		color1=white
-		color2=white
-		color3=grey
-		texture="ce_cc_arnor_04.dds"
+		color1=rgb { 255 206 134 }
+		texture="ce_tengwar_numen.dds"
 		instance={
-			scale={ 0.450000 0.450000 }
-			depth=12.010000
+			position={ 0.230000 0.230000 }
+			scale={ 0.200000 0.200000 }
+			depth=8.010000
+		}
+
+		instance={
+			position={ 0.770000 0.770000 }
+			scale={ 0.200000 0.200000 }
+			depth=11.010000
 		}
 
 	}
 
 	colored_emblem={
-		color1=yellow_light
-		texture="ce_tengwar_yanta.dds"
+		color1=rgb { 255 206 134 }
+		texture="ce_tengwar_ore.dds"
 		instance={
-			position={ 0.775000 0.775000 }
+			position={ 0.770000 0.230000 }
+			scale={ 0.200000 0.200000 }
+			depth=9.010000
+		}
+
+		instance={
+			position={ 0.230000 0.770000 }
 			scale={ 0.200000 0.200000 }
 			depth=10.010000
 		}
@@ -664,7 +658,19 @@ d_korlea={
 	}
 
 	colored_emblem={
-		color1=yellow_light
+		color1=white
+		color2=white
+		color3=grey
+		texture="cc_b_northmaer_e.dds"
+		instance={
+			scale={ 0.665000 0.665000 }
+			depth=12.010000
+		}
+
+	}
+
+	colored_emblem={
+		color1=rgb { 255 206 134 }
 		texture="ce_cc_edain_stars_05.dds"
 		instance={
 			position={ 0.900000 0.700000 }
@@ -711,17 +717,6 @@ d_korlea={
 			position={ 0.300000 0.100000 }
 			scale={ 0.200000 0.200000 }
 			depth=7.010000
-		}
-
-	}
-
-	colored_emblem={
-		color1=yellow_light
-		texture="ce_tengwar_ampa.dds"
-		instance={
-			position={ 0.225000 0.225000 }
-			scale={ 0.200000 0.200000 }
-			depth=11.010000
 		}
 
 	}
@@ -943,30 +938,58 @@ h_pharazain = {
 	
 }
 
-e_thani_hazad = {
-	pattern = "pattern_solid.dds"
-	color1 = { 0 0 40 }
-	color2 = { 0 0 40 }
-	colored_emblem = {
-		texture = "ce_thani_hazad_02.dds"
-		color1 = "yellow" 
-		color2 = "white" 
-		instance = { scale = { 0.67 0.67 } }
+e_thani_hazad = { #Edited by AresOrion
+	pattern="pattern_solid.dds"
+	color1=rgb { 0 0 40 }
+	color2=rgb { 0 0 40 }
+	colored_emblem={
+		color1=rgb { 209 153 71 }
+		color2=rgb { 255 255 255 }
+		color3=rgb { 181 160 130 }
+		texture="ce_thani_hazad_02.dds"
+		instance={
+			position={ 0.500000 0.490000 }
+			scale={ 0.670000 0.670000 }
+			depth=4.010000
+		}
+
 	}
-	colored_emblem = {
-		texture = "ce_tengwar_thule.dds"
-		color1 = "white" 
-		color2 = "white" 
-		instance = { scale = { 0.35 .35 } position = { 0.17 0.2 } } 
-		instance = { scale = { 0.35 .35 } position = { 0.83 0.85 } } 
+
+	colored_emblem={
+		color1=rgb { 222 192 134 }
+		color2=white
+		texture="ce_tengwar_hyarnen.dds"
+		instance={
+			position={ 0.195000 0.235000 }
+			scale={ 0.350000 0.350000 }
+		}
+
+		instance={
+			position={ 0.810000 0.810000 }
+			scale={ 0.350000 0.350000 }
+			depth=3.010000
+		}
+
 	}
-	colored_emblem = {
-		texture = "ce_tengwar_numen.dds"
-		color1 = "white" 
-		color2 = "white" 
-		instance = { scale = { 0.35 .35 } position = { 0.84 0.2 } } 
-		instance = { scale = { 0.35 .35 } position = { 0.2 0.85 } } 
-	}	
+
+	colored_emblem={
+		color1=rgb { 222 192 134 }
+		color2=white
+		texture="ce_tengwar_numen.dds"
+		instance={
+			position={ 0.795000 0.200000 }
+			scale={ 0.350000 0.350000 }
+			depth=1.010000
+		}
+
+		instance={
+			position={ 0.215000 0.805000 }
+			scale={ 0.350000 0.350000 }
+			depth=2.010000
+		}
+
+	}
+
 }
 
 e_bozisha_miraz = { #Please feel free to add something better!!

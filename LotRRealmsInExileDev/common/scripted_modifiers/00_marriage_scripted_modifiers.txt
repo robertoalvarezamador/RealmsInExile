@@ -1351,10 +1351,12 @@ marriage_ai_accept_modifier = { ###MARRIAGE SCRIPTED MODIFIERS###
 		trigger = {
 			scope:secondary_actor = {
 				is_elf = no #LotR
+				# effective_age > 29
 				fertility_age_equivalent > 29 #LotR
 				is_female = yes
 			}
 			scope:secondary_recipient = {
+				is_adult = yes
 				is_elf = no #LotR
 				is_nubile = yes #LotR
 				OR = {
@@ -1379,6 +1381,7 @@ marriage_ai_accept_modifier = { ###MARRIAGE SCRIPTED MODIFIERS###
 			}
 		}
 		target = scope:secondary_actor
+		# value = effective_age
 		value = fertility_age_equivalent #LotR
 		multiplier = -5.0
 		step = 1
@@ -1389,17 +1392,21 @@ marriage_ai_accept_modifier = { ###MARRIAGE SCRIPTED MODIFIERS###
 	compare_modifier = { # Recipient is VERY reluctant to betrothe old women to boys
 		trigger = {
 			scope:secondary_actor = {
+				# effective_age > 20
 				is_elf = no #LotR
 				fertility_age_equivalent > 20 #LotR
 				is_female = yes
 			}
 			scope:secondary_recipient = {
+				# is_adult = no
 				is_elf = no #LotR
 				is_nubile = no #LotR
 			}
 		}
 		target = scope:secondary_actor
+		# value = effective_age
 		value = fertility_age_equivalent #LotR
+		# multiplier = -5.0
 		multiplier = -10.0 #LotR
 		step = 1
 		offset = -20
@@ -1427,12 +1434,14 @@ marriage_ai_accept_modifier = { ###MARRIAGE SCRIPTED MODIFIERS###
 	}
 
 	modifier = { # A Recipient is unlikely to agree to a marriage where the Secondary_recipient is fertile and the Secondary_actor isn't even if Secondary_recipient has children
+		# add = -100
 		add = -200 #LotR
 		
 		scope:secondary_recipient = {
 			is_elf = no #LotR
 			OR = {
 				fertility > 0.1
+				# is_adult = no
 				is_nubile = no #LotR
 			}
 			OR = {
@@ -1456,18 +1465,20 @@ marriage_ai_accept_modifier = { ###MARRIAGE SCRIPTED MODIFIERS###
 			}
 			OR = {
 				is_female = no
+				# effective_age < 45
 				fertility_age_equivalent < 45 #LotR
 			}
 			any_child = { }
 		}
 		scope:secondary_actor = {
+			is_adult = yes
 			is_elf = no #LotR
 			is_nubile = yes #LotR
 			OR = {
 				fertility < 0.1
 				AND = {
 					is_female = yes
-					# age >= marriage_female_fertility_cutoff_age_value #LotR
+					# effective_age >= marriage_female_fertility_cutoff_age_value #LotR
 					fertility_age_equivalent >= 42 #LotR
 				}
 			}
@@ -1476,12 +1487,14 @@ marriage_ai_accept_modifier = { ###MARRIAGE SCRIPTED MODIFIERS###
 	}
 
 	modifier = { # A Recipient is VERY unlikely to agree to a marriage where the Secondary_recipient is fertile and the Secondary_actor isn't if Secondary_recipient doesn't have children
+		add = -200
 		add = -500 #LotR
 		
 		scope:secondary_recipient = {
 			is_elf = no #LotR
 			OR = {
 				fertility > 0.1
+				# is_adult = no
 				is_nubile = no #LotR
 			}
 			OR = {
@@ -1505,6 +1518,7 @@ marriage_ai_accept_modifier = { ###MARRIAGE SCRIPTED MODIFIERS###
 			}
 			OR = {
 				is_female = no
+				# effective_age < 45
 				fertility_age_equivalent < 45 #LotR
 			}
 			any_child = {
@@ -1512,13 +1526,14 @@ marriage_ai_accept_modifier = { ###MARRIAGE SCRIPTED MODIFIERS###
 			}
 		}
 		scope:secondary_actor = {
+			is_adult = yes
 			is_elf = no #LotR
 			is_nubile = yes #LotR
 			OR = {
 				fertility < 0.1
 				AND = {
 					is_female = yes
-					# age >= marriage_female_fertility_cutoff_age_value #LotR
+					# effective_age >= marriage_female_fertility_cutoff_age_value #LotR
 					fertility_age_equivalent >= 42 #LotR
 				}
 			}
@@ -1527,12 +1542,15 @@ marriage_ai_accept_modifier = { ###MARRIAGE SCRIPTED MODIFIERS###
 	}
 
 	modifier = { # A Recipient is VERY unlikely to agree to a marriage where the Secondary_recipient is a fertile woman and the Secondary_actor is an underage boy who won't become an adult before the woman is infertile
+		# add = -200
 		add = -800 #LotR
 		
 		scope:secondary_recipient = {
 			is_elf = no #LotR
 			is_female = yes
+			is_adult = yes
 			is_nubile = yes #LotR
+			# effective_age < 45
 			fertility_age_equivalent < 45 #LotR
 			OR = {
 				AND = {
@@ -1555,24 +1573,29 @@ marriage_ai_accept_modifier = { ###MARRIAGE SCRIPTED MODIFIERS###
 			}
 		}
 		scope:secondary_actor = {
+			# is_adult = no
 			is_elf = no #LotR
 			is_nubile = no #LotR
 		}
+		# marriage_fertile_age_reverse_value >= 43
 		marriage_fertile_age_reverse_value >= scope:secondary_recipient.bride_oldest_age
 		
 		desc = MARRY_LOW_FERTILITY_REASON
 	}
 
 	modifier = { # A Recipient is VERY unlikely to agree to a marriage where the Secondary_actor is a woman and the Secondary_recipient is an underage boy who won't become an adult before the woman is infertile
+		add = -200
 		add = -500 #LotR
 		
 		scope:secondary_actor = {
 			is_elf = no #LotR
 			is_female = yes
+			is_adult = yes
 			is_nubile = yes #LotR
 		}
 		scope:secondary_recipient = {
 			is_elf = no #LotR
+			# is_adult = no
 			is_nubile = no #LotR
 			OR = {
 				AND = {
@@ -1594,6 +1617,7 @@ marriage_ai_accept_modifier = { ###MARRIAGE SCRIPTED MODIFIERS###
 				}
 			}
 		}
+		# marriage_fertile_age_value >= 43
 		marriage_fertile_age_value >= scope:secondary_actor.bride_oldest_age
 		
 		desc = MARRY_LOW_FERTILITY_REASON
@@ -1612,6 +1636,7 @@ marriage_ai_accept_modifier = { ###MARRIAGE SCRIPTED MODIFIERS###
 		add = 10
 
 		scope:secondary_recipient = {
+			is_adult = yes
 			is_nubile = yes #LotR
 			NOR = {
 				dynasty = scope:recipient.dynasty
@@ -1632,6 +1657,7 @@ marriage_ai_accept_modifier = { ###MARRIAGE SCRIPTED MODIFIERS###
 	modifier = {
 		add = -10
 		scope:secondary_recipient = {
+			is_adult = yes
 			is_nubile = yes #LotR
 			OR = {		
 				is_councillor_of = scope:recipient
@@ -1924,13 +1950,8 @@ marriage_ai_accept_modifier = { ###MARRIAGE SCRIPTED MODIFIERS###
 		trigger = {
 			scope:secondary_recipient = {
 				is_elf = no #LotR
-				trigger_if = { #LotR
-					limit = { is_male = no }
-					fertility_age_equivalent > 20
-				}
-				trigger_else = { #LotR
-					age > middle_age
-				}
+				# effective_age > 20
+				fertility_age_equivalent > 20 #LotR
 				OR = {
 					dynasty = scope:recipient.dynasty
 					is_close_or_extended_family_of = scope:recipient
@@ -1939,7 +1960,7 @@ marriage_ai_accept_modifier = { ###MARRIAGE SCRIPTED MODIFIERS###
 		}
 		add = {
 			value = scope:secondary_recipient.fertility_age_equivalent #LotR
-			subtract = bride_middle_age #LotR
+			subtract = scope:secondary_recipient.bride_middle_age #LotR
 		}
 		desc = MARRIAGE_DESPERATION
 	}
@@ -2081,9 +2102,26 @@ marriage_ai_accept_modifier = { ###MARRIAGE SCRIPTED MODIFIERS###
 		add = -250
 
 		## Triggers
+		scope:recipient.culture = { has_cultural_parameter = dislikes_marrying_outside_adunai_heritage }
+		NOT = {
+			scope:actor.culture = { 
+				lotr_culture_has_adunaic_supremacy_tradition = yes
+			}
+		}
+		
+		## Description
+		desc = TRADITION_PENALTY_BLACKNUMENOREAN
+	}
+
+	modifier = { # Further malus if the Adunai in question is a Prince of the Balan-Lai
+		## Actual modifier
+		add = -250
+
+		## Triggers
 		scope:recipient = {
-			culture = {
-				has_cultural_parameter = dislikes_marrying_outside_adunai_heritage
+			AND = {
+				culture = { has_cultural_parameter = dislikes_marrying_outside_adunai_heritage }
+				has_trait = balan_lai_member
 			}
 		}
 		NOT = {
@@ -2093,7 +2131,7 @@ marriage_ai_accept_modifier = { ###MARRIAGE SCRIPTED MODIFIERS###
 		}
 		
 		## Description
-		desc = TRADITION_PENALTY_BLACKNUMENOREAN
+		desc = BALAN_LAI_ADUNAIC
 	}
 
 #	modifier = {

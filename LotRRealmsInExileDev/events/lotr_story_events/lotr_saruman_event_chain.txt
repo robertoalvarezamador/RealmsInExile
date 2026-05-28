@@ -44,20 +44,37 @@ saruman_event_chain.0001 = { # My Search for the One
 		trigger = { exists = scope:palantir_orthanc }
 	}
 
+	trigger = {
+		character:lineofsauron ?= {
+			is_alive = yes 
+		}
+		OR = {
+			any_character_artifact = { # You own any Palantir
+				has_variable = palantir
+			}
+			NOT = { # Either you own the Palantir of Orthanc or no one owns the Palantir
+				any_artifact = {
+					has_variable = palantir_orthanc
+					NOT = { owner ?= root }
+				}
+			}
+		}
+	}
+
 	immediate = {
 		character:lineofsauron = { save_scope_as = sauron }
 		if = {
 			limit = {
 				NOT = {
 					any_artifact = {
-						has_variable = palantir_orthanc
+						has_variable = palantir # If you've got another Palantir somehow, just use it
 					}
 				}
 			}
 			create_artifact_palantir_orthanc_effect = { OWNER = this }
 		}
 		random_character_artifact = {
-			limit = { has_variable = palantir_orthanc }
+			limit = { has_variable = palantir }
 			save_scope_as = palantir_orthanc
 		}
 		remove_character_flag = saruman_undecided
@@ -708,6 +725,8 @@ saruman_event_chain.2001 = { # The Palantír
 		add_stress = medium_stress_impact_gain
 		remove_trait = just
 		add_trait = callous
+		remove_character_modifier = evil_racial_hatred
+		add_character_modifier = good_racial_hatred
 		if = {
 			limit = {
 				coronation_trigger = yes
@@ -727,6 +746,10 @@ saruman_event_chain.2001 = { # The Palantír
 		if = { #Buff Saruman if the "Flame of Udûn" game rule is selected
 			limit = { has_game_rule = apocalyptic_sauron_strength }
 			add_character_modifier = sauron_strengthened_4_modifier
+		}
+		if = { #Buff Saruman if the "Flame of Udûn" game rule is selected
+			limit = { has_game_rule = apocalyptic_gondor_strength }
+			remove_character_modifier = gondor_strengthened_4_modifier
 		}
 		trigger_event = { # Build me an army worth of Mordor
 			id = saruman_event_chain.2002
@@ -1986,7 +2009,7 @@ saruman_event_chain.2030 = { # The Petty Kings of Dunland
 	}
 	lower_left_portrait = scope:dunlandfellsruler
 	lower_right_portrait = scope:dathabharuler
-	lower_center_portrait = scope:thirdruler
+	lower_center_portrait = scope:dunfearanruler
 	right_portrait = {
 		character = scope:warmonger
 		animation = anger
@@ -1999,7 +2022,7 @@ saruman_event_chain.2030 = { # The Petty Kings of Dunland
 				exists = title:d_dunlandfells.holder
 				NOT = {
 					title:d_dunlandfells.holder = root
-				}
+				}	
 			}
 			title:d_dunlandfells.holder = { save_scope_as = dunlandfellsruler }
 		}
@@ -2022,7 +2045,7 @@ saruman_event_chain.2030 = { # The Petty Kings of Dunland
 					root = { has_title = title:d_dunfearan }
 				}
 			}
-			title:d_dunfearan.holder = { save_scope_as = thirdruler }
+			title:d_dunfearan.holder = { save_scope_as = dunfearanruler }
 		}
 		if = {
 			limit = {
@@ -2077,6 +2100,7 @@ saruman_event_chain.2030 = { # The Petty Kings of Dunland
 				days = 1
 			}
 		}
+		
 		ai_chance = {
 			base = 0 # LotR: This should be tied to WotR mode.
 			modifier = { # Game Rule
@@ -2127,12 +2151,12 @@ saruman_event_chain.2030 = { # The Petty Kings of Dunland
 		}
 	}
 
-	option = { # Send Emissary to potential third ruler
+	option = { # Send Emissary to potential ruler of Dunfearan
 		name = saruman_event_chain.2030.c
-		trigger = { exists = scope:thirdruler }
+		trigger = { exists = scope:dunfearanruler }
 		custom_tooltip = saruman_event_chain.2030.c.tt
-		add_character_flag = offer_to_thirdruler
-		scope:thirdruler = {
+		add_character_flag = offer_to_dunfearan
+		scope:dunfearanruler = {
 			trigger_event = {
 				id = saruman_event_chain.2031
 				days = 1
@@ -2181,14 +2205,14 @@ saruman_event_chain.2030 = { # The Petty Kings of Dunland
 			if = {
 				limit ={
 					exists = scope:dunlandfellsruler
-					exists = scope:thirdruler
+					exists = scope:dunfearanruler
 					scope:dunlandfellsruler = {
-						NOT = { any_war_enemy = { this = scope:thirdruler } }
+						NOT = { any_war_enemy = { this = scope:dunfearanruler } }
 					}
 				}
 				scope:dunlandfellsruler = {
-					create_alliance = scope:thirdruler
-					scope:thirdruler = {
+					create_alliance = scope:dunfearanruler
+					scope:dunfearanruler = {
 						add_opinion = {
 							target = scope:dunlandfellsruler
 							modifier = event_negotiated_alliance_opinion
@@ -2199,14 +2223,14 @@ saruman_event_chain.2030 = { # The Petty Kings of Dunland
 			if = {
 				limit ={
 					exists = scope:dathabharuler
-					exists = scope:thirdruler
+					exists = scope:dunfearanruler
 					scope:dathabharuler = {
-						NOT = { any_war_enemy = { this = scope:thirdruler } }
+						NOT = { any_war_enemy = { this = scope:dunfearanruler } }
 					}
 				}
 				scope:dathabharuler = {
-					create_alliance = scope:thirdruler
-					scope:thirdruler = {
+					create_alliance = scope:dunfearanruler
+					scope:dunfearanruler = {
 						add_opinion = {
 							target = scope:dathabharuler
 							modifier = event_negotiated_alliance_opinion
@@ -2468,7 +2492,7 @@ saruman_event_chain.2032 = { # A High King Bends the Knee
 
 		remove_character_flag = offer_to_dunlandfells
 		remove_character_flag = offer_to_dathabha
-		remove_character_flag = offer_to_thirdruler
+		remove_character_flag = offer_to_dunfearan
 	}
 }
 
@@ -2491,8 +2515,8 @@ saruman_event_chain.2033 = { # An Offer Refused
 							has_character_flag = offer_to_dathabha
 						}
 						OR = {
-							NOT = { exists = scope:thirdruler }
-							has_character_flag = offer_to_thirdruler
+							NOT = { exists = scope:dunfearanruler }
+							has_character_flag = offer_to_dunfearan
 						}
 					}
 				}
@@ -2585,16 +2609,16 @@ saruman_event_chain.2033 = { # An Offer Refused
 		}
 	}
 
-	option = { # Send Emissary to potential third ruler
+	option = { # Send Emissary to potential ruler of Dunfearan
 		name = saruman_event_chain.2030.c
 		trigger = {
-			exists = scope:thirdruler
-			NOT = { has_character_flag = offer_to_thirdruler }
+			exists = scope:dunfearanruler
+			NOT = { has_character_flag = offer_to_dunfearan }
 		}
 		custom_tooltip = saruman_event_chain.2030.c.tt
-		add_character_flag = offer_to_thirdruler
+		add_character_flag = offer_to_dunfearan
 		add_character_flag = saruman_dunlendings_bent
-		scope:thirdruler = {
+		scope:dunfearanruler = {
 			trigger_event = {
 				id = saruman_event_chain.2031
 				days = 1
@@ -2643,14 +2667,14 @@ saruman_event_chain.2033 = { # An Offer Refused
 			if = {
 				limit ={
 					exists = scope:dunlandfellsruler
-					exists = scope:thirdruler
+					exists = scope:dunfearanruler
 					scope:dunlandfellsruler = {
-						NOT = { any_war_enemy = { this = scope:thirdruler } }
+						NOT = { any_war_enemy = { this = scope:dunfearanruler } }
 					}
 				}
 				scope:dunlandfellsruler = {
-					create_alliance = scope:thirdruler
-					scope:thirdruler = {
+					create_alliance = scope:dunfearanruler
+					scope:dunfearanruler = {
 						add_opinion = {
 							target = scope:dunlandfellsruler
 							modifier = event_negotiated_alliance_opinion
@@ -2661,14 +2685,14 @@ saruman_event_chain.2033 = { # An Offer Refused
 			if = {
 				limit ={
 					exists = scope:dathabharuler
-					exists = scope:thirdruler
+					exists = scope:dunfearanruler
 					scope:dathabharuler = {
-						NOT = { any_war_enemy = { this = scope:thirdruler } }
+						NOT = { any_war_enemy = { this = scope:dunfearanruler } }
 					}
 				}
 				scope:dathabharuler = {
-					create_alliance = scope:thirdruler
-					scope:thirdruler = {
+					create_alliance = scope:dunfearanruler
+					scope:dunfearanruler = {
 						add_opinion = {
 							target = scope:dathabharuler
 							modifier = event_negotiated_alliance_opinion
@@ -2687,7 +2711,7 @@ saruman_event_chain.2033 = { # An Offer Refused
 		add_character_flag = saruman_dunlendings_crushed
 		remove_character_flag = offer_to_dunlandfells
 		remove_character_flag = offer_to_dathabha
-		remove_character_flag = offer_to_thirdruler
+		remove_character_flag = offer_to_dunfearan
 		ai_chance = {
 			base = 0 # LotR: This should be tied to WotR mode.
 			modifier = { # Game Rule
@@ -3515,6 +3539,9 @@ saruman_event_chain.2050 = { # The Question of the Horselords
 	}
 
 	option = { # Gather the Dunlendings and Uruk-hai. We shall subjugate the Rohirrim in a single swoop
+		trigger = {
+			NOT = { root = { is_at_war_with = title:k_rohan.holder } }
+		}
 		name = saruman_event_chain.2050.b
 		debug_log = "Isengard: The Question of Rohan... Blitzkrieg"
 		custom_tooltip = saruman_event_chain.2050.b.tt
@@ -3592,12 +3619,13 @@ saruman_event_chain.2051 = { # An Ultimatum from Isengard
 	}
 
 	option = { # How can we hope to defeat such evil?
+		trigger = {
+			highest_held_title_tier < tier_empire
+			NOT = { root = { is_at_war_with = title:k_isengard.holder } }
+		}
 		name = saruman_event_chain.2051.b
 		debug_log = "Isengard: Rohan Surrenders without a Fight"
 		## An imperial Rohan would never submit
-		trigger = {
-			highest_held_title_tier < tier_empire
-		}
 		## If Isengard is not Empire tier, it needs to be...
 		scope:saruman = {
 			if = {
@@ -4317,8 +4345,13 @@ saruman_event_chain.2064 = { # The Death of Theodred ( Theodred Perspective )
 		death = {
 			death_reason = death_wounded_2
 		}
-		title:k_rohan.holder = { # Theoden is informed.
-			trigger_event = saruman_event_chain.2066
+		if = {
+			limit = {
+				title:k_rohan.holder = character:lineofeorl28 # Only trigger if Theoden holds Rohan
+			}
+			title:k_rohan.holder = { # Theoden is informed.
+				trigger_event = saruman_event_chain.2066
+			}
 		}
 	}
 }
@@ -4344,8 +4377,13 @@ saruman_event_chain.2065 = { # The Maiming of Theodred ( Theodred Perspective )
 			add_trait = disfigured
 			add_trait = one_legged
 		}
-		title:k_rohan.holder = { # Theoden is informed.
-			trigger_event = saruman_event_chain.2067
+		if = {
+			limit = {
+				title:k_rohan.holder = character:lineofeorl28 # Only trigger if Theoden holds Rohan
+			}
+			title:k_rohan.holder = { # Theoden is informed.
+				trigger_event = saruman_event_chain.2067
+			}
 		}
 	}
 }

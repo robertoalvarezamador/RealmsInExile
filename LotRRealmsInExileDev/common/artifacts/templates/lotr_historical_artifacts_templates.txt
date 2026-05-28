@@ -16,8 +16,6 @@ throne_template = {
 
 	fallback = {
 	}
-
-	unique = yes
 }
 
 
@@ -36,7 +34,6 @@ artifact_crafting_dummy_template = {
 
 	fallback = {
 	}
-	unique = yes
 }
 
 
@@ -594,6 +591,50 @@ durins_helm_template = {
 	fallback = {
 		monthly_dynasty_prestige_mult = 0.1
 		monthly_prestige = 1
+	}
+
+	ai_score = {
+		value = 100
+	}
+
+	unique = yes
+}
+
+wildwood_cupboard_template = {
+	can_equip = {
+		always = yes
+	}
+
+	can_benefit = {
+		always = yes
+	}
+
+	fallback = {
+		#avari_opinion = 10 #throwing an error
+		monthly_prestige = 0.5
+		court_grandeur_baseline_add = 2
+	}
+
+	ai_score = {
+		value = 100
+	}
+
+	unique = yes
+}
+
+creation_of_the_seven_fathers_template = {
+	can_equip = {
+		always = yes
+	}
+	
+	can_benefit = {
+		is_dwarf = yes
+	}
+
+	fallback = {
+		learning = 1
+		diplomacy = 1
+		monthly_prestige = 0.20
 	}
 
 	ai_score = {
@@ -2229,8 +2270,6 @@ statue_of_pharazon_template = {
 		court_grandeur_baseline_add = 2
 		monthly_dynasty_prestige = 0.05
 	}
-
-	unique = yes
 }
 
 gondor_relic_template = {
@@ -2251,8 +2290,6 @@ gondor_relic_template = {
 		court_grandeur_baseline_add = 5
 		monthly_prestige = 0.5
 	}
-
-	unique = yes
 }
 
 dagger_westernesse_template = {
@@ -2276,8 +2313,6 @@ dagger_westernesse_template = {
 		prowess_no_portrait = 10
 		# murder_scheme_power_add = 20 # Causes an error - Brice to check
 	}
-
-	unique = yes
 }
 
 elven_relic_misc_template = {
@@ -2298,8 +2333,6 @@ elven_relic_misc_template = {
 		monthly_prestige = 0.5
 
 	}
-
-	unique = yes
 }
 
 elven_relic_pedestal_template = {
@@ -2317,8 +2350,6 @@ elven_relic_pedestal_template = {
 		monthly_prestige = 0.5
 		court_grandeur_baseline_add = 5
 	}
-
-	unique = yes
 }
 
 statue_of_varda_template = {
@@ -2334,8 +2365,6 @@ statue_of_varda_template = {
 		court_grandeur_baseline_add = 2
 		monthly_dynasty_prestige = 0.05
 	}
-
-	unique = yes
 }
 
 stonesinger_tablet_template = {
@@ -2353,8 +2382,6 @@ stonesinger_tablet_template = {
 		monthly_prestige = 0.5
 		court_grandeur_baseline_add = 4
 	}
-
-	unique = yes
 }
 
 apysaic_relic_template = {
@@ -2375,8 +2402,6 @@ apysaic_relic_template = {
 		monthly_prestige = 0.5
 		court_grandeur_baseline_add = 3
 	}
-
-	unique = yes
 }
 
 haradrim_relic_template = {
@@ -2394,8 +2419,6 @@ haradrim_relic_template = {
 		monthly_prestige = 0.5
 		court_grandeur_baseline_add = 3
 	}
-
-	unique = yes
 }
 
 orc_relic_template = {
@@ -2416,8 +2439,6 @@ orc_relic_template = {
 		monthly_prestige = 0.5
 		court_grandeur_baseline_add = 3
 	}
-
-	unique = yes
 }
 
 dorwinrim_relic_template = {
@@ -2438,8 +2459,6 @@ dorwinrim_relic_template = {
 		monthly_prestige = 0.5
 		court_grandeur_baseline_add = 4
 	}
-
-	unique = yes
 }
 
 khyan_relic_template = {
@@ -2457,8 +2476,6 @@ khyan_relic_template = {
 		monthly_prestige = 0.5
 		court_grandeur_baseline_add = 4
 	}
-
-	unique = yes
 }
 
 crocodile_mummy_template = {
@@ -2666,8 +2683,6 @@ statue_of_elros_template = {
 		court_grandeur_baseline_add = 3
 		monthly_dynasty_prestige = 0.08
 	}
-
-	unique = yes
 }
 
 aldarion_erendis_template = {
@@ -2823,6 +2838,7 @@ crown_of_bn_template = {
 		monthly_prestige = 0.5
 		vassal_limit = 5
 	}
+
 	unique = yes
 }
 
@@ -2841,6 +2857,7 @@ galvorn_armour_template = {
 		prowess = 11
 		monthly_prestige = 0.5
 	}
+
 	unique = yes
 }
 
@@ -2885,24 +2902,6 @@ holy_circlet_of_mythra_template = {
 	unique = yes
 }
 
-
-artifact_crafting_dummy_template = {
-	can_equip = {
-		always = no
-	}
-
-	can_benefit = {
-	}
-
-	can_reforge = {
-		always = no
-	}
-
-	fallback = {
-	}
-	unique = yes
-}
-
 spear_amav_template = {
 	can_equip = {
 		always = yes
@@ -2910,15 +2909,7 @@ spear_amav_template = {
 
 	# can this character benefit from the full modifiers of the artifact?
 	can_benefit = {
-		OR = {
-			culture = { has_cultural_pillar = heritage_mumakani }
-			culture = { has_cultural_pillar = heritage_geshan }
-			culture = { has_cultural_pillar = heritage_kirani }
-			culture = { has_cultural_pillar = heritage_hathorim }
-			culture = { has_cultural_pillar = heritage_magri }
-			culture = { has_cultural_pillar = heritage_shayn }
-			culture = { has_cultural_pillar = heritage_sare }
-		}
+		culture = { has_cultural_parameter = heritage_family_haradrim }
 	}
 
 	# if a given character does not pass the "can_benefit" trigger then this modifier will be applied instead.
@@ -2938,14 +2929,11 @@ eriador_rune_stone_template = {
 	# can this character benefit from the full modifiers of the artifact?
 	can_benefit = {
 		OR = {
-			culture = { has_cultural_pillar = heritage_daen_lintis }
-			culture = { has_cultural_pillar = heritage_northron }
+			culture = { has_cultural_parameter = heritage_group_haladin }
+			culture = { has_cultural_parameter = heritage_group_northmen }
 			culture = { has_cultural_pillar = heritage_eriadorim }
 			culture = { has_cultural_pillar = heritage_hathorim }
-			culture = { has_cultural_pillar = heritage_daen_coentis	 }
-			culture = { has_cultural_pillar = heritage_danan_lin }
 			culture = { has_cultural_pillar = heritage_druedain }
-			culture = { has_cultural_pillar = heritage_eotheod }
 		}
 	}
 
@@ -2954,6 +2942,24 @@ eriador_rune_stone_template = {
 		learning = 1
 		monthly_prestige = 0.5
 	}
+}
 
-	unique = yes
+crown_of_amav_template = {
+	can_equip = {
+		always = yes
+	}
+
+	# can this character benefit from the full modifiers of the artifact?
+	can_benefit = {
+		OR = {
+			culture = { has_cultural_parameter = heritage_group_mumakani }
+			religion = religion:mumakan_religion
+		}
+	}
+
+	# if a given character does not pass the "can_benefit" trigger then this modifier will be applied instead.
+	fallback = {
+		monthly_prestige = 0.15
+		monthly_dynasty_prestige = 0.05
+	}
 }

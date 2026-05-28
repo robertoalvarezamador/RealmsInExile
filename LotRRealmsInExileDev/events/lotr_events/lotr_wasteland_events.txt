@@ -522,9 +522,7 @@ wastelands.0006 = {
 					OR = {
 						is_dwarf = yes
 						is_orc = yes
-						is_nazgul = yes
-						is_istari = yes
-						is_maiar = yes
+						cannot_be_killed = yes
 					}
 				}
 				every_sub_realm_county = {
@@ -1661,6 +1659,163 @@ wastelands.0100 = {
 		scope:obstacle_province = { remove_cleaned_blockers_effect = yes }
 	}
 }
+
+### Settling Wastelands as Laamp, leaving a courtier in charge
+wastelands.0200 = {
+	content_source = realms_dlc
+	type = character_event
+	title = wastelands.0200.t
+	desc = wastelands.0200.desc
+	theme = laamp
+
+	left_portrait = {
+		character = scope:first_candidate
+		animation = personality_compassionate
+	}
+
+	right_portrait = {
+		character = scope:second_candidate
+		animation = personality_rational
+	}
+
+	lower_right_portrait = {
+		character = scope:third_candidate
+	}
+	lower_center_portrait = {
+		character = scope:fourth_candidate
+	}
+	lower_left_portrait = {
+		character = scope:fifth_candidate
+	}
+
+	immediate = {
+		root.location.county = { save_scope_as = new_settlement_county }
+		random_courtier_or_guest = { 
+			limit = { is_lotr_adult = yes }
+			save_scope_as = first_candidate 
+		}
+		random_courtier_or_guest = {
+			limit = { 
+				NOT = { this = scope:first_candidate }
+				is_lotr_adult = yes
+			}
+			save_scope_as = second_candidate
+		}
+		random_courtier_or_guest = {
+			limit = { 
+				NOT = { this = scope:first_candidate }
+				NOT = { this = scope:second_candidate }
+				is_lotr_adult = yes
+			}
+			save_scope_as = third_candidate
+		}
+		random_courtier_or_guest = {
+			limit = { 
+				NOT = { this = scope:first_candidate }
+				NOT = { this = scope:second_candidate }
+				NOT = { this = scope:third_candidate }
+				is_lotr_adult = yes
+			}
+			save_scope_as = fourth_candidate
+		}
+		random_courtier_or_guest = {
+			limit = { 
+				NOT = { this = scope:first_candidate }
+				NOT = { this = scope:second_candidate }
+				NOT = { this = scope:third_candidate }
+				NOT = { this = scope:fourth_candidate }
+				is_lotr_adult = yes
+			}
+			save_scope_as = fifth_candidate
+		}
+	}
+
+	option = { # Candidate 1
+		name = wastelands.0200.a
+		lotr_delete_settlers_train_effect = yes
+		scope:first_candidate = { 
+			save_scope_as = actor
+			lotr_laamp_colonisation_effect = yes
+		}
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = wastelands.0200.a.tt
+			left_icon = scope:actor
+		}
+	}
+
+	option = { # Candidate 2
+		name = wastelands.0200.b
+		trigger = { exists = scope:second_candidate }
+		lotr_delete_settlers_train_effect = yes
+		scope:second_candidate = { 
+			save_scope_as = actor
+			lotr_laamp_colonisation_effect = yes
+		}
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = wastelands.0200.b.tt
+			left_icon = scope:actor
+		}
+	}
+
+	option = { # Candidate 3
+		name = wastelands.0200.c
+		trigger = { exists = scope:third_candidate }
+		lotr_delete_settlers_train_effect = yes
+		scope:third_candidate = { 
+			save_scope_as = actor
+			lotr_laamp_colonisation_effect = yes
+		}
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = wastelands.0200.c.tt
+			left_icon = scope:actor
+		}
+	}
+
+	option = { # Candidate 4
+		name = wastelands.0200.d
+		trigger = { exists = scope:fourth_candidate }
+		lotr_delete_settlers_train_effect = yes
+		scope:fourth_candidate = { 
+			save_scope_as = actor
+			lotr_laamp_colonisation_effect = yes
+		}
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = wastelands.0200.d.tt
+			left_icon = scope:actor
+		}
+	}
+
+	option = { # Candidate 5
+		name = wastelands.0200.e
+		trigger = { exists = scope:fifth_candidate }
+		lotr_delete_settlers_train_effect = yes
+		scope:fifth_candidate = { 
+			save_scope_as = actor
+			lotr_laamp_colonisation_effect = yes
+		}
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = wastelands.0200.e.tt
+			left_icon = scope:actor
+		}
+	}
+	
+	option = { # New candidates please
+		name = wastelands.0200.f
+		custom_tooltip = wastelands.0200.f.tt
+		clear_saved_scope = first_candidate
+		clear_saved_scope = second_candidate
+		clear_saved_scope = third_candidate
+		clear_saved_scope = fourth_candidate
+		clear_saved_scope = fifth_candidate
+		trigger_event = wastelands.0200
+	}
+}
+	
 
 ######################
 #					 #
@@ -11761,6 +11916,21 @@ wastelands.3305 = {
 	}
 }
 
+wastelands.9997 = {
+	hidden = yes
+	trigger = { scope:scoped_county.title_province = { has_ongoing_construction = no } }
+
+	immediate = {
+		if = {
+			limit = {
+				scope:scoped_county.holder = scope:temporary_title_holder 
+				scope:scoped_county.title_province = { has_ongoing_construction = no }
+			}
+			ai_attempt_to_build_building_effect = yes
+		}
+	}
+}
+
 wastelands.9998 = {
 	hidden = yes
 
@@ -11775,26 +11945,42 @@ wastelands.9999 = {
 	theme = diplomacy
 	trigger = {
 		exists = scope:scoped_county
+		exists = scope:scoped_county.holder
 	}
 	immediate = {
+		scope:scoped_county.holder = { save_scope_as = original_title_holder }
+
+		# error_log = "[original_title_holder.GetLogName] | WAC | Original Title Holder"
+		# error_log = "[temporary_title_holder.GetLogName] | WAC | Temporary Title Holder"
+		# error_log = "[scoped_county.GetLogName] | WAC | Title To Transfer"
+
 		lotr_WAC_transfer_titles_effect = {
 			COUNTY = scope:scoped_county
 			HOLDER = scope:temporary_title_holder
 		}
-		scope:original_title_holder = {
-			switch = {
-				trigger = government_has_flag
-				government_is_tribal = { scope:temporary_title_holder = { change_government = tribal_government } }
-				government_is_celestial = { scope:temporary_title_holder = { change_government = celestial_government } }
-				government_is_clan = { scope:temporary_title_holder = { change_government = clan_government } }
-				government_is_elven = { scope:temporary_title_holder = { change_government = elven_government } }
-				government_is_feudal = { scope:temporary_title_holder = { change_government = feudal_government } }
-				government_is_hobbit = { scope:temporary_title_holder = { change_government = hobbit_government } }
-				government_is_nomadic = { scope:temporary_title_holder = { change_government = nomad_government } }
-				government_is_oligarchy = { scope:temporary_title_holder = { change_government = oligarchy_government } }
-				government_is_orcish = { scope:temporary_title_holder = { change_government = orcish_government } }
+		if = {
+			limit = {
+				scope:temporary_title_holder = { is_ruler = yes highest_held_title_tier >= tier_county }
+				scope:original_title_holder = { is_ruler = yes highest_held_title_tier >= tier_county }
+			}
+			# error_log = "WAC | Set government of [original_title_holder.GetLogName]"
+			scope:original_title_holder = {
+				switch = {
+					trigger = government_has_flag
+					government_is_tribal = { scope:temporary_title_holder = { change_government = tribal_government } }
+					government_is_celestial = { scope:temporary_title_holder = { change_government = celestial_government } }
+					government_is_clan = { scope:temporary_title_holder = { change_government = clan_government } }
+					government_is_elven = { scope:temporary_title_holder = { change_government = elven_government } }
+					government_is_feudal = { scope:temporary_title_holder = { change_government = feudal_government } }
+					government_is_hobbit = { scope:temporary_title_holder = { change_government = hobbit_government } }
+					government_is_nomadic = { scope:temporary_title_holder = { change_government = nomad_government } }
+					government_is_oligarchy = { scope:temporary_title_holder = { change_government = oligarchy_government } }
+					government_is_orcish = { scope:temporary_title_holder = { change_government = orcish_government } }
+				}
 			}
 		}
+		# error_log = "WAC | Government Change Complete"
+		# error_log_scopes = yes
 	}
 	option = {
 		name = LOREM_IPSUM_TITLE
@@ -11807,43 +11993,15 @@ wastelands.9999 = {
 			add_prestige = var:prestige_to_add
 		}
 		if = {
-			limit = { scope:scoped_county.title_province = { has_ongoing_construction = no } }
-			debug_log = "AI BUILD BLOCKER"
-			debug_log_scopes = yes
+			limit = {
+				scope:scoped_county.holder = scope:temporary_title_holder 
+				scope:scoped_county.title_province = { has_ongoing_construction = no }
+			}
 			ai_attempt_to_build_building_effect = yes
 		}
+		trigger_event = wastelands.9997
 	}
 	after = {
-		if = {
-			limit = { scope:scoped_county.title_province = { has_ongoing_construction = no } }
-			debug_log = "AI BUILD BLOCKER V2"
-			debug_log_scopes = yes
-			ai_attempt_to_build_building_effect = yes
-		}
-		if = {
-			limit = { scope:scoped_county.title_province = { has_ongoing_construction = no } }
-			debug_log = "AI BUILD BLOCKER V3"
-			debug_log_scopes = yes
-			ai_attempt_to_build_building_effect = yes
-		}
-		if = {
-			limit = { scope:scoped_county.title_province = { has_ongoing_construction = no } }
-			debug_log = "AI BUILD BLOCKER V4"
-			debug_log_scopes = yes
-			ai_attempt_to_build_building_effect = yes
-		}
-		if = {
-			limit = { scope:scoped_county.title_province = { has_ongoing_construction = no } }
-			debug_log = "AI BUILD BLOCKER V5"
-			debug_log_scopes = yes
-			ai_attempt_to_build_building_effect = yes
-		}
-		if = {
-			limit = { scope:scoped_county.title_province = { has_ongoing_construction = no } }
-			debug_log = "AI BUILD BLOCKER V6"
-			debug_log_scopes = yes
-			ai_attempt_to_build_building_effect = yes
-		}
 
 		lotr_WAC_transfer_titles_effect = {
 			COUNTY = scope:scoped_county

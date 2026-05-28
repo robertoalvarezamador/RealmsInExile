@@ -47,6 +47,16 @@ middlemen = {
 	}
 }
 
+reach_1 = { # Dorwinion courtroom, courtesy of Mohsen & White Wolf of the Whills from AGOT
+	trigger = {
+		NOT = { government_has_flag = government_is_nomadic }
+		exists = capital_county
+		culture = {
+			has_cultural_tradition = tradition_dorwinion_vineyards
+		}
+	}
+}
+
 dwarven = {
 	trigger = {
 		NOT = { government_has_flag = government_is_nomadic }
@@ -61,9 +71,7 @@ noldor = {
 		exists = capital_county
 		NOR = {
 			culture = culture:galadhrim
-  			culture = { any_parent_culture_or_above = { this = culture:galadhrim } }
   			culture = culture:lasgalendrim
-  			culture = { any_parent_culture_or_above = { this = culture:lasgalendrim } }
 			has_moriquendi_court_illustration_trigger = yes
 		}
 		has_noldor_court_illustration_trigger = yes
@@ -76,12 +84,23 @@ moriquendi = {
 		exists = capital_county
 		OR = {
 			culture = culture:galadhrim
-  			culture = { any_parent_culture_or_above = { this = culture:galadhrim } }
   			culture = culture:lasgalendrim
-  			culture = { any_parent_culture_or_above = { this = culture:lasgalendrim } }
 			has_moriquendi_court_illustration_trigger = yes
 		}
-		
+		has_lothlorien_court_illustration_trigger = no
+	}
+}
+
+lothlorien = {
+	trigger = {
+		NOT = { government_has_flag = government_is_nomadic }
+		exists = capital_county
+		OR = {
+			culture = culture:galadhrim
+  			culture = culture:lasgalendrim
+			has_moriquendi_court_illustration_trigger = yes
+		}	
+		has_lothlorien_court_illustration_trigger = yes
 	}
 }
 
@@ -196,11 +215,16 @@ pentos_court = { # Thani-Hazad courtroom, courtesy of White Wolf of the Whills f
 		exists = capital_county
 		has_ep3_dlc_trigger = yes
 		OR = {
-			culture = culture:kharadunaim
-			culture = culture:south_adunai_colonial
-			culture = culture:east_adunai_colonial
+			culture = culture:anarikean
+			AND = {
+				has_adunai_court_illustration_trigger = yes
+				OR = {
+					culture = culture:kharadunaim
+					culture = culture:south_adunai_colonial
+					culture = culture:east_adunai_colonial
+				}
+			}
 		}
-		has_adunai_court_illustration_trigger = yes
 	}
 }
 
@@ -211,15 +235,10 @@ lys_court = { # Bellakar courtroom, courtesy of White Wolf of the Whills from AG
 		has_ep3_dlc_trigger = yes
 		OR = {
 			culture = culture:bellanarud
-  			culture = { any_parent_culture_or_above = { this = culture:bellanarud } }
 			culture = culture:bellakarani
-  			culture = { any_parent_culture_or_above = { this = culture:bellakarani } }
 			culture = culture:bellakaze
-  			culture = { any_parent_culture_or_above = { this = culture:bellakaze } }
 			culture = culture:felayan
-  			culture = { any_parent_culture_or_above = { this = culture:felayan } }
 			culture = culture:mardrukan
-  			culture = { any_parent_culture_or_above = { this = culture:mardrukan } }
 		}
 		has_adunai_court_illustration_trigger = yes
 	}
@@ -242,9 +261,7 @@ tyrosh_court = { # Umbar courtroom, courtesy of White Wolf of the Whills from AG
 		has_ep3_dlc_trigger = yes
 		OR = {
 			culture = culture:umbarean
-  			culture = { any_parent_culture_or_above = { this = culture:umbarean } }
 			culture = culture:old_umbarean
-  			culture = { any_parent_culture_or_above = { this = culture:old_umbarean } }
 			culture = culture:black_numenorean
 		}
 		has_adunai_court_illustration_trigger = yes

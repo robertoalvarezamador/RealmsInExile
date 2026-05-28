@@ -1175,6 +1175,13 @@ hold_court_lotr.0004 = {
 				root = { remove_claim = prev }
 			}
 			add_trait = sailed_west
+        	set_variable = {
+				name = sailed_west_date
+				value = current_year
+			}
+			create_character_memory = {
+				type = sailed_west_memory
+			}			
 			custom_tooltip = {
 				text = sail_to_valinor
 				set_employer = title:k_tirion.holder

@@ -2,7 +2,7 @@
 # if a killer is known, it's set as scope:killer
 
 lotr_on_death = {
-    effect = {
+	effect = {
 		# Wasteland Automated Colonisation Effects
 		lotr_WAC_transfer_stories_effect = yes
 		lotr_WAC_transfer_all_player_settings = yes
@@ -16,15 +16,15 @@ lotr_on_death = {
 			}
 		}
 
-        if = { #Initial setup of ""potential"" challengers for the throne
-            limit = {
-                government_has_flag = government_is_orcish
-                OR = {
+		if = { #Initial setup of ""potential"" challengers for the throne
+			limit = {
+				government_has_flag = government_is_orcish
+				OR = {
 					exists = primary_heir
 					exists = player_heir
 					exists = designated_heir
 				}
-            }
+			}
 			if = {
 				limit = { exists = designated_heir designated_heir = { cannot_be_killed = no } }
 				save_scope_as = previous_ruler
@@ -46,9 +46,9 @@ lotr_on_death = {
 				lotr_create_orc_apparent_heir_fallback_effect = { EMPLOYER = scope:previous_ruler }
 				scope:apparent_heir = { trigger_event = { id = orc_government_events.0001 } }
 			}
-        }
+		}
 
-        if = { #Achievements
+		if = { #Achievements
 			limit = {
 				scope:killer ?= { is_ai = no }
 				realms_achievements_enabled = yes
@@ -123,9 +123,10 @@ lotr_on_death = {
 			dwarven_succession_on_death_effect = yes
 		}
 
-        if = { #Ensure that we hand off Leader of Balan-lai before death to avoid swearing fealty issues when title tier of old holder > new holder
+		if = { #Ensure that we hand off Leader of Balan-lai before death to avoid swearing fealty issues when title tier of old holder > new holder
 			limit = {
 				has_title = title:d_balan_lai_leader
+				title:d_balan_lai_leader.current_heir = { is_landed = yes }
 			}
 			create_title_and_vassal_change = {
 				type = election
@@ -169,7 +170,7 @@ lotr_on_death = {
 			}
 		}
 
-        if = {
+		if = {
 			limit = {
 				has_trait = elf_pregnant
 				any_spouse = {
@@ -506,9 +507,23 @@ lotr_on_death = {
 			save_scope_as = killed_character
 			scope:killer = { trigger_event = { id = elven_racial.0009 days = 1 } }
 		}
+
+		if = { # Derei event to become widower when Amali dies
+			limit = {
+				OR = {
+					this = character:lineofamali1
+					this.culture = culture:drel
+				}
+				character:lineofgimilethtwo107 ?= { is_alive = yes }
+				is_spouse_of = character:lineofgimilethtwo107
+				has_relation_soulmate = character:lineofgimilethtwo107
+			}
+			save_scope_as = amali
+			character:lineofgimilethtwo107 ?= { trigger_event = derei.1029 }
+		}
 	}
 
-    events = {
+	events = {
 		orcs.0031		# Remove counties under Orc slavery from Hatred of Free Folk event
 		numenoreanblood.1000	# Gives the widow trait assignment event for Dúnedain culture group
 		# dwarven.0100			# Gives the widow trait assignment event for Dwarf culture group #Event does not exist
@@ -517,14 +532,14 @@ lotr_on_death = {
 		gondor.2105				# Handling of unexpected sauron death
 		# rhudaur.2500				# Death of Hwaldar
 		saruman_event_chain.2200			# White Hand Religious conversion on Saruman death
-    }
+	}
 }
 
 # Root = character
 # Triggered when someone is about to die from a natural death but is given a second chance by meeting
 # the has_natural_death_second_chance scripted rule
 lotr_on_natural_death_second_chance = {
-    effect = {
+	effect = {
 		if = {
 			limit = {
 				has_trait = tamska
@@ -536,5 +551,5 @@ lotr_on_natural_death_second_chance = {
 			}
 			trigger_event = tamska.0002
 		}
-    }
+	}
 }

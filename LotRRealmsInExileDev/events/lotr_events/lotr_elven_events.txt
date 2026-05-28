@@ -212,7 +212,7 @@ elven.0150 = { # Parth Celebrant receives elven envoy
 	#trigger = { is_ai = yes }
 	left_portrait = {
 		character = root
-		animation = personality_proud
+		animation = personality_bold
 	}
 	right_portrait = {
 		character = character:lineoffinarfin5
@@ -437,7 +437,7 @@ elven.0151 = { # Parth Celebrant submits, Galadriel informed about claim FALLBAC
 	}
 	right_portrait = {
 		character = title:d_parth_celebrant.holder
-		animation = personality_proud
+		animation = personality_bold
 	}
 	
 	option = { 		#Well thats nice.
@@ -496,7 +496,7 @@ elven.0152 = { # Parth Celebrant doesnt submit, Galadriel informed
 	}
 	right_portrait = {
 		character = title:d_parth_celebrant.holder
-		animation = personality_proud
+		animation = personality_bold
 	}
 	
 	option = { 		#Well thats rude.
@@ -1219,8 +1219,8 @@ elven.0313 = { # Reclamation of Talilan
 				trigger_event = news_event.0084
 			}
 		}
-		# Effect on hope
-		add_elven_hope_global_effect = { VALUE = major_elven_hope_value HOPE_EFFECT = effect_elven_hope_important_site_regained }
+		# # Effect on hope - Trig note, already exists above
+		# add_elven_hope_global_effect = { VALUE = major_elven_hope_value HOPE_EFFECT = effect_elven_hope_important_site_regained }
 	}
 }
 
@@ -1234,7 +1234,7 @@ elven.0501 = { # Sirgala Decision Event
 	theme = elven
 	right_portrait = {
 		character = root
-		animation = personality_proud
+		animation = personality_bold
 	}
 	
 	option = { # Become vassal of Elendil
@@ -2499,6 +2499,44 @@ elven.0901 = { # Citadel of the Cuind
 		add_prestige = major_prestige_gain
 	}
 }
+
+elven.0902 = { # Restoring Sumarieth
+	content_source = realms_dlc
+	type = character_event
+	title = elven.0902.t
+	desc = elven.0902.desc
+	theme = elven
+	left_portrait = {
+		character = root
+		animation = throne_room_two_handed_passive_shield
+	}
+
+	override_background = { reference = wilderness_forest_deep }
+	immediate = {
+		show_as_tooltip = { # Effects from the decision
+			add_prestige = 1000
+			title:k_sumarieth = {
+				set_de_jure_liege_title = title:e_bozisha_miraz
+			}
+			get_title = title:k_sumarieth
+		}
+	}
+	
+	option = { # Well done guys
+		name = elven.0902.a
+		add_legitimacy = minor_legitimacy_gain
+	}
+	option = { # Make this our new capital
+		name = elven.0902.b
+		add_legitimacy = minor_legitimacy_gain
+		if = {
+			limit = { NOT = { has_title = title:c_pred } }
+			get_title = title:c_pred
+		}
+		set_realm_capital = title:c_pred
+	}
+}
+
 
 elven.0950 = { # Penni Island
 	content_source = realms_dlc
