@@ -30324,11 +30324,9 @@ lineeaudur13 = {
         trait = depressed_1
     }
 
-    7050.1.1 = { # TEMP, change to a little while after the siege - she isn't depressed anymore, but she's without family, so she becomes drunkard
-        effect = {
-            remove_trait = depressed_1
-            add_trait = drunkard
-        }
+    7050.5.12 = { # She isn't as depressed anymore, but she's without family, so she becomes drunkard
+        remove_trait = depressed_1
+        trait = drunkard
     }
 
     # Maybe remove drunkard after some point, so she's moved on
@@ -30376,10 +30374,8 @@ lineeaudur14 = { # Hallas
         add_spouse = linepalantir10 # Hallas secures a political marriage
     }
     7050.5.1 = { # Hallas rises up to the occasion to contest the Andrake!
-        effect = {
-            remove_trait = impatient
-            add_trait = just
-        }
+        remove_trait = impatient
+        trait = just
     }
     7050.5.11 = {
         give_nickname = nick_the_last_flame
@@ -100011,6 +100007,11 @@ lineohtarionulond1 = {
         trait = wrathful
         trait = content
         trait = forgiving
+        trait = education_martial_prowess_1
+	}
+    7050.5.11 = { # Redult from his duel with Gonnhir
+		trait = one_eyed
+        trait = lifestyle_blademaster
 	}
     7056.4.12 = {
         add_spouse = lineohtarionulond1wife
