@@ -180,250 +180,252 @@ empty_foreign_visitors_to_wastelands_effect = {
 #add_to_variable_list = { name = has_dynamic_coa_daen target = this
 
 lotr_reset_or_generate_coa = {
-	if = {
-		limit = { 
-			has_variable_list = has_dynamic_coa_dwarven
-			ROOT.holder = { 
-				is_dwarf_culture = yes
-			}
-		}
-		update_dynamic_coa = yes
-	}
-	else_if = {
-		limit = { 
-			has_variable_list = has_dynamic_coa_dwarven
-			NOT = { 
-				ROOT.holder = { 
+	hidden_effect = { 
+		if = {
+			limit = { 
+				has_variable_list = has_dynamic_coa_dwarven
+				ROOT.culture ?= { 
 					is_dwarf_culture = yes
 				}
 			}
+			update_dynamic_coa = yes
 		}
-		generate_coa = yes
-		update_dynamic_coa = yes
-	}
-	if = {
-		limit = { 
-			has_variable_list = has_dynamic_coa_numenorean
-			ROOT.holder = { 
-				lotr_numenorean_trigger = yes
+		else_if = {
+			limit = { 
+				has_variable_list = has_dynamic_coa_dwarven
+				NOT = { 
+					ROOT.culture ?= { 
+						is_dwarf_culture = yes
+					}
+				}
 			}
+			generate_coa = yes
+			update_dynamic_coa = yes
 		}
-		update_dynamic_coa = yes
-	}
-	else_if = {
-		limit = { 
-			has_variable_list = has_dynamic_coa_numenorean
-			NOT = { 
-				ROOT.holder = { 
+		if = {
+			limit = { 
+				has_variable_list = has_dynamic_coa_numenorean
+				ROOT.culture ?= { 
 					lotr_numenorean_trigger = yes
 				}
 			}
+			update_dynamic_coa = yes
 		}
-		generate_coa = yes
-		update_dynamic_coa = yes
-	}
-	if = {
-		limit = { 
-			has_variable_list = has_dynamic_coa_elven
-			ROOT.holder = { 
-				is_elf = yes
+		else_if = {
+			limit = { 
+				has_variable_list = has_dynamic_coa_numenorean
+				NOT = { 
+					ROOT.culture ?= { 
+						lotr_numenorean_trigger = yes
+					}
+				}
 			}
+			generate_coa = yes
+			update_dynamic_coa = yes
 		}
-		update_dynamic_coa = yes
-	}
-	else_if = {
-		limit = { 
-			has_variable_list = has_dynamic_coa_elven
-			NOT = { 
-				ROOT.holder = { 
+		if = {
+			limit = { 
+				has_variable_list = has_dynamic_coa_elven
+				ROOT.culture ?= { 
 					is_elf = yes
 				}
 			}
+			update_dynamic_coa = yes
 		}
-		generate_coa = yes
-		update_dynamic_coa = yes
-	}
-	if = {
-		limit = { 
-			has_variable_list = has_dynamic_coa_orc
-			ROOT.holder = { 
-				is_orc = yes
+		else_if = {
+			limit = { 
+				has_variable_list = has_dynamic_coa_elven
+				NOT = { 
+					ROOT.culture ?= { 
+						is_elf = yes
+					}
+				}
 			}
+			generate_coa = yes
+			update_dynamic_coa = yes
 		}
-		update_dynamic_coa = yes
-	}
-	else_if = {
-		limit = { 
-			has_variable_list = has_dynamic_coa_orc
-			NOT = { 
-				ROOT.holder = { 
+		if = {
+			limit = { 
+				has_variable_list = has_dynamic_coa_orc
+				ROOT.culture ?= { 
 					is_orc = yes
 				}
 			}
+			update_dynamic_coa = yes
 		}
-		generate_coa = yes
-		update_dynamic_coa = yes
-	}
-	if = {
-		limit = { 
-			has_variable_list = has_dynamic_coa_haradrim
-			ROOT.holder = { 
-				lotr_haradrim_group_culture_trigger = yes
+		else_if = {
+			limit = { 
+				has_variable_list = has_dynamic_coa_orc
+				NOT = { 
+					ROOT.culture ?= { 
+						is_orc = yes
+					}
+				}
 			}
+			generate_coa = yes
+			update_dynamic_coa = yes
 		}
-		update_dynamic_coa = yes
-	}
-	else_if = {
-		limit = { 
-			has_variable_list = has_dynamic_coa_haradrim
-			NOT = { 
-				ROOT.holder = { 
+		if = {
+			limit = { 
+				has_variable_list = has_dynamic_coa_haradrim
+				ROOT.culture ?= { 
 					lotr_haradrim_group_culture_trigger = yes
 				}
 			}
+			update_dynamic_coa = yes
 		}
-		generate_coa = yes
-		update_dynamic_coa = yes
-	}
-	if = {
-		limit = { 
-			has_variable_list = has_dynamic_coa_easterling
-			ROOT.holder = { 
-				lotr_talathrim_cultures_trigger = yes
+		else_if = {
+			limit = { 
+				has_variable_list = has_dynamic_coa_haradrim
+				NOT = { 
+					ROOT.culture ?= { 
+						lotr_haradrim_group_culture_trigger = yes
+					}
+				}
 			}
+			generate_coa = yes
+			update_dynamic_coa = yes
 		}
-		update_dynamic_coa = yes
-	}
-	else_if = {
-		limit = { 
-			has_variable_list = has_dynamic_coa_easterling
-			NOT = { 
-				ROOT.holder = { 
+		if = {
+			limit = { 
+				has_variable_list = has_dynamic_coa_easterling
+				ROOT.culture ?= { 
 					lotr_talathrim_cultures_trigger = yes
 				}
 			}
+			update_dynamic_coa = yes
 		}
-		generate_coa = yes
-		update_dynamic_coa = yes
-	}
-	if = {
-		limit = { 
-			has_variable_list = has_dynamic_coa_northron
-			ROOT.holder = { 
-				lotr_northron_group_culture_trigger = yes
+		else_if = {
+			limit = { 
+				has_variable_list = has_dynamic_coa_easterling
+				NOT = { 
+					ROOT.culture.culture ?= { 
+						lotr_talathrim_cultures_trigger = yes
+					}
+				}
 			}
+			generate_coa = yes
+			update_dynamic_coa = yes
 		}
-		update_dynamic_coa = yes
-	}
-	else_if = {
-		limit = { 
-			has_variable_list = has_dynamic_coa_northron
-			NOT = { 
-				ROOT.holder = { 
+		if = {
+			limit = { 
+				has_variable_list = has_dynamic_coa_northron
+				ROOT.culture ?= { 
 					lotr_northron_group_culture_trigger = yes
 				}
 			}
+			update_dynamic_coa = yes
 		}
-		generate_coa = yes
-		update_dynamic_coa = yes
-	}
-	if = {
-		limit = { 
-			has_variable_list = has_dynamic_coa_northron
-			ROOT.holder = { 
-				lotr_northron_group_culture_trigger = yes
+		else_if = {
+			limit = { 
+				has_variable_list = has_dynamic_coa_northron
+				NOT = { 
+					ROOT.culture ?= { 
+						lotr_northron_group_culture_trigger = yes
+					}
+				}
 			}
+			generate_coa = yes
+			update_dynamic_coa = yes
 		}
-		update_dynamic_coa = yes
-	}
-	else_if = {
-		limit = { 
-			has_variable_list = has_dynamic_coa_northron
-			NOT = { 
-				ROOT.holder = { 
+		if = {
+			limit = { 
+				has_variable_list = has_dynamic_coa_northron
+				ROOT.culture ?= { 
 					lotr_northron_group_culture_trigger = yes
 				}
 			}
+			update_dynamic_coa = yes
 		}
-		generate_coa = yes
-		update_dynamic_coa = yes
-	}
-	if = {
-		limit = { 
-			has_variable_list = has_dynamic_coa_baradhrim
-			ROOT.holder = { 
-				lotr_baradhrim_trigger = yes
+		else_if = {
+			limit = { 
+				has_variable_list = has_dynamic_coa_northron
+				NOT = { 
+					ROOT.culture ?= { 
+						lotr_northron_group_culture_trigger = yes
+					}
+				}
 			}
+			generate_coa = yes
+			update_dynamic_coa = yes
 		}
-		update_dynamic_coa = yes
-	}
-	else_if = {
-		limit = { 
-			has_variable_list = has_dynamic_coa_baradhrim
-			NOT = { 
-				ROOT.holder = { 
+		if = {
+			limit = { 
+				has_variable_list = has_dynamic_coa_baradhrim
+				ROOT.culture ?= { 
 					lotr_baradhrim_trigger = yes
 				}
 			}
+			update_dynamic_coa = yes
 		}
-		generate_coa = yes
-		update_dynamic_coa = yes
-	}
-	if = {
-		limit = { 
-			has_variable_list = has_dynamic_coa_daen
-			ROOT.holder = { 
-				lotr_gwathuirim_heritage_trigger = yes
+		else_if = {
+			limit = { 
+				has_variable_list = has_dynamic_coa_baradhrim
+				NOT = { 
+					ROOT.culture ?= { 
+						lotr_baradhrim_trigger = yes
+					}
+				}
 			}
+			generate_coa = yes
+			update_dynamic_coa = yes
 		}
-		update_dynamic_coa = yes
-	}
-	else_if = {
-		limit = { 
-			has_variable_list = has_dynamic_coa_daen
-			NOT = { 
-				ROOT.holder = { 
+		if = {
+			limit = { 
+				has_variable_list = has_dynamic_coa_daen
+				ROOT.culture ?= { 
 					lotr_gwathuirim_heritage_trigger = yes
 				}
 			}
+			update_dynamic_coa = yes
 		}
-		generate_coa = yes
-		update_dynamic_coa = yes
-	}
-	if = {
-		limit = { 
-			has_user_set_coa = yes 
-			NOT = { 
-				has_variable_list = has_dynamic_coa_dwarven 
-				has_variable_list = has_dynamic_coa_numenorean 
-				has_variable_list = has_dynamic_coa_elven 
-				has_variable_list = has_dynamic_coa_orc 
-				has_variable_list = has_dynamic_coa_haradrim 
-				has_variable_list = has_dynamic_coa_easterling 
-				has_variable_list = has_dynamic_coa_northron 
-				has_variable_list = has_dynamic_coa_baradhrim 
+		else_if = {
+			limit = { 
 				has_variable_list = has_dynamic_coa_daen
+				NOT = { 
+					ROOT.culture ?= { 
+						lotr_gwathuirim_heritage_trigger = yes
+					}
+				}
 			}
+			generate_coa = yes
+			update_dynamic_coa = yes
 		}
-		reset_coa = yes
-		update_dynamic_coa = yes
-	}
-	else_if = {
-		limit = { 
-			NOT = { 
-				has_variable_list = has_dynamic_coa_dwarven 
-				has_variable_list = has_dynamic_coa_numenorean 
-				has_variable_list = has_dynamic_coa_elven 
-				has_variable_list = has_dynamic_coa_orc 
-				has_variable_list = has_dynamic_coa_haradrim 
-				has_variable_list = has_dynamic_coa_easterling 
-				has_variable_list = has_dynamic_coa_northron 
-				has_variable_list = has_dynamic_coa_baradhrim 
-				has_variable_list = has_dynamic_coa_daen
+		if = {
+			limit = { 
+				has_user_set_coa = yes 
+				NOT = { 
+					has_variable_list = has_dynamic_coa_dwarven 
+					has_variable_list = has_dynamic_coa_numenorean 
+					has_variable_list = has_dynamic_coa_elven 
+					has_variable_list = has_dynamic_coa_orc 
+					has_variable_list = has_dynamic_coa_haradrim 
+					has_variable_list = has_dynamic_coa_easterling 
+					has_variable_list = has_dynamic_coa_northron 
+					has_variable_list = has_dynamic_coa_baradhrim 
+					has_variable_list = has_dynamic_coa_daen
+				}
 			}
+			reset_coa = yes
+			update_dynamic_coa = yes
 		}
-		generate_coa = yes
-		update_dynamic_coa = yes
+		else_if = {
+			limit = { 
+				NOT = { 
+					has_variable_list = has_dynamic_coa_dwarven 
+					has_variable_list = has_dynamic_coa_numenorean 
+					has_variable_list = has_dynamic_coa_elven 
+					has_variable_list = has_dynamic_coa_orc 
+					has_variable_list = has_dynamic_coa_haradrim 
+					has_variable_list = has_dynamic_coa_easterling 
+					has_variable_list = has_dynamic_coa_northron 
+					has_variable_list = has_dynamic_coa_baradhrim 
+					has_variable_list = has_dynamic_coa_daen
+				}
+			}
+			generate_coa = yes
+			update_dynamic_coa = yes
+		}
 	}
 }
 
