@@ -69666,8 +69666,6 @@ lineforo32 = {
 
     sexuality = heterosexual
 
-    
-
     trait = callous
     trait = humble
     trait = lazy
@@ -69680,15 +69678,55 @@ lineforo32 = {
     prowess = 3
 
     trait = education_stewardship_1
-
-
 	trait = blood_of_numenor_6
+	
     5216.6.22 = {
         birth = yes
     }
 
     5417.10.1 = {
         death = { death_reason = death_natural_causes }
+    }
+}
+
+lineforo31traitor = { # Traitor
+    name = Borvegil
+
+    dynasty = dynasty_foro
+    religion = faith_edain
+    culture = arnorian
+
+    father = lineforo31
+
+    sexuality = heterosexual
+
+    trait = ambitious
+    trait = arbitrary
+    trait = vengeful
+	trait = bastard 
+
+    diplomacy = 4
+    martial = 8
+    stewardship = 3
+    intrigue = 5
+    learning = 3
+    prowess = 8
+
+    trait = education_martial_3
+	trait = blood_of_numenor_6
+	
+    5279.12.23 = {
+        birth = yes
+    }
+
+    5377.7.27 = {
+        employer = nazgul1
+		religion = faith_angmar_evil
+		trait = disinherited
+    }
+
+    5407.4.11 = {
+        death = { death_reason = death_battle }
     }
 }
 
@@ -69704,8 +69742,6 @@ lineforo33 = {
 
     sexuality = heterosexual
 
-    
-
     trait = paranoid
     trait = arbitrary
     trait = gluttonous
@@ -69718,9 +69754,8 @@ lineforo33 = {
     prowess = 6
 
     trait = education_stewardship_3
-
-
 	trait = blood_of_numenor_6
+	
     5304.12.23 = {
         birth = yes
     }
@@ -69743,8 +69778,6 @@ lineforo34 = {
 
     sexuality = heterosexual
 
-    
-
     trait = vengeful
     trait = shy
     trait = trusting
@@ -69757,9 +69790,8 @@ lineforo34 = {
     prowess = 8
 
     trait = education_stewardship_2
-
-
 	trait = blood_of_numenor_6
+	
     5306.5.7 = {
         birth = yes
     }
@@ -109209,8 +109241,57 @@ linemeletya13 = { # Angmar start date ruler
     }
 }
 
+linemeletya13brother = { # Traitor
+    name = Runnor
+
+    dynasty = dynasty_meletya
+    religion = faith_edain
+    culture = arnorian
+
+    father = linemeletya11
+    mother = lineoforodhos25sister2
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_5
+
+    trait = diligent
+    trait = patient
+    trait = callous
+
+    diplomacy = 10
+    martial = 7
+    stewardship = 5
+    intrigue = 6
+    learning = 9
+    prowess = 9
+
+    trait = education_intrigue_4
+	trait = albino
+
+    5303.3.14 = {
+        birth = yes
+    }
+
+    5380.8.8 = {
+        give_nickname = nick_pale_herald
+        effect = {
+			learn_language = language_sindarin
+            add_character_flag = {
+                flag = had_nickname_event
+            }
+        }
+		faith = faith_angmar_evil
+		employer = nazgul1
+    }
+
+    5422.2.27 = {
+        death = { death_reason = death_duel }
+    }
+}
+
 linemeletya15 = {
-    name = Ivrindil
+    name = Falandil
 
     dynasty = dynasty_meletya
     religion = faith_edain
@@ -109303,7 +109384,7 @@ linemeletya15sister = {
     culture = arnorian
 
     father = linemeletya11
-    mother = lineofgalathir43sister
+    mother = lineoforodhos25sister2
 
     sexuality = heterosexual
 
@@ -109407,6 +109488,43 @@ linemeletya18 = {
     }
 
     5372.5.2 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+linemeletya19 = { # Angmar start date ruler
+    name = Turwen
+	female = yes
+
+    dynasty = dynasty_meletya
+    religion = faith_edain
+    culture = arnorian
+
+    father = linemeletya13
+    mother = lineofgalathir43sister
+
+    sexuality = heterosexual
+
+    trait = blood_of_numenor_5
+	trait = intellect_good_1
+    trait = generous
+    trait = arbitrary
+    trait = gregarious
+
+    diplomacy = 9
+    martial = 4
+    stewardship = 9
+    intrigue = 2
+    learning = 4
+    prowess = 2
+
+    trait = education_stewardship_3
+
+    5362.2.12 = {
+        birth = yes
+    }
+
+    5508.3.27 = {
         death = { death_reason = death_natural_causes }
     }
 }
