@@ -3188,3 +3188,55 @@ Effect standard_winter_selection_mapobject
 	PixelShader = "PS_noop"
 }
 # END MOD
+
+# ACG Addition start (required for LOTR unit models + BG comp.)
+
+Effect standard_usercolor_alpha_acg_selection
+{
+	VertexShader = "VS_standard"
+	PixelShader = "PS_noop"
+}
+
+Effect standard_usercolor_alpha_acg
+{
+	VertexShader = "VS_standard"
+	PixelShader = "PS_noop"
+}
+
+Effect standard_usercolor_alpha_acg_coa_selection
+{
+	VertexShader = "VS_standard"
+	PixelShader = "PS_noop"
+}
+
+Effect standard_usercolor_alpha_acg_coa
+{
+	VertexShader = "VS_standard"
+	PixelShader = "PS_noop"
+}
+
+Effect sine_flag_animation_acg_coa_selection
+{
+	VertexShader = "VS_standard"
+	PixelShader = "PS_noop"
+}
+
+Effect sine_flag_animation_acg_coa
+{
+	VertexShader = "VS_standard"
+	PixelShader = "PS_noop"
+}
+
+Effect sine_flag_animation_acg_selection
+{
+	VertexShader = "VS_standard"
+	PixelShader = "PS_noop"
+}
+
+Effect sine_flag_animation_acg
+{
+	VertexShader = "VS_standard"
+	PixelShader = "PS_noop"
+}
+
+# ACG Addition end
