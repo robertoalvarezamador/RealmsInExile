@@ -100,9 +100,13 @@ decision_restore_arne = { # Restore the Kingdom of Arne - for custom character r
 	
 	decision_group_type = realms_in_exile_major
 	
-	is_shown = {	
-		culture = culture:eriadorim
-        # culture = { any_parent_culture_or_above = { this = culture:eriadorim } } 
+	is_shown = {
+		culture = { has_cultural_pillar = heritage_eriadorim }
+		OR = {
+			culture = culture:eriadorim
+			culture = { any_parent_culture_or_above = { this = culture:eriadorim } } 
+		}
+		culture != culture:breemen
 		is_landed = yes
 		# NOT = { exists = title:k_arne.holder }
 		NOT = {
@@ -114,13 +118,17 @@ decision_restore_arne = { # Restore the Kingdom of Arne - for custom character r
 	}
 
 	is_valid = {
+		culture = { has_cultural_pillar = heritage_eriadorim }
 		highest_held_title_tier <= tier_kingdom
 		prestige_level >= 4
 		completely_controls_region = custom_arne
-		any_county_in_region = {
-			region = custom_arne
-			percent >= 0.5
-			culture = { any_parent_culture_or_above = { this = culture:eriadorim } } 
+		custom_tooltip = {
+			text = half_arne_eriadorim
+			any_county_in_region = {
+				region = custom_arne
+				percent >= 0.5
+				culture = { has_cultural_pillar = heritage_eriadorim }
+			}
 		}
 	}
 
