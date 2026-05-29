@@ -11,14 +11,14 @@ melkoric_religion = {
 	doctrine = forcesofevil_hostility_doctrine
 
 	#Main Group
-	doctrine = doctrine_no_head # OR doctrine_temporal_head being Sauron/Morgoth 
+	doctrine = doctrine_spiritual_head
 	doctrine = doctrine_gender_male_dominated
 	doctrine = doctrine_pluralism_fundamentalist
-	doctrine = doctrine_theocracy_lay_clergy
+	doctrine = doctrine_theocracy_temporal
 	doctrine = doctrine_monotheist
 
 	#Marriage
-	doctrine = doctrine_polygamy
+	doctrine = doctrine_monogamy
 	doctrine = doctrine_divorce_disallowed
 	doctrine = doctrine_bastardry_legitimization
 	doctrine = doctrine_consanguinity_restricted
@@ -34,8 +34,8 @@ melkoric_religion = {
 	#Clerical Functions
 	doctrine = doctrine_clerical_function_recruitment
 	doctrine = doctrine_clerical_gender_either
-	doctrine = doctrine_clerical_marriage_allowed
-	doctrine = doctrine_clerical_succession_temporal_appointment
+	doctrine = doctrine_clerical_marriage_disallowed
+	doctrine = doctrine_clerical_succession_spiritual_fixed_appointment
 
 	#Allow pilgrimages
 	doctrine = doctrine_pilgrimage_encouraged
@@ -226,18 +226,10 @@ melkoric_religion = {
 			color = { 104 0 0 }
 			icon = melkor_02
 
+			#Tenets
 			doctrine = tenet_melkor_worship
 			doctrine = tenet_struggle_submission
 			doctrine = tenet_carnal_exaltation
-
-			doctrine = doctrine_monogamy
-			#doctrine = special_doctrine_is_adulation_of_the_dark_faith # Juke note: disabled because sauron worshippers shouldnt consider the ar-adunai righteous
-			doctrine = doctrine_theocracy_temporal
-			doctrine = doctrine_spiritual_head
-			doctrine = doctrine_clerical_marriage_disallowed
-			doctrine = doctrine_clerical_succession_spiritual_fixed_appointment
-			doctrine = doctrine_consanguinity_restricted
-			doctrine = doctrine_pilgrimage_encouraged
 		}
 
 		melkorite = { # Black Numenorean Melkor Worship (Separate from Kings Men)
@@ -249,28 +241,25 @@ melkoric_religion = {
 			holy_site = adunazain
 			holy_site = korlea
 			
+			#Tenets
 			doctrine = tenet_melkor_worship
 			doctrine = tenet_adunaic_birthright
 			doctrine = tenet_carnal_exaltation
 			
-			doctrine = doctrine_monogamy
-			#doctrine = special_doctrine_is_adulation_of_the_dark_faith # Juke note: disabled because sauron worshippers shouldnt consider the ar-adunai righteous
-			doctrine = doctrine_theocracy_temporal
-			doctrine = doctrine_spiritual_head
-			doctrine = doctrine_clerical_marriage_disallowed
-			doctrine = doctrine_clerical_succession_spiritual_fixed_appointment
+			#Marriage
 			doctrine = doctrine_consanguinity_cousins
+
+			#Allow pilgrimages
 			doctrine = doctrine_pilgrimage_forbidden
 
 			#Funeral tradition
 			doctrine = doctrine_funeral_stoic
 		}
 
-		commands_of_szrel = { # Primordial Morgoth Worship
+		commands_of_szrel = { # Void Rhunnic Morgoth Worship
 			color = { 104 0 0 }
 			icon = melkor_szreldor_01
 
-			holy_site = umbar # Fortress of the King's Men, greatest site of Melkorite worship in Middle-earth
 			holy_site = orodruin # Fortress of Melkor in the First Age
 			holy_site = lest
 			holy_site = riavod
@@ -278,22 +267,14 @@ melkoric_religion = {
 			holy_site = mistrand
 			holy_site = egildorn
 
+			#Tenets
 			doctrine = tenet_melkor_worship
-			doctrine_selection_pair = { # Human Sacrifice until dark worship is sorted
+			doctrine = tenet_pursuit_of_power
+			doctrine_selection_pair = {
 				requires_dlc_flag = the_northern_lords
 				doctrine = tenet_gruesome_festivals
 				fallback_doctrine = tenet_human_sacrifice
 			}
-			doctrine = tenet_pursuit_of_power
-
-			doctrine = doctrine_monogamy
-			#doctrine = special_doctrine_is_adulation_of_the_dark_faith # Juke note: disabled because sauron worshippers shouldnt consider the ar-adunai righteous
-			doctrine = doctrine_theocracy_temporal
-			doctrine = doctrine_spiritual_head
-			doctrine = doctrine_clerical_marriage_disallowed
-			doctrine = doctrine_clerical_succession_spiritual_fixed_appointment
-			doctrine = doctrine_consanguinity_restricted
-			doctrine = doctrine_pilgrimage_encouraged
 		}
 	}
 }

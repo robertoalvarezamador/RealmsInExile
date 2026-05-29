@@ -1442,3 +1442,43 @@ Effect standard_winterShadow_mapobject
 	PixelShader = "PS_jomini_mapobject_shadow"
 }
 # END MOD
+
+# ACG Addition start (required for LOTR unit models + BG comp.)
+
+Effect standard_usercolor_alpha_acg
+{
+	VertexShader = "VS_standard"
+	PixelShader = "PS_standard"
+	BlendState = "alpha_to_coverage"
+	Defines = { "USER_COLOR" "MAP_LIGHTING_HACK" }
+}
+
+Effect standard_usercolor_alpha_acg_coa
+{
+	VertexShader = "VS_standard"
+	PixelShader = "PS_standard"
+	BlendState = "alpha_to_coverage"
+	Defines = { "USER_COLOR" "COA" "MAP_LIGHTING_HACK" }
+}
+
+Effect sine_flag_animation_acg_coa
+{
+	VertexShader = "VS_sine_animation"
+	PixelShader = "PS_standard"
+	BlendState = "alpha_to_coverage"
+	#RasterizerState = NoCulling
+	DepthStencilState = DepthStencilStateNoReplace
+	Defines = { "USER_COLOR" "COA" "MAP_LIGHTING_HACK" }
+}
+
+Effect sine_flag_animation_acg
+{
+	VertexShader = "VS_sine_animation"
+	PixelShader = "PS_standard"
+	BlendState = "alpha_to_coverage"
+	#RasterizerState = NoCulling
+	DepthStencilState = DepthStencilStateNoReplace
+	Defines = { "USER_COLOR" "MAP_LIGHTING_HACK" }
+}
+
+# ACG Addition end
