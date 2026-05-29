@@ -1874,6 +1874,66 @@ destiny_child.9999 = {
 			add_intrigue_skill = { 2 4 }
 			add_learning_skill = { 2 4 }
 		}
+		
+		scope:destiny_child = { # LOTR - Only place you can upgrade BON, by a single level
+			if = {
+				limit = {
+					has_trait = blood_of_numenor
+				}
+				if = {
+					limit = { has_trait = blood_of_numenor_1 }
+					remove_trait = blood_of_numenor_1
+					add_trait = blood_of_numenor_2
+				}
+				else_if = {
+					limit = { has_trait = blood_of_numenor_2 }
+					remove_trait = blood_of_numenor_2
+					add_trait = blood_of_numenor_3
+				}
+				else_if = {
+					limit = { has_trait = blood_of_numenor_3 }
+					remove_trait = blood_of_numenor_3
+					add_trait = blood_of_numenor_4
+				}
+				else_if = {
+					limit = { has_trait = blood_of_numenor_4 }
+					remove_trait = blood_of_numenor_4
+					add_trait = blood_of_numenor_5
+				}
+				else_if = {
+					limit = { has_trait = blood_of_numenor_5 }
+					remove_trait = blood_of_numenor_5
+					add_trait = blood_of_numenor_6
+				}
+				else_if = {
+					limit = { has_trait = blood_of_numenor_6 }
+					remove_trait = blood_of_numenor_6
+					add_trait = blood_of_numenor_7
+				}
+				else_if = {
+					limit = { has_trait = blood_of_numenor_7 }
+					remove_trait = blood_of_numenor_7
+					add_trait = blood_of_numenor_8
+				}
+				else_if = {
+					limit = { has_trait = blood_of_numenor_8 }
+					remove_trait = blood_of_numenor_8
+					add_trait = blood_of_numenor_9
+				}
+				else_if = {
+					limit = { has_trait = blood_of_numenor_9 }
+					remove_trait = blood_of_numenor_9
+					add_trait = blood_of_numenor_10
+				}
+				else_if = {
+					limit = { has_trait = blood_of_numenor_10 }
+					add_character_modifier = elendil_lifespan_modifier
+				}
+				else = {
+					error_log = "Something went horribly wrong, this person should have BON"
+				}
+			}
+		}
 
 		scope:destiny_child = { remove_variable = destiny_child }
 
