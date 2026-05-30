@@ -184,7 +184,7 @@ lotr_reset_or_generate_coa = {
 		if = {
 			limit = { 
 				has_variable_list = has_dynamic_coa_dwarven
-				ROOT.culture ?= { 
+				this.holder.culture ?= { 
 					is_dwarf_culture = yes
 				}
 			}
@@ -194,7 +194,7 @@ lotr_reset_or_generate_coa = {
 			limit = { 
 				has_variable_list = has_dynamic_coa_dwarven
 				NOT = { 
-					ROOT.culture ?= { 
+					this.holder.culture ?= { 
 						is_dwarf_culture = yes
 					}
 				}
@@ -205,7 +205,7 @@ lotr_reset_or_generate_coa = {
 		if = {
 			limit = { 
 				has_variable_list = has_dynamic_coa_numenorean
-				ROOT.culture ?= { 
+				THIS.holder.culture ?= { 
 					lotr_numenorean_trigger = yes
 				}
 			}
@@ -215,7 +215,7 @@ lotr_reset_or_generate_coa = {
 			limit = { 
 				has_variable_list = has_dynamic_coa_numenorean
 				NOT = { 
-					ROOT.culture ?= { 
+					THIS.holder.culture ?= { 
 						lotr_numenorean_trigger = yes
 					}
 				}
@@ -226,7 +226,7 @@ lotr_reset_or_generate_coa = {
 		if = {
 			limit = { 
 				has_variable_list = has_dynamic_coa_elven
-				ROOT.culture ?= { 
+				this.holder ?= { 
 					is_elf = yes
 				}
 			}
@@ -236,7 +236,7 @@ lotr_reset_or_generate_coa = {
 			limit = { 
 				has_variable_list = has_dynamic_coa_elven
 				NOT = { 
-					ROOT.culture ?= { 
+					this.holder ?= { 
 						is_elf = yes
 					}
 				}
@@ -247,8 +247,12 @@ lotr_reset_or_generate_coa = {
 		if = {
 			limit = { 
 				has_variable_list = has_dynamic_coa_orc
-				ROOT.culture ?= { 
-					is_orc = yes
+				this.holder ?= { 
+					OR = { 
+						is_orc = yes
+						is_nazgul = yes
+						is_maiar_fallen = yes
+					}
 				}
 			}
 			update_dynamic_coa = yes
@@ -257,8 +261,12 @@ lotr_reset_or_generate_coa = {
 			limit = { 
 				has_variable_list = has_dynamic_coa_orc
 				NOT = { 
-					ROOT.culture ?= { 
-						is_orc = yes
+					this.holder ?= { 
+						OR = {
+							is_orc = yes
+							is_nazgul = yes
+							is_maiar_fallen = yes
+						}
 					}
 				}
 			}
@@ -268,7 +276,7 @@ lotr_reset_or_generate_coa = {
 		if = {
 			limit = { 
 				has_variable_list = has_dynamic_coa_haradrim
-				ROOT.culture ?= { 
+				this.holder ?= { 
 					lotr_haradrim_group_culture_trigger = yes
 				}
 			}
@@ -278,7 +286,7 @@ lotr_reset_or_generate_coa = {
 			limit = { 
 				has_variable_list = has_dynamic_coa_haradrim
 				NOT = { 
-					ROOT.culture ?= { 
+					this.holder ?= { 
 						lotr_haradrim_group_culture_trigger = yes
 					}
 				}
@@ -289,7 +297,7 @@ lotr_reset_or_generate_coa = {
 		if = {
 			limit = { 
 				has_variable_list = has_dynamic_coa_easterling
-				ROOT.culture ?= { 
+				this.holder ?= { 
 					lotr_talathrim_cultures_trigger = yes
 				}
 			}
@@ -299,7 +307,7 @@ lotr_reset_or_generate_coa = {
 			limit = { 
 				has_variable_list = has_dynamic_coa_easterling
 				NOT = { 
-					ROOT.culture.culture ?= { 
+					this.holder ?= { 
 						lotr_talathrim_cultures_trigger = yes
 					}
 				}
@@ -310,7 +318,7 @@ lotr_reset_or_generate_coa = {
 		if = {
 			limit = { 
 				has_variable_list = has_dynamic_coa_northron
-				ROOT.culture ?= { 
+				this.holder ?= { 
 					lotr_northron_group_culture_trigger = yes
 				}
 			}
@@ -320,28 +328,7 @@ lotr_reset_or_generate_coa = {
 			limit = { 
 				has_variable_list = has_dynamic_coa_northron
 				NOT = { 
-					ROOT.culture ?= { 
-						lotr_northron_group_culture_trigger = yes
-					}
-				}
-			}
-			generate_coa = yes
-			update_dynamic_coa = yes
-		}
-		if = {
-			limit = { 
-				has_variable_list = has_dynamic_coa_northron
-				ROOT.culture ?= { 
-					lotr_northron_group_culture_trigger = yes
-				}
-			}
-			update_dynamic_coa = yes
-		}
-		else_if = {
-			limit = { 
-				has_variable_list = has_dynamic_coa_northron
-				NOT = { 
-					ROOT.culture ?= { 
+					this.holder ?= { 
 						lotr_northron_group_culture_trigger = yes
 					}
 				}
@@ -352,7 +339,7 @@ lotr_reset_or_generate_coa = {
 		if = {
 			limit = { 
 				has_variable_list = has_dynamic_coa_baradhrim
-				ROOT.culture ?= { 
+				this.holder ?= { 
 					lotr_baradhrim_trigger = yes
 				}
 			}
@@ -362,7 +349,7 @@ lotr_reset_or_generate_coa = {
 			limit = { 
 				has_variable_list = has_dynamic_coa_baradhrim
 				NOT = { 
-					ROOT.culture ?= { 
+					this.holder ?= { 
 						lotr_baradhrim_trigger = yes
 					}
 				}
@@ -373,7 +360,7 @@ lotr_reset_or_generate_coa = {
 		if = {
 			limit = { 
 				has_variable_list = has_dynamic_coa_daen
-				ROOT.culture ?= { 
+				this.holder ?= { 
 					lotr_gwathuirim_heritage_trigger = yes
 				}
 			}
@@ -383,7 +370,7 @@ lotr_reset_or_generate_coa = {
 			limit = { 
 				has_variable_list = has_dynamic_coa_daen
 				NOT = { 
-					ROOT.culture ?= { 
+					this.holder ?= { 
 						lotr_gwathuirim_heritage_trigger = yes
 					}
 				}
@@ -395,15 +382,17 @@ lotr_reset_or_generate_coa = {
 			limit = { 
 				has_user_set_coa = yes 
 				NOT = { 
-					has_variable_list = has_dynamic_coa_dwarven 
-					has_variable_list = has_dynamic_coa_numenorean 
-					has_variable_list = has_dynamic_coa_elven 
-					has_variable_list = has_dynamic_coa_orc 
-					has_variable_list = has_dynamic_coa_haradrim 
-					has_variable_list = has_dynamic_coa_easterling 
-					has_variable_list = has_dynamic_coa_northron 
-					has_variable_list = has_dynamic_coa_baradhrim 
-					has_variable_list = has_dynamic_coa_daen
+					OR = { 
+						has_variable_list = has_dynamic_coa_dwarven 
+						has_variable_list = has_dynamic_coa_numenorean 
+						has_variable_list = has_dynamic_coa_elven 
+						has_variable_list = has_dynamic_coa_orc 
+						has_variable_list = has_dynamic_coa_haradrim 
+						has_variable_list = has_dynamic_coa_easterling 
+						has_variable_list = has_dynamic_coa_northron 
+						has_variable_list = has_dynamic_coa_baradhrim 
+						has_variable_list = has_dynamic_coa_daen
+					}
 				}
 			}
 			reset_coa = yes
@@ -412,15 +401,17 @@ lotr_reset_or_generate_coa = {
 		else_if = {
 			limit = { 
 				NOT = { 
-					has_variable_list = has_dynamic_coa_dwarven 
-					has_variable_list = has_dynamic_coa_numenorean 
-					has_variable_list = has_dynamic_coa_elven 
-					has_variable_list = has_dynamic_coa_orc 
-					has_variable_list = has_dynamic_coa_haradrim 
-					has_variable_list = has_dynamic_coa_easterling 
-					has_variable_list = has_dynamic_coa_northron 
-					has_variable_list = has_dynamic_coa_baradhrim 
-					has_variable_list = has_dynamic_coa_daen
+					OR = { 
+						has_variable_list = has_dynamic_coa_dwarven 
+						has_variable_list = has_dynamic_coa_numenorean 
+						has_variable_list = has_dynamic_coa_elven 
+						has_variable_list = has_dynamic_coa_orc 
+						has_variable_list = has_dynamic_coa_haradrim 
+						has_variable_list = has_dynamic_coa_easterling 
+						has_variable_list = has_dynamic_coa_northron 
+						has_variable_list = has_dynamic_coa_baradhrim 
+						has_variable_list = has_dynamic_coa_daen
+					}
 				}
 			}
 			generate_coa = yes
