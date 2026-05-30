@@ -205,7 +205,7 @@ lotr_reset_or_generate_coa = {
 		if = {
 			limit = { 
 				has_variable_list = has_dynamic_coa_numenorean
-				THIS.holder.culture ?= { 
+				this.holder.culture ?= { 
 					lotr_numenorean_trigger = yes
 				}
 			}
@@ -215,7 +215,7 @@ lotr_reset_or_generate_coa = {
 			limit = { 
 				has_variable_list = has_dynamic_coa_numenorean
 				NOT = { 
-					THIS.holder.culture ?= { 
+					this.holder.culture ?= { 
 						lotr_numenorean_trigger = yes
 					}
 				}
