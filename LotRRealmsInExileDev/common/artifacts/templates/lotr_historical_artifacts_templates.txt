@@ -792,7 +792,7 @@ skull_earnur_template = {
 
 	# can this character benefit from the full modifiers of the artifact?
 	can_benefit = {
-		or = {
+		OR = {
 			has_faith = faith:lidless_eye
 			culture = { has_cultural_pillar = heritage_dunedain }
 		}
@@ -2810,7 +2810,11 @@ sceptre_of_umbar_template = {
 		}
 	}
 	can_benefit = {
-		religion = religion:adunai_religion
+		OR = {
+            faith = faith:faith_kings_men_castamir
+            faith = faith:faith_castamiri_creed
+            religion = religion:adunai_religion 
+		}
 	}
 
 	fallback = {
