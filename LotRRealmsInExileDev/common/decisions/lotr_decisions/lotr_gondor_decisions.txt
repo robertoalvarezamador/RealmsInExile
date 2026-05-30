@@ -4106,13 +4106,16 @@ decision_restore_gondor_province = {
 			if = {
 				limit = { has_title = title:e_gondor_steward }
 				title:k_umbar = { set_de_jure_liege_title = title:e_gondor_steward }
+				title:k_mardruak = { set_de_jure_liege_title = title:e_bellakar } # Prevents a tiny e_umbar
 			}
 			else_if = {
 				limit = { has_title = title:e_castamir }
 				title:k_umbar = { set_de_jure_liege_title = title:e_castamir }
+				title:k_mardruak = { set_de_jure_liege_title = title:e_bellakar } # Prevents a tiny e_umbar
 			}
 			else = {
 				title:k_umbar = { set_de_jure_liege_title = title:e_gondor }
+				title:k_mardruak = { set_de_jure_liege_title = title:e_bellakar } # Prevents a tiny e_umbar
 			}
 			add_to_global_variable_list = {
 				name = unavailable_unique_decisions
