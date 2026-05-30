@@ -188,7 +188,6 @@ walls_01_tribal = {
 # Here the Fort Level building chains take control of the visuals
 walls_01 = {
 	is_graphical_background = yes
-	
 	###############
 	### Vanilla ###
 	###############
@@ -326,12 +325,19 @@ walls_01 = {
 	### Realms ### (Indented for readability)
 	##############
 
-		### Rohan ###
+		### Rohirrim ###
 			asset = {
 				type = pdxmesh
 				name = wall_01_rohan_mesh
 				graphical_cultures = { rohirrim_building_gfx }
 				graphical_regions = { graphical_western graphical_steppe }
+			}
+			
+			asset = {
+				type = pdxmesh
+				names = { "mena_walls_01_a_mesh" "mena_walls_01_b_mesh" }
+				graphical_cultures = { rohirrim_building_gfx }
+				graphical_regions = { graphical_mena }
 			}
 
 		### Harshandatt ###
@@ -629,12 +635,19 @@ walls_02 = {
 	##############
 	### Realms ###
 	##############
-		### Rohan ###
+		### Rohirrim ###
 			asset = {
 				type = pdxmesh
 				name = wall_02_rohan_mesh
 				graphical_cultures = { rohirrim_building_gfx }
 				graphical_regions = { graphical_western graphical_steppe }
+			}
+			
+			asset = {
+				type = pdxmesh
+				name = mena_walls_02_a_mesh
+				graphical_cultures = { rohirrim_building_gfx }
+				graphical_regions = { graphical_mena }
 			}
 
 		### Arnor ###
@@ -814,7 +827,6 @@ walls_02 = {
 
 walls_03 = {
 	is_graphical_background = yes
-	
 	###############
 	### Vanilla ###
 	###############
@@ -1001,7 +1013,14 @@ walls_03 = {
 				graphical_cultures = { rohirrim_building_gfx }
 				graphical_regions = { graphical_western graphical_steppe }
 			}
-	
+
+			asset = {
+				type = pdxmesh
+				names = { "mena_walls_03_a_mesh" "mena_walls_03_a_mesh" }
+				graphical_cultures = { rohirrim_building_gfx }
+				graphical_regions = { graphical_mena }
+			}
+			
 		### Druedain ###
 			asset = {
 				type = pdxmesh
@@ -1346,6 +1365,13 @@ walls_04 = {
 				graphical_cultures = { rohirrim_building_gfx }
 				graphical_regions = { graphical_western graphical_steppe }
 			}
+			
+			asset = {
+				type = pdxmesh
+				names = { "mena_walls_04_a_mesh" "mena_walls_04_a_mesh" }
+				graphical_cultures = { rohirrim_building_gfx }
+				graphical_regions = { graphical_mena }
+			}
 	
 		### Druedain ###
 			asset = {
@@ -1427,7 +1453,7 @@ walls_04 = {
 				graphical_cultures = { ray_building_gfx }
 				graphical_regions = { graphical_india graphical_mena }
 			}
-
+			
 	is_enabled = {
 		scope:holder = {
 			NOT = { government_has_flag = government_is_tribal }
