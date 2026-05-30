@@ -1245,6 +1245,92 @@ decision_fortify_northern_pass = {
 	}
 }
 
+decision_found_dragon_knights = {
+	title = decision_found_dragon_knights
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_rhun_02.dds"
+	}
+	
+	#AI
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 36
+		kingdom = 12
+		empire = 12
+		hegemony = 12
+	}
+	ai_potential = {
+		always = yes
+	}
+	ai_will_do = {
+		base = 100
+	}
+	
+	selection_tooltip = decision_found_dragon_knights_tooltip
+	desc = decision_found_dragon_knights_desc
+	confirm_text = decision_found_dragon_knights_confirm
+	decision_group_type = realms_in_exile_major
+	
+	is_shown = {
+		NOT = {
+			exists = title:k_dragon_knights.holder 
+		}
+		culture ?= {
+			OR = {
+				has_cultural_pillar = heritage_igath
+				has_cultural_pillar = heritage_ioriag
+			}
+		}
+		# NOT = {
+			# is_target_in_global_variable_list = {
+				# name = unavailable_unique_decisions
+				# target = flag:decision_fortify_northern_pass
+			# }
+		# }
+	}
+	
+	is_valid = {
+		prestige_level >= 4
+		piety_level >= 3
+		highest_held_title_tier >= tier_duchy
+		is_independent_ruler = yes
+		NOT = { has_government = tribal_government }
+		custom_description = {
+			text = decision_found_dragon_knights_duchies
+			any_held_title = {
+				count >= 3
+				title_tier = duchy
+			}
+		}
+	}
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_lotr_adult = yes
+		is_at_war = no
+	}
+	
+	cost = {
+		gold = 500
+		prestige = massive_prestige_value
+		piety = 1000
+	}
+	
+	effect = {
+		root.dynasty = { add_dynasty_prestige = 500 }
+		get_title = title:k_dragon_knights
+		trigger_event = {
+			id = rhun.0100
+			days = 1
+		}
+		# add_to_global_variable_list = {
+			# name = unavailable_unique_decisions
+			# target = flag:decision_fortify_northern_pass
+		# }
+	}
+}
+
+
 ### Bountig Medlokan Decisions ###
 decision_return_to_mistrand = {
 	title = decision_return_to_mistrand
