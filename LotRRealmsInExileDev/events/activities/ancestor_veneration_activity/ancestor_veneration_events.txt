@@ -7110,6 +7110,68 @@ ancestor_veneration.0213 = { # Thrur I
 	}
 }
 
+ancestor_veneration.0214 = { # Borri, the Brazen
+	type = character_event
+ 	window = visit_settlement_window
+	title = ancestor_veneration.0214.t
+	desc = ancestor_veneration.0214.desc
+	content_source = realms_dlc
+	theme = dwarven
+	override_background = { reference = wilderness_mountains }
+	override_effect_2d = {
+		reference = legend_glow
+	}
+	right_portrait = {
+        character = character:lineofeldran13
+        animation = war_defender
+		animate_if_dead = yes
+    }
+	center_portrait = {
+        character = character:lineofborri1
+        animation = war_attacker
+		animate_if_dead = yes
+    }
+	left_portrait = {
+        character = character:lineofeldran1
+        animation = personality_zealous
+		animate_if_dead = yes
+    }
+	lower_left_portrait = {
+		character = character:lineofuriI
+	}
+	lower_center_portrait = {
+		character = character:lineofuri5
+	}
+	lower_right_portrait = {
+		character = character:lineofdwalinI
+	}
+	cooldown = { years = 2 }
+	option = { # His boldness paved the way for his people, brazen or no.
+		name = ancestor_veneration.0214.a
+		random = {
+			chance = 33
+			add_learning_lifestyle_perk_points = 1
+		}
+		if = {
+			limit = {
+				has_trait = humble
+			}		
+			random = {
+				chance = 33
+				remove_trait = humble
+				add_trait_force_tooltip = arrogant
+			}
+		}
+	}
+	option = { # The Broadbeams yielded only to safeguard the peace.
+		name = ancestor_veneration.0214.b
+		random = {
+			chance = 33
+			add_diplomacy_lifestyle_perk_points = 1
+		}
+	}
+}
+
 ################################
 # BROADBEAM ANCESTORS
 # 0310-0399
