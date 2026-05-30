@@ -1330,6 +1330,98 @@ decision_found_dragon_knights = {
 	}
 }
 
+decision_build_dragon_knights_headquarters = {
+	title = decision_build_dragon_knights_headquarters
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_rhun_01.dds"
+	}
+	
+	#AI
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 36
+		kingdom = 12
+		empire = 12
+		hegemony = 12
+	}
+	ai_potential = {
+		always = yes
+	}
+	ai_will_do = {
+		base = 100
+	}
+	
+	selection_tooltip = decision_build_dragon_knights_headquarters_tooltip
+	desc = decision_build_dragon_knights_headquarters_desc
+	confirm_text = decision_build_dragon_knights_headquarters_confirm
+	decision_group_type = realms_in_exile_major
+	
+	is_shown = {
+		OR = {
+			has_title = title:k_dragon_knights
+			any_vassal_or_below = { has_title = title:k_dragon_knights }
+		}
+		culture ?= {
+			OR = {
+				has_cultural_pillar = heritage_igath
+				has_cultural_pillar = heritage_ioriag
+			}
+		}
+		NOT = {
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:decision_build_dragon_knights_headquarters
+			}
+		}
+	}
+	
+	is_valid = {
+		OR = {
+			has_title = title:k_dragon_knights
+			any_vassal_or_below = { has_title = title:k_dragon_knights }
+		}
+		OR = {
+			title:k_dragon_knights.holder.capital_province = { has_special_building = no }
+			title:k_dragon_knights.holder.capital_province = { has_great_building = no }
+		}
+	}
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_lotr_adult = yes
+		is_at_war = no
+	}
+	
+	cost = {
+		gold = 1200
+	}
+	
+	effect = {
+		send_interface_toast = {
+			type = event_toast_effect_good
+			title = decision_build_dragon_knights_headquarters_tt
+			root.dynasty = { add_dynasty_prestige = 250 }
+			add_prestige = massive_prestige_gain
+			if = {
+				limit = {
+					title:k_dragon_knights.holder.capital_province = { has_special_building = yes }
+				}
+				title:k_dragon_knights.holder.capital_province = { set_great_building = wonder_dragon_knights_capital }
+			}
+			else = {
+				title:k_dragon_knights.holder.capital_province = { 
+					hidden_effect = { add_special_building_slot = wonder_dragon_knights_headquarters }
+					add_special_building = wonder_dragon_knights_headquarters
+				}
+			}
+		}
+		add_to_global_variable_list = {
+			name = unavailable_unique_decisions
+			target = flag:decision_build_dragon_knights_headquarters
+		}
+	}
+}
+
 
 ### Bountig Medlokan Decisions ###
 decision_return_to_mistrand = {
