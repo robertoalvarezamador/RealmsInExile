@@ -7015,7 +7015,7 @@ ancestor_veneration.0212 = { # Khathzâ, the Watcher
 		character = character:secondlineofuri1
 	}
 	cooldown = { years = 2 }
-	option = { # Dwarves should not shun those with other beliefs and customs.
+	option = { # His steadfastness led many to question old ties and seek a new path.
 		name = ancestor_veneration.0212.a
 		add_diplomacy_lifestyle_xp = 500
 		if = {
@@ -7031,6 +7031,7 @@ ancestor_veneration.0212 = { # Khathzâ, the Watcher
 	}
 	option = { # Khathzâ was right, outsiders cannot be trusted!
 		name = ancestor_veneration.0212.b
+		trigger = { NOT = { is_good_undying = yes } }
 		add_learning_lifestyle_perk_points = 1
 		if = {
 			limit = {
@@ -7042,12 +7043,17 @@ ancestor_veneration.0212 = { # Khathzâ, the Watcher
 				add_trait_force_tooltip = zealous
 			}
 		}
-		add_character_flag = {
- 			flag = delay_player_faith_conversion_notification_event
- 			weeks = 1
- 		}
- 		set_character_faith_with_conversion = faith:faith_firebeards
-		add_piety_level = -1
+		if = {
+			limit = {
+				NOT = { faith = faith:faith_firebeards }
+			}
+			add_character_flag = {
+				flag = delay_player_faith_conversion_notification_event
+				weeks = 1
+			}
+			set_character_faith_with_conversion = faith:faith_firebeards
+			add_piety_level = -1
+		}
 	}
 }
 
