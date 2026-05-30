@@ -576,7 +576,7 @@ stop_tom_title = {
 	saved_scopes = {
 		player_scope
 	}
-	is_shown = { scope:player_scope = { is_wastelands = no } }
+	is_shown = { scope:player_scope ?= { is_wastelands = no } }
 }
 
 can_become_primary_dwarven_titular = {

@@ -32,8 +32,8 @@ create_title_counties_percentage = {
 				}
 				#LOTR Added
 				trigger_if = {
-					limit = { is_wastelands = yes }
-					is_wastelands = no
+					limit = { root ?= { is_wastelands = yes } }
+					root ?= { is_wastelands = no }
 				}
 			}
 			add = {
