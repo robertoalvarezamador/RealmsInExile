@@ -1191,6 +1191,8 @@ is_hostage_valid = {
 # root = the character creating a legend
 can_create_legend = {
 	age >= 12
+	#LOTR Added
+	is_wastelands = no
 }
 
 # root = the character promoting a legend
@@ -1218,6 +1220,8 @@ can_promote_legend = {
 			}
 		}
 	}
+	#LOTR Added
+	is_wastelands = no
 }
 
 # If the ai character wants to create their own legend as well as just supporting another one
@@ -1227,6 +1231,8 @@ ai_wants_to_create_own_legend = {
 	top_liege = this
 	highest_held_title_tier >= tier_kingdom
 	scope:num_legends <= 5
+	#LOTR Added
+	is_wastelands = no
 }
 
 # If the powerful house is dominant
