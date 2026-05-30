@@ -2849,7 +2849,7 @@ decision_reclaim_anarion_lineage = {
 				is_ai = no
 			}
 			custom_tooltip = {
-				text = finished_anarion_legend_tt
+				text = finished_anarion_legend_no_points_tt
 				house = { has_house_modifier = heirs_of_anarion_modifier }
 			}
 		}
@@ -2882,10 +2882,8 @@ decision_reclaim_anarion_lineage = {
 			show_as_tooltip = {
 				set_house = house:house_benrodir
 			}
-			hidden_effect = {
-				reclaim_royal_lineage_effect = yes
-			}
 		}
+		trigger_event = gondor.9997 #Effect inside event, avoid lag when decision is opened
 	}
 
 	cost = {
