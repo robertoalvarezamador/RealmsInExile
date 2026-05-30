@@ -57104,9 +57104,9 @@ lineofarandalKS0 = {
         birth = yes
     }
 
-    # 5210.7.2 = {
-        
-    # }
+    5210.7.2 = {
+        # add_spouse = 
+    }
 
     5356.9.5 = { # 205
         death = { death_reason = death_natural_causes }
@@ -57185,6 +57185,35 @@ lineofarandalKS2 = {
     }
 
     5424.10.12 = { # 177
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofarandalKS1sister = {
+    name = Oriel
+
+    female = yes
+    dynasty = dynasty_arandal
+    religion = faith_edain
+    culture = gondorian
+
+    sexuality = heterosexual
+
+    father = lineofarandalKS0
+
+    trait = blood_of_numenor_6
+
+    trait = stubborn
+    trait = ambitious
+    trait = diligent
+
+    trait = education_diplomacy_2
+
+    5220.5.2 = {
+        birth = yes
+    }
+
+    5421.5.25 = { # 201
         death = { death_reason = death_natural_causes }
     }
 }
@@ -58366,6 +58395,9 @@ lineoffaerdur23 = {
     5086.8.6 = {
         birth = yes
     }
+    5151.1.1 = {
+        add_spouse = lineofbregor27sister2
+    }
     5307.4.24 = { # 221
         death = { death_reason = death_natural_causes }
     }
@@ -58378,6 +58410,7 @@ lineoffaerdur24 = {
 	culture = gondorian
 
     father = lineoffaerdur23
+    mother = lineofbregor27sister2
 
     trait = arrogant
     trait = gregarious
@@ -58391,7 +58424,7 @@ lineoffaerdur24 = {
         birth = yes
     }
     5208.7.1 = { #Married young
-        # add_spouse =
+        add_spouse = lineofeletan56sister
     }
     5370.3.7 = { # 218
         death = { death_reason = death_natural_causes }
@@ -58407,6 +58440,7 @@ lineoffaerdur25sister = {
 	culture = gondorian
 
     father = lineoffaerdur24
+    mother = lineofeletan56sister
 
     trait = gregarious
     trait = ambitious
@@ -58432,6 +58466,7 @@ lineoffaerdur25 = { # ROA ruler
 	culture = gondorian
 
     father = lineoffaerdur24
+    mother = lineofeletan56sister
 
     trait = gregarious
     trait = temperate
@@ -58450,29 +58485,29 @@ lineoffaerdur25 = { # ROA ruler
     }
 }
 
-lineoffaerdur26 = { # Fights for Eldacar
-    name = Eremir
-	dynasty = dynasty_faerdur
-	religion = faith_edain
-	culture = gondorian
+# lineoffaerdur26 = { # Fights for Eldacar #Removed bc it's more intersting if the celibate guy was celibate his whole life
+#     name = Eremir
+# 	dynasty = dynasty_faerdur
+# 	religion = faith_edain
+# 	culture = gondorian
 
-    father = lineoffaerdur25
+#     father = lineoffaerdur25
 
-    trait = gregarious
-    trait = gluttonous
-    trait = generous
+#     trait = gregarious
+#     trait = gluttonous
+#     trait = generous
 
-    trait = education_stewardship_1
+#     trait = education_stewardship_1
 
-    trait = blood_of_numenor_7
+#     trait = blood_of_numenor_7
 
-    5292.9.5 = {
-        birth = yes
-    }
-    5470.6.20 = { # Dies at Osgiliath
-        death = { death_reason = death_battle }
-    }
-}
+#     5292.9.5 = {
+#         birth = yes
+#     }
+#     5470.6.20 = { # Dies at Osgiliath
+#         death = { death_reason = death_battle }
+#     }
+# }
 
 lineoffaerdur27twin = {
     name = Egleriel
@@ -58482,6 +58517,7 @@ lineoffaerdur27twin = {
 	culture = gondorian
 
     father = lineoffaerdur24
+    mother = lineofeletan56sister
 
     trait = twin
 
@@ -58508,6 +58544,7 @@ lineoffaerdur27 = {
 	culture = gondorian
 
     father = lineoffaerdur24
+    mother = lineofeletan56sister
 
     trait = twin
 
@@ -58521,6 +58558,9 @@ lineoffaerdur27 = {
 
     5216.1.20 = {
         birth = yes
+    }
+    5285.7.1 = {
+        add_spouse = lineofcethrandir47
     }
     5431.7.3 = { # 215
         death = { death_reason = death_natural_causes }
@@ -58536,12 +58576,15 @@ lineoffaerdur27daughter = {
 	culture = gondorian
 
     father = lineoffaerdur27
+    mother = lineofcethrandir47
 
     trait = ambitious
     trait = arrogant
     trait = deceitful
 
     trait = education_intrigue_4
+
+    trait = intellect_good_1
 
     trait = blood_of_numenor_7
 
@@ -58560,6 +58603,7 @@ lineoffaerdur28 = {
 	culture = gondorian
 
     father = lineoffaerdur23
+    mother = lineofbregor27sister2
 
     trait = arrogant
     trait = ambitious
@@ -58571,6 +58615,9 @@ lineoffaerdur28 = {
 
     5160.12.15 = {
         birth = yes
+    }
+    5210.12.25 = {
+        add_spouse = lineofalatar45sister
     }
     5378.9.7 = { # 218
         death = { death_reason = death_natural_causes }
@@ -58584,6 +58631,7 @@ lineoffaerdur29 = {
 	culture = gondorian
 
     father = lineoffaerdur28
+    mother = lineofalatar45sister
 
     trait = arrogant
     trait = zealous
@@ -58595,6 +58643,9 @@ lineoffaerdur29 = {
 
     5212.1.2 = {
         birth = yes
+    }
+    5288.7.1 = {
+        add_spouse = lineoferemir32
     }
     5427.2.7 = { # 215
         death = { death_reason = death_natural_causes }
@@ -58608,6 +58659,7 @@ lineoffaerdur30 = {
 	culture = gondorian
 
     father = lineoffaerdur29
+    mother = lineoferemir32
 
     trait = wrathful
     trait = zealous
@@ -58619,6 +58671,9 @@ lineoffaerdur30 = {
 
     5290.9.20 = {
         birth = yes
+    }
+    5350.6.1 = {
+        add_spouse = lineofbaramir23
     }
     5504.4.10 = { # 214
         death = { death_reason = death_natural_causes }
@@ -58634,6 +58689,7 @@ lineoffaerdur30daughter = {
 	culture = gondorian
 
     father = lineoffaerdur30
+    mother = lineofbaramir23
 
     trait = shy
     trait = zealous
@@ -58658,6 +58714,7 @@ lineoffaerdur31 = {
 	culture = gondorian
 
     father = lineoffaerdur29
+    mother = lineoferemir32
 
     trait = wrathful
     trait = arrogant
@@ -58669,6 +58726,9 @@ lineoffaerdur31 = {
 
     5296.9.20 = {
         birth = yes
+    }
+    5360.7.1 = {
+        add_spouse = lineofcaranmir72
     }
     5508.8.1 = { # 212
         death = { death_reason = death_natural_causes }
@@ -58682,6 +58742,7 @@ lineoffaerdur32 = {
 	culture = gondorian
 
     father = lineoffaerdur31
+    mother = lineofcaranmir72
 
     trait = wrathful
     trait = ambitious
@@ -59369,13 +59430,17 @@ lineoffinnarphen22 = { # Recovers the duchy
     trait = just
 
     trait = stuttering
+    trait = intellect_good_1
 
-    trait = education_learning_2
+    trait = education_learning_3
 
     trait = blood_of_numenor_6
 
     5125.7.15 = {
         birth = yes
+    }
+    5200.7.1 = {
+        add_spouse = lineuirebion7
     }
     5322.7.25 = { # 197
         death = { death_reason = death_natural_causes }
@@ -59391,6 +59456,7 @@ lineoffinnarphen23sister = { # Died young from health complications
     dynasty = dynasty_finnarphen
 
     father = lineoffinnarphen22
+    mother = lineuirebion7
 
     trait = curious
 
@@ -59415,6 +59481,7 @@ lineoffinnarphen23 = { # ROA ruler - born late and suffered heavily from health 
     dynasty = dynasty_finnarphen
 
     father = lineoffinnarphen22
+    mother = lineuirebion7
 
     fertility = 0
 
@@ -59446,6 +59513,7 @@ lineoffinnarphen24 = { # Brother of Borlas, ends up being his regent and caretak
     dynasty = dynasty_finnarphen
 
     father = lineoffinnarphen22
+    mother = lineuirebion7
 
     trait = diligent
     trait = compassionate
@@ -59461,6 +59529,11 @@ lineoffinnarphen24 = { # Brother of Borlas, ends up being his regent and caretak
     5221.2.15 = {
         birth = yes
     }
+
+    5285.7.1 = {
+        add_spouse = lineofarandalKS1sister
+    }
+
     5412.4.12 = { # 191
         death = { death_reason = death_natural_causes }
     }
@@ -59474,6 +59547,7 @@ lineoffinnarphen25 = { # Followed his father's footsteps and studied medicine
     dynasty = dynasty_finnarphen
 
     father = lineoffinnarphen24
+    mother = lineofarandalKS1sister
 
     trait = lazy
     trait = compassionate
@@ -59489,6 +59563,9 @@ lineoffinnarphen25 = { # Followed his father's footsteps and studied medicine
     5290.9.20 = {
         birth = yes
     }
+    5360.1.1 = {
+        add_spouse = lineoffaerdur27daughter
+    }
     5478.4.5 = { # 188
         death = { death_reason = death_natural_causes }
     }
@@ -59502,6 +59579,7 @@ lineoffinnarphen26 = { # Goes into the military to crub his behavior problems as
     dynasty = dynasty_finnarphen
 
     father = lineoffinnarphen24
+    mother = lineofarandalKS1sister
 
     trait = arbitrary
     trait = wrathful
@@ -59517,6 +59595,9 @@ lineoffinnarphen26 = { # Goes into the military to crub his behavior problems as
     5298.9.28 = {
         birth = yes
     }
+    5360.1.1 = {
+        add_spouse = lineofragnir13
+    }
     5485.8.15 = { # 187
         death = { death_reason = death_natural_causes }
     }
@@ -59530,6 +59611,7 @@ lineoffinnarphen27 = { # Brightest spark of the Finnarphen tree, dies in the Kin
     dynasty = dynasty_finnarphen
 
     father = lineoffinnarphen25
+    mother = lineoffaerdur27daughter
 
     trait = forgiving
     trait = impatient
@@ -59588,6 +59670,7 @@ lineoffinnarphen28sister = {
     dynasty = dynasty_finnarphen
 
     father = lineoffinnarphen26
+    mother = lineofragnir13
 
     trait = arbitrary
     trait = deceitful
@@ -59615,11 +59698,13 @@ lineoffinnarphen28 = { # Important captain under Castamir, survives by being sta
     dynasty = dynasty_finnarphen
 
     father = lineoffinnarphen26
+    mother = lineofragnir13
 
     trait = arbitrary
     trait = wrathful
     trait = fickle
     trait = rowdy
+    disallow_random_traits = yes
 
     trait = stuttering
     trait = depressed_genetic
@@ -83803,11 +83888,11 @@ lineuirebion7 = {
 
     sexuality = heterosexual
 
-    trait = blood_of_numenor_7
+    trait = blood_of_numenor_6
 
-    trait = wrathful
     trait = diligent
     trait = forgiving
+    trait = eccentric
 
     diplomacy = 4
     martial = 8
@@ -83820,8 +83905,6 @@ lineuirebion7 = {
 
     5122.2.22 = {
         birth = yes
-		effect = {
-		}
     }
 
     5325.8.22 = {
@@ -152164,6 +152247,33 @@ lineofbregor27 = {
     }
 }
 
+lineofbregor27sister2 = {
+    name = L_Oriel
+
+    female = yes
+    dynasty = dynasty_an_lontir
+    religion = faith_edain
+    culture = gondorian
+
+    father = lineofbregor25
+    mother = lineofbregor26
+
+    trait = brave
+    trait = gregarious
+    trait = arrogant
+
+    trait = education_intrigue_1
+
+	trait = blood_of_numenor_5
+    5080.9.2 = {
+        birth = yes
+    }
+
+    5256.10.8 = { # 176
+        death = { death_reason = death_natural_causes }
+    }
+}
+
 lineofbregor27sister = {
     name = Meril
 
@@ -176351,6 +176461,8 @@ lineofeletan55 = {
     prowess = 3
 
     trait = education_martial_1
+    
+    trait = beauty_good_3
 
     5091.6.1 = {
         birth = yes
@@ -176387,6 +176499,8 @@ lineofeletan56 = {
     prowess = 7
 
     trait = education_martial_4
+
+    trait = beauty_good_2
 
     5155.3.15 = {
         birth = yes
@@ -176439,6 +176553,38 @@ lineofeletan57 = {
     }
 
     5376.10.28 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofeletan56sister = {
+    name = Eledhwen
+
+    female = yes
+    dynasty = dynasty_eletaniath
+    religion = faith_edain
+    culture = gondorian
+
+    father = lineofeletan54
+    mother = lineofeletan55
+
+    sexuality = bisexual
+
+    trait = blood_of_numenor_7
+
+    trait = lustful
+    trait = gregarious
+    trait = paranoid
+
+    trait = education_intrigue_3
+
+    trait = beauty_good_1
+
+    5157.2.1 = {
+        birth = yes
+    }
+
+    5377.8.2 = { #220
         death = { death_reason = death_natural_causes }
     }
 }
@@ -222035,6 +222181,36 @@ lineofalatar46 = {
     }
 }
 
+lineofalatar45sister = {
+    name = Arvaeril
+
+    female = yes
+    dynasty = dynasty_imladrod
+    religion = faith_edain
+    culture = gondorian
+
+    father = lineofalatar43
+    mother = lineofalatar44
+
+    sexuality = heterosexual
+
+    trait = ambitious
+    trait = arrogant
+    trait = sadistic
+
+    trait = education_martial_2
+
+    trait = blood_of_numenor_7
+
+    5166.1.3 = {
+        birth = yes
+    }
+
+    5380.2.16 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
 lineofalatar47 = {
     name = Arciryas
 
@@ -260223,10 +260399,10 @@ lineofcethrandir46 = {
 lineofcethrandir47 = {
 	name = Celebloth
 
+    female = yes
 	dynasty = dynasty_cethrandir
     religion = faith_edain
 	culture = orodbedhrim
-    female = yes
 
     sexuality = heterosexual
 
