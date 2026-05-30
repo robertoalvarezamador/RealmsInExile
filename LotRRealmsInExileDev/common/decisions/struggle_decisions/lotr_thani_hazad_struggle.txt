@@ -299,9 +299,8 @@ struggle_thani_hazad_unification = {
 				name = DEFENSIVE_ALLIANCE_BALAN_LAI_NAME
 				article = DEFENSIVE_ALLIANCE_BALAN_LAI_NAME_ARTICLE
 			}
-			scope:new_title = {
-				set_color_from_title = title:e_thani_hazad
-				set_definitive_form = yes
+			title:e_thani_hazad = {
+				save_scope_as = new_title
 			}
 			
 			create_title_and_vassal_change = {
@@ -343,10 +342,7 @@ struggle_thani_hazad_unification = {
 			resolve_title_and_vassal_change = scope:change
 			
 			scope:new_title = {
-				set_coa = title:d_balan_lai_leader
-				add_title_law = balan_lai_elective_succession_law
 				set_capital_county = root.capital_county
-				set_title_color = { 0 0 40 }
 			}
 			set_primary_title_to = scope:new_title
 			confederation ?= {
