@@ -1,5 +1,18 @@
 ﻿story_cycle_bountig_medlokan = {
 
+	visible = yes
+	icon = {
+        reference = "gfx/interface/icons/laws/camp_purpose_wanderers.dds"
+    }
+    background = {
+        reference = "gfx/interface/illustrations/decisions/decision_harad_02.dds"
+    }
+    visualization = {
+		traits = { bountig_story_trait }
+        decisions = { decision_return_to_mistrand decision_convince_easterling_lord }
+    }
+
+
 	on_setup = {
 		title:k_south_rhovanion = { # Start a war between a Ioriag duke and Rohan
 			random_de_jure_county = {

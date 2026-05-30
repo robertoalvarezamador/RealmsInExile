@@ -1,6 +1,37 @@
 ﻿lotr_story_cycle_purge_of_ray = {
 # NOT by Nick Meredith but by Zeltron
-	
+	visible = yes
+	icon = {
+        reference = "gfx/interface/icons/widgets/harrying_widget.dds"
+    }
+    background = {
+        reference = "gfx/interface/illustrations/decisions/decision_harad_02.dds"
+    }
+    visualization = {
+		character_list = {
+			variable_name = "purge_opponents"
+			label = purge_opponents
+		}
+		basic_counter = {
+			variable_name = "pacification"
+			min = 0
+			max = 20
+			label = pacification
+			min_label = min_pacification
+			max_label = max_pacification
+		}
+		basic_counter = {
+			variable_name = "resistance"
+			min = 0
+			max = 20
+			label = resistance
+			min_label = min_resistance
+			max_label = max_resistance
+		}
+        decisions = { decision_mardat_crush_reactionary decision_mardat_crush_revolutionary decision_mardat_consolidate_power }
+    }
+
+
 	on_setup = {
 		set_variable = {
 			name = ruler_ray
@@ -25,6 +56,14 @@
 		set_global_variable = {
 			name = ongoing_purge_of_ray
 			value = yes
+		}
+		add_to_variable_list = {
+			name = purge_opponents
+			target = title:d_riyeshara.holder
+		}
+		add_to_variable_list = {
+			name = purge_opponents
+			target = title:d_iunastiy.holder
 		}
 	}
 
