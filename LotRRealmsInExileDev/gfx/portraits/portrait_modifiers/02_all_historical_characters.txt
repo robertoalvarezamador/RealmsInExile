@@ -4454,8 +4454,8 @@
 			accessory = {
 				mode = add
 				gene = hairstyles
-				template = all_hairstyles
-				accessory = male_hair_balding_01 
+				template = no_hairstyles
+				accessory = bald
 			}
 			accessory = {
 				mode = add
@@ -6355,6 +6355,38 @@
 				exists = this
 				exists = character:linekharol52
 				this = character:linekharol52
+			}
+		}
+	}
+
+	borri_II_of_mount_dolmed_ROA_portrait = { 
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = no_hairstyles
+				accessory = bald
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = all_beards
+				accessory = male_beard_fp1_04
+			}	
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				range = { 0 1 } # For the randomness to work correctly
+			}
+		}   
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				exists = this
+				exists = character:lineofborri29
+				this = character:lineofborri29
 			}
 		}
 	}
