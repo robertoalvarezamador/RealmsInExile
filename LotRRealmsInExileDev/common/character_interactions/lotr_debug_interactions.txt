@@ -1128,3 +1128,94 @@ colonise_capital_kingdom_interaction = {
 		base = 0
 	}
 }
+
+lotr_upgrade_holding_in_personal_realm_interaction = {
+	category = interaction_debug_realms
+	use_diplomatic_range = no
+	common_interaction = no
+	ignores_pending_interaction_block = yes
+	icon = realms_debug
+	is_shown = {
+		debug_only = yes
+		scope:recipient = scope:actor
+		scope:recipient = { is_landed = yes }
+	}
+
+	on_accept = {
+		scope:actor = {
+			every_held_county = {
+				if = {
+					limit = {
+						title_province = { 
+							has_holding_type = tribal_holding
+							NOT = { has_building = tribe_02 }
+						}
+					}
+					title_province = {
+						replace_building_effect = tribe_02
+					}
+				}
+				else_if = {
+					limit = {
+						title_province = { 
+							has_holding_type = castle_holding
+							NOT = { has_building = castle_04 }
+						}
+					}
+					title_province = {
+						replace_building_effect = castle_04
+					}
+				}
+				else_if = {
+					limit = {
+						title_province = { 
+							has_holding_type = elven_holding
+							NOT = { has_building = elven_settlement_07 }
+						}
+					}
+					title_province = {
+						replace_building_effect = elven_settlement_07
+					}
+				}
+				else_if = {
+					limit = {
+						title_province = { 
+							has_holding_type = dwarven_holding
+							NOT = { has_building = dwarven_depths_10 }
+						}
+					}
+					title_province = {
+						replace_building_effect = dwarven_depths_10
+					}
+				}
+				else_if = {
+					limit = {
+						title_province = { 
+							has_holding_type = city_holding
+							NOT = { has_building = city_04 }
+						}
+					}
+					title_province = {
+						replace_building_effect = city_04
+					}
+				}
+				else_if = {
+					limit = {
+						title_province = { 
+							has_holding_type = church_holding
+							NOT = { has_building = temple_04 }
+						}
+					}
+					title_province = {
+						replace_building_effect = temple_04
+					}
+				}
+			}
+		}
+	}
+
+	auto_accept = yes
+	ai_will_do = {
+		base = 0
+	}
+}
