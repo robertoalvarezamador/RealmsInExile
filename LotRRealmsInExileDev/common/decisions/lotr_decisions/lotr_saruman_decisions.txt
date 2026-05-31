@@ -1847,14 +1847,10 @@ decision_saruman_invest_in_tharbad = {
 	sort_order = 100
 
 	is_shown = {
-		trigger_if = {
-			limit = { has_character_flag = is_saruman }
-			has_character_flag = saruman_white_council_goal_given
-		}
-		trigger_else = {
-			faith_is_good = yes 
-			has_title = title:c_isengard 
-		}
+		is_good_undying = yes
+		has_character_flag = is_saruman
+		has_character_flag = saruman_white_council_goal_given
+		has_title = title:c_isengard
 		OR = {
 			title:c_tharbad.title_province = {
 				has_holding_type = wastelands_holding
@@ -1872,7 +1868,7 @@ decision_saruman_invest_in_tharbad = {
 	}
 
 	is_valid = {
-		faith_is_good = yes
+		has_title = title:c_isengard
 		OR = {
 			title:c_tharbad.title_province = {
 				has_holding_type = wastelands_holding
