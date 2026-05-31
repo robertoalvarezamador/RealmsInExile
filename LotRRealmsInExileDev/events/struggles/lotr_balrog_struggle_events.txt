@@ -570,18 +570,6 @@ balrog_struggle.1011 = {
 				modifier = { add = kill_balrog_chance_value }
 
 				desc = balrog_struggle.1011.tt.success
-				desc = {
-					first_valid = {
-						triggered_desc = {
-							trigger = { is_orc = yes }
-							desc = balrog_struggle.1011.tt.success.orc
-						}
-						triggered_desc = {
-							trigger = { is_dwarf = yes }
-							desc = balrog_struggle.1011.tt.success
-						}
-					}
-				}
 				if = {
 					limit = { is_landed = yes }
 					kill_balrog_decision_effect = yes
