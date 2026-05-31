@@ -189,6 +189,8 @@ initiate_consolamentum_decision = {
 		faith = {
 			has_doctrine_parameter = consolamentum_active
 		}
+		cannot_be_killed = no # LOTR
+		is_elf = no # LOTR
 	}
 
 	is_valid = {
@@ -222,19 +224,6 @@ initiate_consolamentum_decision = {
 				trait = fragile_bones
 				value >= 50
 			}
-		}
-	}
-	
-	is_valid_showing_failures_only = {
-		# LotR - Immortal limits
-		custom_tooltip = {
-			text = immortals_cannot_commit_suicide
-			cannot_be_killed = no
-		}
-		# LotR - Elven limits
-		custom_tooltip = {
-			text = elves_cannot_accept_the_gift_of_men
-			NOT = { is_elf = yes }
 		}
 	}
 

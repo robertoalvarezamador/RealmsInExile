@@ -102,6 +102,8 @@ decision_bellakar_x_gondor = {
 	decision_group_type = realms_in_exile_major
 	
 	is_shown = {
+		game_start_date >= 6000.1.1 # Rough date
+		global_var:bellakar_north_focus = no
 		OR = {
 			has_title = title:e_bellakar
 			has_title = title:h_pharazain
@@ -158,7 +160,6 @@ decision_bellakar_x_gondor = {
 				}
 			}
 		}
-		global_var:bellakar_north_focus = no
 	}
 
 	# IS VALID
