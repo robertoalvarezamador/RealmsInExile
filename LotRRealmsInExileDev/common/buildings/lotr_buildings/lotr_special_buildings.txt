@@ -9560,6 +9560,37 @@ wonder_temple_sulereb_03 = { # Temple of Sulereb Restored
 	flag = travel_point_of_interest_religious
 }
 
+wonder_dragon_knights_headquarters = {
+	type_icon = "icon_structure_falak_ol_aflak_citadel.dds" 
+    flag = fully_upgraded
+
+	construction_time = very_slow_construction_time
+	cost_gold = 500
+    cost_piety = 800
+    cost_prestige = 700
+	can_construct = {
+		building_requirement_castle_city_church = { LEVEL = 01 }
+	}
+
+	character_modifier = {
+		monthly_piety = 1
+		martial = 1
+	}
+	
+	province_modifier = {
+		stationed_archer_cavalry_damage_mult = 0.3
+		stationed_archer_cavalry_toughness_mult = 0.3
+		fort_level = great_building_fort_level_tier_2
+		supply_limit_mult = 0.3
+	}
+
+	ai_value = {
+		base = 100
+	}
+	type = special
+	flag = travel_point_of_interest_martial_major
+}
+
 ### ARNOR ###
 
 # The Ettenmoors #
