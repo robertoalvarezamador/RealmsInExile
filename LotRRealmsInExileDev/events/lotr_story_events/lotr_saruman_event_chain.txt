@@ -54,7 +54,7 @@ saruman_event_chain.0001 = { # My Search for the One
 			}
 			NOT = { # Either you own the Palantir of Orthanc or no one owns the Palantir
 				any_artifact = {
-					has_variable = palantir
+					has_variable = palantir_orthanc
 					owner ?= root
 				}
 			}
@@ -74,7 +74,7 @@ saruman_event_chain.0001 = { # My Search for the One
 			create_artifact_palantir_orthanc_effect = { OWNER = this }
 		}
 		random_character_artifact = {
-			limit = { has_variable = palantir }
+			limit = { has_variable = palantir_orthanc }
 			save_scope_as = palantir_orthanc
 		}
 		remove_character_flag = saruman_undecided

@@ -1202,6 +1202,34 @@ lotr_historical_artifacts.0001 = { # Moved to scripted effect
 			}
 		}
 
+		if = {
+			limit = {
+				game_start_date >= 6792.1.1 # Only after Saruman gets the Keys
+				title:d_isengard.holder ?= { has_character_flag = is_saruman }
+			}
+			title:d_isengard.holder = {
+				create_artifact_palantir_orthanc_effect = { OWNER = this }
+			}
+		}
+		if = {
+			limit = {
+				game_start_date >= 5200.1.1
+				game_start_date < 6792.1.1 # Only before Saruman gets the Keys
+			}
+			title:d_isengard.holder = {
+				create_artifact_palantir_orthanc_effect = { OWNER = this }
+			}
+		}
+		if = {
+			limit = {
+				game_start_date >= 3912.1.2 # Palantir of Orthanc is held by the Kings of Gondor
+				game_start_date < 5200.1.1
+			}
+			title:e_gondor.holder = {
+				create_artifact_palantir_orthanc_effect = { OWNER = this }
+			}
+		}
+
 		## Bellakar ##
 		if = {
 			limit = {
