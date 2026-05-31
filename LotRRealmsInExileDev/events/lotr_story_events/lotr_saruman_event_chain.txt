@@ -55,7 +55,7 @@ saruman_event_chain.0001 = { # My Search for the One
 			NOT = { # Either you own the Palantir of Orthanc or no one owns the Palantir
 				any_artifact = {
 					has_variable = palantir
-					NOT = { owner ?= root }
+					owner ?= root
 				}
 			}
 		}
