@@ -666,6 +666,7 @@
 	can_be_activity_guest = {
 		is_available_adult = yes
 		in_diplomatic_range = scope:host
+		lotr_can_be_activity_guest = yes #LotR
 	}
 
 	host_intents = {
@@ -702,7 +703,8 @@
 			can_pick = {
 				this != scope:host
 				is_healthy = yes
-				is_adult = yes
+				#is_adult = yes #LotR
+				is_lotr_adult = yes #lotR
 				NOT = { is_spouse_of = scope:host }
 				trigger_if = {
 					limit = {
