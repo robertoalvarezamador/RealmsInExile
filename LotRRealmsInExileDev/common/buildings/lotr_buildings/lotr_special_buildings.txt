@@ -5526,22 +5526,23 @@ wonder_tar_calion = {
 	}
 
 	construction_time = very_slow_construction_time
-	#effect_desc = explore_history_cost_discount_max_desc
 	cost_gold = 500
 	can_construct = {
 		building_requirement_castle_city_church = { LEVEL = 02 }
 		scope:holder ?= {
-				culture = {
-					has_innovation = innovation_hoardings
-					}
-				OR = {
-					culture = { has_cultural_pillar = heritage_dunedain }
-					culture = { has_cultural_pillar = heritage_northern_adunaic }
-					culture = culture:corsair
-				}
-				faith_is_good = yes
+			culture = {
+				has_innovation = innovation_hoardings
 			}
+			faith_is_good = yes
 		}
+	}
+
+	is_enabled = {
+		scope:holder ?= {
+			culture = { any_parent_culture_or_above = { this = culture:numenorean } }
+			faith_is_good = yes
+		}
+	}
 
 	character_modifier = {
 		monthly_piety = 1
@@ -5549,19 +5550,6 @@ wonder_tar_calion = {
 		monthly_dynasty_prestige_mult = 0.1
 	}
 
-	province_modifier = {
-		monthly_income = 0.2
-	}
-
-	#is_enabled = {
-	#	scope:holder ?= {
-	#		OR = {
-	#			culture = { has_cultural_pillar = heritage_dunedain }
-	#			culture = { has_cultural_pillar = heritage_northern_adunaic }
-	#		}
-	#		faith_is_good = yes
-	#	}
-	#}
 	ai_value = {
 		base = 100
 	}
@@ -5578,36 +5566,22 @@ wonder_umbar_citadel = {
 	}
 	flag = fully_upgraded
 	construction_time = very_slow_construction_time
-	#effect_desc = sailing_activity_cost_discount_major_desc
 	cost_gold = 500
 	can_construct = {
 		building_requirement_castle_city_church = { LEVEL = 02 }
 		scope:holder ?= {
-				culture = {
-					has_innovation = innovation_hoardings
-					}
-				OR = {
-					culture = { has_cultural_pillar = heritage_dunedain }
-					culture = { has_cultural_pillar = heritage_northern_adunaic }
-					culture = culture:corsair
-				}
+			culture = {
+				has_innovation = innovation_hoardings
 			}
+			any_parent_culture_or_above = { this = culture:numenorean }
 		}
+	}
 	province_modifier = {
 		fort_level = good_building_fort_level_tier_2
 		garrison_size = 0.25
 		defender_holding_advantage = normal_building_advantage_tier_2
 	}
 
-	#is_enabled = {
-	#	scope:holder ?= {
-	#		OR = {
-	#			culture = { has_cultural_pillar = heritage_northern_apysaic }
-	#			culture = { has_cultural_pillar = heritage_dunedain }
-	#			culture = { has_cultural_pillar = heritage_northern_adunaic }
-	#		}
-	#	}
-	#}
 	ai_value = {
 		base = 100
 	}
@@ -5807,11 +5781,6 @@ wonder_citadel_hyarmendacil_01 = { # Citadel of Hyarmendacil
 		defender_holding_advantage = normal_building_advantage_tier_1
 	}
 
-	#is_enabled = {
-	#	scope:holder ?= {
-	#	}
-	#}
-
 	ai_value = {
 		base = 100
 	}
@@ -5826,8 +5795,6 @@ wonder_citadel_hyarmendacil_02 = { # Fortified Citadel of Hyarmendacil
 	cost_gold = 500
 	can_construct = {
 		building_requirement_castle_city_church = { LEVEL = 03 }
-		scope:holder ?= {
-		}
 	}
 	province_modifier = {
 		fort_level = normal_building_fort_level_tier_5
@@ -5835,10 +5802,6 @@ wonder_citadel_hyarmendacil_02 = { # Fortified Citadel of Hyarmendacil
 		garrison_size = 0.25
 		defender_holding_advantage = normal_building_advantage_tier_2
 	}
-	#is_enabled = {
-	#	scope:holder ?= {
-	#	}
-	#}
 
 	ai_value = {
 		base = 100

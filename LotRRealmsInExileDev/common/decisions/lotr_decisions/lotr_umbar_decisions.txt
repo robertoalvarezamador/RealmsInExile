@@ -1650,3 +1650,78 @@ decision_arminalethor = { # Build a new capital
 		}
 	}
 }
+
+decision_destroy_tarma_tar_calion = { # Build a new capital
+	title = decision_destroy_tarma_tar_calion
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_numenorean_haven.dds"
+	}
+	
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 50
+		duchy = 50
+		kingdom = 50
+		empire = 50
+		hegemony = 50
+	}
+	ai_potential = {
+		always = yes
+	}
+	ai_will_do = {
+		base = 50
+	}
+	
+	sort_order = 50
+	
+	selection_tooltip = decision_destroy_tarma_tar_calion_tooltip
+	desc = decision_destroy_tarma_tar_calion_desc
+	confirm_text = decision_destroy_tarma_tar_calion_confirm
+	decision_group_type = realms_in_exile_minor
+	
+	is_shown = {
+		completely_controls = title:c_umbar	
+		title:b_kharateth.title_province = {
+			has_building = wonder_tar_calion
+		}
+		faith_is_evil = yes
+	}
+	
+	is_valid = {
+		faith_is_evil = yes
+		piety_level >= 4
+		trigger_if = {
+			limit = {
+				culture = {
+					OR = {
+						has_cultural_pillar = heritage_dunedain
+						has_cultural_pillar = heritage_northern_adunaic
+					}
+				}
+			}
+			prestige_level >= 4
+		}
+		completely_controls = title:d_umbar
+	}
+	is_valid_showing_failures_only = {
+		is_independent_ruler = yes
+		is_imprisoned = no
+		is_available_adult = yes
+		is_at_war = no
+	}
+	cost = {
+		prestige = 500
+	}
+	effect = {
+		send_interface_toast = {
+			type = event_toast_effect_good
+			title = decision_destroy_tarma_tar_calion_tt
+			left_icon = root
+			add_piety = major_piety_value
+			add_short_term_gold = 500
+			title:b_kharateth.title_province = {
+				remove_building = wonder_tar_calion
+			}
+		}
+	}
+}
