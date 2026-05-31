@@ -514,7 +514,18 @@ balrog_struggle.1011 = {
 	content_source = realms_dlc
 	type = character_event
 	title = balrog_struggle.1011.t
-	desc = balrog_struggle.1011.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { is_orc = yes }
+				desc = balrog_struggle.1011.desc.orc
+			}
+			triggered_desc = {
+				trigger = { is_dwarf = yes }
+				desc = balrog_struggle.1011.desc
+			}
+		}
+	}
 
 	theme = balrog
 	override_background = { reference = durins_bane }
@@ -529,7 +540,28 @@ balrog_struggle.1011 = {
 	}
 
 	option = { # Stand and fight
-		name = balrog_struggle.1011.a
+		name = {
+			text = {
+				first_valid = {
+					triggered_desc = {
+						trigger = { 
+							is_orc = yes
+							is_goblin = no
+						}
+						desc = balrog_struggle.1011.a.orc
+					}
+					triggered_desc = {
+						trigger = { 
+							is_orc = yes
+							is_goblin = yes
+						}
+						desc = balrog_struggle.1011.a.goblin
+					}
+					desc = balrog_struggle.1011.a
+				}
+			}
+		}
+
 		skill = prowess
 
 		random_list = {
@@ -538,6 +570,18 @@ balrog_struggle.1011 = {
 				modifier = { add = kill_balrog_chance_value }
 
 				desc = balrog_struggle.1011.tt.success
+				desc = {
+					first_valid = {
+						triggered_desc = {
+							trigger = { is_orc = yes }
+							desc = balrog_struggle.1011.tt.success.orc
+						}
+						triggered_desc = {
+							trigger = { is_dwarf = yes }
+							desc = balrog_struggle.1011.tt.success
+						}
+					}
+				}
 				if = {
 					limit = { is_landed = yes }
 					kill_balrog_decision_effect = yes
