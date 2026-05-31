@@ -1770,13 +1770,14 @@ decision_isengard_rearm_guards = {
 	sort_order = 70
 
 	is_shown = {
+		game_start_date >= 6550.1.1 # After Ride of Eorl
 		trigger_if = {
 			limit = { has_character_flag = is_saruman }
 			has_character_flag = saruman_white_council_goal_given
 		}
 		trigger_else = {
 			faith_is_good = yes 
-			has_title = title:c_isengard 
+			title:c_isengard = root.capital_county # Don't let Rohan waltz into this 
 		}
 		NOT = {
 			is_target_in_global_variable_list = {

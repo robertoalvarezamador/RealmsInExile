@@ -560,6 +560,7 @@ decision_reclaim_gondor_kingship = {
 		culture = { has_cultural_pillar = heritage_dunedain }
 		has_title = title:e_castamir
 		NOT = {
+			has_title = title:e_gondor # For people pre-Kin-strife
 			house = house:house_castamir
 			dynasty = dynasty:dynasty_kamal
 			house = { has_house_modifier = heirs_of_castamir_modifier }
@@ -3105,12 +3106,12 @@ decision_numenor_in_exile = {
 
 ## Proclaim New Capital Decision ##
 decision_new_capital = {
-	sort_order = 2000
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/decision_minas_tirith_02.dds"
 	}
 
 	decision_group_type = realms_in_exile_minor
+	sort_order = 2000
 
 	selection_tooltip = decision_new_capital_tooltip
 	title = {
@@ -4407,20 +4408,12 @@ decision_recreate_watch_on_mordor = {
 		#current_year >= 3000
 		OR = {
 			culture = { has_cultural_pillar = heritage_dunedain }
-			culture = { has_cultural_pillar = heritage_calaquendi }
-			culture = { has_cultural_pillar = heritage_lomiquendi }
-			culture = { has_cultural_pillar = heritage_moriquendi }
+			is_elf = yes
 		}
 		is_landed = yes
 		faith_is_good = yes
 		OR = {
-			has_primary_title = title:e_gondor
-			has_primary_title = title:e_gondor_steward
-			has_primary_title = title:e_arnor
-			has_primary_title = title:h_numenor_in_exile
-			has_primary_title = title:h_reunited_kingdom
-			has_primary_title = title:e_bellakar
-			has_primary_title = title:e_castamir
+			highest_held_title_tier >= tier_empire
 			AND = {
 				is_elf = yes
 				highest_held_title_tier >= tier_kingdom
@@ -4441,9 +4434,7 @@ decision_recreate_watch_on_mordor = {
 	is_valid = {
 		OR = {
 			culture = { has_cultural_pillar = heritage_dunedain }
-			culture = { has_cultural_pillar = heritage_calaquendi }
-			culture = { has_cultural_pillar = heritage_lomiquendi }
-			culture = { has_cultural_pillar = heritage_moriquendi }
+			is_elf = yes
 		}
 		completely_controls = title:c_morannon
 		completely_controls = title:c_durthang
@@ -4455,7 +4446,7 @@ decision_recreate_watch_on_mordor = {
 		is_available_adult = yes
 	}
 	cost = {
-		gold = 150
+		gold = 250
 	}
 	effect = {
 		trigger_event = {
@@ -4495,35 +4486,16 @@ decision_abandon_watch_on_mordor = {
 	}
 
 	decision_group_type = realms_in_exile_minor
+	sort_order = 50
 
 	desc = decision_abandon_watch_on_mordor_desc
 	selection_tooltip = decision_abandon_watch_on_mordor_desc_tooltip
 	confirm_text = decision_abandon_watch_on_mordor_confirm
 
 	is_shown = {
-		#current_year >= 3000
-		OR = {
-			culture = { has_cultural_pillar = heritage_dunedain }
-			culture = { has_cultural_pillar = heritage_calaquendi }
-			culture = { has_cultural_pillar = heritage_lomiquendi }
-			culture = { has_cultural_pillar = heritage_moriquendi }
-		}
 		is_landed = yes
 		exists = title:d_watch_on_mordor.holder
-		completely_controls = title:c_morannon
-		OR = {
-			has_primary_title = title:e_gondor
-			has_primary_title = title:e_gondor_steward
-			has_primary_title = title:e_arnor
-			has_primary_title = title:h_numenor_in_exile
-			has_primary_title = title:h_reunited_kingdom
-			has_primary_title = title:e_bellakar
-			has_primary_title = title:e_castamir
-			AND = {
-				is_elf = yes
-				highest_held_title_tier >= tier_kingdom
-			}
-		}
+		this = title:d_watch_on_mordor.holder.top_liege
 		NOR = {
 			is_target_in_global_variable_list = {
 				name = unavailable_unique_decisions
@@ -4537,20 +4509,36 @@ decision_abandon_watch_on_mordor = {
 	}
 	is_valid = {
 		exists = title:d_watch_on_mordor.holder
-		completely_controls = title:c_morannon # The Commander of the Watch has to be your vassal
-		completely_controls = title:c_durthang # otherwise players could destroy a watch that someone else established
-		completely_controls = title:c_lhingris
+		completely_controls = title:d_udun
 		completely_controls = title:c_cirith_ungol
+		completely_controls = title:c_lhingris
 	}
 	is_valid_showing_failures_only = {
 		is_imprisoned = no
 		is_available_adult = yes
 	}
 	cost = {
-		prestige = 500
+		prestige = 1000
 	}
 	effect = {
 		custom_tooltip = decision_abandon_watch_on_mordor_custom_desc
+		custom_tooltip = decision_abandon_watch_on_modor_effect
+		show_as_tooltip = {
+			spawn_army = { #Get the watchmen as special soldiers
+				uses_supply = no
+				inheritable = yes
+				name = mordor_watchmen
+				men_at_arms = {
+					type = gondorian_footmen
+					stacks = 6
+				}
+				men_at_arms = {
+					type = gondorian_bowmen
+					stacks = 3
+				}
+				location = root.location
+			}
+		}
 		trigger_event = {
 			id = gondor.4002
 		}
@@ -4986,7 +4974,6 @@ decision_invite_northron_settlers = {
 		years = lotr_northron_settlers_cooldown
 	}
 
-
 	desc = {
 		first_valid = {
 			triggered_desc = {
@@ -5001,6 +4988,7 @@ decision_invite_northron_settlers = {
 	selection_tooltip = decision_invite_northron_settlers_tooltip
 
 	decision_group_type = realms_in_exile_minor
+	sort_order = 100
 
 	is_shown = {
 		is_landed = yes
@@ -5388,18 +5376,11 @@ decision_expand_tharagrondost = {
 	desc = decision_expand_tharagrondost_desc
 	confirm_text = decision_expand_tharagrondost_confirm
 
-	decision_group_type = realms_in_exile_minor
+	decision_group_type = realms_in_exile_major
+	sort_order = 10
 
 	is_shown = {
 		completely_controls = title:c_tharagrondost
-		OR = {
-			has_title = title:k_andrast
-			has_title = title:e_gondor_steward
-			has_title = title:e_gondor
-			has_title = title:e_castamir
-			has_title = title:h_reunited_kingdom
-			has_title = title:h_numenor_in_exile
-		}
 		lotr_has_numenorean_culture_trigger = yes
 		NOT = {
 			is_target_in_global_variable_list = {
@@ -5416,6 +5397,7 @@ decision_expand_tharagrondost = {
 	}
 
 	is_valid = {
+		highest_held_title_tier >= tier_kingdom
 		completely_controls = title:c_tharagrondost
 		completely_controls = title:k_andrast
 		title:c_tharagrondost = {
@@ -5439,7 +5421,6 @@ decision_expand_tharagrondost = {
 
 	cost = {
 		gold = 3000
-
 	}
 
 	effect = {

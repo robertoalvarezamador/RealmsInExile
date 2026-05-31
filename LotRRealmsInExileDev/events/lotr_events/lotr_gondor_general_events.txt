@@ -564,19 +564,24 @@ gondor.4002 = { # Abandon the Watch on Mordor
 	
 	immediate = {
 		title:d_watch_on_mordor.holder = { save_scope_as = watch_commander }
-		title:d_watch_on_mordor =  { save_scope_as = watch_duchy }
+		title:d_watch_on_mordor = { save_scope_as = watch_duchy }
 		
-		hidden_effect = { # Turn the titles held by the watch into Wilderness
-			every_county = {
-				limit = {
-					duchy = scope:watch_duchy
-				}
-				make_settlement_county_wilderness = { COUNTY = this }
-				ordered_county_province = { #add the mordor colonization blocker
-					add_building = shadow_of_mordor
-					add_building = ghosts
-				}
-			}	
+		custom_tooltip = { # Turn the titles held by the watch into Wilderness
+			text = decision_abandon_watch_on_modor_effect
+			scope:watch_commander = {
+				every_realm_county = {
+					limit = {
+						title_province = {
+							geographical_region = middleearth_mordor
+						}
+					}
+					make_settlement_county_wilderness = { COUNTY = this }
+					ordered_county_province = { #add the mordor colonization blocker
+						add_building = shadow_of_mordor
+						add_building = ghosts
+					}
+				}	
+			}
 		}
 		
 		destroy_title = title:d_watch_on_mordor

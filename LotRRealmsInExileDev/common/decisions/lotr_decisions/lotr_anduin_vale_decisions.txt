@@ -600,10 +600,10 @@ decision_reveal_necromancer_woodmen = {
 	decision_group_type = realms_in_exile_minor
 
 	is_shown = {
-		title:c_amon_lanc.holder = { has_character_flag = unknown_sauron_flag }
-		faith_is_evil = no
-		is_elf = no
 		is_independent_ruler = yes
+		title:c_amon_lanc.holder = { has_character_flag = unknown_sauron_flag }
+		faith_is_good = yes
+		is_elf = no
 		OR = {
 			exists = title:k_lasgalen.holder 
 			exists = title:k_lothlorien.holder 
@@ -618,20 +618,9 @@ decision_reveal_necromancer_woodmen = {
 			title:c_amon_lanc = {
 				is_neighbor_to_realm = root
 			}
-			has_title = title:e_gondor
-			has_title = title:e_gondor_steward
-			has_title = title:k_anduin_vale
-			has_title = title:k_angaladh
-			has_title = title:k_eotheod
-			has_title = title:k_langwell
-			has_title = title:k_rohan
-			has_title = title:k_rhovanion
-			culture = culture:woodmen
-			culture = culture:leofring
-			culture = culture:dalemen
-			culture = culture:valemen 
-			culture = culture:framling
-			culture = culture:rhovanorim
+			capital_province = {
+				geographical_region = middleearth_west_rhovanion
+			}
 		}
 	}
 
