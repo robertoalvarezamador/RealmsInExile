@@ -446,7 +446,7 @@ istari.0100 = { # Choose who to play as
 			set_designated_heir_unsafe = scope:other_wizard
 		}
 		ai_chance = { 
-			base = 100
+			base = 75
 		}
 	}
 
@@ -458,13 +458,18 @@ istari.0100 = { # Choose who to play as
 			add_prestige = minor_prestige_gain
 		}
 		ai_chance = { 
-			base = 0
+			base = 25
 		}
 	}
 
 	after = {
+		if = {
+			limit = { 
+				scope:current_leader != title:d_laamp_blues.holder
+			}
+		}
 		scope:current_leader = {
-			set_employer = scope:other_wizard
+			set_employer = title:d_laamp_blues.holder
 		}
 	}
 }
