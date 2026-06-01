@@ -401,30 +401,6 @@ lotr_on_game_start = {
 				}
 				trigger_event = lotr_general.0005 # agot_events_generic.0012, Weapon of choice setup, TODO @Jagua
 			}
-			# Setting up racial opinion modifiers
-			if = {
-				limit = {
-					OR = {
-						is_elf = yes
-						is_good_maiar = yes
-					}
-				}
-				add_character_modifier = evil_racial_hatred
-			}
-			else_if = {
-				limit = {
-					OR = {
-						is_orc = yes
-						is_maiar_fallen = yes
-						is_nazgul = yes
-					}
-				}
-				add_character_modifier = good_racial_hatred
-			}
-			else_if = {
-				limit = { is_dwarf = yes }
-				add_character_modifier = orcish_racial_hatred
-			}
 		}
 
 		#########################
@@ -897,7 +873,29 @@ lotr_on_game_start_after_lobby = {
 						add_realm_law = dwarven_succession_law
 					}
 				}
+				add_character_modifier = orcish_racial_hatred
 			}
+			# Setting up racial opinion modifiers
+			else_if = {
+				limit = {
+					OR = {
+						is_elf = yes
+						is_good_maiar = yes
+					}
+				}
+				add_character_modifier = evil_racial_hatred
+			}
+			else_if = {
+				limit = {
+					OR = {
+						is_orc = yes
+						is_maiar_fallen = yes
+						is_nazgul = yes
+					}
+				}
+				add_character_modifier = good_racial_hatred
+			}
+
 			if = { # Noble Gondorians all know Sindarin
 				limit = {
 					culture = {
@@ -925,6 +923,26 @@ lotr_on_game_start_after_lobby = {
 					limit = { has_trait = maiar }
 					remove_trait = maiar
 				}
+			}
+			# Setting up racial opinion modifiers
+			if = {
+				limit = {
+					OR = {
+						is_elf = yes
+						is_good_maiar = yes
+					}
+				}
+				add_character_modifier = evil_racial_hatred
+			}
+			else_if = {
+				limit = {
+					OR = {
+						is_orc = yes
+						is_maiar_fallen = yes
+						is_nazgul = yes
+					}
+				}
+				add_character_modifier = good_racial_hatred
 			}
 		}
 
@@ -1178,7 +1196,7 @@ lotr_on_game_start_after_lobby = {
 				}
 			}
 		}
-	character:havrilofkhand = {
+		character:havrilofkhand = {
             set_dead_character_variable = {
 				years = 1
 				name = reincarnation_of
