@@ -83,11 +83,11 @@ on_ruler_designer_finished = {
 
 					# Bonus for older characters (who have presumably accomplished more).
 					if = {
-						limit = { age > old_age }
+						limit = { age > total_life_expectancy }
 						add = 5
 					}
 					else_if = {
-						limit = { health_age_equivalent > 48 }
+						limit = { age > old_age }
 						add = 4
 					}
 					else_if = {
