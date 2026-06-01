@@ -565,7 +565,7 @@
 				}
 			}
 			trigger_if = { limit = { story_owner = { save_temporary_scope_as = actor } } }
-			story_owner = {
+			scope:actor = {
 				gold >= lotr_WAC_gold_limit_value
 				trigger_if = {
 					limit = { is_elf = yes }
@@ -593,24 +593,8 @@
 					}
 				}
 			}
-			trigger_else = {
-				var:title_to_colonise = {
-					any_de_jure_county = {
-						title_province = {
-							NOT = { has_building_with_flag = obstacle }
-							has_building = settlement_03
-						}
-						trigger_if = {
-							limit = { root.story_owner = { has_government = tribal_government } }
-							development_level >= 2
-						}
-						trigger_else = {
-							development_level >= 3
-						}
-					}
-				}
-			}
 		}
+
 		triggered_effect = {
 			effect = {
 				story_owner = { save_scope_as = actor }

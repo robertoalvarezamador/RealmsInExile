@@ -298,13 +298,34 @@ lotr_WAC_no_valid_counties_tooltip = {
 	saved_scopes = {
 		targeted_title
 	}
-
+	# if county, duchy, kingdom, etc.,etc.,need to be able to | disable | the button | if story  still exists |
 	is_valid = {
-		scope:targeted_title = {
-			any_de_jure_county = {
-				OR = {
-					is_wastelands = yes
-					title_province = { has_holding_type = settlement_holding }
+		trigger_if = {
+			limit = {
+				NOT = {
+					scope:targeted_title = {
+						any_de_jure_county = {
+							OR = {
+								is_wastelands = yes
+								title_province = { has_holding_type = settlement_holding }
+							}
+						}
+					}
+				}
+				any_owned_story = {
+					story_type = story_cycle_automated_colonisation
+					var:title_to_colonise = scope:targeted_title
+				}
+			}
+			always = yes
+		}
+		trigger_else = {
+			scope:targeted_title = {
+				any_de_jure_county = {
+					OR = {
+						is_wastelands = yes
+						title_province = { has_holding_type = settlement_holding }
+					}
 				}
 			}
 		}
@@ -388,7 +409,7 @@ lotr_WAC_building_construction_guilds_settings = {
 lotr_WAC_holding_castle_settings = {
 	is_valid = {
 		custom_tooltip = {
-			text = WASTELANDS_AUTOMATION_SETTINGS_BUILDINGS_CASTLE_VALID_TT
+			text = WASTELANDS_AUTOMATION_SETTINGS_HOLDINGS_CASTLE_VALID_TT
 			is_landed = yes
 			OR = {
 				government_has_flag = government_is_feudal
@@ -408,7 +429,7 @@ lotr_WAC_holding_castle_settings = {
 lotr_WAC_holding_city_settings = {
 	is_valid = {
 		custom_tooltip = {
-			text = WASTELANDS_AUTOMATION_SETTINGS_BUILDINGS_CITY_VALID_TT
+			text = WASTELANDS_AUTOMATION_SETTINGS_HOLDINGS_CITY_VALID_TT
 			is_landed = yes
 			OR = {
 				government_has_flag = government_is_hobbit
@@ -427,7 +448,7 @@ lotr_WAC_holding_city_settings = {
 lotr_WAC_holding_temple_settings = {
 	is_valid = {
 		custom_tooltip = {
-			text = WASTELANDS_AUTOMATION_SETTINGS_BUILDINGS_TEMPLE_VALID_TT
+			text = WASTELANDS_AUTOMATION_SETTINGS_HOLDINGS_TEMPLE_VALID_TT
 			is_landed = yes
 			OR = {
 				government_has_flag = government_is_theocracy
@@ -444,7 +465,7 @@ lotr_WAC_holding_temple_settings = {
 lotr_WAC_holding_tribe_settings = {
 	is_valid = {
 		custom_tooltip = {
-			text = WASTELANDS_AUTOMATION_SETTINGS_BUILDINGS_TRIBE_VALID_TT
+			text = WASTELANDS_AUTOMATION_SETTINGS_HOLDINGS_TRIBE_VALID_TT
 			is_landed = yes
 			OR = {
 				government_has_flag = government_is_orcish
@@ -462,7 +483,7 @@ lotr_WAC_holding_tribe_settings = {
 lotr_WAC_holding_delving_settings = {
 	is_valid = {
 		custom_tooltip = {
-			text = WASTELANDS_AUTOMATION_SETTINGS_BUILDINGS_DELVING_VALID_TT
+			text = WASTELANDS_AUTOMATION_SETTINGS_HOLDINGS_DELVING_VALID_TT
 			is_landed = yes
 			OR = {
 				is_orc = yes
@@ -479,7 +500,7 @@ lotr_WAC_holding_delving_settings = {
 lotr_WAC_holding_refuge_settings = {
 	is_valid = {
 		custom_tooltip = {
-			text = WASTELANDS_AUTOMATION_SETTINGS_BUILDINGS_REFUGE_VALID_TT
+			text = WASTELANDS_AUTOMATION_SETTINGS_HOLDINGS_REFUGE_VALID_TT
 			is_landed = yes
 			is_elf = yes
 		}

@@ -113,6 +113,10 @@ types AutomatedColonisationSettingsTypes {
 				blockoverride "CheckboxOnClick" {
 					onclick = "[GetScriptedGui('lotr_WAC_building_stockade_settings').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 				}
+				blockoverride"tooltip_block" {
+					tooltip = "WASTELANDS_AUTOMATION_SETTINGS_BUILDINGS_STOCKADES"
+					using = tooltip_nw
+				}
 				blockoverride "CheckboxChecked" {
 					checked = "[GetPlayer.MakeScope.Var('WAC_setttings').Story.MakeScope.Var('lotr_WAC_building_stockade_settings').IsSet]"
 				}
@@ -137,6 +141,10 @@ types AutomatedColonisationSettingsTypes {
 			AutomatedColonisationCheckbox = {
 				blockoverride "CheckboxOnClick" {
 					onclick = "[GetScriptedGui('lotr_WAC_building_trading_outposts_settings').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				}
+				blockoverride"tooltip_block" {
+					tooltip = "WASTELANDS_AUTOMATION_SETTINGS_BUILDINGS_TRADING_OUTPOSTS"
+					using = tooltip_nw
 				}
 				blockoverride "CheckboxChecked" {
 					checked = "[GetPlayer.MakeScope.Var('WAC_setttings').Story.MakeScope.Var('lotr_WAC_building_trading_outposts_settings').IsSet]"
@@ -163,6 +171,10 @@ types AutomatedColonisationSettingsTypes {
 				blockoverride "CheckboxOnClick" {
 					onclick = "[GetScriptedGui('lotr_WAC_building_local_militia_settings').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 				}
+				blockoverride"tooltip_block" {
+					tooltip = "WASTELANDS_AUTOMATION_SETTINGS_BUILDINGS_LOCAL_MILITIA"
+					using = tooltip_nw
+				}
 				blockoverride "CheckboxChecked" {
 					checked = "[GetPlayer.MakeScope.Var('WAC_setttings').Story.MakeScope.Var('lotr_WAC_building_local_militia_settings').IsSet]"
 				}
@@ -187,6 +199,10 @@ types AutomatedColonisationSettingsTypes {
 			AutomatedColonisationCheckbox = {
 				blockoverride "CheckboxOnClick" {
 					onclick = "[GetScriptedGui('lotr_WAC_building_construction_guilds_settings').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				}
+				blockoverride"tooltip_block" {
+					tooltip = "WASTELANDS_AUTOMATION_SETTINGS_BUILDINGS_CONSTRUCITON_GUILDS"
+					using = tooltip_nw
 				}
 				blockoverride "CheckboxChecked" {
 					checked = "[GetPlayer.MakeScope.Var('WAC_setttings').Story.MakeScope.Var('lotr_WAC_building_construction_guilds_settings').IsSet]"
@@ -273,7 +289,7 @@ types AutomatedColonisationSettingsTypes {
 			expand = {}
 
 			text_single = {
-				text = WASTELANDS_AUTOMATION_SETTINGS_BUILDINGS_CASTLE
+				text = WASTELANDS_AUTOMATION_SETTINGS_HOLDINGS_CASTLE
 			}
 
 			spacer = { size = { 15 1 } }
@@ -303,7 +319,7 @@ types AutomatedColonisationSettingsTypes {
 			expand = {}
 
 			text_single = {
-				text = WASTELANDS_AUTOMATION_SETTINGS_BUILDINGS_CITY
+				text = WASTELANDS_AUTOMATION_SETTINGS_HOLDINGS_CITY
 			}
 
 			spacer = { size = { 15 1 } }
@@ -333,7 +349,7 @@ types AutomatedColonisationSettingsTypes {
 			expand = {}
 
 			text_single = {
-				text = WASTELANDS_AUTOMATION_SETTINGS_BUILDINGS_TEMPLE
+				text = WASTELANDS_AUTOMATION_SETTINGS_HOLDINGS_TEMPLE
 			}
 
 			spacer = { size = { 15 1 } }
@@ -363,7 +379,7 @@ types AutomatedColonisationSettingsTypes {
 			expand = {}
 
 			text_single = {
-				text = WASTELANDS_AUTOMATION_SETTINGS_BUILDINGS_TRIBE
+				text = WASTELANDS_AUTOMATION_SETTINGS_HOLDINGS_TRIBE
 			}
 
 			spacer = { size = { 15 1 } }
@@ -393,7 +409,7 @@ types AutomatedColonisationSettingsTypes {
 			expand = {}
 
 			text_single = {
-				text = WASTELANDS_AUTOMATION_SETTINGS_BUILDINGS_DELVING
+				text = WASTELANDS_AUTOMATION_SETTINGS_HOLDINGS_DELVING
 			}
 
 			spacer = { size = { 15 1 } }
@@ -423,7 +439,7 @@ types AutomatedColonisationSettingsTypes {
 			expand = {}
 
 			text_single = {
-				text = WASTELANDS_AUTOMATION_SETTINGS_BUILDINGS_REFUGE
+				text = WASTELANDS_AUTOMATION_SETTINGS_HOLDINGS_REFUGE
 			}
 
 			spacer = { size = { 15 1 } }

@@ -2272,9 +2272,12 @@ lotr_WAC_add_story_cycle_to_visualisation = {
 	if = {
 		limit = {
 			scope:visualisation_story = {
-				variable_list_size = {
-					name = WAC_LIST_OF_TITLES
-					value = 0
+				trigger_if = {
+					limit = { has_variable_list = WAC_LIST_OF_TITLES }
+					variable_list_size = {
+						name = WAC_LIST_OF_TITLES
+						value = 0
+					}
 				}
 			}
 		}
