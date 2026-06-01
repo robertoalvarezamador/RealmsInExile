@@ -570,7 +570,11 @@
 	}
 	
 	on_accept = {
-		betrothal_interaction_on_accept_effect = yes
+		if = { #Vanilla effect only betrothes underage OR fiancés waiting for a GW
+			limit = { scope:grand_wedding_promise = yes }
+			marriage_interaction_on_accept_effect = yes
+		}
+		else = { betrothal_interaction_on_accept_effect = yes }
 		scope:actor = {
 			if = {
 				limit = {
