@@ -7,6 +7,7 @@
 #	flag:landless_noble_family	landless noble family inside administrative or other realm that allows landless vassals
 #
 on_ruler_designer_finished = {
+	on_actions = { lotr_on_ruler_designer_finished } #LotR
 	effect = {
 		# Don't fire marriage notification events.
 		if = {
@@ -82,19 +83,19 @@ on_ruler_designer_finished = {
 
 					# Bonus for older characters (who have presumably accomplished more).
 					if = {
-						limit = { age > 60 }
+						limit = { age > old_age }
 						add = 5
 					}
 					else_if = {
-						limit = { age > 48 }
+						limit = { health_age_equivalentage > 48 }
 						add = 4
 					}
 					else_if = {
-						limit = { age > 36 }
+						limit = { age > middle_age }
 						add = 3
 					}
 					else_if = {
-						limit = { age > 24 }
+						limit = { age > young_age }
 						add = 2
 					}
 					else_if = {
@@ -140,33 +141,6 @@ on_ruler_designer_finished = {
 				top_liege != this
 			}
 			assign_completed_exams_based_on_title_tier_effect = yes
-		}
-		if = {
-			limit =  {
-				OR = {
-					culture = culture:istari
-					culture = culture:istari_evil
-				}
-				NOT = { has_trait = istari }
-			}
-			add_trait = istari
-		}
-		if = {
-			limit =  {
-				OR = {
-					culture = culture:maiar
-					culture = culture:maiar_fallen
-				}
-				NOT = { has_trait = maiar }
-			}
-			add_trait = maiar
-		}
-		if = {
-			limit =  {
-				has_culture = culture:ringwraith
-				NOT = { has_trait = nazgul }
-			}
-			add_trait = nazgul
 		}
 	}
 }

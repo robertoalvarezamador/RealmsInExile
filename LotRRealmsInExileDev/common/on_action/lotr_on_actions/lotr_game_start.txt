@@ -924,26 +924,6 @@ lotr_on_game_start_after_lobby = {
 					remove_trait = maiar
 				}
 			}
-			# Setting up racial opinion modifiers
-			if = {
-				limit = {
-					OR = {
-						is_elf = yes
-						is_good_maiar = yes
-					}
-				}
-				add_character_modifier = evil_racial_hatred
-			}
-			else_if = {
-				limit = {
-					OR = {
-						is_orc = yes
-						is_maiar_fallen = yes
-						is_nazgul = yes
-					}
-				}
-				add_character_modifier = good_racial_hatred
-			}
 		}
 
 		### Adding Vidugavia special building during certain timeframe ###
@@ -1061,34 +1041,6 @@ lotr_on_game_start_after_lobby = {
 		lotr_grant_gondor_strength_game_rule_buff = { CHARACTER = character:thirdlineofthrar83 }
 
 		gondor_strength_gamerule_buffs = yes
-		### Ruler designer elves get an event to age up
-		every_player = {
-			if = {
-				limit = {
-					is_elf = yes
-					is_from_ruler_designer = yes
-					is_landed_or_landless_administrative = yes
-				}
-				trigger_event = elven_racial.0102
-			}
-			if = {
-				limit = {
-					is_elf = yes
-					is_from_ruler_designer = yes
-					is_landed_or_landless_administrative = no
-				}
-				trigger_event = elven_racial.0103
-			}
-			if = {
-				limit = {
-					is_orc = yes
-					is_from_ruler_designer = yes
-					is_landed_or_landless_administrative = yes
-				}
-				trigger_event = orcs.9951
-			}
-		}
-
 		gil_galad_parentage_rule_effect = yes # Setting Gil-galad's parentage
 		fire_warning_event = yes
 
