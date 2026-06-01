@@ -866,6 +866,8 @@ derei.1010 = { # A refugee girl is brought to Terilaen
             hidden_effect = {
                 scope:derei_wife = {
                     set_sexuality = heterosexual
+                    copy_inheritable_appearance_from = character:lineofamali1
+                    add_character_flag = has_scripted_appearance
                 }
             }
         }
@@ -1139,6 +1141,7 @@ derei.1016 = { # City Vassal
         character = scope:derei_vassal
         animation = debating
     }
+    trigger = { title:b_kharadukal.holder != root }
     immediate = {
         title:b_kharadukal.holder = { save_scope_as = derei_vassal }
     }
@@ -1181,6 +1184,7 @@ derei.1017 = { # Moreno
         character = scope:moreno
         animation = threatening
     }
+    trigger = { title:c_gulurath.holder != root }
     immediate = {
         title:c_gulurath.holder = { save_scope_as = moreno }
         remove_variable = cannot_cancel_travel
