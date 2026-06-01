@@ -2433,8 +2433,6 @@ lotr_artifact.0040 = { #Aragorn receives the regalia of Arnor
 			}
 		}
 	}
-	
-	# cooldown = { years = 10 }
 
 	immediate = {
 		if = {
@@ -2657,6 +2655,7 @@ lotr_artifact.0042 = { #Elrond offers to reforge Narsil
 		has_title = title:e_arnor
 		has_title = title:e_gondor
 		title:e_mordor.holder = { is_sauron = yes }
+		NOT = { has_character_flag = is_aragorn }
 		any_character_artifact = {
 			has_variable = shards_of_narsil
 		}
@@ -2673,7 +2672,7 @@ lotr_artifact.0042 = { #Elrond offers to reforge Narsil
 				any_character_artifact = {
 					OR = {
 						has_variable = sceptre_of_annuminas
-							has_variable = elendilmir_valandil
+						has_variable = elendilmir_valandil
 					}
 				} 
 			}
@@ -2681,9 +2680,9 @@ lotr_artifact.0042 = { #Elrond offers to reforge Narsil
 				any_character_artifact = {
 					OR = {
 						has_variable = sceptre_of_annuminas
-							has_variable = elendilmir_valandil
+						has_variable = elendilmir_valandil
 					}
-				} 
+				}
 			}
 		}
 	}
