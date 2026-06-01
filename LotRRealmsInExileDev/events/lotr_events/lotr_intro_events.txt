@@ -5976,6 +5976,10 @@ lotr_intro_events.7701 = { # Introduction to Éira of Dunland ~ Angmar Start Dat
 	option = { # I will avenge my father
 		name = lotr_intro_events.7701.a 
 		trigger_event = bloody_swan.0001
+		create_story = {
+			type = story_cycle_eira
+			save_scope_as = eira_story
+		}
 	}
 }
 

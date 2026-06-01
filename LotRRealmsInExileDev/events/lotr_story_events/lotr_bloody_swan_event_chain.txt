@@ -306,11 +306,11 @@ bloody_swan.0011 = { # Convince the Chieftess of Runnach
 					}
 				}
 				send_interface_toast = {
-					title = bloody_swan.0010.t
+					title = bloody_swan.0011.t
 					type = event_toast_effect_bad
 					left_icon = root
 					right_icon = scope:runnachholder
-					custom_tooltip = bloody_swan.0010.a.failure
+					custom_tooltip = bloody_swan.0011.a.failure
 				}
 			}
 		}
@@ -331,7 +331,7 @@ bloody_swan.0011 = { # Convince the Chieftess of Runnach
 	}
 }
 
-bloody_swan.0012 = { # Convince the Chieftess of Runnach
+bloody_swan.0012 = { # Convince the Chieftain of Iarnburn
 	content_source = realms_dlc
 	type = character_event
 	title = bloody_swan.0012.t
@@ -368,7 +368,7 @@ bloody_swan.0012 = { # Convince the Chieftess of Runnach
 					right_icon = scope:iarnburnholder
 					custom_tooltip = bloody_swan.0012.a.success
 				}
-				add_character_flag = eira_runnach_support
+				add_character_flag = eira_iarnburn_support
 			}
 			10 = {
 				desc = bloody_swan.0012.a.failure
@@ -405,12 +405,86 @@ bloody_swan.0012 = { # Convince the Chieftess of Runnach
 	}
 }
 
+bloody_swan.0013 = { # Convince the Chieftain of Harnangren
+	content_source = realms_dlc
+	type = character_event
+	title = bloody_swan.0013.t
+	desc = bloody_swan.0013.desc
+	theme = diplomacy
+	window = visit_settlement_window
+	override_background = { reference = activity_gruesome_festival }
+	right_portrait = {
+		character = root
+		animation = throne_room_conversation_1
+	}
+	left_portrait = {
+		character = scope:westmarchesholder
+		animation = war_defender
+	}
+	immediate = {
+		title:c_westmarches.holder = { save_scope_as = westmarchesholder }
+	}
+	option = { # Convince 
+		name = bloody_swan.0013.a
+		duel = {
+			skill = diplomacy
+			target = scope:westmarchesholder
+			30 = {
+				desc = bloody_swan.0013.a.success
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 0.5
+				}
+				send_interface_toast = {
+					title = bloody_swan.0013.t
+					type = event_toast_effect_good
+					left_icon = root
+					right_icon = scope:westmarchesholder
+					custom_tooltip = bloody_swan.0013.a.success
+				}
+				add_character_flag = eira_westmarches_support
+			}
+			10 = {
+				desc = bloody_swan.0013.a.failure
+				scope:westmarchesholder = {
+					add_opinion = {
+						modifier = insulted_opinion
+						target = root
+						opinion = -30
+					}
+				}
+				send_interface_toast = {
+					title = bloody_swan.0013.t
+					type = event_toast_effect_bad
+					left_icon = root
+					right_icon = scope:westmarchesholder
+					custom_tooltip = bloody_swan.0013.a.failure
+				}
+			}
+		}
+	}
+	option = { # Bribe 
+		name = bloody_swan.0013.b
+		pay_short_term_gold = {	
+			target = scope:westmarchesholder
+			gold = major_gold_value
+		}
+		add_character_flag = eira_westmarches_support
+	}
+	option = { # Force 
+		name = bloody_swan.0013.c
+		trigger = { has_strong_hook = scope:westmarchesholder }
+		use_hook = scope:westmarchesholder
+		add_character_flag = eira_westmarches_support
+	}
+}
+
 bloody_swan.0020 = { # Buy armor from the Dwarves
 	content_source = realms_dlc
 	type = character_event
 	title = bloody_swan.0020.t
 	desc = bloody_swan.0020.desc
-	theme = stewardship_wealth_focus
+	theme = dwarven
 	window = visit_settlement_window
 	override_background = { reference = durins_door }
 	right_portrait = {
@@ -423,7 +497,7 @@ bloody_swan.0020 = { # Buy armor from the Dwarves
 	}
 	immediate = {
 		title:k_khazad_dum.holder = { save_scope_as = moriaholder }
-		root.culture = { add_innovation = innovation_armored_dunmen_warfare }
+		hidden_effect = { root.culture = { add_innovation = innovation_armored_dunmen_warfare } }
 	}
 	option = { # Negotiate 
 		trigger = { 
@@ -454,6 +528,15 @@ bloody_swan.0020 = { # Buy armor from the Dwarves
 		pay_short_term_gold = {	
 			target = scope:moriaholder
 			gold = 100
+		}
+	}
+	after = {
+		send_interface_toast = {
+			title = bloody_swan.0020.tt
+			type = event_toast_effect_good
+			left_icon = root
+			right_icon = scope:moriaholder
+			show_as_tooltip = { root.culture = { add_innovation = innovation_armored_dunmen_warfare } }
 		}
 	}
 }

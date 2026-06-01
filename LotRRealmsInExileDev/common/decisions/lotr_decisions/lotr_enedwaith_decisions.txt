@@ -453,6 +453,7 @@ decision_convince_dunmen_chieftain = {
 			current_description = dunmen_chieftain_harnangren_desc
 			localization = dunmen_chieftain_harnangren_loc
 			icon =gfx/interface/icons/message_feed/confederation.dds
+			is_shown = { NOT = { has_character_flag = eira_westmarches_support } }
 		}
 	}
 
@@ -486,6 +487,16 @@ decision_convince_dunmen_chieftain = {
 				return_trip = yes
 				players_use_planner = no
 				on_arrival_event = bloody_swan.0012
+				on_arrival_destinations = all_but_last
+			}
+		}
+		else_if = {
+			limit = { scope:dunmen_chieftain_harnangren = yes }
+			start_travel_plan = {
+				destination = title:c_westmarches.title_province
+				return_trip = yes
+				players_use_planner = no
+				on_arrival_event = bloody_swan.0013
 				on_arrival_destinations = all_but_last
 			}
 		}
