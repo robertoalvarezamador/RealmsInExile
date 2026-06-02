@@ -1486,6 +1486,7 @@ derei.1021 = { # Choose a Prince
                         has_faith = faith:faith_gimileth
                         is_adult = no
                         has_character_flag = refused_conversion
+                        has_character_flag = already_considered
                     }
                 }
                 order_by = ai_honor
@@ -1501,6 +1502,7 @@ derei.1021 = { # Choose a Prince
                         has_faith = faith:faith_gimileth
                         is_adult = no
                         has_character_flag = refused_conversion
+                        has_character_flag = already_considered
                         this = scope:balan_lai_1
                     }
                 }
@@ -1514,6 +1516,7 @@ derei.1021 = { # Choose a Prince
                         has_faith = faith:faith_gimileth
                         is_adult = no
                         has_character_flag = refused_conversion
+                        has_character_flag = already_considered
                         this = scope:balan_lai_1
                         this = scope:balan_lai_2
                     }
@@ -1521,6 +1524,9 @@ derei.1021 = { # Choose a Prince
                 save_scope_as = balan_lai_3
             }
         }
+        scope:balan_lai_1 = { add_character_flag = { flag = already_considered days = 2 } }
+        scope:balan_lai_2 = { add_character_flag = { flag = already_considered days = 2 }  }
+        scope:balan_lai_3 = { add_character_flag = { flag = already_considered days = 2 }  }
     }
 
     option = { #Balan lai leader
@@ -1533,6 +1539,7 @@ derei.1021 = { # Choose a Prince
         }
     }
     option = { # First candidate
+        trigger = { exists = scope:balan_lai_1 }
         name = derei.1021.b
         scope:balan_lai_1 = { save_scope_as = target_prince }
         trigger_event = {
@@ -1557,6 +1564,24 @@ derei.1021 = { # Choose a Prince
             id = derei.1022
             days = 1
         }
+    }
+    option = { # More options
+        trigger = {
+            confederation = {
+                any_confederation_member = {
+                    NOR = {
+                        this = root
+                        has_title = title:d_balan_lai_leader
+                        has_faith = faith:faith_gimileth
+                        is_adult = no
+                        has_character_flag = refused_conversion
+                        has_character_flag = already_considered
+                    }
+                }
+            }
+        }
+        name = derei.1021.e
+        trigger_event = derei.1021
     }
 }
 
@@ -1594,15 +1619,6 @@ derei.1022 = { # Send the letter
         }
         name = derei.1022.a
         custom_tooltip = derei.1022.a.tt
-        if = {
-            limit = {
-                OR = {
-                    has_hook = scope:target_prince
-                    has_strong_hook = scope:target_prince
-                }
-            }
-            use_hook = scope:target_prince
-        }
         random_list = {
             0 = { # Success
                 modifier = { add = lotr_derei_convince_values }
@@ -1628,6 +1644,15 @@ derei.1022 = { # Send the letter
                         }
                     }
                 }
+                if = {
+                    limit = {
+                        OR = {
+                            has_hook = scope:target_prince
+                            has_strong_hook = scope:target_prince
+                        }
+                    }
+                    use_hook = scope:target_prince
+                }
             }
             100 = { # Failure
                 modifier = { add = lotr_derei_convince_values.neg }
@@ -1639,6 +1664,15 @@ derei.1022 = { # Send the letter
                 show_as_tooltip = {
                     root.dynasty = { add_dynasty_prestige = minor_dynasty_prestige_loss }
                     add_stress = medium_stress_gain
+                }
+                if = {
+                    limit = {
+                        OR = {
+                            has_hook = scope:target_prince
+                            has_strong_hook = scope:target_prince
+                        }
+                    }
+                    use_hook = scope:target_prince
                 }
             }
         }
