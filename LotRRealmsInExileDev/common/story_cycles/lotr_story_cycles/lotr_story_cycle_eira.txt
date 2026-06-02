@@ -1,5 +1,9 @@
 ﻿story_cycle_eira = {
     on_setup = {
+		set_variable = {
+			name = formable_title
+			value = title:k_dunlandfells
+		}
     }
     on_end = {
 
@@ -20,7 +24,8 @@
             # #label = warriors_three_desc
         # }
 
-        decisions = { decision_investigate_brants_murder decision_convince_dunmen_chieftain decision_eira_dwarven_armor decision_consult_the_crones }
+        decisions = { decision_investigate_brants_murder decision_convince_dunmen_chieftain decision_eira_dwarven_armor decision_consult_the_crones decision_eira_kingdom }
 		modifiers = { eira_crone_modifier }
+		title = { variable_name = "formable_title" }
     }
 }

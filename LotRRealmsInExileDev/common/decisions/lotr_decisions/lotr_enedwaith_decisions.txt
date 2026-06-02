@@ -392,7 +392,7 @@ decision_convince_dunmen_chieftain = {
 		county = 0
 		duchy = 5
 		kingdom = 5
-		empire = 0
+		empire = 5
 		hegemony = 0
 	}
 	ai_potential = {
@@ -404,7 +404,13 @@ decision_convince_dunmen_chieftain = {
 	
 	is_shown = {
 		has_character_flag = eira_first_steps_taken
-		#NOT = { has_character_flag = eira_chieftains_convinced }
+		NAND = {
+			has_character_flag = eira_angrast_support
+			has_character_flag = eira_galtrev_support
+			has_character_flag = eira_iarnburn_support
+			has_character_flag = eira_runnach_support
+			has_character_flag = eira_westmarches_support
+		}
 	}
 	
 	is_valid = {
@@ -447,6 +453,7 @@ decision_convince_dunmen_chieftain = {
 			current_description = dunmen_chieftain_angrast_desc
 			localization = dunmen_chieftain_angrast_loc
 			icon =gfx/interface/icons/message_feed/county_corruption.dds
+			is_shown = { NOT = { has_character_flag = eira_angrast_support } }
 		}
 		item = { # Harnangren
 			value = dunmen_chieftain_harnangren
@@ -497,6 +504,16 @@ decision_convince_dunmen_chieftain = {
 				return_trip = yes
 				players_use_planner = no
 				on_arrival_event = bloody_swan.0013
+				on_arrival_destinations = all_but_last
+			}
+		}
+		else_if = {
+			limit = { scope:dunmen_chieftain_angrast = yes }
+			start_travel_plan = {
+				destination = title:c_caithris.title_province
+				return_trip = yes
+				players_use_planner = no
+				on_arrival_event = bloody_swan.0014
 				on_arrival_destinations = all_but_last
 			}
 		}
@@ -579,6 +596,96 @@ decision_eira_dwarven_armor = {
 			add_to_global_variable_list = {
 				name = unavailable_unique_decisions
 				target = flag:decision_eira_dwarven_armor
+			}
+		}
+	}
+}
+
+### Formable Dunmen Kingdom ###
+decision_eira_kingdom = {
+	title = decision_eira_kingdom
+	selection_tooltip = decision_eira_kingdom_tooltip
+	desc = decision_eira_kingdom_desc
+	confirm_text = decision_eira_kingdom_confirm
+	decision_group_type = realms_in_exile_major
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_eira_crown.dds"
+	}
+
+	cooldown = { months = 6 }
+	
+	#AI
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 10
+		kingdom = 0
+		empire = 0
+		hegemony = 0
+	}
+	ai_potential = {
+		always = yes
+	}
+	ai_will_do = {
+		base = 100
+	}
+	
+	is_shown = {
+		AND = { #Need to have convinced all chieftains 
+			has_character_flag = eira_iarnburn_support
+			has_character_flag = eira_galtrev_support
+			has_character_flag = eira_runnach_support
+			has_character_flag = eira_westmarches_support
+			has_character_flag = eira_angrast_support
+		}
+		NOT = {
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:decision_eira_kingdom
+			}
+		}
+	}
+	
+	is_valid = {
+		prestige_level >= 3
+		custom_tooltip = {
+			text = decision_eira_kingdom_tt
+			AND = { #Need to have convinced all chieftains 
+				has_character_flag = eira_iarnburn_support
+				has_character_flag = eira_galtrev_support
+				has_character_flag = eira_runnach_support
+				has_character_flag = eira_westmarches_support
+				has_character_flag = eira_angrast_support
+			}
+		}
+		custom_tooltip = {
+			text = has_found_tharbad_proof
+			has_character_flag = eira_tharbad_proof_found
+		}
+	}
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_lotr_adult = yes
+		is_available = yes
+	}
+
+	cost = {
+		gold = 1000
+	}
+
+	# EFFECT
+	effect = {
+		convert_whole_realm_to_feudalism_effect = yes
+		get_title = title:k_dunlandfells
+		root.dynasty = { add_dynasty_prestige = 250 }
+		trigger_event = {
+			id = bloody_swan.0021
+			days = 1
+		}
+		hidden_effect = {
+			add_to_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:decision_eira_kingdom
 			}
 		}
 	}
