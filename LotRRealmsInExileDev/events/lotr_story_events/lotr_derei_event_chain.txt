@@ -1490,6 +1490,7 @@ derei.1021 = { # Choose a Prince
                 }
                 order_by = ai_honor
                 position = 1
+                check_range_bounds = no
                 save_scope_as = balan_lai_1
             }
             random_confederation_member = {
@@ -1526,22 +1527,37 @@ derei.1021 = { # Choose a Prince
         name = derei.1021.a
         trigger = { exists = scope:balan_lai_leader }
         scope:balan_lai_leader = { save_scope_as = target_prince }
+        trigger_event = {
+            id = derei.1022
+            days = 1
+        }
     }
     option = { # First candidate
         name = derei.1021.b
         scope:balan_lai_1 = { save_scope_as = target_prince }
+        trigger_event = {
+            id = derei.1022
+            days = 1
+        }
     }
     option = { # Second candidate
         name = derei.1021.c
         trigger = { exists = scope:balan_lai_2 }
         scope:balan_lai_2 = { save_scope_as = target_prince }
+        trigger_event = {
+            id = derei.1022
+            days = 1
+        }
     }
     option = { # Third candidate
         trigger = { exists = scope:balan_lai_3 }
         name = derei.1021.d
         scope:balan_lai_3 = { save_scope_as = target_prince }
+        trigger_event = {
+            id = derei.1022
+            days = 1
+        }
     }
-    after = { trigger_event = derei.1022 }
 }
 
 derei.1022 = { # Send the letter
@@ -1665,6 +1681,7 @@ derei.1022 = { # Send the letter
 		}
         add_prestige_no_experience = 500
         add_piety_no_experience = 1000
+        remove_decision_cooldown = decision_convince_the_princes
         ai_chance = {
             base = 100
             modifier = {
