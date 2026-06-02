@@ -228,7 +228,11 @@ PixelShader =
 				float3 Color = CalculateTerrainSunLightingLowSpec( MaterialProps, LightingProps );
 			#else
 				// Get shadow term for shadow tint calculation
-				SLightingProperties LightingProps = GetMapLightingProperties( WorldSpacePos, ShadowTexture );
+				// LotR: vanilla shadow lookup did not apply receiver normal bias.
+				//SLightingProperties LightingProps = GetMapLightingProperties( WorldSpacePos, ShadowTexture );
+				SLightingProperties LightingProps = GetMapLightingProperties( WorldSpacePos, Normal, ShadowTexture );
+				float RawShadowTerm = saturate( LightingProps._ShadowTerm );
+				LightingProps._ShadowTerm = RawShadowTerm;
 				// Calculate combined shadow mask from clouds and shadow tint
 				float CloudMask = GetCloudShadowMask( WorldSpacePos.xz, FogOfWarAlphaValue );
 				const float3 TerrainNormal = CalculateNormal( WorldSpacePos.xz );
@@ -236,11 +240,12 @@ PixelShader =
 				// Use terrain dual scenario lighting for trees (sunny outside clouds, shadow inside clouds)
 				LightingProps._ToLightDir = ToTerrainSunnySunDir;
 				SShadowTintData ShadowTintData = GetShadowTintData( MapCoords );
-				float TerrainShadowTerm = GetTerrainShadowTintMask( ShadowTintData, LightingProps._ToLightDir, LightingProps._ShadowTerm, TerrainNormal );
-				LightingProps._ShadowTerm = LightingProps._ShadowTerm * ( 1.0f - TerrainShadowTerm );
+				// LotR: vanilla fed the tint mask back into the real shadow term.
+				//float TerrainShadowTerm = GetTerrainShadowTintMask( ShadowTintData, LightingProps._ToLightDir, LightingProps._ShadowTerm, TerrainNormal );
+				//LightingProps._ShadowTerm = LightingProps._ShadowTerm * ( 1.0f - TerrainShadowTerm );
 
 				float3 Color = CalculateTerrainDualScenarioLighting( LightingProps, MaterialProps, CloudMask, EnvironmentMap );
-				Color = ApplyTreeShadowTintWithClouds( Color, ShadowTintData, CloudMask, LightingProps._ShadowTerm, Normal, TerrainNormal );
+				Color = ApplyTreeShadowTintWithClouds( Color, ShadowTintData, CloudMask, RawShadowTerm, Normal, TerrainNormal );
 
 				ApplyTreeLegendDiffuse( Color, MapCoords );
 				ApplyTreeDiseaseDiffuse( Color, MapCoords );

@@ -90,6 +90,12 @@ PixelShader =
 		#define MAP_OBJECTS_OVERCAST_SUN_COLOR           float3( 0.4f, 0.4f, 0.7f )
 		#define MAP_OBJECTS_OVERCAST_SUN_INTENSITY       3.0f
 		#define MAP_OBJECTS_OVERCAST_IBL_SCALE           1.2f
+		// LotR: map object shadow receiver bias/contrast to reduce cascade acne on large custom maps.
+		#define MAP_OBJECTS_SHADOW_RECEIVER_BIAS         0.05f
+		#define MAP_OBJECTS_SHADOW_NORMAL_BIAS           0.08f
+		#define MAP_OBJECTS_SHADOW_USE_STABILIZER        0
+		#define MAP_OBJECTS_SHADOW_STABILIZE_RADIUS      0.18f
+		#define MAP_OBJECTS_SHADOW_MIN_TERM              0.85f
 
 		// Water sunny scenario lighting parameters
 		#define WATER_SUNNY_GLOSS_SCALE                20.0f
@@ -120,10 +126,44 @@ PixelShader =
 			return LightingProps;
 		}
 
+		float CalculateMapObjectShadowTerm( float3 ShadowWorldSpacePos, PdxTextureSampler2DCmp ShadowMap )
+		{
+			float ShadowTerm = saturate( CalculateShadow( mul( ShadowMapTextureMatrix, float4( ShadowWorldSpacePos, 1.0f ) ), ShadowMap ) );
+			#if MAP_OBJECTS_SHADOW_USE_STABILIZER
+				float3 LightDir = normalize( ToSunDir );
+				float3 AxisSeed = abs( LightDir.y ) < 0.99f ? float3( 0.0f, 1.0f, 0.0f ) : float3( 1.0f, 0.0f, 0.0f );
+				float3 ShadowAxisX = normalize( cross( AxisSeed, LightDir ) );
+				float3 ShadowAxisY = normalize( cross( LightDir, ShadowAxisX ) );
+				ShadowTerm = max( ShadowTerm, saturate( CalculateShadow( mul( ShadowMapTextureMatrix, float4( ShadowWorldSpacePos + ShadowAxisX * MAP_OBJECTS_SHADOW_STABILIZE_RADIUS, 1.0f ) ), ShadowMap ) ) );
+				ShadowTerm = max( ShadowTerm, saturate( CalculateShadow( mul( ShadowMapTextureMatrix, float4( ShadowWorldSpacePos - ShadowAxisX * MAP_OBJECTS_SHADOW_STABILIZE_RADIUS, 1.0f ) ), ShadowMap ) ) );
+				ShadowTerm = max( ShadowTerm, saturate( CalculateShadow( mul( ShadowMapTextureMatrix, float4( ShadowWorldSpacePos + ShadowAxisY * MAP_OBJECTS_SHADOW_STABILIZE_RADIUS, 1.0f ) ), ShadowMap ) ) );
+				ShadowTerm = max( ShadowTerm, saturate( CalculateShadow( mul( ShadowMapTextureMatrix, float4( ShadowWorldSpacePos - ShadowAxisY * MAP_OBJECTS_SHADOW_STABILIZE_RADIUS, 1.0f ) ), ShadowMap ) ) );
+			#endif
+
+			return lerp( MAP_OBJECTS_SHADOW_MIN_TERM, 1.0f, ShadowTerm );
+		}
+
 		SLightingProperties GetMapLightingProperties( float3 WorldSpacePos, PdxTextureSampler2DCmp ShadowMap )
 		{
-			float4 ShadowProj = mul( ShadowMapTextureMatrix, float4( WorldSpacePos, 1.0f ) );
-			float ShadowTerm = CalculateShadow( ShadowProj, ShadowMap );
+			// LotR: vanilla samples the exact receiver position.
+			//float4 ShadowProj = mul( ShadowMapTextureMatrix, float4( WorldSpacePos, 1.0f ) );
+			float3 ShadowWorldSpacePos = WorldSpacePos + ToSunDir * MAP_OBJECTS_SHADOW_RECEIVER_BIAS;
+			//float ShadowTerm = CalculateShadow( ShadowProj, ShadowMap );
+			float ShadowTerm = CalculateMapObjectShadowTerm( ShadowWorldSpacePos, ShadowMap );
+
+			return GetMapLightingProperties( WorldSpacePos, ShadowTerm );
+		}
+
+		// LotR: map object/tree/decal receivers can self-shadow at cascade boundaries on the larger map.
+		// Use the actual pixel normal when available so the shadow lookup is nudged off the surface.
+		SLightingProperties GetMapLightingProperties( float3 WorldSpacePos, float3 ReceiverNormal, PdxTextureSampler2DCmp ShadowMap )
+		{
+			//float4 ShadowProj = mul( ShadowMapTextureMatrix, float4( WorldSpacePos, 1.0f ) );
+			float3 ShadowWorldSpacePos = WorldSpacePos
+				+ normalize( ReceiverNormal ) * MAP_OBJECTS_SHADOW_NORMAL_BIAS
+				+ ToSunDir * MAP_OBJECTS_SHADOW_RECEIVER_BIAS;
+			//float ShadowTerm = CalculateShadow( ShadowProj, ShadowMap );
+			float ShadowTerm = CalculateMapObjectShadowTerm( ShadowWorldSpacePos, ShadowMap );
 
 			return GetMapLightingProperties( WorldSpacePos, ShadowTerm );
 		}

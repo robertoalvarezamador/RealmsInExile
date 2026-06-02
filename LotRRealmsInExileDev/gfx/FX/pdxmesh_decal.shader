@@ -121,26 +121,31 @@ PixelShader =
 				SLightingProperties LightingProps = GetMapLightingProperties( WorldSpacePos, 1.0f );
 				float3 Color = CalculateTerrainSunLightingLowSpec( MaterialProps, LightingProps );
 			#else
-				SLightingProperties LightingProps = GetMapLightingProperties( WorldSpacePos, ShadowTexture );
+				// LotR: vanilla shadow lookup did not apply receiver normal bias.
+				//SLightingProperties LightingProps = GetMapLightingProperties( WorldSpacePos, ShadowTexture );
+				SLightingProperties LightingProps = GetMapLightingProperties( WorldSpacePos, Normal, ShadowTexture );
+				float RawShadowTerm = saturate( LightingProps._ShadowTerm );
+				LightingProps._ShadowTerm = RawShadowTerm;
 				const float3 TerrainNormal = CalculateNormal( WorldSpacePos.xz );
 				float CloudMask = GetCloudShadowMask( WorldSpacePos.xz );
 				#ifdef FAKE_TERRAIN_SHADOW
 					// Use dual scenario lighting for decals
 					LightingProps._ToLightDir = ToTerrainSunnySunDir;
-					SShadowTintData ShadowTintData = GetShadowTintData( ColorMapCoords );
-					float TerrainShadowTerm = GetShadowTintMask( ShadowTintData, LightingProps._ToLightDir, LightingProps._ShadowTerm, TerrainNormal, Normal );
-					LightingProps._ShadowTerm = LightingProps._ShadowTerm * ( 1.0f - TerrainShadowTerm );
+					// LotR: vanilla fed the tint mask back into the real shadow term.
+					//SShadowTintData ShadowTintData = GetShadowTintData( ColorMapCoords );
+					//float TerrainShadowTerm = GetShadowTintMask( ShadowTintData, LightingProps._ToLightDir, LightingProps._ShadowTerm, TerrainNormal, Normal );
+					//LightingProps._ShadowTerm = LightingProps._ShadowTerm * ( 1.0f - TerrainShadowTerm );
 
 					// Use unified dual scenario lighting for decals
 					float3 Color = CalculateTerrainDualScenarioLighting( LightingProps, MaterialProps, CloudMask, EnvironmentMap );
 
 					// Apply shadow tint with cloud interaction for decals
-					Color = ApplyTerrainShadowTintWithClouds( Color, WorldSpacePos.xz, CloudMask, LightingProps._ShadowTerm, Normal, TerrainNormal );
+					Color = ApplyTerrainShadowTintWithClouds( Color, WorldSpacePos.xz, CloudMask, RawShadowTerm, Normal, TerrainNormal );
 				#else
 					float3 Color = CalculateMapObjectsSunnyLighting( LightingProps, MaterialProps, EnvironmentMap );
 
 					// Apply shadow tint with cloud interaction for non-terrain-shadow decals
-					Color = ApplyMapObjectsShadowTintWithClouds( Color, ColorMapCoords, CloudMask, LightingProps._ShadowTerm, Normal, TerrainNormal );
+					Color = ApplyMapObjectsShadowTintWithClouds( Color, ColorMapCoords, CloudMask, RawShadowTerm, Normal, TerrainNormal );
 				#endif
 
 				ApplyLegendDiffuse( Color, ColorMapCoords );

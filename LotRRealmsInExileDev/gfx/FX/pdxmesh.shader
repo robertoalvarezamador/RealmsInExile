@@ -563,8 +563,11 @@ PixelShader =
 					#endif
 
 				#else
+					// LotR: vanilla shadow lookup did not apply receiver normal bias.
+					//SLightingProperties LightingProps = GetMapLightingProperties(
+					//	Input.WorldSpacePos, ShadowTexture );
 					SLightingProperties LightingProps = GetMapLightingProperties(
-						Input.WorldSpacePos, ShadowTexture );
+						Input.WorldSpacePos, Normal, ShadowTexture );
 
 					// Apply fog of war adjustments when MAP_LIGHTING_HACK is defined
 					#ifdef MAP_LIGHTING_HACK
@@ -575,16 +578,19 @@ PixelShader =
 						float CloudMask = GetCloudShadowMask( Input.WorldSpacePos.xz, FogOfWarAlphaValue );
 						float3 TerrainNormal = CalculateNormal( Input.WorldSpacePos.xz );
 
-						LightingProps._ToLightDir = ToTerrainSunnySunDir;
-						SShadowTintData ShadowTintData = GetShadowTintData( ColorMapCoords );
-						float TerrainShadowTerm = GetShadowTintMask( ShadowTintData, LightingProps._ToLightDir, LightingProps._ShadowTerm, TerrainNormal, Normal );
-						LightingProps._ShadowTerm = LightingProps._ShadowTerm * ( 1.0f - TerrainShadowTerm );
+						// LotR: vanilla fed the tint mask back into the real shadow term.
+						//LightingProps._ToLightDir = ToTerrainSunnySunDir;
+						//SShadowTintData ShadowTintData = GetShadowTintData( ColorMapCoords );
+						//float TerrainShadowTerm = GetShadowTintMask( ShadowTintData, LightingProps._ToLightDir, LightingProps._ShadowTerm, TerrainNormal, Normal );
+						//LightingProps._ShadowTerm = LightingProps._ShadowTerm * ( 1.0f - TerrainShadowTerm );
+						float RawShadowTerm = saturate( LightingProps._ShadowTerm );
+						LightingProps._ShadowTerm = RawShadowTerm;
 
 						// Use dual scenario lighting wrapper function for all map objects
 						float3 Color = CalculateMapObjectsDualScenarioLighting( LightingProps, MaterialProps, CloudMask, EnvironmentMap );
 						
 						// Apply shadow tint with cloud interaction for map objects
-						Color = ApplyMapObjectsShadowTintWithClouds( Color, ColorMapCoords, CloudMask, LightingProps._ShadowTerm, Normal, TerrainNormal );
+						Color = ApplyMapObjectsShadowTintWithClouds( Color, ColorMapCoords, CloudMask, RawShadowTerm, Normal, TerrainNormal );
 					#else
 						float3 Color = CalculateSunLighting( MaterialProps, LightingProps, EnvironmentMap );
 					#endif
@@ -939,6 +945,7 @@ Effect standard_map_decorationShadow_mapobject
 	VertexShader = "VS_jomini_mapobject_shadow"
 	PixelShader = "PS_jomini_mapobject_shadow"
 	DepthStencilState = DepthStencilStateNoReplace
+	RasterizerState = ShadowRasterizerState
 }
 
 # "Map decorations" are rendered under map border and names
@@ -997,6 +1004,7 @@ Effect map_floorShadow_mapobject
 	VertexShader = "VS_jomini_mapobject_shadow"
 	PixelShader = "PS_jomini_mapobject_shadow"
 	DepthStencilState = DepthStencilStateNoReplace
+	RasterizerState = ShadowRasterizerState
 }
 
 # "Map decorations" are rendered under map border and names
@@ -1028,6 +1036,7 @@ Effect atlas_map_decorationShadow_mapobject
 	VertexShader = "VS_jomini_mapobject_shadow"
 	PixelShader = "PS_jomini_mapobject_shadow"
 	DepthStencilState = DepthStencilStateNoReplace
+	RasterizerState = ShadowRasterizerState
 }
 
 # "Map decorations" are rendered under map border and names
@@ -1263,6 +1272,7 @@ Effect standardShadow_mapobject
 {
 	VertexShader = "VS_jomini_mapobject_shadow"
 	PixelShader = "PS_jomini_mapobject_shadow"
+	RasterizerState = ShadowRasterizerState
 }
 
 Effect standard_alpha_to_coverage_mapobject
@@ -1440,6 +1450,7 @@ Effect standard_winterShadow_mapobject
 {
 	VertexShader = "VS_jomini_mapobject_shadow"
 	PixelShader = "PS_jomini_mapobject_shadow"
+	RasterizerState = ShadowRasterizerState
 }
 # END MOD
 
