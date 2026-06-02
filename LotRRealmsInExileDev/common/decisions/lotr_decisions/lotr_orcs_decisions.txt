@@ -2545,6 +2545,74 @@ decision_petition_nazgul = { #Murghuri Cultists petition local Nazgul
 		}
 	}
 }
+
+decision_yellow_mountains_igal_zaram_warrens = { #Build a Great Warrens Great Building
+	title = decision_yellow_mountains_igal_zaram_warrens
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_mordor_02.dds"
+	}
+	decision_group_type = realms_in_exile_major
+	selection_tooltip = decision_yellow_mountains_igal_zaram_warrens_tooltip
+	desc = decision_yellow_mountains_igal_zaram_warrens_desc
+	confirm_text = decision_yellow_mountains_igal_zaram_warrens_confirm
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 12
+		duchy = 12
+		kingdom = 12
+		empire = 12
+		hegemony = 12
+	}
+
+	is_shown = {
+		is_landed = yes
+		is_orc = yes
+		exists = capital_province
+		any_realm_county = {
+			title_province = {
+ 				geographical_region = middleearth_mountains_yellow_west
+ 			}
+ 		}
+		faith_is_evil = yes
+		has_character_flag = igal_zaram_warrens_task_accepted
+		NOT = {
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:yellow_mountains_igal_zaram_warrens
+			}
+		}
+	}
+	is_valid = {
+		is_independent_ruler = yes
+		OR = {
+			prestige_level >= 3
+			piety_level >=3
+		}
+		highest_held_title_tier >= tier_duchy
+	}
+
+	cost = {
+		gold = {
+			value = 1500
+			if = {
+				limit = { is_ai = yes }
+				multiply = 0
+			}
+			multiply = 1
+		}
+	}
+
+
+	effect = {
+		add_to_global_variable_list = {
+			name = unavailable_unique_decisions
+			target = flag:yellow_mountains_igal_zaram_warrens
+		}
+		custom_tooltip = decision_yellow_mountains_igal_zaram_warrens.tt
+		trigger_event = yellow_mountain_orc.023
+	}
+}
 #############################
 # Misty Mountains Decisions #
 #############################

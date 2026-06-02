@@ -1,6 +1,7 @@
 ﻿namespace = yellow_mountain_orc
-
-yellow_mountain_orc.001 = {				#Spider Duchy Taming Decision
+#Spider Duchy Taming Decision
+#naugrim04
+yellow_mountain_orc.001 = {				
 	content_source = realms_dlc
 	type = character_event
 	title = yellow_mountain_orc.001.t
@@ -18,8 +19,9 @@ yellow_mountain_orc.001 = {				#Spider Duchy Taming Decision
 		name = yellow_mountain_orc.001.a
 	}
 }
-
-yellow_mountain_orc.002 = {				#Rukhas-hai Lowland Migration Decision
+#Rukhas-hai Lowland Migration Decision
+#naugrim04
+yellow_mountain_orc.002 = {				
 	content_source = realms_dlc
 	type = character_event
 	title = yellow_mountain_orc.002.t
@@ -83,8 +85,9 @@ yellow_mountain_orc.002 = {				#Rukhas-hai Lowland Migration Decision
 		#}
 	}
 }
-
-yellow_mountain_orc.003 = {				#Western Yellow Mountain Volcano Forge Decision
+#Western Yellow Mountain Volcano Forge Decision
+#naugrim04
+yellow_mountain_orc.003 = {				
 	content_source = realms_dlc
 	type = character_event
 	title = yellow_mountain_orc.003.t
@@ -103,8 +106,9 @@ yellow_mountain_orc.003 = {				#Western Yellow Mountain Volcano Forge Decision
 	
 	}
 }
-
-yellow_mountain_orc.004 = {			#Snagazat choose event
+#Snagazat choose event
+#naugrim04
+yellow_mountain_orc.004 = {			
 	content_source = realms_dlc
 	type = character_event
 	title = yellow_mountain_orc.004.t
@@ -134,8 +138,9 @@ yellow_mountain_orc.004 = {			#Snagazat choose event
 		name = yellow_mountain_orc.004.a
 	}
 }
-
-yellow_mountain_orc.005 = {				#Yellow Mountain Goblin Unification
+#Yellow Mountain Goblin Unification
+#naugrim04
+yellow_mountain_orc.005 = {				
 	content_source = realms_dlc
 	type = character_event
 	title = yellow_mountain_orc.005.t
@@ -181,6 +186,8 @@ yellow_mountain_orc.005 = {				#Yellow Mountain Goblin Unification
 	}
 }
 
+### Yellow Mountain Goblin Rebellion Outcomes ###
+#naugrim04
 yellow_mountain_orc.006 = {				#Yellow Mountain Goblin Rebellion: Bruka Victory
 	content_source = realms_dlc
 	type = character_event
@@ -443,7 +450,295 @@ yellow_mountain_orc.009 = {				#Yellow Mountain Goblin Rebellion: Bludbag Beats 
 	}
 }
 
+scripted_trigger igal_zaram_event_check = {
+	current_travel_plan.travel_plan_owner = root
+	is_playable_character = yes #Landed, house head in an administrative realm, or an adventurer camp owner.
+	is_location_valid_for_travel_event_on_land = yes #Should not be needed...
+	location.county.holder != root #If I own it then it does not make sense to visit it.
+	trigger_if = {
+		limit = { has_domicile = yes }
+		location != domicile.domicile_location
+	} #If I live here then it does not make sense to visit it.
+	NOR = {
+		location = current_travel_plan.final_destination_province
+		location = current_travel_plan.departure_location
+	}
+	NOT = {
+		any_memory = { #Did I come here before?
+			memory_type = memory_big_city_visited
+			has_variable = city_location
+			var:city_location = root.location
+		}
+	}
+	trigger_if = {
+		limit = {
+			exists = involved_activity
+		}
+		location != involved_activity.activity_location
+	}
+}
+#Igal Zaram Events
+yellow_mountain_orc.021 = {				#Arrive in Igal Zaram - the Water Speaks
+	content_source = realms_dlc
+	type = character_event
+	title = yellow_mountain_orc.021.t
+	desc = yellow_mountain_orc.021.desc
+	theme = travel
+	override_background = {
+		reference = market_goblin
+	}
+	
+	trigger = {
+		location = province:5978 #Igal Zaram
+		igal_zaram_event_check = yes
+		is_orc = yes
+		title:b_zaramgathol.title_province = {
+			has_building = wonder_igal_zaram
+		}
+		NOT = {
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:yellow_mountains_igal_zaram_warrens
+			}
+		}
+	}
+	
+	immediate = {
+		
+	}
+	left_portrait = {
+		character = root
+		animation = bold
+	}	
+	option = {	#Heed the Call
+		name = yellow_mountain_orc.021.a
+		trigger_event = {
+			id = yellow_mountain_orc.022
+		}			
+		add_piety = major_piety_gain
+		custom_tooltip = yellow_mountain_orc.021.tt
+		stress_impact = {
+			humble = minor_stress_impact_gain
+			content = minor_stress_impact_gain
+			shy = minor_stress_impact_gain
+			craven = medium_stress_impact_gain
+			brave = major_stress_impact_loss
+			ambitious = medium_stress_impact_loss
+			arrogant = medium_stress_impact_loss
+			gregarious = medium_stress_impact_loss
+		}
+		duel = {
+			skill = learning
+			value = 20
+			
+			20 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 2
+				}
+			}
+
+			20 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -1
+				}
+				random_list = {
+					50 = {
+						add_trait = possessed_1
+					}
+					50 = {
+						add_trait = lunatic_1
+					}
+				}
+			}	
+		}
+	}
+	option = {	#Hell no!
+		name = yellow_mountain_orc.021.b
+		add_piety = medium_piety_loss
+		add_prestige = medium_prestige_loss
+		stress_impact = {
+			humble = minor_stress_impact_loss
+			content = minor_stress_impact_loss
+			shy = minor_stress_impact_loss
+			craven = medium_stress_impact_loss
+			brave = major_stress_impact_gain
+			ambitious = medium_stress_impact_gain
+			arrogant = medium_stress_impact_gain
+			gregarious = medium_stress_impact_gain
+		}
+	}
+}
+
+yellow_mountain_orc.022 = {				#Igal Zaram - Given a Task
+	content_source = realms_dlc
+	type = character_event
+	title = yellow_mountain_orc.022.t
+	desc = yellow_mountain_orc.022.desc
+	theme = travel
+	override_background = {
+		reference = market_goblin
+	}
+	
+	immediate = {
+		
+	}
+	left_portrait = {
+		character = root
+		animation = bold
+	}	
+	option = {	#I will do your bidding
+		name = yellow_mountain_orc.022.a
+		add_character_flag = igal_zaram_warrens_task_accepted
+	}
+	option = {	#I'm not doing this!
+		name = yellow_mountain_orc.022.b
+
+	}
+}
+
+yellow_mountain_orc.023 = {	#Igal Zaram - Complete the Building
+	content_source = realms_dlc
+	type = character_event
+	title = yellow_mountain_orc.023.t
+	desc = yellow_mountain_orc.023.desc
+	theme = travel
+	override_background = {
+		reference = market_goblin
+	}
+	
+	immediate = {
+		
+	}
+	left_portrait = {
+		character = root
+		animation = bold
+	}	
+	option = {	#Build in the Igal Zaram
+		name = yellow_mountain_orc.023.a
+
+		title:c_zaramgathol = {
+			save_scope_as = new_colony
+		}
+		
+		create_title_and_vassal_change = {
+			type = returned
+			save_scope_as = change
+			add_claim_on_loss = no
+		}
+
+		scope:new_colony = {
+			set_county_culture = root.culture
+			set_county_faith = root.faith
+			generate_coa = yes
+			change_development_level = 3
+		}
+		scope:new_colony = {
+			change_title_holder = {
+				holder = root
+				change = scope:change
+			}
+		}
+		resolve_title_and_vassal_change = scope:change
+
+		scope:new_colony = { generate_coa = yes }		
+		
+		province:5978 = {
+			set_holding_type = dwarven_holding
+			set_great_building = wonder_igal_zaram_warrens
+		}
+		trigger_event = {
+			id = yellow_mountain_orc.024
+		}
+	}
+	option = {	#Double Cross - Build in my Capital
+		name = yellow_mountain_orc.023.b
+		root.capital_province = { set_great_building = wonder_igal_zaram_warrens }
+		add_piety = major_piety_loss
+		add_prestige = medium_prestige_gain
+		trigger = {
+			root.capital_province = {
+				geographical_region = middleearth_mountains_yellow_west
+			}
+			NOT = {
+				root.capital_province = {
+					this = province:5978	
+				}				
+			}
+
+		}
+		stress_impact = {
+			just = minor_stress_impact_gain
+			loyal = minor_stress_impact_gain
+			honest = medium_stress_impact_gain
+			possessed_1 = major_stress_impact_gain
+			deceitful = medium_stress_impact_loss
+			ambitious = medium_stress_impact_loss
+			fickle = minor_stress_impact_loss
+			arbitrary = minor_stress_impact_loss			
+		}
+		trigger_event = {
+			id = yellow_mountain_orc.025
+		}		
+	}
+}
+
+yellow_mountain_orc.024 = {	#Igal Zaram - Resolution Loyal
+	content_source = realms_dlc
+	type = character_event
+	title = yellow_mountain_orc.024.t
+	desc = yellow_mountain_orc.024.desc
+	theme = travel
+	override_background = {
+		reference = market_goblin
+	}
+	
+	immediate = {
+		
+	}
+	left_portrait = {
+		character = root
+		animation = bold
+	}	
+	option = {	#Due reward
+		name = yellow_mountain_orc.024.a
+		add_piety = major_piety_gain
+		add_martial_skill = 2
+		add_diplomacy_skill = 2
+		add_stewardship_skill = 2
+		add_learning_skill = 2
+		add_intrigue_skill = 2
+		add_prowess_skill = 2
+	}
+}
+
+yellow_mountain_orc.025 = {	#Igal Zaram - Resolution Traitor
+	content_source = realms_dlc
+	type = character_event
+	title = yellow_mountain_orc.025.t
+	desc = yellow_mountain_orc.025.desc
+	theme = travel
+	override_background = {
+		reference = market_goblin
+	}
+	
+	immediate = {
+		
+	}
+	left_portrait = {
+		character = root
+		animation = bold
+	}	
+	option = {	#Don't come back!
+		name = yellow_mountain_orc.025.a
+		title:c_zaramgathol = {
+			add_county_modifier = foundations_of_stone_county_modifier
+		}
+	}
+}
 ### Delve Ny Cennacatt Events ###
+#naugrim04
 yellow_mountain_orc.101 = {			#Initial Excavation
 	content_source = realms_dlc
 	type = character_event
@@ -778,6 +1073,7 @@ yellow_mountain_orc.106 = {			#Secrets of the Assassins
 }
 
 #### RoA Story Events ####
+#naugrim04
 yellow_mountain_orc.200 = {			#RoA Ulzog and Khorahil
 	content_source = realms_dlc
 	type = character_event

@@ -4920,3 +4920,50 @@ wonder_dragon_knights_capital = {
 	type = great_building
 	flag = travel_point_of_interest_martial_major
 }
+
+wonder_igal_zaram_warrens = {
+	type_icon = "icon_wonder_dol_guldur.dds"
+
+	can_construct = {
+		always = no
+	}
+
+	show_disabled = yes
+
+	rebuild_cost = {
+		gold = {
+			if = {
+				limit = { is_ai = yes }
+				value = ai_rebuild_value
+			}
+			else = { value = standard_rebuild_value }
+		}
+		piety = {
+			if = {
+				limit = { is_ai = yes }
+				value = ai_rebuild_value
+			}
+			else = { value = standard_rebuild_value }
+		}
+	}
+
+	county_modifier = {
+		build_speed = -0.2
+		development_growth_factor = 0.2
+	}
+	character_modifier = {
+		levy_attack = 5
+	}
+	max_garrison = 1250
+	province_modifier = {
+		levy_size = 0.5
+		supply_limit_mult = 0.5
+		levy_reinforcement_rate = 0.25
+	}
+
+	ai_value = {
+		base = 100
+	}
+	type = great_building
+	flag = travel_point_of_interest_martial_major
+}
