@@ -20,11 +20,22 @@ explore_history.0001 = {
 		animation = personality_rational
 	}
 
+	trigger = {
+		NOT = {
+			has_character_flag = selecting_an_age
+		}
+	}
+
 	immediate = {
 		# Stop characters from planning multiple activities at once.
 		add_character_flag = {
 			flag = planning_an_activity
 			days = 30
+		}
+		#Stop the event from popping up multiple times
+		add_character_flag = {
+			flag = selecting_an_age
+			days = 1 #Shouldn't be necessary as the flag is removed post-event, but redundant safeguards can't hurt
 		}
 	}
 	
@@ -63,6 +74,10 @@ explore_history.0001 = {
 		name = explore_history.0001.d
 		trigger = { game_start_date > 4033 } #TA needs to have started
 		trigger_event = explore_history.0040
+	}
+
+	after = {
+		remove_character_flag = selecting_an_age #This event can be fired again, now that the age has been selected
 	}
 }
 
@@ -9555,21 +9570,10 @@ explore_history.4014 = {
 
 	option = { # Alliances are fickle things
 		name = explore_history.4014.c	
-		if = {
-			limit = {
-				has_trait = strategist
-			}
-			random = {
-				chance = 33
-				add_martial_lifestyle_perk_points = 1
-			}
-		}
-		else = {
-			random = {
-				chance = 33
-				add_trait = strategist
-			}	
-		}		
+		random = {
+			chance = 33
+			add_diplomacy_lifestyle_perk_points = 1
+		}	
 	}
 	
 	after = {
