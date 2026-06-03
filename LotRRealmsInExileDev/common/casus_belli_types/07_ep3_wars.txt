@@ -5018,21 +5018,39 @@ ep3_laamp_apprehend_adventurer_cb = {
 					add_prestige = { value = massive_prestige_loss }
 				}
 			}
-			create_title_and_vassal_change = {
-				type = conquest
-				save_scope_as = change
-				add_claim_on_loss = yes
+			# LotR - Changing the victory effects for this war : Laamps get paid a bunch of gold and the ruler loses legitimacy
+			# create_title_and_vassal_change = {
+			# 	type = conquest
+			# 	save_scope_as = change
+			# 	add_claim_on_loss = yes
+			# }
+			# every_held_title = {
+			# 	title_tier >= county
+			# 	limit = {
+			# 		is_landless_type_title = no
+			# 	}
+			# 	change_title_holder_include_vassals = {
+			# 		holder = scope:attacker
+			# 		change = scope:change
+			# 	}
+			# 	resolve_title_and_vassal_change = scope:change
+			# }
+			pay_short_term_gold = {
+				gold = {
+					value = 5
+					if = {
+						limit= {
+							scope:attacker.culture = { has_cultural_parameter = more_gold_for_successful_defensive_wars }
+						}
+						multiply = 2
+					}
+				}
+				target = scope:attacker
+				yearly_income = yes # STANDARD
 			}
-			every_held_title = {
-				title_tier >= county
-				limit = {
-					is_landless_type_title = no
-				}
-				change_title_holder_include_vassals = {
-					holder = scope:attacker
-					change = scope:change
-				}
-				resolve_title_and_vassal_change = scope:change
+			war_end_legitimacy_effect = {
+				WINNER = scope:attacker
+				LOSER = scope:defender
 			}
 		}
 		# Allies on both sides get full prestige value for helping in the war, based on their war participation.
@@ -5090,11 +5108,29 @@ ep3_laamp_apprehend_adventurer_cb = {
 			show_pow_release_message_effect = yes
 			accolade_attacker_war_end_glory_gain_low_effect = yes
 		}
-		rightfully_imprison_character_less_verbose_effect = {
-			TARGET = scope:attacker
-			IMPRISONER = scope:defender
+		if = { #LotR - So historical Laamps aren't yeeted out of existence
+			limit = {
+				scope:attacker = {
+					is_ai = yes
+					primary_title = {
+						scope:adventurer_creation_reason = flag:historical
+					}
+				}
+			}
+			scope:attacker = {
+				add_prestige_level = -3
+				every_maa_regiment = {
+					destroy_maa_regiment = yes
+				}
+			}
 		}
-		destroy_laamp_effect = { ADVENTURER = scope:attacker }
+		else = {
+			rightfully_imprison_character_less_verbose_effect = {
+				TARGET = scope:attacker
+				IMPRISONER = scope:defender
+			}
+			destroy_laamp_effect = { ADVENTURER = scope:attacker }
+		}
 		scope:attacker = {
 			if = {
 				limit = { gold > 0 }
