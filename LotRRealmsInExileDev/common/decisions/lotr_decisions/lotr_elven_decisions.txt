@@ -4951,6 +4951,106 @@ decision_integrate_nanduhirion = {
 }
 
 ###################################
+# Establish Trade with Khazad-dum
+# by Aerien
+####################################
+
+decision_moria_trade = {
+	title = decision_moria_trade
+	picture = {
+		reference ="gfx/interface/illustrations/decisions/decision_durins_door.dds"
+	}
+
+	sort_order = 75
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 10
+		empire = 10
+		hegemony = 10
+	}
+	ai_potential = {
+		always = yes
+	}
+	ai_will_do = {
+		base = 100
+	}
+
+	selection_tooltip = decision_moria_trade_tooltip
+	desc = decision_moria_trade_desc
+	confirm_text = decision_moria_trade_confirm
+
+	decision_group_type = realms_in_exile_major
+
+	is_shown = {
+		is_elf = yes
+		OR = {
+			has_title = title:k_lothlorien
+			has_title = title:e_laurelindorenan
+		}
+		exists = title:k_khazad_dum.holder
+		title:k_khazad_dum.holder ?= { is_dwarf = yes }
+		NOT = {
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:decision_moria_trade
+			}
+		}
+	}
+
+	is_valid = {
+		completely_controls = title:k_lothlorien
+		custom_tooltip = {
+			text = decision_moria_trade_border_moria
+			any_sub_realm_county = { is_neighbor_to_realm = title:k_khazad_dum.holder }
+		}
+		prestige_level >= 4
+		has_medium_hope_or_higher = yes 
+		OR = {
+			is_allied_to = title:k_khazad_dum.holder
+			custom_tooltip = {
+				text = decision_moria_trade_defensively_allied
+				is_defensive_allied_to = { RECIPIENT = title:k_khazad_dum.holder }
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_lotr_adult = yes
+		is_at_war = no
+	}
+
+	cost = {
+		gold = 200
+		prestige = 1000
+	}
+
+	effect = {
+		send_interface_toast = {
+			title = decision_moria_trade_toast
+			left_icon = root
+			right_icon = title:k_khazad_dum.holder
+			title:k_khazad_dum.holder = {
+				add_opinion = {
+					target = root
+					opinion = 40
+					modifier = pleased_opinion
+				}
+			}
+			add_character_modifier = lorien_dwarven_trade_modifier
+			add_elven_hope_effect = { VALUE = major_elven_hope_gain HOPE_EFFECT = effect_elven_hope_positive_event_choice }
+		}
+		add_to_global_variable_list = {
+			name = unavailable_unique_decisions
+			target = flag:decision_moria_trade
+		}
+	}
+}
+
+###################################
 # The Mirror of Galadriel
 # by Aerien
 ###################################
