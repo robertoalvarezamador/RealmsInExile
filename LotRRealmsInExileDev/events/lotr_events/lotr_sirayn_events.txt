@@ -63,6 +63,9 @@ sirayn.0001 = { #Khorahil enforcer decision choose event
 			modifier = khorahil_black_numenorean_overseers
 		}
 		add_character_flag = khorahil_has_black_numenoreans
+		#trigger = {
+		#	Khorahil has intervened in Tanturak
+		#}
 		root = {
 			create_maa_regiment = {
 				type = zagar_an_adunai
@@ -94,6 +97,9 @@ sirayn.0001 = { #Khorahil enforcer decision choose event
 		name = sirayn.0001.c
 		add_character_modifier = {
 			modifier = khorahil_orc_overseers
+		}
+		trigger = {
+			has_character_flag = nazgul_infiltrated_yellow_mountains
 		}
 		add_character_flag = khorahil_has_orcs
 		root = {
@@ -148,7 +154,21 @@ sirayn.0001 = { #Khorahil enforcer decision choose event
 					resolve_title_and_vassal_change = scope:title_change
 					add_county_modifier = {
 						modifier = orc_enslavement_free_folk_county_modifier
-						years = 20
+						years = 50
+					}
+					random_list = {
+						25 = {
+							change_development_level = -2
+						}
+						25 = {
+							change_development_level = -4
+						}
+						25 = {
+							change_development_level = -6
+						}
+						25 = {
+							change_development_level = -8
+						}						
 					}
 					random = {
 						chance = 20
@@ -156,6 +176,7 @@ sirayn.0001 = { #Khorahil enforcer decision choose event
 						set_county_faith = faith:faith_murghuri
 					}
 				}
+				
 				if = {
 					limit = {
 						has_county_modifier = orc_enslavement_free_folk_county_modifier
@@ -179,6 +200,14 @@ sirayn.0001 = { #Khorahil enforcer decision choose event
 				}
 			}
 			resolve_title_and_vassal_change = scope:change
+			every_sub_realm_county = {
+				limit = {
+					empire = title:e_sirayn
+					tier = tier_county
+					has_county_modifier = orc_enslavement_free_folk_county_modifier
+				}
+				generate_coa = yes
+			}
 		}
 		trigger_event = sirayn.0002
 	}

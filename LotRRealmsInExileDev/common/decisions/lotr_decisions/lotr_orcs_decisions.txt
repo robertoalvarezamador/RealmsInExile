@@ -2464,7 +2464,9 @@ decision_petition_nazgul = { #Murghuri Cultists petition local Nazgul
 			has_doctrine_parameter = petition_nazgul_decision
 		}
 		is_landed = yes
-
+		NOT = {
+			has_trait = nazgul
+		}
 		NOT = {
 			is_target_in_global_variable_list = {
 				name = unavailable_unique_decisions
@@ -2473,11 +2475,10 @@ decision_petition_nazgul = { #Murghuri Cultists petition local Nazgul
 		}
 	}
 	is_valid = {
-		piety_level >= 2
+		piety_level >= 1
 		capital_county = {
 			title_province = {
 				geographical_region = custom_petition_murghuri_region
-				#geographical_region = middleearth_mountains_yellow #if QA says that it's too much, we can restrict to just the Yellow Mountains
 			}
 		}
 		custom_tooltip = {
@@ -2510,7 +2511,7 @@ decision_petition_nazgul = { #Murghuri Cultists petition local Nazgul
 			value = 150
 			if = {
 				limit = { is_ai = yes }
-				multiply = 0
+				multiply = 0.5
 			}
 			multiply = 1
 		}
