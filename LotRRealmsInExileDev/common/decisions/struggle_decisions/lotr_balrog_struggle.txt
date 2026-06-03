@@ -267,13 +267,24 @@ struggle_balrog_explore_moria = {
 				}
 				save_scope_as = selected_province
 			}
-			start_travel_plan = {
-				destination = scope:selected_province
-				on_arrival_event = balrog_struggle.1020
-				return_trip = yes
-				players_use_planner = no
-				#on_arrival_destinations = all
+			if = {
+				limit = {
+					scope:selected_province = {	#don't travel if it's targeting your capital
+						this = root.capital_province	
+					}					
+				}
+				trigger_event = balrog_struggle.1020
 			}
+			else = {
+				start_travel_plan = {
+					destination = scope:selected_province
+					on_arrival_event = balrog_struggle.1020
+					return_trip = yes
+					players_use_planner = no
+					#on_arrival_destinations = all
+				}				
+			}
+
 		}
 	}
 	
