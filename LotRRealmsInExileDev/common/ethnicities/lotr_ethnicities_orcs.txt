@@ -3215,6 +3215,14 @@ goblin_ethnicity = {
 	eye_color = {
 		20 = { 0.0 0.0 0.45 0.5 }
 	}
+	gene_chin_forward = {
+        0 = { name = chin_forward_neg    range = { 0.1 0.3 }    }
+        5 = { name = chin_forward_neg    range = { 0.3 0.4 }    }
+        10 = { name = chin_forward_neg    range = { 0.4 0.5 }    }
+        0 = { name = chin_forward_pos    range = { 0.5 0.6 }    }
+        0 = { name = chin_forward_pos    range = { 0.6 0.7 }    }
+        0 = { name = chin_forward_pos    range = { 0.7 0.9 }    }
+    }	
     gene_chin_height = {
         10 = { name = chin_height_neg    range = { 0.25 0.32 }    }
         15 = { name = chin_height_neg    range = { 0.34 0.45 }    }
@@ -3425,12 +3433,12 @@ goblin_ethnicity = {
         0 = { name = mouth_width_pos    range = { 0.65 0.75 }    }
      }
     gene_mouth_upper_lip_size = {
-        5 = { name = mouth_upper_lip_size_neg    range = { 0.0 0.2 }    }
-        15 = { name = mouth_upper_lip_size_neg    range = { 0.25 0.35 }    }
-        5 = { name = mouth_upper_lip_size_neg    range = { 0.35 0.5 }    }
-        0 = { name = mouth_upper_lip_size_pos    range = { 0.5 0.6 }    }
-        0 = { name = mouth_upper_lip_size_pos    range = { @pos2_min @pos2_max }    }
-        0 = { name = mouth_upper_lip_size_pos    range = { @pos3_min @pos3_max }    }
+        0 = { name = mouth_upper_lip_size_neg    range = { 0.0 0.2 }    }
+        5 = { name = mouth_upper_lip_size_neg    range = { 0.25 0.35 }    }
+        10 = { name = mouth_upper_lip_size_neg    range = { 0.35 0.5 }    }
+        15 = { name = mouth_upper_lip_size_pos    range = { 0.5 0.6 }    }
+        10 = { name = mouth_upper_lip_size_pos    range = { 0.6 0.75 }    }
+        5 = { name = mouth_upper_lip_size_pos    range = { 0.75 1.0 }    }
     }
     gene_mouth_lower_lip_size = {
         5 = { name = mouth_lower_lip_size_neg    range = { 0.1 0.25 }    }
@@ -3491,15 +3499,15 @@ goblin_ethnicity = {
     gene_bs_ear_bend = {        
         10 = { name = ear_lower_bend_pos    range = { 0.0 0.2 }    }
         5 = { name = ear_lower_bend_pos    range = { 0.2 0.5 }    }
-        0 = { name = ear_lower_bend_pos    range = { 0.5 0.8 }    }
+        2 = { name = ear_lower_bend_pos    range = { 0.5 0.8 }    }
 
         15 = { name = ear_upper_bend_pos    range = { 0.0 0.2 }    }
         15 = { name = ear_upper_bend_pos    range = { 0.2 0.5 }    }
-        0 = { name = ear_upper_bend_pos    range = { 0.5 0.8 }    }
+        2 = { name = ear_upper_bend_pos    range = { 0.5 0.8 }    }
 
         10 = { name = ear_both_bend_pos    range = { 0.0 0.2 }    }
         5 = { name = ear_both_bend_pos    range = { 0.2 0.5 }    }
-        0 = { name = ear_both_bend_pos    range = { 0.5 0.8 }    }
+        2 = { name = ear_both_bend_pos    range = { 0.5 0.8 }    }
     }
     gene_bs_ear_outward = {
         0 = { name = ear_outward_neg    range = { @blend3min @blend3max }    }
@@ -3507,7 +3515,7 @@ goblin_ethnicity = {
         0 = { name = ear_outward_neg    range = { @blend1min @blend1max }    }
         15 = { name = ear_outward_pos    range = { 0 0.15 }    }
         15 = { name = ear_outward_pos    range = { 0.15 0.30 }    }
-        0 = { name = ear_outward_pos    range = { @blend3min @blend3max }    }
+        5 = { name = ear_outward_pos    range = { 0.30 0.60 }    }
     }
     gene_bs_ear_size = {
         0 = { name = ear_size_neg    range = { @blend3min @blend3max }    }
@@ -3612,8 +3620,8 @@ goblin_ethnicity = {
     gene_bs_mouth_lower_lip_full = {
         10 = { name = mouth_lower_lip_full_neg    range = { 0.75 1.0 }    }
         15 = { name = mouth_lower_lip_full_neg    range = { 0.5 0.75 }    }
-        0 = { name = mouth_lower_lip_full_neg    range = { 0.0 0.15 }    }
-        0 = { name = mouth_lower_lip_full_pos    range = { 0.0 0.15 }    }
+        10 = { name = mouth_lower_lip_full_neg    range = { 0.0 0.15 }    }
+        5 = { name = mouth_lower_lip_full_pos    range = { 0.0 0.15 }    }
         0 = { name = mouth_lower_lip_full_pos    range = { 0.15 0.4 }    }
         0 = { name = mouth_lower_lip_full_pos    range = { 0.4 0.5 }    }
     }
@@ -3962,8 +3970,8 @@ goblin_ethnicity = {
     }
 	gene_bs_eye_height_outisde = {
         10 = { name = vanilla_eye_height_outisde    range = { 0.0 1.0 }    }
-        2 = { name = eye_height_outisde_neg    range = { 0.0 1.0 }    }
-        2 = { name = eye_height_outisde_pos    range = { 0.0 0.5 }    }
+        0 = { name = eye_height_outisde_neg    range = { 0.0 1.0 }    }
+        0 = { name = eye_height_outisde_pos    range = { 0.0 0.5 }    }
     }
     gene_bs_ear_lobe = {
         0 = { name = vanilla_ear_lobe   range = { 0.01 1.0 }    }
@@ -3985,21 +3993,21 @@ goblin_ethnicity = {
         0 = { name = lower_lip_profile   range = { 0.01 1.0 }    }
     }
     gene_bs_eye_outer_width = {
-        10 = { name = vanilla_eye_outer_width   range = { 0.0 1.0 }    }
-        0 = { name = eye_outer_width   range = { 0.01 0.75 }    }		
+        15 = { name = vanilla_eye_outer_width   range = { 0.0 1.0 }    }
+        0 = { name = eye_outer_width   range = { 0.60 1.0 }    }		
     }
     gene_bs_head_asymmetry_1 = {
         1 = { name = vanilla_head_asymmetry_1   range = { 0.0 1.0 }    }
-        1 = { name = head_asymmetry_1   range = { 0.4 1.0 }    }
-        1 = { name = head_asymmetry_2   range = { 0.4 1.0 }    }
-        1 = { name = head_asymmetry_3   range = { 0.4 1.0 }    }
-        1 = { name = head_asymmetry_4   range = { 0.4 1.0 }    }
-        1 = { name = head_asymmetry_5   range = { 0.4 1.0 }    }
-        1 = { name = head_asymmetry_6   range = { 0.4 1.0 }    }		
-        1 = { name = head_asymmetry_7   range = { 0.4 1.0 }    }		
-        1 = { name = head_asymmetry_8   range = { 0.4 1.0 }    }		
-        1 = { name = head_asymmetry_9   range = { 0.4 1.0 }    }
-        1 = { name = head_asymmetry_10   range = { 0.4 1.0 }    }		
+        1 = { name = head_asymmetry_1   range = { 0.6 1.0 }    }
+        1 = { name = head_asymmetry_2   range = { 0.6 1.0 }    }
+        1 = { name = head_asymmetry_3   range = { 0.6 1.0 }    }
+        1 = { name = head_asymmetry_4   range = { 0.6 1.0 }    }
+        1 = { name = head_asymmetry_5   range = { 0.6 1.0 }    }
+        1 = { name = head_asymmetry_6   range = { 0.6 1.0 }    }		
+        1 = { name = head_asymmetry_7   range = { 0.6 1.0 }    }		
+        1 = { name = head_asymmetry_8   range = { 0.6 1.0 }    }		
+        1 = { name = head_asymmetry_9   range = { 0.6 1.0 }    }
+        1 = { name = head_asymmetry_10   range = { 0.6 1.0 }    }		
     }
     gene_bs_mouth_center_curve = {
         15 = { name = vanilla_mouth_center_curve range = {0.01 1.0} }
@@ -4010,6 +4018,20 @@ goblin_ethnicity = {
         10 = { name = vanilla_eyebrow_straight   range = { 0.01 1.0 }    }
         0 = { name = eyebrow_straight   range = { 0.01 1.0 }    }
     }
+    gene_bs_head_shape = {
+        50 = { name = vanilla_head_round_shape   range = { 0.01 0.99 }    }
+        2 = { name = head_round_shape   range = { 0.70 1.0 }    }
+        2 = { name = head_archetype_shape_01   range = { 0.70 1.0 }    }
+        2 = { name = head_archetype_shape_02   range = { 0.70 1.0 }    }
+        2 = { name = head_archetype_shape_03   range = { 0.70 1.0 }    }
+        2 = { name = head_archetype_shape_04   range = { 0.70 1.0 }    }
+        2 = { name = head_archetype_shape_05   range = { 0.70 1.0 }    }
+        2 = { name = head_archetype_shape_06   range = { 0.70 1.0 }    }
+        2 = { name = head_archetype_shape_07   range = { 0.70 1.0 }    }
+        2 = { name = head_archetype_shape_08   range = { 0.70 1.0 }    }
+        2 = { name = head_archetype_shape_09   range = { 0.70 1.0 }    }
+        2 = { name = head_archetype_shape_10   range = { 0.70 1.0 }    }
+    }	
     gene_bs_nose_septum_height = {
         0 = { name = vanilla_nose_septum_height  range = {0.01 1.0} }	
         5 = { name = nose_septum_height  range = { 0.0 1.0 } }
@@ -4308,16 +4330,16 @@ moria_orc_ethnicity = {
      }
     gene_mouth_upper_lip_size = {
         0 = { name = mouth_upper_lip_size_neg    range = { 0.0 0.2 }    }
-        10 = { name = mouth_upper_lip_size_neg    range = { 0.25 0.35 }    }
+        0 = { name = mouth_upper_lip_size_neg    range = { 0.25 0.35 }    }
         15 = { name = mouth_upper_lip_size_neg    range = { 0.35 0.5 }    }
-        0 = { name = mouth_upper_lip_size_pos    range = { @pos1_min @pos1_max }    }
+        10 = { name = mouth_upper_lip_size_pos    range = { 0.5 0.6 }    }
         0 = { name = mouth_upper_lip_size_pos    range = { @pos2_min @pos2_max }    }
         0 = { name = mouth_upper_lip_size_pos    range = { @pos3_min @pos3_max }    }
     }
     gene_mouth_lower_lip_size = {
         0 = { name = mouth_lower_lip_size_neg    range = { 0.0 0.2 }    }
-        10 = { name = mouth_lower_lip_size_neg    range = { 0.25 0.35 }    }
-        10 = { name = mouth_lower_lip_size_neg    range = { 0.35 0.45 }    }
+        10 = { name = mouth_lower_lip_size_neg    range = { 0.20 0.35 }    }
+        10 = { name = mouth_lower_lip_size_neg    range = { 0.35 0.40 }    }
         0 = { name = mouth_lower_lip_size_pos    range = { 0.5 0.55 }    }
         0 = { name = mouth_lower_lip_size_pos    range = { 0.55 0.6 }    }
         0 = { name = mouth_lower_lip_size_pos    range = { 0.6 0.75}    }         
@@ -4474,7 +4496,7 @@ moria_orc_ethnicity = {
     }
     gene_bs_mouth_lower_lip_full = {
         15 = { name = mouth_lower_lip_full_neg    range = { 0.4 0.6 }    }
-        0 = { name = mouth_lower_lip_full_neg    range = { 0.15 0.4 }    }
+        10 = { name = mouth_lower_lip_full_neg    range = { 0.15 0.4 }    }
         0 = { name = mouth_lower_lip_full_neg    range = { 0.0 0.15 }    }
         0 = { name = mouth_lower_lip_full_pos    range = { 0.0 0.15 }    }
         0 = { name = mouth_lower_lip_full_pos    range = { 0.15 0.4 }    }
@@ -4559,10 +4581,10 @@ moria_orc_ethnicity = {
     }
 	gene_bs_nose_length = {
         0 = { name = nose_length_neg    range = { 0.7 0.8 }    }
-        10 = { name = nose_length_neg    range = { 0.3 0.7 }    }
-        0 = { name = nose_length_neg    range = { 0.0 0.3 }    }
-        0 = { name = nose_length_pos    range = { 0.0 0.2 }    }
-        0 = { name = nose_length_pos    range = { 0.2 0.5 }    }
+        0 = { name = nose_length_neg    range = { 0.3 0.7 }    }
+        5 = { name = nose_length_neg    range = { 0.0 0.3 }    }
+        15 = { name = nose_length_pos    range = { 0.0 0.2 }    }
+        5 = { name = nose_length_pos    range = { 0.2 0.5 }    }
         0 = { name = nose_length_pos    range = { 0.5 0.8 }    }
     }
 	gene_bs_nose_nostril_height = {
@@ -4764,7 +4786,7 @@ moria_orc_ethnicity = {
         5 = { name = vanilla_eye_shape   range = { 0.01 1.0 }    }
 		5 = { name = eye_shape_01   range = { 0.01 1.0 }    }
         5 = { name = eye_shape_02   range = { 0.01 1.0 }    }
-        0 = { name = eye_shape_03   range = { 0.01 1.0 }    }
+        5 = { name = eye_shape_03   range = { 0.01 1.0 }    }
         5 = { name = eye_shape_04   range = { 0.01 1.0 }    }		
     }
     gene_bs_nose_central_width = {
@@ -4779,11 +4801,11 @@ moria_orc_ethnicity = {
     }
     gene_bs_mouth_lower_lip_profile = {
         10 = { name = vanilla_lower_lip_profile   range = { 0.01 1.0 }    }	
-        0 = { name = lower_lip_profile   range = { 0.01 1.0 }    }
+        10 = { name = lower_lip_profile   range = { 0.01 1.0 }    }
     }
     gene_bs_eye_outer_width = {
         0 = { name = vanilla_eye_outer_width   range = { 0.0 1.0 }    }
-        15 = { name = eye_outer_width   range = { 0.25 0.75 }    }		
+        15 = { name = eye_outer_width   range = { 0.75 1.0 }    }		
     }	
     gene_bs_head_asymmetry_1 = {
         1 = { name = vanilla_head_asymmetry_1   range = { 0.0 1.0 }    }
@@ -4822,7 +4844,7 @@ moria_orc_ethnicity = {
     }
     gene_bs_mouth_lower_lip_forward = {
         10 = { name = vanilla_lower_lip_forward  range = { 0.0 1.0 } }
-        0 = { name = mouth_lower_lip_forward    range = { 0.0 0.5 } }
+        10 = { name = mouth_lower_lip_forward    range = { 0.0 1.0 } }
     }
     face_detail_eye_upper_lid_def = { # Alrain suggestion: I would make upper_lid_def_2 the default
         0 = { name = vanilla_upper_lid_def range = { 0.0 1.0 } }
