@@ -1149,6 +1149,13 @@ warhorse.1401 = {
 		not = {
 			has_character_modifier = bonded_with_steed_modifier
 		}
+		NAND = { #AI canon and Elves don't get murdered by their horses
+			is_ai = yes
+			OR = {
+				is_elf = yes
+				lotr_canon_safe_from_harm_trigger = yes
+			}
+		}
 	}
 
 	weight_multiplier = {
