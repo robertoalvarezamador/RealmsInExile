@@ -2558,8 +2558,13 @@ inspiration_adventure_create_artifact_effect = {
 														terrain = halls
 														is_dwarf = no
 													}
+													geographical_region = adventure_orclands
 												}
 											}
+										}
+										modifier = {
+											NOT = { scope:location ?= { is_orc = yes } }
+											add = -75
 										}
 										random_list = {
 											1 = {
