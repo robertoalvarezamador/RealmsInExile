@@ -643,27 +643,27 @@ balrog_struggle.1020 = {
 	immediate = {
 		#root.location = { save_scope_as = selected_province }	
 		random_list = { #Choose reward event
-			3 = {
+			3 = {	#Gold
 				trigger_event = {
 					id = balrog_struggle.1021
 				}				
 			}
-			1 = {
-				trigger_event = {
-					id = balrog_struggle.1022
-				}				
-			}
-			3 = {
+			# 0 = {	# Generic Artifacts (Handled below)
+				# trigger_event = {
+					# id = balrog_struggle.1022
+				# }				
+			# }
+			3 = {	#Modifiers
 				trigger_event = {
 					id = balrog_struggle.1023
 				}				
 			}
-			2 = {
+			2 = {	#Crafting Materials
 				trigger_event = {
 					id = balrog_struggle.1024
 				}
 			}
-			1 = { #Unique Locations
+			2 = { #Unique Locations/Generic Artifacts
 					if = {
 						limit = { root.location = title:c_falna_um.title_province } #Caves of Thrym Thistlebeard
 						trigger_event = {
@@ -707,7 +707,7 @@ balrog_struggle.1020 = {
 						}							
 					}
 					else = {
-						trigger_event = {	#Fallback if no unique
+						trigger_event = {	#Fallback if no unique - Generic Artifacts
 							id = balrog_struggle.1022
 						}							
 					}
