@@ -1493,9 +1493,13 @@ lotr_grant_sauron_strength_game_rule_buff = {
 				is_alive = yes
 				is_landed = yes
 			}
-			if = {
-				limit = { has_game_rule = apocalyptic_sauron_strength }
-				add_character_modifier = sauron_strengthened_4_modifier
+			switch = {
+				trigger = has_game_rule
+				weakened_evil_strength = { add_character_modifier = sauron_weakened_modifier }
+				strong_evil_strength = { add_character_modifier = sauron_strengthened_1_modifier }
+				very_strong_evil_strength = { add_character_modifier = sauron_strengthened_2_modifier }
+				apocalyptic_evil_strength = { add_character_modifier = sauron_strengthened_4_modifier }
+				apocalyptic_conqueror_evil_strength = { add_character_modifier = sauron_strengthened_4_modifier }
 			}
 		}
 	}
@@ -1513,6 +1517,7 @@ sauron_strength_gamerule_buffs = {
 	}
 	every_independent_ruler = {
 		limit = {
+			has_game_rule = apocalyptic_conqueror_evil_strength
 			has_character_modifier = sauron_strengthened_4_modifier
 			OR = {
 				highest_held_title_tier < tier_kingdom
