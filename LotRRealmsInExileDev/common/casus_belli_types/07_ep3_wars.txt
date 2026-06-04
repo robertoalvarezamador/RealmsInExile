@@ -5101,7 +5101,20 @@ ep3_laamp_apprehend_adventurer_cb = {
 		laamp_as_mercenary_payout_tooltip_effect = yes
     }
 
-	on_defeat_desc = { desc = ep3_laamp_apprehend_adventurer_cb_defeat_desc }
+	on_defeat_desc = {
+		first_valid =  {
+			triggered_desc = {
+				trigger =  {
+					scope:attacker = {
+						is_ai = yes
+						primary_title.var:adventurer_creation_reason ?= flag:historical
+					}
+				}
+				desc = lotr_laamp_apprehend_historical_adventurer_cb_defeat_desc
+			}
+			desc = ep3_laamp_apprehend_adventurer_cb_defeat_desc 
+		}
+	}
 
 	on_defeat = {
 		scope:attacker = {
@@ -5112,9 +5125,7 @@ ep3_laamp_apprehend_adventurer_cb = {
 			limit = {
 				scope:attacker = {
 					is_ai = yes
-					primary_title = {
-						scope:adventurer_creation_reason = flag:historical
-					}
+					primary_title.var:adventurer_creation_reason ?= flag:historical
 				}
 			}
 			scope:attacker = {
