@@ -637,9 +637,54 @@ bloody_swan.0021 = { # Form the Kingdom of High Meala
 	}
 	option = { # What's next?
 		name = bloody_swan.0021.a
+		trigger_event = {
+			id = bloody_swan.0022
+			days = 15
+		}
 	}		
 }
 
+bloody_swan.0022 = { # Decide how to deal with Glormagil
+	content_source = realms_dlc
+	type = character_event
+	title = bloody_swan.0022.t
+	desc = bloody_swan.0022.desc
+	theme = intrigue_skulduggery_focus
+	window = visit_settlement_window
+	override_background = { reference = throne_room_tribal }
+
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+	right_portrait = {
+		character = scope:glormagil
+		animation = personality_callous
+	}
+	immediate = {
+		character:linearastil16 = { save_scope_as = glormagil }
+	}
+	option = { # Sneak into Tharbad and assassinate him
+		name = bloody_swan.0022.a
+		custom_tooltip = bloody_swan.0022.a.tt
+		add_character_flag = eira_assassination_path
+	}	
+	option = { # Open war against Glormagil
+		name = bloody_swan.0022.b
+		custom_tooltip = bloody_swan.0022.b.tt
+		add_character_flag = eira_war_path
+	}
+	option = { # Appeal to the King of Gondor
+		name = bloody_swan.0022.c
+		custom_tooltip = bloody_swan.0022.c.tt
+		#add_character_flag = eira_diplomacy_path
+	}
+	option = { # No more vengeace 
+		name = bloody_swan.0022.d
+		custom_tooltip = bloody_swan.0022.d.tt
+		#add_character_flag = eira_peace_path
+	}	
+}
 
 ### Glormagil Events ###
 

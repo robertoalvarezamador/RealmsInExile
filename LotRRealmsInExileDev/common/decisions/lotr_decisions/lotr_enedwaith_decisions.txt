@@ -690,3 +690,117 @@ decision_eira_kingdom = {
 		}
 	}
 }
+
+### Eira - Open War ###
+decision_eira_open_war = {
+	title = decision_eira_open_war
+	picture = {
+		reference ="gfx/interface/illustrations/decisions/decision_eira_open_war.dds"
+	}
+	selection_tooltip = decision_eira_open_war_tooltip
+	desc = decision_eira_open_war_desc
+	confirm_text = decision_eira_open_war_confirm
+
+	decision_group_type = realms_in_exile_major
+	
+	ai_check_interval = 6
+	ai_potential = {
+		always = yes
+	}
+	ai_will_do = {
+		base = 100
+	}
+
+	is_shown = {
+		has_character_flag = eira_war_path
+		NOT = {
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:eira_war_path
+			}
+		}
+		title:c_harabad.holder = character:linearastil16
+	}
+	
+	is_valid = {
+		is_at_war = no
+    }
+	
+    is_valid_showing_failures_only = { 
+        is_imprisoned = no
+        is_available_adult = yes
+    }
+	
+	cost = {
+		prestige = 350
+	}
+	
+	effect = {
+		start_war = {
+			casus_belli = eradicate_house_cb
+			target = title:c_harabad.holder
+		}
+		hidden_effect = {
+			add_to_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:eira_war_path
+			}
+		}
+	}
+}
+
+### Eira - Assassination ###
+decision_eira_assassination = {
+	title = decision_eira_assassination
+	picture = {
+		reference ="gfx/interface/illustrations/decisions/decision_eira_assassination.dds"
+	}
+	selection_tooltip = decision_eira_assassination_tooltip
+	desc = decision_eira_assassination_desc
+	confirm_text = decision_eira_assassination_confirm
+
+	decision_group_type = realms_in_exile_major
+	
+	ai_check_interval = 6
+	ai_potential = {
+		always = yes
+	}
+	ai_will_do = {
+		base = 100
+	}
+
+	is_shown = {
+		has_character_flag = eira_assassination_path
+		NOT = {
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:decision_eira_assassination
+			}
+		}
+		title:c_harabad.holder = character:linearastil16
+	}
+	
+	is_valid = {
+		is_at_war = no
+    }
+	
+    is_valid_showing_failures_only = { 
+        is_imprisoned = no
+        is_available_adult = yes
+    }
+	
+	cost = {
+		prestige = 350
+	}
+	
+	effect = {
+		add_intrigue_skill = 50 # PLACEHOLDER
+		hidden_effect = {
+			add_to_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:decision_eira_assassination
+			}
+		}
+	}
+}
+
