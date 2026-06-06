@@ -3290,6 +3290,54 @@ lotr_intro_events.6014 = { # Introduction to Duinfinn Aramirach, descendant of A
 	}
 }
 
+lotr_intro_events.6015 = { # Introduction to Lord Ainundur of Eketya (Arthedain)
+    content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.6015.t
+	desc = lotr_intro_events.6015.desc
+	theme = family
+	window = visit_settlement_window
+	override_background = {
+		reference = throne_room_dunedain
+    }
+	left_portrait = {
+		character = root
+		animation = personality_vengeful
+	}
+	center_portrait = {
+		character = scope:gorwen
+		animation = personality_dishonorable
+	}
+	right_portrait = {
+		character = scope:argeleb
+		animation = personality_callous
+	}
+
+	lower_left_portrait = {
+		character = scope:arveleg
+	}
+	lower_center_portrait = {
+		character = scope:aerien
+	}
+	lower_right_portrait = {
+		character = scope:boromir
+	}
+	
+	immediate = {
+		character:lineofeketya73sister2 = { save_scope_as = gorwen }
+		character:lineisildur18 = { save_scope_as = argeleb }
+		character:lineoftarmea29 = { save_scope_as = boromir }
+		character:lineoftarmea31sister = { save_scope_as = aerien }
+		character:lineisildur19 = { save_scope_as = arveleg }
+	}
+    option = { 
+		name = lotr_intro_events.6015.a
+		set_relation_grudge = scope:argeleb
+		set_relation_grudge = scope:boromir
+	}
+}
+
+
 ### Gondor ###
 
 lotr_intro_events.6201 = { # Introduction to Denethor

@@ -4989,6 +4989,9 @@ decision_moria_trade = {
 		OR = {
 			has_title = title:k_lothlorien
 			has_title = title:e_laurelindorenan
+			has_title = title:k_eregion
+			has_title = title:e_orrostar
+			has_title = title:e_noldor
 		}
 		exists = title:k_khazad_dum.holder
 		title:k_khazad_dum.holder ?= { is_dwarf = yes }
@@ -5001,7 +5004,10 @@ decision_moria_trade = {
 	}
 
 	is_valid = {
-		completely_controls = title:k_lothlorien
+		OR = {
+			completely_controls = title:k_lothlorien
+			completely_controls = title:k_eregion
+		}
 		custom_tooltip = {
 			text = decision_moria_trade_border_moria
 			any_sub_realm_county = { is_neighbor_to_realm = title:k_khazad_dum.holder }
