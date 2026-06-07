@@ -1574,7 +1574,10 @@ decision_adopt_new_arnorian_culture = {
 					holder = root
 					holder.top_liege = root
 				}
-				culture = { this = culture:gondorian }
+				OR = { 
+					culture = { this = culture:gondorian }
+					culture = { this = culture:uialedain }
+				}
 			}
 			set_county_culture = culture:new_arnorian
 		}
