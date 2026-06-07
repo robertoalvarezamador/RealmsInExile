@@ -14,7 +14,7 @@ decision_avatar_of_x_deity = {
 		religion = religion:sirayn_religion
 		NOT = { has_trait = avatar }
 		NOT = { has_government = mandala_government }
-		NOT = { this = character:lineoflavrajyatante21 }
+		NOT = { this = character:lineoflavrajyatante21 } # Radyani has her own dedicated version
 	}
 
 	is_valid_showing_failures_only = {
@@ -27,16 +27,18 @@ decision_avatar_of_x_deity = {
 	is_valid = {
 		piety_level >= 4
 		prestige_level >= 4 
+		num_sinful_traits = 0
 	}
 
 	effect = {
+		custom_tooltip = unlocks_tayee_mandala_decision
 		add_trait = avatar
 		add_trait = possessed_1
 	}
 
 	cost = {
 		piety = {
-			value = major_piety_value
+			value = 500
 		}
 	}
 

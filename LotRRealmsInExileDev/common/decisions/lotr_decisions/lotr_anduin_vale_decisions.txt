@@ -1356,24 +1356,27 @@ decision_angmar_anduin_lowlands = {
 			limit = { NOT = { has_title = title:k_anduin_vale } }
 			get_title = title:k_anduin_vale
 		}
-		title:k_anduin_vale = {
-			every_in_de_jure_hierarchy = {
-				limit = {
-					tier = tier_county
-					OR = {
-						holder = root
-						holder.top_liege ?= root
+		custom_tooltip = {
+			text = decision_angmar_anduin_lowlands_convert_counties
+			title:k_anduin_vale = {
+				every_in_de_jure_hierarchy = {
+					limit = {
+						tier = tier_county
+						OR = {
+							holder = root
+							holder.top_liege ?= root
+						}
+						faith = { NOT = { this = root.faith } }
 					}
-					faith = { NOT = { this = root.faith } }
+					random = {
+						chance = 50
+						set_county_faith = root.faith
+					}
 				}
-				random = {
-					chance = 50
-					set_county_faith = root.faith
+				add_to_global_variable_list = {
+					name = unavailable_unique_decisions
+					target = flag:decision_angmar_anduin_lowlands
 				}
-			}
-			add_to_global_variable_list = {
-				name = unavailable_unique_decisions
-				target = flag:decision_angmar_anduin_lowlands
 			}
 		}
 	}

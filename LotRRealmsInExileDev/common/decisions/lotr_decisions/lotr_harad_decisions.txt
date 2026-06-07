@@ -2627,6 +2627,7 @@ decision_haradrim_viceroy = { # Become a sanctioned tributary viceroy under Gond
 		is_human = yes
 		exists = suzerain
 		suzerain ?= { has_title = title:e_gondor }
+		highest_held_title_tier >= tier_duchy
 		NOR = {
 			is_target_in_global_variable_list = {
 				name = unavailable_unique_decisions
@@ -2636,6 +2637,8 @@ decision_haradrim_viceroy = { # Become a sanctioned tributary viceroy under Gond
 	}
 
 	is_valid = {
+		realm_size >= 15
+		highest_held_title_tier >= tier_kingdom
 		prestige_level >= 4
 		legitimacy_level >= 5
 		title:e_gondor.holder ?= {
@@ -2658,7 +2661,7 @@ decision_haradrim_viceroy = { # Become a sanctioned tributary viceroy under Gond
 	}
 
 	effect = {
-		get_title = title:e_haradrim_viceroy
+		get_title = title:e_haradrim_viceroy # To Do: Add travel to Osgiliath and an event for Romendacil
 		root.dynasty = { add_dynasty_prestige = 250 }
 		add_to_global_variable_list = {
 			name = unavailable_unique_decisions
