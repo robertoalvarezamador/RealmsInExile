@@ -2353,6 +2353,7 @@ decision_reunify_dunedain = {
 		every_living_character = { 
 			custom = decision_reunify_dunedain_vassals_custom
 			limit = {
+				culture = { has_cultural_pillar = heritage_dunedain }
                 OR = {
                     culture = culture:gondorian
                     culture = { any_parent_culture_or_above = { this = culture:gondorian } }
@@ -2369,6 +2370,7 @@ decision_reunify_dunedain = {
 		every_county = {
 			custom = decision_reunify_dunedain_counties_custom
 			limit = {
+				culture = { has_cultural_pillar = heritage_dunedain }
 				OR = {
                     culture = culture:gondorian
                     culture = { any_parent_culture_or_above = { this = culture:gondorian } }
