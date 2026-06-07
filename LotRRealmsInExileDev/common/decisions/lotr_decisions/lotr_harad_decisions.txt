@@ -2594,3 +2594,75 @@ decision_consolidate_harondor = {
 		base = 100
 	}
 }
+
+### Rise of Angmar decisions ###
+
+decision_haradrim_viceroy = { # Become a sanctioned tributary viceroy under Gondor
+	title = decision_haradrim_viceroy
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_haradrim_viceroy.dds"
+	}
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 12
+		empire = 0
+		hegemony = 0
+	}
+	ai_potential = {
+		always = yes
+	}
+	ai_will_do = {
+		base = 100
+	}
+	selection_tooltip = decision_haradrim_viceroy_tooltip
+	desc = decision_haradrim_viceroy_desc
+	confirm_text = decision_haradrim_viceroy_confirm
+	decision_group_type = realms_in_exile_major
+
+	is_shown = {
+		capital_province = { geographical_region = middleearth_harad_near }
+		is_human = yes
+		exists = suzerain
+		suzerain ?= { has_title = title:e_gondor }
+		NOR = {
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:decision_haradrim_viceroy
+			}
+		}
+	}
+
+	is_valid = {
+		prestige_level >= 4
+		legitimacy_level >= 5
+		title:e_gondor.holder ?= {
+			opinion = {
+				target = root
+				value >= high_positive_opinion
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_available_adult = yes
+		is_at_war = no
+	}
+
+	cost = {
+		gold = 750
+		prestige = 750
+	}
+
+	effect = {
+		get_title = title:e_haradrim_viceroy
+		root.dynasty = { add_dynasty_prestige = 250 }
+		add_to_global_variable_list = {
+			name = unavailable_unique_decisions
+			target = flag:decision_haradrim_viceroy
+		}
+	}
+}
