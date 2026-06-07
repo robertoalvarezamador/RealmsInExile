@@ -1063,6 +1063,114 @@ decision_reclaim_khazaddum = {
 }
 
 ########################
+# Khazad-Dûm Decisions #
+########################
+
+decision_moria_northern_duchy = {
+	title = decision_moria_northern_duchy
+	desc = decision_moria_northern_duchy_desc
+	confirm_text = decision_moria_northern_duchy_confirm
+	selection_tooltip = decision_moria_northern_duchy_tooltip
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_dwarves_08.dds"
+	}
+
+	# AI
+	ai_goal = no
+	ai_potential = {
+		always = no
+	}
+	ai_will_do = {
+		base = 0
+	}
+	ai_check_interval = 0
+
+	# IS SHOWN
+	decision_group_type = realms_in_exile_major
+
+	is_shown = {
+		is_dwarf = yes
+		has_title = title:k_khazad_dum
+		has_title = title:k_durins_folk
+		NOT = {
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:decision_moria_northern_duchy
+			}
+		}
+	}
+
+	# IS VALID
+	is_valid = {
+		has_title = title:d_fuhmdusha
+		prestige_level >= 3
+		legitimacy_level >= 4
+	}
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_available_adult = yes
+		is_at_war = no
+	}
+
+	cost = {
+		gold = 1500
+		prestige = 1000
+	}
+
+	# EFFECT
+	effect = {
+		send_interface_toast = {
+			type = event_toast_effect_good
+			title = decision_moria_northern_duchy
+			left_icon = root
+			right_icon = title:d_fuhmdusha
+			add_legitimacy = major_legitimacy_gain
+			root.dynasty = { add_dynasty_prestige = 250 }
+		}
+		title:d_fuhmdusha = {
+			every_de_jure_county = {
+				limit = {
+					OR = {
+						holder = root
+						holder = { is_vassal_or_below_of = root }
+					}
+				}
+				if = {
+					limit = { this.title_province = { has_holding_type = settlement_holding } }
+					title_province = {
+						set_holding_type = dwarven_holding
+						generate_building = yes
+					}
+					root = {
+						if = {
+							limit = { 
+								has_variable = num_settled_wilderness 
+								var:num_settled_wilderness > 0
+							}
+							decrease_variable = {
+								NAME = num_settled_wilderness
+								AMOUNT = 1
+							}
+							remove_wastelands_tracker_variable = yes
+						}
+					}
+				}
+				add_county_modifier = {
+					modifier = dwarven_militarization_modifier
+					years = 40
+				}
+			}
+		}
+
+		add_to_global_variable_list = {
+			name = unavailable_unique_decisions
+			target = flag:decision_moria_northern_duchy
+		}
+	}
+}
+
+########################
 # Blacklocks Decisions #
 ########################
 
