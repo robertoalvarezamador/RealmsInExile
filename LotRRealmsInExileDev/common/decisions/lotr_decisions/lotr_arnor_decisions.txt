@@ -1336,20 +1336,20 @@ decision_adopt_new_arnorian_culture = {
 			} 
 		}
 		if = { 
-			limit = { culture = { any_parent_culture_or_above = { this = culture:arnorian } } } 
+			limit = { culture = { AND = { any_parent_culture_or_above = { this = culture:arnorian } NOT = { this = culture:uialedain } } } } 
 			set_culture = culture:new_arnorian
 		}
 		if = { #juke note: this code should be refined so it works with multiple spouses, though its unlikely to happen
 			limit = { 
 				any_spouse = { 
 					is_landed = no 
-					culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+					culture = { AND = { any_parent_culture_or_above = { this = culture:arnorian } NOT = { this = culture:uialedain } } }
 				} 
 			}
 			every_spouse = {
 				limit = {
 					is_landed = no
-					culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+					culture = { AND = { any_parent_culture_or_above = { this = culture:arnorian } NOT = { this = culture:uialedain } } }
 				}
 				if = {
 					limit = { is_ai = yes }
@@ -1362,14 +1362,14 @@ decision_adopt_new_arnorian_culture = {
 				any_close_family_member = {
 					is_landed = no
 					NOT = { is_spouse_of = root }
-					culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+					culture = { AND = { any_parent_culture_or_above = { this = culture:arnorian } NOT = { this = culture:uialedain } } }
 				}
 			}
 			every_close_family_member = {
 				limit = {
 					is_landed = no
 					NOT = { is_spouse_of = root }
-					culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+					culture = { AND = { any_parent_culture_or_above = { this = culture:arnorian } NOT = { this = culture:uialedain } } }
 				}
 				custom = all_unlanded_family_members_new_arnor
 				if = {
@@ -1381,13 +1381,13 @@ decision_adopt_new_arnorian_culture = {
 		if = {
 			limit = {
 				any_courtier = {
-					culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+					culture = { AND = { any_parent_culture_or_above = { this = culture:arnorian } NOT = { this = culture:uialedain } } }
 				}
 			}
 			every_courtier = {
 				custom = decision_adopt_arnorian_culture_courtier_custom
 				limit = {
-					culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+					culture = { AND = { any_parent_culture_or_above = { this = culture:arnorian } NOT = { this = culture:uialedain } } }
 				}
 				if = {
 					limit = { is_ai = yes }
@@ -1400,13 +1400,13 @@ decision_adopt_new_arnorian_culture = {
 		if = {
 			limit = {
 				any_vassal_or_below = {
-					culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+					culture = { AND = { any_parent_culture_or_above = { this = culture:arnorian } NOT = { this = culture:uialedain } } }
 				}
 			}
 			every_vassal_or_below = {
 				custom = decision_adopt_arnorian_culture_vassal_custom
 				limit = {
-					culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+					culture = { AND = { any_parent_culture_or_above = { this = culture:arnorian } NOT = { this = culture:uialedain } } }
 				}
 				if = {
 					limit = { is_ai = yes }
@@ -1417,13 +1417,13 @@ decision_adopt_new_arnorian_culture = {
 						limit = { 
 							any_spouse = { 
 								is_landed = no
-								culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+								culture = { AND = { any_parent_culture_or_above = { this = culture:arnorian } NOT = { this = culture:uialedain } } }
 							} 
 						}
 						every_spouse = {
 							limit = {
 								is_landed = no
-								culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+								culture = { AND = { any_parent_culture_or_above = { this = culture:arnorian } NOT = { this = culture:uialedain } } }
 							}
 							if = {
 								limit = { is_ai = yes }
@@ -1436,14 +1436,14 @@ decision_adopt_new_arnorian_culture = {
 							any_close_family_member = {
 								is_landed = no
 								NOT = { is_spouse_of = prev }
-								culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+								culture = { AND = { any_parent_culture_or_above = { this = culture:arnorian } NOT = { this = culture:uialedain } } }
 							}
 						}
 						every_close_family_member = {
 							limit = {
 								is_landed = no
 								NOT = { is_spouse_of = prev }
-								culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+								culture = { AND = { any_parent_culture_or_above = { this = culture:arnorian } NOT = { this = culture:uialedain } } }
 							}
 							custom = all_unlanded_family_members_new_arnor
 							if = {
@@ -1455,12 +1455,12 @@ decision_adopt_new_arnorian_culture = {
 					if = {
 						limit = {
 							any_courtier = {
-								culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+								culture = { AND = { any_parent_culture_or_above = { this = culture:arnorian } NOT = { this = culture:uialedain } } }
 							}
 						}
 						every_courtier = {
 							limit = {
-								culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+								culture = { AND = { any_parent_culture_or_above = { this = culture:arnorian } NOT = { this = culture:uialedain } } }
 							}
 							if = {
 								limit = { is_ai = yes }
@@ -1471,13 +1471,13 @@ decision_adopt_new_arnorian_culture = {
 					if = {
 						limit = {
 							any_vassal_or_below = {
-								culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+								culture = { AND = { any_parent_culture_or_above = { this = culture:arnorian } NOT = { this = culture:uialedain } } }
 							}
 						}
 						every_vassal_or_below = {
 							custom = decision_reunify_dunedain_vassals_custom
 							limit = {
-								culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+								culture = { AND = { any_parent_culture_or_above = { this = culture:arnorian } NOT = { this = culture:uialedain } } }
 							}
 							if = {
 								limit = { is_ai = yes }
@@ -1488,13 +1488,13 @@ decision_adopt_new_arnorian_culture = {
 									limit = { 
 										any_spouse = { 
 											is_landed = no 
-											culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+											culture = { AND = { any_parent_culture_or_above = { this = culture:arnorian } NOT = { this = culture:uialedain } } }
 										} 
 									}
 									every_spouse = {
 										limit = {
 											is_landed = no
-											culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+											culture = { AND = { any_parent_culture_or_above = { this = culture:arnorian } NOT = { this = culture:uialedain } } }
 										}
 										if = {
 											limit = { is_ai = yes }
@@ -1507,14 +1507,14 @@ decision_adopt_new_arnorian_culture = {
 										any_close_family_member = {
 											is_landed = no
 											NOT = { is_spouse_of = prev }
-											culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+											culture = { AND = { any_parent_culture_or_above = { this = culture:arnorian } NOT = { this = culture:uialedain } } }
 										}
 									}
 									every_close_family_member = {
 										limit = {
 											is_landed = no
 											NOT = { is_spouse_of = prev }
-											culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+											culture = { AND = { any_parent_culture_or_above = { this = culture:arnorian } NOT = { this = culture:uialedain } } }
 										}
 										custom = all_unlanded_family_members_new_arnor
 										if = {
@@ -1526,12 +1526,12 @@ decision_adopt_new_arnorian_culture = {
 								if = {
 									limit = {
 										any_courtier = {
-											culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+											culture = { AND = { any_parent_culture_or_above = { this = culture:arnorian } NOT = { this = culture:uialedain } } }
 										}
 									}
 									every_courtier = {
 										limit = {
-											culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+											culture = { AND = { any_parent_culture_or_above = { this = culture:arnorian } NOT = { this = culture:uialedain } } }
 										}
 										if = {
 											limit = { is_ai = yes }
@@ -1554,20 +1554,20 @@ decision_adopt_new_arnorian_culture = {
 					holder = root
 					holder.top_liege = root
 				}
-				culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+				culture = { AND = { any_parent_culture_or_above = { this = culture:arnorian } NOT = { this = culture:uialedain } } }
 			}
 			set_county_culture = culture:new_arnorian
 		}
 		every_vassal_or_below = {
 			custom = decision_adopt_new_arnorian_gondorian_culture_vassal_custom
 			limit = {
-				location ?= { geographical_region = middleearth_west_arnor }
+				location ?= { geographical_region = custom_arnor_minus_tharbad_uialdedain }
 				culture = { this = culture:gondorian } 
 			}
 			set_culture = culture:new_arnorian
 		}
 		every_county_in_region = {
-			region = middleearth_west_arnor
+			region = custom_arnor_minus_tharbad_uialdedain
 			custom = decision_adopt_new_arnorian_gondorian_culture_province_custom
 			limit = {
 				OR = {
