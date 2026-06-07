@@ -998,6 +998,10 @@ decision_adopt_arnorian_culture = {
 
 	is_shown = {
 		culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+		NOT = { 
+			culture = { this = culture:new_arnorian } 
+			culture = { any_parent_culture_or_above = { this = culture:new_arnorian } }
+		}
 		OR = {
 			capital_province ?= { geographical_region = middleearth_west_arnor }
 			domicile.domicile_location ?= { geographical_region = middleearth_west_arnor }
@@ -1250,6 +1254,335 @@ decision_adopt_arnorian_culture = {
 			set_county_culture = culture:arnorian
 		}
 		custom_tooltip = decision_adopt_arnorian_culture_get_innovations
+		add_to_global_variable_list = {
+			name = unavailable_unique_decisions
+			target = flag:decision_revive_arnorian_culture
+		}
+	}
+
+	# AI
+	ai_potential = { always = no }
+	ai_will_do = { base = 100 }
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 60
+		kingdom = 60
+		empire = 60
+		hegemony = 60
+	}
+}
+
+decision_adopt_new_arnorian_culture = {
+	sort_order = 97
+	title = decision_adopt_new_arnorian_culture
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_fornost_02.dds"
+	}
+	selection_tooltip = decision_adopt_new_arnorian_culture_tooltip
+	desc = decision_adopt_new_arnorian_culture_desc
+	confirm_text = decision_adopt_new_arnorian_culture_confirm
+
+	is_shown = {
+		has_title = title:h_reunited_kingdom
+		culture = { has_cultural_pillar = heritage_dunedain }
+		NOT = { 
+			culture = { this = culture:arnorian }
+		}
+		highest_held_title_tier >= tier_empire
+		NOT = { 
+			OR = { 
+				is_target_in_global_variable_list = {
+					name = unavailable_unique_decisions
+					target = flag:decision_revive_arnorian_culture
+				}
+				is_target_in_global_variable_list = {
+					name = unavailable_unique_decisions
+					target = flag:decision_form_new_arnorian_culture
+				}
+			}
+		}
+	}
+
+	decision_group_type = realms_in_exile_major
+	
+	is_valid = {
+		custom_tooltip = {
+			text = owns_40_percent_of_arnor
+			any_county_in_region = {
+				region = middleearth_west_arnor
+				OR = {
+					holder = { is_vassal_or_below_of = root }
+					holder = root
+				}
+				percent >= 0.20
+			}
+		}
+	}
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_available_adult = yes
+		is_at_war = no
+	}
+	
+	effect = {
+		play_music_cue = lotr_cue_gondor
+		culture = { save_scope_as = culture }
+		hidden_effect = { 
+			culture:new_arnorian = { 
+				get_all_innovations_from = root.culture 
+				remove_innovation = innovation_gondorian_soldiers
+			} 
+		}
+		if = { 
+			limit = { culture = { any_parent_culture_or_above = { this = culture:arnorian } } } 
+			set_culture = culture:new_arnorian
+		}
+		if = { #juke note: this code should be refined so it works with multiple spouses, though its unlikely to happen
+			limit = { 
+				any_spouse = { 
+					is_landed = no 
+					culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+				} 
+			}
+			every_spouse = {
+				limit = {
+					is_landed = no
+					culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+				}
+				if = {
+					limit = { is_ai = yes }
+					set_culture = culture:new_arnorian
+				}
+			}
+		}
+		if = {
+			limit = {
+				any_close_family_member = {
+					is_landed = no
+					NOT = { is_spouse_of = root }
+					culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+				}
+			}
+			every_close_family_member = {
+				limit = {
+					is_landed = no
+					NOT = { is_spouse_of = root }
+					culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+				}
+				custom = all_unlanded_family_members_new_arnor
+				if = {
+					limit = { is_ai = yes }
+					set_culture = culture:new_arnorian
+				}
+			}
+		}
+		if = {
+			limit = {
+				any_courtier = {
+					culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+				}
+			}
+			every_courtier = {
+				custom = decision_adopt_arnorian_culture_courtier_custom
+				limit = {
+					culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+				}
+				if = {
+					limit = { is_ai = yes }
+					set_culture = culture:new_arnorian
+				}
+			}
+		}
+
+		#Convert appropriate vassals, and their family
+		if = {
+			limit = {
+				any_vassal_or_below = {
+					culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+				}
+			}
+			every_vassal_or_below = {
+				custom = decision_adopt_arnorian_culture_vassal_custom
+				limit = {
+					culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+				}
+				if = {
+					limit = { is_ai = yes }
+					set_culture = culture:new_arnorian
+				}
+				hidden_effect = {
+					if = {
+						limit = { 
+							any_spouse = { 
+								is_landed = no
+								culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+							} 
+						}
+						every_spouse = {
+							limit = {
+								is_landed = no
+								culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+							}
+							if = {
+								limit = { is_ai = yes }
+								set_culture = culture:new_arnorian
+							}
+						}
+					}
+					if = {
+						limit = {
+							any_close_family_member = {
+								is_landed = no
+								NOT = { is_spouse_of = prev }
+								culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+							}
+						}
+						every_close_family_member = {
+							limit = {
+								is_landed = no
+								NOT = { is_spouse_of = prev }
+								culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+							}
+							custom = all_unlanded_family_members_new_arnor
+							if = {
+								limit = { is_ai = yes }
+								set_culture = culture:new_arnorian
+							}
+						}
+					}
+					if = {
+						limit = {
+							any_courtier = {
+								culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+							}
+						}
+						every_courtier = {
+							limit = {
+								culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+							}
+							if = {
+								limit = { is_ai = yes }
+								hidden_effect = { set_culture = culture:new_arnorian }
+							}
+						}
+					}
+					if = {
+						limit = {
+							any_vassal_or_below = {
+								culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+							}
+						}
+						every_vassal_or_below = {
+							custom = decision_reunify_dunedain_vassals_custom
+							limit = {
+								culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+							}
+							if = {
+								limit = { is_ai = yes }
+								set_culture = culture:new_arnorian
+							}
+							hidden_effect = {
+								if = {
+									limit = { 
+										any_spouse = { 
+											is_landed = no 
+											culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+										} 
+									}
+									every_spouse = {
+										limit = {
+											is_landed = no
+											culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+										}
+										if = {
+											limit = { is_ai = yes }
+											set_culture = culture:new_arnorian
+										}
+									}
+								}
+								if = {
+									limit = {
+										any_close_family_member = {
+											is_landed = no
+											NOT = { is_spouse_of = prev }
+											culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+										}
+									}
+									every_close_family_member = {
+										limit = {
+											is_landed = no
+											NOT = { is_spouse_of = prev }
+											culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+										}
+										custom = all_unlanded_family_members_new_arnor
+										if = {
+											limit = { is_ai = yes }
+											set_culture = culture:new_arnorian
+										}
+									}
+								}
+								if = {
+									limit = {
+										any_courtier = {
+											culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+										}
+									}
+									every_courtier = {
+										limit = {
+											culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+										}
+										if = {
+											limit = { is_ai = yes }
+											hidden_effect = { set_culture = culture:new_arnorian }
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+
+		#Flip Counties
+		every_county = {
+			custom = decision_adopt_new_arnorian_culture_province_custom
+			limit = {
+				OR = {
+					holder = root
+					holder.top_liege = root
+				}
+				culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+			}
+			set_county_culture = culture:new_arnorian
+		}
+		every_vassal_or_below = {
+			custom = decision_adopt_new_arnorian_gondorian_culture_vassal_custom
+			limit = {
+				location ?= { geographical_region = middleearth_west_arnor }
+				culture = { this = culture:gondorian } 
+			}
+			set_culture = culture:new_arnorian
+		}
+		every_county_in_region = {
+			region = middleearth_west_arnor
+			custom = decision_adopt_new_arnorian_gondorian_culture_province_custom
+			limit = {
+				OR = {
+					holder = root
+					holder.top_liege = root
+				}
+				culture = { this = culture:gondorian }
+			}
+			set_county_culture = culture:new_arnorian
+		}
+		custom_tooltip = decision_adopt_new_arnorian_culture_get_innovations
+		add_to_global_variable_list = {
+			name = unavailable_unique_decisions
+			target = flag:decision_form_new_arnorian_culture
+		}
 	}
 
 	# AI

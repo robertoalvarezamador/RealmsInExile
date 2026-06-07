@@ -2306,6 +2306,16 @@ decision_reunify_dunedain = {
 				target = flag:decision_reunify_dunedain
 			}
 		}
+		OR = { 
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:decision_revive_arnorian_culture
+			}
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:decision_form_new_arnorian_culture
+			}
+		}
 	}
 
 	# IS_VALID
