@@ -2333,8 +2333,8 @@ decision_reunify_dunedain = {
 
 	# EFFECT
 	effect = {
-		culture:dunedain = {
-			culture:dunedain = { save_temporary_scope_as = dunedain_culture }
+		culture:new_dunedain = {
+			culture:new_dunedain = { save_temporary_scope_as = dunedain_culture }
 			culture:gondorian = { save_temporary_scope_as = gondorian_culture }
 			culture:arnorian = { save_temporary_scope_as = arnorian_culture }
 			# Needs to be above the 'custom_tooltip'
@@ -2343,357 +2343,401 @@ decision_reunify_dunedain = {
 				reset_culture_creation_date = yes
 				get_all_innovations_from = culture:gondorian
 				get_all_innovations_from = culture:arnorian
-				set_culture_pillar = language_westron
+				get_all_innovations_from = culture:dunedain
+				remove_innovation = innovation_arnorian_soldiers
+				remove_innovation = innovation_gondorian_soldiers
 			}
 		}
 		trigger_event = gondor.3604   # Restore Dunedain Identity flavour
 
-		set_culture = culture:dunedain
-
-		if = { #juke note: this code should be refined so it works with multiple spouses, though its unlikely to happen
+		every_living_character = { 
+			custom = decision_reunify_dunedain_vassals_custom
 			limit = {
-				any_spouse = {
-					is_landed = no
-					OR = {
-						culture = culture:gondorian
-						culture = culture:arnorian
-						culture = culture:dunedain_ranger
-					}
-				}
-			}
-			every_spouse = {
-				limit = {
-					is_landed = no
-					OR = {
-						culture = culture:gondorian
-						culture = culture:arnorian
-						culture = culture:dunedain_ranger
-					}
-				}
-				if = {
-					limit = { is_ai = yes }
-					set_culture = culture:dunedain
-				}
-			}
+                OR = {
+                    culture = culture:gondorian
+                    culture = { any_parent_culture_or_above = { this = culture:gondorian } }
+                    culture = culture:arnorian
+                    culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+                }
+                NOT = { culture = { this = culture:orodbedhrim } }
+                NOT = { culture = { any_parent_culture_or_above = { this = culture:orodbedhrim } } }
+            }
+			set_culture = culture:new_dunedain
 		}
-		if = {
+
+		#Flip Counties
+		every_county = {
+			custom = decision_reunify_dunedain_counties_custom
 			limit = {
-				any_close_family_member = {
-					is_landed = no
-					NOT = { is_spouse_of = root }
-					culture = { has_cultural_pillar = heritage_dunedain }
-				}
+				OR = {
+                    culture = culture:gondorian
+                    culture = { any_parent_culture_or_above = { this = culture:gondorian } }
+                    culture = culture:arnorian
+                    culture = { any_parent_culture_or_above = { this = culture:arnorian } }
+                }
+				NOT = { culture = { this = culture:orodbedhrim } }
+                NOT = { culture = { any_parent_culture_or_above = { this = culture:orodbedhrim } } }
 			}
-			every_close_family_member = {
-				limit = {
-					is_landed = no
-					NOT = { is_spouse_of = root }
-					culture = { has_cultural_pillar = heritage_dunedain }
-				}
-				custom = all_unlanded_family_members
-				if = {
-					limit = { is_ai = yes }
-					set_culture = culture:dunedain
-				}
-			}
-		}
-		if = {
-			limit = {
-				any_child = {
-					culture = { has_cultural_pillar = heritage_dunedain }
-				}
-			}
-			every_child = {
-				limit = {
-					NOT = {
-						culture = { has_cultural_pillar = heritage_dunedain }
-					}
-				}
-				custom = all_children_custom
-				if = {
-					limit = { is_ai = yes }
-					set_culture = culture:dunedain
-				}
-			}
+			set_county_culture = culture:new_dunedain
 		}
 
-		#Convert appropriate vassals, and their family
-		if = {
-			limit = {
-				any_vassal_or_below = {
-					OR = {
-						culture = culture:gondorian
-						culture = culture:arnorian
-						culture = culture:dunedain_ranger
-					}
-				}
-			}
-			every_vassal_or_below = {
-				custom = decision_reunify_dunedain_vassals_custom
-				limit = {
-					OR = {
-						culture = culture:gondorian
-						culture = culture:arnorian
-						culture = culture:dunedain_ranger
-					}
-				}
-				if = {
-					limit = { is_ai = yes }
-					set_culture = culture:dunedain
-				}
-				# else = { trigger_event = rohan.0002 }
-				hidden_effect = {
-					if = {
-						limit = {
-							any_spouse = {
-								is_landed = no
-								OR = {
-									culture = culture:gondorian
-									culture = culture:arnorian
-									culture = culture:dunedain_ranger
-								}
-							}
-						}
-						every_spouse = {
-							limit = {
-								is_landed = no
-								OR = {
-									culture = culture:gondorian
-									culture = culture:arnorian
-									culture = culture:dunedain_ranger
-								}
-							}
-							if = {
-								limit = { is_ai = yes }
-								set_culture = culture:dunedain
-							}
-							# else = { trigger_event = rohan.0002 }
-						}
-					}
-					if = {
-						limit = {
-							any_close_family_member = {
-								is_landed = no
-								NOT = { is_spouse_of = prev }
-								OR = {
-									culture = culture:gondorian
-									culture = culture:arnorian
-									culture = culture:dunedain_ranger
-								}
-							}
-						}
-						every_close_family_member = {
-							limit = {
-								is_landed = no
-								NOT = { is_spouse_of = prev }
-								OR = {
-									culture = culture:gondorian
-									culture = culture:arnorian
-									culture = culture:dunedain_ranger
-								}
-							}
-							custom = all_unlanded_family_members
-							if = {
-								limit = { is_ai = yes }
-								set_culture = culture:dunedain
-							}
-							# else = { trigger_event = rohan.0002 }
-						}
-					}
-					if = {
-						limit = {
-							any_child = {
-								OR = {
-									culture = culture:gondorian
-									culture = culture:arnorian
-									culture = culture:dunedain_ranger
-								}
-							}
-						}
-						every_child = {
-							limit = {
-								OR = {
-									culture = culture:gondorian
-									culture = culture:arnorian
-									culture = culture:dunedain_ranger
-								}
-							}
-							custom = all_children_custom
-							if = {
-								limit = { is_ai = yes }
-								set_culture = culture:dunedain
-							}
-							# else = { trigger_event = rohan.0002 }
-						}
-					}
-					if = {
-						limit = {
-							any_vassal_or_below = {
-								OR = {
-									culture = culture:gondorian
-									culture = culture:arnorian
-									culture = culture:dunedain_ranger
-								}
-							}
-						}
-						every_vassal_or_below = {
-							custom = decision_reunify_dunedain_vassals_custom
-							limit = {
-								OR = {
-									culture = culture:gondorian
-									culture = culture:arnorian
-									culture = culture:dunedain_ranger
-								}
-							}
-							if = {
-								limit = { is_ai = yes }
-								set_culture = culture:dunedain
-							}
-							# else = { trigger_event = rohan.0002 }
-							hidden_effect = {
-								if = {
-									limit = {
-										any_spouse = {
-											is_landed = no
-											OR = {
-												culture = culture:gondorian
-												culture = culture:arnorian
-												culture = culture:dunedain_ranger
-											}
-										}
-									}
-									every_spouse = {
-										limit = {
-											is_landed = no
-											OR = {
-												culture = culture:gondorian
-												culture = culture:arnorian
-												culture = culture:dunedain_ranger
-											}
-										}
-										if = {
-											limit = { is_ai = yes }
-											set_culture = culture:dunedain
-										}
-										# else = { trigger_event = rohan.0002 }
-									}
-								}
-								if = {
-									limit = {
-										any_close_family_member = {
-											is_landed = no
-											NOT = { is_spouse_of = prev }
-											OR = {
-												culture = culture:gondorian
-												culture = culture:arnorian
-												culture = culture:dunedain_ranger
-											}
-										}
-									}
-									every_close_family_member = {
-										limit = {
-											is_landed = no
-											NOT = { is_spouse_of = prev }
-											OR = {
-												culture = culture:gondorian
-												culture = culture:arnorian
-												culture = culture:dunedain_ranger
-											}
-										}
-										custom = all_unlanded_family_members
-										if = {
-											limit = { is_ai = yes }
-											set_culture = culture:dunedain
-										}
-										# else = { trigger_event = rohan.0002 }
-									}
-								}
-								if = {
-									limit = {
-										any_child = {
-											OR = {
-												culture = culture:gondorian
-												culture = culture:arnorian
-												culture = culture:dunedain_ranger
-											}
-										}
-									}
-									every_child = {
-										limit = {
-											OR = {
-												culture = culture:gondorian
-												culture = culture:arnorian
-												culture = culture:dunedain_ranger
-											}
-										}
-										custom = all_children_custom
-										if = {
-											limit = { is_ai = yes }
-											set_culture = culture:dunedain
-										}
-										# else = { trigger_event = rohan.0002 }
-									}
-								}
-							}
-						}
-					}
-				}
-			}
-		}
-
-		hidden_effect = {
-			every_county_in_region = {
-				region = custom_gondorian_heartlands
-				limit = {
-					OR = {
-						holder = root
-						holder.top_liege = root
-					}
-					OR = {
-						culture = culture:gondorian
-						culture = culture:arnorian
-						culture = culture:dunedain_ranger
-					}
-				}
-				random = {
-					chance = 90
-					set_county_culture = culture:dunedain
-				}
-			}
-
-			#Flip Counties
-			every_sub_realm_county = {
-				limit = {
-					OR = {
-						holder = root
-						holder.top_liege = root
-					}
-					OR = {
-						culture = culture:gondorian
-						culture = culture:arnorian
-						culture = culture:dunedain_ranger
-					}
-					NOT = { title_province = { geographical_region = custom_gondorian_heartlands } }
-
-				}
-				random = {
-					chance = 60
-					set_county_culture = culture:dunedain
-				}
-			}
-		}
-
-		culture:dunedain = {
+		culture:new_dunedain = {
 			add_innovation = innovation_lords_of_the_westlands
-		}
-		culture:dunedain = {
-			add_culture_tradition = tradition_rk_legacy
+			add_innovation = innovation_dunedain_warriors
 		}
 		add_to_global_variable_list = {
 			name = unavailable_unique_decisions
 			target = flag:decision_reunify_dunedain
 		}
 		lotr_achievement_26_effect = yes
+	}
+        ##Commented out till something better is made
+		# set_culture = culture:dunedain
+
+		# if = { #juke note: this code should be refined so it works with multiple spouses, though its unlikely to happen
+			# limit = {
+				# any_spouse = {
+					# is_landed = no
+					# OR = {
+						# culture = culture:gondorian
+						# culture = culture:arnorian
+						# culture = culture:dunedain_ranger
+					# }
+				# }
+			# }
+			# every_spouse = {
+				# limit = {
+					# is_landed = no
+					# OR = {
+						# culture = culture:gondorian
+						# culture = culture:arnorian
+						# culture = culture:dunedain_ranger
+					# }
+				# }
+				# if = {
+					# limit = { is_ai = yes }
+					# set_culture = culture:dunedain
+				# }
+			# }
+		# }
+		# if = {
+			# limit = {
+				# any_close_family_member = {
+					# is_landed = no
+					# NOT = { is_spouse_of = root }
+					# culture = { has_cultural_pillar = heritage_dunedain }
+				# }
+			# }
+			# every_close_family_member = {
+				# limit = {
+					# is_landed = no
+					# NOT = { is_spouse_of = root }
+					# culture = { has_cultural_pillar = heritage_dunedain }
+				# }
+				# custom = all_unlanded_family_members
+				# if = {
+					# limit = { is_ai = yes }
+					# set_culture = culture:dunedain
+				# }
+			# }
+		# }
+		# if = {
+			# limit = {
+				# any_child = {
+					# culture = { has_cultural_pillar = heritage_dunedain }
+				# }
+			# }
+			# every_child = {
+				# limit = {
+					# NOT = {
+						# culture = { has_cultural_pillar = heritage_dunedain }
+					# }
+				# }
+				# custom = all_children_custom
+				# if = {
+					# limit = { is_ai = yes }
+					# set_culture = culture:dunedain
+				# }
+			# }
+		# }
+
+		# #Convert appropriate vassals, and their family
+		# if = {
+			# limit = {
+				# any_vassal_or_below = {
+					# OR = {
+						# culture = culture:gondorian
+						# culture = culture:arnorian
+						# culture = culture:dunedain_ranger
+					# }
+				# }
+			# }
+			# every_vassal_or_below = {
+				# custom = decision_reunify_dunedain_vassals_custom
+				# limit = {
+					# OR = {
+						# culture = culture:gondorian
+						# culture = culture:arnorian
+						# culture = culture:dunedain_ranger
+					# }
+				# }
+				# if = {
+					# limit = { is_ai = yes }
+					# set_culture = culture:dunedain
+				# }
+				# # else = { trigger_event = rohan.0002 }
+				# hidden_effect = {
+					# if = {
+						# limit = {
+							# any_spouse = {
+								# is_landed = no
+								# OR = {
+									# culture = culture:gondorian
+									# culture = culture:arnorian
+									# culture = culture:dunedain_ranger
+								# }
+							# }
+						# }
+						# every_spouse = {
+							# limit = {
+								# is_landed = no
+								# OR = {
+									# culture = culture:gondorian
+									# culture = culture:arnorian
+									# culture = culture:dunedain_ranger
+								# }
+							# }
+							# if = {
+								# limit = { is_ai = yes }
+								# set_culture = culture:dunedain
+							# }
+							# # else = { trigger_event = rohan.0002 }
+						# }
+					# }
+					# if = {
+						# limit = {
+							# any_close_family_member = {
+								# is_landed = no
+								# NOT = { is_spouse_of = prev }
+								# OR = {
+									# culture = culture:gondorian
+									# culture = culture:arnorian
+									# culture = culture:dunedain_ranger
+								# }
+							# }
+						# }
+						# every_close_family_member = {
+							# limit = {
+								# is_landed = no
+								# NOT = { is_spouse_of = prev }
+								# OR = {
+									# culture = culture:gondorian
+									# culture = culture:arnorian
+									# culture = culture:dunedain_ranger
+								# }
+							# }
+							# custom = all_unlanded_family_members
+							# if = {
+								# limit = { is_ai = yes }
+								# set_culture = culture:dunedain
+							# }
+							# # else = { trigger_event = rohan.0002 }
+						# }
+					# }
+					# if = {
+						# limit = {
+							# any_child = {
+								# OR = {
+									# culture = culture:gondorian
+									# culture = culture:arnorian
+									# culture = culture:dunedain_ranger
+								# }
+							# }
+						# }
+						# every_child = {
+							# limit = {
+								# OR = {
+									# culture = culture:gondorian
+									# culture = culture:arnorian
+									# culture = culture:dunedain_ranger
+								# }
+							# }
+							# custom = all_children_custom
+							# if = {
+								# limit = { is_ai = yes }
+								# set_culture = culture:dunedain
+							# }
+							# # else = { trigger_event = rohan.0002 }
+						# }
+					# }
+					# if = {
+						# limit = {
+							# any_vassal_or_below = {
+								# OR = {
+									# culture = culture:gondorian
+									# culture = culture:arnorian
+									# culture = culture:dunedain_ranger
+								# }
+							# }
+						# }
+						# every_vassal_or_below = {
+							# custom = decision_reunify_dunedain_vassals_custom
+							# limit = {
+								# OR = {
+									# culture = culture:gondorian
+									# culture = culture:arnorian
+									# culture = culture:dunedain_ranger
+								# }
+							# }
+							# if = {
+								# limit = { is_ai = yes }
+								# set_culture = culture:dunedain
+							# }
+							# # else = { trigger_event = rohan.0002 }
+							# hidden_effect = {
+								# if = {
+									# limit = {
+										# any_spouse = {
+											# is_landed = no
+											# OR = {
+												# culture = culture:gondorian
+												# culture = culture:arnorian
+												# culture = culture:dunedain_ranger
+											# }
+										# }
+									# }
+									# every_spouse = {
+										# limit = {
+											# is_landed = no
+											# OR = {
+												# culture = culture:gondorian
+												# culture = culture:arnorian
+												# culture = culture:dunedain_ranger
+											# }
+										# }
+										# if = {
+											# limit = { is_ai = yes }
+											# set_culture = culture:dunedain
+										# }
+										# # else = { trigger_event = rohan.0002 }
+									# }
+								# }
+								# if = {
+									# limit = {
+										# any_close_family_member = {
+											# is_landed = no
+											# NOT = { is_spouse_of = prev }
+											# OR = {
+												# culture = culture:gondorian
+												# culture = culture:arnorian
+												# culture = culture:dunedain_ranger
+											# }
+										# }
+									# }
+									# every_close_family_member = {
+										# limit = {
+											# is_landed = no
+											# NOT = { is_spouse_of = prev }
+											# OR = {
+												# culture = culture:gondorian
+												# culture = culture:arnorian
+												# culture = culture:dunedain_ranger
+											# }
+										# }
+										# custom = all_unlanded_family_members
+										# if = {
+											# limit = { is_ai = yes }
+											# set_culture = culture:dunedain
+										# }
+										# # else = { trigger_event = rohan.0002 }
+									# }
+								# }
+								# if = {
+									# limit = {
+										# any_child = {
+											# OR = {
+												# culture = culture:gondorian
+												# culture = culture:arnorian
+												# culture = culture:dunedain_ranger
+											# }
+										# }
+									# }
+									# every_child = {
+										# limit = {
+											# OR = {
+												# culture = culture:gondorian
+												# culture = culture:arnorian
+												# culture = culture:dunedain_ranger
+											# }
+										# }
+										# custom = all_children_custom
+										# if = {
+											# limit = { is_ai = yes }
+											# set_culture = culture:dunedain
+										# }
+										# # else = { trigger_event = rohan.0002 }
+									# }
+								# }
+							# }
+						# }
+					# }
+				# }
+			# }
+		# }
+
+		# hidden_effect = {
+			# every_county_in_region = {
+				# region = custom_gondorian_heartlands
+				# limit = {
+					# OR = {
+						# holder = root
+						# holder.top_liege = root
+					# }
+					# OR = {
+						# culture = culture:gondorian
+						# culture = culture:arnorian
+						# culture = culture:dunedain_ranger
+					# }
+				# }
+				# random = {
+					# chance = 90
+					# set_county_culture = culture:dunedain
+				# }
+			# }
+
+			# #Flip Counties
+			# every_sub_realm_county = {
+				# limit = {
+					# OR = {
+						# holder = root
+						# holder.top_liege = root
+					# }
+					# OR = {
+						# culture = culture:gondorian
+						# culture = culture:arnorian
+						# culture = culture:dunedain_ranger
+					# }
+					# NOT = { title_province = { geographical_region = custom_gondorian_heartlands } }
+
+				# }
+				# random = {
+					# chance = 60
+					# set_county_culture = culture:dunedain
+				# }
+			# }
+		# }
+
+		# culture:dunedain = {
+			# add_innovation = innovation_lords_of_the_westlands
+		# }
+		# culture:dunedain = {
+			# add_culture_tradition = tradition_rk_legacy
+		# }
+
+	cost = { 
+		piety = { value = 750 }
+		prestige = { value = 750 }
+		gold = { value = 500 }
 	}
 
 	# AI

@@ -760,10 +760,11 @@ innovation_dunedain_warriors = {
 	icon = @special_maa_02
 
 	potential = {
-		AND = {
-			has_cultural_pillar = heritage_dunedain
+		OR = { 
+			this = culture:new_dunedain
 			this = culture:dunedain
 		}
+		
 	}
 	custom = unlock_dunedain_archers
 	custom = unlock_dunedain_knights
@@ -782,6 +783,8 @@ innovation_arnorian_soldiers = {
 				has_innovation =  innovation_gondorian_soldiers
 			}
 		}
+		##Quonton
+		NOT = { this = culture:new_dunedain }
 	}
 	potential = {
 		AND = {
@@ -790,6 +793,8 @@ innovation_arnorian_soldiers = {
 				this = culture:arnorian
 				this = { any_parent_culture_or_above = { this = culture:arnorian } }
 			}
+			##Quonton
+			NOT = { this = culture:new_dunedain }
 		}
 	}
 
@@ -810,6 +815,8 @@ innovation_gondorian_soldiers = {
 				has_innovation =  innovation_arnorian_soldiers
 			}
 		}
+		##Quonton
+		NOT = { this = culture:new_dunedain }
 	}
 
 	potential = {
@@ -821,6 +828,8 @@ innovation_gondorian_soldiers = {
 				this = culture:belfalathrim
 				this = { any_parent_culture_or_above = { this = culture:belfalathrim } }
 			}
+			##Quonton
+			NOT = { this = culture:new_dunedain }
 		}
 	}
 

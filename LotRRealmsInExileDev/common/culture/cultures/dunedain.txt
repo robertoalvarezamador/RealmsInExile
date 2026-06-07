@@ -475,3 +475,38 @@ belfalathrim = {
 		1 = numenorean_ethnicity
 	}
 }
+
+new_dunedain = {
+	color = { 50 75 125 }
+	#	color = hsv { 0.85 0.27 0.42 }
+	created = 7000.1.1 # Doesn't Exist at game start
+	parents = { gondorian arnorian }
+	
+	ethos = ethos_bureaucratic
+	heritage = heritage_dunedain
+	language = language_westron
+	martial_custom = martial_custom_male_only
+	head_determination = head_determination_domain
+	traditions = {
+		tradition_mende_anduya
+		tradition_rk_legacy
+		tradition_tales_of_great_deeds
+		tradition_seafaring
+		tradition_castle_keepers
+		tradition_faith_bound
+	}
+	
+	name_list = name_list_dunedain
+	
+	coa_gfx = { numenorean_coa_gfx dunedain_group_coa_gfx }
+	building_gfx = { dunedain_building_gfx numenorean_building_gfx western_building_gfx }
+	clothing_gfx = { gondorian_clothing_gfx }
+	unit_gfx = { acg_dunedain_unit_gfx dunedain_unit_gfx }
+	house_coa_frame = house_frame_04
+	dynasty_coa_frame = house_frame_04
+	
+	ethnicities = {
+		3 = numenorean_ethnicity
+		1 = eriadorim_ethnicity
+	}
+}

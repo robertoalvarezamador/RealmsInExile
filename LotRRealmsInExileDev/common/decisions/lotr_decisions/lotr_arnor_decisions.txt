@@ -998,10 +998,10 @@ decision_adopt_arnorian_culture = {
 
 	is_shown = {
 		culture = { any_parent_culture_or_above = { this = culture:arnorian } }
-		NOT = { 
-			culture = { this = culture:new_arnorian } 
-			culture = { any_parent_culture_or_above = { this = culture:new_arnorian } }
-		}
+		NOT = { culture = { this = culture:new_arnorian } }
+		NOT = {	culture = { any_parent_culture_or_above = { this = culture:new_arnorian } } }
+		NOT = { culture = { any_parent_culture_or_above = { this = culture:new_dunedain } } }
+		NOT = { culture = { this = culture:new_dunedain } }
 		OR = {
 			capital_province ?= { geographical_region = middleearth_west_arnor }
 			domicile.domicile_location ?= { geographical_region = middleearth_west_arnor }
@@ -1287,9 +1287,9 @@ decision_adopt_new_arnorian_culture = {
 	is_shown = {
 		has_title = title:h_reunited_kingdom
 		culture = { has_cultural_pillar = heritage_dunedain }
-		NOT = { 
-			culture = { this = culture:arnorian }
-		}
+		NOT = { culture = { this = culture:arnorian } }
+		NOT = { culture = { any_parent_culture_or_above = { this = culture:new_dunedain } } }
+		NOT = { culture = { this = culture:new_dunedain } }
 		highest_held_title_tier >= tier_empire
 		NOT = { 
 			OR = { 

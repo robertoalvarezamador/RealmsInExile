@@ -845,19 +845,27 @@ tradition_rk_legacy = {
 		always = no
 	}
 
-	can_pick = {}
+	can_pick = {
+		has_cultural_pillar = heritage_dunedain
+		is_target_in_global_variable_list = {
+			name = unavailable_unique_decisions
+			target = flag:decision_reunify_dunedain
+		}
+	}
 
 	parameters = {
 		trade_ports_give_control_growth = yes
 		can_travel_along_rivers = yes
 		coastal_agriculture_building_bonuses = yes
 		coastal_holding_bonuses = yes
-		pensive_trait_more_common = yes
 		innovation_from_learning_traits = yes
+		pensive_trait_more_common = yes
+		just_trait_more_common = yes
+		just_trait_gives_bonuses = yes
 	}
 
 	character_modifier = {
-		men_at_arms_recruitment_cost = -0.1
+		men_at_arms_recruitment_cost = 0.05
 		men_at_arms_maintenance = -0.05
 		sea_travel_danger = medium_sea_danger_reduction
 		learning_per_piety_level = 1
@@ -866,7 +874,7 @@ tradition_rk_legacy = {
 	}
 
 	province_modifier = {
-		build_gold_cost = -0.1
+		build_gold_cost = 0.05
 		tax_mult = 0.05
 	}
 
