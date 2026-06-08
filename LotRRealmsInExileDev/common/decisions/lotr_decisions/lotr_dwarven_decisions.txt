@@ -44,7 +44,7 @@ decision_become_erebor_king = { # Form Erebor Kingdom for earlier start dates
 			}
 		}
 		NOT = { exists = title:k_erebor.holder }
-		highest_held_title_tier <= tier_duchy
+		#highest_held_title_tier <= tier_duchy
 	}
 
 	# IS VALID
@@ -1166,6 +1166,92 @@ decision_moria_northern_duchy = {
 		add_to_global_variable_list = {
 			name = unavailable_unique_decisions
 			target = flag:decision_moria_northern_duchy
+		}
+	}
+}
+
+decision_moria_dwarven_trade = {
+	title = decision_moria_dwarven_trade
+	desc = decision_moria_dwarven_trade_desc
+	confirm_text = decision_moria_dwarven_trade_confirm
+	selection_tooltip = decision_moria_dwarven_trade_tooltip
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_council_03.dds"
+	}
+
+	# AI
+	ai_potential = {
+		always = yes
+	}
+	ai_will_do = {
+		base = 100
+	}
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 12
+		kingdom = 12
+		empire = 12
+		hegemony = 12
+	}
+
+	# IS SHOWN
+	decision_group_type = realms_in_exile_major
+
+	is_shown = {
+		is_dwarf = yes
+		has_title = title:k_khazad_dum
+		NOT = {
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:decision_moria_dwarven_trade
+			}
+		}
+	}
+
+	# IS VALID
+	is_valid = {
+		custom_tooltip = {
+			text = must_border_a_good_aligned_realm
+			any_neighboring_top_liege_realm_owner = { faith_is_good = yes }
+		}
+		capital_province.county = { development_level >= 35 }
+		prestige_level >= 3
+		legitimacy_level >= 4
+	}
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_available_adult = yes
+		is_at_war = no
+	}
+
+	cost = {
+		gold = 500
+		prestige = 1000
+	}
+
+	# EFFECT
+	effect = {
+		random_neighboring_top_liege_realm_owner = { save_scope_as = dwarven_trade_partner }
+		send_interface_toast = {
+			type = event_toast_effect_good
+			title = decision_moria_dwarven_trade_tt
+			left_icon = root
+			right_icon = scope:dwarven_trade_partner
+			add_character_modifier = khazad_dum_external_trade_modifier
+			scope:dwarven_trade_partner ?= {
+				add_opinion = {
+					target = root
+					opinion = 40
+					modifier = pleased_opinion
+				}
+			}
+			root.dynasty = { add_dynasty_prestige = 200 }
+		}
+		add_to_global_variable_list = {
+			name = unavailable_unique_decisions
+			target = flag:decision_moria_dwarven_trade
 		}
 	}
 }
