@@ -301,3 +301,76 @@ decision_raise_tamska_palace = {
 		}
 	}
 }
+
+decision_solidify_putorak = { 
+    title = decision_solidify_putorak
+    selection_tooltip = decision_solidify_putorak_tooltip
+	  desc = decision_solidify_putorak_desc
+	  confirm_text = decision_solidify_putorak_confirm
+    picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_council_02.dds"
+    }
+
+    ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 12
+		empire = 12
+		hegemony = 12
+	}
+    ai_potential = {
+        always = yes
+    }
+    ai_will_do = {
+        base = 100
+    }
+
+	decision_group_type = realms_in_exile_major
+	sort_order = 750
+
+    is_shown = {
+        NOT = { title:e_mag_tumag = { target_is_de_jure_liege_or_above = title:k_putorak } }
+		NOT = {
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:decision_solidify_putorak
+			}
+		} 
+    }
+    is_valid = {
+        #has_title = title:k_putorak
+        legitimacy_level = 5
+		completely_controls = title:k_mulambur
+		completely_controls = title:d_putorak
+		completely_controls = title:d_mbarasa
+    }
+    is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_available_adult = yes
+		is_at_war = no
+	}
+	cost = {
+		gold = 500
+		prestige = 500
+	}
+	effect = {
+		send_interface_toast = {
+			title = decision_solidify_putorak
+			left_icon = root
+			right_icon = title:k_putorak
+			title:k_putorak = { set_de_jure_liege_title = title:e_mag_tumag }
+			title:k_mulambur = {
+				every_in_de_jure_hierarchy = {
+					limit = { tier = tier_duchy }
+					set_de_jure_liege_title = title:k_putorak
+				}
+			}
+			root.dynasty = { add_dynasty_prestige = 300 }
+		}
+        add_to_global_variable_list = {
+			name = unavailable_unique_decisions
+			target = flag:decision_solidify_putorak
+		}
+	}
+}
