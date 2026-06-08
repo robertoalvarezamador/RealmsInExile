@@ -90,7 +90,7 @@ lineofthrarI = { # Thrár I the Proud, born and died in the years of the Trees
 }
 
 lineofthrarIwife = { # Born and died in the years of the Trees
-    name = Khomi_i_s
+    name = Bhorna_a_
     female = yes
 
     religion = faith_eastern_khazad
@@ -121,7 +121,7 @@ lineofthrarIwife = { # Born and died in the years of the Trees
 }
 
 lineofthrar0a = { # Born and died in the years of the Trees
-    name = Tanu_u_kh
+    name = Thru_u_hin
 
     dynasty = dynasty_thrar
     religion = faith_eastern_khazad
@@ -150,7 +150,7 @@ lineofthrar0a = { # Born and died in the years of the Trees
 }
 
 lineofthrar0b = { # Born and died in the years of the Trees
-    name = Adharni_i_
+    name = Vahaz
     female = yes
 
     religion = faith_eastern_khazad
@@ -172,7 +172,7 @@ lineofthrar0b = { # Born and died in the years of the Trees
 }
 
 lineofthrar0c = { # Born and died in the years of the Trees
-    name = Thua_a_n
+    name = Thra_a_hi
 
     dynasty = dynasty_thrar
     religion = faith_eastern_khazad
@@ -183,7 +183,7 @@ lineofthrar0c = { # Born and died in the years of the Trees
 
 	trait = generous
 	trait = content
-	trait = trusting
+	trait = just
 
     trait = education_stewardship_4
 
@@ -222,7 +222,7 @@ lineofthrar0d = { # Born and died in the years of the Trees
     }
 }
 
-lineofthrar0e = { # Born and died in the years of the Trees
+lineofthrar0e = { # Born in the Years of the Trees and died in the First Age
     name = Rhanzi_i_
 
     dynasty = dynasty_thrar
@@ -274,7 +274,7 @@ lineofthrar0f = {
 }
 
 lineofthrar3 = {
-    name = Bhari_i_
+    name = Bhra_a_lli
 
     dynasty = dynasty_thrar
     religion = faith_eastern_khazad
@@ -285,21 +285,25 @@ lineofthrar3 = {
 
     sexuality = heterosexual
 
-    trait = lazy
-    trait = paranoid
+    trait = diligent
+    trait = zealous
     trait = humble
 
     diplomacy = 7
     martial = 4
     stewardship = 6
     intrigue = 9
-    learning = 3
+    learning = 8
     prowess = 5
 
-    trait = education_intrigue_1
+    trait = education_learning_4
+    trait = cannot_marry
 
-    163.4.4 = {
+    112.4.4 = {
         birth = yes
+        effect = {
+            add_character_modifier = reflection_of_thrar
+		}
     }
 
     164.5.3 = {
@@ -311,11 +315,45 @@ lineofthrar3 = {
         }
     }
 
-    251.1.22 = {
+    408.5.14 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofthrar3b = {
+    name = Rahi_i_
+
+    dynasty = dynasty_thrar
+    religion = faith_eastern_khazad
+    culture = blacklocks
+
+    father = lineofthrar0e
+    mother = lineofthrar0f
+
+    sexuality = heterosexual
+
+    trait = honest
+    trait = fickle
+    trait = wrathful
+
+    diplomacy = 7
+    martial = 4
+    stewardship = 6
+    intrigue = 9
+    learning = 3
+    prowess = 5
+
+    trait = education_martial_2
+
+    148.9.28 = {
+        birth = yes
+    }
+
+    276.1.22 = {
         add_spouse = lineofthrar4
     }
 
-    412.5.14 = {
+    395.6.2 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -342,7 +380,7 @@ lineofthrar4 = {
 
     trait = education_stewardship_4
 
-    161.3.17 = {
+    158.3.17 = {
         birth = yes
     }
 
@@ -352,35 +390,35 @@ lineofthrar4 = {
 }
 
 lineofthrar5 = {
-    name = Khomu_u_l
+    name = Odda_a_
 
     dynasty = dynasty_thrar
     religion = faith_eastern_khazad
     culture = blacklocks
 
-    father = lineofthrar3
+    father = lineofthrar3b
     mother = lineofthrar4
 
     sexuality = heterosexual
 
-    trait = lustful
+    trait = brave
     trait = just
     trait = generous
 
-    diplomacy = 5
-    martial = 4
+    diplomacy = 4
+    martial = 5
     stewardship = 6
     intrigue = 3
     learning = 3
     prowess = 5
 
-    trait = education_stewardship_1
+    trait = education_martial_4
 
-    292.6.19 = {
+    280.6.19 = {
         birth = yes
     }
 
-    382.6.27 = {
+    415.6.27 = {
         add_spouse = lineofthrar6
     }
 
@@ -390,7 +428,7 @@ lineofthrar5 = {
 }
 
 lineofthrar6 = {
-    name = Lho_o_rante_e_
+    name = Farvi_i_s
     female = yes
 
     religion = faith_eastern_khazad
@@ -398,11 +436,11 @@ lineofthrar6 = {
 
     sexuality = heterosexual
 
-    trait = gluttonous
-    trait = vengeful
-    trait = fickle
+    trait = diligent
+    trait = ambitious
+    trait = compassionate
 
-    diplomacy = 7
+    diplomacy = 6
     martial = 6
     stewardship = 6
     intrigue = 4
@@ -411,17 +449,17 @@ lineofthrar6 = {
 
     trait = education_diplomacy_3
 
-    294.8.16 = {
+    292.8.16 = {
         birth = yes
     }
 
-    515.11.8 = {
+    539.11.8 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-lineofthrar7 = {
-    name = Fulla_a_ # I
+lineofthrar7 = { # A vain and ineffectual ruler, but was over shadowed by those that came after
+    name = Fulla_a_
 
     dynasty = dynasty_thrar
     religion = faith_eastern_khazad
@@ -432,8 +470,8 @@ lineofthrar7 = {
 
     sexuality = heterosexual
 
-    trait = deceitful
-    trait = compassionate
+    trait = arrogant
+    trait = arbitrary
     trait = greedy
 
     diplomacy = 4
@@ -441,11 +479,11 @@ lineofthrar7 = {
     stewardship = 5
     intrigue = 3
     learning = 4
-    prowess = 4
+    prowess = 5
 
-    trait = education_martial_1
+    trait = education_intrigue_1
 
-    430.11.1 = {
+    420.11.1 = {
         birth = yes
     }
 
@@ -489,8 +527,8 @@ lineofthrar8 = {
     }
 }
 
-lineofthrar9 = {
-    name = Fulla_a_ # II
+lineofthrar9 = { #Spent his whole life making up for his father failings and remembered as a one of the greater kings of old
+    name = Fulla_a_
 
     dynasty = dynasty_thrar
     religion = faith_eastern_khazad
@@ -501,28 +539,28 @@ lineofthrar9 = {
 
     sexuality = heterosexual
 
-    trait = gluttonous
+    trait = diligent
     trait = gregarious
     trait = humble
 
-    diplomacy = 1
+    diplomacy = 7
     martial = 4
-    stewardship = 2
-    intrigue = 2
-    learning = 3
-    prowess = 3
+    stewardship = 6
+    intrigue = 4
+    learning = 6
+    prowess = 4
 
-    trait = education_martial_1
+    trait = education_diplomacy_4
 
-    578.3.2 = {
+    519.3.2 = {
         birth = yes
     }
 
-    669.5.27 = {
+    638.5.27 = {
         add_spouse = lineofthrar10
     }
 
-    819.6.2 = {
+    782.6.2 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -549,17 +587,17 @@ lineofthrar10 = {
 
     trait = education_diplomacy_3
 
-    581.2.21 = {
+    526.2.21 = {
         birth = yes
     }
 
-    827.11.15 = {
+    781.11.15 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-lineofthrar11 = {
-    name = Sho_o_n
+lineofthrar10b = {
+    name = Rodda_a_
 
     dynasty = dynasty_thrar
     religion = faith_eastern_khazad
@@ -567,6 +605,75 @@ lineofthrar11 = {
 
     father = lineofthrar9
     mother = lineofthrar10
+
+    sexuality = heterosexual
+
+    trait = calm
+    trait = stubborn
+    trait = vengeful
+
+    diplomacy = 4
+    martial = 3
+    stewardship = 5
+    intrigue = 5
+    learning = 6
+    prowess = 4
+
+    trait = education_stewardship_3
+
+    639.7.17 = {
+        birth = yes
+    }
+
+    746.4.8 = {
+        add_spouse = lineofthrar10bwife
+    }
+
+    888.7.29 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofthrar10bwife = {
+    name = Thrize_e_s
+    female = yes
+
+    religion = faith_eastern_khazad
+    culture = blacklocks
+
+    sexuality = heterosexual
+
+    trait = honest
+    trait = arrogant
+    trait = brave
+
+    diplomacy = 3
+    martial = 7
+    stewardship = 4
+    intrigue = 3
+    learning = 4
+    prowess = 4
+
+    trait = education_martial_2
+
+    636.5.2 = {
+        birth = yes
+    }
+
+    893.11.22 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofthrar11 = {
+    name = Izra_a_n
+
+    dynasty = dynasty_thrar
+    religion = faith_eastern_khazad
+    culture = blacklocks
+
+    father = lineofthrar10b
+    mother = lineofthrar10bwife
 
     sexuality = heterosexual
 
@@ -583,15 +690,15 @@ lineofthrar11 = {
 
     trait = education_stewardship_4
 
-    679.3.5 = {
+    749.3.5 = {
         birth = yes
     }
 
-    765.10.10 = {
+    848.10.10 = {
         add_spouse = lineofthrar12
     }
 
-    927.12.9 = {
+    997.12.9 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -618,17 +725,17 @@ lineofthrar12 = {
 
     trait = education_martial_2
 
-    678.9.25 = {
+    750.9.25 = {
         birth = yes
     }
 
-    920.7.9 = {
+    1003.7.9 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 lineofthrar13 = {
-    name = Fulla_a_ # III
+    name = A_A_rn
 
     dynasty = dynasty_thrar
     religion = faith_eastern_khazad
@@ -652,15 +759,15 @@ lineofthrar13 = {
 
     trait = education_martial_1
 
-    787.11.15 = {
+    850.11.15 = {
         birth = yes
     }
 
-    908.12.10 = {
+    932.12.10 = {
         add_spouse = lineofthrar14
     }
 
-    1024.11.13 = {
+    1092.11.13 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -687,17 +794,17 @@ lineofthrar14 = {
 
     trait = education_diplomacy_3
 
-    787.2.3 = {
+    847.2.3 = {
         birth = yes
     }
 
-    1013.4.1 = {
+    1103.4.1 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 lineofthrar15 = {
-    name = Mhua_a_r
+    name = Bhra_a_lli
 
     dynasty = dynasty_thrar
     religion = faith_eastern_khazad
@@ -708,28 +815,37 @@ lineofthrar15 = {
 
     sexuality = heterosexual
 
-    trait = arbitrary
+    trait = ambitious
     trait = impatient
-    trait = sadistic
+    trait = greedy
 
-    diplomacy = 4
-    martial = 5
+    diplomacy = 7
+    martial = 6
     stewardship = 6
-    intrigue = 2
-    learning = 4
+    intrigue = 4
+    learning = 7
     prowess = 5
 
     trait = education_stewardship_4
 
-    911.4.9 = {
+    933.10.9 = {
         birth = yes
     }
 
-    997.7.25 = {
+    1024.10.9 = {
+        give_nickname = nick_goldeneye
+        effect = {
+            add_character_flag = { # Earned for covetous nature that led him to him to seek many legends of riches that lead to the Blacklocks expanding
+                flag = had_nickname_event
+            }
+        }
+    }
+
+    1039.1.25 = {
         add_spouse = lineofthrar16
     }
 
-    1138.6.27 = {
+    1182.6.27 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -756,41 +872,41 @@ lineofthrar16 = {
 
     trait = education_martial_3
 
-    911.8.5 = {
+    936.8.5 = {
         birth = yes
     }
 
-    1152.10.8 = {
+    1185.10.8 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 lineofthrar17 = {
-    name = Fulla_a_ # IV
+    name = Fulla_a_
 
     dynasty = dynasty_thrar
     religion = faith_eastern_khazad
     culture = blacklocks
 
-    dna = fulla_IV_father_of_thrar_II_dna
+    dna = fulla_III_father_of_thrar_II_dna
 
     father = lineofthrar15
     mother = lineofthrar16
 
     sexuality = heterosexual
 
-    trait = zealous
-    trait = gregarious
     trait = content
+    trait = gluttonous
+    trait = gregarious
 
-    diplomacy = 5
+    diplomacy = 7
     martial = 6
-    stewardship = 7
-    intrigue = 2
+    stewardship = 6
+    intrigue = 4
     learning = 6
     prowess = 3
 
-    trait = education_stewardship_4
+    trait = education_diplomacy_3
 
     1040.3.10 = {
         birth = yes
@@ -799,17 +915,17 @@ lineofthrar17 = {
 		}
     }
 
-    1164.7.3 = {
+    1154.7.3 = {
         add_spouse = lineofthrar18
     }
 
-    1215.11.16 = {
-        death = { death_reason = death_natural_causes }
+    1227.11.16 = { # Died in a feast of celebration for his son Thrár II establishment of Bizaruldum
+        death = { death_reason = death_feast_accident }
     }
 }
 
 lineofthrar18 = {
-    name = Phibuha_a_r
+    name = Raizha_a_
     female = yes
 
     religion = faith_eastern_khazad
@@ -867,7 +983,7 @@ lineofthrarII = { # Thrar II
 
     trait = education_diplomacy_4
 
-    1172.2.3 = {
+    1158.2.3 = {
         birth = yes
         give_nickname = nick_south_king_thrar_II
         effect = {
@@ -882,19 +998,19 @@ lineofthrarII = { # Thrar II
         add_spouse = lineofbavor14 # Bîz, daughter of Bavór II North-King
     }
 
-    1524.2.13 = {
+    1480.2.13 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 lineofthrar21 = {
-    name = Dhao_o_n
+    name = Tormu_u_l
 
     dynasty = dynasty_thrar
     religion = faith_eastern_khazad
     culture = blacklocks
 
-    dna = dhaon_son_of_thrar_II_dna
+    dna = tormul_son_of_thrar_II_dna
 
     father = lineofthrarII
     mother = lineofbavor14
@@ -918,11 +1034,11 @@ lineofthrar21 = {
         birth = yes
     }
 
-    1405.8.14 = {
+    1343.8.14 = {
         add_spouse = lineofthrar22
     }
 
-    1567.3.24 = {
+    1514.3.24 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -953,13 +1069,13 @@ lineofthrar22 = {
         birth = yes
     }
 
-    1502.10.10 = {
+    1517.10.10 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 lineofthrar23 = {
-    name = Dhura_a_m
+    name = Ta_a_uhu_u_m
 
     dynasty = dynasty_thrar
     religion = faith_eastern_khazad
@@ -972,7 +1088,7 @@ lineofthrar23 = {
 
     trait = trusting
     trait = stubborn
-    trait = sadistic
+    trait = vengeful
 
     diplomacy = 5
     martial = 8
@@ -981,16 +1097,16 @@ lineofthrar23 = {
     learning = 2
     prowess = 9
 
-    trait = education_martial_3
+    trait = education_martial_4
 
-    1327.1.24 = {
+    1344.1.24 = {
         birth = yes
         effect = {
 			add_character_flag = historically_conceived_dorfdad # Much more likely to sire dwarven father
 		}
     }
 
-    1457.7.26 = {
+    1425.7.26 = {
         add_spouse = lineofthrar24
     }
 
@@ -1003,7 +1119,7 @@ lineofthrar23 = {
         }
     }
 
-    1587.1.4 = {
+    1589.1.4 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -1030,11 +1146,11 @@ lineofthrar24 = {
 
     trait = education_stewardship_4
 
-    1334.12.16 = {
+    1338.12.16 = {
         birth = yes
     }
 
-    1561.4.25 = {
+    1598.4.25 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -1113,16 +1229,50 @@ lineofthrar26 = {
 
     trait = education_stewardship_4
 
-    1550.12.24 = {
+    1535.12.24 = {
         birth = yes
     }
 
-    1767.12.2 = {
+    1784.12.2 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 lineofthrar27 = {
+    name = Go_o_rn
+
+    dynasty = dynasty_thrar
+    religion = faith_eastern_khazad
+    culture = blacklocks
+
+    father = lineofthrarIII
+    mother = lineofthrar26
+
+    sexuality = heterosexual
+
+    trait = brave
+    trait = stubborn
+    trait = zealous
+
+    diplomacy = 2
+    martial = 6
+    stewardship = 4
+    intrigue = 2
+    learning = 2
+    prowess = 8
+
+    trait = education_martial_2
+
+    1624.12.25 = {
+        birth = yes
+    }
+
+    1711.5.13 = { # Fought in the many campaigns of his father but sadly perished
+        death = { death_reason = death_battle }
+    }
+}
+
+lineofthrar27b = {
     name = Vho_o_rn
 
     dynasty = dynasty_thrar
@@ -1134,7 +1284,41 @@ lineofthrar27 = {
 
     sexuality = heterosexual
 
-    trait = generous
+    trait = vengeful
+    trait = stubborn
+    trait = impatient
+
+    diplomacy = 4
+    martial = 5
+    stewardship = 4
+    intrigue = 4
+    learning = 6
+    prowess = 8
+
+    trait = education_martial_2
+
+    1631.12.25 = {
+        birth = yes
+    }
+
+    1735.8.27 = { # Continued on his fathers works in trying to fight off the Orcs but fell in battle
+        death = { death_reason = death_battle }
+    }
+}
+
+lineofthrar27c = { #Youngest son of Thrár III stayed mainly in Bizaruldum under the tutelage of Bavor III
+    name = No_o_rn
+
+    dynasty = dynasty_thrar
+    religion = faith_eastern_khazad
+    culture = blacklocks
+
+    father = lineofthrarIII
+    mother = lineofthrar26
+
+    sexuality = heterosexual
+
+    trait = calm
     trait = stubborn
     trait = patient
 
@@ -1145,23 +1329,14 @@ lineofthrar27 = {
     learning = 3
     prowess = 8
 
-    trait = education_intrigue_1
+    trait = education_stewardship_3
 
-    1626.12.25 = {
+    1640.12.25 = {
         birth = yes
     }
 
-    1776.9.15 = {
+    1758.9.15 = {
         add_spouse = lineofthrar28
-    }
-
-    1796.9.15 = {
-        give_nickname = nick_the_magnificent
-        effect = {
-            add_character_flag = {
-                flag = had_nickname_event
-            }
-        }
     }
 
     1912.1.2 = {
@@ -1191,23 +1366,23 @@ lineofthrar28 = {
 
     trait = education_diplomacy_2
 
-    1674.4.15 = {
+    1649.4.15 = {
         birth = yes
     }
 
-    1917.4.15 = {
+    1890.4.15 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 lineofthrar29 = {
-    name = Dhura_a_m
+    name = Tormu_u_l
 
     dynasty = dynasty_thrar
     religion = faith_eastern_khazad
     culture = blacklocks
 
-    father = lineofthrar27
+    father = lineofthrar27c
     mother = lineofthrar28
 
     sexuality = heterosexual
@@ -1260,17 +1435,17 @@ lineofthrar30 = {
 
     trait = education_martial_1
 
-    1794.12.17 = {
+    1764.12.17 = {
         birth = yes
     }
 
-    2044.4.8 = {
+    2025.4.8 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 lineofthrar31 = {
-    name = Fulla_a_ # V
+    name = Fulla_a_
 
     dynasty = dynasty_thrar
     religion = faith_eastern_khazad
@@ -1294,15 +1469,15 @@ lineofthrar31 = {
 
     trait = education_diplomacy_1
 
-    1903.12.9 = {
+    1880.12.9 = {
         birth = yes
     }
 
-    1997.5.22 = {
+    1994.5.22 = {
         add_spouse = lineofthrar32
     }
 
-    2123.6.23 = {
+    2127.6.23 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -1329,7 +1504,7 @@ lineofthrar32 = {
 
     trait = education_martial_3
 
-    1900.5.22 = {
+    1875.5.22 = {
         birth = yes
     }
 
@@ -1339,7 +1514,7 @@ lineofthrar32 = {
 }
 
 lineofthrar33 = {
-    name = Khomu_u_l
+    name = Ulla_a_
 
     dynasty = dynasty_thrar
     religion = faith_eastern_khazad
@@ -1363,7 +1538,7 @@ lineofthrar33 = {
 
     trait = education_martial_4
 
-    2010.7.21 = {
+    2000.7.21 = {
         birth = yes
     }
 
@@ -1371,7 +1546,7 @@ lineofthrar33 = {
         add_spouse = lineofthrar34
     }
 
-    2230.12.1 = {
+    2249.12.1 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -1402,13 +1577,13 @@ lineofthrar34 = {
         birth = yes
     }
 
-    2236.5.12 = {
+    2268.5.12 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 lineofthrar35 = { # Receives the Blacklock Ring of Power
-    name = Dhao_o_n
+    name = Vella_a_
 
     dynasty = dynasty_thrar
     religion = faith_eastern_khazad
@@ -1417,9 +1592,11 @@ lineofthrar35 = { # Receives the Blacklock Ring of Power
     father = lineofthrar33
     mother = lineofthrar34
 
+    dna = vella_dna
+
     sexuality = heterosexual
 
-    trait = deceitful
+    trait = just
     trait = fickle
     trait = trusting
 
@@ -1430,17 +1607,17 @@ lineofthrar35 = { # Receives the Blacklock Ring of Power
     learning = 5
     prowess = 6
 
-    trait = education_stewardship_2
+    trait = education_stewardship_3
 
     2137.10.17 = {
         birth = yes
     }
 
-    2266.10.18 = {
+    2265.12.18 = {
         add_spouse = lineofthrar36
     }
 
-    2371.3.9 = {
+    2395.3.9 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -1471,13 +1648,13 @@ lineofthrar36 = {
         birth = yes
     }
 
-    2373.4.25 = {
+    2390.4.25 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 lineofthrar37 = {
-    name = Fulla_a_ # VI
+    name = Fulla_a_
 
     dynasty = dynasty_thrar
     religion = faith_eastern_khazad
@@ -1501,7 +1678,7 @@ lineofthrar37 = {
 
     trait = education_martial_2
 
-    2288.12.6 = {
+    2280.6.6 = {
         birth = yes
     }
 
@@ -1536,17 +1713,17 @@ lineofthrar38 = {
 
     trait = education_diplomacy_2
 
-    2285.5.16 = {
+    2282.5.16 = {
         birth = yes
     }
 
-    2512.12.21 = {
+    2530.12.21 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 lineofthrar39 = {
-    name = U_U_lfakh
+    name = Ta_a_uhu_u_m
 
     dynasty = dynasty_thrar
     religion = faith_eastern_khazad
@@ -1570,11 +1747,11 @@ lineofthrar39 = {
 
     trait = education_learning_3
 
-    2409.11.24 = {
+    2407.11.24 = {
         birth = yes
     }
 
-    2543.12.17 = {
+    2538.12.17 = {
         add_spouse = lineofthrar40
     }
 
@@ -1605,17 +1782,17 @@ lineofthrar40 = {
 
     trait = education_diplomacy_2
 
-    2409.6.26 = {
+    2422.6.26 = {
         birth = yes
     }
 
-    2659.8.3 = {
+    2671.8.3 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 lineofthrar41 = {
-    name = Rho_o_lang
+    name = Ma_a_hu_u_m
 
     dynasty = dynasty_thrar
     religion = faith_eastern_khazad
@@ -1639,15 +1816,15 @@ lineofthrar41 = {
 
     trait = education_stewardship_4
 
-    2557.6.11 = {
+    2541.6.11 = {
         birth = yes
     }
 
-    2696.4.23 = {
+    2674.4.23 = {
         add_spouse = lineofthrar42
     }
 
-    2790.12.18 = {
+    2793.12.18 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -1678,13 +1855,13 @@ lineofthrar42 = {
         birth = yes
     }
 
-    2790.1.13 = {
+    2806.1.13 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 lineofthrar43 = {
-    name = Sorkhu_u_r
+    name = Ghru_u_m
 
     dynasty = dynasty_thrar
     religion = faith_eastern_khazad
@@ -1708,11 +1885,11 @@ lineofthrar43 = {
 
     trait = education_stewardship_4
 
-    2704.1.28 = {
+    2679.1.28 = {
         birth = yes
     }
 
-    2833.12.16 = {
+    2792.12.16 = {
         add_spouse = lineofthrar44
     }
 
@@ -1743,17 +1920,17 @@ lineofthrar44 = {
 
     trait = education_martial_4
 
-    2706.6.26 = {
+    2683.6.26 = {
         birth = yes
     }
 
-    2926.10.11 = {
+    2931.10.11 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 lineofthrar45 = {
-    name = Amna_a_kh
+    name = Fulla_a_
 
     dynasty = dynasty_thrar
     religion = faith_eastern_khazad
@@ -1777,15 +1954,15 @@ lineofthrar45 = {
 
     trait = education_stewardship_1
 
-    2842.8.24 = {
+    2796.8.24 = {
         birth = yes
     }
 
-    2913.2.7 = {
+    2919.2.7 = {
         add_spouse = lineofthrar46
     }
 
-    3062.1.21 = {
+    3049.1.21 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -1812,17 +1989,17 @@ lineofthrar46 = {
 
     trait = education_intrigue_2
 
-    2842.12.20 = {
+    2800.12.20 = {
         birth = yes
     }
 
-    3078.2.25 = {
+    3056.2.25 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 lineofthrar47 = {
-    name = Thamu_u_l
+    name = Amu_u_l
 
     dynasty = dynasty_thrar
     religion = faith_eastern_khazad
@@ -1846,11 +2023,11 @@ lineofthrar47 = {
 
     trait = education_intrigue_2
 
-    2942.12.13 = {
+    2925.12.13 = {
         birth = yes
     }
 
-    3060.7.1 = {
+    3036.7.1 = {
         add_spouse = lineofthrar48
     }
 
@@ -1885,13 +2062,13 @@ lineofthrar48 = {
         birth = yes
     }
 
-    3159.1.9 = {
+    3187.1.9 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 lineofthrar49 = {
-    name = Amna_a_kh
+    name = Tormu_u_l
 
     dynasty = dynasty_thrar
     religion = faith_eastern_khazad
@@ -1915,11 +2092,11 @@ lineofthrar49 = {
 
     trait = education_diplomacy_3
 
-    3063.4.6 = {
+    3040.4.6 = {
         birth = yes
     }
 
-    3203.3.12 = {
+    3142.3.12 = {
         add_spouse = lineofthrar50
     }
 
@@ -1950,11 +2127,115 @@ lineofthrar50 = {
 
     trait = education_stewardship_1
 
-    3060.5.19 = {
+    3040.5.19 = {
         birth = yes
     }
 
     3304.7.27 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofthrar49son = {
+    name = Farhu_u_m
+
+    dynasty = dynasty_thrar
+    religion = faith_eastern_khazad
+    culture = blacklocks
+
+    father = lineofthrar49
+    mother = lineofthrar50
+
+    sexuality = heterosexual
+
+    trait = zealous
+    trait = stubborn
+    trait = trusting
+
+    diplomacy = 4
+    martial = 3
+    stewardship = 6
+    intrigue = 6
+    learning = 5
+    prowess = 4
+
+    trait = education_stewardship_3
+
+    3143.8.23 = {
+        birth = yes
+    }
+
+    3236.3.12 = {
+        add_spouse = lineofthrar50
+    }
+
+    3360.2.5 = { # Dies in a cave-in during the opening of a new ore vein
+        death = { death_reason = death_mining_accident }
+    }
+}
+
+lineofthrar49daughter = {
+    name = Farvi_i_s
+    female = yes
+
+    dynasty = dynasty_thrar
+    religion = faith_eastern_khazad
+    culture = blacklocks
+
+    father = lineofthrar49
+    mother = lineofthrar50
+
+    sexuality = heterosexual
+
+    trait = impatient
+    trait = stubborn
+    trait = gregarious
+
+    diplomacy = 4
+    martial = 3
+    stewardship = 6
+    intrigue = 6
+    learning = 5
+    prowess = 4
+
+    trait = education_diplomacy_4
+
+    3162.8.23 = {
+        birth = yes
+    }
+
+    3414.2.5 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofthrar49sonswife = {
+    name = Zrahe_e_
+    female = yes
+
+    religion = faith_eastern_khazad
+    culture = blacklocks
+
+    sexuality = heterosexual
+
+    trait = shy
+    trait = honest
+    trait = humble
+
+    diplomacy = 6
+    martial = 2
+    stewardship = 3
+    intrigue = 3
+    learning = 6
+    prowess = 2
+
+    trait = education_diplomacy_2
+
+    3138.5.19 = {
+        birth = yes
+    }
+
+    3395.10.11 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -1968,8 +2249,8 @@ lineofthrar51 = {
 
     dna = fulla_VII_flamehand_dna
 
-    father = lineofthrar49
-    mother = lineofthrar50
+    father = lineofthrar49son
+    mother = lineofthrar49sonswife
 
     sexuality = heterosexual
 
@@ -1987,7 +2268,7 @@ lineofthrar51 = {
     trait = education_learning_5
     trait = lifestyle_artifact_crafting
 
-    3208.8.22 = {
+    3238.8.22 = {
         birth = yes
         give_nickname = nick_flamehand
         effect = {
@@ -2039,12 +2320,17 @@ lineofthrar52 = {
 
     trait = education_stewardship_2
 
-    3206.5.8 = {
+    3236.5.8 = {
         birth = yes
     }
 
-    3448.12.9 = {
-        death = { death_reason = death_natural_causes }
+    3479.6.18 = { # Dies to a dragon during the attack on Bizaruldum
+        trait = burned
+        add_trait_xp = {
+            trait = burned
+            value = trait_third_level
+        }
+        death = { death_reason = death_dragon }
     }
 }
 
@@ -2055,8 +2341,8 @@ lineofthrar53 = { # Brother of Fullâ VII, died the day before Thrar IV
     religion = faith_eastern_khazad
     culture = blacklocks
 
-    father = lineofthrar49
-    mother = lineofthrar50
+    father = lineofthrar49son
+    mother = lineofthrar49sonswife
 
     sexuality = heterosexual
 
@@ -2169,13 +2455,13 @@ lineofthrarIV = { # Thrar IV "the Three-day King", dies to dragons 3 days after 
 }
 
 secondlineofthrar1 = {
-    name = Harvatha
+    name = Brolla_a_
 
     dynasty = dynasty_thrar
     religion = faith_eastern_khazad
     culture = blacklocks
 
-    dna = harvatha_uncle_of_thrar_II_dna
+    dna = brolla_uncle_of_thrar_II_dna
 
     father = lineofthrar15
     mother = lineofthrar16
@@ -2199,20 +2485,20 @@ secondlineofthrar1 = {
         birth = yes
     }
 
-    1254.8.14 = {
-        add_spouse = secondlineofthrar2
+    1245.8.14 = {
+        add_spouse = secondlineofthrar1wife
     }
 
     1285.11.16 = {
         dynasty_house = house_thrar_nargubraz
     }
 
-    1409.2.19 = {
+    1369.2.19 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-secondlineofthrar2 = {
+secondlineofthrar1wife = {
     name = Ororil
     female = yes
 
@@ -2234,7 +2520,7 @@ secondlineofthrar2 = {
 
     trait = education_martial_3
 
-    1184.5.1 = {
+    1127.5.1 = {
         birth = yes
     }
 
@@ -2243,19 +2529,92 @@ secondlineofthrar2 = {
     }
 }
 
+secondlineofthrar2 = {
+    name = Ba_a_lan
+
+    dynasty = dynasty_thrar
+    religion = faith_eastern_khazad
+    culture = blacklocks
+
+    father = secondlineofthrar1
+    mother = secondlineofthrar1wife
+
+    sexuality = heterosexual
+
+    trait = callous
+    trait = just
+    trait = honest
+
+    diplomacy = 7
+    martial = 3
+    stewardship = 4
+    intrigue = 5
+    learning = 4
+    prowess = 4
+
+    trait = education_diplomacy_2
+
+    1247.1.21 = {
+        birth = yes
+    }
+
+    1285.11.16 = {
+        dynasty_house = house_thrar_nargubraz
+    }
+
+    1355.3.24 = {
+        add_spouse = secondlineofthrar2wife
+    }
+
+    1501.10.4 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+secondlineofthrar2wife = {
+    name = Ga_a_vi
+    female = yes
+
+    religion = faith_eastern_khazad
+    culture = blacklocks
+
+    sexuality = heterosexual
+
+    trait = brave
+    trait = paranoid
+    trait = just
+
+    diplomacy = 4
+    martial = 5
+    stewardship = 2
+    intrigue = 5
+    learning = 3
+    prowess = 6
+
+    trait = education_intrigue_3
+
+    1250.11.9 = {
+        birth = yes
+    }
+
+    1502.4.2 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
 secondlineofthrar3 = {
-    name = O_O_thatha
+    name = Bhra_a_lli
 
     dynasty_house = house_thrar_nargubraz
     religion = faith_eastern_khazad
     culture = blacklocks
 
-    father = secondlineofthrar1
-    mother = secondlineofthrar2
+    father = secondlineofthrar2
+    mother = secondlineofthrar2wife
 
     sexuality = heterosexual
 
-    trait = paranoid
+    trait = stubborn
     trait = forgiving
     trait = honest
 
@@ -2266,9 +2625,9 @@ secondlineofthrar3 = {
     learning = 2
     prowess = 9
 
-    trait = education_stewardship_2
+    trait = education_stewardship_4
 
-    1365.5.20 = {
+    1356.5.20 = {
         birth = yes
     }
 
@@ -2313,7 +2672,7 @@ secondlineofthrar4 = {
 }
 
 secondlineofthrar5 = {
-    name = Karm
+    name = Bhru_u_m
 
     dynasty_house = house_thrar_nargubraz
     religion = faith_eastern_khazad
@@ -2337,11 +2696,11 @@ secondlineofthrar5 = {
 
     trait = education_martial_3
 
-    1476.10.8 = {
+    1456.10.8 = {
         birth = yes
     }
 
-    1559.5.1 = {
+    1572.5.1 = {
         add_spouse = secondlineofthrar6
     }
 
@@ -2372,7 +2731,7 @@ secondlineofthrar6 = {
 
     trait = education_stewardship_1
 
-    1477.11.2 = {
+    1457.11.2 = {
         birth = yes
     }
 
@@ -2382,7 +2741,7 @@ secondlineofthrar6 = {
 }
 
 secondlineofthrar7 = {
-    name = U_U_rig
+    name = Ghru_u_m
 
     dynasty_house = house_thrar_nargubraz
     religion = faith_eastern_khazad
@@ -2406,11 +2765,11 @@ secondlineofthrar7 = {
 
     trait = education_stewardship_3
 
-    1578.7.20 = {
+    1575.7.20 = {
         birth = yes
     }
 
-    1710.1.18 = {
+    1702.1.18 = {
         add_spouse = secondlineofthrar8
     }
 
@@ -2451,7 +2810,7 @@ secondlineofthrar8 = {
 }
 
 secondlineofthrar9 = {
-    name = Vaugan
+    name = Ghra_a_m
 
     dynasty_house = house_thrar_nargubraz
     religion = faith_eastern_khazad
@@ -2475,11 +2834,11 @@ secondlineofthrar9 = {
 
     trait = education_stewardship_3
 
-    1720.4.7 = {
+    1705.4.7 = {
         birth = yes
     }
 
-    1847.11.27 = {
+    1840.11.27 = {
         add_spouse = secondlineofthrar10
     }
 
@@ -2514,13 +2873,13 @@ secondlineofthrar10 = {
         birth = yes
     }
 
-    1940.10.19 = {
+    1971.10.19 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 secondlineofthrar11 = {
-    name = Shakal
+    name = Maza_a_n
 
     dynasty_house = house_thrar_nargubraz
     religion = faith_eastern_khazad
@@ -2544,11 +2903,11 @@ secondlineofthrar11 = {
 
     trait = education_stewardship_3
 
-    1866.5.13 = {
+    1841.5.13 = {
         birth = yes
     }
 
-    2005.9.1 = {
+    1959.9.1 = {
         add_spouse = secondlineofthrar12
     }
 
@@ -2579,7 +2938,7 @@ secondlineofthrar12 = {
 
     trait = education_stewardship_2
 
-    1868.5.15 = {
+    1854.5.15 = {
         birth = yes
     }
 
@@ -2589,7 +2948,7 @@ secondlineofthrar12 = {
 }
 
 secondlineofthrar13 = {
-    name = Yurzal
+    name = Izra_a_n
 
     dynasty_house = house_thrar_nargubraz
     religion = faith_eastern_khazad
@@ -2600,8 +2959,8 @@ secondlineofthrar13 = {
 
     sexuality = heterosexual
 
-    trait = just
-    trait = trusting
+    trait = zealous
+    trait = brave
     trait = wrathful
 
     diplomacy = 1
@@ -2611,10 +2970,13 @@ secondlineofthrar13 = {
     learning = 2
     prowess = 8
 
-    trait = education_martial_2
+    trait = education_martial_4
 
-    2017.5.7 = {
+    1961.5.7 = {
         birth = yes
+        effect = {
+            add_character_modifier = reflection_of_thrar
+		}
     }
 
     2123.2.8 = {
@@ -2625,6 +2987,7 @@ secondlineofthrar13 = {
         death = { death_reason = death_natural_causes }
     }
 }
+
 
 secondlineofthrar14 = {
     name = Verangi
@@ -2648,7 +3011,7 @@ secondlineofthrar14 = {
 
     trait = education_learning_3
 
-    2016.2.10 = {
+    1996.2.10 = {
         birth = yes
     }
 
@@ -2658,7 +3021,7 @@ secondlineofthrar14 = {
 }
 
 secondlineofthrar15 = {
-    name = Keiseimu
+    name = Ba_a_lan
 
     dynasty_house = house_thrar_nargubraz
     religion = faith_eastern_khazad
@@ -2682,21 +3045,21 @@ secondlineofthrar15 = {
 
     trait = education_martial_3
 
-    2156.1.19 = {
+    2125.1.19 = {
         birth = yes
     }
 
-    2300.5.3 = {
+    2236.5.3 = {
         add_spouse = secondlineofthrar16
     }
 
-    2391.1.25 = {
+    2381.1.25 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 secondlineofthrar16 = {
-    name = Baltarid
+    name = Azti_i_
     female = yes
 
     religion = faith_eastern_khazad
@@ -2717,7 +3080,7 @@ secondlineofthrar16 = {
 
     trait = education_learning_3
 
-    2154.6.11 = {
+    2127.6.11 = {
         birth = yes
     }
 
@@ -2727,7 +3090,7 @@ secondlineofthrar16 = {
 }
 
 secondlineofthrar17 = {
-    name = Gour
+    name = Bhra_a_lli
 
     dynasty_house = house_thrar_nargubraz
     religion = faith_eastern_khazad
@@ -2739,8 +3102,8 @@ secondlineofthrar17 = {
     sexuality = heterosexual
 
     trait = paranoid
-    trait = craven
-    trait = shy
+    trait = brave
+    trait = impatient
 
     diplomacy = 4
     martial = 7
@@ -2749,18 +3112,53 @@ secondlineofthrar17 = {
     learning = 2
     prowess = 10
 
-    trait = education_martial_1
+    trait = education_martial_2
+    trait = cannot_marry
 
-    2303.4.13 = {
+    2240.4.13 = {
         birth = yes
-    }
-
-    2384.8.12 = {
-        add_spouse = secondlineofthrar18
     }
 
     2394.11.2 = {
         death = { death_reason = death_battle }
+    }
+}
+
+secondlineofthrar17bro = {
+    name = Vhari_i_
+
+    dynasty_house = house_thrar_nargubraz
+    religion = faith_eastern_khazad
+    culture = blacklocks
+
+    father = secondlineofthrar15
+    mother = secondlineofthrar16
+
+    sexuality = heterosexual
+
+    trait = humble
+    trait = just
+    trait = content
+
+    diplomacy = 5
+    martial = 3
+    stewardship = 6
+    intrigue = 3
+    learning = 5
+    prowess = 4
+
+    trait = education_stewardship_3
+
+    2262.4.13 = {
+        birth = yes
+    }
+
+    2390.8.12 = {
+        add_spouse = secondlineofthrar18
+    }
+
+    2511.8.19 = {
+        death = { death_reason = death_natural_causes }
     }
 }
 
@@ -2774,35 +3172,35 @@ secondlineofthrar18 = {
     sexuality = heterosexual
 
     trait = craven
-    trait = gluttonous
+    trait = zealous
     trait = content
 
     diplomacy = 4
     martial = 6
-    stewardship = 8
-    intrigue = 7
+    stewardship = 6
+    intrigue = 3
     learning = 6
     prowess = 5
 
-    trait = education_stewardship_2
+    trait = education_learning_2
 
-    2304.7.1 = {
+    2258.7.1 = {
         birth = yes
     }
 
-    2537.3.14 = {
+    2511.3.14 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 secondlineofthrar19 = {
-    name = Yuktir
+    name = Bhra_a_lli
 
     dynasty_house = house_thrar_nargubraz
     religion = faith_eastern_khazad
     culture = blacklocks
 
-    father = secondlineofthrar17
+    father = secondlineofthrar17bro
     mother = secondlineofthrar18
 
     sexuality = heterosexual
@@ -2820,7 +3218,7 @@ secondlineofthrar19 = {
 
     trait = education_stewardship_1
 
-    2393.7.27 = {
+    2392.7.27 = {
         birth = yes
     }
 
@@ -2865,7 +3263,7 @@ secondlineofthrar20 = {
 }
 
 secondlineofthrar21 = {
-    name = Taro_o_k
+    name = Rani_i_
 
     dynasty_house = house_thrar_nargubraz
     religion = faith_eastern_khazad
@@ -2889,11 +3287,11 @@ secondlineofthrar21 = {
 
     trait = education_learning_2
 
-    2531.11.16 = {
+    2521.11.16 = {
         birth = yes
     }
 
-    2667.9.11 = {
+    2647.9.11 = {
         add_spouse = secondlineofthrar22
     }
 
@@ -2924,17 +3322,17 @@ secondlineofthrar22 = {
 
     trait = education_martial_4
 
-    2533.1.11 = {
+    2522.1.11 = {
         birth = yes
     }
 
-    2764.10.1 = {
+    2771.10.1 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 secondlineofthrar23 = {
-    name = Azernakh
+    name = Taro_o_k
 
     dynasty_house = house_thrar_nargubraz
     religion = faith_eastern_khazad
@@ -2945,9 +3343,9 @@ secondlineofthrar23 = {
 
     sexuality = heterosexual
 
-    trait = shy
-    trait = gluttonous
-    trait = craven
+    trait = gregarious
+    trait = chaste
+    trait = generous
 
     diplomacy = 10
     martial = 7
@@ -2958,7 +3356,7 @@ secondlineofthrar23 = {
 
     trait = education_diplomacy_4
 
-    2683.7.2 = {
+    2650.7.2 = {
         birth = yes
     }
 
@@ -2993,17 +3391,17 @@ secondlineofthrar24 = {
 
     trait = education_martial_1
 
-    2686.3.4 = {
+    2648.3.4 = {
         birth = yes
     }
 
-    2931.5.16 = {
+    2903.5.16 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 secondlineofthrar25 = {
-    name = Brodvaga
+    name = Tokho_o_
 
     dynasty_house = house_thrar_nargubraz
     religion = faith_eastern_khazad
@@ -3027,7 +3425,7 @@ secondlineofthrar25 = {
 
     trait = education_martial_4
 
-    2825.4.18 = {
+    2815.4.18 = {
         birth = yes
     }
 
@@ -3041,7 +3439,7 @@ secondlineofthrar25 = {
 }
 
 secondlineofthrar26 = {
-    name = Ovathruth
+    name = Adha
     female = yes
 
     religion = faith_eastern_khazad
@@ -3062,17 +3460,17 @@ secondlineofthrar26 = {
 
     trait = education_diplomacy_3
 
-    2826.3.9 = {
+    2816.3.9 = {
         birth = yes
     }
 
-    3051.4.16 = {
+    3065.4.16 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 secondlineofthrar27 = {
-    name = Kanhai
+    name = Rokho_o_
 
     dynasty_house = house_thrar_nargubraz
     religion = faith_eastern_khazad
@@ -3096,7 +3494,7 @@ secondlineofthrar27 = {
 
     trait = education_intrigue_1
 
-    2975.10.2 = {
+    2942.10.2 = {
         birth = yes
     }
 
@@ -3104,7 +3502,7 @@ secondlineofthrar27 = {
         add_spouse = secondlineofthrar28
     }
 
-    3206.2.24 = {
+    3196.2.24 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -3165,7 +3563,7 @@ secondlineofthrar29 = {
 
     trait = education_diplomacy_2
 
-    3121.1.27 = {
+    3100.1.27 = {
         birth = yes
     }
 
@@ -3200,17 +3598,17 @@ secondlineofthrar30 = {
 
     trait = education_diplomacy_1
 
-    3124.3.1 = {
+    3103.3.1 = {
         birth = yes
     }
 
-    3359.6.21 = {
+    3354.6.21 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 secondlineofthrar31 = {
-    name = O_O_vatha
+    name = Izra_a_n
 
     dynasty_house = house_thrar_nargubraz
     religion = faith_eastern_khazad
@@ -3238,11 +3636,11 @@ secondlineofthrar31 = {
         birth = yes
     }
 
-    3298.3.13 = {
+    3310.3.13 = {
         add_spouse = secondlineofthrar32
     }
 
-    3455.12.19 = {
+    3463.12.19 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -3273,7 +3671,7 @@ secondlineofthrar32 = {
         birth = yes
     }
 
-    3439.2.13 = {
+    3455.2.13 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -3309,11 +3707,11 @@ secondlineofthrar33 = {
         birth = yes
     }
 
-    3392.12.3 = {
+    3422.12.3 = {
         add_spouse = secondlineofthrar34
     }
 
-    3546.4.25 = {
+    3565.4.25 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -3344,7 +3742,7 @@ secondlineofthrar34 = {
         birth = yes
     }
 
-    3531.6.4 = {
+    3563.6.4 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -3374,11 +3772,11 @@ secondlineofthrar35 = {
 
     trait = education_diplomacy_1
 
-    3441.11.14 = {
+    3425.11.14 = {
         birth = yes
     }
 
-    3557.8.22 = {
+    3546.8.22 = {
         add_spouse = secondlineofthrar36
     }
 
@@ -3409,7 +3807,7 @@ secondlineofthrar36 = {
 
     trait = education_diplomacy_2
 
-    3440.9.25 = {
+    3425.9.25 = {
         birth = yes
     }
 
@@ -3443,15 +3841,15 @@ secondlineofthrar37 = {
 
     trait = education_martial_4
 
-    3587.4.19 = {
+    3547.4.19 = {
         birth = yes
     }
 
-    3702.3.3 = {
+    3650.3.3 = {
         add_spouse = secondlineofthrar38
     }
 
-    3827.12.3 = {
+    3798.12.3 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -3478,17 +3876,17 @@ secondlineofthrar38 = {
 
     trait = education_diplomacy_4
 
-    3586.3.10 = {
+    3543.3.10 = {
         birth = yes
     }
 
-    3807.8.23 = {
+    3792.8.23 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 secondlineofthrar39 = {
-    name = O_O_ron
+    name = O_O_tor
 
     dynasty_house = house_thrar_nargubraz
     religion = faith_eastern_khazad
@@ -3512,15 +3910,15 @@ secondlineofthrar39 = {
 
     trait = education_stewardship_3
 
-    3706.9.20 = {
+    3657.9.20 = {
         birth = yes
     }
 
-    3829.4.27 = {
+    3769.4.27 = {
         add_spouse = secondlineofthrar40
     }
 
-    3927.2.2 = {
+    3876.2.2 = {
         death = { death_reason = death_maimed }
     }
 }
@@ -3547,7 +3945,7 @@ secondlineofthrar40 = {
 
     trait = education_diplomacy_1
 
-    3706.9.2 = {
+    3665.9.2 = {
         birth = yes
     }
 
@@ -3557,7 +3955,7 @@ secondlineofthrar40 = {
 }
 
 secondlineofthrar41 = {
-    name = O_O_ndhra_a_l
+    name = O_O_ron
 
     father = secondlineofthrar39
     mother = secondlineofthrar40
@@ -3581,7 +3979,7 @@ secondlineofthrar41 = {
 
     trait = education_martial_3
 
-    3845.1.5 = {
+    3777.1.5 = {
         birth = yes
     }
 
@@ -3616,17 +4014,17 @@ secondlineofthrar42 = {
 
     trait = education_stewardship_2
 
-    3935.7.6 = {
+    3776.7.6 = {
         birth = yes
     }
 
-    4111.4.8 = {
+    4030.4.8 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 secondlineofthrar43 = {
-    name = Vara_a_kh
+    name = Taro_o_k
 
     dynasty_house = house_thrar_nargubraz
     religion = faith_eastern_khazad
@@ -3650,11 +4048,11 @@ secondlineofthrar43 = {
 
     trait = education_martial_2
 
-    4024.11.18 = {
+    3958.11.18 = {
         birth = yes
     }
 
-    4190.1.18 = {
+    4084.1.18 = {
         add_spouse = secondlineofthrar44
     }
 
@@ -3685,17 +4083,17 @@ secondlineofthrar44 = {
 
     trait = education_martial_3
 
-    4024.4.19 = {
+    3962.4.19 = {
         birth = yes
     }
 
-    4288.2.12 = {
+    4216.2.12 = {
         death = { death_reason = death_mysterious  }
     }
 }
 
 secondlineofthrar45 = {
-    name = Khionvad
+    name = Vha_a_lli
 
     dynasty_house = house_thrar_nargubraz
     religion = faith_eastern_khazad
@@ -3719,15 +4117,15 @@ secondlineofthrar45 = {
 
     trait = education_diplomacy_2
 
-    4195.7.8 = {
+    4086.7.8 = {
         birth = yes
     }
 
-    4348.7.21 = {
+    4217.7.21 = {
         add_spouse = secondlineofthrar46
     }
 
-    4393.6.20 = {
+    4337.6.20 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -3754,17 +4152,17 @@ secondlineofthrar46 = {
 
     trait = education_learning_2
 
-    4194.12.24 = {
+    4107.12.24 = {
         birth = yes
     }
 
-    4440.6.16 = {
+    4357.6.16 = {
         death = { death_reason = death_treatment }
     }
 }
 
 secondlineofthrar47 = {
-    name = U_U_po
+    name = Bhra_a_lli
 
     dynasty_house = house_thrar_nargubraz
     religion = faith_eastern_khazad
@@ -3773,7 +4171,7 @@ secondlineofthrar47 = {
     father = secondlineofthrar45
     mother = secondlineofthrar46
 
-    sexuality = asexual
+    sexuality = heterosexual
 
     trait = brave
     trait = stubborn
@@ -3788,20 +4186,20 @@ secondlineofthrar47 = {
 
     trait = education_learning_3
 
-    4363.11.17 = {
+    4220.11.17 = {
         birth = yes
     }
 
     4426.4.25 = {
-        add_spouse = secondlineofthrar48
+        add_spouse = secondlineofthrar47wife
     }
 
-    4550.12.19 = {
+    4473.12.19 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-secondlineofthrar48 = {
+secondlineofthrar47wife = {
     name = Nhui_i_s
     female = yes
 
@@ -3823,24 +4221,93 @@ secondlineofthrar48 = {
 
     trait = education_diplomacy_4
 
-    4360.1.2 = {
+    4222.1.2 = {
         birth = yes
     }
 
-    4569.2.6 = {
+    4471.2.6 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-secondlineofthrar49 = {
-    name = O_O_thatha
+secondlineofthrar48 = {
+    name = Brolla_a_
 
     dynasty_house = house_thrar_nargubraz
     religion = faith_eastern_khazad
     culture = blacklocks
 
     father = secondlineofthrar47
-    mother = secondlineofthrar48
+    mother = secondlineofthrar47wife
+
+    sexuality = heterosexual
+
+    trait = trusting
+    trait = honest
+    trait = stubborn
+
+    diplomacy = 4
+    martial = 5
+    stewardship = 5
+    intrigue = 2
+    learning = 4
+    prowess = 2
+
+    trait = education_stewardship_2
+
+    4339.1.6 = {
+        birth = yes
+    }
+
+    4469.4.25 = {
+        add_spouse = secondlineofthrar48wife
+    }
+
+    4589.5.27 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+secondlineofthrar48wife = {
+    name = Farvi_i_s
+    female = yes
+
+    religion = faith_eastern_khazad
+    culture = blacklocks
+
+    sexuality = heterosexual
+
+    trait = diligent
+    trait = deceitful
+    trait = content
+
+    diplomacy = 3
+    martial = 2
+    stewardship = 5
+    intrigue = 6
+    learning = 6
+    prowess = 3
+
+    trait = education_intrigue_3
+
+    4338.1.2 = {
+        birth = yes
+    }
+
+    4587.2.6 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+secondlineofthrar49 = {
+    name = O_O_tor
+
+    dynasty_house = house_thrar_nargubraz
+    religion = faith_eastern_khazad
+    culture = blacklocks
+
+    father = secondlineofthrar48
+    mother = secondlineofthrar48wife
 
     sexuality = heterosexual
 
@@ -3857,7 +4324,7 @@ secondlineofthrar49 = {
 
     trait = education_learning_3
 
-    4525.6.23 = {
+    4478.6.23 = {
         birth = yes
     }
 
@@ -3902,7 +4369,7 @@ secondlineofthrar50 = {
 }
 
 secondlineofthrar51 = {
-    name = Markhetha
+    name = Uza_a_n
 
     dynasty_house = house_thrar_nargubraz
     religion = faith_eastern_khazad
@@ -3913,9 +4380,9 @@ secondlineofthrar51 = {
 
     sexuality = heterosexual
 
-    trait = greedy
-    trait = brave
-    trait = honest
+    trait = arrogant
+    trait = gregarious
+    trait = stubborn
 
     diplomacy = 6
     martial = 4
@@ -3928,9 +4395,12 @@ secondlineofthrar51 = {
 
     4672.9.1 = {
         birth = yes
+        effect = {
+            add_character_modifier = reflection_of_thrar
+        }
     }
 
-    4755.8.17 = {
+    4795.8.17 = {
         add_spouse = secondlineofthrar52
     }
 
@@ -3965,13 +4435,13 @@ secondlineofthrar52 = {
         birth = yes
     }
 
-    4877.7.2 = {
+    4922.7.2 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 secondlineofthrar53 = {
-    name = Throme_e_l
+    name = Izra_a_n
 
     dynasty_house = house_thrar_nargubraz
     religion = faith_eastern_khazad
@@ -4003,13 +4473,13 @@ secondlineofthrar53 = {
         add_spouse = secondlineofthrar54
     }
 
-    4985.12.10 = {
+    5048.12.10 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 secondlineofthrar54 = {
-    name = Odaven
+    name = Dhorna_a_
     female = yes
 
     religion = faith_eastern_khazad
@@ -4034,13 +4504,13 @@ secondlineofthrar54 = {
         birth = yes
     }
 
-    4980.4.12 = {
+    5047.4.12 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 secondlineofthrar55 = {
-    name = Nikath
+    name = Bhra_a_lli
 
     dynasty_house = house_thrar_nargubraz
     religion = faith_eastern_khazad
@@ -4072,7 +4542,7 @@ secondlineofthrar55 = {
         add_spouse = secondlineofthrar56
     }
 
-    5223.3.12 = {
+    5194.3.12 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -4103,13 +4573,13 @@ secondlineofthrar56 = {
         birth = yes
     }
 
-    5243.5.21 = {
+    5193.5.21 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 secondlineofthrar57 = {
-    name = O_O_thour
+    name = Modi_i_
 
     dynasty_house = house_thrar_nargubraz
     religion = faith_eastern_khazad
@@ -4137,11 +4607,11 @@ secondlineofthrar57 = {
         birth = yes
     }
 
-    5134.8.18 = {
+    5191.8.18 = {
         add_spouse = secondlineofthrar58
     }
 
-    5353.7.11 = {
+    5333.7.11 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -4172,13 +4642,13 @@ secondlineofthrar58 = {
         birth = yes
     }
 
-    5372.11.26 = {
+    5335.11.26 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 secondlineofthrar59 = {
-    name = Khursh
+    name = Mazra_a_d
 
     dynasty_house = house_thrar_nargubraz
     religion = faith_eastern_khazad
@@ -4210,7 +4680,7 @@ secondlineofthrar59 = {
         add_spouse = secondlineofthrar60
     }
 
-    5389.7.8 = {
+    5449.7.8 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -4247,7 +4717,7 @@ secondlineofthrar60 = {
 }
 
 secondlineofthrar61 = {
-    name = Mashak
+    name = Mazra_a_l
 
     dynasty_house = house_thrar_nargubraz
     religion = faith_eastern_khazad
@@ -4271,16 +4741,16 @@ secondlineofthrar61 = {
 
     trait = education_intrigue_2
 
-    5301.9.15 = {
+    5286.9.15 = {
         birth = yes
     }
 
-    5469.5.9 = {
+    5430.2.9 = {
         add_spouse = secondlineofthrar62
     }
 
     5535.12.5 = {
-        death = { death_reason = death_treatment }
+        death = { death_reason = death_natural_causes }
     }
 }
 
@@ -4314,8 +4784,8 @@ secondlineofthrar61a = {
         birth = yes
     }
 
-    5545.8.9 = {
-        death = { death_reason = death_treatment }
+    5554.8.9 = {
+        death = { death_reason = death_natural_causes }
     }
 }
 
@@ -4341,17 +4811,17 @@ secondlineofthrar62 = {
 
     trait = education_stewardship_3
 
-    5299.6.3 = {
+    5301.6.3 = {
         birth = yes
     }
 
-    5561.12.6 = {
+    5552.12.6 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 secondlineofthrar63 = {
-    name = Wha_a_n
+    name = Maza_a_n
 
     dynasty_house = house_thrar_nargubraz
     religion = faith_eastern_khazad
@@ -4375,12 +4845,12 @@ secondlineofthrar63 = {
 
     trait = education_martial_4
 
-    5481.4.23 = {
+    5431.4.23 = {
         birth = yes
     }
 
-    5593.5.7 = {
-        add_spouse = secondlineofthrar64
+    5530.2.7 = {
+        add_spouse = secondlineofthrar63wife
     }
 
     5687.8.27 = {
@@ -4388,8 +4858,8 @@ secondlineofthrar63 = {
     }
 }
 
-secondlineofthrar64 = {
-    name = Tkeri_i_
+secondlineofthrar63wife = {
+    name = Vraki_i_s
     female = yes
 
     religion = faith_eastern_khazad
@@ -4410,24 +4880,93 @@ secondlineofthrar64 = {
 
     trait = education_learning_3
 
-    5479.8.14 = {
+    5439.8.14 = {
         birth = yes
     }
 
-    5722.6.1 = {
+    5976.6.1 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-secondlineofthrar65 = {
-    name = Kho_o_nebra
+secondlineofthrar64 = {
+    name = Ba_a_lan
 
     dynasty_house = house_thrar_nargubraz
     religion = faith_eastern_khazad
     culture = blacklocks
 
     father = secondlineofthrar63
-    mother = secondlineofthrar64
+    mother = secondlineofthrar63wife
+
+    sexuality = heterosexual
+
+    trait = arrogant
+    trait = honest
+    trait = callous
+
+    diplomacy = 3
+    martial = 4
+    stewardship = 5
+    intrigue = 7
+    learning = 5
+    prowess = 3
+
+    trait = education_intrigue_3
+
+    5530.11.25 = {
+        birth = yes
+    }
+
+    5632.3.12 = {
+        add_spouse = secondlineofthrar64wife
+    }
+
+    5781.4.20 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+secondlineofthrar64wife = {
+    name = Zoze_e_
+    female = yes
+
+    religion = faith_eastern_khazad
+    culture = blacklocks
+
+    sexuality = heterosexual
+
+    trait = diligent
+    trait = gregarious
+    trait = brave
+
+    diplomacy = 3
+    martial = 5
+    stewardship = 3
+    intrigue = 6
+    learning = 4
+    prowess = 4
+
+    trait = education_diplomacy_4
+
+    5526.3.1 = {
+        birth = yes
+    }
+
+    5776.8.22 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+secondlineofthrar65 = {
+    name = Bhuri_i_
+
+    dynasty_house = house_thrar_nargubraz
+    religion = faith_eastern_khazad
+    culture = blacklocks
+
+    father = secondlineofthrar64
+    mother = secondlineofthrar64wife
 
     sexuality = heterosexual
 
@@ -4444,15 +4983,15 @@ secondlineofthrar65 = {
 
     trait = education_diplomacy_4
 
-    5609.2.7 = {
+    5633.2.7 = {
         birth = yes
     }
 
-    5737.3.8 = {
+    5760.3.8 = {
         add_spouse = secondlineofthrar66
     }
 
-    5878.7.9 = {
+    5882.7.9 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -4479,17 +5018,17 @@ secondlineofthrar66 = {
 
     trait = education_intrigue_2
 
-    5609.8.18 = {
+    5631.8.18 = {
         birth = yes
     }
 
-    5899.5.2 = {
+    5884.5.2 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 secondlineofthrar67 = {
-    name = Yurzal
+    name = Bhormu_u_l
 
     dynasty_house = house_thrar_nargubraz
     religion = faith_eastern_khazad
@@ -4513,20 +5052,20 @@ secondlineofthrar67 = {
 
     trait = education_intrigue_2
 
-    5792.3.22 = {
+    5762.3.22 = {
         birth = yes
     }
 
-    5908.9.9 = {
-        add_spouse = secondlineofthrar68
+    5869.9.9 = {
+        add_spouse = secondlineofthrar67wife
     }
 
-    6086.3.13 = {
+    6015.3.13 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-secondlineofthrar68 = {
+secondlineofthrar67wife = {
     name = Dao_o_ri_i_l
     female = yes
 
@@ -4548,24 +5087,93 @@ secondlineofthrar68 = {
 
     trait = education_learning_2
 
-    5789.10.11 = {
+    5765.10.11 = {
         birth = yes
     }
 
-    6015.1.22 = {
+    6017.1.22 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-secondlineofthrar69 = {
-    name = Kanhai
+secondlineofthrar68 = {
+    name = Bhalri_i_m
 
     dynasty_house = house_thrar_nargubraz
     religion = faith_eastern_khazad
     culture = blacklocks
 
     father = secondlineofthrar67
-    mother = secondlineofthrar68
+    mother = secondlineofthrar67wife
+
+    sexuality = heterosexual
+
+    trait = patient
+    trait = temperate
+    trait = ambitious
+
+    diplomacy = 5
+    martial = 4
+    stewardship = 7
+    intrigue = 4
+    learning = 6
+    prowess = 6
+
+    trait = education_stewardship_4
+
+    5871.2.5 = {
+        birth = yes
+    }
+
+    5998.6.4 = {
+        add_spouse = secondlineofthrar68wife
+    }
+
+    6123.10.10 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+secondlineofthrar68wife = {
+    name = Ra_a_ukiz
+    female = yes
+
+    religion = faith_eastern_khazad
+    culture = blacklocks
+
+    sexuality = heterosexual
+
+    trait = zealous
+    trait = lazy
+    trait = calm
+
+    diplomacy = 6
+    martial = 2
+    stewardship = 3
+    intrigue = 5
+    learning = 5
+    prowess = 4
+
+    trait = education_diplomacy_3
+
+    5874.8.19 = {
+        birth = yes
+    }
+
+    6130.2.12 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+secondlineofthrar69 = {
+    name = Bhele_e_n
+
+    dynasty_house = house_thrar_nargubraz
+    religion = faith_eastern_khazad
+    culture = blacklocks
+
+    father = secondlineofthrar68
+    mother = secondlineofthrar68wife
 
     sexuality = heterosexual
 
@@ -4582,11 +5190,11 @@ secondlineofthrar69 = {
 
     trait = education_learning_3
 
-    5979.2.5 = {
+    5999.2.5 = {
         birth = yes
     }
 
-    6070.11.12 = {
+    6090.11.12 = {
         add_spouse = secondlineofthrar70
     }
 
@@ -4617,7 +5225,7 @@ secondlineofthrar70 = {
 
     trait = education_stewardship_2
 
-    5980.2.3 = {
+    5990.2.3 = {
         birth = yes
     }
 
@@ -4627,7 +5235,7 @@ secondlineofthrar70 = {
 }
 
 secondlineofthrar71 = {
-    name = Khartu_u_l
+    name = Bhra_a_lli
 
     dynasty_house = house_thrar_nargubraz
     religion = faith_eastern_khazad
@@ -4651,7 +5259,7 @@ secondlineofthrar71 = {
 
     trait = education_martial_2
 
-    6071.10.2 = {
+    6091.10.2 = {
         birth = yes
     }
 
@@ -4730,7 +5338,7 @@ secondlineofthrar73 = {
         add_spouse = secondlineofthrar74
     }
 
-    6473.5.22 = {
+    6464.5.22 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -4960,9 +5568,9 @@ thirdlineofthrar1 = {
     father = lineofthrarII
     mother = lineofbavor14
 
-    trait = humble
-    trait = fickle
-    trait = gluttonous
+    trait = patient
+    trait = diligent
+    trait = ambitious
 
     diplomacy = 7
     martial = 10
@@ -4972,16 +5580,17 @@ thirdlineofthrar1 = {
     prowess = 7
 
     trait = education_stewardship_4
+    trait = lifestyle_miner
 
     1266.6.11 = {
         birth = yes
     }
 
-    1347.7.18 = {
+    1396.7.18 = {
         add_spouse = thirdlineofthrar2
     }
 
-    1565.1.14 = {
+    1520.1.14 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -5012,13 +5621,13 @@ thirdlineofthrar2 = {
         birth = yes
     }
 
-    1513.8.10 = {
+    1528.8.10 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 thirdlineofthrar3 = {
-    name = Balkha_a_
+    name = Dormu_u_l
 
     dynasty_house = house_thrar_mablad_dum
     religion = faith_eastern_khazad
@@ -5029,37 +5638,28 @@ thirdlineofthrar3 = {
 
     sexuality = heterosexual
 
-    trait = lazy
-    trait = paranoid
+    trait = calm
+    trait = stubborn
     trait = humble
 
     diplomacy = 7
     martial = 4
-    stewardship = 6
-    intrigue = 9
+    stewardship = 9
+    intrigue = 6
     learning = 3
     prowess = 5
 
-    trait = education_intrigue_1
+    trait = education_stewardship_3
 
-    1401.11.4 = {
+    1381.11.4 = {
         birth = yes
     }
 
-    1402.4.5 = {
-        give_nickname = nick_the_dull
-        effect = {
-            add_character_flag = {
-                flag = had_nickname_event
-            }
-        }
-    }
-
-    1548.12.16 = {
+    1502.12.16 = {
         add_spouse = thirdlineofthrar4
     }
 
-    1628.2.21 = {
+    1633.2.21 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -5086,17 +5686,17 @@ thirdlineofthrar4 = {
 
     trait = education_stewardship_4
 
-    1404.5.13 = {
+    1382.5.13 = {
         birth = yes
     }
 
-    1629.10.5 = {
+    1638.10.5 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 thirdlineofthrar5 = {
-    name = Khomu_u_l
+    name = Dru_u_hin
 
     dynasty_house = house_thrar_mablad_dum
     religion = faith_eastern_khazad
@@ -5120,20 +5720,20 @@ thirdlineofthrar5 = {
 
     trait = education_stewardship_1
 
-    1551.5.26 = {
+    1483.5.26 = {
         birth = yes
     }
 
-    1689.9.16 = {
-        add_spouse = thirdlineofthrar6
+    1579.9.16 = {
+        add_spouse = thirdlineofthrar5wife
     }
 
-    1781.12.15 = {
+    1741.12.15 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-thirdlineofthrar6 = {
+thirdlineofthrar5wife = {
     name = Mhoa_a_
     female = yes
 
@@ -5155,24 +5755,93 @@ thirdlineofthrar6 = {
 
     trait = education_diplomacy_3
 
-    1553.6.6 = {
+    1523.6.6 = {
         birth = yes
     }
 
-    1789.1.20 = {
+    1778.1.20 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-thirdlineofthrar7 = {
-    name = Lokha_a_ng
+thirdlineofthrar6 = {
+    name = Droda_a_
 
     dynasty_house = house_thrar_mablad_dum
     religion = faith_eastern_khazad
     culture = blacklocks
 
     father = thirdlineofthrar5
-    mother = thirdlineofthrar6
+    mother = thirdlineofthrar5wife
+
+    sexuality = heterosexual
+
+    trait = honest
+    trait = impatient
+    trait = arrogant
+
+    diplomacy = 5
+    martial = 3
+    stewardship = 4
+    intrigue = 3
+    learning = 5
+    prowess = 4
+
+    trait = education_diplomacy_3
+
+    1582.2.12 = {
+        birth = yes
+    }
+
+    1680.5.6 = {
+        add_spouse = thirdlineofthrar6wife
+    }
+
+    1833.9.26 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+thirdlineofthrar6wife = {
+    name = Khi_i_ze_e_
+    female = yes
+
+    religion = faith_eastern_khazad
+    culture = blacklocks
+
+    sexuality = heterosexual
+
+    trait = vengeful
+    trait = diligent
+    trait = calm
+
+    diplomacy = 4
+    martial = 3
+    stewardship = 3
+    intrigue = 6
+    learning = 7
+    prowess = 3
+
+    trait = education_learning_3
+
+    1579.7.9 = {
+        birth = yes
+    }
+
+    1831.3.13 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+thirdlineofthrar7 = {
+    name = Bhroda_a_
+
+    dynasty_house = house_thrar_mablad_dum
+    religion = faith_eastern_khazad
+    culture = blacklocks
+
+    father = thirdlineofthrar6
+    mother = thirdlineofthrar6wife
 
     sexuality = heterosexual
 
@@ -5189,11 +5858,11 @@ thirdlineofthrar7 = {
 
     trait = education_martial_1
 
-    1700.10.25 = {
+    1683.10.25 = {
         birth = yes
     }
 
-    1784.3.24 = {
+    1795.3.24 = {
         add_spouse = thirdlineofthrar8
     }
 
@@ -5224,7 +5893,7 @@ thirdlineofthrar8 = {
 
     trait = education_stewardship_3
 
-    1701.2.2 = {
+    1680.2.2 = {
         birth = yes
     }
 
@@ -5234,7 +5903,7 @@ thirdlineofthrar8 = {
 }
 
 thirdlineofthrar9 = {
-    name = Khomu_u_l
+    name = Bhorhu_u_m
 
     dynasty_house = house_thrar_mablad_dum
     religion = faith_eastern_khazad
@@ -5258,7 +5927,7 @@ thirdlineofthrar9 = {
 
     trait = education_martial_1
 
-    1812.10.14 = {
+    1802.10.14 = {
         birth = yes
     }
 
@@ -5266,7 +5935,7 @@ thirdlineofthrar9 = {
         add_spouse = thirdlineofthrar10
     }
 
-    2047.5.3 = {
+    2053.5.3 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -5293,17 +5962,17 @@ thirdlineofthrar10 = {
 
     trait = education_diplomacy_3
 
-    1813.6.28 = {
+    1809.6.28 = {
         birth = yes
     }
 
-    2036.1.4 = {
+    2056.1.4 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 thirdlineofthrar11 = {
-    name = Khartu_u_l
+    name = Gahu_u_m
 
     dynasty_house = house_thrar_mablad_dum
     religion = faith_eastern_khazad
@@ -5327,7 +5996,7 @@ thirdlineofthrar11 = {
 
     trait = education_stewardship_4
 
-    1954.9.21 = {
+    1940.9.21 = {
         birth = yes
     }
 
@@ -5362,17 +6031,17 @@ thirdlineofthrar12 = {
 
     trait = education_martial_2
 
-    1957.2.11 = {
+    1952.2.11 = {
         birth = yes
     }
 
-    2180.8.12 = {
+    2202.8.12 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 thirdlineofthrar13 = {
-    name = O_O_ervi_i_kh
+    name = Dharhu_u_m
 
     dynasty_house = house_thrar_mablad_dum
     religion = faith_eastern_khazad
@@ -5396,11 +6065,11 @@ thirdlineofthrar13 = {
 
     trait = education_martial_1
 
-    2101.9.20 = {
+    2068.9.20 = {
         birth = yes
     }
 
-    2194.3.4 = {
+    2179.3.4 = {
         add_spouse = thirdlineofthrar14
     }
 
@@ -5431,17 +6100,17 @@ thirdlineofthrar14 = {
 
     trait = education_diplomacy_3
 
-    2099.3.11 = {
+    2069.3.11 = {
         birth = yes
     }
 
-    2341.10.13 = {
+    2323.10.13 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 thirdlineofthrar15 = {
-    name = Khartu_u_l
+    name = Dru_u_hin
 
     dynasty_house = house_thrar_mablad_dum
     religion = faith_eastern_khazad
@@ -5465,15 +6134,15 @@ thirdlineofthrar15 = {
 
     trait = education_stewardship_4
 
-    2242.8.21 = {
+    2181.8.21 = {
         birth = yes
     }
 
-    2319.3.7 = {
+    2281.3.7 = {
         add_spouse = thirdlineofthrar16
     }
 
-    2469.8.5 = {
+    2431.8.5 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -5500,17 +6169,17 @@ thirdlineofthrar16 = {
 
     trait = education_martial_3
 
-    2241.10.24 = {
+    2179.10.24 = {
         birth = yes
     }
 
-    2466.3.10 = {
+    2430.3.10 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 thirdlineofthrar17 = {
-    name = Dhru_u_l
+    name = Na_a_hin
 
     dynasty_house = house_thrar_mablad_dum
     religion = faith_eastern_khazad
@@ -5534,20 +6203,20 @@ thirdlineofthrar17 = {
 
     trait = education_stewardship_4
 
-    2354.12.2 = {
+    2282.12.2 = {
         birth = yes
     }
 
-    2472.3.12 = {
-        add_spouse = thirdlineofthrar18
+    2378.3.12 = {
+        add_spouse = thirdlineofthrar17wife
     }
 
-    2576.4.21 = {
+    2537.4.21 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-thirdlineofthrar18 = {
+thirdlineofthrar17wife = {
     name = Rhi_i_lena_a_
     female = yes
 
@@ -5569,24 +6238,93 @@ thirdlineofthrar18 = {
 
     trait = education_intrigue_2
 
-    2352.4.20 = {
+    2289.4.20 = {
         birth = yes
     }
 
-    2589.9.18 = {
+    2542.9.18 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-thirdlineofthrar19 = {
-    name = Shirra_a_n
+thirdlineofthrar18 = {
+    name = Bhroda_a_
 
     dynasty_house = house_thrar_mablad_dum
     religion = faith_eastern_khazad
     culture = blacklocks
 
     father = thirdlineofthrar17
-    mother = thirdlineofthrar18
+    mother = thirdlineofthrar17wife
+
+    sexuality = heterosexual
+
+    trait = stubborn
+    trait = gregarious
+    trait = cynical
+
+    diplomacy = 7
+    martial = 4
+    stewardship = 6
+    intrigue = 5
+    learning = 5
+    prowess = 3
+
+    trait = education_diplomacy_4
+
+    2380.8.5 = {
+        birth = yes
+    }
+
+    2480.7.29 = {
+        add_spouse = thirdlineofthrar18wife
+    }
+
+    2633.2.25 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+thirdlineofthrar18wife = {
+    name = Punvi_i_
+    female = yes
+
+    religion = faith_eastern_khazad
+    culture = blacklocks
+
+    sexuality = heterosexual
+
+    trait = stubborn
+    trait = deceitful
+    trait = ambitious
+
+    diplomacy = 3
+    martial = 2
+    stewardship = 6
+    intrigue = 5
+    learning = 6
+    prowess = 3
+
+    trait = education_stewardship_2
+
+    2375.9.23 = {
+        birth = yes
+    }
+
+    2630.5.10 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+thirdlineofthrar19 = {
+    name = Bru_u_hin
+
+    dynasty_house = house_thrar_mablad_dum
+    religion = faith_eastern_khazad
+    culture = blacklocks
+
+    father = thirdlineofthrar18
+    mother = thirdlineofthrar18wife
 
     sexuality = heterosexual
 
@@ -5605,13 +6343,16 @@ thirdlineofthrar19 = {
 
     2487.1.24 = {
         birth = yes
+        effect = {
+            add_character_modifier = reflection_of_thrar
+		}
     }
 
-    2623.5.5 = {
+    2633.5.5 = {
         add_spouse = thirdlineofthrar20
     }
 
-    2723.12.5 = {
+    2758.12.5 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -5638,17 +6379,17 @@ thirdlineofthrar20 = {
 
     trait = education_martial_1
 
-    2487.6.15 = {
+    2506.6.15 = {
         birth = yes
     }
 
-    2729.11.9 = {
+    2757.11.9 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 thirdlineofthrar21 = {
-    name = Ghu_u_r
+    name = Na_a_rn
 
     dynasty_house = house_thrar_mablad_dum
     religion = faith_eastern_khazad
@@ -5672,15 +6413,15 @@ thirdlineofthrar21 = {
 
     trait = education_martial_4
 
-    2635.8.9 = {
+    2645.8.9 = {
         birth = yes
     }
 
-    2738.11.1 = {
+    2782.11.1 = {
         add_spouse = thirdlineofthrar22
     }
 
-    2874.8.24 = {
+    2902.8.24 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -5707,17 +6448,17 @@ thirdlineofthrar22 = {
 
     trait = education_martial_3
 
-    2638.8.2 = {
+    2649.8.2 = {
         birth = yes
     }
 
-    2870.2.23 = {
+    2904.2.23 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 thirdlineofthrar23 = {
-    name = Rho_o_lang
+    name = Naldin
 
     dynasty_house = house_thrar_mablad_dum
     religion = faith_eastern_khazad
@@ -5741,7 +6482,7 @@ thirdlineofthrar23 = {
 
     trait = education_martial_3
 
-    2784.4.18 = {
+    2774.4.18 = {
         birth = yes
     }
 
@@ -5786,7 +6527,7 @@ thirdlineofthrar24 = {
 }
 
 thirdlineofthrar25 = {
-    name = Mho_o_narla_a_n
+    name = Na_a_hin
 
     dynasty_house = house_thrar_mablad_dum
     religion = faith_eastern_khazad
@@ -5810,20 +6551,20 @@ thirdlineofthrar25 = {
 
     trait = education_intrigue_3
 
-    2930.11.22 = {
+    2883.11.22 = {
         birth = yes
     }
 
-    3061.3.9 = {
-        add_spouse = thirdlineofthrar26
+    2999.3.9 = {
+        add_spouse = thirdlineofthrar25wife
     }
 
-    3158.9.23 = {
+    3138.9.23 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-thirdlineofthrar26 = {
+thirdlineofthrar25wife = {
     name = Songhli_i_s
     female = yes
 
@@ -5845,24 +6586,93 @@ thirdlineofthrar26 = {
 
     trait = education_stewardship_4
 
-    2932.12.26 = {
+    2890.12.26 = {
         birth = yes
     }
 
-    3164.9.4 = {
+    3139.9.4 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-thirdlineofthrar27 = {
-    name = Alau_u_ph
+thirdlineofthrar26 = {
+    name = Vella_a_
 
     dynasty_house = house_thrar_mablad_dum
     religion = faith_eastern_khazad
     culture = blacklocks
 
     father = thirdlineofthrar25
-    mother = thirdlineofthrar26
+    mother = thirdlineofthrar25wife
+
+    sexuality = heterosexual
+
+    trait = calm
+    trait = patient
+    trait = greedy
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 6
+    intrigue = 5
+    learning = 7
+    prowess = 6
+
+    trait = education_learning_3
+
+    2999.5.15 = {
+        birth = yes
+    }
+
+    3093.7.2 = {
+        add_spouse = thirdlineofthrar26wife
+    }
+
+    3248.12.23 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+thirdlineofthrar26wife = {
+    name = Bhroha_a_
+    female = yes
+
+    religion = faith_eastern_khazad
+    culture = blacklocks
+
+    sexuality = heterosexual
+
+    trait = diligent
+    trait = brave
+    trait = patient
+
+    diplomacy = 3
+    martial = 6
+    stewardship = 3
+    intrigue = 5
+    learning = 5
+    prowess = 4
+
+    trait = education_martial_2
+
+    2999.10.3 = {
+        birth = yes
+    }
+
+    3253.4.16 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+thirdlineofthrar27 = {
+    name = Bhroda_a_
+
+    dynasty_house = house_thrar_mablad_dum
+    religion = faith_eastern_khazad
+    culture = blacklocks
+
+    father = thirdlineofthrar26
+    mother = thirdlineofthrar26wife
 
     sexuality = heterosexual
 
@@ -5879,24 +6689,15 @@ thirdlineofthrar27 = {
 
     trait = education_intrigue_1
 
-    3061.11.11 = {
+    3095.11.11 = {
         birth = yes
-    }
-
-    3062.7.21 = {
-        give_nickname = nick_the_tactician
-        effect = {
-            add_character_flag = {
-                flag = had_nickname_event
-            }
-        }
     }
 
     3171.3.27 = {
         add_spouse = thirdlineofthrar28
     }
 
-    3307.9.7 = {
+    3347.9.7 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -5923,17 +6724,17 @@ thirdlineofthrar28 = {
 
     trait = education_diplomacy_2
 
-    3060.2.11 = {
+    3090.2.11 = {
         birth = yes
     }
 
-    3297.9.25 = {
+    3341.9.25 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 thirdlineofthrar29 = {
-    name = Bhalri_i_m
+    name = Bru_u_nin
 
     dynasty_house = house_thrar_mablad_dum
     religion = faith_eastern_khazad
@@ -5965,7 +6766,7 @@ thirdlineofthrar29 = {
         add_spouse = thirdlineofthrar30
     }
 
-    3439.10.9 = {
+    3449.10.9 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -6016,27 +6817,31 @@ thirdlineofthrar31 = {
     sexuality = heterosexual
 
     trait = generous
-    trait = fickle
-    trait = temperate
+    trait = diligent
+    trait = just
 
     diplomacy = 6
-    martial = 3
-    stewardship = 3
-    intrigue = 1
-    learning = 2
-    prowess = 4
+    martial = 5
+    stewardship = 8
+    intrigue = 6
+    learning = 6
+    prowess = 8
 
-    trait = education_diplomacy_1
-
+    trait = education_stewardship_5
+    trait = lifestyle_artifact_crafting
+    trait = lifestyle_miner
     3324.10.8 = {
         birth = yes
+        effect = {
+            add_character_modifier = reflection_of_thrar
+		}
     }
 
-    3394.8.7 = {
+    3345.8.7 = {
         add_spouse = thirdlineofthrar32
     }
 
-    3459.10.9 = {
+    3447.10.9 = {
         give_nickname = nick_the_magnificent
         effect = {
             add_character_flag = {
@@ -6045,7 +6850,7 @@ thirdlineofthrar31 = {
         }
     }
 
-    3557.11.12 = {
+    3611.11.12 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -6072,17 +6877,17 @@ thirdlineofthrar32 = {
 
     trait = education_martial_3
 
-    3321.4.18 = {
+    3327.4.18 = {
         birth = yes
     }
 
-    3543.6.7 = {
+    3578.6.7 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 thirdlineofthrar33 = {
-    name = Vhe_e_noye_e_
+    name = Ra_a_uhe_e_n
 
     dynasty_house = house_thrar_mablad_dum
     religion = faith_eastern_khazad
@@ -6106,15 +6911,15 @@ thirdlineofthrar33 = {
 
     trait = education_martial_4
 
-    3407.1.17 = {
+    3449.1.17 = {
         birth = yes
     }
 
-    3505.2.1 = {
+    3538.2.1 = {
         add_spouse = thirdlineofthrar34
     }
 
-    3641.11.9 = {
+    3702.11.9 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -6141,17 +6946,17 @@ thirdlineofthrar34 = {
 
     trait = education_stewardship_1
 
-    3404.2.13 = {
+    3443.2.13 = {
         birth = yes
     }
 
-    3650.7.12 = {
+    3699.7.12 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 thirdlineofthrar35 = {
-    name = Akhu_u_ta
+    name = Soze_e_n
 
     dynasty_house = house_thrar_mablad_dum
     religion = faith_eastern_khazad
@@ -6162,28 +6967,28 @@ thirdlineofthrar35 = {
 
     sexuality = heterosexual
 
-    trait = deceitful
+    trait = content
     trait = fickle
-    trait = trusting
+    trait = chaste
 
-    diplomacy = 4
-    martial = 5
-    stewardship = 7
+    diplomacy = 5
+    martial = 4
+    stewardship = 6
     intrigue = 4
-    learning = 5
-    prowess = 6
+    learning = 6
+    prowess = 5
 
-    trait = education_stewardship_2
+    trait = education_learning_3
 
-    3506.10.26 = {
+    3539.10.26 = {
         birth = yes
     }
 
-    3588.2.16 = {
+    3622.2.16 = {
         add_spouse = thirdlineofthrar36
     }
 
-    3740.3.14 = {
+    3792.3.14 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -6210,17 +7015,17 @@ thirdlineofthrar36 = {
 
     trait = education_martial_2
 
-    3508.2.15 = {
+    3543.2.15 = {
         birth = yes
     }
 
-    3752.1.25 = {
+    3795.1.25 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 thirdlineofthrar37 = {
-    name = Bhofo_o_r
+    name = Sulla_a_
 
     dynasty_house = house_thrar_mablad_dum
     religion = faith_eastern_khazad
@@ -6244,15 +7049,15 @@ thirdlineofthrar37 = {
 
     trait = education_martial_2
 
-    3639.7.2 = {
+    3656.7.2 = {
         birth = yes
     }
 
-    3715.3.1 = {
+    3770.3.1 = {
         add_spouse = thirdlineofthrar38
     }
 
-    3874.9.6 = {
+    3908.9.6 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -6279,17 +7084,17 @@ thirdlineofthrar38 = {
 
     trait = education_diplomacy_2
 
-    3637.8.1 = {
+    3657.8.1 = {
         birth = yes
     }
 
-    3865.12.18 = {
+    3910.12.18 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 thirdlineofthrar39 = {
-    name = Dhendra_a_
+    name = Bhroda_a_
 
     dynasty_house = house_thrar_mablad_dum
     religion = faith_eastern_khazad
@@ -6321,7 +7126,7 @@ thirdlineofthrar39 = {
         add_spouse = thirdlineofthrar40
     }
 
-    3996.9.4 = {
+    4026.9.4 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -6352,13 +7157,13 @@ thirdlineofthrar40 = {
         birth = yes
     }
 
-    4013.2.24 = {
+    4022.2.24 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 thirdlineofthrar41 = {
-    name = Alae_e_kh
+    name = Dru_u_hin
 
     dynasty_house = house_thrar_mablad_dum
     religion = faith_eastern_khazad
@@ -6382,7 +7187,7 @@ thirdlineofthrar41 = {
 
     trait = education_stewardship_4
 
-    3900.1.7 = {
+    3899.1.7 = {
         birth = yes
     }
 
@@ -6421,13 +7226,13 @@ thirdlineofthrar42 = {
         birth = yes
     }
 
-    4134.7.5 = {
+    4154.7.5 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 thirdlineofthrar43 = {
-    name = Babhu_u_ta
+    name = Ra_a_uhe_e_n
 
     dynasty_house = house_thrar_mablad_dum
     religion = faith_eastern_khazad
@@ -6451,7 +7256,7 @@ thirdlineofthrar43 = {
 
     trait = education_stewardship_4
 
-    4021.1.8 = {
+    4012.1.8 = {
         birth = yes
     }
 
@@ -6490,13 +7295,13 @@ thirdlineofthrar44 = {
         birth = yes
     }
 
-    4244.6.3 = {
+    4269.6.3 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 thirdlineofthrar45 = {
-    name = Balkha_a_
+    name = Na_a_rn
 
     dynasty_house = house_thrar_mablad_dum
     religion = faith_eastern_khazad
@@ -6520,7 +7325,7 @@ thirdlineofthrar45 = {
 
     trait = education_stewardship_1
 
-    4156.7.4 = {
+    4136.7.4 = {
         birth = yes
     }
 
@@ -6528,7 +7333,7 @@ thirdlineofthrar45 = {
         add_spouse = thirdlineofthrar46
     }
 
-    4403.8.8 = {
+    4393.8.8 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -6555,17 +7360,17 @@ thirdlineofthrar46 = {
 
     trait = education_intrigue_2
 
-    4154.5.5 = {
+    4144.5.5 = {
         birth = yes
     }
 
-    4391.4.27 = {
+    4397.4.27 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 thirdlineofthrar47 = {
-    name = Phibu_u_l
+    name = A_A_rn
 
     dynasty_house = house_thrar_mablad_dum
     religion = faith_eastern_khazad
@@ -6597,7 +7402,7 @@ thirdlineofthrar47 = {
         add_spouse = thirdlineofthrar48
     }
 
-    4467.4.28 = {
+    4507.4.28 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -6628,13 +7433,13 @@ thirdlineofthrar48 = {
         birth = yes
     }
 
-    4475.8.27 = {
+    4495.8.27 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 thirdlineofthrar49 = {
-    name = Dhara_a_m
+    name = A_A_gor
 
     dynasty_house = house_thrar_mablad_dum
     religion = faith_eastern_khazad
@@ -6662,11 +7467,11 @@ thirdlineofthrar49 = {
         birth = yes
     }
 
-    4506.4.11 = {
+    4479.4.11 = {
         add_spouse = thirdlineofthrar50
     }
 
-    4615.8.10 = {
+    4621.8.10 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -6697,13 +7502,13 @@ thirdlineofthrar50 = {
         birth = yes
     }
 
-    4605.1.6 = {
+    4623.1.6 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 thirdlineofthrar51 = {
-    name = Amhi_i_s
+    name = A_A_tor
 
     dynasty_house = house_thrar_mablad_dum
     religion = faith_eastern_khazad
@@ -6727,11 +7532,11 @@ thirdlineofthrar51 = {
 
     trait = education_diplomacy_1
 
-    4514.4.16 = {
+    4484.4.16 = {
         birth = yes
     }
 
-    4646.4.4 = {
+    4582.4.4 = {
         add_spouse = thirdlineofthrar52
     }
 
@@ -6762,7 +7567,7 @@ thirdlineofthrar52 = {
 
     trait = education_stewardship_2
 
-    4514.12.12 = {
+    4487.12.12 = {
         birth = yes
     }
 
@@ -6772,7 +7577,7 @@ thirdlineofthrar52 = {
 }
 
 thirdlineofthrar53 = {
-    name = Khi_i_ria_a_n
+    name = Ra_a_uhe_e_n
 
     dynasty_house = house_thrar_mablad_dum
     religion = faith_eastern_khazad
@@ -6796,15 +7601,15 @@ thirdlineofthrar53 = {
 
     trait = education_intrigue_2
 
-    4657.9.5 = {
+    4585.9.5 = {
         birth = yes
     }
 
-    4746.3.21 = {
+    4683.3.21 = {
         add_spouse = thirdlineofthrar54
     }
 
-    4877.12.1 = {
+    4837.12.1 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -6831,17 +7636,17 @@ thirdlineofthrar54 = {
 
     trait = education_martial_1
 
-    4655.8.11 = {
+    4580.8.11 = {
         birth = yes
     }
 
-    4899.6.22 = {
+    4833.6.22 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 thirdlineofthrar55 = {
-    name = Dha_a_rim
+    name = Ru_u_hin
 
     dynasty_house = house_thrar_mablad_dum
     religion = faith_eastern_khazad
@@ -6865,21 +7670,21 @@ thirdlineofthrar55 = {
 
     trait = education_learning_2
 
-    4751.9.19 = {
+    4685.9.19 = {
         birth = yes
     }
 
-    4856.7.22 = {
-        add_spouse = thirdlineofthrar56
+    4780.1.22 = {
+        add_spouse = thirdlineofthrar55wife
     }
 
-    4991.1.14 = {
+    4938.1.14 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-thirdlineofthrar56 = {
-    name = Ghuri_i_m
+thirdlineofthrar55wife = {
+    name = Zroha_a_
     female = yes
 
     religion = faith_eastern_khazad
@@ -6900,26 +7705,99 @@ thirdlineofthrar56 = {
 
     trait = education_diplomacy_2
 
-    4750.12.11 = {
+    4687.12.11 = {
         birth = yes
     }
 
-    4987.6.25 = {
+    4940.6.25 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-thirdlineofthrar57 = {
+thirdlineofthrar56 = {
     name = Dru_u_hin
 
     dynasty_house = house_thrar_mablad_dum
     religion = faith_eastern_khazad
     culture = blacklocks
 
-    dna = druhin_II_father_of_thrar_V_dna
-
     father = thirdlineofthrar55
-    mother = thirdlineofthrar56
+    mother = thirdlineofthrar55wife
+
+    sexuality = heterosexual
+
+    trait = diligent
+    trait = gregarious
+    trait = paranoid
+
+    diplomacy = 8
+    martial = 5
+    stewardship = 6
+    intrigue = 6
+    learning = 6
+    prowess = 6
+
+    trait = education_diplomacy_4
+
+    4780.10.24 = {
+        birth = yes
+        effect = {
+            add_character_modifier = reflection_of_thrar
+		}
+    }
+
+    4874.1.22 = {
+        add_spouse = thirdlineofthrar56wife
+    }
+
+    5037.6.21 = { # Dies in the eruption of Mablâd-dûm
+        trait = burned
+        death = { death_reason = death_burned }
+    }
+}
+
+thirdlineofthrar56wife = {
+    name = Ghuri_i_m
+    female = yes
+
+    religion = faith_eastern_khazad
+    culture = blacklocks
+
+    sexuality = heterosexual
+
+    trait = cynical
+    trait = honest
+    trait = patient
+
+    diplomacy = 6
+    martial = 3
+    stewardship = 5
+    intrigue = 7
+    learning = 5
+    prowess = 3
+
+    trait = education_intrigue_3
+
+    4776.12.11 = {
+        birth = yes
+    }
+
+    5028.6.25 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+thirdlineofthrar57 = {
+    name = Bru_u_nin
+
+    dynasty_house = house_thrar_mablad_dum
+    religion = faith_eastern_khazad
+    culture = blacklocks
+
+    dna = brunin_father_of_thrar_V_dna
+
+    father = thirdlineofthrar56
+    mother = thirdlineofthrar56wife
 
     sexuality = heterosexual
 
@@ -7007,11 +7885,11 @@ lineofthrarV = { # Thrar V
     diplomacy = 9
     martial = 9
     stewardship = 7
-    intrigue = 4
-    learning = 5
+    intrigue = 6
+    learning = 7
     prowess = 5
 
-    trait = education_stewardship_4
+    trait = education_stewardship_5
 
     4996.12.25 = {
         birth = yes
@@ -7031,7 +7909,7 @@ lineofthrarV = { # Thrar V
         }
     }
 
-    5043.4.12 = {
+    5120.4.12 = {
         add_spouse = thirdlineofthrar60
     }
 
@@ -7041,7 +7919,7 @@ lineofthrarV = { # Thrar V
 }
 
 thirdlineofthrar60 = {
-    name = Ao_o_ki_i_
+    name = Bhroha_a_
     female = yes
 
     religion = faith_eastern_khazad
@@ -7062,17 +7940,17 @@ thirdlineofthrar60 = {
 
     trait = education_diplomacy_4
 
-    4973.3.8 = {
+    5005.3.8 = {
         birth = yes
     }
 
-    5196.2.3 = {
+    5262.2.3 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 thirdlineofthrar61 = {
-    name = Akhu_u_ta
+    name = Bhroda_a_
 
     dynasty = dynasty_thrar
     religion = faith_eastern_khazad
@@ -7084,27 +7962,132 @@ thirdlineofthrar61 = {
     sexuality = heterosexual
 
     trait = wrathful
-    trait = just
+    trait = diligent
     trait = impatient
 
+    trait = irritable
+
     diplomacy = 4
-    martial = 2
-    stewardship = 5
+    martial = 3
+    stewardship = 6
     intrigue = 4
     learning = 1
     prowess = 5
 
-    trait = education_stewardship_1
+    trait = education_stewardship_3
+    trait = cannot_marry
 
-    5123.7.20 = {
+    5103.7.20 = {
         birth = yes
     }
 
-    5267.4.6 = {
+    5362.9.9 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+thirdlineofthrar61b = {
+    name = Bhari_i_
+
+    dynasty = dynasty_thrar
+    religion = faith_eastern_khazad
+    culture = blacklocks
+
+    father = lineofthrarV
+    mother = thirdlineofthrar60
+
+    sexuality = heterosexual
+
+    trait = arrogant
+    trait = vengeful
+    trait = brave
+
+    diplomacy = 4
+    martial = 3
+    stewardship = 6
+    intrigue = 4
+    learning = 1
+    prowess = 5
+
+    trait = education_martial_2
+
+    5117.4.3 = {
+        birth = yes
+    }
+
+    5231.11.16 = { #Dies in skirmishes against the Goblins of Rúmunkhal
+        death = { death_reason = death_battle }
+    }
+}
+
+thirdlineofthrar61c = {
+    name = Bru_u_nin
+
+    dynasty = dynasty_thrar
+    religion = faith_eastern_khazad
+    culture = blacklocks
+
+    father = lineofthrarV
+    mother = thirdlineofthrar60
+
+    sexuality = heterosexual
+
+    trait = stubborn
+    trait = just
+    trait = zealous
+
+    diplomacy = 6
+    martial = 4
+    stewardship = 5
+    intrigue = 5
+    learning = 7
+    prowess = 5
+
+    trait = education_learning_3
+
+    5128.5.30 = {
+        birth = yes
+    }
+
+    5241.10.6 = {
         add_spouse = thirdlineofthrar62
     }
 
-    5362.9.9 = {
+    5379.8.23 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+thirdlineofthrar61d = {
+    name = Bhorhu_u_m
+
+    dynasty = dynasty_thrar
+    religion = faith_eastern_khazad
+    culture = blacklocks
+
+    father = lineofthrarV
+    mother = thirdlineofthrar60
+
+    sexuality = heterosexual
+
+    trait = gregarious
+    trait = content
+    trait = gluttonous
+
+    diplomacy = 7
+    martial = 3
+    stewardship = 4
+    intrigue = 4
+    learning = 6
+    prowess = 2
+
+    trait = education_diplomacy_4
+
+    5140.6.13 = {
+        birth = yes
+    }
+
+    5394.11.5 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -7131,43 +8114,47 @@ thirdlineofthrar62 = {
 
     trait = education_learning_1
 
-    5125.11.11 = {
+    5145.11.11 = {
         birth = yes
     }
 
-    5370.10.12 = {
+    5379.8.23 = {
+        trait = widowed
+    }
+
+    5398.10.12 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 thirdlineofthrar63 = {
-    name = Urduzi_i_r
+    name = Dru_u_hin
 
     dynasty = dynasty_thrar
     religion = faith_eastern_khazad
     culture = blacklocks
 
-    dna = urduzir_ROA_dna
+    dna = druhin_IV_ROA_dna
 
-    father = thirdlineofthrar61
+    father = thirdlineofthrar61c
     mother = thirdlineofthrar62
 
     sexuality = heterosexual
 
-    trait = vengeful
-    trait = lazy
     trait = calm
+    trait = patient
+    trait = vengeful
 
-    diplomacy = 3
-    martial = 5
+    diplomacy = 8
+    martial = 6
     stewardship = 7
-    intrigue = 4
-    learning = 5
-    prowess = 4
+    intrigue = 6
+    learning = 8
+    prowess = 8
 
-    trait = education_stewardship_1
+    trait = education_stewardship_3
 
-    5272.12.18 = {
+    5242.12.18 = {
         birth = yes
     }
 
@@ -7175,13 +8162,13 @@ thirdlineofthrar63 = {
         add_spouse = thirdlineofthrar64
     }
 
-    5522.3.5 = {
+    5499.3.5 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 thirdlineofthrar64 = {
-    name = Izinduphe_e_l
+    name = Gi_i_ta
     female = yes
 
     religion = faith_eastern_khazad
@@ -7202,17 +8189,17 @@ thirdlineofthrar64 = {
 
     trait = education_stewardship_3
 
-    5274.1.28 = {
+    5244.1.28 = {
         birth = yes
     }
 
-    5515.12.18 = {
+    5499.12.18 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 thirdlineofthrar65 = {
-    name = Mu_u_razo_o_r
+    name = Vru_u_hin
 
     dynasty = dynasty_thrar
     religion = faith_eastern_khazad
@@ -7223,28 +8210,32 @@ thirdlineofthrar65 = {
 
     sexuality = heterosexual
 
-    trait = lazy
-    trait = arbitrary
-    trait = generous
+    trait = gregarious
+    trait = brave
+    trait = cynical
 
-    diplomacy = 3
+    diplomacy = 8
     martial = 7
-    stewardship = 3
-    intrigue = 4
-    learning = 5
-    prowess = 5
+    stewardship = 6
+    intrigue = 6
+    learning = 7
+    prowess = 10
 
-    trait = education_martial_3
+    trait = education_martial_4
+    trait = strong
 
-    5392.8.28 = {
+    5357.8.28 = {
         birth = yes
+        effect = {
+            add_character_modifier = reflection_of_thrar
+		}
     }
 
-    5465.7.28 = {
+    5492.7.28 = {
         add_spouse = thirdlineofthrar66
     }
 
-    5633.3.26 = {
+    5625.3.26 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -7271,17 +8262,17 @@ thirdlineofthrar66 = {
 
     trait = education_martial_4
 
-    5391.6.8 = {
+    5371.6.8 = {
         birth = yes
     }
 
-    5632.6.22 = {
+    5623.6.22 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 thirdlineofthrar67 = {
-    name = Sa_a_milya_a_n
+    name = A_A_gor
 
     dynasty = dynasty_thrar
     religion = faith_eastern_khazad
@@ -7305,15 +8296,15 @@ thirdlineofthrar67 = {
 
     trait = education_martial_3
 
-    5514.9.4 = {
+    5492.9.4 = {
         birth = yes
     }
 
-    5655.7.3 = {
+    5625.7.3 = {
         add_spouse = thirdlineofthrar68
     }
 
-    5735.5.10 = {
+    5741.5.10 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -7340,17 +8331,17 @@ thirdlineofthrar68 = {
 
     trait = education_intrigue_4
 
-    5511.6.6 = {
+    5508.6.6 = {
         birth = yes
     }
 
-    5737.7.16 = {
+    5757.7.16 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 thirdlineofthrar69 = {
-    name = Go_o_dratho_o_r
+    name = Imrakho_o_r
 
     dynasty = dynasty_thrar
     religion = faith_eastern_khazad
@@ -7374,15 +8365,15 @@ thirdlineofthrar69 = {
 
     trait = education_martial_2
 
-    5655.6.28 = {
+    5625.6.28 = {
         birth = yes
     }
 
-    5742.1.20 = {
+    5727.1.20 = {
         add_spouse = thirdlineofthrar70
     }
 
-    5891.7.20 = {
+    5876.7.20 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -7409,17 +8400,17 @@ thirdlineofthrar70 = {
 
     trait = education_martial_3
 
-    5657.7.15 = {
+    5632.7.15 = {
         birth = yes
     }
 
-    5885.1.16 = {
+    5879.1.16 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 thirdlineofthrar71 = {
-    name = Ruadova_a_n
+    name = Go_o_dratho_o_r
 
     dynasty = dynasty_thrar
     religion = faith_eastern_khazad
@@ -7443,20 +8434,20 @@ thirdlineofthrar71 = {
 
     trait = education_learning_1
 
-    5806.5.2 = {
+    5730.5.2 = {
         birth = yes
     }
 
-    5940.4.3 = {
-        add_spouse = thirdlineofthrar72
+    5836.4.3 = {
+        add_spouse = thirdlineofthrar71wife
     }
 
-    6027.11.15 = {
+    5980.11.15 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-thirdlineofthrar72 = {
+thirdlineofthrar71wife = {
     name = Ruzika
     female = yes
 
@@ -7478,24 +8469,93 @@ thirdlineofthrar72 = {
 
     trait = education_stewardship_3
 
-    5807.11.10 = {
+    5727.11.10 = {
         birth = yes
     }
 
-    6054.6.23 = {
+    5979.6.23 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
-thirdlineofthrar73 = {
-    name = Yargize_e_n
+thirdlineofthrar72 = {
+    name = Kho_o_r
 
     dynasty = dynasty_thrar
     religion = faith_eastern_khazad
     culture = blacklocks
 
     father = thirdlineofthrar71
-    mother = thirdlineofthrar72
+    mother = thirdlineofthrar71wife
+
+    sexuality = heterosexual
+
+    trait = calm
+    trait = ambitious
+    trait = greedy
+
+    diplomacy = 7
+    martial = 5
+    stewardship = 5
+    intrigue = 6
+    learning = 4
+    prowess = 7
+
+    trait = education_diplomacy_4
+
+    5838.5.21 = {
+        birth = yes
+    }
+
+    5966.10.19 = {
+        add_spouse = thirdlineofthrar72wife
+    }
+
+    6091.8.3 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+thirdlineofthrar72wife = {
+    name = Jochhi
+    female = yes
+
+    religion = faith_eastern_khazad
+    culture = blacklocks
+
+    sexuality = heterosexual
+
+    trait = patient
+    trait = deceitful
+    trait = calm
+
+    diplomacy = 4
+    martial = 10
+    stewardship = 5
+    intrigue = 6
+    learning = 3
+    prowess = 2
+
+    trait = education_intrigue_4
+
+    5847.7.17 = {
+        birth = yes
+    }
+
+    6093.3.30 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+thirdlineofthrar73 = {
+    name = Khazra_a_d
+
+    dynasty = dynasty_thrar
+    religion = faith_eastern_khazad
+    culture = blacklocks
+
+    father = thirdlineofthrar72
+    mother = thirdlineofthrar72wife
 
     sexuality = heterosexual
 
@@ -7512,7 +8572,7 @@ thirdlineofthrar73 = {
 
     trait = education_diplomacy_3
 
-    5949.11.2 = {
+    5967.11.2 = {
         birth = yes
     }
 
@@ -7520,7 +8580,7 @@ thirdlineofthrar73 = {
         add_spouse = thirdlineofthrar74
     }
 
-    6174.1.17 = {
+    6215.1.17 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -7547,17 +8607,17 @@ thirdlineofthrar74 = {
 
     trait = education_martial_4
 
-    5947.12.12 = {
+    5977.12.12 = {
         birth = yes
     }
 
-    6194.7.4 = {
+    6226.7.4 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 thirdlineofthrar75 = {
-    name = Narkuzi_i_r
+    name = Zasa_a_n
 
     dynasty = dynasty_thrar
     religion = faith_eastern_khazad
@@ -7570,7 +8630,7 @@ thirdlineofthrar75 = {
 
     trait = temperate
     trait = compassionate
-    trait = craven
+    trait = chaste
 
     diplomacy = 3
     martial = 4
@@ -7581,18 +8641,18 @@ thirdlineofthrar75 = {
 
     trait = education_learning_3
 
-    6092.11.28 = {
+    6082.11.28 = {
         birth = yes
         effect = {
 			add_character_flag = historically_conceived_dorfdad # Much more likely to sire dwarven father
 		}
     }
 
-    6195.2.19 = {
+    6213.2.19 = {
         add_spouse = thirdlineofthrar76
     }
 
-    6321.4.2 = {
+    6338.4.2 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -7619,11 +8679,11 @@ thirdlineofthrar76 = {
 
     trait = education_stewardship_2
 
-    6090.4.1 = {
+    6089.4.1 = {
         birth = yes
     }
 
-    6312.4.23 = {
+    6342.4.23 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -7657,7 +8717,7 @@ lineofthrarVI = { # Thrar VI
 
 	trait = education_martial_4
 
-    6283.2.16 = {
+    6222.2.16 = {
         birth = yes
         give_nickname = nick_the_valiant_thrar_VI
         effect = {
@@ -7668,7 +8728,7 @@ lineofthrarVI = { # Thrar VI
         }
     }
 
-    6353.9.9 = {
+    6342.9.9 = {
         add_spouse = thirdlineofthrar78
     }
 
@@ -7703,13 +8763,13 @@ thirdlineofthrar78 = {
         birth = yes
     }
 
-    6429.10.13 = {
+    6488.10.13 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 thirdlineofthrar79 = {
-    name = Doyzu_u_r
+    name = Dru_u_hin
 
     dynasty = dynasty_thrar
     religion = faith_eastern_khazad
@@ -7733,7 +8793,7 @@ thirdlineofthrar79 = {
 
     trait = education_stewardship_2
 
-    6354.2.9 = {
+    6344.2.9 = {
         birth = yes
     }
 
@@ -7741,7 +8801,7 @@ thirdlineofthrar79 = {
         add_spouse = thirdlineofthrar80
     }
 
-    6547.10.1 = {
+    6593.10.1 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -7778,7 +8838,7 @@ thirdlineofthrar80 = {
 }
 
 thirdlineofthrar81 = {
-    name = Kroyru_u_r
+    name = Zuldin
 
     dynasty = dynasty_thrar
     religion = faith_eastern_khazad
@@ -7802,7 +8862,7 @@ thirdlineofthrar81 = {
 
     trait = education_stewardship_4
 
-    6435.10.15 = {
+    6467.10.15 = {
         birth = yes
     }
 
@@ -7810,7 +8870,7 @@ thirdlineofthrar81 = {
         add_spouse = thirdlineofthrar82
     }
 
-    6660.7.9 = {
+    6721.7.9 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -7837,17 +8897,17 @@ thirdlineofthrar82 = {
 
     trait = education_diplomacy_4
 
-    6436.10.7 = {
+    6468.10.7 = {
         birth = yes
     }
 
-    6662.4.6 = {
+    6719.4.6 = {
         death = { death_reason = death_natural_causes }
     }
 }
 
 thirdlineofthrar83 = {
-    name = Be_e_lzagar
+    name = Zasa_a_n
 
     dynasty = dynasty_thrar
     religion = faith_eastern_khazad
@@ -7882,7 +8942,7 @@ thirdlineofthrar83 = {
         add_spouse = thirdlineofthrar84
     }
 
-    6807.4.25 = {
+    6833.4.25 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -7912,15 +8972,15 @@ thirdlineofthrar83a = {
 
     trait = education_intrigue_2
 
-    6599.10.1 = {
+    6589.10.1 = {
         birth = yes
     }
 
-    6743.11.17 = {
+    6708.11.17 = {
         add_spouse = thirdlineofthrar83b
     }
 
-    6828.1.17 = {
+    6840.1.17 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -7947,11 +9007,11 @@ thirdlineofthrar83b = {
 
     trait = education_intrigue_2
 
-    6626.5.28 = {
+    6606.5.28 = {
         birth = yes
     }
 
-    6913.12.8 = {
+    6859.12.8 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -7988,7 +9048,7 @@ thirdlineofthrar84 = {
 }
 
 thirdlineofthrar85 = {
-    name = Zasa_a_n
+    name = Be_e_lzagar
 
     dynasty = dynasty_thrar
     religion = faith_eastern_khazad
@@ -8014,7 +9074,7 @@ thirdlineofthrar85 = {
 
     trait = education_stewardship_2
 
-    6712.12.7 = {
+    6702.12.7 = {
         birth = yes
         lotr_set_signature_weapon_history_effect = { WEAPON = flag:sword }
     }
@@ -8023,7 +9083,7 @@ thirdlineofthrar85 = {
         add_spouse = thirdlineofthrar86
     }
 
-    6934.7.6 = {
+    6954.7.6 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -8094,7 +9154,7 @@ thirdlineofthrar87 = {
         add_spouse = thirdlineofthrar88
     }
 
-    7058.4.10 = {
+    7078.4.10 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -8238,13 +9298,13 @@ thirdlineofthrar91 = {
 }
 
 thirdlineofthrar92 = {
-    name = Balkutho_o_r
+    name = Bo_o_ratho_o_r
 
     dynasty = dynasty_thrar
     religion = faith_eastern_khazad
     culture = blacklocks
 
-    dna = balkuthor_son_of_adunabar_dna
+    dna = boruthor_son_of_adunabar_dna
 
     father = thirdlineofthrar87
     mother = thirdlineofthrar88
@@ -8279,7 +9339,7 @@ thirdlineofthrar92 = {
         add_spouse = thirdlineofthrar93
     }
 
-    7199.6.19 = {
+    7209.6.19 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -8391,7 +9451,7 @@ thirdlineofthrar95 = {
         trait = cannot_marry
     }
 
-    6958.6.1 = {
+    6963.6.1 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -8430,7 +9490,7 @@ thirdlineofthrar96 = {
         trait = cannot_marry
     }
 
-    6950.2.1 = {
+    6972.2.1 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -8550,15 +9610,15 @@ thirdlineofthrar99 = {
 
     trait = education_martial_3
 
-    6744.5.12 = {
+    6710.5.12 = {
         birth = yes
     }
 
-    6878.12.11 = {
+    6838.12.11 = {
         add_spouse = thirdlineofthrar100
     }
 
-    7017.7.15 = {
+    6963.7.15 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -8585,7 +9645,7 @@ thirdlineofthrar100 = {
 
     trait = education_stewardship_2
 
-    6861.10.14 = {
+    6729.10.14 = {
         birth = yes
     }
 
@@ -8619,7 +9679,7 @@ thirdlineofthrar101 = {
 
     trait = education_intrigue_1
 
-    6900.11.7 = {
+    6843.11.7 = {
         birth = yes
     }
 
@@ -8627,7 +9687,7 @@ thirdlineofthrar101 = {
         add_spouse = thirdlineofthrar102
     }
 
-    7237.11.23 = {
+    7098.11.23 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -8654,11 +9714,11 @@ thirdlineofthrar102 = {
 
     trait = education_martial_2
 
-    6903.11.2 = {
+    6858.11.2 = {
         birth = yes
     }
 
-    7213.1.14 = {
+    7085.1.14 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -8679,11 +9739,11 @@ thirdlineofthrar103 = {
         birth = yes
     }
 
-    7181.2.5 = {
+    7092.5 = {
         add_spouse = thirdlineofthrar104
     }
 
-    7267.9.17 = {
+    7237.9.17 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -8697,11 +9757,11 @@ thirdlineofthrar104 = {
 
     sexuality = heterosexual
 
-    7092.12.10 = {
+    6980.12.10 = {
         birth = yes
     }
 
-    7342.8.23 = {
+    7229.8.23 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -8719,11 +9779,11 @@ thirdlineofthrar105 = {
 
     sexuality = heterosexual
 
-    7002.5.28 = {
+    6992.5.28 = {
         birth = yes
     }
 
-    7278.8.9 = {
+    7247.8.9 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -8753,7 +9813,7 @@ thirdlineofthrar106 = {
 
     trait = education_intrigue_2
 
-    6751.12.5 = {
+    6717.12.5 = {
         birth = yes
     }
 
@@ -8792,12 +9852,15 @@ thirdlineofthrar107 = {
 
     trait = education_martial_3
 
-    6934.8.19 = {
+    6857.8.19 = {
         birth = yes
+    }
+
+    6954.7.6 = {
         employer = thirdlineofthrar87
     }
 
-    7160.3.27 = {
+    7111.3.27 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -8827,8 +9890,11 @@ thirdlineofthrar108 = {
 
     trait = education_martial_2
 
-    6951.7.10 = {
+    6861.7.10 = {
         birth = yes
+    }
+
+    6954.7.6 = {
         employer = thirdlineofthrar87
     }
 
@@ -8836,7 +9902,7 @@ thirdlineofthrar108 = {
         trait = cannot_marry
     }
 
-    7197.3.27 = {
+    7115.3.27 = {
         death = { death_reason = death_natural_causes }
     }
 }
@@ -9692,7 +10758,6 @@ lineofargan2 = {
         effect = {
 			add_character_flag = has_scripted_appearance
 			add_character_flag = no_headgear
-            add_character_modifier = reflection_of_thrar
             add_trait = lifestyle_blademaster
             add_trait = holy_warrior
             add_trait_xp = {
@@ -21421,7 +22486,7 @@ lineofvarakh102 = {
         birth = yes
     }
 
-    6934.7.6 = {
+    6954.7.6 = {
         employer = thirdlineofthrar87
     }
 
@@ -39812,7 +40877,7 @@ lineofthanul78 = {
         birth = yes
     }
 
-    6934.7.6 = {
+    6954.7.6 = {
         employer = thirdlineofthrar87
     }
 
@@ -39950,7 +41015,7 @@ lineofthanul82 = {
         birth = yes
     }
 
-    6934.7.6 = {
+    6954.7.6 = {
         employer = thirdlineofthrar87
     }
 
@@ -40029,7 +41094,7 @@ lineofthanul84 = {
         birth = yes
     }
 
-    6934.7.6 = {
+    6954.7.6 = {
         employer = thirdlineofthrar87
     }
 
