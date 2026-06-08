@@ -1153,7 +1153,7 @@ lotr_upgrade_holding_in_personal_realm_interaction = {
 			every_held_county = {
 				if = {
 					limit = {
-						title_province = { 
+						title_province = {
 							has_holding_type = tribal_holding
 							NOT = { has_building = tribe_02 }
 						}
@@ -1164,7 +1164,7 @@ lotr_upgrade_holding_in_personal_realm_interaction = {
 				}
 				else_if = {
 					limit = {
-						title_province = { 
+						title_province = {
 							has_holding_type = castle_holding
 							NOT = { has_building = castle_04 }
 						}
@@ -1175,7 +1175,7 @@ lotr_upgrade_holding_in_personal_realm_interaction = {
 				}
 				else_if = {
 					limit = {
-						title_province = { 
+						title_province = {
 							has_holding_type = elven_holding
 							NOT = { has_building = elven_settlement_07 }
 						}
@@ -1186,18 +1186,25 @@ lotr_upgrade_holding_in_personal_realm_interaction = {
 				}
 				else_if = {
 					limit = {
-						title_province = { 
+						title_province = {
 							has_holding_type = dwarven_holding
-							NOT = { has_building = dwarven_depths_10 }
 						}
 					}
-					title_province = {
-						replace_building_effect = dwarven_depths_10
+					if = {
+						limit = { this = duchy.title_capital_county }
+						title_province = {
+							replace_building_effect = dwarven_depths_10
+						}
+					}
+					else = {
+						title_province = {
+							replace_building_effect = dwarven_depths_05
+						}
 					}
 				}
 				else_if = {
 					limit = {
-						title_province = { 
+						title_province = {
 							has_holding_type = city_holding
 							NOT = { has_building = city_04 }
 						}
@@ -1208,7 +1215,7 @@ lotr_upgrade_holding_in_personal_realm_interaction = {
 				}
 				else_if = {
 					limit = {
-						title_province = { 
+						title_province = {
 							has_holding_type = church_holding
 							NOT = { has_building = temple_04 }
 						}
