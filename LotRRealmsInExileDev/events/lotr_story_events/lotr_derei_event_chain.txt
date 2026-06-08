@@ -1931,12 +1931,13 @@ derei.1026 = { # The Kharadunai reform!
         title:c_mispir.holder = {
             set_character_faith = faith:faith_gimileth
         }
+        culture = { save_scope_as = reformed_culture }
     }
 
     option = { # Sign it into law
         name = derei.1026.a
         root.dynasty = { add_dynasty_prestige = 500 }
-        culture = {
+        scope:reformed_culture = {
 			remove_culture_tradition = tradition_kharadunai
 			add_culture_tradition = tradition_reformed_kharadunai
 		}

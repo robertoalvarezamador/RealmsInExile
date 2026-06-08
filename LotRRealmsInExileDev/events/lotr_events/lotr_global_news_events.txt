@@ -1652,7 +1652,7 @@ news_event.0035 = {
 	title = news_event.0035.t
 	desc = news_event.0035.desc
 	theme = court
-	override_background = { reference = fp3_fullscreen_rekindle }
+	override_background = { reference = thani_hazad_struggle_unity }
 
 	trigger = { # we need to prevent this from firing for all players when a new player joins in MP
 		is_ai = no
@@ -2135,7 +2135,7 @@ news_event.0056 = {
 	title = news_event.0056.t
 	desc = news_event.0056.desc
 	theme = diplomacy
-	override_background = { reference = thani_hazad_struggle_start }
+	override_background = { reference = fp3_fullscreen_temper }
 
 	trigger = { # we need to prevent this from firing for all players when a new player joins in MP
 		is_ai = no
@@ -2553,32 +2553,35 @@ news_event.0067 = {
 	override_background = { reference = harad_desert }
 
 	immediate = { play_music_cue = "mx_cue_combat_2" }
-	option = {
-		trigger = {
-			faith_is_good = yes
-		}
-		name = news_event.0067.a
-	}
 
 	option = {
-		trigger = {
-			faith_is_neutral = yes
-		}
-		name = news_event.0067.b
-	}
-	option = {
-		trigger = {
-			faith_is_evil = yes
+		name = {
+			text = {
+				first_valid = {
+					triggered_desc = {
+						trigger = { faith_is_good = yes }
+						desc = news_event.0067.a
+					}
+					triggered_desc = {
+						trigger = { faith_is_evil = yes }
+						desc = news_event.0067.b
+					}
+					desc = news_event.0067.c
+				}
+			}
 		}
 		if = {
 			limit = {
-				root.culture = culture:variag
+				faith_is_evil = yes
+				OR = {
+					culture = culture:variag
+					culture = { any_parent_culture_or_above = { this = culture:variag } } #account for divergent cultures
+				}
 			}
 			stress_impact = {
 				base = minor_stress_impact_gain
 			}
 		}
-		name = news_event.0067.c
 	}
 
 
@@ -2604,22 +2607,20 @@ news_event.0068 = {
 	}
 
 	option = {
-		name = news_event.0068.a
-		trigger = {
-			faith_is_good = yes
-		}
-
-	}
-	option = {
-		name = news_event.0068.b
-		trigger = {
-			faith_is_neutral = yes
-		}
-	}
-	option = {
-		name = news_event.0068.c
-		trigger = {
-			faith_is_evil = yes
+		name = {
+			text = {
+				first_valid = {
+					triggered_desc = {
+						trigger = { faith_is_good = yes }
+						desc = news_event.0068.a
+					}
+					triggered_desc = {
+						trigger = { faith_is_evil = yes }
+						desc = news_event.0068.b
+					}
+					desc = news_event.0068.c
+				}
+			}
 		}
 	}
 }
@@ -2644,21 +2645,20 @@ news_event.0069 = {
 	}
 
 	option = {
-		name = news_event.0069.a
-		trigger = {
-			faith_is_good = yes
-		}
-	}
-	option = {
-		name = news_event.0069.b
-		trigger = {
-			faith_is_neutral = yes
-		}
-	}
-	option = {
-		name = news_event.0069.c
-		trigger = {
-			faith_is_evil = yes
+		name = {
+			text = {
+				first_valid = {
+					triggered_desc = {
+						trigger = { faith_is_good = yes }
+						desc = news_event.0069.a
+					}
+					triggered_desc = {
+						trigger = { faith_is_evil = yes }
+						desc = news_event.0069.b
+					}
+					desc = news_event.0069.c
+				}
+			}
 		}
 	}
 }
@@ -2791,21 +2791,20 @@ news_event.0071 = {
 	}
 
 	option = {
-		name = news_event.0071.a
-		trigger = {
-			faith_is_good = yes
-		}
-	}
-	option = {
-		name = news_event.0071.b
-		trigger = {
-			faith_is_neutral = yes
-		}
-	}
-	option = {
-		name = news_event.0071.c
-		trigger = {
-			faith_is_evil = yes
+		name = {
+			text = {
+				first_valid = {
+					triggered_desc = {
+						trigger = { faith_is_good = yes }
+						desc = news_event.0071.a
+					}
+					triggered_desc = {
+						trigger = { faith_is_evil = yes }
+						desc = news_event.0071.b
+					}
+					desc = news_event.0071.c
+				}
+			}
 		}
 	}
 }
@@ -2829,21 +2828,20 @@ news_event.0072 = {
 	}
 
 	option = {
-		name = news_event.0072.a
-		trigger = {
-			faith_is_good = yes
-		}
-	}
-	option = {
-		name = news_event.0072.b
-		trigger = {
-			faith_is_neutral = yes
-		}
-	}
-	option = {
-		name = news_event.0072.c
-		trigger = {
-			faith_is_evil = yes
+		name = {
+			text = {
+				first_valid = {
+					triggered_desc = {
+						trigger = { faith_is_good = yes }
+						desc = news_event.0072.a
+					}
+					triggered_desc = {
+						trigger = { faith_is_evil = yes }
+						desc = news_event.0072.b
+					}
+					desc = news_event.0072.c
+				}
+			}
 		}
 	}
 }
@@ -2867,21 +2865,20 @@ news_event.0073 = {
 	}
 
 	option = {
-		name = news_event.0073.a
-		trigger = {
-			faith_is_good = yes
-		}
-	}
-	option = {
-		name = news_event.0073.b
-		trigger = {
-			faith_is_neutral = yes
-		}
-	}
-	option = {
-		name = news_event.0073.c
-		trigger = {
-			faith_is_evil = yes
+		name = {
+			text = {
+				first_valid = {
+					triggered_desc = {
+						trigger = { faith_is_good = yes }
+						desc = news_event.0073.a
+					}
+					triggered_desc = {
+						trigger = { faith_is_evil = yes }
+						desc = news_event.0073.b
+					}
+					desc = news_event.0073.c
+				}
+			}
 		}
 	}
 }
@@ -2905,21 +2902,20 @@ news_event.0074 = {
 	}
 
 	option = {
-		name = news_event.0074.a
-		trigger = {
-			faith_is_good = yes
-		}
-	}
-	option = {
-		name = news_event.0074.b
-		trigger = {
-			faith_is_neutral = yes
-		}
-	}
-	option = {
-		name = news_event.0074.c
-		trigger = {
-			faith_is_evil = yes
+		name = {
+			text = {
+				first_valid = {
+					triggered_desc = {
+						trigger = { faith_is_good = yes }
+						desc = news_event.0074.a
+					}
+					triggered_desc = {
+						trigger = { faith_is_evil = yes }
+						desc = news_event.0074.b
+					}
+					desc = news_event.0074.c
+				}
+			}
 		}
 	}
 }
@@ -2943,21 +2939,20 @@ news_event.0075 = {
 	}
 
 	option = {
-		name = news_event.0075.a
-		trigger = {
-			faith_is_good = yes
-		}
-	}
-	option = {
-		name = news_event.0075.b
-		trigger = {
-			faith_is_neutral = yes
-		}
-	}
-	option = {
-		name = news_event.0075.c
-		trigger = {
-			faith_is_evil = yes
+		name = {
+			text = {
+				first_valid = {
+					triggered_desc = {
+						trigger = { faith_is_good = yes }
+						desc = news_event.0075.a
+					}
+					triggered_desc = {
+						trigger = { faith_is_evil = yes }
+						desc = news_event.0075.b
+					}
+					desc = news_event.0075.c
+				}
+			}
 		}
 	}
 }
@@ -2981,21 +2976,20 @@ news_event.0076 = {
 	}
 
 	option = {
-		name = news_event.0076.a
-		trigger = {
-			faith_is_good = yes
-		}
-	}
-	option = {
-		name = news_event.0076.b
-		trigger = {
-			faith_is_neutral = yes
-		}
-	}
-	option = {
-		name = news_event.0076.c
-		trigger = {
-			faith_is_evil = yes
+		name = {
+			text = {
+				first_valid = {
+					triggered_desc = {
+						trigger = { faith_is_good = yes }
+						desc = news_event.0076.a
+					}
+					triggered_desc = {
+						trigger = { faith_is_evil = yes }
+						desc = news_event.0076.b
+					}
+					desc = news_event.0076.c
+				}
+			}
 		}
 	}
 }
@@ -3019,21 +3013,20 @@ news_event.0077 = {
 	}
 
 	option = {
-		name = news_event.0077.a
-		trigger = {
-			faith_is_good = yes
-		}
-	}
-	option = {
-		name = news_event.0077.b
-		trigger = {
-			faith_is_neutral = yes
-		}
-	}
-	option = {
-		name = news_event.0077.c
-		trigger = {
-			faith_is_evil = yes
+		name = {
+			text = {
+				first_valid = {
+					triggered_desc = {
+						trigger = { faith_is_good = yes }
+						desc = news_event.0077.a
+					}
+					triggered_desc = {
+						trigger = { faith_is_evil = yes }
+						desc = news_event.0077.b
+					}
+					desc = news_event.0077.c
+				}
+			}
 		}
 	}
 }
@@ -3057,21 +3050,20 @@ news_event.0078 = {
 	}
 
 	option = {
-		name = news_event.0078.a
-		trigger = {
-			faith_is_good = yes
-		}
-	}
-	option = {
-		name = news_event.0078.b
-		trigger = {
-			faith_is_neutral = yes
-		}
-	}
-	option = {
-		name = news_event.0078.c
-		trigger = {
-			faith_is_evil = yes
+		name = {
+			text = {
+				first_valid = {
+					triggered_desc = {
+						trigger = { faith_is_good = yes }
+						desc = news_event.0078.a
+					}
+					triggered_desc = {
+						trigger = { faith_is_evil = yes }
+						desc = news_event.0078.b
+					}
+					desc = news_event.0078.c
+				}
+			}
 		}
 	}
 }
@@ -3095,21 +3087,20 @@ news_event.0079 = {
 	}
 
 	option = {
-		name = news_event.0079.a
-		trigger = {
-			faith_is_good = yes
-		}
-	}
-	option = {
-		name = news_event.0079.b
-		trigger = {
-			faith_is_neutral = yes
-		}
-	}
-	option = {
-		name = news_event.0079.c
-		trigger = {
-			faith_is_evil = yes
+		name = {
+			text = {
+				first_valid = {
+					triggered_desc = {
+						trigger = { faith_is_good = yes }
+						desc = news_event.0079.a
+					}
+					triggered_desc = {
+						trigger = { faith_is_evil = yes }
+						desc = news_event.0079.b
+					}
+					desc = news_event.0079.c
+				}
+			}
 		}
 	}
 }
@@ -3133,21 +3124,20 @@ news_event.0080 = {
 	}
 
 	option = {
-		name = news_event.0080.a
-		trigger = {
-			faith_is_good = yes
-		}
-	}
-	option = {
-		name = news_event.0080.b
-		trigger = {
-			faith_is_neutral = yes
-		}
-	}
-	option = {
-		name = news_event.0080.c
-		trigger = {
-			faith_is_evil = yes
+		name = {
+			text = {
+				first_valid = {
+					triggered_desc = {
+						trigger = { faith_is_good = yes }
+						desc = news_event.0080.a
+					}
+					triggered_desc = {
+						trigger = { faith_is_evil = yes }
+						desc = news_event.0080.b
+					}
+					desc = news_event.0080.c
+				}
+			}
 		}
 	}
 }
@@ -3171,21 +3161,20 @@ news_event.0081 = {
 	}
 
 	option = {
-		name = news_event.0081.a
-		trigger = {
-			faith_is_good = yes
-		}
-	}
-	option = {
-		name = news_event.0081.b
-		trigger = {
-			faith_is_neutral = yes
-		}
-	}
-	option = {
-		name = news_event.0081.c
-		trigger = {
-			faith_is_evil = yes
+		name = {
+			text = {
+				first_valid = {
+					triggered_desc = {
+						trigger = { faith_is_good = yes }
+						desc = news_event.0081.a
+					}
+					triggered_desc = {
+						trigger = { faith_is_evil = yes }
+						desc = news_event.0081.b
+					}
+					desc = news_event.0081.c
+				}
+			}
 		}
 	}
 }
@@ -3209,21 +3198,20 @@ news_event.0082 = {
 	}
 
 	option = {
-		name = news_event.0082.a
-		trigger = {
-			faith_is_good = yes
-		}
-	}
-	option = {
-		name = news_event.0082.b
-		trigger = {
-			faith_is_neutral = yes
-		}
-	}
-	option = {
-		name = news_event.0082.c
-		trigger = {
-			faith_is_evil = yes
+		name = {
+			text = {
+				first_valid = {
+					triggered_desc = {
+						trigger = { faith_is_good = yes }
+						desc = news_event.0082.a
+					}
+					triggered_desc = {
+						trigger = { faith_is_evil = yes }
+						desc = news_event.0082.b
+					}
+					desc = news_event.0082.c
+				}
+			}
 		}
 	}
 }
@@ -3247,21 +3235,20 @@ news_event.0083 = {
 	}
 
 	option = {
-		name = news_event.0083.a
-		trigger = {
-			faith_is_good = yes
-		}
-	}
-	option = {
-		name = news_event.0083.b
-		trigger = {
-			faith_is_neutral = yes
-		}
-	}
-	option = {
-		name = news_event.0083.c
-		trigger = {
-			faith_is_evil = yes
+		name = {
+			text = {
+				first_valid = {
+					triggered_desc = {
+						trigger = { faith_is_good = yes }
+						desc = news_event.0083.a
+					}
+					triggered_desc = {
+						trigger = { faith_is_evil = yes }
+						desc = news_event.0083.b
+					}
+					desc = news_event.0083.c
+				}
+			}
 		}
 	}
 }
@@ -3285,21 +3272,20 @@ news_event.0084 = {
 	}
 
 	option = {
-		name = news_event.0084.a
-		trigger = {
-			faith_is_good = yes
-		}
-	}
-	option = {
-		name = news_event.0084.b
-		trigger = {
-			faith_is_neutral = yes
-		}
-	}
-	option = {
-		name = news_event.0084.c
-		trigger = {
-			faith_is_evil = yes
+		name = {
+			text = {
+				first_valid = {
+					triggered_desc = {
+						trigger = { faith_is_good = yes }
+						desc = news_event.0084.a
+					}
+					triggered_desc = {
+						trigger = { faith_is_evil = yes }
+						desc = news_event.0084.b
+					}
+					desc = news_event.0084.c
+				}
+			}
 		}
 	}
 }
@@ -3319,21 +3305,20 @@ news_event.0300 = {
  	}
 
 	option = {
-		name = news_event.0300.a
-		trigger = {
-			faith_is_good = yes
-		}
-	}
-	option = {
-		name = news_event.0300.b
-		trigger = {
-			faith_is_neutral = yes
-		}
-	}
-	option = {
-		name = news_event.0300.c
-		trigger = {
-			faith_is_evil = yes
+		name = {
+			text = {
+				first_valid = {
+					triggered_desc = {
+						trigger = { faith_is_good = yes }
+						desc = news_event.0300.a
+					}
+					triggered_desc = {
+						trigger = { faith_is_evil = yes }
+						desc = news_event.0300.b
+					}
+					desc = news_event.0300.c
+				}
+			}
 		}
 	}
 }
@@ -3348,9 +3333,20 @@ news_event.0085 = {
 	theme = culture_change
 	override_background = { reference = thani_hazad_struggle_start }
 
-	immediate = { # Effects on elven hope
-		custom_tooltip = news_event.0085.tt
-		show_as_tooltip = { add_elven_hope_effect = { VALUE = massive_elven_hope_value HOPE_EFFECT = effect_elven_hope_global_evil_decreased } }
+	immediate = {
+		character:lineofgimilthani48.culture = { save_scope_as = reformed_culture }
+		show_as_tooltip = {
+        	scope:reformed_culture = {
+				remove_culture_tradition = tradition_kharadunai
+				add_culture_tradition = tradition_reformed_kharadunai
+			}
+			# Effects on elven hope
+			custom_tooltip = news_event.0085.tt
+			#add_elven_hope_effect = { #Juke note: Effect not localized for use outside of ROOT scopes. I.e. this incorrectly displays that hope in YOUR situation region has increased, no matter where you are
+			#	VALUE = massive_elven_hope_value
+			#	HOPE_EFFECT = effect_elven_hope_global_evil_decreased
+			#}
+		}
 	}
 
 	trigger = { # we need to prevent this from firing for all players when a new player joins in MP
@@ -3358,21 +3354,20 @@ news_event.0085 = {
  	}
 
 	option = {
-		name = news_event.0085.a
-		trigger = {
-			faith_is_good = yes
-		}
-	}
-	option = {
-		name = news_event.0085.b
-		trigger = {
-			faith_is_evil = yes
-		}
-	}
-	option = {
-		name = news_event.0085.c
-		trigger = {
-			faith_is_neutral = yes
+		name = {
+			text = {
+				first_valid = {
+					triggered_desc = {
+						trigger = { faith_is_good = yes }
+						desc = news_event.0085.a
+					}
+					triggered_desc = {
+						trigger = { faith_is_evil = yes }
+						desc = news_event.0085.b
+					}
+					desc = news_event.0085.c
+				}
+			}
 		}
 	}
 }
