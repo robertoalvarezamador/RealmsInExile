@@ -1,15 +1,15 @@
 ﻿### Mag and Tumag decisions ###
 
-decision_restore_tamska = { 
-    title = decision_restore_tamska_title
-    selection_tooltip = decision_restore_tamska_tooltip
-	  desc = decision_restore_tamska_desc
-	  confirm_text = decision_restore_tamska_confirm
-    picture = {
+decision_restore_tamska = {
+	title = decision_restore_tamska_title
+	selection_tooltip = decision_restore_tamska_tooltip
+	desc = decision_restore_tamska_desc
+	confirm_text = decision_restore_tamska_confirm
+	picture = {
 		reference = "gfx/interface/illustrations/event_scenes/fp4_legendary_spring.dds"
-    }
+	}
 
-    ai_check_interval_by_tier = {
+	ai_check_interval_by_tier = {
 		barony = 0
 		county = 0
 		duchy = 0
@@ -17,29 +17,29 @@ decision_restore_tamska = {
 		empire = 12
 		hegemony = 12
 	}
-    ai_potential = {
-        always = yes
-    }
-    ai_will_do = {
-        base = 100
-    }
+	ai_potential = {
+		always = yes
+	}
+	ai_will_do = {
+		base = 100
+	}
 
 	decision_group_type = realms_in_exile_major
 
-    is_shown = {
-        faith = { has_doctrine = tenet_tamska_main }
-        NOT = { exists = title:d_tamska_main.holder }
-    }
-    is_valid = {
-        has_title = title:e_mag_tumag
-        culture = { has_cultural_pillar = heritage_magri }
-        piety_level >= max_piety_level
-    }
-    is_valid_showing_failures_only = {
+	is_shown = {
+		faith = { has_doctrine = tenet_tamska_main }
+		NOT = { exists = title:d_tamska_main.holder }
+	}
+	is_valid = {
+		has_title = title:e_mag_tumag
+		culture = { has_cultural_pillar = heritage_magri }
+		piety_level >= max_piety_level
+	}
+	is_valid_showing_failures_only = {
 		is_imprisoned = no
 		is_available_adult = yes
 		is_at_war = no
-        is_female = yes
+		is_female = yes
 	}
 	cost = {
 		piety = 500
@@ -94,7 +94,7 @@ decision_conquest_of_pel = {
 			}
 		}
 		highest_held_title_tier >= tier_duchy
-		
+
 		NOT = {
 			title:k_pel = { #Can be take multiple times if Mag and Tumang no longer control Pel.
 				de_jure_liege = title:e_mag_tumag
@@ -104,13 +104,13 @@ decision_conquest_of_pel = {
 
 	is_valid = { # Has conquered Pel
 		completely_controls = title:k_pel
-		OR = { 
+		OR = {
 			has_title = title:k_pel
 			any_vassal_or_below = {
 				has_title = title:k_pel
 			}
 		}
-		prestige_level >= high_prestige_level	
+		prestige_level >= high_prestige_level
 	}
 
 	is_valid_showing_failures_only = {
@@ -134,12 +134,12 @@ decision_conquest_of_pel = {
 				add_dynasty_prestige = 500
 			}
 
-			add_legitimacy = 500 
+			add_legitimacy = 500
 
 			title:k_pel = {
 				set_title_name = cn_pel_magrin
 				set_de_jure_liege_title = title:e_mag_tumag
-	
+
 			}
 
 			trigger_event = {
@@ -193,7 +193,7 @@ decision_conquer_mulambur = {
 
 	is_valid = { # Has conquered Mulambur
 		completely_controls = title:k_mulambur
-		prestige_level >= high_prestige_level	
+		prestige_level >= high_prestige_level
 	}
 
 	is_valid_showing_failures_only = {
@@ -216,11 +216,11 @@ decision_conquer_mulambur = {
 				add_dynasty_prestige = 500
 			}
 
-			add_legitimacy = 500 
+			add_legitimacy = 500
 
 			title:k_mulambur = {
 				set_de_jure_liege_title = title:e_mag_tumag
-	
+
 			}
 
 			# trigger_event = { # To do: make event
@@ -263,7 +263,7 @@ decision_raise_tamska_palace = {
 		}
 	}
 
-	is_valid = { 
+	is_valid = {
 		completely_controls = title:e_mag_tumag
 		prestige_level >= very_high_prestige_level
 		piety_level >= very_high_piety_level
@@ -288,10 +288,10 @@ decision_raise_tamska_palace = {
 		root.capital_province ?= {
 			add_great_building = tamska_majesty_palace
 		}
-        give_nickname = nick_the_splendorous
-        add_character_flag = had_nickname_event
-		
-        add_to_global_variable_list = {
+		give_nickname = nick_the_splendorous
+		add_character_flag = had_nickname_event
+
+		add_to_global_variable_list = {
 			name = unavailable_unique_decisions
 			target = flag:decision_raise_tamska_palace
 		}
@@ -302,16 +302,16 @@ decision_raise_tamska_palace = {
 	}
 }
 
-decision_solidify_putorak = { 
-    title = decision_solidify_putorak
-    selection_tooltip = decision_solidify_putorak_tooltip
-	  desc = decision_solidify_putorak_desc
-	  confirm_text = decision_solidify_putorak_confirm
-    picture = {
+decision_solidify_putorak = {
+	title = decision_solidify_putorak
+	selection_tooltip = decision_solidify_putorak_tooltip
+	desc = decision_solidify_putorak_desc
+	confirm_text = decision_solidify_putorak_confirm
+	picture = {
 		reference = "gfx/interface/illustrations/decisions/decision_council_02.dds"
-    }
+	}
 
-    ai_check_interval_by_tier = {
+	ai_check_interval_by_tier = {
 		barony = 0
 		county = 0
 		duchy = 0
@@ -319,33 +319,34 @@ decision_solidify_putorak = {
 		empire = 12
 		hegemony = 12
 	}
-    ai_potential = {
-        always = yes
-    }
-    ai_will_do = {
-        base = 100
-    }
+	ai_potential = {
+		always = yes
+	}
+	ai_will_do = {
+		base = 100
+	}
 
 	decision_group_type = realms_in_exile_major
 	sort_order = 750
 
-    is_shown = {
-        NOT = { title:e_mag_tumag = { target_is_de_jure_liege_or_above = title:k_putorak } }
+	is_shown = {
+		has_title = title:k_putorak
+		NOT = { title:e_mag_tumag = { target_is_de_jure_liege_or_above = title:k_putorak } }
 		NOT = {
 			is_target_in_global_variable_list = {
 				name = unavailable_unique_decisions
 				target = flag:decision_solidify_putorak
 			}
-		} 
-    }
-    is_valid = {
-        #has_title = title:k_putorak
-        legitimacy_level = 5
+		}
+	}
+	is_valid = {
+		#has_title = title:k_putorak
+		legitimacy_level = 5
 		completely_controls = title:k_mulambur
 		completely_controls = title:d_putorak
 		completely_controls = title:d_mbarasa
-    }
-    is_valid_showing_failures_only = {
+	}
+	is_valid_showing_failures_only = {
 		is_imprisoned = no
 		is_available_adult = yes
 		is_at_war = no
@@ -368,7 +369,7 @@ decision_solidify_putorak = {
 			}
 			root.dynasty = { add_dynasty_prestige = 300 }
 		}
-        add_to_global_variable_list = {
+		add_to_global_variable_list = {
 			name = unavailable_unique_decisions
 			target = flag:decision_solidify_putorak
 		}
