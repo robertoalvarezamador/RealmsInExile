@@ -1,6 +1,6 @@
 ﻿#############################################
 #				DICTIONARY:					#
-# 	Wastelands General Effects				#
+#	Wastelands General Effects				#
 #	Wastelands for on-game start effects	#
 #	Automated Colonisation Effects			#
 #											#
@@ -103,17 +103,17 @@ make_settlement_county_wilderness = {
 # Makes sure it's an adult, since non-adult always have clothes by default that can't be hidden
 # Make sure wasteland holders don't have gold to create titles
 remove_traits_wastelands_effect = {
-    every_excess_wasteland_character = {
-        clear_traits = yes
-        add_trait = wastelands
-        if = {
-            limit = {
-                age < 25
-            }
-            set_age = 25
-        }
-        remove_short_term_gold = gold
-    }
+	every_excess_wasteland_character = {
+		clear_traits = yes
+		add_trait = wastelands
+		if = {
+			limit = {
+				age < 25
+			}
+			set_age = 25
+		}
+		remove_short_term_gold = gold
+	}
 }
 
 # Destroy "Wilderness" characters that are created
@@ -180,21 +180,21 @@ empty_foreign_visitors_to_wastelands_effect = {
 #add_to_variable_list = { name = has_dynamic_coa_daen target = this
 
 lotr_reset_or_generate_coa = {
-	hidden_effect = { 
+	hidden_effect = {
 		if = {
-			limit = { 
+			limit = {
 				has_variable_list = has_dynamic_coa_dwarven
-				this.holder.culture ?= { 
+				this.holder.culture ?= {
 					is_dwarf_culture = yes
 				}
 			}
 			update_dynamic_coa = yes
 		}
 		else_if = {
-			limit = { 
+			limit = {
 				has_variable_list = has_dynamic_coa_dwarven
-				NOT = { 
-					this.holder.culture ?= { 
+				NOT = {
+					this.holder.culture ?= {
 						is_dwarf_culture = yes
 					}
 				}
@@ -203,19 +203,19 @@ lotr_reset_or_generate_coa = {
 			update_dynamic_coa = yes
 		}
 		if = {
-			limit = { 
+			limit = {
 				has_variable_list = has_dynamic_coa_numenorean
-				this.holder.culture ?= { 
+				this.holder.culture ?= {
 					lotr_numenorean_trigger = yes
 				}
 			}
 			update_dynamic_coa = yes
 		}
 		else_if = {
-			limit = { 
+			limit = {
 				has_variable_list = has_dynamic_coa_numenorean
-				NOT = { 
-					this.holder.culture ?= { 
+				NOT = {
+					this.holder.culture ?= {
 						lotr_numenorean_trigger = yes
 					}
 				}
@@ -224,19 +224,19 @@ lotr_reset_or_generate_coa = {
 			update_dynamic_coa = yes
 		}
 		if = {
-			limit = { 
+			limit = {
 				has_variable_list = has_dynamic_coa_elven
-				this.holder ?= { 
+				this.holder ?= {
 					is_elf = yes
 				}
 			}
 			update_dynamic_coa = yes
 		}
 		else_if = {
-			limit = { 
+			limit = {
 				has_variable_list = has_dynamic_coa_elven
-				NOT = { 
-					this.holder ?= { 
+				NOT = {
+					this.holder ?= {
 						is_elf = yes
 					}
 				}
@@ -245,10 +245,10 @@ lotr_reset_or_generate_coa = {
 			update_dynamic_coa = yes
 		}
 		if = {
-			limit = { 
+			limit = {
 				has_variable_list = has_dynamic_coa_orc
-				this.holder ?= { 
-					OR = { 
+				this.holder ?= {
+					OR = {
 						is_orc = yes
 						is_nazgul = yes
 						is_maiar_fallen = yes
@@ -258,10 +258,10 @@ lotr_reset_or_generate_coa = {
 			update_dynamic_coa = yes
 		}
 		else_if = {
-			limit = { 
+			limit = {
 				has_variable_list = has_dynamic_coa_orc
-				NOT = { 
-					this.holder ?= { 
+				NOT = {
+					this.holder ?= {
 						OR = {
 							is_orc = yes
 							is_nazgul = yes
@@ -274,19 +274,19 @@ lotr_reset_or_generate_coa = {
 			update_dynamic_coa = yes
 		}
 		if = {
-			limit = { 
+			limit = {
 				has_variable_list = has_dynamic_coa_haradrim
-				this.holder ?= { 
+				this.holder ?= {
 					lotr_haradrim_group_culture_trigger = yes
 				}
 			}
 			update_dynamic_coa = yes
 		}
 		else_if = {
-			limit = { 
+			limit = {
 				has_variable_list = has_dynamic_coa_haradrim
-				NOT = { 
-					this.holder ?= { 
+				NOT = {
+					this.holder ?= {
 						lotr_haradrim_group_culture_trigger = yes
 					}
 				}
@@ -295,19 +295,19 @@ lotr_reset_or_generate_coa = {
 			update_dynamic_coa = yes
 		}
 		if = {
-			limit = { 
+			limit = {
 				has_variable_list = has_dynamic_coa_easterling
-				this.holder ?= { 
+				this.holder ?= {
 					lotr_talathrim_cultures_trigger = yes
 				}
 			}
 			update_dynamic_coa = yes
 		}
 		else_if = {
-			limit = { 
+			limit = {
 				has_variable_list = has_dynamic_coa_easterling
-				NOT = { 
-					this.holder ?= { 
+				NOT = {
+					this.holder ?= {
 						lotr_talathrim_cultures_trigger = yes
 					}
 				}
@@ -316,19 +316,19 @@ lotr_reset_or_generate_coa = {
 			update_dynamic_coa = yes
 		}
 		if = {
-			limit = { 
+			limit = {
 				has_variable_list = has_dynamic_coa_northron
-				this.holder ?= { 
+				this.holder ?= {
 					lotr_northron_group_culture_trigger = yes
 				}
 			}
 			update_dynamic_coa = yes
 		}
 		else_if = {
-			limit = { 
+			limit = {
 				has_variable_list = has_dynamic_coa_northron
-				NOT = { 
-					this.holder ?= { 
+				NOT = {
+					this.holder ?= {
 						lotr_northron_group_culture_trigger = yes
 					}
 				}
@@ -337,19 +337,19 @@ lotr_reset_or_generate_coa = {
 			update_dynamic_coa = yes
 		}
 		if = {
-			limit = { 
+			limit = {
 				has_variable_list = has_dynamic_coa_baradhrim
-				this.holder ?= { 
+				this.holder ?= {
 					lotr_baradhrim_trigger = yes
 				}
 			}
 			update_dynamic_coa = yes
 		}
 		else_if = {
-			limit = { 
+			limit = {
 				has_variable_list = has_dynamic_coa_baradhrim
-				NOT = { 
-					this.holder ?= { 
+				NOT = {
+					this.holder ?= {
 						lotr_baradhrim_trigger = yes
 					}
 				}
@@ -358,19 +358,19 @@ lotr_reset_or_generate_coa = {
 			update_dynamic_coa = yes
 		}
 		if = {
-			limit = { 
+			limit = {
 				has_variable_list = has_dynamic_coa_daen
-				this.holder ?= { 
+				this.holder ?= {
 					lotr_gwathuirim_heritage_trigger = yes
 				}
 			}
 			update_dynamic_coa = yes
 		}
 		else_if = {
-			limit = { 
+			limit = {
 				has_variable_list = has_dynamic_coa_daen
-				NOT = { 
-					this.holder ?= { 
+				NOT = {
+					this.holder ?= {
 						lotr_gwathuirim_heritage_trigger = yes
 					}
 				}
@@ -379,18 +379,18 @@ lotr_reset_or_generate_coa = {
 			update_dynamic_coa = yes
 		}
 		if = {
-			limit = { 
-				has_user_set_coa = yes 
-				NOT = { 
-					OR = { 
-						has_variable_list = has_dynamic_coa_dwarven 
-						has_variable_list = has_dynamic_coa_numenorean 
-						has_variable_list = has_dynamic_coa_elven 
-						has_variable_list = has_dynamic_coa_orc 
-						has_variable_list = has_dynamic_coa_haradrim 
-						has_variable_list = has_dynamic_coa_easterling 
-						has_variable_list = has_dynamic_coa_northron 
-						has_variable_list = has_dynamic_coa_baradhrim 
+			limit = {
+				has_user_set_coa = yes
+				NOT = {
+					OR = {
+						has_variable_list = has_dynamic_coa_dwarven
+						has_variable_list = has_dynamic_coa_numenorean
+						has_variable_list = has_dynamic_coa_elven
+						has_variable_list = has_dynamic_coa_orc
+						has_variable_list = has_dynamic_coa_haradrim
+						has_variable_list = has_dynamic_coa_easterling
+						has_variable_list = has_dynamic_coa_northron
+						has_variable_list = has_dynamic_coa_baradhrim
 						has_variable_list = has_dynamic_coa_daen
 					}
 				}
@@ -399,17 +399,17 @@ lotr_reset_or_generate_coa = {
 			update_dynamic_coa = yes
 		}
 		else_if = {
-			limit = { 
-				NOT = { 
-					OR = { 
-						has_variable_list = has_dynamic_coa_dwarven 
-						has_variable_list = has_dynamic_coa_numenorean 
-						has_variable_list = has_dynamic_coa_elven 
-						has_variable_list = has_dynamic_coa_orc 
-						has_variable_list = has_dynamic_coa_haradrim 
-						has_variable_list = has_dynamic_coa_easterling 
-						has_variable_list = has_dynamic_coa_northron 
-						has_variable_list = has_dynamic_coa_baradhrim 
+			limit = {
+				NOT = {
+					OR = {
+						has_variable_list = has_dynamic_coa_dwarven
+						has_variable_list = has_dynamic_coa_numenorean
+						has_variable_list = has_dynamic_coa_elven
+						has_variable_list = has_dynamic_coa_orc
+						has_variable_list = has_dynamic_coa_haradrim
+						has_variable_list = has_dynamic_coa_easterling
+						has_variable_list = has_dynamic_coa_northron
+						has_variable_list = has_dynamic_coa_baradhrim
 						has_variable_list = has_dynamic_coa_daen
 					}
 				}
@@ -421,421 +421,421 @@ lotr_reset_or_generate_coa = {
 }
 
 set_has_coa_effect = { ### Add all Starting Wasteland Counties with a Unique CoA here
-	title:c_amarthrynd = { 
+	title:c_amarthrynd = {
 		add_to_variable_list = { name = has_dynamic_coa_elven target = this }
 	}
-	title:c_ojala = { 
+	title:c_ojala = {
 		add_to_variable_list = { name = has_dynamic_coa_baradhrim target = this }
 	}
-	title:c_palo = { 
+	title:c_palo = {
 		add_to_variable_list = { name = has_dynamic_coa_baradhrim target = this }
 	}
-	title:c_sirannon = { 
+	title:c_sirannon = {
 		add_to_variable_list = { name = has_dynamic_coa_elven target = this }
 	}
-	title:c_lanthiring = { 
-		add_to_variable_list = { name = has_dynamic_coa_elven target = this }
-	}	
-	title:c_talath_formir = { 
+	title:c_lanthiring = {
 		add_to_variable_list = { name = has_dynamic_coa_elven target = this }
 	}
-	title:c_ost_in_edhil = { 
+	title:c_talath_formir = {
 		add_to_variable_list = { name = has_dynamic_coa_elven target = this }
 	}
-	title:c_nin_in_eilph = { 
+	title:c_ost_in_edhil = {
 		add_to_variable_list = { name = has_dynamic_coa_elven target = this }
 	}
-	title:c_arabrand = { 
+	title:c_nin_in_eilph = {
 		add_to_variable_list = { name = has_dynamic_coa_elven target = this }
 	}
-	title:c_edraregion = { 
+	title:c_arabrand = {
 		add_to_variable_list = { name = has_dynamic_coa_elven target = this }
 	}
-	title:c_talath_formir = { 
+	title:c_edraregion = {
 		add_to_variable_list = { name = has_dynamic_coa_elven target = this }
 	}
-	title:c_lanthiring = { 
+	title:c_talath_formir = {
 		add_to_variable_list = { name = has_dynamic_coa_elven target = this }
 	}
-	title:c_gwingris = { 
+	title:c_lanthiring = {
 		add_to_variable_list = { name = has_dynamic_coa_elven target = this }
 	}
-	title:c_men_andrath = { 
+	title:c_gwingris = {
 		add_to_variable_list = { name = has_dynamic_coa_elven target = this }
 	}
-	title:c_nan_rhawereg = { 
+	title:c_men_andrath = {
 		add_to_variable_list = { name = has_dynamic_coa_elven target = this }
 	}
-	title:c_swanfleet = { 
+	title:c_nan_rhawereg = {
+		add_to_variable_list = { name = has_dynamic_coa_elven target = this }
+	}
+	title:c_swanfleet = {
 		add_to_variable_list = { name = has_dynamic_coa_daen target = this }
 	}
-	title:c_tuathair = { 
+	title:c_tuathair = {
 		add_to_variable_list = { name = has_dynamic_coa_daen target = this }
 	}
-	title:c_cabhartir = { 
+	title:c_cabhartir = {
 		add_to_variable_list = { name = has_dynamic_coa_daen target = this }
 	}
-	title:c_seabhagtir = { 
+	title:c_seabhagtir = {
 		add_to_variable_list = { name = has_dynamic_coa_daen target = this }
 	}
-	title:c_glasgleann = { 
+	title:c_glasgleann = {
 		add_to_variable_list = { name = has_dynamic_coa_daen target = this }
 	}
-	title:c_den_runnach = { 
+	title:c_den_runnach = {
 		add_to_variable_list = { name = has_dynamic_coa_daen target = this }
 	}
-	title:c_carnehtan = { 
+	title:c_carnehtan = {
 		add_to_variable_list = { name = has_dynamic_coa_daen target = this }
 	}
-	title:c_cailintur = { 
+	title:c_cailintur = {
 		add_to_variable_list = { name = has_dynamic_coa_daen target = this }
 	}
-	title:c_iarnburn = { 
+	title:c_iarnburn = {
 		add_to_variable_list = { name = has_dynamic_coa_daen target = this }
 	}
-	title:c_cadlus = { 
+	title:c_cadlus = {
 		add_to_variable_list = { name = has_dynamic_coa_daen target = this }
 	}
-	title:c_hwalord = { 
+	title:c_hwalord = {
 		add_to_variable_list = { name = has_dynamic_coa_daen target = this }
 	}
-	title:c_frith_grabhail = { 
+	title:c_frith_grabhail = {
 		add_to_variable_list = { name = has_dynamic_coa_daen target = this }
 	}
-	title:c_glynharrow = { 
+	title:c_glynharrow = {
 		add_to_variable_list = { name = has_dynamic_coa_daen target = this }
 	}
-	title:c_dead_marshes = { 
+	title:c_dead_marshes = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_dagorlad = { 
+	title:c_dagorlad = {
 		add_to_variable_list = { name = has_dynamic_coa_easterling target = this }
 	}
-	title:c_arandal = { 
+	title:c_arandal = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_abrashadorh = { 
+	title:c_abrashadorh = {
 		add_to_variable_list = { name = has_dynamic_coa_haradrim target = this }
 	}
-	title:c_palo = { 
+	title:c_palo = {
 		add_to_variable_list = { name = has_dynamic_coa_baradhrim target = this }
 	}
-	title:c_osum = { 
+	title:c_osum = {
 		add_to_variable_list = { name = has_dynamic_coa_haradrim target = this }
 	}
-	title:c_okan = { 
+	title:c_okan = {
 		add_to_variable_list = { name = has_dynamic_coa_haradrim target = this }
 	}
-	title:c_tam_wamo = { 
+	title:c_tam_wamo = {
 		add_to_variable_list = { name = has_dynamic_coa_haradrim target = this }
 	}
-	title:c_ardinak = { 
+	title:c_ardinak = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_taulbund = { 
+	title:c_taulbund = {
 		add_to_variable_list = { name = has_dynamic_coa_elven target = this }
 	}
-	title:c_ladros = { 
+	title:c_ladros = {
 		add_to_variable_list = { name = has_dynamic_coa_elven target = this }
 	}
-	title:c_aeluin = { 
+	title:c_aeluin = {
 		add_to_variable_list = { name = has_dynamic_coa_elven target = this }
 	}
-	title:c_dorthonion = { 
+	title:c_dorthonion = {
 		add_to_variable_list = { name = has_dynamic_coa_elven target = this }
 	}
-	title:c_anach = { 
+	title:c_anach = {
 		add_to_variable_list = { name = has_dynamic_coa_elven target = this }
 	}
-	title:c_trowgastal = { 
+	title:c_trowgastal = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_trowlair = { 
+	title:c_trowlair = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_creagtaile = { 
+	title:c_creagtaile = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_drum_theas = { 
+	title:c_drum_theas = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_carandor = { 
+	title:c_carandor = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_thallnock = { 
+	title:c_thallnock = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_cameth_brin = { 
+	title:c_cameth_brin = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_nan_tornaeth = { 
+	title:c_nan_tornaeth = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_ornuil = { 
+	title:c_ornuil = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_enthrithen = { 
+	title:c_enthrithen = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_mitheithel = { 
+	title:c_mitheithel = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_braighe_cuic = { 
+	title:c_braighe_cuic = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_ettenmoors = { 
+	title:c_ettenmoors = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_nockdeiridh = { 
+	title:c_nockdeiridh = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_taobhtir = { 
+	title:c_taobhtir = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_glinkinlin = { 
+	title:c_glinkinlin = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_lurganmullach = { 
+	title:c_lurganmullach = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_auchleathan = { 
+	title:c_auchleathan = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_agamaur = { 
+	title:c_agamaur = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_daramor = { 
+	title:c_daramor = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_seansliabh = { 
+	title:c_seansliabh = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_gowrallion = { 
+	title:c_gowrallion = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_corratalam = { 
+	title:c_corratalam = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_othrhain = { 
+	title:c_othrhain = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_enedhgarth = { 
-		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
-	}	
-	title:c_killarbrag = { 
+	title:c_enedhgarth = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_amon_sul = { 
+	title:c_killarbrag = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_arhud = { 
+	title:c_amon_sul = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_paksu_ma = { 
+	title:c_arhud = {
+		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
+	}
+	title:c_paksu_ma = {
 		add_to_variable_list = { name = has_dynamic_coa_baradhrim target = this }
 	}
-	title:c_junnas = { 
+	title:c_junnas = {
 		add_to_variable_list = { name = has_dynamic_coa_baradhrim target = this }
 	}
-	title:c_ja_urho = { 
+	title:c_ja_urho = {
 		add_to_variable_list = { name = has_dynamic_coa_baradhrim target = this }
 	}
-	title:c_ponso = { 
+	title:c_ponso = {
 		add_to_variable_list = { name = has_dynamic_coa_baradhrim target = this }
 	}
-	title:c_hannula = { 
+	title:c_hannula = {
 		add_to_variable_list = { name = has_dynamic_coa_baradhrim target = this }
 	}
-	title:c_ja_rokka = { 
+	title:c_ja_rokka = {
 		add_to_variable_list = { name = has_dynamic_coa_baradhrim target = this }
 	}
-	title:c_ja_kuru = { 
+	title:c_ja_kuru = {
 		add_to_variable_list = { name = has_dynamic_coa_baradhrim target = this }
 	}
-	title:c_niva = { 
+	title:c_niva = {
 		add_to_variable_list = { name = has_dynamic_coa_baradhrim target = this }
 	}
-	title:c_sukli = { 
+	title:c_sukli = {
 		add_to_variable_list = { name = has_dynamic_coa_baradhrim target = this }
 	}
-	title:c_barandor = { 
+	title:c_barandor = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_cithrenor = { 
+	title:c_cithrenor = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_nidhglad = { 
+	title:c_nidhglad = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_tinnudol = { 
+	title:c_tinnudol = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_girithlindor = { 
+	title:c_girithlindor = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_dunglan = { 
+	title:c_dunglan = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_balost = { 
-		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }	
-	}
-	title:c_undrond = { 
+	title:c_balost = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_argond = { 
+	title:c_undrond = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_esher = { 
+	title:c_argond = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_brethilmindon = { 
+	title:c_esher = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_fileglad = { 
+	title:c_brethilmindon = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_tharbad = { 
+	title:c_fileglad = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_thalion = { 
+	title:c_tharbad = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_dolbarad = { 
+	title:c_thalion = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_dol_tinereb = { 
+	title:c_dolbarad = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_thaendor = { 
+	title:c_dol_tinereb = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_dinach = { 
+	title:c_thaendor = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_girwing = { 
+	title:c_dinach = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_maerndor = { 
+	title:c_girwing = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_iarond = { 
+	title:c_maerndor = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_tyrn_gorthad = { 
+	title:c_iarond = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_andrath = { 
+	title:c_tyrn_gorthad = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_pinnath_charn = { 
+	title:c_andrath = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_nidandor = { 
+	title:c_pinnath_charn = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_partheinior = { 
+	title:c_nidandor = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_bondorn = { 
+	title:c_partheinior = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_erenir = { 
+	title:c_bondorn = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_faelond = { 
+	title:c_erenir = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_glantrann = { 
+	title:c_faelond = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_glandagol = { 
+	title:c_glantrann = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_sulnen = { 
+	title:c_glandagol = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_cardhbain = { 
+	title:c_sulnen = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_athilin = { 
+	title:c_cardhbain = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_salur = { 
+	title:c_athilin = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_holtwic = { 
+	title:c_salur = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_melburg = { 
-		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
-	}	
-	title:c_faedur = { 
-		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }	
-	}
-	title:c_coruvegil = { 
+	title:c_holtwic = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_curedain = { 
+	title:c_melburg = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_othnir = { 
+	title:c_faedur = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_aralanthir = { 
+	title:c_coruvegil = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_tol_uialgaer = { 
+	title:c_curedain = {
 		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
 	}
-	title:c_weduluma = { 
+	title:c_othnir = {
+		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
+	}
+	title:c_aralanthir = {
+		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
+	}
+	title:c_tol_uialgaer = {
+		add_to_variable_list = { name = has_dynamic_coa_numenorean target = this }
+	}
+	title:c_weduluma = {
 		add_to_variable_list = { name = has_dynamic_coa_easterling target = this }
 	}
-	title:c_baugatsor_i_sauron = { 
+	title:c_baugatsor_i_sauron = {
 		add_to_variable_list = { name = has_dynamic_coa_orc target = this }
 	}
-	title:c_orodruin = { 
+	title:c_orodruin = {
 		add_to_variable_list = { name = has_dynamic_coa_orc target = this }
 	}
-	title:c_barad_dur = { 
+	title:c_barad_dur = {
 		add_to_variable_list = { name = has_dynamic_coa_orc target = this }
 	}
-	title:c_mordath = { 
+	title:c_mordath = {
 		add_to_variable_list = { name = has_dynamic_coa_orc target = this }
 	}
-	title:c_nol_klust = { 
+	title:c_nol_klust = {
 		add_to_variable_list = { name = has_dynamic_coa_haradrim target = this }
 	}
-	title:c_guishas = { 
+	title:c_guishas = {
 		add_to_variable_list = { name = has_dynamic_coa_haradrim target = this }
 	}
-	title:c_che_chy = { 
+	title:c_che_chy = {
 		add_to_variable_list = { name = has_dynamic_coa_haradrim target = this }
 	}
-	title:c_frecalund = { 
+	title:c_frecalund = {
 		add_to_variable_list = { name = has_dynamic_coa_daen target = this }
 	}
-	title:c_dale = { 
+	title:c_dale = {
 		add_to_variable_list = { name = has_dynamic_coa_northron target = this }
 	}
-	title:c_golden_hall = { 
+	title:c_golden_hall = {
 		add_to_variable_list = { name = has_dynamic_coa_dwarven target = this }
 	}
-	title:c_great_foundries = { 
+	title:c_great_foundries = {
 		add_to_variable_list = { name = has_dynamic_coa_dwarven target = this }
 	}
-	title:c_arkenhalls = { 
+	title:c_arkenhalls = {
 		add_to_variable_list = { name = has_dynamic_coa_dwarven target = this }
 	}
-	title:c_halls_of_steel = { 
+	title:c_halls_of_steel = {
 		add_to_variable_list = { name = has_dynamic_coa_dwarven target = this }
 	}
-	title:c_golddeeps = { 
-		add_to_variable_list = { name = has_dynamic_coa_dwarven target = this }
-	}	
-	title:c_ravenhill = { 
+	title:c_golddeeps = {
 		add_to_variable_list = { name = has_dynamic_coa_dwarven target = this }
 	}
-	title:c_throne_of_erebor = { 
+	title:c_ravenhill = {
+		add_to_variable_list = { name = has_dynamic_coa_dwarven target = this }
+	}
+	title:c_throne_of_erebor = {
 		add_to_variable_list = { name = has_dynamic_coa_dwarven target = this }
 	}
 }
@@ -1366,7 +1366,7 @@ remove_cleaned_blockers_effect = { # Immediately remove any cleared blockers in 
 			ghosts_cleared = { remove_building = ghosts_cleared }
 			ghosts_eregion_cleared = { remove_building = ghosts_eregion_cleared }
 			barrow_wights_cleared = { remove_building = barrow_wights_cleared }
-			ghosts_ost_in_edhil_cleared  = { remove_building = ghosts_ost_in_edhil_cleared  }
+			ghosts_ost_in_edhil_cleared = { remove_building = ghosts_ost_in_edhil_cleared }
 			dragon_attack_cleared = { remove_building = dragon_attack_cleared }
 			flooded_lands_cleared = { remove_building = flooded_lands_cleared }
 			bandits_cleared = { remove_building = bandits_cleared }
@@ -1653,7 +1653,7 @@ set_every_county_wilderness = {
 			every_de_jure_county = {
 				if = {
 					limit = { exists = global_var:wastelands_colonisable }
-               		add_county_modifier = block_settlement_ability
+					add_county_modifier = block_settlement_ability
 				}
 				if = {
 					limit = {
@@ -1712,7 +1712,7 @@ set_every_county_wilderness = {
 		every_de_jure_county = {
 			if = {
 				limit = { exists = global_var:wastelands_colonisable }
-            	add_county_modifier = block_settlement_ability
+				add_county_modifier = block_settlement_ability
 
 				set_color_from_title = title:k_invisible_title
 				set_title_name = k_wastelands
@@ -2282,5 +2282,26 @@ lotr_WAC_add_story_cycle_to_visualisation = {
 			}
 		}
 		scope:visualisation_story = { end_story = yes }
+	}
+}
+
+lotr_make_halls_wastelands = {
+	# If surface dwellers **somehow** manage to get underground terrain, make it wilderness ( and give them a bit of gold in return )
+	if = {
+		limit = {
+			scope:title ?= {
+				tier = tier_county
+				title_province ?= { terrain = halls }
+			}
+			NOR = {
+				is_dwarf = yes
+				is_orc = yes
+				is_nazgul = yes
+				is_maiar_fallen = yes
+			}
+		}
+		make_settlement_county_wilderness = { COUNTY = scope:title }
+		add_gold = 125
+		debug_log = "Wilderness: Surface Race got Underground - Making Wasteland"
 	}
 }

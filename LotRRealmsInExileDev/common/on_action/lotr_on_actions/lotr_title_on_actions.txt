@@ -122,7 +122,7 @@ lotr_on_title_gain = {
 			}
 			lotr_refresh_defensive_alliance_name = {
 				DEFENSIVE_ALLY = scope:defensive_alliance_member
-                LOC_KEY = two_realm_name
+				LOC_KEY = two_realm_name
 			}
 		}
 		if = {
@@ -735,39 +735,22 @@ lotr_on_title_gain = {
 
 		# Trig Note - Commented out for history purposes, as it makes all Tom's counties wilderness on game start, making it dificult to test history code. Reenable before releasing beta.
 		## Clean up culture, faith, and holding type of Tom's counties
-		# character:k_wastelands_holder = {
-		# 	every_sub_realm_county = {
-		# 		limit = {
-		# 			NAND = {
-		# 				culture = culture:wastelands
-		# 				faith = faith:faith_wastelands_pagan
-		# 				title_province = { has_holding_type = wastelands_holding }
-		# 			}
-		# 		}
-		# 		save_scope_as = wilderness_county
-		# 		make_settlement_county_wilderness = { COUNTY = scope:wilderness_county }
-		# 	}
-		# }
+		#character:k_wastelands_holder = {
+		#	every_sub_realm_county = {
+		#		limit = {
+		#			NAND = {
+		#				culture = culture:wastelands
+		#				faith = faith:faith_wastelands_pagan
+		#				title_province = { has_holding_type = wastelands_holding }
+		#			}
+		#		}
+		#		save_scope_as = wilderness_county
+		#		make_settlement_county_wilderness = { COUNTY = scope:wilderness_county }
+		#	}
+		#}
 
 		### Underground | Both AI & Player ###
-		# If surface dwellers **somehow** manage to get underground terrain, make it wilderness ( and give them a bit of gold in return )
-		if = {
-			limit = {
-				scope:title ?= {
-					tier = tier_county
-					title_province ?= { terrain = halls }
-				}
-				NOR = {
-					is_dwarf = yes
-					is_orc = yes
-					is_nazgul = yes
-					is_maiar_fallen = yes
-				}
-			}
-			make_settlement_county_wilderness = { COUNTY = scope:title }
-			add_gold = 125
-			debug_log = "Wilderness: Surface Race got Underground - Making Wasteland"
-		}
+		lotr_make_halls_wastelands = yes
 
 		### WILDERNESS | Player Side ###
 		if = { ## New Holder --> Gained settlement county
@@ -1730,10 +1713,10 @@ lotr_on_title_gain = {
 					this = title:e_khand
 					NOT = { has_variable = ovathas_heir }
 				}
-    			OR = {
+				OR = {
 					culture = culture:variag
 					culture = { any_parent_culture_or_above = { this = culture:variag } }
-    			}
+				}
 				has_primary_title = title:e_khand
 			}
 			trigger_event = {
@@ -1990,36 +1973,36 @@ lotr_on_title_gain = {
 			else = { add_character_modifier = elven_child_legitimacy_boost_modifier }
 		}
 		if = { # Seregul does not like other people getting elected
-            limit = {
-                scope:title = title:d_balan_lai_leader
-                title:d_balan_lai_leader.holder != character:lineofagathohin173
-                title:k_pel.holder ?= character:lineofagathohin173
-            }
-            title:k_pel.holder = {
-                trigger_event = {
-                    id = seregul.9998
-                    days = 1
-                }
-            }
-        }
+			limit = {
+				scope:title = title:d_balan_lai_leader
+				title:d_balan_lai_leader.holder != character:lineofagathohin173
+				title:k_pel.holder ?= character:lineofagathohin173
+			}
+			title:k_pel.holder = {
+				trigger_event = {
+					id = seregul.9998
+					days = 1
+				}
+			}
+		}
 		if = { # Seregul inherits the Balan Lai on the canon path
-            limit = {
-                scope:title = title:d_balan_lai_leader
-                character:lineofagathohin173 ?= {
+			limit = {
+				scope:title = title:d_balan_lai_leader
+				character:lineofagathohin173 ?= {
 					this = title:d_balan_lai_leader.holder
 					OR = {
 						has_character_flag = accepted_stormhost
 						has_character_flag = end_of_gifts
 					}
 				}
-            }
-            character:lineofagathohin173 = {
-                trigger_event = {
-                    id = seregul.9996
-                    days = 1
+			}
+			character:lineofagathohin173 = {
+				trigger_event = {
+					id = seregul.9996
+					days = 1
 				}
-            }
-        }
+			}
+		}
 		if = { # Pel has to be stabilized
 			limit = {
 				scope:title = title:k_pel
@@ -2399,7 +2382,7 @@ lotr_on_title_gain_inheritance = {
 		}
 		if = {
 			limit = {
-			    root.highest_held_title_tier != tier_empire
+				root.highest_held_title_tier != tier_empire
 				culture = { has_cultural_parameter = realms_shatter_on_succession }
 				scope:title ?= { tier > tier_duchy }
 				is_independent_ruler = yes
@@ -2440,10 +2423,10 @@ lotr_on_title_gain_inheritance = {
 					this = title:e_khand
 					has_variable = ovathas_heir
 				}
-    			OR = {
+				OR = {
 					culture = culture:variag
 					culture = { any_parent_culture_or_above = { this = culture:variag } }
-    			}
+				}
 				has_primary_title = title:e_khand
 			}
 			trigger_event = {
@@ -2787,7 +2770,7 @@ lotr_on_title_lost = {
 			every_held_title = {
 				limit = {
 					tier > tier_county
-					NOR = {  #Don't destroy noble/landless families
+					NOR = { #Don't destroy noble/landless families
 						is_landless_type_title = yes
 						is_noble_family_title = yes
 					}
@@ -2815,21 +2798,21 @@ lotr_on_title_lost = {
 			}
 		}
 		if = {
-            limit = {
-                any_held_title = { count = 0 }
-                has_trait = balan_lai_member
-            }
-            remove_trait = balan_lai_member
-            dynasty ?= { # Give it to a valid dynasty member if possible
-                random_dynasty_member = {
-                    limit = {
-                        is_independent_ruler = yes
-                        highest_held_title_tier > tier_county
-                    }
-                    add_trait = balan_lai_member
-                }
-            }
-        }
+			limit = {
+				any_held_title = { count = 0 }
+				has_trait = balan_lai_member
+			}
+			remove_trait = balan_lai_member
+			dynasty ?= { # Give it to a valid dynasty member if possible
+				random_dynasty_member = {
+					limit = {
+						is_independent_ruler = yes
+						highest_held_title_tier > tier_county
+					}
+					add_trait = balan_lai_member
+				}
+			}
+		}
 		correct_wastelands_tracker = yes
 		scope:new_holder = { correct_wastelands_tracker = yes }
 
@@ -2930,7 +2913,7 @@ lotr_on_title_lost = {
 lotr_on_explicit_claim_gain = {
 	effect = {
 		if = {
-            limit = {
+			limit = {
 				OR = {
 					root = {
 						has_culture = culture:wastelands
@@ -2940,8 +2923,8 @@ lotr_on_explicit_claim_gain = {
 						scope:title.culture = culture:wastelands
 					}
 				}
-            }
-            debug_log = "Preventing claims from/to Wastelands..."
+			}
+			debug_log = "Preventing claims from/to Wastelands..."
 			every_claim = {
 				root = { remove_claim = prev }
 			}
@@ -3044,7 +3027,7 @@ lotr_on_rank_down = {# Will not fire during history execution or for dying chara
 			}
 			lotr_refresh_defensive_alliance_name = {
 				DEFENSIVE_ALLY = scope:defensive_alliance_member
-                LOC_KEY = two_realm_name
+				LOC_KEY = two_realm_name
 			}
 		}
 		# LotR - if protectorate and same title tier as protector, break protectorate
