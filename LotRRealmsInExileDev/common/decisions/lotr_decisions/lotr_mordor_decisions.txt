@@ -766,3 +766,82 @@ decision_sauron_reveal_yourself = {
 		base = 0
 	}
 }
+
+decision_nazgul_alliance = {
+	title = decision_nazgul_alliance
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_nazgul_01.dds"
+	}
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 12
+		duchy = 12
+		kingdom = 12
+		empire = 12
+		hegemony = 12
+	}
+	selection_tooltip = decision_nazgul_alliance_tooltip
+	desc = decision_nazgul_alliance_desc
+	confirm_text = decision_nazgul_alliance_confirm
+
+	decision_group_type = realms_in_exile_minor
+
+	is_shown = {
+		has_trait = nazgul
+		is_independent_ruler = yes
+		is_confederation_member = no
+		is_tributary = no
+	}
+
+	is_valid = {
+		is_independent_ruler = yes
+		has_trait = nazgul
+		custom_tooltip = {
+			text = you_border_nazgul
+			any_realm_county = {
+				any_neighboring_county = {
+					exists = holder
+					holder.top_liege = {
+						has_trait = nazgul
+						is_confederation_member = no
+					}
+					holder.top_liege != root
+				}
+			}
+			OR = {	#AI won't take this if their neighbor is a player (let the player decide instead)
+				is_ai = no
+				AND = {
+					is_ai = yes
+					NOT = {
+						any_realm_county = {
+							any_neighboring_county = {
+								exists = holder
+								holder.top_liege = {
+									is_ai = no
+								}
+							}
+						}						
+					}
+				}
+			}
+		}
+	}
+
+	effect = {
+		trigger_event = nazgul.0601
+		add_character_modifier = {
+			modifier = nazgul_alliance_modifier
+			years = 20
+		}
+		custom_tooltip = {	
+			text = decision_nazgul_alliance_tt
+		}
+	}
+	ai_potential = {
+		always = yes
+	}
+	ai_will_do = {
+		base = 100
+	}
+}

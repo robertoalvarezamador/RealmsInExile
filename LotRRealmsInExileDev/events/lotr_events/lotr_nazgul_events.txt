@@ -1351,3 +1351,222 @@ nazgul.0501 = {
 		name = nazgul.0501.a
 	}
 }
+
+######################################
+# Nazgul.0600 Nazgul Decisions #######
+######################################
+
+nazgul.0601 = {
+	content_source = realms_dlc
+	type = character_event
+	title = nazgul.0601.t
+	desc = nazgul.0601.desc
+	theme = realm
+
+	right_portrait = {
+		character = root
+		animation = personality_bold
+	}
+
+	immediate = {
+		root = { save_scope_as = nazgul1 }
+		random_independent_ruler = {
+			limit = {
+				is_landed = yes
+				has_trait = nazgul
+				is_confederation_member = no
+				NOT = {
+					this = root
+				}
+				any_realm_county = {
+					any_neighboring_county = {
+						exists = holder
+						holder.top_liege = scope:nazgul1
+					}
+				}
+			}
+			save_scope_as = nazgul2
+		}
+		scope:nazgul2 = {
+			add_character_modifier = {
+				modifier = nazgul_alliance_modifier
+				years = 20
+			}
+		}
+	}
+	option = {	#The Northern Shadow
+		name = nazgul.0601.a
+		trigger = {
+			root = {
+				capital_province = {
+					OR = {
+						geographical_region = middleearth_west
+						geographical_region = middleearth_forodwaith
+						geographical_region = middleearth_mordor
+						geographical_region = middleearth_mountains_blue
+						geographical_region = middleearth_mountains_misty
+						geographical_region = middleearth_mountains_iron
+						geographical_region = middleearth_mountains_white
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 100
+		}
+		custom_tooltip = {	
+			text = decision_nazgul_alliance_tt
+			 lotr_create_defensive_alliance = {
+				DEFENSIVE_ALLY = scope:nazgul2
+				LOC_KEY = nazgul_alliance_direction_shadow_north
+			}					
+			scope:new_confederation ?= {
+				set_variable = lotr_permanent_defensive_alliance
+				set_coa = d_nazgul_alliance
+			}			
+		}
+	}
+	option = {	#The Southern Shadow
+		name = nazgul.0601.b
+		trigger = {
+			root = {
+				capital_province = {
+					OR = {
+						geographical_region = middleearth_harad
+						geographical_region = middleearth_uttersouth
+						geographical_region = middleearth_mountains_yellow
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 100
+		}
+		custom_tooltip = {	
+			text = decision_nazgul_alliance_tt
+			 lotr_create_defensive_alliance = {
+				DEFENSIVE_ALLY = scope:nazgul2
+				LOC_KEY = nazgul_alliance_direction_shadow_south
+			}					
+			scope:new_confederation ?= {
+				set_variable = lotr_permanent_defensive_alliance
+				set_coa = d_nazgul_alliance
+			}			
+		}
+	}
+	option = {	#The Eastern Shadow
+		name = nazgul.0601.c
+		trigger = {
+			root = {
+				capital_province = {
+					#OR = {
+						geographical_region = middleearth_rhun
+						#geographical_region = middleearth_fareast
+					#}
+				}
+			}
+		}
+		ai_chance = {
+			base = 100
+		}
+		custom_tooltip = {	
+			text = decision_nazgul_alliance_tt
+			 lotr_create_defensive_alliance = {
+				DEFENSIVE_ALLY = scope:nazgul2
+				LOC_KEY = nazgul_alliance_direction_shadow_east
+			}					
+			scope:new_confederation ?= {
+				set_variable = lotr_permanent_defensive_alliance
+				set_coa = d_nazgul_alliance
+			}			
+		}
+	}
+	option = {	#Backup - the Spreading Shadow
+		name = nazgul.0601.d
+		trigger = {
+			root = {
+				capital_province = {
+					NOR = {
+						geographical_region = middleearth_west
+						geographical_region = middleearth_forodwaith
+						geographical_region = middleearth_mordor
+						geographical_region = middleearth_mountains_blue
+						geographical_region = middleearth_mountains_misty
+						geographical_region = middleearth_mountains_iron
+						geographical_region = middleearth_mountains_white
+						geographical_region = middleearth_harad
+						geographical_region = middleearth_uttersouth
+						geographical_region = middleearth_mountains_yellow
+						geographical_region = middleearth_rhun
+						#geographical_region = middleearth_fareast						
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 100
+		}
+		custom_tooltip = {	
+			text = decision_nazgul_alliance_tt
+			 lotr_create_defensive_alliance = {
+				DEFENSIVE_ALLY = scope:nazgul2
+				LOC_KEY = nazgul_alliance_direction_shadow
+			}					
+			scope:new_confederation ?= {
+				set_variable = lotr_permanent_defensive_alliance
+				set_coa = d_nazgul_alliance
+			}			
+		}
+	}
+	option = {	#The Dark Pact
+		name = nazgul.0601.e
+		ai_chance = {
+			base = 0
+		}
+		custom_tooltip = {	
+			text = decision_nazgul_alliance_tt
+			 lotr_create_defensive_alliance = {
+				DEFENSIVE_ALLY = scope:nazgul2
+				LOC_KEY = nazgul_alliance_dark_pact
+			}					
+			scope:new_confederation ?= {
+				set_variable = lotr_permanent_defensive_alliance
+				set_coa = d_nazgul_alliance
+			}			
+		}
+	}
+	option = {	#The Black Host
+		name = nazgul.0601.f
+		ai_chance = {
+			base = 0
+		}
+		custom_tooltip = {	
+			text = decision_nazgul_alliance_tt
+			 lotr_create_defensive_alliance = {
+				DEFENSIVE_ALLY = scope:nazgul2
+				LOC_KEY = nazgul_alliance_black_host
+			}					
+			scope:new_confederation ?= {
+				set_variable = lotr_permanent_defensive_alliance
+				set_coa = d_nazgul_alliance
+			}			
+		}
+	}
+	option = {	#The Two
+		name = nazgul.0601.g
+		ai_chance = {
+			base = 0
+		}
+		custom_tooltip = {	
+			text = decision_nazgul_alliance_tt
+			 lotr_create_defensive_alliance = {
+				DEFENSIVE_ALLY = scope:nazgul2
+				LOC_KEY = nazgul_alliance_the_two
+			}					
+			scope:new_confederation ?= {
+				set_variable = lotr_permanent_defensive_alliance
+				set_coa = d_nazgul_alliance
+			}			
+		}
+	}
+}
