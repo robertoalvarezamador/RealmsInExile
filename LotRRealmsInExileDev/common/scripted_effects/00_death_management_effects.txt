@@ -22,7 +22,9 @@ silent_disappearance_effect = {
 		if = {
 			limit = { 
 				is_alive = yes
-				cannot_be_killed = no #LotR
+				#LotR
+				cannot_be_killed = no
+				is_playable_character = no
 			}
 
 			death = {
@@ -38,7 +40,9 @@ silent_disappearance_ai_effect = {
 			limit = {
 				is_alive = yes
 				root = { is_ai = yes }
-				cannot_be_killed = no #LotR
+				#LotR
+				cannot_be_killed = no
+				is_playable_character = no
 			}
 
 			death = {
@@ -55,7 +59,9 @@ silent_disappearance_ai_if_created_effect = {
 				is_alive = yes
 				root = { is_ai = yes }
 				has_character_flag = created
-				cannot_be_killed = no #LotR
+				#LotR
+				cannot_be_killed = no
+				is_playable_character = no
 			}
 
 			death = {
@@ -72,7 +78,9 @@ silent_disappear_ai_if_not_hired = {
 				is_alive = yes
 				root = { is_ai = yes }
 				employer != root
-				cannot_be_killed = no #LotR
+				#LotR
+				cannot_be_killed = no
+				is_playable_character = no
 			}
 
 			death = {
@@ -97,7 +105,9 @@ silent_disappear_ai_if_not_hired_with_flag = {
 				root = { is_ai = yes }
 				employer != root
 				has_character_flag = created
-				cannot_be_killed = no #LotR
+				#LotR
+				cannot_be_killed = no
+				is_playable_character = no
 			}
 
 			death = {
