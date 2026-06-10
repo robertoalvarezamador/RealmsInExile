@@ -121,20 +121,39 @@ grant_titles_interaction = {
 			}
 		}
 
-		trigger_if = {
+		trigger_if = { #LotR - Underground counties can't be given to above-ground races
 			limit = {
 				any_in_list = {
 					list = target_titles
+					trigger_if = {
+						limit = { tier = tier_county }
+						title_province ?= { terrain = halls }
+					}
+					trigger_else = {
+						any_de_jure_county = {
+							any_county_province = { terrain = halls }
+						}
+					}
+				}
+			}
+			scope:recipient = {
+				is_underground_race = yes
+			}
+		}
+
+		trigger_if = { #LotR - Underground counties can't be given to above-ground races
+			limit = {
+				any_in_list = {
+					list = target_titles
+					tier = tier_county
 					title_province ?= { terrain = halls }
 				}
 			}
 			scope:recipient = {
-				OR = {
-					is_dwarf = yes
-					is_orc = yes
-				}
+				is_underground_race = yes
 			}
 		}
+
 		trigger_if = {
 			limit = {
 				any_in_list = {
@@ -423,12 +442,24 @@ grant_titles_interaction = {
 		}
 
 		trigger_if = { #LotR - Underground counties can't be given to above-ground races
-			limit = { scope:target = { title_province ?= { terrain = halls } } }
-			scope:recipient = {
-				OR = {
-					is_dwarf = yes
-					is_orc = yes
+			limit = {
+				trigger_if = {
+					limit = { scope:target.tier < tier_duchy }
+					scope:target = {
+						tier = tier_county
+						title_province ?= { terrain = halls }
+					}
 				}
+				trigger_else = {
+					scope:target = {
+						any_de_jure_county = {
+							any_county_province = { terrain = halls }
+						}
+					}
+				}
+			}
+			scope:recipient = {
+				is_underground_race = yes
 			}
 		}
 
