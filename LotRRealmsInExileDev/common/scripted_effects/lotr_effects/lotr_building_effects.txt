@@ -1369,8 +1369,13 @@ add_buildings_to_historical_provinces = {
 		}
 	}
 	### Enedwaith ###
-	province:552 = { # Angrast
-		add_building_if_possible = { BUILDING = war_camps_01 }
+	if = {
+		limit = { # Abandoned by Gondor
+			game_start_date >= 6000.1.1
+		}
+		province:552 = { # Angrast
+			add_building_if_possible = { BUILDING = war_camps_01 }
+		}
 	}
 	### Arnor ###
 	province:4708 = { # Annuminas
@@ -1981,6 +1986,7 @@ add_buildings_to_historical_provinces = {
 		}
 	}
 	## Moria ##
+	# Zirakzigil
 	province:4909 = { #Durin's Hall
 		if = {
 			limit = {
@@ -1991,10 +1997,285 @@ add_buildings_to_historical_provinces = {
 				name = lotr_gp_poi_list
 				target = this
 			}
+			add_building_if_possible = { BUILDING = dwarven_terrace_farm_07 }
+			add_building_if_possible = { BUILDING = dwarven_toolmaker_guild_05 }
+			add_building_if_possible = { BUILDING = dwarven_crafts_05 }
+			add_building_if_possible = { BUILDING = dwarven_ale_house_08 }
+			add_building_if_possible = { BUILDING = dwarven_armory_08 }
+			add_building_if_possible = { BUILDING = dwarven_roads_07 }
+			add_building_if_possible = { BUILDING = glory_specialization_03 }
 		}
 		else = {
 			add_great_building = wonder_durin_throne_broken
 			ruin_great_building = yes
+		}
+	}
+	province:4910 = { #East Hall
+		if = {
+			limit = {
+				game_start_date <= 6023.1.1
+			}
+			add_building_if_possible = { BUILDING = dwarven_armory_04 }
+			add_building_if_possible = { BUILDING = dwarven_toolmaker_guild_03 }
+			add_building_if_possible = { BUILDING = dwarven_crafts_03 }
+			add_building_if_possible = { BUILDING = dwarven_ale_house_04 }
+		}
+	}
+	province:4911 = { #Endless Stair
+		if = {
+			limit = {
+				game_start_date <= 6023.1.1
+			}
+			add_building_if_possible = { BUILDING = dwarven_terrace_farm_03 }
+			add_building_if_possible = { BUILDING = dwarven_toolmaker_guild_03 }
+			add_building_if_possible = { BUILDING = dwarven_crafts_03 }
+			add_building_if_possible = { BUILDING = dwarven_ale_house_04 }
+		}
+	}
+	province:4912 = { #Chamber of Mazarbul
+		if = {
+			limit = {
+				game_start_date <= 6023.1.1
+			}
+			add_building_if_possible = { BUILDING = dwarven_terrace_farm_04 }
+			add_building_if_possible = { BUILDING = dwarven_roads_04 }
+			add_building_if_possible = { BUILDING = dwarven_crafts_02 }
+			add_building_if_possible = { BUILDING = dwarven_ale_house_04 }
+		}
+	}
+	province:4913 = { #Hall of a Thousand Pillars
+		if = {
+			limit = {
+				game_start_date <= 6023.1.1
+			}
+			add_building_if_possible = { BUILDING = dwarven_terrace_farm_03 }
+			add_building_if_possible = { BUILDING = dwarven_toolmaker_guild_04 }
+			add_building_if_possible = { BUILDING = dwarven_crafts_04 }
+			add_building_if_possible = { BUILDING = dwarven_ale_house_05 }
+			add_building_if_possible = { BUILDING = dwarven_roads_05 }
+		}
+	}
+	province:4914 = { #West Hall
+		if = {
+			limit = {
+				game_start_date <= 6023.1.1
+			}
+			add_building_if_possible = { BUILDING = dwarven_vaults_04 }
+			add_building_if_possible = { BUILDING = dwarven_toolmaker_guild_03 }
+			add_building_if_possible = { BUILDING = dwarven_crafts_03 }
+			add_building_if_possible = { BUILDING = dwarven_ale_house_04 }
+		}
+	}
+	province:4915 = { #Central Halls
+		if = {
+			limit = {
+				game_start_date <= 6023.1.1
+			}
+			add_building_if_possible = { BUILDING = dwarven_terrace_farm_04 }
+			add_building_if_possible = { BUILDING = dwarven_toolmaker_guild_03 }
+			add_building_if_possible = { BUILDING = dwarven_crafts_03 }
+			add_building_if_possible = { BUILDING = dwarven_ale_house_05 }
+			add_building_if_possible = { BUILDING = dwarven_roads_05 }
+		}
+	}
+	province:4916 = { #Great Mines
+		if = {
+			limit = {
+				game_start_date <= 6023.1.1
+			}
+			add_building_if_possible = { BUILDING = dwarven_terrace_farm_02 }
+			add_building_if_possible = { BUILDING = dwarven_toolmaker_guild_04 }
+			add_building_if_possible = { BUILDING = dwarven_crafts_04 }
+			add_building_if_possible = { BUILDING = dwarven_ale_house_05 }
+			add_building_if_possible = { BUILDING = dwarven_roads_05 }
+		}
+	}
+	province:4917 = { #Zirîn kûk
+		if = {
+			limit = {
+				game_start_date <= 6023.1.1
+			}
+			add_building_if_possible = { BUILDING = dwarven_terrace_farm_03 }
+			add_building_if_possible = { BUILDING = dwarven_toolmaker_guild_04 }
+			add_building_if_possible = { BUILDING = dwarven_crafts_04 }
+			add_building_if_possible = { BUILDING = dwarven_ale_house_05 }
+			add_building_if_possible = { BUILDING = dwarven_roads_05 }
+		}
+	}
+	# Barazinbar
+	province:4920 = { #Êthârul nulâ
+		if = {
+			limit = {
+				game_start_date <= 6023.1.1
+			}
+			add_building_if_possible = { BUILDING = dwarven_fungal_farm_05 }
+			add_building_if_possible = { BUILDING = dwarven_toolmaker_guild_04 }
+			add_building_if_possible = { BUILDING = dwarven_crafts_04 }
+			add_building_if_possible = { BUILDING = dwarven_ale_house_05 }
+			add_building_if_possible = { BUILDING = dwarven_roads_05 }
+		}
+	}
+	province:4921 = { #Sigin-dûm
+		if = {
+			limit = {
+				game_start_date <= 6023.1.1
+			}
+			add_building_if_possible = { BUILDING = dwarven_fungal_farm_02 }
+			add_building_if_possible = { BUILDING = dwarven_toolmaker_guild_04 }
+			add_building_if_possible = { BUILDING = dwarven_crafts_04 }
+			add_building_if_possible = { BUILDING = dwarven_ale_house_05 }
+			add_building_if_possible = { BUILDING = dwarven_roads_05 }
+		}
+	}
+	province:4922 = { #Athkushmur
+		if = {
+			limit = {
+				game_start_date <= 6023.1.1
+			}
+			add_building_if_possible = { BUILDING = dwarven_terrace_farm_04 }
+			add_building_if_possible = { BUILDING = dwarven_toolmaker_guild_04 }
+			add_building_if_possible = { BUILDING = dwarven_crafts_04 }
+			add_building_if_possible = { BUILDING = dwarven_ale_house_05 }
+			add_building_if_possible = { BUILDING = dwarven_roads_05 }
+		}
+	}
+	province:4923 = { #Buzrâ-um
+		if = {
+			limit = {
+				game_start_date <= 6023.1.1
+			}
+			add_building_if_possible = { BUILDING = dwarven_fungal_farm_02 }
+			add_building_if_possible = { BUILDING = dwarven_toolmaker_guild_04 }
+			add_building_if_possible = { BUILDING = dwarven_crafts_04 }
+			add_building_if_possible = { BUILDING = dwarven_ale_house_05 }
+			add_building_if_possible = { BUILDING = dwarven_roads_05 }
+		}
+	}
+	province:4925 = { #Dufhumul Agâr
+		if = {
+			limit = {
+				game_start_date <= 5802.9.11
+			}
+			add_building_if_possible = { BUILDING = dwarven_fungal_farm_02 }
+			add_building_if_possible = { BUILDING = dwarven_toolmaker_guild_04 }
+			add_building_if_possible = { BUILDING = dwarven_crafts_04 }
+			add_building_if_possible = { BUILDING = dwarven_ale_house_05 }
+			add_building_if_possible = { BUILDING = dwarven_roads_05 }
+		}
+	}
+	province:4926 = { #Kalâh-êthârul
+		if = {
+			limit = {
+				game_start_date <= 5859.9.11
+			}
+			add_building_if_possible = { BUILDING = dwarven_fungal_farm_02 }
+			add_building_if_possible = { BUILDING = dwarven_toolmaker_guild_04 }
+			add_building_if_possible = { BUILDING = dwarven_crafts_04 }
+			add_building_if_possible = { BUILDING = dwarven_ale_house_05 }
+			add_building_if_possible = { BUILDING = dwarven_roads_05 }
+		}
+	}
+	province:4927 = { #Dufhuzrak
+		if = {
+			limit = {
+				game_start_date <= 6023.1.1
+			}
+			add_building_if_possible = { BUILDING = dwarven_fungal_farm_02 }
+			add_building_if_possible = { BUILDING = dwarven_toolmaker_guild_04 }
+			add_building_if_possible = { BUILDING = dwarven_crafts_04 }
+			add_building_if_possible = { BUILDING = dwarven_ale_house_05 }
+			add_building_if_possible = { BUILDING = dwarven_roads_05 }
+		}
+	}
+	# Bundushathûr
+	province:4930 = { #Durin's Way
+		if = {
+			limit = {
+				game_start_date <= 6023.1.1
+			}
+			add_building_if_possible = { BUILDING = dwarven_terrace_farm_05 }
+			add_building_if_possible = { BUILDING = dwarven_toolmaker_guild_03 }
+			add_building_if_possible = { BUILDING = dwarven_crafts_02 }
+			add_building_if_possible = { BUILDING = dwarven_ale_house_05 }
+			add_building_if_possible = { BUILDING = dwarven_roads_05 }
+		}
+	}
+	province:4931 = { #Zandrukul-Akhar
+		if = {
+			limit = {
+				game_start_date <= 6023.1.1
+			}
+			add_building_if_possible = { BUILDING = dwarven_fungal_farm_04 }
+			add_building_if_possible = { BUILDING = dwarven_toolmaker_guild_03 }
+			add_building_if_possible = { BUILDING = dwarven_ale_house_04 }
+			add_building_if_possible = { BUILDING = dwarven_roads_04 }
+		}
+	}
+	province:4932 = { #Jazârgund
+		if = {
+			limit = {
+				game_start_date <= 6023.1.1
+			}
+			add_building_if_possible = { BUILDING = dwarven_fungal_farm_04 }
+			add_building_if_possible = { BUILDING = dwarven_toolmaker_guild_03 }
+			add_building_if_possible = { BUILDING = dwarven_ale_house_04 }
+			add_building_if_possible = { BUILDING = dwarven_roads_04 }
+		}
+	}
+	province:4933 = { #Sanzigunûd
+		if = {
+			limit = {
+				game_start_date <= 6023.1.1
+			}
+			add_building_if_possible = { BUILDING = dwarven_fungal_farm_04 }
+			add_building_if_possible = { BUILDING = dwarven_toolmaker_guild_03 }
+			add_building_if_possible = { BUILDING = dwarven_ale_house_04 }
+			add_building_if_possible = { BUILDING = dwarven_roads_04 }
+		}
+	}
+	province:4934 = { #Tharâkh-Bazân
+		if = {
+			limit = {
+				game_start_date <= 6023.1.1
+			}
+			add_building_if_possible = { BUILDING = dwarven_terrace_farm_05 }
+			add_building_if_possible = { BUILDING = dwarven_toolmaker_guild_03 }
+			add_building_if_possible = { BUILDING = dwarven_crafts_02 }
+			add_building_if_possible = { BUILDING = dwarven_ale_house_05 }
+			add_building_if_possible = { BUILDING = dwarven_roads_05 }
+		}
+	}
+	province:4935 = { #Gairurakhânîn
+		if = {
+			limit = {
+				game_start_date <= 6023.1.1
+			}
+			add_building_if_possible = { BUILDING = dwarven_terrace_farm_05 }
+			add_building_if_possible = { BUILDING = dwarven_toolmaker_guild_03 }
+			add_building_if_possible = { BUILDING = dwarven_crafts_02 }
+			add_building_if_possible = { BUILDING = dwarven_ale_house_05 }
+			add_building_if_possible = { BUILDING = dwarven_roads_05 }
+		}
+	}
+	province:4936 = { #Falnâ-um
+		if = {
+			limit = {
+				game_start_date <= 6023.1.1
+			}
+			add_building_if_possible = { BUILDING = dwarven_fungal_farm_04 }
+			add_building_if_possible = { BUILDING = dwarven_toolmaker_guild_03 }
+			add_building_if_possible = { BUILDING = dwarven_ale_house_04 }
+			add_building_if_possible = { BUILDING = dwarven_roads_04 }
+		}
+	}
+	### High Pass ###
+	# Zandîth-dûm
+	province:5000 = { #Zudrâ Zabad
+		if = {
+			limit = {
+				game_start_date <= 5481.9.21
+			}
+			add_building_if_possible = { BUILDING = dwarven_fungal_farm_02 }
 		}
 	}
 	### Erebor ###
