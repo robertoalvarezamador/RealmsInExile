@@ -1131,7 +1131,8 @@ house_knight_attribute_acceptable_trigger = {
 new_acclaimed_knight_search_trigger = {
 	#We don't want them old
 	is_alive = yes
-	age < 40
+	# age < 40
+	age < middle_age #LotR
 	ep2_can_be_accolade_successor_base_trigger = yes
 	is_acceptable_fit_for_accolade = scope:accolade_in_need
 	is_clergy = no
@@ -1364,8 +1365,11 @@ valid_squire_for_accolade_trigger = {
 	is_courtier_of = $KNIGHT$.accolade.accolade_owner
 	exists = liege
 	$KNIGHT$.liege ?= liege
-	age >= 10
-	age <= 20
+	# age >= 10
+	# age <= 20
+	#LotR
+	age >= lotr_squire_age_value
+	age_minus_5 <= majority_age
 	#If in an accolade's squire pool...
 	trigger_if = {
 		limit = {
