@@ -27897,7 +27897,7 @@ lineofketomin14 = {
 }
 
 ###############################
-##### THE HOUSE OF FRUKKA ####
+##### THE HOUSE OF FRUKKA #####
 ###############################
 
 lineoffrukka1 = {
@@ -28732,7 +28732,40 @@ lineoffrukka12wife = {
 	}
 }
 
-# insert sister to lineoffruka12 as lineoffrukka13 here
+lineoffrukka13 = {
+    name = Shina
+    female = yes
+
+    dynasty = dynasty_frukka
+	religion = faith_chelkar
+	culture = lurmsakari
+
+	father = lineoffrukka11
+	mother = lineoffrukka11wife
+
+    sexuality = heterosexual
+
+    trait = brave
+    trait = humble
+    trait = wrathful
+
+    diplomacy = 4
+    martial = 8
+    stewardship = 5
+    intrigue = 3
+    learning = 5
+    prowess = 5
+
+    trait = education_martial_2
+
+    5315.4.2 = {
+        birth = yes
+    }
+
+    5382.3.24 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
 
 lineoffrukka14 = {
 	name = Bozhat
@@ -29154,6 +29187,1520 @@ lineoffrukka20wife = {
 	5441.11.5 = {
 		death = { death_reason = death_natural_causes }
 	}
+}
+
+###############################
+##### THE HOUSE OF RAJLIN #####
+###############################
+
+lineofrajlin1 = {
+    name = Rajlo
+
+    dynasty = dynasty_rajlin
+    religion = faith_chelkar
+    culture = lurmsakari
+
+    sexuality = heterosexual
+
+    trait = humble
+    trait = fickle
+    trait = gluttonous
+
+    diplomacy = 9
+    martial = 14
+    stewardship = 9
+    intrigue = 9
+    learning = 10
+    prowess = 14
+
+    trait = education_martial_4
+
+    5288.5.25 = {
+        birth = yes
+    }
+
+    5312.9.13 = {
+        add_spouse = lineofrajlin1wife
+    }
+
+    5349.9.24 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofrajlin1wife = {
+    name = A_A_mija
+    female = yes
+
+    religion = faith_chelkar
+    culture = lurmsakari
+
+    sexuality = heterosexual
+
+    trait = callous
+    trait = zealous
+    trait = craven
+
+    diplomacy = 9
+    martial = 5
+    stewardship = 6
+    intrigue = 7
+    learning = 3
+    prowess = 6
+
+    trait = education_diplomacy_3
+
+    5285.12.11 = {
+        birth = yes
+    }
+
+    5345.9.7 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofrajlin2 = {
+    name = Krukho
+
+    dynasty = dynasty_rajlin
+    religion = faith_chelkar
+    culture = lurmsakari
+
+    father = lineofrajlin1
+    mother = lineofrajlin1wife
+
+    sexuality = heterosexual
+
+    trait = lazy
+    trait = paranoid
+    trait = humble
+
+    diplomacy = 9
+    martial = 5
+    stewardship = 7
+    intrigue = 10
+    learning = 5
+    prowess = 6
+
+    trait = education_intrigue_2
+
+    5313.12.5 = {
+        birth = yes
+    }
+
+    5347.12.9 = {
+        add_spouse = lineoffrukka13
+    }
+
+    5382.2.28 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofrajlin3 = {
+    name = Sha_a_lin
+
+    dynasty = dynasty_rajlin
+    religion = faith_chelkar
+    culture = lurmsakari
+
+    father = lineofrajlin2
+    mother = lineoffrukka13
+
+    sexuality = heterosexual
+
+    trait = lazy
+    trait = lustful
+    trait = just
+
+    diplomacy = 6
+    martial = 7
+    stewardship = 5
+    intrigue = 7
+    learning = 4
+    prowess = 4
+
+    trait = education_martial_3
+
+    5357.4.11 = {
+        birth = yes
+    }
+
+    5376.6.9 = {
+        add_spouse = lineofrajlin3wife
+    }
+
+    5423.1.19 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofrajlin3wife = {
+    name = Ara
+    female = yes
+
+    religion = faith_chelkar
+    culture = lurmsakari
+
+    sexuality = heterosexual
+
+    trait = lazy
+    trait = gluttonous
+    trait = vengeful
+
+    diplomacy = 5
+    martial = 9
+    stewardship = 7
+    intrigue = 7
+    learning = 6
+    prowess = 3
+
+    trait = education_martial_3
+
+    5359.12.22 = {
+        birth = yes
+    }
+
+    5386.11.4 = {
+        death = { death_reason = death_disappearance }
+    }
+}
+
+lineofrajlin4 = {
+    name = Jakhubu
+
+    dynasty = dynasty_rajlin
+    religion = faith_chelkar
+    culture = lurmsakari
+
+    father = lineofrajlin3
+    mother = lineofrajlin3wife
+
+    sexuality = heterosexual
+
+	trait = charming
+
+    diplomacy = 7
+    martial = 6
+    stewardship = 6
+    intrigue = 6
+    learning = 5
+    prowess = 6
+
+    trait = education_diplomacy_2
+
+    5378.6.18 = {
+        birth = yes
+    }
+
+	5394.6.18 = {
+		trait = brave
+    	trait = deceitful
+    	trait = compassionate
+	}
+
+    5398.8.24 = {
+        add_spouse = lineofrajlin4wife
+    }
+
+    5454.7.23 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofrajlin4wife = {
+    name = Afija
+    female = yes
+
+    religion = faith_chelkar
+    culture = lurmsakari
+
+    sexuality = bisexual
+
+    trait = calm
+    trait = vengeful
+    trait = charming
+
+	disallow_random_traits = yes
+
+    diplomacy = 4
+    martial = 6
+    stewardship = 5
+    intrigue = 7
+    learning = 6
+    prowess = 4
+
+    trait = education_intrigue_4
+
+    5371.7.3 = {
+        birth = yes
+    }
+
+	5387.7.3 = {
+		trait = shy
+	}
+
+    5445.10.10 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofrajlin5 = {
+    name = Ina
+    female = yes
+
+    dynasty = dynasty_rajlin
+	religion = faith_chelkar
+    culture = lurmsakari
+
+    father = lineofrajlin3
+    mother = lineofrajlin3wife
+
+    sexuality = heterosexual
+
+    trait = charming
+
+    diplomacy = 8
+    martial = 7
+    stewardship = 7
+    intrigue = 11
+    learning = 5
+    prowess = 6
+
+    trait = education_intrigue_3
+
+    5379.4.6 = {
+        birth = yes
+    }
+
+	5395.4.6 = {
+		trait = honest
+    	trait = generous
+    	trait = paranoid
+	}
+
+    5449.7.16 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+###############################
+##### THE HOUSE OF KHALIN #####
+###############################
+
+lineofkhalin1 = {
+    name = Kha_a_linar
+
+    dynasty = dynasty_khalin
+    religion = faith_chelkar
+    culture = lurmsakari
+
+    sexuality = heterosexual
+
+    trait = chaste
+    trait = callous
+    trait = gluttonous
+
+    diplomacy = 6
+    martial = 2
+    stewardship = 4
+    intrigue = 4
+    learning = 6
+    prowess = 6
+
+    trait = education_diplomacy_2
+
+    5150.10.27 = {
+        birth = yes
+    }
+
+    5180.7.14 = {
+        add_spouse = lineofkhalin1wife
+    }
+
+    5217.11.18 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofkhalin1wife = {
+    name = Farisi
+    female = yes
+
+    religion = faith_chelkar
+    culture = lurmsakari
+
+    sexuality = heterosexual
+
+    trait = paranoid
+    trait = shy
+    trait = content
+
+    diplomacy = 8
+    martial = 5
+    stewardship = 5
+    intrigue = 7
+    learning = 4
+    prowess = 6
+
+    trait = education_diplomacy_2
+
+    5163.6.2 = {
+        birth = yes
+    }
+
+    5236.6.20 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofkhalin2 = {
+    name = Beris
+
+    dynasty = dynasty_khalin
+    religion = faith_chelkar
+    culture = lurmsakari
+
+    father = lineofkhalin1
+    mother = lineofkhalin1wife
+
+    sexuality = heterosexual
+
+    trait = vengeful
+    trait = zealous
+    trait = humble
+
+    diplomacy = 6
+    martial = 5
+    stewardship = 8
+    intrigue = 5
+    learning = 5
+    prowess = 4
+
+    trait = education_stewardship_2
+
+    5203.10.8 = {
+        birth = yes
+    }
+
+    5230.7.28 = {
+        add_spouse = lineofkhalin2wife
+    }
+
+    5277.12.8 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofkhalin2wife = {
+    name = Mirkha
+    female = yes
+
+    religion = faith_chelkar
+    culture = lurmsakari
+
+    sexuality = heterosexual
+
+    trait = lazy
+    trait = patient
+    trait = generous
+
+    diplomacy = 8
+    martial = 7
+    stewardship = 6
+    intrigue = 3
+    learning = 6
+    prowess = 5
+
+    trait = education_diplomacy_3
+
+    5213.5.23 = {
+        birth = yes
+    }
+
+    5274.6.17 = {
+        death = { death_reason = death_pneumonic }
+    }
+}
+
+lineofkhalin3 = {
+    name = Aghos
+
+    dynasty = dynasty_khalin
+    religion = faith_chelkar
+    culture = lurmsakari
+
+    father = lineofkhalin2
+    mother = lineofkhalin2wife
+
+    sexuality = heterosexual
+
+    trait = humble
+    trait = callous
+    trait = diligent
+
+    diplomacy = 4
+    martial = 10
+    stewardship = 7
+    intrigue = 6
+    learning = 9
+    prowess = 6
+
+    trait = education_martial_2
+
+    5232.8.6 = {
+        birth = yes
+    }
+
+    5261.10.6 = {
+        add_spouse = lineofkhalin3wife
+    }
+
+    5306.4.9 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofkhalin3wife = {
+    name = Zhudita
+    female = yes
+
+    religion = faith_chelkar
+    culture = lurmsakari
+
+    sexuality = heterosexual
+
+    trait = greedy
+    trait = temperate
+    trait = diligent
+
+    diplomacy = 5
+    martial = 5
+    stewardship = 6
+    intrigue = 5
+    learning = 6
+    prowess = 4
+
+    trait = education_stewardship_1
+
+    5244.8.10 = {
+        birth = yes
+    }
+
+    5300.10.2 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofkhalin4 = {
+    name = Dobaradish
+
+    dynasty = dynasty_khalin
+    religion = faith_chelkar
+    culture = lurmsakari
+
+    father = lineofkhalin3
+    mother = lineofkhalin3wife
+
+    sexuality = heterosexual
+
+    trait = diligent
+    trait = callous
+    trait = paranoid
+
+    diplomacy = 6
+    martial = 7
+    stewardship = 8
+    intrigue = 5
+    learning = 4
+    prowess = 5
+
+    trait = education_stewardship_3
+
+    5282.2.7 = {
+        birth = yes
+    }
+
+    5309.9.23 = {
+        add_spouse = lineofkhalin4wife
+    }
+
+    5319.10.26 = {
+        death = { death_reason = death_hunting_accident }
+    }
+}
+
+lineofkhalin4wife = {
+    name = Se_e_lasi
+    female = yes
+
+    religion = faith_chelkar
+    culture = lurmsakari
+
+    sexuality = heterosexual
+
+    trait = wrathful
+    trait = ambitious
+    trait = patient
+
+    diplomacy = 6
+    martial = 4
+    stewardship = 11
+    intrigue = 6
+    learning = 1
+    prowess = 6
+
+    trait = education_stewardship_2
+
+    5292.1.21 = {
+        birth = yes
+    }
+
+    5366.3.27 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofkhalin5 = {
+    name = Bogho
+
+    dynasty = dynasty_khalin
+    religion = faith_chelkar
+    culture = lurmsakari
+
+    father = lineofkhalin4
+    mother = lineofkhalin4wife
+
+    sexuality = heterosexual
+
+    trait = content
+    trait = wrathful
+    trait = brave
+
+    diplomacy = 5
+    martial = 4
+    stewardship = 10
+    intrigue = 8
+    learning = 6
+    prowess = 7
+
+    trait = education_stewardship_2
+
+    5310.11.19 = {
+        birth = yes
+    }
+
+    5336.5.28 = {
+        add_spouse = lineofkhalin5wife
+    }
+
+    5371.11.10 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofkhalin5wife = {
+    name = Tara
+    female = yes
+
+    religion = faith_chelkar
+    culture = lurmsakari
+
+    sexuality = heterosexual
+
+    trait = trusting
+    trait = gluttonous
+    trait = stubborn
+
+    diplomacy = 6
+    martial = 6
+    stewardship = 8
+    intrigue = 6
+    learning = 4
+    prowess = 4
+
+    trait = education_stewardship_2
+
+    5319.5.7 = {
+        birth = yes
+    }
+
+    5386.7.7 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofkhalin6 = {
+    name = Zimboh
+
+    dynasty = dynasty_khalin
+    religion = faith_chelkar
+    culture = lurmsakari
+
+    father = lineofkhalin5
+    mother = lineofkhalin5wife
+
+    sexuality = heterosexual
+
+    trait = generous
+    trait = humble
+    trait = craven
+
+    diplomacy = 4
+    martial = 10
+    stewardship = 9
+    intrigue = 11
+    learning = 8
+    prowess = 6
+
+    trait = education_intrigue_4
+
+    5347.12.22 = {
+        birth = yes
+    }
+
+    5365.8.24 = {
+        add_spouse = lineofkhalin6wife
+    }
+
+    5406.6.9 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofkhalin6wife = {
+    name = Nama_arriya
+    female = yes
+
+    religion = faith_chelkar
+    culture = lurmsakari
+
+    sexuality = heterosexual
+
+    trait = content
+    trait = patient
+    trait = brave
+
+    diplomacy = 5
+    martial = 7
+    stewardship = 4
+    intrigue = 4
+    learning = 5
+    prowess = 5
+
+    trait = education_martial_3
+
+    5348.6.11 = {
+        birth = yes
+    }
+
+    5425.10.17 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofkhalin7 = {
+    name = Nama_arrut
+
+    dynasty = dynasty_khalin
+    religion = faith_chelkar
+    culture = lurmsakari
+
+    father = lineofkhalin5
+    mother = lineofkhalin5wife
+
+    sexuality = heterosexual
+
+    trait = arrogant
+    trait = lazy
+    trait = shy
+
+    diplomacy = 8
+    martial = 3
+    stewardship = 6
+    intrigue = 6
+    learning = 3
+    prowess = 6
+
+    trait = education_diplomacy_3
+
+    5355.11.19 = {
+        birth = yes
+    }
+
+    5427.7.3 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofkhalin8 = {
+    name = Tuja
+    female = yes
+
+    dynasty = dynasty_khalin
+    religion = faith_chelkar
+    culture = lurmsakari
+
+    father = lineofkhalin5
+    mother = lineofkhalin5wife
+
+    sexuality = heterosexual
+
+    trait = callous
+    trait = humble
+    trait = honest
+
+    diplomacy = 7
+    martial = 3
+    stewardship = 4
+    intrigue = 5
+    learning = 2
+    prowess = 4
+
+    trait = education_diplomacy_3
+
+    5357.4.19 = {
+        birth = yes
+    }
+
+    5442.4.26 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofkhalin9 = {
+    name = Isa_a_lin
+
+    dynasty = dynasty_khalin
+    religion = faith_chelkar
+    culture = lurmsakari
+
+    father = lineofkhalin6
+    mother = lineofkhalin6wife
+
+    sexuality = heterosexual
+
+	trait = curious
+
+    diplomacy = 6
+    martial = 7
+    stewardship = 7
+    intrigue = 6
+    learning = 9
+    prowess = 7
+
+    trait = education_learning_3
+
+    5376.10.8 = {
+        birth = yes
+    }
+
+	5392.10.8 = {
+		trait = fickle
+    	trait = vengeful
+    	trait = generous
+	}
+
+    5405.8.24 = {
+        add_spouse = lineofkhalin9wife
+    }
+
+    5438.1.28 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofkhalin9wife = {
+    name = Afija
+    female = yes
+
+    religion = faith_chelkar
+    culture = lurmsakari
+
+    sexuality = heterosexual
+
+    trait = temperate
+    trait = greedy
+    trait = cynical
+
+    diplomacy = 5
+    martial = 7
+    stewardship = 8
+    intrigue = 5
+    learning = 5
+    prowess = 2
+
+    trait = education_stewardship_2
+
+    5388.6.12 = {
+        birth = yes
+    }
+
+    5446.12.14 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+################################
+##### THE HOUSE OF RATOHIN #####
+################################
+
+lineofratohin1 = {
+    name = Rato
+
+    dynasty = dynasty_ratohin
+    religion = faith_chelkar
+    culture = lurmsakari
+
+    sexuality = heterosexual
+
+    trait = cynical
+    trait = ambitious
+    trait = forgiving
+
+    diplomacy = 5
+    martial = 4
+    stewardship = 6
+    intrigue = 7
+    learning = 4
+    prowess = 3
+
+    trait = education_intrigue_3
+
+    5092.3.24 = {
+        birth = yes
+    }
+
+    5120.7.16 = {
+        add_spouse = lineofratohin1wife
+    }
+
+    5169.8.9 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofratohin1wife = {
+    name = Uya
+    female = yes
+
+    religion = faith_chelkar
+    culture = lurmsakari
+
+    sexuality = heterosexual
+
+    trait = generous
+    trait = content
+    trait = shy
+
+    diplomacy = 10
+    martial = 7
+    stewardship = 5
+    intrigue = 6
+    learning = 6
+    prowess = 7
+
+    trait = education_diplomacy_1
+
+    5103.7.13 = {
+        birth = yes
+    }
+
+    5178.9.13 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofratohin2 = {
+    name = Sa_a_mir
+
+    dynasty = dynasty_ratohin
+    religion = faith_chelkar
+    culture = lurmsakari
+
+    father = lineofratohin1
+    mother = lineofratohin1wife
+
+    sexuality = heterosexual
+
+    trait = chaste
+    trait = generous
+    trait = gluttonous
+
+    diplomacy = 6
+    martial = 7
+    stewardship = 6
+    intrigue = 7
+    learning = 6
+    prowess = 4
+
+    trait = education_martial_2
+
+    5131.6.26 = {
+        birth = yes
+    }
+
+    5154.10.18 = {
+        add_spouse = lineofratohin2wife
+    }
+
+    5188.3.3 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofratohin2wife = {
+    name = Ze_e_na
+    female = yes
+
+    religion = faith_chelkar
+    culture = lurmsakari
+
+    sexuality = heterosexual
+
+    trait = arrogant
+    trait = fickle
+    trait = paranoid
+
+    diplomacy = 5
+    martial = 8
+    stewardship = 4
+    intrigue = 5
+    learning = 3
+    prowess = 6
+
+    trait = education_martial_3
+
+    5137.11.25 = {
+        birth = yes
+    }
+
+    5172.10.9 = {
+        death = { death_reason = death_dog_attack  }
+    }
+}
+
+lineofratohin3 = {
+    name = Kha_a_lo_o_nimmir
+
+    dynasty = dynasty_ratohin
+    religion = faith_chelkar
+    culture = lurmsakari
+
+    father = lineofratohin2
+    mother = lineofratohin2wife
+
+    sexuality = heterosexual
+
+    trait = stubborn
+    trait = temperate
+    trait = arrogant
+
+    diplomacy = 8
+    martial = 6
+    stewardship = 7
+    intrigue = 4
+    learning = 9
+    prowess = 5
+
+    trait = education_learning_3
+
+    5154.1.21 = {
+        birth = yes
+    }
+
+    5178.10.5 = {
+        add_spouse = lineofratohin3wife
+    }
+
+    5234.8.12 = {
+        death = { death_reason = death_typhus }
+    }
+}
+
+lineofratohin3wife = {
+    name = Abebah
+    female = yes
+
+    religion = faith_chelkar
+    culture = lurmsakari
+
+    sexuality = heterosexual
+
+    trait = impatient
+    trait = temperate
+    trait = lazy
+
+    diplomacy = 6
+    martial = 6
+    stewardship = 6
+    intrigue = 5
+    learning = 6
+    prowess = 5
+
+    trait = education_diplomacy_4
+
+    5161.6.3 = {
+        birth = yes
+    }
+
+    5221.8.28 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofratohin4 = {
+    name = Nede_e_lkho
+
+    dynasty = dynasty_ratohin
+    religion = faith_chelkar
+    culture = lurmsakari
+
+    father = lineofratohin3
+    mother = lineofratohin3wife
+
+    sexuality = heterosexual
+
+    trait = craven
+    trait = vengeful
+    trait = chaste
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 5
+    intrigue = 3
+    learning = 7
+    prowess = 7
+
+    trait = education_learning_3
+
+    5180.10.9 = {
+        birth = yes
+    }
+
+    5206.8.21 = {
+        add_spouse = lineofratohin4wife
+    }
+
+    5251.5.17 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofratohin4wife = {
+    name = Be_e_lkis
+    female = yes
+
+    religion = faith_chelkar
+    culture = lurmsakari
+
+    sexuality = heterosexual
+
+    trait = patient
+    trait = ambitious
+    trait = craven
+
+    diplomacy = 8
+    martial = 3
+    stewardship = 6
+    intrigue = 7
+    learning = 7
+    prowess = 8
+
+    trait = education_diplomacy_2
+
+    5189.8.15 = {
+        birth = yes
+    }
+
+    5253.11.11 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofratohin5 = {
+    name = Rutnikho
+
+    dynasty = dynasty_ratohin
+    religion = faith_chelkar
+    culture = lurmsakari
+
+    father = lineofratohin4
+    mother = lineofratohin4wife
+
+    sexuality = heterosexual
+
+    trait = generous
+    trait = gregarious
+    trait = forgiving
+
+    diplomacy = 8
+    martial = 6
+    stewardship = 6
+    intrigue = 7
+    learning = 3
+    prowess = 7
+
+    trait = education_diplomacy_2
+
+    5226.7.6 = {
+        birth = yes
+    }
+
+    5253.7.9 = {
+        add_spouse = lineofratohin5wife
+    }
+
+    5287.3.14 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofratohin5wife = {
+    name = Khajla
+    female = yes
+
+    religion = faith_chelkar
+    culture = lurmsakari
+
+    sexuality = bisexual
+
+    trait = stubborn
+    trait = just
+    trait = forgiving
+
+    diplomacy = 5
+    martial = 5
+    stewardship = 4
+    intrigue = 4
+    learning = 6
+    prowess = 7
+
+    trait = education_learning_2
+
+    5236.5.23 = {
+        birth = yes
+    }
+
+    5264.7.7 = {
+        death = { death_reason = death_disappearance }
+    }
+}
+
+lineofratohin6 = {
+    name = A_A_mbar
+
+    dynasty = dynasty_ratohin
+    religion = faith_chelkar
+    culture = lurmsakari
+
+    father = lineofratohin5
+    mother = lineofratohin5wife
+
+    sexuality = heterosexual
+
+    trait = calm
+    trait = craven
+    trait = lustful
+
+    diplomacy = 5
+    martial = 6
+    stewardship = 5
+    intrigue = 8
+    learning = 8
+    prowess = 6
+
+    trait = education_intrigue_2
+
+    5256.11.5 = {
+        birth = yes
+    }
+
+    5281.11.21 = {
+        add_spouse = lineofratohin6wife
+    }
+
+    5320.12.11 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofratohin6wife = {
+    name = Kez
+    female = yes
+
+    religion = faith_chelkar
+    culture = lurmsakari
+
+    sexuality = heterosexual
+
+    trait = just
+    trait = sadistic
+    trait = fickle
+
+    diplomacy = 5
+    martial = 8
+    stewardship = 4
+    intrigue = 6
+    learning = 7
+    prowess = 7
+
+    trait = education_martial_3
+
+    5264.11.17 = {
+        birth = yes
+    }
+
+    5295.7.28 = {
+        death = { death_reason = death_typhus }
+    }
+}
+
+lineofratohin7 = {
+    name = Mala_a_d
+
+    dynasty = dynasty_ratohin
+    religion = faith_chelkar
+    culture = lurmsakari
+
+    father = lineofratohin6
+    mother = lineofratohin6wife
+
+    sexuality = heterosexual
+
+    trait = lazy
+    trait = arbitrary
+    trait = vengeful
+
+    diplomacy = 6
+    martial = 8
+    stewardship = 4
+    intrigue = 7
+    learning = 8
+    prowess = 4
+
+    trait = education_martial_4
+
+    5295.2.21 = {
+        birth = yes
+    }
+
+    5322.11.3 = {
+        add_spouse = lineofratohin7wife
+    }
+
+    5364.12.11 = {
+        death = { death_reason = death_ended_on_feast_table }
+    }
+}
+
+lineofratohin7wife = {
+    name = Shebah
+    female = yes
+
+    religion = faith_chelkar
+    culture = lurmsakari
+
+    sexuality = heterosexual
+
+    trait = honest
+    trait = just
+    trait = greedy
+
+    diplomacy = 4
+    martial = 7
+    stewardship = 7
+    intrigue = 8
+    learning = 5
+    prowess = 3
+
+    trait = education_intrigue_3
+
+    5305.12.11 = {
+        birth = yes
+    }
+
+    5372.2.25 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofratohin8 = {
+    name = Tara
+    female = yes
+
+    religion = faith_chelkar
+    culture = lurmsakari
+
+    father = lineofratohin7
+    mother = lineofratohin7wife
+
+    sexuality = heterosexual
+
+    trait = fickle
+    trait = callous
+    trait = brave
+
+    diplomacy = 7
+    martial = 7
+    stewardship = 6
+    intrigue = 2
+    learning = 7
+    prowess = 5
+
+    trait = education_diplomacy_4
+
+    5333.12.17 = {
+        birth = yes
+    }
+
+    5406.10.8 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofratohin9 = {
+    name = Rana_a_m
+
+    dynasty = dynasty_ratohin
+    religion = faith_chelkar
+    culture = lurmsakari
+
+    father = lineofratohin7
+    mother = lineofratohin7wife
+
+    sexuality = heterosexual
+
+    trait = forgiving
+    trait = diligent
+    trait = humble
+
+    diplomacy = 5
+    martial = 6
+    stewardship = 6
+    intrigue = 11
+    learning = 9
+    prowess = 5
+
+    trait = education_intrigue_4
+
+    5336.10.10 = {
+        birth = yes
+    }
+
+    5358.1.12 = {
+        add_spouse = lineofratohin9wife
+    }
+
+    5405.7.5 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofratohin9wife = {
+    name = Sija
+    female = yes
+
+    religion = faith_chelkar
+    culture = lurmsakari
+
+    sexuality = heterosexual
+
+    trait = just
+    trait = shy
+    trait = chaste
+
+    diplomacy = 10
+    martial = 4
+    stewardship = 6
+    intrigue = 7
+    learning = 4
+    prowess = 7
+
+    trait = education_diplomacy_3
+
+    5341.1.16 = {
+        birth = yes
+    }
+
+    5409.10.23 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofratohin10 = {
+    name = Fatrad
+
+    dynasty = dynasty_ratohin
+    religion = faith_chelkar
+    culture = lurmsakari
+
+    father = lineofratohin9
+    mother = lineofratohin9wife
+
+    sexuality = heterosexual
+
+	trait = charming
+
+    diplomacy = 4
+    martial = 4
+    stewardship = 5
+    intrigue = 11
+    learning = 7
+    prowess = 5
+
+    trait = education_intrigue_3
+
+    5374.9.24 = {
+        birth = yes
+    }
+
+	5390.9.24 = {
+		trait = shy
+    	trait = humble
+    	trait = calm
+	}
+
+    5396.9.4 = {
+        add_spouse = lineofratohin10wife
+    }
+
+    5432.12.26 = {
+        death = { death_reason = death_natural_causes }
+    }
+}
+
+lineofratohin10wife = {
+    name = Abrijet
+    female = yes
+
+    religion = faith_chelkar
+    culture = lurmsakari
+
+    sexuality = heterosexual
+
+    diplomacy = 5
+    martial = 4
+    stewardship = 6
+    intrigue = 5
+    learning = 6
+    prowess = 5
+
+    trait = education_stewardship_2
+
+    5379.8.22 = {
+        birth = yes
+    }
+
+	5385.8.22 = {
+		trait = gregarious
+    	trait = greedy
+    	trait = callous
+	}
+
+    5434.3.24 = {
+        death = { death_reason = death_natural_causes }
+    }
 }
 
 ###############################
