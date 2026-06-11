@@ -259,6 +259,7 @@
 							target_character = scope:faction_in_question.special_character 
 						}
 					}
+					special_character = { cannot_be_killed = no } #LotR
 				}
 				special_character = {
 					add_to_list = targets
@@ -266,6 +267,7 @@
 			}
 			every_relation = {
 				type = rival
+				limit = { cannot_be_killed = no } #LotR
 				add_to_list = targets
 			}
 			random_in_list = {
