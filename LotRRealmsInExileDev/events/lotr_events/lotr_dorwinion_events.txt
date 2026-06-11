@@ -5,7 +5,7 @@
 #	dorwinion.0002		Change a faction alignment
 #	dorwinion.0003		make jauf head of house
 #	dorwinion.0004		decision_dorwinion_abolish_elections
-
+#  	dorwinion.0501		Form the League of the Winelands
 
 #Choose a faction alignment
 dorwinion.0001 = {
@@ -125,5 +125,63 @@ dorwinion.0004 = {	# decision_dorwinion_abolish_elections
 
 	option = {
 		name = dorwinion.0004.a
+	}
+}
+
+### Form the League of the Winelands ###
+dorwinion.0501 = {	
+	content_source = realms_dlc
+	type = character_event
+	title = dorwinion.0501.t
+	desc = dorwinion.0501.desc
+	theme = alliance
+	override_background = { reference = city_north }
+	immediate = {
+		show_as_tooltip = { # Effects from the decision 
+			# title:k_dorwinion = {
+				# every_in_de_jure_hierarchy = {
+					# limit = {
+						# tier >= tier_county
+						# holder ?= {
+							# NOT = { this = root }
+							# is_human = yes
+							# is_independent_ruler = yes
+							# OR = {
+								# opinion = {
+									# target = root
+									# value >= 80
+								# }
+								# root = { has_strong_hook = prev }
+								# is_allied_to = root 
+								# has_relation_friend = root
+							# }
+						# }
+					# }
+					# holder = { add_to_list = dorwinion_confederation_members }
+				# }
+			# }
+			root.dynasty = {
+				add_dynasty_prestige = 250
+			}
+			create_confederation = {
+				name = LEAGUE_OF_THE_WINELANDS
+				#type = confederation_type:republican_leage - Consider making this a republican league after S&S
+			}
+			every_in_list = {
+				list = dorwinion_confederation_members
+				scope:new_confederation ?= {
+					add_confederation_member = prev
+				}
+			}
+		}
+	}
+
+	left_portrait = {
+		character = root
+		animation = writing
+	}
+
+	option = { # Well done guys
+		name = dorwinion.0501.a
 	}
 }
