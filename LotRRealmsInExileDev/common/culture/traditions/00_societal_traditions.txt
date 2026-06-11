@@ -399,8 +399,12 @@ tradition_loyal_soldiers = {
 		1 = mena
 		4 = hostages.dds
 	}
+	is_shown = {
+		NOT = { has_cultural_tradition = tradition_thralls_of_angmar } # LOTR
+	}
 	
 	can_pick = { #LotR
+		NOT = { has_cultural_tradition = tradition_thralls_of_angmar } # LOTR
 		trigger_if = { #LotR
             limit = {
                 scope:replacing ?= culture_tradition:tradition_variag_succession

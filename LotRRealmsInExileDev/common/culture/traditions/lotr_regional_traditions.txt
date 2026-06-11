@@ -3525,9 +3525,11 @@ tradition_thralls_of_angmar = {
 		4 = iron_crown.dds
 	}
 	is_shown = {
+		NOT = { has_cultural_tradition = tradition_loyal_soldiers }
 		is_orc_culture = yes
 	}
 	can_pick = {
+		NOT = { has_cultural_tradition = tradition_loyal_soldiers }
 		culture_not_pacifistic_trigger = yes
 		custom_tooltip = {
 			text = culture_in_angmar_desc
