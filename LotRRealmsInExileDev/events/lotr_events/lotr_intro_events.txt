@@ -2240,6 +2240,107 @@ lotr_intro_events.4016 = { # Introduction to Khurgru (LW LAAMP)
 		name = lotr_intro_events.4016.a
 	}
 }
+
+lotr_intro_events.4017 = { # Introduction to Shagul Stonehead, Ku-hai RoA ruler
+	content_source = realms_dlc
+	type = character_event
+	title = lotr_intro_events.4017.t
+	desc = lotr_intro_events.4017.desc
+	theme = orcs
+	override_background = {
+		reference = wilderness_underground
+	}
+	immediate = {
+		character:linegrolfig1 = { save_scope_as = enemygob }
+		create_character = {
+			template = new_warrior_character
+			dynasty = generate
+			gender_female_chance = 0
+			save_scope_as = new_kuhai
+			culture = culture:kuhai
+			faith = faith:dragon_cult
+			location = root.capital_province
+			after_creation = {
+				scope:new_kuhai = {
+					add_prowess_skill = 5
+					add_gold = 500
+					add_prestige = 1000
+					add_piety = 250
+				}
+			}
+		}	
+	}
+	left_portrait = {
+		character = root
+		animation = aggressive_unarmed
+	}
+	right_portrait = {
+		character = scope:enemygob
+		animation = aggressive_sword
+	}
+	option = { 
+		name = lotr_intro_events.4017.a
+		set_relation_rival = {
+            target = character:linegrolfig1
+            reason = rival_grave_insult
+        }	
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 100
+			}
+
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 75
+			}
+
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 50
+			}
+		}
+	}
+	option = {
+		name = lotr_intro_events.4017.b #Make Laamp
+		if = {
+			limit = { 
+				has_ep3_dlc_trigger = yes
+			}		
+			scope:new_kuhai = {
+				get_title = title:c_gabil_dum
+				add_character_modifier = {
+					modifier = orc_adventurer_slave_influx
+					years = 5
+				}
+			}
+			create_landless_adventurer_title_effect = {
+				REASON = flag:wanderer
+				FLAVOR_CHAR = root
+			}
+		}
+		ai_chance = {
+			base = 0 # LotR: This should be tied to WotR mode.
+
+			modifier = { # Game Rule
+				has_game_rule = default_ai_behavior
+				add = 0
+			}
+
+			modifier = { # Game Rule
+				has_game_rule = weighted_ai_behavior
+				add = 25
+			}
+
+			modifier = { # Game Rule
+				has_game_rule = random_ai_behavior
+				add = 50
+			}
+		}
+	}
+}
 ###########################
 ###					    ###
 ### Hobbit Intro Events ###
