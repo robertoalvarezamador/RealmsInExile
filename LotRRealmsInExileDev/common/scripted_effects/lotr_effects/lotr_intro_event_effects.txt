@@ -284,6 +284,14 @@ lotr_gamestart_culture_effect = { # Some culture ethos/traditions vary between s
 	}
 	if = {
 		limit = {
+			game_start_date >= 5863.1.1
+		}
+		culture:mejhanian = { # Tazinain develops along the coasts of Sirayn
+			set_language_from = culture:harani
+		}
+	}
+	if = {
+		limit = {
 			game_start_date >= 5889.1.1 # Battle of the Plains - Wainrider Invasion
 		}
 		culture:rhovanorim = { # Rhovanorim are shattered
@@ -4145,7 +4153,13 @@ fire_intro_events_3000 = {
 				days = 1
 			}
 			# lotr_set_lore_character_for_bookmark = { TYPE_OF_CONTENT = story_content } # Already bookmarked character
-		}		
+			
+			### Stop Zantaka from increasing crown authority on day 1
+			set_variable = {
+				name = crown_authority_cooldown
+				years = 1
+			}
+		}	
 	}
 	character:lineofkoronandeinitial = {
 	if = { #Scripted MAA for Balance - TALK TO HENDRIX BEFORE CHANGING
