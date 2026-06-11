@@ -1213,7 +1213,10 @@ decision_moria_dwarven_trade = {
 	is_valid = {
 		custom_tooltip = {
 			text = must_border_a_good_aligned_realm
-			any_neighboring_top_liege_realm_owner = { faith_is_good = yes }
+			any_neighboring_top_liege_realm_owner = { 
+				NOT = { has_title = title:k_wastelands }
+				faith_is_good = yes 
+			}
 		}
 		capital_province.county = { development_level >= 35 }
 		prestige_level >= 3
@@ -1233,7 +1236,13 @@ decision_moria_dwarven_trade = {
 
 	# EFFECT
 	effect = {
-		random_neighboring_top_liege_realm_owner = { save_scope_as = dwarven_trade_partner }
+		random_neighboring_top_liege_realm_owner = { 
+			limit = {
+				faith_is_good = yes 
+				NOT = { has_title = title:k_wastelands }
+			}
+			save_scope_as = dwarven_trade_partner 
+		}
 		send_interface_toast = {
 			type = event_toast_effect_good
 			title = decision_moria_dwarven_trade_tt
