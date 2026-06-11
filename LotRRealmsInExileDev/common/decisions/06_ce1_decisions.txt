@@ -302,7 +302,7 @@ pick_legendary_barony_decision = {
 					trigger_if = { #LotR - so you can replace the Despoiled SB slot if it's empty
 						limit = { has_special_building_slot = yes }
 						has_building_with_flag = dwarven_capital_building
-						has_special_building = no
+						NOT = { has_building_with_flag = desecrated_dwarven_capital }
 					}
 				}
 				is_capital_barony = yes
